@@ -45,7 +45,7 @@
   <canvas id="minimap" width="200" height="200"></canvas>
   <div class="hud-right">
     <div class="money" id="hud-money">0 Kč</div>
-    <div class="hud-row"><span id="hud-mission">Mise 1/8</span></div>
+    <div class="hud-row"><span id="hud-mission">Mise 1/5</span></div>
     <div class="hud-row" title="Manuály – nápověda při opravě">📘 <span id="hud-helps">2</span></div>
     <div class="hud-row" title="Body">⭐ <span id="hud-score">0</span></div>
     <button class="audio-btn" id="btn-audio" title="Zvuk (M)">🔊</button>
@@ -119,6 +119,22 @@
         <button class="btn btn-ghost btn-sm" id="dlg-skip">Přeskočit ⏭</button>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ CUT SCÉNA (3D video) ============ -->
+<section class="cine-layer" id="screen-cine" hidden>
+  <div class="cine-tint"></div>
+  <div class="cine-vignette"></div>
+  <div class="cine-flash" id="cine-flash"></div>
+  <div class="cine-bar top"></div>
+  <div class="cine-bar bottom"></div>
+  <div class="cine-title" id="cine-title"></div>
+  <div class="cine-sub" id="cine-sub"><div class="cs-name"></div><div class="cs-text"></div></div>
+  <div class="cine-foot">
+    <span class="desk-only"><kbd>Mezerník</kbd> = další záběr</span>
+    <span class="touch-only">Ťukni = další záběr</span>
+    <button class="btn btn-ghost btn-sm" id="cine-skip">Přeskočit video ⏭</button>
   </div>
 </section>
 

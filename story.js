@@ -13,12 +13,14 @@ const SPEAKERS = {
   petr:    { name: "Admin Petr",          icon: "🧑‍💻", color: "#0ea5e9" },
   profesor:  { name: "Profesor Jiskra",     icon: "🧑‍🔬", color: "#c084fc" },
   ridic:     { name: "Pan Rychlík (taxikář)", icon: "🚕", color: "#f59e0b" },
-  plechacek: { name: "Pan Plecháček",       icon: "♻️", color: "#2dd4bf" }
+  plechacek: { name: "Pan Plecháček",       icon: "♻️", color: "#2dd4bf" },
+  marta:     { name: "Šéfová Marta",        icon: "👩‍💼", color: "#a78bfa" },
+  viktor:    { name: "Viktor Zámek",        icon: "🧥", color: "#ef4444" }
 };
 
 const STORY = {
   intro: [
-    ["sefova", "Dobré ráno! Dneska je toho hodně, máš v diáři osm zakázek po celém městě."],
+    ["sefova", "Dobré ráno! Dneska je toho hodně, máš v diáři pět zakázek po celém městě."],
     ["ty", "Dobré ráno, šéfová. O co jde?"],
     ["sefova", "Všechno se točí kolem <b>topologií sítí</b>. Topologie popisuje, <b>jak jsou zařízení (uzly) v síti propojena a jak spolu komunikují</b>."],
     ["ty", "Takže jestli jsou počítače zapojené do jednoho switche, do kruhu a tak dál?"],
@@ -34,6 +36,8 @@ const STORY = {
     {
       dialog: [
         ["bilkova", "Konečně! Kolegům internet jde, jen mně ne. Je to nějaké prokletí?"],
+        ["bilkova", "Včera večer tu prý ještě byl nějaký kluk v černé kapuci, že „kontroluje kabely“. Od vás ne?"],
+        ["ty", "Od nás ne… Zvláštní. Podíváme se na to."],
         ["ty", "Prokletí ne, spíš <b>hvězdicová topologie</b>. Všechny počítače tady jsou připojené k <b>centrálnímu prvku</b>, ke <b>switchi</b>."],
         ["bilkova", "A to je dobře, nebo špatně?"],
         ["ty", "Dobře! <b>Každé zařízení má svůj vlastní kabel</b> a data jdou <b>vždy přes centrální prvek</b>."],
@@ -130,6 +134,7 @@ const STORY = {
     {
       dialog: [
         ["petr", "Ahoj! Tady nesmí vypadnout nic. Ani na vteřinu. Proto stavíme <b>mesh</b>."],
+        ["petr", "Poslední dobou mi v logu blikají divná přihlášení. Asi nic… Hlavně ať páteř drží."],
         ["ty", "<b>Full mesh</b>, tedy <b>úplné propojení</b>, kde je <b>každé zařízení propojené s každým</b>?"],
         ["petr", "Mezi páteřními routery ano. Jinde stačí <b>partial mesh</b>, kde je zařízení propojené <b>jen s některými</b>."],
         ["ty", "Výhodou je <b>maximální spolehlivost a redundance</b>: <b>když vypadne linka, existuje alternativní cesta</b>."],
@@ -158,6 +163,9 @@ const STORY = {
       dialog: [
         ["profesor", "Á, technik! Vstupte, ale nešlapejte na ty kabely, jsou to… <i>experimenty</i>."],
         ["ty", "Dobrý den, pane profesore. Co se tu stalo?"],
+        ["ty", "Hledám Viktora Zámka. Prý byl váš student."],
+        ["profesor", "Viktor? Můj nejlepší a nejtvrdohlavější student! Pořád tvrdil, že <b>sběrnice</b> stačí na všechno, protože je <b>levná</b>."],
+        ["profesor", "Byl tu včera večer, prý mi „vylepšoval“ laboratoř. A od té doby nic nefunguje!"],
         ["profesor", "Moje laboratorní síť je <b>hybridní topologie</b>! To je <b>kombinace dvou nebo více základních topologií</b>."],
         ["ty", "Takže tu máte kousek hvězdy a kousek sběrnice?"],
         ["profesor", "Přesně! Mimochodem, i <b>stromová topologie je hybrid</b>: je to <b>kombinace hvězdy a sběrnice</b>. Hvězdy navěšené na páteř!"],
@@ -168,8 +176,8 @@ const STORY = {
         ["profesor", "Výborně, mladý muži! A teď otázka za milion: <b>musí se logická topologie shodovat s fyzickou</b>?"],
         ["ty", "<b>Nemusí.</b> Fyzická je <b>jak vedou kabely</b>, logická <b>jak data skutečně putují</b>."],
         ["profesor", "Bravo! Třeba <b>fyzicky hvězdicová síť</b> může <b>logicky fungovat jako kruh</b>, to je <b>Token Ring přes hub</b>. Kabely do hvězdy, data dokola!"],
-        ["ty", "Tak jdu na to, než něco vybuchne."],
-        ["profesor", "Nic nevybuchne! …Asi."]
+        ["ty", "Tak jdu na to, než něco vybuchne. A kde je Viktor teď?"],
+        ["profesor", "Kdysi dělal technika na <b>taxi dispečinku</b> u pana Rychlíka. Zkuste to tam. A nic nevybuchne! …Asi."]
       ],
       notes: [
         "<b>Hybridní topologie</b> = kombinace <b>dvou nebo více</b> základních topologií.",
@@ -185,7 +193,8 @@ const STORY = {
       dialog: [
         ["ridic", "No KONEČNĚ! Troubím tu na vás hodinu! Dispečink nevidí ani jedno auto!"],
         ["ty", "Klid, pane Rychlík, hned to bude. Jakou tu máte síť?"],
-        ["ridic", "Co já vím! Synovec to zapojil <b>sběrnicí</b>, že prý je to <b>levné</b>!"],
+        ["ridic", "Co já vím! Zapojoval to Viktor, co u mě kdysi dělal techniku. <b>Sběrnicí</b>, že prý je to <b>levné</b>!"],
+        ["ridic", "A dneska ráno tu zase byl! S notebookem. Ptal se, kudy vede kabel… a pak to celé lehlo!"],
         ["ty", "Levné je. Sběrnice má <b>nízkou cenu</b> a <b>nízkou náročnost správy</b>. Ale taky <b>nízkou spolehlivost</b>, a dnes se <b>skoro nepoužívá</b>."],
         ["ridic", "Tak co mám mít? Řekněte mi to rovnou, nemám čas!"],
         ["ty", "<b>Hvězdu.</b> Má <b>vysokou spolehlivost</b>, <b>střední cenu</b> a <b>nízkou náročnost správy</b>. Je to <b>nejrozšířenější topologie v LAN</b>."],
@@ -196,7 +205,8 @@ const STORY = {
         ["ty", "A úplně nahoře je <b>mesh</b>: <b>maximální spolehlivost</b>, <b>velmi vysoká cena</b> a <b>vysoká náročnost správy</b>. To je pro <b>páteřní a kritické sítě a WAN</b>."],
         ["ridic", "Takže sběrnice a kruh jsou staré krámy?"],
         ["ty", "Dá se to tak říct. <b>Sběrnicová a kruhová topologie jsou dnes převážně historické.</b>"],
-        ["ridic", "Tak mi tu udělejte tu hvězdu. A rychle, zákazníci čekají!"]
+        ["ridic", "Tak mi tu udělejte tu hvězdu. A rychle, zákazníci čekají!"],
+        ["ridic", "Jo, a ten Viktor? Jel jsem kolem nádraží a viděl jsem ho, jak tam leze do <b>rozvaděče</b>!"]
       ],
       notes: [
         "Sběrnice: spolehlivost <b>nízká</b>, cena <b>nízká</b>, správa <b>nízká</b>, dnes <b>téměř žádné použití</b>.",
@@ -212,7 +222,8 @@ const STORY = {
     {
       dialog: [
         ["plechacek", "Dobrý den, mladej! Sbírám tu plechovky dvacet let a tabule nikdy nezhasly. Až dneska."],
-        ["ty", "Dobrý den. Vy jste to nahlásil?"],
+        ["ty", "Dobrý den. Vy jste to nahlásil? Nebyl tu kluk v černé kapuci?"],
+        ["plechacek", "Byl. Seděl tamhle u rozvaděče s notebookem a mumlal něco o <b>jednom bodu selhání</b>. Pak tabule zhasly."],
         ["plechacek", "Jo. A víte, co vám řeknu? Kdysi jsem dělal na poště u počítačů. Tak si to s váma zopakuju, ať to nespletete."],
         ["plechacek", "<b>Topologie</b> určuje, <b>jak jsou zařízení v síti fyzicky nebo logicky propojena</b>. Fyzická = kabely, logická = cesta dat."],
         ["ty", "<b>Sběrnice</b>: všichni na <b>jedné společné kabeláži</b>, data jdou <b>oběma směry</b>. Když se kabel přeruší, padá <b>celá síť</b>."],

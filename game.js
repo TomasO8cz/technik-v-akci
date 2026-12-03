@@ -106,6 +106,8 @@
     }
   ];
 
+  const MAIN_MISSIONS = 5; // šéfová mluví o pěti zakázkách; zbytek se odemkne jako bonus po zvratu
+  const missionLabel = (i) => (i < MAIN_MISSIONS ? `Mise ${i + 1}` : `Bonus ${i - MAIN_MISSIONS + 1}`);
   const PRAISE = ["Přesně tak!", "Bingo!", "Jako profík!", "Výborně!", "Šéf bude koukat!", "Paráda!"];
   const OOPS = ["Au, to jiskřilo…", "Tohle nebylo ono.", "Zákazník se mračí…", "Ups!", "To chce manuál…"];
 
@@ -1133,13 +1135,14 @@
     player.root.visible = true;
     G.pos.set(7, 0, 8); G.vel.set(0, 0, 0);
     yaw = Math.PI; pitch = 0.32;
-    MISSIONS.forEach((M) => { M.done = false; M.exMark.visible = true; });
+    G.bonus = false; boards.forEach((b) => { b.userData.on = false; drawBoard(b, false); });
+    MISSIONS.forEach((M, i) => { M.done = false; M.exMark.visible = i < MAIN_MISSIONS; });
     spawnPickups();
     updateHud();
   }
 
   function setOverlay(id) {
-    ["screen-title", "screen-pause", "screen-repair", "screen-result", "screen-end", "screen-dialog", "screen-notes"].forEach((s) => ($(s).hidden = s !== id));
+    ["screen-title", "screen-pause", "screen-repair", "screen-result", "screen-end", "screen-dialog", "screen-notes", "screen-cine"].forEach((s) => ($(s).hidden = s !== id));
     $("hud").hidden = !(G.mode === "free" || G.mode === "pause" || G.mode === "notes");
   }
 
@@ -1186,7 +1189,7 @@
   }
   function dialogPrev() { if (D.idx > 0) { D.idx--; showLine(); } }
   function endDialog() {
-    MISSIONS.forEach((M) => (M.exMark.visible = !M.done));
+    MISSIONS.forEach((M, i) => (M.exMark.visible = !M.done && (G.bonus || i < MAIN_MISSIONS)));
     const cb = D.done; D.done = null; D.npc = null;
     cb && cb();
   }
@@ -1199,7 +1202,7 @@
     G.notes.forEach((mi) => {
       const sec = document.createElement("div"); sec.className = "notes-sec";
       sec.innerHTML = `<h3></h3><ul>${STORY.missions[mi].notes.map((n) => `<li>${n}</li>`).join("")}</ul>`;
-      sec.querySelector("h3").textContent = `Mise ${mi + 1}: ${MISSIONS[mi].client}`;
+      sec.querySelector("h3").textContent = `${missionLabel(mi)}: ${MISSIONS[mi].client}`;
       list.appendChild(sec);
     });
     setOverlay("screen-notes");
@@ -1225,7 +1228,7 @@
     const M = MISSIONS[G.missionIdx];
     marker.position.copy(M.pos);
     marker.visible = true;
-    $("mc-small").textContent = `MISE ${G.missionIdx + 1}`;
+    $("mc-small").textContent = missionLabel(G.missionIdx).toUpperCase();
     $("mc-big").textContent = M.name;
     const card = $("mission-card");
     card.hidden = true; void card.offsetWidth; card.hidden = false;
@@ -1247,12 +1250,17 @@
 
   function updateHud() {
     $("hud-money").textContent = fmtKc(G.money);
-    $("hud-mission").textContent = `Mise ${Math.min(G.missionIdx + 1, MISSIONS.length)}/${MISSIONS.length}`;
+    $("hud-mission").textContent = G.missionIdx < MAIN_MISSIONS ? `Mise ${G.missionIdx + 1}/${MAIN_MISSIONS}` : `⭐ Bonus ${Math.min(G.missionIdx, MISSIONS.length - 1) - MAIN_MISSIONS + 1}/${MISSIONS.length - MAIN_MISSIONS}`;
     $("hud-helps").textContent = G.helps;
     $("hud-score").textContent = G.score;
   }
 
   function onKey(e) {
+    if (G.mode === "cutscene") {
+      if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); nextShot(); }
+      if (e.code === "Escape") endCutscene();
+      return;
+    }
     if (G.mode === "free") {
       if (e.code === "KeyE" && nearMarker() && !G.car) talkToClient();
       if (e.code === "KeyF") { if (G.car) exitCar(); else { const c = nearestCar(); if (c) enterCar(c); } }
@@ -1572,7 +1580,7 @@
       $("prompt").hidden = true;
       $("speedo").hidden = true;
       updateEngine(false);
-      if (!(G.mode === "dialog" && !D.npc)) animateChar(player, 0, dt, false);
+      if (!(G.mode === "dialog" && !D.npc) && G.mode !== "cutscene") animateChar(player, 0, dt, false);
     }
 
     // provoz a chodci běží pořád (i v menu jako kulisa)
@@ -1585,7 +1593,7 @@
       const near = (G.mode === "free" || G.mode === "dialog") ? Math.max(0, 1 - nd / 35) : 0;
       audio.trafficGain.gain.setTargetAtTime(0.05 * near * near, audio.ctx.currentTime, 0.2);
       audio.setAmbient(G.mode === "free" || G.mode === "dialog" ? 0.9 : G.mode === "title" ? 0.5 : 0.15);
-      audio.musicMode = G.mode === "repair" || G.mode === "dialog" || G.mode === "notes" ? "calm" : G.mode === "pause" ? "off" : "full";
+      audio.musicMode = G.mode === "repair" || G.mode === "dialog" || G.mode === "notes" || G.mode === "cutscene" ? "calm" : G.mode === "pause" ? "off" : "full";
       if (G.mode === "free" && Math.random() < dt / 5) sound.bird();
     }
 
@@ -1600,7 +1608,7 @@
       marker.userData.beam.material.opacity = 0.22 * Math.min(1, Math.max(0, (cd - 4) / 14));
     }
     MISSIONS.forEach((M) => {
-      if (!M.npcChar) return;
+      if (!M.npcChar || G.mode === "cutscene") return;
       animateChar(M.npcChar, 0, dt, false);
       M.exMark.rotation.y += dt * 2;
       M.exMark.position.y = 4.6 + Math.sin(elapsed * 3) * 0.15;
@@ -1630,6 +1638,8 @@
       }
       camera.position.lerp(tmpV.set(cx, cy, cz), Math.min(1, dt * 4));
       camera.lookAt(lx, ly, lz);
+    } else if (G.mode === "cutscene") {
+      updateCutscene(dt);
     } else if (G.mode === "title") {
       // úvodní průlet kamery
       const a = elapsed * 0.08;
@@ -1851,9 +1861,17 @@
     setTimeout(() => showResult(false,
       `${M.client}: spokojený zákazník.<br><span style="color:#86efac;font-weight:800;font-size:26px">+${fmtKc(pay)}</span>` +
       (Q.errors ? `<br><small>(srážka ${Q.errors * 15} % za chyby)</small>` : "") + bonus,
-      last ? "Vyhodnocení ▶" : "Další mise ▶",
+      last ? "Pokračovat ▶" : G.missionIdx === MAIN_MISSIONS - 1 ? "Pokračovat ▶" : "Další mise ▶",
       () => {
-        if (last) return endGame();
+        if (last) return playCutscene("finale", endGame);
+        if (G.missionIdx === MAIN_MISSIONS - 1 && !G.bonus) {
+          return playCutscene("alarm", () => {
+            G.bonus = true; G.missionIdx++;
+            MISSIONS.forEach((M, i) => (M.exMark.visible = !M.done));
+            G.mode = "free"; setOverlay(null); lockPointer(); startMission();
+            toast("⭐ Bonusové mise odemčeny: najdi Viktora!");
+          });
+        }
         G.missionIdx++;
         G.mode = "free"; setOverlay(null); lockPointer();
         startMission();
@@ -1868,6 +1886,338 @@
         [["ty", "Tak znovu. Nejdřív si to ještě jednou zopakujeme…"], ...STORY.missions[G.missionIdx].dialog],
         MISSIONS[G.missionIdx].npcChar, beginRepair));
   }
+
+  /* =====================================================================
+   *  CUT SCÉNY – 3D „video“ přímo v enginu hry (kamera, herci, titulky)
+   * ===================================================================== */
+  const CS = { shots: [], i: -1, t: 0, done: null, finish: null, actors: [], props: [], moved: new Set() };
+  const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const csLook = new THREE.Vector3();
+
+  function csActor(ch) { CS.actors.push(ch); return ch; }
+  function csProp(o) { scene.add(o); CS.props.push(o); return o; }
+  function face(ch, x, z) { const p = ch.root.position; ch.root.rotation.y = Math.atan2(x - p.x, z - p.z); }
+  function walk(ch, from, to, k, dt) {
+    ch.root.position.set(from[0] + (to[0] - from[0]) * k, 0, from[1] + (to[1] - from[1]) * k);
+    if (k < 1) { face(ch, to[0], to[1]); animateChar(ch, 5, dt, false); CS.moved.add(ch); }
+  }
+
+  function makeViktor() {
+    const ch = makeChar({ shirt: 0x1f2937, pants: 0x111827, hair: 0x111111, skin: 0xe8bf9c });
+    const hood = new THREE.Group();
+    hood.add(box(0.99, 0.28, 0.96, 0x111827, 0, 0.53, -0.03));
+    [-1, 1].forEach((s) => hood.add(box(0.12, 0.8, 0.92, 0x111827, s * 0.49, 0.1, -0.05)));
+    hood.add(box(0.97, 0.85, 0.14, 0x111827, 0, 0.1, -0.46));
+    ch.head.add(hood); ch.hood = hood;
+    ch.body.add(box(0.5, 0.08, 0.05, 0xef4444, 0, 2.35, 0.34, false)); // červený proužek na mikině
+    const lap = new THREE.Group();
+    lap.add(box(0.75, 0.06, 0.5, 0x6b7280, 0, 0, 0));
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.45), new THREE.MeshBasicMaterial({ color: 0x22d3ee }));
+    scr.position.set(0, 0.24, -0.22); scr.rotation.x = -0.3; lap.add(scr);
+    lap.position.set(0, 1.85, 0.62); ch.body.add(lap); ch.laptop = lap;
+    return csActor(ch);
+  }
+  function makeMarta() {
+    const ch = makeChar({ shirt: 0x7c3aed, pants: 0x1f2937, hair: 0x7c2d12, skin: 0xf2c9a0 });
+    ch.head.add(box(0.95, 0.95, 0.22, 0x7c2d12, 0, -0.08, -0.46));
+    [-1, 1].forEach((s) => ch.head.add(box(0.12, 0.85, 0.65, 0x7c2d12, s * 0.48, -0.05, -0.15)));
+    ch.body.add(box(0.2, 0.2, 0.05, 0xfacc15, 0.3, 2.4, 0.34, false)); // jmenovka
+    return csActor(ch);
+  }
+  function makeScreen(w, h) {
+    const c = document.createElement("canvas"); c.width = 512; c.height = 256;
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t }));
+    m.userData = { c, g: c.getContext("2d"), t };
+    return m;
+  }
+  const LOC = () => ({ dc: MISSIONS[4].pos, uni: MISSIONS[5].pos, taxi: MISSIONS[6].pos, sta: MISSIONS[7].pos });
+  function drawAlert(scr, mode, blink) {
+    const { g, t } = scr.userData;
+    if (mode === "log") {
+      g.fillStyle = "#020617"; g.fillRect(0, 0, 512, 256);
+      g.font = "bold 22px monospace"; g.fillStyle = "#4ade80";
+      ["> netcore-core: AUDIT LOG", "> login: v.zamek   [OK ?!]", "> route: UNI → TAXI → NÁDRAŽÍ", "> odpojeno uzlů: 37", "> zpráva: „Jeden bod selhání", ">  a všechno padne. –V.Z.“"]
+        .forEach((l, i) => { g.fillStyle = i === 1 && blink ? "#f87171" : "#4ade80"; g.fillText(l, 18, 40 + i * 36); });
+    } else {
+      g.fillStyle = blink ? "#7f1d1d" : "#450a0a"; g.fillRect(0, 0, 512, 256);
+      g.fillStyle = "#fecaca"; g.font = "bold 30px Arial"; g.fillText("⚠ NEZNÁMÉ PŘIPOJENÍ × 3", 18, 42);
+      // mini mapa města
+      const L = LOC(), mx = (x) => 300 + x * 0.62, mz = (z) => 150 + z * 0.55;
+      g.strokeStyle = "#fca5a5"; g.lineWidth = 3;
+      [-120, -60, 0, 60, 120].forEach((r) => { g.beginPath(); g.moveTo(mx(-150), mz(r)); g.lineTo(mx(150), mz(r)); g.stroke(); g.beginPath(); g.moveTo(mx(r), mz(-150)); g.lineTo(mx(r), mz(150)); g.stroke(); });
+      [["UNI", L.uni], ["TAXI", L.taxi], ["NÁDRAŽÍ", L.sta]].forEach(([n, p]) => {
+        g.fillStyle = blink ? "#ef4444" : "#fde047"; g.beginPath(); g.arc(mx(p.x), mz(p.z), blink ? 11 : 8, 0, 7); g.fill();
+        g.fillStyle = "#fff"; g.font = "bold 16px Arial"; g.fillText(n, n === "NÁDRAŽÍ" ? mx(p.x) - 92 : mx(p.x) + 12, mz(p.z) + 5);
+      });
+      g.fillStyle = "#fff"; g.font = "16px Arial"; g.fillText("páteř NetCore: přetížena", 18, 236);
+    }
+    t.needsUpdate = true;
+  }
+  function redBeam(x, z) {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 160, 16, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xff1f1f, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    b.position.set(x, 80, z); b.visible = false; return csProp(b);
+  }
+  function sparks(x, y, z) {
+    const g = new THREE.Group(); g.position.set(x, y, z);
+    for (let i = 0; i < 26; i++) {
+      const s = box(0.1, 0.1, 0.1, new THREE.MeshBasicMaterial({ color: i % 3 ? 0xfde047 : 0xffffff }), 0, 0, 0, false);
+      s.userData.v = V3((Math.random() - 0.5) * 6, Math.random() * 6 + 2, (Math.random() - 0.5) * 6); g.add(s);
+    }
+    g.userData.update = (dt) => g.children.forEach((s) => { s.userData.v.y -= 14 * dt; s.position.addScaledVector(s.userData.v, dt); if (s.position.y < -y) s.visible = false; });
+    return csProp(g);
+  }
+  function siren(t, dt, every = 0.75) {
+    if (Math.floor(t / every) !== Math.floor((t - dt) / every)) sound.beep(Math.floor(t / every) % 2 ? 660 : 880, 0.35, "sawtooth", 0, 0.025);
+  }
+
+  /* ---------- odjezdové tabule na nádraží (svítí až po finále) ---------- */
+  const boards = [];
+  {
+    const S = MISSIONS[7].pos;
+    [S.x - 9.5, S.x + 9.5].forEach((bx, i) => {
+      const scr = makeScreen(5.2, 2.4);
+      scr.position.set(bx, 4.4, S.z - 4.3); scene.add(scr);
+      scene.add(box(5.6, 2.8, 0.3, 0x1f2937, bx, 4.4, S.z - 4.5));
+      scene.add(box(0.25, 3.2, 0.25, 0x4b5563, bx - 2, 1.5, S.z - 4.5)); scene.add(box(0.25, 3.2, 0.25, 0x4b5563, bx + 2, 1.5, S.z - 4.5));
+      addCollider(bx, S.z - 4.5, 5.6, 0.6);
+      scr.userData.rows = i ? [["Os 4512", "Kamenná Lhota", "14:22", "4"], ["R 916", "Nové Údolí", "14:30", "2"], ["Sp 1844", "Horní Brod", "14:41", "3"]]
+                            : [["R 812", "Praha hl.n.", "14:05", "3"], ["Ex 571", "Ostrava hl.n.", "14:12", "5"], ["Os 4508", "Lipová", "14:18", "1"]];
+      boards.push(scr); drawBoard(scr, false);
+    });
+  }
+  function drawBoard(scr, on) {
+    const { g, t } = scr.userData;
+    g.fillStyle = on ? "#0b1f4d" : "#0a0a0a"; g.fillRect(0, 0, 512, 256);
+    if (on) {
+      g.fillStyle = "#93c5fd"; g.font = "bold 22px Arial"; g.fillText("ODJEZDY", 16, 32);
+      scr.userData.rows.forEach((r, i) => {
+        const y = 86 + i * 58; g.fillStyle = i % 2 ? "#12306b" : "#0f2a5e"; g.fillRect(8, y - 34, 496, 50);
+        g.fillStyle = "#fde047"; g.font = "bold 24px monospace"; g.fillText(r[0], 16, y);
+        g.fillStyle = "#fff"; g.font = "bold 26px Arial"; g.fillText(r[1], 150, y);
+        g.fillStyle = "#fde047"; g.font = "bold 26px monospace"; g.fillText(r[2], 380, y); g.fillText(r[3], 476, y);
+      });
+    } else { g.fillStyle = "#262626"; g.font = "bold 40px monospace"; g.fillText("– – – – – –", 110, 140); }
+    t.needsUpdate = true;
+  }
+
+  /* ---------- scénáře ---------- */
+  const CUTSCENES = {
+    // po 5. misi: alarm v datacentru + flashback (proč a kde to celé vzniklo)
+    alarm() {
+      const L = LOC(), D = L.dc, petr = MISSIONS[4].npcChar;
+      const petrSave = { p: petr.root.position.clone(), r: petr.root.rotation.y };
+      const P = [D.x - 2, D.z], PE = [D.x + 2.2, D.z - 0.5];            // technik a Petr před vchodem
+      const screen = csProp(makeScreen(12, 6)); screen.position.set(D.x, 12.5, D.z - 5.7);
+      const lights = [];
+      [[-14, -6], [14, -6], [-14, -32], [14, -32]].forEach(([ox, oz]) => {
+        const l = csProp(box(1.4, 1.4, 1.4, new THREE.MeshBasicMaterial({ color: 0xff2020 }), D.x + ox, 31, D.z + oz, false)); lights.push(l);
+      });
+      const beams = [redBeam(L.uni.x, L.uni.z - 12), redBeam(L.taxi.x, L.taxi.z - 12), redBeam(L.sta.x, L.sta.z - 12)];
+      const vik = makeViktor(); vik.root.visible = false; vik.laptop.visible = false; vik.hood.visible = false;
+      const rack = csProp(box(1.6, 1.9, 0.9, 0x6b7280, D.x - 6, 0.95, D.z - 4.6)); rack.visible = false;
+      const coax = csProp(box(0.12, 0.12, 6, 0x111111, D.x - 6, 0.1, D.z - 1.2)); coax.visible = false;
+      const crate = box(0.8, 0.6, 0.6, 0xb45309, 0, 1.9, 0.6); vik.body.add(crate); crate.visible = false;
+      let sp = null;
+      const blinkLights = (t) => lights.forEach((l) => (l.visible = Math.floor(t * 3) % 2 === 0));
+      const placeDuo = () => {
+        player.root.visible = true; player.root.position.set(P[0], 0, P[1]); face(player, D.x, D.z - 10);
+        petr.root.position.set(PE[0], 0, PE[1]); face(petr, P[0], P[1]);
+      };
+      return {
+        finish() {
+          petr.root.position.copy(petrSave.p); petr.root.rotation.y = petrSave.r; petr.body.position.y = 0;
+          player.root.visible = true; player.armR.rotation.set(0, 0, 0);
+          G.pos.set(D.x, 0, D.z + 3); G.vel.set(0, 0, 0); G.facing = 0; yaw = Math.PI; pitch = 0.3;
+        },
+        shots: [
+          { dur: 4.5, alarm: true, title: "NETCORE · O PĚT MINUT POZDĚJI",
+            cam: [V3(D.x + 22, 2.5, D.z + 24), V3(D.x + 16, 9, D.z + 18), V3(D.x, 14, D.z - 12), V3(D.x, 19, D.z - 12)],
+            start() { placeDuo(); }, update(t, dt) { blinkLights(t); siren(t, dt); } },
+          { dur: 5, alarm: true, sub: ["petr", "Co to…? Celá páteř hlásí <b>neznámé připojení</b>!"],
+            cam: [V3(D.x - 5, 3.2, D.z + 7), V3(D.x - 4, 3, D.z + 5.5), V3(D.x, 2.6, D.z - 1.5)],
+            start() { drawAlert(screen, "alert", true); }, update(t, dt) { siren(t, dt); face(petr, D.x, D.z - 10); } },
+          { dur: 5.5, alarm: true, sub: ["petr", "Někdo se nám dostal do sítě. Ze <b>tří míst ve městě</b> najednou!"],
+            cam: [V3(D.x, 9, D.z + 9), V3(D.x, 11.5, D.z + 3), V3(D.x, 12.5, D.z - 6)],
+            update(t, dt) { drawAlert(screen, "alert", Math.floor(t * 3) % 2 === 0); siren(t, dt); } },
+          { dur: 3.6, alarm: true, sub: ["ty", "Ze tří míst? Odkud?"],
+            cam: [V3(P[0] + 0.8, 3.3, P[1] - 5), V3(P[0] + 0.5, 3.2, P[1] - 4.4), V3(P[0], 2.7, P[1])],
+            start() { face(player, P[0], P[1] - 10); } },
+          { dur: 9, sub: ["petr", "Univerzita… taxi dispečink… a hlavní nádraží."],
+            cam: [V3(D.x + 20, 75, D.z + 45), V3(40, 170, 150), V3(20, 0, 10), V3(-30, 0, -15)],
+            update(t) {
+              beams.forEach((b, i) => { const on = t > 1.4 + i * 2; if (on && !b.visible) sound.beep(220 - i * 30, 0.5, "sawtooth", 0, 0.05); b.visible = on; b.material.opacity = 0.5 + Math.sin(t * 6) * 0.15; });
+            } },
+          { dur: 6, alarm: true, sub: ["petr", "A ten podpis v logu… <b>v.zamek</b>. To snad ne. <b>Viktor Zámek</b>!"],
+            cam: [V3(D.x, 12.5, D.z + 1.5), V3(D.x, 12.5, D.z - 0.5), V3(D.x, 12.5, D.z - 6)],
+            update(t) { drawAlert(screen, "log", Math.floor(t * 2.5) % 2 === 0); } },
+          { dur: 3.4, sub: ["ty", "Kdo je Viktor Zámek?"],
+            cam: [V3(P[0] + 2.2, 3.3, P[1] - 3.8), V3(P[0] + 2, 3.2, P[1] - 3.5), V3(P[0], 2.7, P[1])],
+            start() { face(player, PE[0], PE[1]); } },
+          // ---- FLASHBACK ----
+          { dur: 3.2, flashback: true, title: "O DVA ROKY DŘÍV…",
+            cam: [V3(D.x + 12, 6, D.z + 16), V3(D.x + 10, 5, D.z + 14), V3(D.x - 2, 3, D.z - 3)],
+            start() {
+              player.root.visible = false; lights.forEach((l) => (l.visible = false)); beams.forEach((b) => (b.visible = false));
+              rack.visible = coax.visible = true; vik.root.visible = true;
+              vik.root.position.set(D.x - 6, 0, D.z - 3.4); vik.root.rotation.y = Math.PI; vik.body.position.y = -0.55;
+              petr.root.position.set(D.x + 5, 0, D.z + 1); face(petr, D.x - 6, D.z - 3.4);
+              drawAlert(screen, "log", false); screen.visible = false;
+            } },
+          { dur: 6.5, flashback: true, sub: ["petr", "Viktor u nás dělal technika. Šikovnej, ale tvrdohlavej. Všechno zapojoval <b>sběrnicí</b>, prý je to <b>levný</b>."],
+            cam: [V3(D.x - 10, 2.4, D.z + 1), V3(D.x - 9, 2.1, D.z - 0.5), V3(D.x - 6, 1.3, D.z - 4)],
+            update(t) { vik.armR.rotation.x = -1.3 + Math.sin(t * 9) * 0.35; vik.armL.rotation.x = -1.1; } },
+          { dur: 6.5, flashback: true, sub: ["petr", "Jednou se ten koax přerušil a padlo <b>celé datacentrum</b>. U sběrnice stačí <b>jeden vadný kabel</b>…"],
+            cam: [V3(D.x + 3, 4, D.z + 9), V3(D.x + 2, 3.4, D.z + 7), V3(D.x - 3, 2, D.z - 3)],
+            update(t, dt) {
+              if (t > 1 && !sp) {
+                sp = sparks(D.x - 6, 0.3, D.z - 1); flash(); sound.bad(); audio.noiseHit && audio.ctx && audio.noiseHit(audio.ctx.currentTime, 0.4, 0.3, "lowpass", 900, audio.sfx);
+                $("world").classList.add("blackout");
+              }
+              if (sp) sp.userData.update(dt);
+              if (t > 2) { vik.body.position.y = 0; vik.armR.rotation.x = vik.armL.rotation.x = 0; face(vik, D.x + 2, D.z + 1); }
+              if (t > 2.5) walk(petr, [D.x + 5, D.z + 1], [D.x - 2.5, D.z - 1.5], ease((t - 2.5) / 2), dt);
+              if (t > 4.5) { petr.armR.rotation.x = -2 + Math.sin(t * 12) * 0.4; face(petr, vik.root.position.x, vik.root.position.z); }
+            },
+            end() { petr.armR.rotation.x = 0; } },
+          { dur: 7, flashback: true, sub: ["petr", "Vyhodili ho. Na odchodu řekl: „Ještě uvidíte, jak <b>křehká</b> ta vaše síť je.“"],
+            cam: [V3(D.x - 12, 2.6, D.z + 3), V3(D.x - 13, 3.2, D.z + 14)],
+            look: () => csLook.set(vik.root.position.x, 2.4, vik.root.position.z),
+            start() { $("world").classList.remove("blackout"); crate.visible = true; vik.armL.rotation.x = vik.armR.rotation.x = -1.2; },
+            update(t, dt) { walk(vik, [D.x - 6, D.z - 2], [D.x - 7, D.z + 15], ease(t / 6.5), dt); vik.armL.rotation.x = vik.armR.rotation.x = -1.2; } },
+          // ---- zpět v přítomnosti ----
+          { dur: 5.5, alarm: true, sub: ["petr", "Jestli je to on, shodí půl města. Jeho starý profesor z <b>univerzity</b> by mohl vědět, kde je."],
+            cam: [V3(D.x - 5, 3.2, D.z + 6.5), V3(D.x - 4.5, 3.1, D.z + 5.5), V3(D.x, 2.6, D.z - 1.5)],
+            start() { vik.root.visible = false; rack.visible = coax.visible = false; if (sp) sp.visible = false; screen.visible = true; drawAlert(screen, "alert", true); placeDuo(); face(petr, P[0], P[1]); face(player, PE[0], PE[1]); },
+            update(t, dt) { siren(t, dt, 1.2); } },
+          { dur: 5.5, sub: ["sefova", "Slyšela jsem to. S tímhle nikdo nepočítal, ber to jako <b>bonusové zakázky</b>. Zaplatím ti je navíc!"],
+            cam: [V3(P[0] + 3, 3.4, P[1] + 4), V3(P[0] + 2.5, 3.3, P[1] + 3.6), V3(P[0], 2.7, P[1])],
+            start() { face(player, P[0] + 3, P[1] + 3); },
+            update() { player.armR.rotation.x = -2.4; player.armR.rotation.z = 0.35; },
+            end() { player.armR.rotation.set(0, 0, 0); } },
+          { dur: 4, title: "⭐ BONUSOVÉ MISE ODEMČENY",
+            cam: [V3(D.x, 6, D.z + 12), V3(D.x - 30, 70, D.z + 60), V3(D.x, 5, D.z), V3(-30, 0, -20)],
+            start() { beams.forEach((b) => (b.visible = true)); sound.win(); } }
+        ]
+      };
+    },
+
+    // po 8. misi: tabule svítí, Viktor se ukáže, šéfová přijede
+    finale() {
+      const S = LOC().sta, ple = MISSIONS[7].npcChar;
+      const pleSave = { p: ple.root.position.clone(), r: ple.root.rotation.y };
+      const P = [S.x - 1.5, S.z + 1];
+      const vik = makeViktor(); vik.root.visible = false;
+      const VK = [S.x - 7, S.z + 3.5];
+      const marta = makeMarta(); marta.root.visible = false;
+      const mcar = carMesh(0x7c3aed); csProp(mcar.g); mcar.g.visible = false;
+      const roadZ = S.z + 14; // silnice u nádraží
+      return {
+        finish() {
+          boards.forEach((b) => drawBoard(b, true));
+          ple.root.position.copy(pleSave.p); ple.root.rotation.y = pleSave.r; player.root.visible = true;
+        },
+        shots: [
+          { dur: 5, sub: ["plechacek", "Svítí! Dvacet let svítily a zase <b>svítí</b>!"],
+            cam: [V3(S.x, 2.6, S.z + 12), V3(S.x, 4, S.z + 7.5), V3(S.x, 4.3, S.z - 4.3)],
+            start() { player.root.position.set(P[0], 0, P[1]); face(player, S.x, S.z - 5); ple.root.position.set(S.x + 3, 0, S.z + 0.5); face(ple, S.x, S.z - 5); },
+            update(t) { boards.forEach((b, i) => { const on = t > 1 + i * 1.2; if (on && !b.userData.on) { b.userData.on = true; drawBoard(b, true); sound.pickup(); } }); } },
+          { dur: 5.5, sub: ["viktor", "Tak ty jsi ten technik, co mi celý den kazí plán."],
+            cam: [V3(S.x + 4, 2.8, S.z + 9), V3(S.x + 3, 2.6, S.z + 8)],
+            look: () => csLook.set(vik.root.position.x, 2.6, vik.root.position.z),
+            start() { vik.root.visible = true; face(player, VK[0], VK[1]); },
+            update(t, dt) { walk(vik, [S.x - 16, S.z - 3], VK, ease(t / 4), dt); if (t > 4) face(vik, P[0], P[1]); face(player, vik.root.position.x, vik.root.position.z); } },
+          { dur: 4.5, sub: ["ty", "Viktore? Proč tohle děláš? Odpojil jsi půl města!"],
+            cam: [V3(P[0] + 2.4, 3.1, P[1] + 2.2), V3(P[0] + 2.1, 3.0, P[1] + 1.9), V3(P[0], 2.9, P[1])] },
+          { dur: 7, sub: ["viktor", "Chtěl jsem, aby viděli, že stačí <b>jeden bod selhání</b> a všechno padne. Mně nikdo nevěřil."],
+            cam: [V3(VK[0] + 3, 3.1, VK[1] + 1.4), V3(VK[0] + 2.6, 3.0, VK[1] + 1.2), V3(VK[0], 2.9, VK[1])] },
+          { dur: 7, sub: ["ty", "Proto se dnes staví <b>hvězda</b> a v páteři <b>mesh</b>, aby vždycky existovala <b>alternativní cesta</b>. Ne sběrnice."],
+            cam: [V3(P[0] + 2.4, 3.1, P[1] + 2.2), V3(P[0] + 2.2, 3.0, P[1] + 2), V3(P[0], 2.9, P[1])] },
+          { dur: 5.5, sub: ["plechacek", "Kluku, já taky dělal na poště chyby. Ale tabule jsem nikdy nevypínal."],
+            cam: [V3(S.x + 2, 3.1, S.z + 4), V3(S.x + 2.2, 3.0, S.z + 3.5), V3(S.x + 3, 2.9, S.z + 0.5)],
+            start() { face(ple, VK[0], VK[1]); } },
+          { dur: 6.5, sub: ["marta", "Viktore. Kdo umí síť takhle rozbít, umí ji i <b>opravit</b>."],
+            cam: [V3(S.x + 4, 4.5, S.z + 27), V3(S.x + 2, 4, S.z + 25), V3(S.x - 4, 1.5, S.z + 9), V3(S.x - 4, 1.5, S.z + 8)],
+            start() { mcar.g.visible = true; mcar.g.rotation.y = -Math.PI / 2; },
+            update(t, dt) {
+              const k = ease(Math.min(1, t / 3.5)); mcar.g.position.set(S.x + 40 - 42 * k, 0, roadZ);
+              if (t > 4 && !marta.root.visible) { marta.root.visible = true; sound.beep(520, 0.12, "square", 0, 0.03); }
+              if (marta.root.visible) walk(marta, [S.x - 2, roadZ - 2], [S.x - 3, S.z + 4.5], ease((t - 4) / 2.3), dt);
+              if (t > 6.3) face(marta, VK[0], VK[1]);
+            } },
+          { dur: 5.5, sub: ["marta", "Chceš u nás dělat? Pod dohledem. A hlavně <b>žádné sběrnice</b>."],
+            cam: [V3(S.x - 1, 3.1, S.z + 7.5), V3(S.x - 1.3, 3.0, S.z + 7), V3(S.x - 3, 2.9, S.z + 4.5)],
+            start() { marta.root.position.set(S.x - 3, 0, S.z + 4.5); face(marta, VK[0], VK[1]); } },
+          { dur: 5, sub: ["viktor", "…Vážně? Tak jo. Slibuju: jen hvězda a mesh."],
+            cam: [V3(VK[0] + 3, 3.1, VK[1] + 1.4), V3(VK[0] + 2.6, 3.0, VK[1] + 1.2), V3(VK[0], 2.9, VK[1])],
+            start() { face(vik, S.x - 3, S.z + 4.5); },
+            update(t) { if (t > 1.2 && vik.hood.visible) { vik.hood.visible = false; vik.laptop.visible = false; sound.ok(); } } },
+          { dur: 6.5, title: "SÍŤ MĚSTA JE ZASE V POŘÁDKU", sub: ["plechacek", "A já jdu sbírat plechovky. ♻️"],
+            cam: [V3(S.x, 4, S.z + 12), V3(S.x + 30, 60, S.z + 70), V3(S.x, 4, S.z - 4), V3(S.x, 0, S.z - 10)] }
+        ]
+      };
+    }
+  };
+
+  function flash() { const f = $("cine-flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
+
+  function playCutscene(name, done) {
+    G.mode = "cutscene"; releasePointer(); keys.clear(); touch.mx = touch.my = 0;
+    marker.visible = false; MISSIONS.forEach((M) => (M.exMark.visible = false));
+    const sc = CUTSCENES[name]();
+    Object.assign(CS, { shots: sc.shots, finish: sc.finish, i: -1, t: 0, done });
+    setOverlay("screen-cine");
+    nextShot();
+  }
+  function nextShot() {
+    const prev = CS.shots[CS.i]; if (prev && prev.end) prev.end();
+    CS.i++; CS.t = 0;
+    const s = CS.shots[CS.i];
+    if (!s) return endCutscene();
+    if (s.start) s.start();
+    const sub = $("cine-sub");
+    sub.classList.remove("show");
+    if (s.sub) {
+      const sp = SPEAKERS[s.sub[0]] || { name: s.sub[0], color: "#fff" };
+      sub.querySelector(".cs-name").textContent = sp.name; sub.querySelector(".cs-name").style.color = sp.color;
+      sub.querySelector(".cs-text").innerHTML = s.sub[1];
+      void sub.offsetWidth; sub.classList.add("show");
+    }
+    const ti = $("cine-title"); ti.classList.remove("show");
+    if (s.title) { ti.textContent = s.title; void ti.offsetWidth; ti.classList.add("show"); }
+    $("world").classList.toggle("flashback", !!s.flashback);
+    if (!s.flashback) $("world").classList.remove("blackout");
+    $("screen-cine").classList.toggle("alarm", !!s.alarm);
+    $("screen-cine").classList.toggle("flashback", !!s.flashback);
+    if (CS.i > 0 && !!s.flashback !== !!prev?.flashback) flash();
+  }
+  function updateCutscene(dt) {
+    const s = CS.shots[CS.i]; if (!s) return;
+    CS.t += dt; CS.moved.clear();
+    const k = ease(CS.t / s.dur), c = s.cam;
+    if (c) camera.position.lerpVectors(c[0], c[1] || c[0], k);
+    if (s.update) s.update(CS.t, dt, k);
+    if (s.look) s.look(); else if (c) csLook.lerpVectors(c[2] || c[1], c[3] || c[2] || c[1], k);
+    camera.lookAt(csLook);
+    for (const a of [...CS.actors, player, MISSIONS[4].npcChar, MISSIONS[7].npcChar]) if (!CS.moved.has(a)) animateChar(a, 0, dt, false);
+    if (CS.t >= s.dur) nextShot();
+  }
+  function endCutscene() {
+    if (G.mode !== "cutscene") return;
+    const s = CS.shots[CS.i]; if (s && s.end) s.end();
+    if (CS.finish) CS.finish();
+    CS.actors.forEach((a) => scene.remove(a.root)); CS.props.forEach((o) => scene.remove(o));
+    CS.actors = []; CS.props = []; CS.shots = []; CS.i = -1;
+    $("world").classList.remove("flashback", "blackout");
+    $("screen-cine").classList.remove("alarm", "flashback");
+    $("cine-sub").classList.remove("show"); $("cine-title").classList.remove("show");
+    const d = CS.done; CS.done = null; if (d) d();
+  }
+  $("screen-cine").addEventListener("click", (e) => { if (e.target.id !== "cine-skip") nextShot(); });
+  $("cine-skip").addEventListener("click", (e) => { e.stopPropagation(); endCutscene(); });
+
 
   /* ---------- konec hry ---------- */
   function rankFor(pct) {
@@ -1948,7 +2298,7 @@
   { const b = store.get(); $("best-score").textContent = b ? `🏆 Tvůj rekord: ${b.score} bodů (${b.rank})` : ""; }
 
   // test hook (jen pro automatické testy)
-  window.__game = { G, player, MISSIONS, beginRepair, startGame, talkToClient, D, traffic, peds, touch };
+  window.__game = { G, player, MISSIONS, playCutscene, CS, boards, beginRepair, startGame, talkToClient, D, traffic, peds, touch };
 
   resetGame();
   audio.applyLevel();
