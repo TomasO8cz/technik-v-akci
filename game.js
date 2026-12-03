@@ -223,9 +223,21 @@
       if (!audio.ctx) return;
       try { audio.noiseHit(audio.ctx.currentTime, 0.06, loud ? 0.22 : 0.15, "bandpass", 500 + Math.random() * 300, audio.sfx, 1.2); } catch { /* nic */ }
     },
-    horn(vol = 0.05) {
-      if (vol < 0.004) return;
-      this.beep(415, .32, "square", 0, vol); this.beep(523, .32, "square", 0, vol * 0.8);
+    // klakson: dva tóny (dvojzvuk), drží celou dobu a na konci krátce dozní
+    horn(vol = 0.05, dur = 1.5) {
+      if (vol < 0.004 || !audio.init()) return;
+      try {
+        const c = audio.ctx, t = c.currentTime, f = c.createBiquadFilter(), g = c.createGain();
+        f.type = "lowpass"; f.frequency.value = 2200;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.03);
+        g.gain.setValueAtTime(vol, t + dur - 0.1); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        f.connect(g).connect(audio.sfx);
+        [415, 523].forEach((fr, i) => {
+          const o = c.createOscillator(); o.type = i ? "square" : "sawtooth";
+          o.frequency.setValueAtTime(fr, t); o.detune.value = i ? 6 : -6;
+          o.connect(f); o.start(t); o.stop(t + dur + 0.05);
+        });
+      } catch { /* bez zvuku */ }
     },
     bird() {
       if (!audio.ctx) return;
@@ -681,10 +693,10 @@
       // zablokovaný → troubí, nakonec projede (aby se provoz nezasekl)
       if (target === 0 && c.speed < 0.3) {
         c.blocked += dt;
-        if (playerAhead && c.blocked > 1.5 && elapsed - c.honked > 2.5) {
+        if (playerAhead && c.blocked > 1.5 && elapsed - c.honked > 3.5) {
           c.honked = elapsed;
           const d = Math.hypot(G.pos.x - c.x, G.pos.z - c.z);
-          sound.horn(0.06 * Math.max(0, 1 - d / 45));
+          sound.horn(0.06 * Math.max(0, 1 - d / 45), 1.1);
         }
         if (!playerAhead && c.blocked > 5) { c.ghost = 2; c.blocked = 0; }
       } else c.blocked = 0;
@@ -1114,7 +1126,7 @@
     if (G.mode === "free") {
       if (e.code === "KeyE" && nearMarker() && !G.car) talkToClient();
       if (e.code === "KeyF") { if (G.car) exitCar(); else { const c = nearestCar(); if (c) enterCar(c); } }
-      if (e.code === "KeyH" && G.car) { sound.beep(420, .25, "square", 0, .05); sound.beep(530, .25, "square", 0, .04); }
+      if (e.code === "KeyH" && G.car && !e.repeat && elapsed - (G.hornAt || -9) > 1.6) { G.hornAt = elapsed; sound.horn(0.05, 1.5); }
       if (e.code === "KeyN") openNotes();
       if (e.code === "Space") e.preventDefault();
       if (e.code === "Escape") pause(true);
