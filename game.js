@@ -593,9 +593,41 @@
     }
   }
 
-  const player = makeChar({ shirt: 0x2563eb, pants: 0x1e293b, hat: 0xf97316, logo: true });
-  // brašna s nářadím
-  player.body.add(box(0.5, 0.6, 0.35, 0xb45309, 0.78, 1.25, 0.1));
+  /* ---------- hlavní postava: modrá batikovaná mikina, tmavé tepláky, batoh ---------- */
+  const tieDye = (() => {
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d");
+    g.fillStyle = "#1d6fb8"; g.fillRect(0, 0, 128, 128);
+    const blobs = ["#0f3f7a", "#2b8fd6", "#5fb4ea", "#13508f"];
+    for (let i = 0; i < 40; i++) {
+      g.fillStyle = blobs[i % blobs.length]; g.globalAlpha = 0.55;
+      g.beginPath(); g.ellipse(Math.random() * 128, Math.random() * 128, 6 + Math.random() * 18, 4 + Math.random() * 10, Math.random() * 3, 0, 7); g.fill();
+    }
+    // bílé „blesky“ batiky
+    g.globalAlpha = 0.9; g.strokeStyle = "#eaf6ff"; g.lineCap = "round";
+    for (let i = 0; i < 14; i++) {
+      g.lineWidth = 1 + Math.random() * 2.2; g.beginPath();
+      let x = Math.random() * 128, y = Math.random() * 128; g.moveTo(x, y);
+      for (let k = 0; k < 5; k++) { x += (Math.random() - 0.5) * 34; y += (Math.random() - 0.3) * 26; g.lineTo(x, y); }
+      g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c); t.magFilter = THREE.LinearFilter;
+    if (renderer.outputEncoding !== undefined) t.encoding = THREE.sRGBEncoding;
+    return toon(0xffffff, { map: t });
+  })();
+  const player = makeChar({ shirt: tieDye, pants: 0x2d3036, skin: 0xf0c9a8, hair: 0x4a3222 });
+  // rozcuchané hnědé vlasy (víc objemu nahoře a vepředu)
+  player.head.add(box(0.95, 0.22, 0.6, 0x4a3222, 0.04, 0.62, 0.12));
+  player.head.add(box(0.6, 0.16, 0.25, 0x4a3222, -0.12, 0.52, 0.42));
+  player.head.add(box(0.94, 0.5, 0.2, 0x4a3222, 0, 0.25, -0.42));
+  // kapuce mikiny na zádech + šňůrky
+  player.body.add(box(0.9, 0.4, 0.3, tieDye, 0, 2.6, -0.42));
+  [-0.15, 0.15].forEach((x) => player.body.add(box(0.05, 0.35, 0.04, 0xeaf6ff, x, 2.35, 0.34, false)));
+  // kapsa klokanka
+  player.body.add(box(0.7, 0.32, 0.04, tieDye, 0, 1.75, 0.34));
+  // tmavý batoh + popruhy
+  player.body.add(box(0.85, 0.95, 0.38, 0x1f2329, 0, 2.15, -0.52));
+  [-0.32, 0.32].forEach((x) => player.body.add(box(0.12, 1.1, 0.06, 0x1f2329, x, 2.1, 0.34, false)));
 
   // zákazníci (NPC) u každé mise
   MISSIONS.forEach((M) => {
