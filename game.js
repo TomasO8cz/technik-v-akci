@@ -1760,7 +1760,38 @@
   }
 
   /* ================= TLAČÍTKA ================= */
-  $("btn-start").addEventListener("click", () => { audio.init(); startGame(); });
+  $("btn-start").addEventListener("click", () => { audio.init(); goFullscreen(); startGame(); });
+
+  /* ---------- Android / mobil: celá obrazovka, na šířku, tlačítko Zpět, přepínání aplikací ---------- */
+  function goFullscreen() {
+    if (!IS_TOUCH) return;
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    try {
+      const p = req && req.call(el, { navigationUI: "hide" });
+      const lock = () => { try { screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {}); } catch (e) {} };
+      if (p && p.then) p.then(lock).catch(() => {}); else lock();
+    } catch (e) {}
+  }
+  // systémové tlačítko / gesto Zpět hru nezavře, ale pozastaví
+  try { history.pushState({ game: 1 }, ""); } catch (e) {}
+  window.addEventListener("popstate", () => {
+    if (G.mode === "free") pause(true);
+    try { history.pushState({ game: 1 }, ""); } catch (e) {}
+  });
+  // přepnutí do jiné aplikace / zhasnutí displeje: pauza + ztlumit zvuk
+  document.addEventListener("visibilitychange", () => {
+    const ctx = audio.ctx;
+    if (document.hidden) {
+      if (G.mode === "free") pause(true);
+      stopEngine();
+      if (ctx && ctx.state === "running") ctx.suspend();
+    } else if (ctx && ctx.state === "suspended") ctx.resume();
+  });
+  // instalovatelná aplikace (PWA) + offline – jen na http(s)
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
   $("btn-audio").addEventListener("click", (e) => { e.stopPropagation(); audio.cycle(); });
   $("btn-restart").addEventListener("click", () => { audio.init(); startGame(); });
   $("btn-resume").addEventListener("click", () => pause(false));
