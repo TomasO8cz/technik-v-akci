@@ -6,7 +6,7 @@
   "use strict";
 
   /* ================= NASTAVENÍ ================= */
-  const TIME_PER_Q = 30;
+  const TIME_PER_Q = 60;
   const LIVES_PER_MISSION = 3;
   const START_HELPS = 1;
   const BEST_KEY = "technik-topologie-3d-best";
@@ -59,7 +59,7 @@
       ]
     },
     {
-      name: "Velké finále", block: [90, 90], color: 0x34d399, speaker: "petr", topics: ["Mesh"],
+      name: "Páteř datacentra", block: [90, 90], color: 0x34d399, speaker: "petr", topics: ["Mesh"],
       client: "Datové centrum NetCore", issue: "„Potřebujeme redundantní síť, nic nesmí vypadnout.“", pay: 9000,
       npc: { shirt: 0x0ea5e9, hair: 0x111111 },
       steps: [
@@ -67,6 +67,41 @@
         { part: "kabel",  text: "Natáhnout záložní trasy",   say: "Táhnu druhou trasu kabelů." },
         { part: "disk",   text: "Nastavit RAID",             say: "Data zrcadlíme na dva disky." },
         { part: "ram",    text: "Rozšířit paměť serveru",    say: "Server dostane víc RAM." }
+      ]
+    },
+    {
+      name: "Šílený profesor", block: [-30, 90], color: 0xc084fc, speaker: "profesor", topics: ["Další"],
+      client: "Univerzita – katedra fyziky", issue: "„Moje laboratorní síť je hybrid, a teď se hybridně rozbila!“", pay: 6000,
+      npc: { shirt: 0x5b4636, hair: 0xeeeeee, look: "prof" },
+      steps: [
+        { part: "switch",  text: "Najít, kde se potkává hvězda a sběrnice", say: "Tady se hvězda napojuje na starou sběrnici." },
+        { part: "kabel",   text: "Vyměnit páteřní kabel hybridu",           say: "Páteřní kabel je přepálený." },
+        { part: "sitovka", text: "Spárovat bezdrátové mesh uzly",           say: "Mesh uzly se zase vidí navzájem." },
+        { part: "mb",      text: "Ověřit logický tok dat",                  say: "Data teď putují tak, jak mají." }
+      ]
+    },
+    {
+      name: "Naštvaný řidič", block: [30, -90], color: 0xf59e0b, speaker: "ridic", topics: ["Srovnání"],
+      client: "Taxi Rychlík – dispečink", issue: "„Dispečink nevidí auta a já tu troubím už hodinu!“", pay: 7000,
+      npc: { shirt: 0x93c5fd, hair: 0xb8b8b8, look: "driver" },
+      steps: [
+        { part: "zdroj",   text: "Zkontrolovat záložní zdroj",   say: "Záložní zdroj pípá, baterka je mrtvá." },
+        { part: "switch",  text: "Vyměnit přetížený switch",      say: "Starý switch už to nedával." },
+        { part: "kabel",   text: "Přepojit kabely do hvězdy",     say: "Každý počítač svůj kabel, jako v učebnici." },
+        { part: "disk",    text: "Obnovit databázi jízd",         say: "Databáze jízd je zpátky." }
+      ]
+    },
+    {
+      name: "Velké finále", block: [-90, -90], color: 0x2dd4bf, speaker: "plechacek", topics: ["Základy", "Hvězda", "Sběrnice", "Kruh", "Strom", "Mesh", "Další", "Srovnání"],
+      client: "Hlavní nádraží – tabule", issue: "„Zhasly všechny odjezdové tabule. Pan Plecháček to viděl jako první.“", pay: 12000,
+      npc: { shirt: 0x6b6b4e, hair: 0xa3a3a3, look: "collector" },
+      steps: [
+        { part: "zdroj",      text: "Nahodit napájení tabulí",       say: "Nejdřív proud, jinak se nic nerozsvítí." },
+        { part: "switch",     text: "Zkontrolovat switch v rozvaděči", say: "Rozvaděč je plný holubího peří…" },
+        { part: "kabel",      text: "Vyměnit kabel k nástupišti 3",  say: "Tenhle kabel někdo přejel vozíkem." },
+        { part: "ventilator", text: "Vyčistit ventilátor serveru",   say: "Ventilátor je ucpaný prachem." },
+        { part: "sitovka",    text: "Ověřit síťovku řídicího PC",    say: "Síťovka v řídicím PC je v pořádku." },
+        { part: "mb",         text: "Spustit tabule a test",         say: "Rozsvěcujeme tabule!" }
       ]
     }
   ];
@@ -464,7 +499,7 @@
     const mi = missionBlocks.get(`${cx},${cz}`);
     if (mi !== undefined) {
       const M = MISSIONS[mi];
-      const h = mi === 4 ? 30 : 16 + mi * 3;
+      const h = mi === 4 ? 30 : mi === MISSIONS.length - 1 ? 14 : Math.min(16 + mi * 3, 26);
       building(cx, cz - 4, 28, 26, h, M.color);
       mapRects.push({ x: cx, z: cz - 4, w: 28, d: 26, c: "#" + new THREE.Color(M.color).getHexString() });
       // vchod + cedule
@@ -629,9 +664,72 @@
   player.body.add(box(0.85, 0.95, 0.38, 0x1f2329, 0, 2.15, -0.52));
   [-0.32, 0.32].forEach((x) => player.body.add(box(0.12, 1.1, 0.06, 0x1f2329, x, 2.1, 0.34, false)));
 
+  /* ---------- vymyšlené postavy s vlastním vzhledem ---------- */
+  function plaidMat() {
+    const c = document.createElement("canvas"); c.width = c.height = 64;
+    const g = c.getContext("2d"); g.fillStyle = "#e8f0fb"; g.fillRect(0, 0, 64, 64);
+    g.globalAlpha = 0.55; g.fillStyle = "#3b6fc4";
+    for (let i = 0; i < 64; i += 16) { g.fillRect(i, 0, 6, 64); g.fillRect(0, i, 64, 6); }
+    g.globalAlpha = 0.35; g.fillStyle = "#c0392b";
+    for (let i = 8; i < 64; i += 16) { g.fillRect(i, 0, 2, 64); g.fillRect(0, i, 64, 2); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2);
+    t.magFilter = THREE.NearestFilter; t.encoding = THREE.sRGBEncoding;
+    return toon(0xffffff, { map: t });
+  }
+  function glasses(head, color) {
+    [-0.2, 0.2].forEach((x) => {
+      head.add(box(0.28, 0.05, 0.04, color, x, 0.17, 0.43, false));
+      head.add(box(0.28, 0.05, 0.04, color, x, -0.05, 0.43, false));
+      head.add(box(0.05, 0.22, 0.04, color, x - 0.13, 0.06, 0.43, false));
+      head.add(box(0.05, 0.22, 0.04, color, x + 0.13, 0.06, 0.43, false));
+    });
+    head.add(box(0.14, 0.04, 0.04, color, 0, 0.12, 0.43, false));
+  }
+  function decorateNpc(ch, look) {
+    const h = ch.head;
+    if (look === "prof") {
+      // rozčepýřené bílé vlasy do stran a nahoru, knír, kravata, tvídové sako
+      const W = 0xf3f4f6;
+      h.add(box(1.25, 0.35, 0.95, W, 0, 0.62, -0.05));
+      [-1, 1].forEach((sd) => { h.add(box(0.3, 0.55, 0.8, W, sd * 0.6, 0.25, -0.05)); h.add(box(0.22, 0.3, 0.5, W, sd * 0.75, 0.55, -0.1)); });
+      h.add(box(0.9, 0.5, 0.25, W, 0, 0.3, -0.5));
+      h.add(box(0.45, 0.1, 0.06, 0xbdbdbd, 0, -0.2, 0.43, false));
+      glasses(h, 0x2563eb);
+      ch.body.add(box(0.36, 0.55, 0.04, 0xffffff, 0, 2.45, 0.34, false));
+      ch.body.add(box(0.12, 0.5, 0.05, 0x1f2937, 0, 2.4, 0.36, false));
+    } else if (look === "driver") {
+      // brýle, šedé strniště, v ruce noviny
+      glasses(h, 0x111111);
+      h.add(box(0.7, 0.22, 0.06, 0xb8b8b8, 0, -0.3, 0.41, false));
+      h.add(box(0.4, 0.08, 0.06, 0xb8b8b8, 0, -0.16, 0.42, false));
+      const paper = box(0.08, 0.7, 0.55, 0xf5f5f4, 0.05, -0.75, 0.2);
+      paper.add(box(0.09, 0.22, 0.52, 0xdc2626, 0, 0.2, 0, false));
+      ch.armR.children[0].add(paper);
+      ch.armR.rotation.x = -0.5;
+    } else if (look === "collector") {
+      // kulich, šedé vousy, brýle, cedule a pytel s plechovkami na recyklaci
+      h.add(box(0.92, 0.32, 0.88, 0x4b5563, 0, 0.52, 0));
+      h.add(box(0.78, 0.3, 0.1, 0xa3a3a3, 0, -0.28, 0.41, false));
+      h.add(box(0.4, 0.08, 0.06, 0xa3a3a3, 0, -0.14, 0.42, false));
+      glasses(h, 0x111111);
+      const c = document.createElement("canvas"); c.width = 256; c.height = 160;
+      const g = c.getContext("2d"); g.fillStyle = "#c8a46e"; g.fillRect(0, 0, 256, 160);
+      g.fillStyle = "#2b2b2b"; g.font = "bold 30px Arial"; g.textAlign = "center";
+      g.fillText("Sbírám plechovky", 128, 58); g.fillText("a petky ♻", 128, 98); g.font = "22px Arial"; g.fillText("Ptej se na sítě!", 128, 138);
+      const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+      const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.95), new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide }));
+      sign.position.set(0, 1.9, 0.62); ch.body.add(sign);
+      const bag = box(0.8, 0.9, 0.7, 0x2563eb, -1.1, 0.45, 0.1); ch.root.add(bag);
+      for (let i = 0; i < 4; i++) bag.add(box(0.16, 0.26, 0.16, [0xd1d5db, 0xef4444, 0x22c55e, 0xfacc15][i], -0.2 + (i % 2) * 0.4, 0.5, -0.15 + (i >> 1) * 0.3, false));
+    }
+  }
+
   // zákazníci (NPC) u každé mise
   MISSIONS.forEach((M) => {
-    const npc = makeChar({ shirt: M.npc.shirt, pants: 0x374151, hair: M.npc.hair });
+    const look = M.npc.look;
+    const shirt = look === "driver" ? plaidMat() : M.npc.shirt;
+    const npc = makeChar({ shirt, pants: look === "collector" ? 0x3f3f3a : 0x374151, hair: M.npc.hair, skin: look ? 0xeec4a2 : undefined });
+    if (look) decorateNpc(npc, look);
     npc.root.position.set(M.pos.x + 3.5, 0, M.pos.z - 2);
     npc.root.rotation.y = -0.4;
     npc.root.scale.setScalar(0.95);
@@ -1626,7 +1724,7 @@
     document.querySelectorAll(".part").forEach((p) => p.classList.remove("target", "broken"));
     partEl(step.part)?.classList.add("target");
     say(step.say);
-    $("step-label").textContent = `Krok ${Q.stepIdx + 1}/4: ${step.text}`;
+    $("step-label").textContent = `Krok ${Q.stepIdx + 1}/${M.steps.length}: ${step.text}`;
     $("q-topic").textContent = Q.current.src.t || "Topologie";
     $("question").textContent = Q.current.src.q;
     const opts = $("options"); opts.innerHTML = "";
@@ -1686,7 +1784,7 @@
     if (ok) {
       G.correct++; G.streak++; G.maxStreak = Math.max(G.maxStreak, G.streak);
       const mult = G.streak >= 5 ? 2 : G.streak >= 3 ? 1.5 : 1;
-      const gained = Math.round((100 + Math.ceil(Q.timeLeft) * 5) * mult);
+      const gained = Math.round((100 + Math.ceil(Q.timeLeft * 2.5)) * mult);
       G.score += gained;
       part?.classList.add("fixed"); say(pick(PRAISE)); sound.ok();
       fb.classList.add("ok");
@@ -1850,7 +1948,7 @@
   { const b = store.get(); $("best-score").textContent = b ? `🏆 Tvůj rekord: ${b.score} bodů (${b.rank})` : ""; }
 
   // test hook (jen pro automatické testy)
-  window.__game = { G, MISSIONS, beginRepair, startGame, talkToClient, D, traffic, peds, touch };
+  window.__game = { G, player, MISSIONS, beginRepair, startGame, talkToClient, D, traffic, peds, touch };
 
   resetGame();
   audio.applyLevel();

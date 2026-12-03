@@ -10,12 +10,15 @@ const SPEAKERS = {
   kos:     { name: "Pan ředitel Kos",     icon: "👨‍🏫", color: "#22c55e" },
   vlk:     { name: "Kurátor muzea Vlk",   icon: "🧔",   color: "#eab308" },
   stastna: { name: "Ing. Šťastná",        icon: "👩‍⚕️", color: "#f87171" },
-  petr:    { name: "Admin Petr",          icon: "🧑‍💻", color: "#0ea5e9" }
+  petr:    { name: "Admin Petr",          icon: "🧑‍💻", color: "#0ea5e9" },
+  profesor:  { name: "Profesor Jiskra",     icon: "🧑‍🔬", color: "#c084fc" },
+  ridic:     { name: "Pan Rychlík (taxikář)", icon: "🚕", color: "#f59e0b" },
+  plechacek: { name: "Pan Plecháček",       icon: "♻️", color: "#2dd4bf" }
 };
 
 const STORY = {
   intro: [
-    ["sefova", "Dobré ráno! Dneska je toho hodně, máš v diáři pět zakázek po celém městě."],
+    ["sefova", "Dobré ráno! Dneska je toho hodně, máš v diáři osm zakázek po celém městě."],
     ["ty", "Dobré ráno, šéfová. O co jde?"],
     ["sefova", "Všechno se točí kolem <b>topologií sítí</b>. Topologie popisuje, <b>jak jsou zařízení (uzly) v síti propojena a jak spolu komunikují</b>."],
     ["ty", "Takže jestli jsou počítače zapojené do jednoho switche, do kruhu a tak dál?"],
@@ -147,6 +150,86 @@ const STORY = {
         "<b>Bezdrátová mesh</b>: každý uzel může být opakovačem (<b>WiFi Mesh, Zigbee</b>).",
         "Srovnání spolehlivosti: sběrnice <b>nízká</b> · kruh <b>střední</b> · hvězda a strom <b>vysoká</b> · mesh <b>maximální</b>.",
         "Logická ≠ fyzická: fyzická hvězda může logicky fungovat jako <b>kruh</b> (Token Ring přes hub)."
+      ]
+    },
+
+    /* ---------- 6: DALŠÍ TOPOLOGIE (šílený profesor) ---------- */
+    {
+      dialog: [
+        ["profesor", "Á, technik! Vstupte, ale nešlapejte na ty kabely, jsou to… <i>experimenty</i>."],
+        ["ty", "Dobrý den, pane profesore. Co se tu stalo?"],
+        ["profesor", "Moje laboratorní síť je <b>hybridní topologie</b>! To je <b>kombinace dvou nebo více základních topologií</b>."],
+        ["ty", "Takže tu máte kousek hvězdy a kousek sběrnice?"],
+        ["profesor", "Přesně! Mimochodem, i <b>stromová topologie je hybrid</b>: je to <b>kombinace hvězdy a sběrnice</b>. Hvězdy navěšené na páteř!"],
+        ["ty", "A co ty krabičky na stropě?"],
+        ["profesor", "To je <b>bezdrátová mesh</b>! Zařízení se <b>propojují bezdrátově</b> a tvoří <b>síťovou strukturu</b>."],
+        ["profesor", "A nejlepší na tom je, že <b>každý uzel může být opakovačem</b>. Přepošle signál dál, i když je hlavní router daleko."],
+        ["ty", "To znám. Doma máme <b>WiFi Mesh</b>, a chytré žárovky jedou přes <b>Zigbee</b>."],
+        ["profesor", "Výborně, mladý muži! A teď otázka za milion: <b>musí se logická topologie shodovat s fyzickou</b>?"],
+        ["ty", "<b>Nemusí.</b> Fyzická je <b>jak vedou kabely</b>, logická <b>jak data skutečně putují</b>."],
+        ["profesor", "Bravo! Třeba <b>fyzicky hvězdicová síť</b> může <b>logicky fungovat jako kruh</b>, to je <b>Token Ring přes hub</b>. Kabely do hvězdy, data dokola!"],
+        ["ty", "Tak jdu na to, než něco vybuchne."],
+        ["profesor", "Nic nevybuchne! …Asi."]
+      ],
+      notes: [
+        "<b>Hybridní topologie</b> = kombinace <b>dvou nebo více</b> základních topologií.",
+        "<b>Stromová</b> topologie je hybrid <b>hvězdy a sběrnice</b>.",
+        "<b>Bezdrátová mesh</b>: zařízení se propojují bezdrátově, <b>každý uzel může být opakovačem</b>.",
+        "Příklady bezdrátové mesh: <b>WiFi Mesh</b>, <b>Zigbee</b>.",
+        "Logická topologie se <b>nemusí shodovat</b> s fyzickou: fyzická hvězda → logicky <b>kruh</b> (Token Ring přes hub)."
+      ]
+    },
+
+    /* ---------- 7: SROVNÁNÍ (naštvaný řidič) ---------- */
+    {
+      dialog: [
+        ["ridic", "No KONEČNĚ! Troubím tu na vás hodinu! Dispečink nevidí ani jedno auto!"],
+        ["ty", "Klid, pane Rychlík, hned to bude. Jakou tu máte síť?"],
+        ["ridic", "Co já vím! Synovec to zapojil <b>sběrnicí</b>, že prý je to <b>levné</b>!"],
+        ["ty", "Levné je. Sběrnice má <b>nízkou cenu</b> a <b>nízkou náročnost správy</b>. Ale taky <b>nízkou spolehlivost</b>, a dnes se <b>skoro nepoužívá</b>."],
+        ["ridic", "Tak co mám mít? Řekněte mi to rovnou, nemám čas!"],
+        ["ty", "<b>Hvězdu.</b> Má <b>vysokou spolehlivost</b>, <b>střední cenu</b> a <b>nízkou náročnost správy</b>. Je to <b>nejrozšířenější topologie v LAN</b>."],
+        ["ridic", "A ten kruh, co má kamarád v autoservisu?"],
+        ["ty", "<b>Kruh</b> má <b>střední spolehlivost</b>, <b>střední cenu</b> i <b>střední náročnost správy</b>. Dnes je to spíš <b>okrajové</b>."],
+        ["ridic", "Hmpf. A ty velký firmy?"],
+        ["ty", "Ty mají <b>strom</b>: <b>vysoká spolehlivost</b>, ale <b>vyšší cena</b> a <b>střední náročnost správy</b>. Používá se v <b>podnikových sítích a kampusech</b>."],
+        ["ty", "A úplně nahoře je <b>mesh</b>: <b>maximální spolehlivost</b>, <b>velmi vysoká cena</b> a <b>vysoká náročnost správy</b>. To je pro <b>páteřní a kritické sítě a WAN</b>."],
+        ["ridic", "Takže sběrnice a kruh jsou staré krámy?"],
+        ["ty", "Dá se to tak říct. <b>Sběrnicová a kruhová topologie jsou dnes převážně historické.</b>"],
+        ["ridic", "Tak mi tu udělejte tu hvězdu. A rychle, zákazníci čekají!"]
+      ],
+      notes: [
+        "Sběrnice: spolehlivost <b>nízká</b>, cena <b>nízká</b>, správa <b>nízká</b>, dnes <b>téměř žádné použití</b>.",
+        "Hvězda: spolehlivost <b>vysoká</b>, cena <b>střední</b>, správa <b>nízká</b>, <b>nejrozšířenější v LAN</b>.",
+        "Kruh: spolehlivost <b>střední</b>, cena <b>střední</b>, správa <b>střední</b>, dnes <b>okrajové</b>.",
+        "Strom: spolehlivost <b>vysoká</b>, cena <b>vyšší</b>, správa <b>střední</b>, <b>podnikové sítě, campus</b>.",
+        "Mesh: spolehlivost <b>maximální</b>, cena <b>velmi vysoká</b>, správa <b>vysoká</b>, <b>páteřní, kritické, WAN</b>.",
+        "Sběrnice a kruh jsou dnes <b>převážně historické</b>."
+      ]
+    },
+
+    /* ---------- 8: VELKÉ FINÁLE – OPAKOVÁNÍ (sběrač plechovek) ---------- */
+    {
+      dialog: [
+        ["plechacek", "Dobrý den, mladej! Sbírám tu plechovky dvacet let a tabule nikdy nezhasly. Až dneska."],
+        ["ty", "Dobrý den. Vy jste to nahlásil?"],
+        ["plechacek", "Jo. A víte, co vám řeknu? Kdysi jsem dělal na poště u počítačů. Tak si to s váma zopakuju, ať to nespletete."],
+        ["plechacek", "<b>Topologie</b> určuje, <b>jak jsou zařízení v síti fyzicky nebo logicky propojena</b>. Fyzická = kabely, logická = cesta dat."],
+        ["ty", "<b>Sběrnice</b>: všichni na <b>jedné společné kabeláži</b>, data jdou <b>oběma směry</b>. Když se kabel přeruší, padá <b>celá síť</b>."],
+        ["plechacek", "<b>Kruh</b>: data jdou <b>jedním směrem</b> postupně přes všechny uzly. Vysílá jen ten, kdo má <b>token</b>, proto <b>žádné kolize</b>."],
+        ["ty", "<b>Hvězda</b>: všichni přes <b>centrální switch</b>. Vadný kabel vyřadí <b>jen jedno zařízení</b>, vadný switch celou síť."],
+        ["plechacek", "<b>Strom</b>: hvězdy pověšené na páteři, hierarchicky. Pro <b>velké podnikové sítě</b>."],
+        ["ty", "A <b>mesh</b>: každý s každým, <b>n·(n−1)/2</b> spojů, <b>maximální spolehlivost</b>, ale <b>nejdražší</b>."],
+        ["plechacek", "Dneska je <b>standardem v LAN hvězda</b>, <b>strom</b> pro firmy, <b>mesh</b> pro kritickou infrastrukturu. <b>Sběrnice a kruh</b> jsou <b>historie</b>, jako já."],
+        ["ty", "Vy ještě nejste historie, pane Plecháček. Díky za opakování!"],
+        ["plechacek", "Tak běžte. A kdybyste našel nějakou plechovku, víte, kde mě najdete. ♻️"]
+      ],
+      notes: [
+        "<b>Shrnutí</b>: topologie určuje, jak jsou zařízení <b>fyzicky nebo logicky</b> propojena.",
+        "<b>Hvězda</b> = dnešní <b>standard LAN</b> (spolehlivá, snadná správa).",
+        "<b>Strom</b> = rozsáhlé <b>podnikové sítě</b>; <b>mesh</b> = <b>kritická infrastruktura a páteř</b>.",
+        "<b>Sběrnice a kruh</b> jsou dnes převážně <b>historické</b>.",
+        "Finále: otázky ze <b>všech</b> témat, a je jich <b>šest</b>!"
       ]
     }
   ]
