@@ -49,6 +49,7 @@
     <div class="hud-row" title="Manuály – nápověda při opravě">📘 <span id="hud-helps">2</span></div>
     <div class="hud-row" title="Body">⭐ <span id="hud-score">0</span></div>
     <button class="audio-btn" id="btn-audio" title="Zvuk (M)">🔊</button>
+    <button class="audio-btn" id="btn-radio" title="Rádio – další písnička (R)" hidden>📻</button>
   </div>
   <div class="objective" id="objective"></div>
   <div class="distance" id="distance"></div>
@@ -86,6 +87,7 @@
       <div><kbd>1</kbd>–<kbd>4</kbd><span>odpověď při opravě</span></div>
       <div><kbd>N</kbd><span>zápisník s poznámkami</span></div>
       <div><kbd>M</kbd><span>zvuk: vše / bez hudby / ticho</span></div>
+      <div><kbd>R</kbd><span>rádio: další písnička</span></div>
     </div>
     <ul class="rules">
       <li>💬 Poslouchej rozhovory: zazní v nich všechno, na co se tě pak zeptají.</li>
@@ -153,6 +155,11 @@
     <h2>Pauza</h2>
     <p>Klikni pro návrat do hry.</p>
     <button class="btn btn-primary" id="btn-resume">Pokračovat ▶</button>
+    <div class="radio-box">
+      <p class="radio-now" id="radio-now">📻 původní hudba hry</p>
+      <button class="btn" id="btn-radio-next">⏭ Další písnička (R)</button>
+      <label class="btn" id="btn-radio-load">🎵 Přidat vlastní MP3<input type="file" id="radio-file" accept="audio/*,.mp3" multiple hidden></label>
+    </div>
   </div>
 </section>
 
@@ -283,6 +290,7 @@
 <script src="questions.js"></script>
 <script src="story.js"></script>
 <script src="voices.js"></script>
+<script src="music.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

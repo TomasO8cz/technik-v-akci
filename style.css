@@ -422,3 +422,8 @@ html, body { -webkit-tap-highlight-color: transparent; overscroll-behavior: none
 .cine-foot { position: absolute; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(3vh - 4px); z-index: 5; display: flex; gap: 12px; align-items: center;
   color: rgba(255,255,255,.6); font-size: 12px; }
 @media (max-height: 560px) { .cine-layer .cine-bar { height: 8vh; } .cine-sub { bottom: calc(8vh + 6px); } .cs-text { font-size: 15px; padding: 6px 10px; } .cs-name { font-size: 12px; } }
+
+/* rádio v pauze */
+.radio-box { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.15); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.radio-now { width: 100%; margin: 0 0 4px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#btn-radio-load { cursor: pointer; }

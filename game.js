@@ -134,6 +134,68 @@
    * Vše generované přes Web Audio API (žádné zvukové soubory):
    * hudba, ruch města, ptáci, kroky, motory, klaksony a efekty.
    */
+  /* ---------- RÁDIO: vlastní MP3 (music.js nebo soubory načtené v pauze) ---------- */
+  const radio = {
+    tracks: (typeof MUSIC !== "undefined" ? MUSIC : []).map((t) => ({ ...t })),
+    i: 0, el: null, gain: null, errors: 0,
+    get on() { return this.tracks.length > 0; },
+    src(t) {
+      const d = !t.url && typeof MUSIC_DATA !== "undefined" && MUSIC_DATA[t.file];
+      if (d) { // verze v jednom HTML souboru: base64 → Blob (úspornější než obří data: URL)
+        const bin = atob(d.slice(d.indexOf(",") + 1)), u = new Uint8Array(bin.length);
+        for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
+        t.url = URL.createObjectURL(new Blob([u], { type: "audio/mpeg" }));
+      }
+      return t.url || t.file;
+    },
+    ensure() {
+      if (this.el) return true;
+      if (!this.on || !audio.ctx) return false;
+      const el = this.el = new Audio(); el.preload = "auto";
+      el.addEventListener("ended", () => this.next(false));
+      el.addEventListener("playing", () => { this.errors = 0; });
+      el.addEventListener("error", () => { if (++this.errors < this.tracks.length) this.next(false); });
+      try {
+        this.gain = audio.ctx.createGain(); this.gain.gain.value = 0;
+        audio.ctx.createMediaElementSource(el).connect(this.gain).connect(audio.master);
+      } catch { this.gain = null; }
+      el.src = this.src(this.tracks[this.i]);
+      return true;
+    },
+    title() { return this.on ? this.tracks[this.i].title : "původní hudba hry"; },
+    showNow() { const n = document.getElementById("radio-now"); if (n) n.textContent = "📻 " + this.title(); },
+    play(i, show = true) {
+      if (!this.on) return;
+      this.i = (i + this.tracks.length) % this.tracks.length;
+      if (this.el) { this.el.src = this.src(this.tracks[this.i]); this.kick(); }
+      this.showNow(); if (show) toast("📻 " + this.title());
+    },
+    next(show = true) { this.play(this.i + 1, show); },
+    add(files) {
+      const start = this.tracks.length;
+      for (const f of files) this.tracks.push({ title: f.name.replace(/\.[^.]+$/, ""), url: URL.createObjectURL(f) });
+      if (this.tracks.length === start) return;
+      audio.init(); audio.applyLevel(); this.ensure(); this.play(start);
+      const b = document.getElementById("btn-radio"); if (b) b.hidden = false;
+    },
+    wanted() { return this.on && audio.level === 0 && G.mode !== "pause" && G.mode !== "title"; },
+    kick() { if (this.ensure() && this.wanted() && this.el.paused) this.el.play().catch(() => {}); },
+    update() {
+      if (!this.ensure()) return;
+      const want = this.wanted();
+      if (want && this.el.paused) this.kick();
+      else if (!want && !this.el.paused) this.el.pause();
+      const voice = VO.cur || VO.el;
+      const vol = !want ? 0 : voice || G.mode === "cutscene" ? 0.12 : G.mode === "dialog" ? 0.22
+        : G.mode === "repair" || G.mode === "notes" || G.mode === "result" ? 0.3 : 0.65;
+      if (this.gain) this.gain.gain.setTargetAtTime(vol, audio.ctx.currentTime, 0.3);
+      else this.el.volume = vol;
+    },
+  };
+  // mobilní prohlížeče pustí přehrávání jen po dotyku / kliknutí
+  ["pointerdown", "keydown", "touchend"].forEach((ev) => window.addEventListener(ev, () => radio.kick(), true));
+  const MUSIC_VOL = () => (radio.on ? 0 : 0.3); // s rádiem se původní hudba vypne
+
   const AUDIO_KEY = "technik-topologie-audio";
   const audio = {
     ctx: null, master: null, sfx: null, music: null, amb: null, noise: null,
@@ -171,7 +233,7 @@
       if (this.ctx) {
         const t = this.ctx.currentTime;
         this.master.gain.setTargetAtTime(this.level === 2 ? 0 : 0.9, t, 0.05);
-        this.music.gain.setTargetAtTime(this.level === 0 ? 0.3 : 0, t, 0.1);
+        this.music.gain.setTargetAtTime(this.level === 0 ? MUSIC_VOL() : 0, t, 0.1);
       }
       const b = document.getElementById("btn-audio");
       if (b) { b.textContent = ["🔊", "🎵✕", "🔇"][this.level]; b.title = ["Zvuk: vše zapnuto (M)", "Zvuk: bez hudby (M)", "Zvuk: vypnuto (M)"][this.level]; }
@@ -1079,6 +1141,7 @@
   window.addEventListener("keydown", (e) => {
     keys.add(e.code);
     if (e.code === "KeyM" && !e.repeat) { audio.cycle(); return; }
+    if (e.code === "KeyR" && !e.repeat && radio.on && G.mode !== "repair") { radio.next(); return; }
     onKey(e);
   });
   window.addEventListener("keyup", (e) => keys.delete(e.code));
@@ -1244,7 +1307,7 @@
   }
 
   function pause(on) {
-    if (on) { G.mode = "pause"; setOverlay("screen-pause"); keys.clear(); touch.mx = touch.my = 0; }
+    if (on) { G.mode = "pause"; setOverlay("screen-pause"); radio.showNow(); keys.clear(); touch.mx = touch.my = 0; }
     else { G.mode = "free"; setOverlay(null); lockPointer(); }
   }
 
@@ -1601,6 +1664,7 @@
       audio.setAmbient(G.mode === "free" || G.mode === "dialog" ? 0.9 : G.mode === "title" ? 0.5 : 0.15);
       audio.musicMode = G.mode === "repair" || G.mode === "dialog" || G.mode === "notes" || G.mode === "cutscene" ? "calm" : G.mode === "pause" ? "off" : "full";
       if (G.mode === "free" && Math.random() < dt / 5) sound.bird();
+      radio.update();
     }
 
     // animace prostředí
@@ -2188,7 +2252,7 @@
   }
   function duck(on) {
     if (!audio.ctx) return;
-    audio.music.gain.setTargetAtTime(audio.level === 0 ? (on ? 0.08 : 0.3) : 0, audio.ctx.currentTime, 0.15);
+    audio.music.gain.setTargetAtTime(audio.level === 0 ? (on ? MUSIC_VOL() * 0.27 : MUSIC_VOL()) : 0, audio.ctx.currentTime, 0.15);
   }
   function playVoice(key) {
     stopVoice();
@@ -2339,6 +2403,10 @@
   $("btn-audio").addEventListener("click", (e) => { e.stopPropagation(); audio.cycle(); });
   $("btn-restart").addEventListener("click", () => { audio.init(); startGame(); });
   $("btn-resume").addEventListener("click", () => pause(false));
+  $("btn-radio-next").addEventListener("click", (e) => { e.stopPropagation(); radio.next(); });
+  $("radio-file").addEventListener("change", (e) => { radio.add(e.target.files); e.target.value = ""; });
+  $("btn-radio").hidden = !radio.on;
+  $("btn-radio").addEventListener("click", (e) => { e.stopPropagation(); radio.next(); });
   $("screen-pause").addEventListener("click", (e) => { if (e.target.id === "screen-pause") pause(false); });
   $("btn-next").addEventListener("click", proceed);
   $("screen-dialog").addEventListener("click", (e) => { if (e.target.id !== "dlg-skip") dialogNext(); });
@@ -2350,7 +2418,7 @@
   { const b = store.get(); $("best-score").textContent = b ? `🏆 Tvůj rekord: ${b.score} bodů (${b.rank})` : ""; }
 
   // test hook (jen pro automatické testy)
-  window.__game = { G, player, MISSIONS, playCutscene, CS, boards, beginRepair, startGame, talkToClient, D, traffic, peds, touch };
+  window.__game = { radio, G, player, MISSIONS, playCutscene, CS, boards, beginRepair, startGame, talkToClient, D, traffic, peds, touch };
 
   resetGame();
   audio.applyLevel();

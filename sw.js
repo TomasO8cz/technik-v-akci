@@ -1,6 +1,6 @@
 // Offline cache pro Technik v akci. Při změně souborů zvyš verzi.
-const CACHE = "technik-v8";
-const FILES = ["./", "index.html", "style.css", "lib/three.min.js", "questions.js", "story.js", "game.js",
+const CACHE = "technik-v9";
+const FILES = ["./", "index.html", "style.css", "lib/three.min.js", "questions.js", "story.js", "game.js", "voices.js", "music.js",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
