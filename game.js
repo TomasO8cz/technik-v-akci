@@ -2161,13 +2161,55 @@
     }
   };
 
+  /* ---------- dabing: předgenerované repliky (voice/*.mp3, délky ve voices.js) ---------- */
+  const VO = { cache: new Map(), cur: null, el: null };
+  const hasVoice = (key) => typeof VOICES !== "undefined" && VOICES[key] != null;
+  const voiceSrc = (key) => (typeof VOICE_DATA !== "undefined" && VOICE_DATA[key]) || `voice/${key}.mp3`;
+  function loadVoice(key) {
+    if (!hasVoice(key) || !audio.init()) return null;
+    if (!VO.cache.has(key)) {
+      VO.cache.set(key, fetch(voiceSrc(key)).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+        .then((b) => new Promise((ok, no) => audio.ctx.decodeAudioData(b, ok, no))).catch(() => null));
+    }
+    return VO.cache.get(key);
+  }
+  function stopVoice() {
+    if (VO.cur) { try { VO.cur.stop(); } catch { /* už dohrálo */ } VO.cur = null; }
+    if (VO.el) { VO.el.pause(); VO.el = null; }
+    duck(false);
+  }
+  function duck(on) {
+    if (!audio.ctx) return;
+    audio.music.gain.setTargetAtTime(audio.level === 0 ? (on ? 0.08 : 0.3) : 0, audio.ctx.currentTime, 0.15);
+  }
+  function playVoice(key) {
+    stopVoice();
+    const p = loadVoice(key); if (!p) return;
+    const shot = CS.i;
+    p.then((buf) => {
+      if (CS.i !== shot || G.mode !== "cutscene") return;
+      if (buf) {
+        const src = audio.ctx.createBufferSource(), g = audio.ctx.createGain(); g.gain.value = 1.15;
+        src.buffer = buf; src.connect(g).connect(audio.sfx); src.start(); VO.cur = src;
+        src.onended = () => { if (VO.cur === src) { VO.cur = null; duck(false); } };
+      } else {
+        // záloha (např. stránka otevřená přímo ze souboru): obyčejný <audio>
+        if (audio.level === 2) return;
+        VO.el = new Audio(voiceSrc(key)); VO.el.play().catch(() => {});
+      }
+      duck(true);
+    });
+  }
+
   function flash() { const f = $("cine-flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
 
   function playCutscene(name, done) {
     G.mode = "cutscene"; releasePointer(); keys.clear(); touch.mx = touch.my = 0;
     marker.visible = false; MISSIONS.forEach((M) => (M.exMark.visible = false));
     const sc = CUTSCENES[name]();
-    Object.assign(CS, { shots: sc.shots, finish: sc.finish, i: -1, t: 0, done });
+    Object.assign(CS, { shots: sc.shots, finish: sc.finish, i: -1, t: 0, done, name });
+    // délka záběru se natáhne podle repliky, ať postava stihne domluvit; repliky se načtou dopředu
+    sc.shots.forEach((s, i) => { const k = `${name}-${i}`; s.voice = hasVoice(k) ? k : null; if (s.voice) { s.dur = Math.max(s.dur, VOICES[k] + 0.7); loadVoice(k); } });
     setOverlay("screen-cine");
     nextShot();
   }
@@ -2177,6 +2219,7 @@
     const s = CS.shots[CS.i];
     if (!s) return endCutscene();
     if (s.start) s.start();
+    if (s.voice) playVoice(s.voice); else stopVoice();
     const sub = $("cine-sub");
     sub.classList.remove("show");
     if (s.sub) {
@@ -2206,6 +2249,7 @@
   }
   function endCutscene() {
     if (G.mode !== "cutscene") return;
+    stopVoice();
     const s = CS.shots[CS.i]; if (s && s.end) s.end();
     if (CS.finish) CS.finish();
     CS.actors.forEach((a) => scene.remove(a.root)); CS.props.forEach((o) => scene.remove(o));

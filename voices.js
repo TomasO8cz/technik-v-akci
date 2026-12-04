@@ -1,0 +1,2 @@
+/* Dabing cut scén – vygenerováno z titulků (Piper TTS, hlas cs_CZ „jirka“, licence CC0). Klíč = scéna-záběr, hodnota = délka v s. */
+const VOICES = {"alarm-1": 4.68, "alarm-2": 6.26, "alarm-3": 3.19, "alarm-4": 4.08, "alarm-5": 7.08, "alarm-6": 2.06, "alarm-8": 10.97, "alarm-9": 9.46, "alarm-10": 7.73, "alarm-11": 9.53, "alarm-12": 10.54, "finale-0": 4.58, "finale-1": 4.44, "finale-2": 6.53, "finale-3": 8.28, "finale-4": 9.55, "finale-5": 6.41, "finale-6": 6.22, "finale-7": 7.15, "finale-8": 5.52, "finale-9": 2.35};
