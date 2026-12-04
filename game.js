@@ -1154,19 +1154,21 @@
       setOverlay(null);
       lockPointer();
       startMission();
-    });
+    }, voiceKeys("intro", STORY.intro));
   }
+  const voiceKeys = (base, lines) => lines.map((_, i) => `${base}-${i}`);
 
   /* =====================================================================
    *  DIALOGY (příběh)
    * ===================================================================== */
   const D = { lines: [], idx: 0, done: null, npc: null };
 
-  function playDialog(lines, npcChar, done) {
+  function playDialog(lines, npcChar, done, voiceKeys = []) {
     G.mode = "dialog";
     MISSIONS.forEach((M) => (M.exMark.visible = false));
     releasePointer(); keys.clear(); G.vel.set(0, 0, 0);
-    Object.assign(D, { lines, idx: 0, done, npc: npcChar });
+    Object.assign(D, { lines, idx: 0, done, npc: npcChar, voices: voiceKeys });
+    voiceKeys.slice(0, 3).forEach((k) => k && loadVoice(k));
     setOverlay("screen-dialog");
     showLine();
   }
@@ -1181,7 +1183,10 @@
     $("dlg-progress").textContent = `${D.idx + 1}/${D.lines.length}`;
     box.classList.remove("anim"); void box.offsetWidth; box.classList.add("anim");
     D.speaker = who;
-    sound.beep(who === "ty" ? 520 : 400, .05, "triangle", 0, .03);
+    // dabing repliky (a načtení té další dopředu); bez dabingu jen krátké pípnutí
+    const vk = D.voices && D.voices[D.idx];
+    if (vk && hasVoice(vk)) playVoice(vk); else { stopVoice(); sound.beep(who === "ty" ? 520 : 400, .05, "triangle", 0, .03); }
+    const nk = D.voices && D.voices[D.idx + 1]; if (nk) loadVoice(nk);
   }
   function dialogNext() {
     if (D.idx < D.lines.length - 1) { D.idx++; showLine(); }
@@ -1189,6 +1194,7 @@
   }
   function dialogPrev() { if (D.idx > 0) { D.idx--; showLine(); } }
   function endDialog() {
+    stopVoice();
     MISSIONS.forEach((M, i) => (M.exMark.visible = !M.done && (G.bonus || i < MAIN_MISSIONS)));
     const cb = D.done; D.done = null; D.npc = null;
     cb && cb();
@@ -1221,7 +1227,7 @@
     playDialog(STORY.missions[G.missionIdx].dialog, M.npcChar, () => {
       if (!G.notes.includes(G.missionIdx)) { G.notes.push(G.missionIdx); toast("📒 Poznámky uloženy do zápisníku (N)"); }
       beginRepair();
-    });
+    }, voiceKeys(`m${G.missionIdx}`, STORY.missions[G.missionIdx].dialog));
   }
 
   function startMission() {
@@ -1884,7 +1890,8 @@
     showResult(true, `${M.client} tě vyhodil(a) z kanceláře.<br>Nevadí – nastuduj vysvětlení a zkus to znovu.`,
       "Zkusit znovu ↻", () => playDialog(
         [["ty", "Tak znovu. Nejdřív si to ještě jednou zopakujeme…"], ...STORY.missions[G.missionIdx].dialog],
-        MISSIONS[G.missionIdx].npcChar, beginRepair));
+        MISSIONS[G.missionIdx].npcChar, beginRepair,
+        ["retry-0", ...voiceKeys(`m${G.missionIdx}`, STORY.missions[G.missionIdx].dialog)]));
   }
 
   /* =====================================================================
@@ -2162,7 +2169,7 @@
   };
 
   /* ---------- dabing: předgenerované repliky (voice/*.mp3, délky ve voices.js) ---------- */
-  const VO = { cache: new Map(), cur: null, el: null };
+  const VO = { cache: new Map(), cur: null, el: null, tok: 0 };
   const hasVoice = (key) => typeof VOICES !== "undefined" && VOICES[key] != null;
   const voiceSrc = (key) => (typeof VOICE_DATA !== "undefined" && VOICE_DATA[key]) || `voice/${key}.mp3`;
   function loadVoice(key) {
@@ -2174,6 +2181,7 @@
     return VO.cache.get(key);
   }
   function stopVoice() {
+    VO.tok++;
     if (VO.cur) { try { VO.cur.stop(); } catch { /* už dohrálo */ } VO.cur = null; }
     if (VO.el) { VO.el.pause(); VO.el = null; }
     duck(false);
@@ -2185,9 +2193,9 @@
   function playVoice(key) {
     stopVoice();
     const p = loadVoice(key); if (!p) return;
-    const shot = CS.i;
+    const tok = ++VO.tok, mode = G.mode;
     p.then((buf) => {
-      if (CS.i !== shot || G.mode !== "cutscene") return;
+      if (tok !== VO.tok || G.mode !== mode) return;
       if (buf) {
         const src = audio.ctx.createBufferSource(), g = audio.ctx.createGain(); g.gain.value = 1.15;
         src.buffer = buf; src.connect(g).connect(audio.sfx); src.start(); VO.cur = src;
