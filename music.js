@@ -1,2 +1,2 @@
-/* Hudba do rádia ve hře. Prázdný seznam = hraje původní hudba hry; vlastní MP3 jde přidat v pauze. */
+/* Hudba do rádia ve hře. Vlastní MP3 jde přidat v pauze (pamatují se v prohlížeči). */
 const MUSIC = [];
