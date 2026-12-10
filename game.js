@@ -2379,6 +2379,11 @@
   $("radio-file").addEventListener("change", (e) => { radio.add(e.target.files); e.target.value = ""; });
   $("btn-radio").hidden = !radio.on;
   radio.restore(); radio.showNow();
+  // edice hry (např. School Edition) – nastavuje music.js
+  if (typeof EDITION !== "undefined" && EDITION) {
+    const bd = document.querySelector("#screen-title .badge"); if (bd) bd.textContent += " · " + EDITION.toUpperCase();
+    document.title += " – " + EDITION;
+  }
   $("btn-radio").addEventListener("click", (e) => { e.stopPropagation(); radio.next(); });
   $("screen-pause").addEventListener("click", (e) => { if (e.target.id === "screen-pause") pause(false); });
   $("btn-next").addEventListener("click", proceed);
