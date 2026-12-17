@@ -1,0 +1,2 @@
+{ "appId": "cz.technikvakci.v2", "appName": "Technik v akci", "webDir": "www",
+  "android": { "backgroundColor": "#0f1420", "allowMixedContent": false } }

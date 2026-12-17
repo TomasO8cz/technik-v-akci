@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Technik v akci">
+  <meta name="theme-color" content="#0f1420">
+  <title>Technik v akci</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-512.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world"></canvas>
+
+<!-- ============ HUD ============ -->
+<div id="hud" hidden>
+  <!-- dotykové ovládání (jen iPhone / iPad / tablet) -->
+  <div id="touch-ui" class="touch-only">
+    <div class="look-zone" id="look-zone"></div>
+    <div class="joy-zone" id="joy-zone">
+      <div class="joy-base" id="joy-base"><div class="joy-knob" id="joy-knob"></div></div>
+    </div>
+    <div class="tbtns">
+      <button class="tbtn tbtn-action" id="tb-action" hidden></button>
+      <button class="tbtn" id="tb-horn" hidden>📯<small>Klakson</small></button>
+      <button class="tbtn" id="tb-jump">⤒<small>Skok</small></button>
+    </div>
+    <div class="ttop">
+      <button class="tbtn-sm" id="tb-notes" aria-label="Zápisník">📒</button>
+      <button class="tbtn-sm" id="tb-pause" aria-label="Pauza">⏸</button>
+    </div>
+  </div>
+  <canvas id="minimap" width="200" height="200"></canvas>
+  <div class="hud-right">
+    <div class="money" id="hud-money">0 Kč</div>
+    <div class="hud-row"><span id="hud-mission">Mise 1/5</span></div>
+    <div class="hud-row" title="Manuály – nápověda při opravě">📘 <span id="hud-helps">2</span></div>
+    <div class="hud-row" title="Body">⭐ <span id="hud-score">0</span></div>
+    <button class="audio-btn" id="btn-audio" title="Zvuk (M)">🔊</button>
+  </div>
+  <div class="objective" id="objective"></div>
+  <div class="distance" id="distance"></div>
+  <div class="street" id="street"></div>
+  <div class="prompt" id="prompt" hidden></div>
+  <div class="speedo" id="speedo" hidden><span id="speedo-val">0</span><small>km/h</small></div>
+  <div class="toast" id="toast"></div>
+  <div class="mission-card" id="mission-card" hidden>
+    <div class="mc-small" id="mc-small">MISE 1</div>
+    <div class="mc-big" id="mc-big">Název</div>
+  </div>
+  <div class="controls-hint">WASD pohyb · Myš rozhled · Shift sprint · Mezerník skok · F auto · E akce · N zápisník · M zvuk · Esc pauza</div>
+</div>
+
+<!-- ============ ÚVOD ============ -->
+<section class="overlay" id="screen-title">
+  <div class="card title-card">
+    <div class="badge">EDU HRA · SÍŤOVÉ TOPOLOGIE · V2 BRNO-SLATINA</div>
+    <h1>Technik v akci</h1>
+    <p class="subtitle">Slatina potřebuje opravit sítě. A ty jsi jediný technik ve službě.</p>
+    <p class="rotate-hint touch-only">📱 Otoč zařízení na šířku, hraje se lépe.</p>
+    <div class="controls touch-only">
+      <div><span class="ti">🕹️</span><span>levý palec: chůze / řízení (na doraz = sprint)</span></div>
+      <div><span class="ti">👆</span><span>tah prstem vpravo: rozhled</span></div>
+      <div><span class="ti">⤒</span><span>skok, v autě brzda</span></div>
+      <div><span class="ti">💬</span><span>mluvit / nastoupit / vystoupit</span></div>
+      <div><span class="ti">📒</span><span>zápisník · ⏸ pauza · 🔊 zvuk</span></div>
+    </div>
+    <div class="controls desk-only">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>chůze</span></div>
+      <div><kbd>🖱️</kbd><span>rozhled (klikni do hry)</span></div>
+      <div><kbd>Shift</kbd><span>sprint</span></div>
+      <div><kbd>Mezerník</kbd><span>skok</span></div>
+      <div><kbd>E</kbd><span>promluvit / zahájit opravu</span></div>
+      <div><kbd>F</kbd><span>nastoupit / vystoupit z auta</span></div>
+      <div><kbd>1</kbd>–<kbd>4</kbd><span>odpověď při opravě</span></div>
+      <div><kbd>N</kbd><span>zápisník s poznámkami</span></div>
+      <div><kbd>M</kbd><span>zvuk: vše / bez hudby / ticho</span></div>
+      <div><kbd>R</kbd><span>rádio: další písnička</span></div>
+    </div>
+    <ul class="rules">
+      <li>💬 Poslouchej rozhovory: zazní v nich všechno, na co se tě pak zeptají.</li>
+      <li>🎯 Dojdi ke <strong>žluté značce</strong> (ukazuje ji minimapa i světelný sloup).</li>
+      <li>🔧 Oprava = 4 kroky, u každého otázka o <strong>síťových topologiích</strong> (60 s).</li>
+      <li>❤️ 3 chyby a zákazník tě vyhodí: misi musíš opakovat.</li>
+      <li>🚗 Auta u silnic můžeš řídit: <kbd>F</kbd> nastoupit, <kbd>W</kbd>/<kbd>S</kbd> plyn a couvání, <kbd>A</kbd>/<kbd>D</kbd> zatáčení, mezerník brzda, <kbd>H</kbd> klakson.</li>
+      <li>🚶 Chodci po městě ti řeknou zajímavosti o topologiích, stačí k nim přijít. Pozor na auta v provozu!</li>
+      <li>📘 Sbírej po městě <strong>manuály</strong>. Při opravě odstraní 2 špatné odpovědi.</li>
+    </ul>
+    <button class="btn btn-primary" id="btn-start" disabled>Načítám Slatinu…</button>
+    <p class="best" id="load-status">Načítám mapu a modely…</p>
+    <p class="best" id="best-score"></p>
+    <p class="note desk-only">Ovládání: klávesnice a myš. Na iPhonu a iPadu se zapne dotykové ovládání.</p>
+    <p class="note">Mapa: © přispěvatelé <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) · modely: Blender · dabing: ElevenLabs</p>
+    <p class="note touch-only">Tip: vypni tichý režim (přepínač na boku iPhonu), jinak neuslyšíš zvuk.</p>
+  </div>
+</section>
+
+<!-- ============ DIALOG ============ -->
+<section class="dialog-layer" id="screen-dialog" hidden>
+  <div class="cine-bar top"></div>
+  <div class="cine-bar bottom"></div>
+  <div class="dlg-box" id="dlg-box">
+    <div class="dlg-portrait" id="dlg-portrait">🧑‍🔧</div>
+    <div class="dlg-body">
+      <div class="dlg-name" id="dlg-name">Jméno</div>
+      <div class="dlg-text" id="dlg-text"></div>
+      <div class="dlg-foot">
+        <span id="dlg-progress">1/9</span>
+        <span class="desk-only"><kbd>Mezerník</kbd> / klik = dál · <kbd>Backspace</kbd> = zpět</span>
+        <span class="touch-only">Ťukni pro pokračování</span>
+        <button class="btn btn-ghost btn-sm" id="dlg-skip">Přeskočit ⏭</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUT SCÉNA (3D video) ============ -->
+<section class="cine-layer" id="screen-cine" hidden>
+  <video class="cine-video" id="cine-video" playsinline preload="none" hidden></video>
+  <div class="cine-tint"></div>
+  <div class="cine-vignette"></div>
+  <div class="cine-flash" id="cine-flash"></div>
+  <div class="cine-bar top"></div>
+  <div class="cine-bar bottom"></div>
+  <div class="cine-title" id="cine-title"></div>
+  <div class="cine-sub" id="cine-sub"><div class="cs-name"></div><div class="cs-text"></div></div>
+  <div class="cine-foot">
+    <span class="desk-only"><kbd>Mezerník</kbd> = další záběr</span>
+    <span class="touch-only">Ťukni = další záběr</span>
+    <button class="btn btn-ghost btn-sm" id="cine-skip">Přeskočit ⏭</button>
+  </div>
+</section>
+
+<!-- ============ ZÁPISNÍK ============ -->
+<section class="overlay" id="screen-notes" hidden>
+  <div class="card notes-card">
+    <h2>📒 Zápisník technika</h2>
+    <div id="notes-list"></div>
+    <button class="btn btn-primary" id="btn-notes-close">Zavřít (N) ▶</button>
+  </div>
+</section>
+
+<!-- ============ PAUZA ============ -->
+<section class="overlay" id="screen-pause" hidden>
+  <div class="card">
+    <h2>Pauza</h2>
+    <p>Klikni pro návrat do hry.</p>
+    <button class="btn btn-primary" id="btn-resume">Pokračovat ▶</button>
+    <div class="radio-box">
+      <p class="radio-now" id="radio-now">📻 The Nightlife Radio Mix</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPRAVA (kvíz) ============ -->
+<section class="overlay repair" id="screen-repair" hidden>
+  <div class="repair-wrap">
+    <div class="repair-top">
+      <aside class="ticket">
+        <div class="ticket-head">
+          <span id="ticket-no">Mise #1</span>
+          <span id="ticket-pay">💰 0 Kč</span>
+        </div>
+        <h2 id="ticket-client">Klient</h2>
+        <p class="ticket-issue" id="ticket-issue"></p>
+        <ol class="steps" id="ticket-steps"></ol>
+        <div class="lives-row">Spokojenost: <span id="lives" class="lives"></span></div>
+      </aside>
+
+      <div class="workbench">
+        <div class="bubble" id="bubble">Tak se na to podíváme…</div>
+        <svg viewBox="0 0 400 260" class="pc-svg" id="pc" role="img" aria-label="Rozebraný počítač a switch">
+          <rect x="20" y="10" width="200" height="240" rx="10" class="case"/>
+          <rect x="30" y="20" width="180" height="220" rx="6" class="case-inner"/>
+          <g class="part" data-part="zdroj">
+            <rect x="40" y="28" width="90" height="44" rx="4"/>
+            <circle cx="85" cy="50" r="15" class="hole"/>
+            <path d="M75 50h20M85 40v20" class="detail"/>
+            <text x="140" y="54" class="lbl">ZDROJ</text>
+          </g>
+          <g class="part" data-part="mb">
+            <rect x="40" y="82" width="160" height="150" rx="4"/>
+            <path d="M50 95h40M50 103h30M150 215h40M150 222h25" class="detail"/>
+            <text x="48" y="225" class="lbl">DESKA</text>
+          </g>
+          <g class="part" data-part="ventilator">
+            <rect x="105" y="92" width="52" height="52" rx="4"/>
+            <g class="fan">
+              <circle cx="131" cy="118" r="20" class="hole"/>
+              <path d="M131 118 L131 100 M131 118 L147 127 M131 118 L115 127" class="blade"/>
+            </g>
+          </g>
+          <g class="part" data-part="ram">
+            <rect x="166" y="92" width="8" height="70" rx="2"/>
+            <rect x="180" y="92" width="8" height="70" rx="2"/>
+            <text x="160" y="176" class="lbl">RAM</text>
+          </g>
+          <g class="part" data-part="sitovka">
+            <rect x="50" y="160" width="100" height="20" rx="3"/>
+            <rect x="56" y="165" width="8" height="10" class="chip"/>
+            <rect x="70" y="165" width="8" height="10" class="chip"/>
+            <rect x="150" y="162" width="20" height="16" rx="2" class="port"/>
+            <text x="52" y="196" class="lbl">NIC</text>
+          </g>
+          <g class="part" data-part="disk">
+            <rect x="150" y="190" width="44" height="34" rx="3"/>
+            <circle cx="172" cy="207" r="9" class="hole"/>
+          </g>
+          <g class="part cable" data-part="kabel">
+            <path d="M170 170 C 250 170, 250 225, 300 225" class="wire"/>
+            <rect x="292" y="219" width="12" height="12" rx="2"/>
+          </g>
+          <g class="part" data-part="switch">
+            <rect x="280" y="200" width="110" height="40" rx="5"/>
+            <g class="leds">
+              <circle cx="318" cy="213" r="3"/><circle cx="332" cy="213" r="3"/>
+              <circle cx="346" cy="213" r="3"/><circle cx="360" cy="213" r="3"/><circle cx="374" cy="213" r="3"/>
+            </g>
+            <path d="M314 226h12M328 226h12M342 226h12M356 226h12M370 226h12" class="detail"/>
+            <text x="288" y="196" class="lbl">SWITCH</text>
+          </g>
+          <g id="sparks" class="sparks"></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="qpanel">
+      <div class="timer"><div class="timer-bar" id="timer-bar"></div></div>
+      <div class="qmeta">
+        <span class="step-label" id="step-label">Krok 1</span>
+        <span class="topic" id="q-topic">Téma</span>
+      </div>
+      <h3 class="question" id="question">Otázka</h3>
+      <div class="options" id="options"></div>
+      <div class="qtools">
+        <button class="btn btn-ghost" id="btn-help">📘 Použít manuál (<span id="help-count">0</span>) <kbd>H</kbd></button>
+        <span class="timeleft" id="timeleft">60 s</span>
+      </div>
+      <div class="feedback" id="feedback" hidden>
+        <p class="fb-title" id="fb-title"></p>
+        <p class="fb-text" id="fb-text"></p>
+        <button class="btn btn-primary" id="btn-next">Pokračovat ▶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VÝSLEDEK MISE ============ -->
+<section class="overlay" id="screen-result" hidden>
+  <div class="card result-card">
+    <div class="result-big" id="result-big">MISE SPLNĚNA</div>
+    <p id="result-text"></p>
+    <button class="btn btn-primary" id="result-btn">Pokračovat ▶</button>
+  </div>
+</section>
+
+<!-- ============ KONEC ============ -->
+<section class="overlay" id="screen-end" hidden>
+  <div class="card title-card">
+    <div class="badge">VŠECHNY MISE SPLNĚNY</div>
+    <h1>Město je online!</h1>
+    <p class="rank" id="end-rank"></p>
+    <div class="stats">
+      <div><span id="end-score">0</span><small>bodů</small></div>
+      <div><span id="end-money">0</span><small>vyděláno</small></div>
+      <div><span id="end-correct">0 %</span><small>úspěšnost</small></div>
+      <div><span id="end-streak">0</span><small>nejdelší série</small></div>
+    </div>
+    <p class="best" id="end-best"></p>
+    <details class="review" id="end-review">
+      <summary>Na co si dát pozor (chybné odpovědi)</summary>
+      <ul id="review-list"></ul>
+    </details>
+    <button class="btn btn-primary" id="btn-restart">Hrát znovu ↻</button>
+  </div>
+</section>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script src="lib/SkeletonUtils.js"></script>
+<script src="questions.js"></script>
+<script src="story.js"></script>
+<script src="voices.js"></script>
+<script src="music.js"></script>
+<script src="game.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>

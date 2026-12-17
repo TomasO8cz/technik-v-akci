@@ -1,0 +1,15 @@
+# v2: hudba je chráněná autorským právem – nikdy do veřejného repozitáře
+v2/hra/music/*.mp3
+# výstupy buildů a velké nástroje (jen lokálně)
+v2/dist/
+v2/blender/out
+v2/blender/venv
+__pycache__/
+v2/android/node_modules/
+v2/android/www/
+v2/android/android/app/build/
+v2/android/android/build/
+v2/android/android/.gradle/
+v2/android/android/app/src/main/assets/public/
+v2/android/android/local.properties
+v2/android/android/capacitor-cordova-android-plugins/build/

@@ -1,0 +1,17 @@
+{
+  "name": "Technik v akci – hra o topologiích sítí",
+  "short_name": "Technik v akci",
+  "description": "Vzdělávací 3D hra: jako IT technik opravuješ počítače a učíš se topologie sítí.",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0f1420",
+  "theme_color": "#0f1420",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
