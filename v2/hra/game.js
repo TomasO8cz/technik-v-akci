@@ -2022,7 +2022,7 @@ window.TechnikBoot = (ASSETS) => {
   function videoSrc(name) {
     if (typeof VIDEO_DATA === "undefined") return "video/" + name + ".mp4";
     const d = VIDEO_DATA["video/" + name + ".mp4"];
-    if (!d) return null;
+    if (!d) return "video/" + name + ".mp4";  // video vedle stránky (online verze); když chybí -> karta
     if (!vidBlobs[name]) {  // data: URI -> Blob (iOS Safari dlouhé data: video nepřehraje)
       const bin = atob(d.slice(d.indexOf(",") + 1)), u = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);

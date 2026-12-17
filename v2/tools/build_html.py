@@ -1,6 +1,7 @@
 """Sestaví v2 do jednoho HTML souboru (mapa, modely, dabing i hudba uvnitř).
 
 Použití:  python3 build_html.py <music.js> [skladba.mp3 ...] <výstup.html>
+  NO_VIDEO=1 python3 build_html.py ...   – bez vložených videí cut scén (hledají se ve video/ vedle stránky)
   skladby se berou ze složky hra/music/ (soukromé buildy); bez skladeb = veřejná verze.
 """
 import base64, glob, os, json, sys
@@ -21,7 +22,8 @@ def b64(f, mime):
 h = h.replace('<link rel="stylesheet" href="style.css">', "<style>\n" + open(D + "style.css", encoding="utf-8").read() + "\n</style>")
 vd = {os.path.basename(f)[:-4]: b64(f, "audio/mpeg") for f in sorted(glob.glob(D + "voice/*.mp3"))}
 md = {"music/" + t: b64(D + "music/" + t, "audio/mpeg") for t in tracks}
-vid = {os.path.relpath(f, D): b64(f, "video/mp4") for f in sorted(glob.glob(D + "video/*.mp4"))}
+# NO_VIDEO=1: videa se nevkládají (online verze je má jako samostatné soubory vedle stránky)
+vid = {} if os.environ.get("NO_VIDEO") else {os.path.relpath(f, D): b64(f, "video/mp4") for f in sorted(glob.glob(D + "video/*.mp4"))}
 models = {}
 for f in sorted(glob.glob(D + "models/**/*.glb", recursive=True)):
     models[os.path.relpath(f, D)] = b64(f, "model/gltf-binary")
