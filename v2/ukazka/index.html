@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Technik v akci 2 – ukázka</title>
+<style>
+  :root { --gold: #fbbf24; --ink: #0f172a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0f1420; color: #fff;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; touch-action: none; }
+  canvas#world { display: block; width: 100vw; height: 100dvh; }
+  .hud { position: fixed; inset: 0; pointer-events: none; }
+  .tag { position: absolute; left: 16px; top: 16px; background: rgba(15,23,42,.72); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 12px; padding: 8px 12px; font-size: 14px; line-height: 1.4; max-width: 60vw; }
+  .tag b { color: var(--gold); }
+  #street { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-weight: 800; font-size: 22px;
+    letter-spacing: .02em; text-shadow: 0 2px 0 var(--ink), 0 0 12px rgba(0,0,0,.5); white-space: nowrap; }
+  #street small { display: block; text-align: center; font-size: 12px; font-weight: 600; color: var(--gold); letter-spacing: .12em; }
+  #minimap { position: absolute; right: 16px; top: 16px; width: 180px; height: 180px; border-radius: 50%;
+    border: 3px solid rgba(255,255,255,.8); box-shadow: 0 6px 20px rgba(0,0,0,.4); background: #6a9b4f; }
+  #speed { position: absolute; right: 22px; bottom: 26px; font-weight: 800; font-size: 40px; text-shadow: 0 3px 0 var(--ink); }
+  #speed small { font-size: 13px; color: var(--gold); display: block; text-align: right; }
+  #prompt { position: absolute; left: 50%; top: 62%; transform: translateX(-50%); background: rgba(15,23,42,.8);
+    border-radius: 10px; padding: 6px 12px; font-weight: 700; }
+  kbd { background: #fff; color: var(--ink); border-radius: 5px; padding: 1px 6px; font-family: ui-monospace, monospace; font-size: 12px; }
+  .credit { position: absolute; left: 16px; bottom: 8px; font-size: 11px; opacity: .8; text-shadow: 0 1px 2px #000; }
+  .credit a { color: #fff; pointer-events: auto; }
+  .label { position: absolute; transform: translate(-50%, -100%); background: #fff; color: var(--ink); font-weight: 700;
+    font-size: 12px; padding: 3px 8px; border-radius: 8px; white-space: nowrap; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+  .label::after { content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+    border: 6px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  #start { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(10,14,24,.78); z-index: 5; padding: 16px; }
+  .card { background: #161d2e; border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 24px; max-width: 560px; width: 100%; text-align: center; }
+  .card h1 { margin: 4px 0 6px; font-size: 34px; color: var(--gold); text-shadow: 0 3px 0 #92400e; }
+  .card p { color: #cbd5e1; margin: 6px 0; }
+  .badge { display: inline-block; border: 1px solid var(--gold); color: var(--gold); border-radius: 99px; padding: 2px 10px; font-size: 12px; letter-spacing: .12em; }
+  .btn { margin-top: 14px; font: inherit; font-weight: 800; font-size: 17px; border: 0; border-radius: 12px; padding: 12px 22px;
+    background: linear-gradient(#fcd34d, #f59e0b); color: #422006; cursor: pointer; box-shadow: 0 4px 0 #b45309; }
+  .btn.ghost { background: #26324a; color: #fff; box-shadow: 0 4px 0 #0b1220; margin-left: 8px; }
+  .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; text-align: left; margin: 14px 0 0; font-size: 14px; color: #e2e8f0; }
+  #loading { margin-top: 10px; font-size: 13px; color: #94a3b8; }
+  #film { position: fixed; inset: 0; background: #000; z-index: 6; display: none; }
+  #film video { width: 100%; height: 100%; object-fit: contain; }
+  #film button { position: absolute; right: 16px; top: 16px; }
+  .touch-only { display: none; }
+  @media (pointer: coarse) { .touch-only { display: block; } .desk-only { display: none; } #minimap { width: 120px; height: 120px; } }
+  #joy { position: absolute; left: 28px; bottom: 60px; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,.12);
+    border: 2px solid rgba(255,255,255,.35); pointer-events: auto; }
+  #joy i { position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,.6); }
+  #btnF { position: absolute; right: 30px; bottom: 100px; width: 70px; height: 70px; border-radius: 50%; pointer-events: auto;
+    font: 800 20px system-ui; background: rgba(251,191,36,.9); color: #422006; border: 0; }
+</style>
+</head>
+<body>
+<canvas id="world"></canvas>
+<div class="hud">
+  <div class="tag">📍 <b>Brno-Slatina</b> · ukázka v2 (Blender)<br><span class="desk-only"><kbd>WASD</kbd> chůze · <kbd>Shift</kbd> běh · <kbd>F</kbd> auto · myš = kamera</span></div>
+  <canvas id="minimap" width="360" height="360"></canvas>
+  <div id="street"></div>
+  <div id="speed" hidden>0<small>km/h</small></div>
+  <div id="prompt" hidden></div>
+  <div id="labels"></div>
+  <div class="credit">Mapa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">přispěvatelé OpenStreetMap</a> (ODbL) · 3D modely: Blender</div>
+  <div class="touch-only"><div id="joy"><i></i></div><button id="btnF">F</button></div>
+</div>
+<div id="start">
+  <div class="card">
+    <span class="badge">UKÁZKA · TECHNIK V AKCI 2</span>
+    <h1>Brno-Slatina</h1>
+    <p>Skutečné ulice Slatiny z OpenStreetMap, budovy, postava technika a auto vymodelované v Blenderu.</p>
+    <div class="keys desk-only">
+      <div><kbd>W A S D</kbd> chůze / řízení</div><div><kbd>Shift</kbd> běh</div>
+      <div><kbd>F</kbd> nastoupit / vystoupit</div><div><kbd>Mezerník</kbd> brzda</div>
+      <div><kbd>myš</kbd> rozhled (klikni do hry)</div><div><kbd>Esc</kbd> uvolnit myš</div>
+    </div>
+    <p class="touch-only">Levý palec: pohyb · tah vpravo: kamera · F: auto</p>
+    <button class="btn" id="go" disabled>Načítám…</button><button class="btn ghost" id="film-btn" hidden>🎬 Cut scéna</button>
+    <div id="loading">Stahuji 3D model Slatiny…</div>
+  </div>
+</div>
+<div id="film"><video id="film-video" playsinline controls></video><button class="btn ghost" id="film-close">Zavřít ✕</button></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const canvas = $("world");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x9cc7f0);
+  scene.fog = new THREE.Fog(0x9cc7f0, 120, 420);
+  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1200);
+  function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+  addEventListener("resize", resize); resize();
+
+  // světla (stín následuje hráče)
+  scene.add(new THREE.HemisphereLight(0xdbeafe, 0x4b6638, 0.5));
+  const sun = new THREE.DirectionalLight(0xfff3dd, 0.8);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 300 });
+  sun.shadow.bias = -0.0008;
+  scene.add(sun, sun.target);
+
+  // toon materiály (stejný styl jako v1)
+  const grad = (() => { const d = new Uint8Array([90, 170, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.LuminanceFormat);
+    t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+  function toonify(root, shadows = true) {
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      const m = o.material;
+      const t = new THREE.MeshToonMaterial({ color: m.color, map: m.map || null, gradientMap: grad,
+        emissive: m.emissive || new THREE.Color(0), skinning: !!o.isSkinnedMesh });
+      if (m.map) m.map.encoding = THREE.sRGBEncoding;
+      o.material = t; o.castShadow = shadows; o.receiveShadow = true;
+    });
+  }
+
+  // ---------- data a modely ----------
+  const loader = new THREE.GLTFLoader();
+  const load = (u) => new Promise((res, rej) => loader.load(u, res, undefined, rej));
+  let MAP, grid, player, mixer, acts = {}, curAct, car, wheels = [];
+  const G = { pos: new THREE.Vector3(), yaw: 0, camYaw: 0, camPitch: 0.35, inCar: false, speed: 0, carYaw: 0, steer: 0 };
+
+  Promise.all([fetch("models/slatina.json").then((r) => r.json()), load("models/slatina.glb"), load("models/technik.glb"), load("models/car.glb")])
+    .then(([map, city, tech, carG]) => {
+      MAP = map;
+      toonify(city.scene);
+      city.scene.traverse((o) => { if (o.isMesh && /roads|paths|ground|parks|pitch|parking|roadlines/.test(o.name)) o.castShadow = false; });
+      scene.add(city.scene);
+      buildGrid();
+
+      player = tech.scene; toonify(player); scene.add(player);
+      mixer = new THREE.AnimationMixer(player);
+      tech.animations.forEach((a) => (acts[a.name] = mixer.clipAction(a)));
+      play("Idle");
+
+      car = carG.scene; toonify(car); scene.add(car);
+      car.traverse((o) => { if (/^wheel_/.test(o.name) && !/_rim/.test(o.name)) wheels.push(o); });
+
+      // start: nejbližší silnice ke středu (Jihomoravské náměstí)
+      const s = nearestRoad(0, 0);
+      G.pos.set(s.x + 4, 0, s.z + 4);
+      car.position.set(s.x, 0, s.z); G.carYaw = s.yaw; car.rotation.y = s.yaw;
+      buildLabels(); drawMinimapBase();
+      $("go").disabled = false; $("go").textContent = "Hrát ▶"; $("loading").textContent = `${map.buildings.length} budov · ${map.roads.length} ulic · ${map.pois.length} míst`;
+      fetch("film/cutscena.mp4", { method: "HEAD" }).then((r) => { if (r.ok) $("film-btn").hidden = false; }).catch(() => {});
+      requestAnimationFrame(loop);
+    })
+    .catch((e) => { $("loading").textContent = "Nepovedlo se načíst modely: " + e.message; });
+
+  function play(name, fade = 0.2) {
+    if (curAct === name || !acts[name]) return;
+    const next = acts[name]; next.reset().play();
+    if (curAct) acts[curAct].crossFadeTo(next, fade, false);
+    curAct = name;
+  }
+
+  // ---------- kolize s budovami (mřížka 20 m) ----------
+  function buildGrid() {
+    grid = new Map();
+    MAP.buildings.forEach((poly, i) => {
+      let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+      poly.forEach(([x, z]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); });
+      for (let gx = Math.floor(x0 / 20); gx <= Math.floor(x1 / 20); gx++)
+        for (let gz = Math.floor(z0 / 20); gz <= Math.floor(z1 / 20); gz++) {
+          const k = gx + "," + gz; if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i);
+        }
+    });
+  }
+  function inPoly(x, z, p) {
+    let c = false;
+    for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+      const [xi, zi] = p[i], [xj, zj] = p[j];
+      if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c;
+    }
+    return c;
+  }
+  function blocked(x, z, r = 0.4) {
+    if (Math.abs(x) > MAP.half + 20 || Math.abs(z) > MAP.half + 20) return true;
+    const ids = grid.get(Math.floor(x / 20) + "," + Math.floor(z / 20)) || [];
+    for (const i of ids) {
+      const p = MAP.buildings[i];
+      if (inPoly(x, z, p) || inPoly(x + r, z, p) || inPoly(x - r, z, p) || inPoly(x, z + r, p) || inPoly(x, z - r, p)) return true;
+    }
+    return false;
+  }
+
+  // ---------- ulice ----------
+  function nearestRoad(x, z) {
+    let best = { d: 1e9 };
+    for (const r of MAP.roads) for (let i = 0; i < r.pts.length - 1; i++) {
+      const [ax, az] = r.pts[i], [bx, bz] = r.pts[i + 1];
+      const dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1;
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2));
+      const px = ax + dx * t, pz = az + dz * t, d = Math.hypot(x - px, z - pz);
+      if (d < best.d) best = { d, x: px, z: pz, name: r.name, w: r.w, yaw: Math.atan2(dx, dz) };
+    }
+    return best;
+  }
+
+  // ---------- popisky míst ----------
+  const LABELS = [];
+  const KEEP = /Albert|Brno 27|KJM|Základní škola|Mateřská|Slatinský šenk|Cukrárna|U Petra|VagonPub|Sbor|Úřad|Silvio|Lazza|Goa/;
+  function buildLabels() {
+    const seen = new Set();
+    MAP.pois.filter((p) => KEEP.test(p.name)).forEach((p) => {
+      if (seen.has(p.name)) return; seen.add(p.name);
+      const el = document.createElement("div"); el.className = "label";
+      const icon = { supermarket: "🛒", post_office: "📮", library: "📚", school: "🏫", kindergarten: "🧸", restaurant: "🍽️", cafe: "☕", pub: "🍺", fire_station: "🚒", townhall: "🏛️" }[p.kind] || "📍";
+      el.textContent = icon + " " + p.name.replace("Mateřská škola Brno, ", "MŠ ").replace("KJM Brno - Slatina", "Knihovna Slatina").replace("Brno 27", "Pošta Brno 27");
+      $("labels").appendChild(el); LABELS.push({ el, v: new THREE.Vector3(p.x, 9, p.z) });
+    });
+  }
+  const tmpV = new THREE.Vector3();
+  function updateLabels() {
+    for (const L of LABELS) {
+      const d = L.v.distanceTo(camera.position);
+      tmpV.copy(L.v).project(camera);
+      const on = d < 140 && tmpV.z < 1;
+      L.el.style.display = on ? "" : "none";
+      if (on) { L.el.style.left = ((tmpV.x + 1) / 2) * innerWidth + "px"; L.el.style.top = ((1 - tmpV.y) / 2) * innerHeight + "px"; L.el.style.opacity = Math.min(1, (140 - d) / 40); }
+    }
+  }
+
+  // ---------- minimapa ----------
+  const mm = $("minimap"), mctx = mm.getContext("2d");
+  let mmBase;
+  function drawMinimapBase() {
+    const S = 1400, k = S / (MAP.half * 2 + 60);
+    mmBase = document.createElement("canvas"); mmBase.width = mmBase.height = S;
+    const c = mmBase.getContext("2d");
+    c.fillStyle = "#6a9b4f"; c.fillRect(0, 0, S, S);
+    const P = (x, z) => [(x + MAP.half + 30) * k, (z + MAP.half + 30) * k];
+    c.fillStyle = "#e9dcc4";
+    MAP.buildings.forEach((p) => { c.beginPath(); p.forEach(([x, z], i) => { const [a, b] = P(x, z); i ? c.lineTo(a, b) : c.moveTo(a, b); }); c.fill(); });
+    c.strokeStyle = "#3a3f4a"; c.lineCap = c.lineJoin = "round";
+    MAP.roads.forEach((r) => { c.lineWidth = r.w * k; c.beginPath(); r.pts.forEach(([x, z], i) => { const [a, b] = P(x, z); i ? c.lineTo(a, b) : c.moveTo(a, b); }); c.stroke(); });
+    mmBase.k = k;
+  }
+  function drawMinimap() {
+    const W = mm.width, k = mmBase.k, zoom = 2.2, p = G.inCar ? car.position : G.pos;
+    mctx.save(); mctx.clearRect(0, 0, W, W);
+    mctx.beginPath(); mctx.arc(W / 2, W / 2, W / 2, 0, Math.PI * 2); mctx.clip();
+    mctx.translate(W / 2, W / 2); mctx.rotate(G.camYaw + Math.PI); mctx.scale(zoom, zoom);
+    mctx.drawImage(mmBase, -(p.x + MAP.half + 30) * k, -(p.z + MAP.half + 30) * k);
+    mctx.restore();
+    // šipka hráče
+    const yaw = (G.inCar ? G.carYaw : G.yaw) - G.camYaw;
+    mctx.save(); mctx.translate(W / 2, W / 2); mctx.rotate(-yaw);
+    mctx.fillStyle = "#fbbf24"; mctx.strokeStyle = "#0f172a"; mctx.lineWidth = 4;
+    mctx.beginPath(); mctx.moveTo(0, -18); mctx.lineTo(12, 14); mctx.lineTo(0, 7); mctx.lineTo(-12, 14); mctx.closePath(); mctx.fill(); mctx.stroke();
+    mctx.restore();
+  }
+
+  // ---------- vstup ----------
+  const keys = new Set();
+  addEventListener("keydown", (e) => { keys.add(e.code); if (e.code === "KeyF" && !e.repeat) toggleCar(); });
+  addEventListener("keyup", (e) => keys.delete(e.code));
+  addEventListener("blur", () => keys.clear());
+  canvas.addEventListener("click", () => { if (matchMedia("(pointer: fine)").matches) canvas.requestPointerLock?.(); });
+  addEventListener("mousemove", (e) => {
+    if (document.pointerLockElement !== canvas) return;
+    G.camYaw -= e.movementX * 0.0028; G.camPitch = Math.max(0.05, Math.min(1.2, G.camPitch + e.movementY * 0.002));
+  });
+  // dotyk: joystick + tah kamerou
+  const joy = { x: 0, y: 0, id: null }, look = { id: null, x: 0, y: 0 };
+  $("joy").addEventListener("pointerdown", (e) => { joy.id = e.pointerId; e.target.setPointerCapture(e.pointerId); moveJoy(e); });
+  $("joy").addEventListener("pointermove", (e) => { if (e.pointerId === joy.id) moveJoy(e); });
+  $("joy").addEventListener("pointerup", () => { joy.id = null; joy.x = joy.y = 0; $("joy").firstElementChild.style.transform = ""; });
+  function moveJoy(e) {
+    const r = $("joy").getBoundingClientRect(); let dx = (e.clientX - r.left - 60) / 50, dy = (e.clientY - r.top - 60) / 50;
+    const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; }
+    joy.x = dx; joy.y = dy; $("joy").firstElementChild.style.transform = `translate(${dx * 35}px, ${dy * 35}px)`;
+  }
+  canvas.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; } });
+  canvas.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== look.id) return;
+    G.camYaw -= (e.clientX - look.x) * 0.006; G.camPitch = Math.max(0.05, Math.min(1.2, G.camPitch + (e.clientY - look.y) * 0.004));
+    look.x = e.clientX; look.y = e.clientY;
+  });
+  canvas.addEventListener("pointerup", (e) => { if (e.pointerId === look.id) look.id = null; });
+  $("btnF").addEventListener("click", toggleCar);
+
+  function toggleCar() {
+    if (!car) return;
+    if (G.inCar) {
+      if (Math.abs(G.speed) > 3) return;
+      const side = new THREE.Vector3(Math.cos(G.carYaw), 0, -Math.sin(G.carYaw)).multiplyScalar(-2.2);
+      const p = car.position.clone().add(side);
+      if (blocked(p.x, p.z)) p.copy(car.position).sub(side);
+      G.inCar = false; G.pos.copy(p); player.visible = true; G.speed = 0; $("speed").hidden = true;
+    } else if (G.pos.distanceTo(car.position) < 4.5) {
+      G.inCar = true; player.visible = false; $("speed").hidden = false; G.camYaw = G.carYaw + Math.PI;
+    }
+  }
+
+  // ---------- smyčka ----------
+  const clock = new THREE.Clock();
+  let lastStreet = "";
+  function loop() {
+    requestAnimationFrame(loop);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    let fx = 0, fz = 0;
+    if (keys.has("KeyW") || keys.has("ArrowUp")) fz += 1;
+    if (keys.has("KeyS") || keys.has("ArrowDown")) fz -= 1;
+    if (keys.has("KeyA") || keys.has("ArrowLeft")) fx -= 1;
+    if (keys.has("KeyD") || keys.has("ArrowRight")) fx += 1;
+    if (joy.id !== null) { fx += joy.x; fz -= joy.y; }
+
+    if (!G.inCar) {
+      const len = Math.hypot(fx, fz);
+      const run = keys.has("ShiftLeft") || keys.has("ShiftRight") || (joy.id !== null && Math.hypot(joy.x, joy.y) > 0.95);
+      if (len > 0.1) {
+        // směr relativně ke kameře (kamera se dívá ve směru camYaw+π)
+        const a = G.camYaw + Math.PI + Math.atan2(-fx, fz);
+        const sp = (run ? 7.5 : 3.6) * Math.min(1, len);
+        const nx = G.pos.x + Math.sin(a) * sp * dt, nz = G.pos.z + Math.cos(a) * sp * dt;
+        if (!blocked(nx, G.pos.z)) G.pos.x = nx;
+        if (!blocked(G.pos.x, nz)) G.pos.z = nz;
+        let d = a - G.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); G.yaw += d * Math.min(1, dt * 12);
+        play(run ? "Run" : "Walk");
+        acts[curAct].timeScale = run ? 1.1 : 1.0;
+      } else play("Idle");
+      player.position.copy(G.pos); player.rotation.y = G.yaw;
+      const p = car && G.pos.distanceTo(car.position) < 4.5;
+      $("prompt").hidden = !p; if (p) $("prompt").innerHTML = "<kbd>F</kbd> nastoupit do auta";
+    } else {
+      // jednoduchá arkádová fyzika auta
+      const brake = keys.has("Space");
+      const acc = fz > 0 ? 9 : fz < 0 ? (G.speed > 0.5 ? -18 : -6) : 0;
+      G.speed += acc * dt;
+      G.speed *= brake ? 1 - dt * 3.5 : 1 - dt * (acc ? 0.15 : 0.6);
+      G.speed = Math.max(-6, Math.min(17, G.speed));
+      G.steer += ((-fx * 0.55) - G.steer) * Math.min(1, dt * 6);
+      G.carYaw += G.steer * G.speed * dt * 0.32;
+      const nx = car.position.x + Math.sin(G.carYaw) * G.speed * dt, nz = car.position.z + Math.cos(G.carYaw) * G.speed * dt;
+      const fxp = nx + Math.sin(G.carYaw) * 2 * Math.sign(G.speed || 1), fzp = nz + Math.cos(G.carYaw) * 2 * Math.sign(G.speed || 1);
+      if (blocked(fxp, fzp, 0.8)) G.speed *= -0.25; else car.position.set(nx, 0, nz);
+      car.rotation.y = G.carYaw;
+      wheels.forEach((w) => { w.rotation.x += G.speed * dt / 0.33; });
+      // kamera se pomalu vrací za auto
+      let d = G.carYaw + Math.PI - G.camYaw; d = Math.atan2(Math.sin(d), Math.cos(d));
+      if (document.pointerLockElement !== canvas && look.id === null) G.camYaw += d * Math.min(1, dt * 2);
+      $("speed").firstChild.textContent = Math.round(Math.abs(G.speed) * 3.6);
+      $("prompt").hidden = Math.abs(G.speed) > 3; if (!$("prompt").hidden) $("prompt").innerHTML = "<kbd>F</kbd> vystoupit";
+    }
+    mixer && mixer.update(dt);
+
+    // kamera
+    const target = G.inCar ? car.position : G.pos;
+    const dist = G.inCar ? 11 : 5.5, h = G.inCar ? 2 : 1.6;
+    const cx = target.x + Math.sin(G.camYaw) * Math.cos(G.camPitch) * dist;
+    const cz = target.z + Math.cos(G.camYaw) * Math.cos(G.camPitch) * dist;
+    camera.position.lerp(new THREE.Vector3(cx, target.y + h + Math.sin(G.camPitch) * dist, cz), Math.min(1, dt * 10));
+    camera.lookAt(target.x, target.y + h, target.z);
+    sun.position.set(target.x + 40, 80, target.z + 25); sun.target.position.copy(target);
+
+    // ulice pod hráčem
+    const nr = nearestRoad(target.x, target.z);
+    const street = nr.d < nr.w / 2 + 6 && nr.name ? nr.name : "";
+    if (street !== lastStreet) { lastStreet = street; $("street").innerHTML = street ? `<small>ULICE</small>${street}` : ""; }
+
+    drawMinimap(); updateLabels();
+    renderer.render(scene, camera);
+  }
+
+  $("go").addEventListener("click", () => { $("start").style.display = "none"; if (matchMedia("(pointer: fine)").matches) canvas.requestPointerLock?.(); });
+  $("film-btn").addEventListener("click", () => { $("film").style.display = "block"; const v = $("film-video"); v.src = "film/cutscena.mp4"; v.play(); });
+  $("film-close").addEventListener("click", () => { const v = $("film-video"); v.pause(); $("film").style.display = "none"; });
+  window.__demo = { G, keys, get car() { return car; }, get player() { return player; }, nearestRoad, blocked };
+})();
+</script>
+</body>
+</html>

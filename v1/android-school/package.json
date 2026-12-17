@@ -1,0 +1,3 @@
+{ "name": "technik-v-akci-android", "version": "1.0.0", "private": true,
+  "dependencies": { "@capacitor/core": "8.6.2", "@capacitor/android": "8.6.2" },
+  "devDependencies": { "@capacitor/cli": "8.6.2" } }

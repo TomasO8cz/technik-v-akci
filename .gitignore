@@ -13,3 +13,28 @@ v2/android/android/.gradle/
 v2/android/android/app/src/main/assets/public/
 v2/android/android/local.properties
 v2/android/android/capacitor-cordova-android-plugins/build/
+
+# lokální věci mimo git
+archiv/
+vystupy/
+# pratele = samostatné SOUKROMÉ repo s písničkami, v1/hra-s-hudbou = v1 s písničkami
+pratele/
+v1/hra-s-hudbou/
+v1/tts/venv/
+v1/tts/voices/
+v1/tts/tmp*/
+v1/tts/*.wav
+v1/tts/*.log
+node_modules/
+**/music/*.mp3
+v1/*/www/
+v1/*/android/app/build/
+v1/*/android/build/
+v1/*/android/.gradle/
+v1/*/android/app/src/main/assets/public/
+v1/*/android/local.properties
+v1/*/android/capacitor-cordova-android-plugins/build/
+v1/*/ios/App/App/public/
+v1/*/ios/App/Pods/
+v1/*/ios/DerivedData/
+v2/ukazka/film/*.wav

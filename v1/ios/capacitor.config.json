@@ -1,0 +1,12 @@
+{
+  "appId": "cz.technikvakci.hra",
+  "appName": "Technik v akci",
+  "webDir": "www",
+  "backgroundColor": "#0f1420",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0f1420",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false
+  }
+}
