@@ -1,0 +1,13 @@
+.venv/
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+*.sln
+# stažená a vygenerovaná data (dají se znovu vytvořit skripty v Tools/)
+_raw/
+Content/Data/
+Content/Generated/
+# obsah Epic Games se do veřejného repa nedává
+Content/Characters/
