@@ -19,7 +19,7 @@ const QUESTIONS = [
   { t: "Základy", q: "Musí se logická topologie shodovat s fyzickou?",
     a: ["Ne, může se lišit", "Ano, vždy musí být stejné", "Ano, jinak síť nefunguje", "Logická topologie neexistuje"],
     e: "Logická topologie se nemusí shodovat s fyzickou. Např. fyzicky hvězdicová síť může logicky fungovat jako kruh (Token Ring přes hub)." },
-  { t: "Základy", q: "Jak se v textu o topologiích nazývají jednotlivá zařízení v síti?",
+  { t: "Základy", q: "Jak se v topologii sítě souhrnně říká jednotlivým zařízením?",
     a: ["Uzly", "Kořeny", "Tokeny", "Sběrnice"],
     e: "Zařízení v síti se označují jako uzly." },
 
@@ -74,9 +74,9 @@ const QUESTIONS = [
   { t: "Sběrnice", q: "Jak je to se sběrnicovou topologií dnes?",
     a: ["Téměř se nepoužívá, je historická", "Je nejběžnější v LAN", "Používá se v páteři internetu", "Je standardem v datacentrech"],
     e: "Sběrnicová topologie se dnes již téměř nepoužívá." },
-  { t: "Sběrnice", q: "Jaká je spolehlivost sběrnicové topologie (podle srovnání)?",
+  { t: "Sběrnice", q: "Jaká je spolehlivost sběrnicové topologie?",
     a: ["Nízká", "Střední", "Vysoká", "Maximální"],
-    e: "Srovnání: sběrnice má nízkou spolehlivost, nízkou cenu a nízkou náročnost správy." },
+    e: "Sběrnice má nízkou spolehlivost, nízkou cenu a nízkou náročnost správy." },
 
   /* ---------------- KRUH ---------------- */
   { t: "Kruh", q: "Jak jsou zapojena zařízení v kruhové topologii?",
@@ -155,13 +155,13 @@ const QUESTIONS = [
   { t: "Mesh", q: "Co platí o bezdrátové mesh síti?",
     a: ["Každý uzel může být opakovačem (např. WiFi Mesh, Zigbee)", "Používá koaxiální kabel", "Funguje jen s tokenem", "Má jediný centrální switch"],
     e: "Bezdrátová mesh: zařízení se propojují bezdrátově a každý uzel může být opakovačem (WiFi Mesh, Zigbee)." },
-  { t: "Mesh", q: "Která topologie má podle srovnání MAXIMÁLNÍ spolehlivost?",
+  { t: "Mesh", q: "Která topologie má MAXIMÁLNÍ spolehlivost?",
     a: ["Mesh", "Hvězdicová", "Kruhová", "Sběrnicová"],
-    e: "Srovnání: mesh má maximální spolehlivost, ale velmi vysokou cenu a vysokou náročnost správy." },
+    e: "Mesh má maximální spolehlivost, ale velmi vysokou cenu a vysokou náročnost správy." },
   { t: "Mesh", q: "Fyzicky hvězdicová síť může LOGICKY fungovat jako…",
     a: ["Kruh (např. Token Ring přes hub)", "Full mesh", "Strom bez kořene", "Bezdrátová mesh"],
     e: "Logická topologie se nemusí shodovat s fyzickou: fyzická hvězda může logicky fungovat jako kruh (Token Ring přes hub)." },
-  { t: "Mesh", q: "Která topologie má podle srovnání NEJVYŠŠÍ cenu?",
+  { t: "Mesh", q: "Která topologie má NEJVYŠŠÍ cenu?",
     a: ["Mesh", "Sběrnicová", "Hvězdicová", "Kruhová"],
     e: "Mesh má velmi vysokou cenu, sběrnice nízkou, hvězda a kruh střední, strom vyšší." },
   /* ---------- DALŠÍ TOPOLOGIE (profesor) ---------- */
