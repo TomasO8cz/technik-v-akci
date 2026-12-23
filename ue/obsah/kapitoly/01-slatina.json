@@ -1,0 +1,2144 @@
+{
+ "id": "01-slatina",
+ "poradi": 1,
+ "mestska_cast": "Brno-Slatina",
+ "nazev": "Síť ve Slatině",
+ "tema": "Topologie počítačových sítí",
+ "popis": "Hvězda, sběrnice, kruh, strom a mesh: jak jsou sítě zapojené, co je položí a co je zachrání.",
+ "obtiznost": 1,
+ "rvp": [
+  "18-20-M/01 Informační technologie, okruh Počítačové sítě: Topologie sítí",
+  "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Principy přenosu informace"
+ ],
+ "cile": [
+  "rozlišit fyzickou a logickou topologii",
+  "popsat hvězdu, sběrnici, kruh, strom a mesh a jejich výhody a nevýhody",
+  "určit, co se stane při poruše kabelu nebo centrálního prvku",
+  "spočítat počet spojů ve full mesh",
+  "vybrat vhodnou topologii pro zadanou situaci"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "sefova",
+   "jmeno": "Šéfová Marta (telefon)",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "bilkova",
+   "jmeno": "Paní Bílková",
+   "role": "účetní",
+   "barva": "#ec4899"
+  },
+  {
+   "klic": "kos",
+   "jmeno": "Pan ředitel Kos",
+   "role": "ředitel školy",
+   "barva": "#22c55e"
+  },
+  {
+   "klic": "vlk",
+   "jmeno": "Kurátor muzea Vlk",
+   "role": "kurátor muzea",
+   "barva": "#eab308"
+  },
+  {
+   "klic": "stastna",
+   "jmeno": "Ing. Šťastná",
+   "role": "vedoucí polikliniky",
+   "barva": "#f87171"
+  },
+  {
+   "klic": "petr",
+   "jmeno": "Admin Petr",
+   "role": "správce sítě",
+   "barva": "#0ea5e9"
+  },
+  {
+   "klic": "profesor",
+   "jmeno": "Profesor Jiskra",
+   "role": "vysokoškolský učitel",
+   "barva": "#c084fc"
+  },
+  {
+   "klic": "ridic",
+   "jmeno": "Pan Rychlík (taxikář)",
+   "role": "taxikář",
+   "barva": "#f59e0b"
+  },
+  {
+   "klic": "plechacek",
+   "jmeno": "Pan Plecháček",
+   "role": "sběrač plechovek",
+   "barva": "#2dd4bf"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "bývalý technik",
+   "barva": "#ef4444"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "sefova",
+   "text": "Dobré ráno! Dneska je toho hodně, máš v diáři pět zakázek po celém městě.",
+   "hlas": "intro-0"
+  },
+  {
+   "kdo": "ty",
+   "text": "Dobré ráno, šéfová. O co jde?",
+   "hlas": "intro-1"
+  },
+  {
+   "kdo": "sefova",
+   "text": "Všechno se točí kolem <b>topologií sítí</b>. Topologie popisuje, <b>jak jsou zařízení (uzly) v síti propojena a jak spolu komunikují</b>.",
+   "hlas": "intro-2"
+  },
+  {
+   "kdo": "ty",
+   "text": "Takže jestli jsou počítače zapojené do jednoho switche, do kruhu a tak dál?",
+   "hlas": "intro-3"
+  },
+  {
+   "kdo": "sefova",
+   "text": "Přesně. A pamatuj si dva pojmy: <b>fyzická topologie</b> = <b>jak jsou vedeny kabely</b>. <b>Logická topologie</b> = <b>jak data skutečně putují</b>.",
+   "hlas": "intro-4"
+  },
+  {
+   "kdo": "sefova",
+   "text": "A pozor: ty dvě se <b>nemusí shodovat</b>. Fyzicky může síť vypadat jako hvězda, ale data můžou putovat jinak.",
+   "hlas": "intro-5"
+  },
+  {
+   "kdo": "ty",
+   "text": "Jasně. Kam mám jet nejdřív?",
+   "hlas": "intro-6"
+  },
+  {
+   "kdo": "sefova",
+   "text": "Do účetní kanceláře Bílek, cíl máš na minimapě. A po cestě sbírej modré <b>manuály</b>, při opravě se hodí!",
+   "hlas": "intro-7"
+  },
+  {
+   "kdo": "sefova",
+   "text": "Všechno důležité si zapisuj do zápisníku, otevřeš ho klávesou <b>N</b>. Hodně štěstí!",
+   "hlas": "intro-8"
+  }
+ ],
+ "mise": [
+  {
+   "id": "01-m1",
+   "nazev": "Kabel pod stolem",
+   "klient": "Účetní kancelář Bílek",
+   "misto": {
+    "popis": "Účetní kancelář Bílek",
+    "typ": "residential",
+    "ulice": "Přemyslovo náměstí",
+    "lat": 49.177428,
+    "lon": 16.685271
+   },
+   "problem": "Ráno mi nejde internet, kolegům ano.",
+   "temata": [
+    "Základy",
+    "Hvězda"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "bilkova",
+     "text": "Konečně! Kolegům internet jde, jen mně ne. Je to nějaké prokletí?",
+     "hlas": "m0-0"
+    },
+    {
+     "kdo": "bilkova",
+     "text": "Včera večer tu prý ještě byl nějaký kluk v černé kapuci, že „kontroluje kabely“. Od vás ne?",
+     "hlas": "m0-1"
+    },
+    {
+     "kdo": "ty",
+     "text": "Od nás ne… Zvláštní. Podíváme se na to.",
+     "hlas": "m0-2"
+    },
+    {
+     "kdo": "ty",
+     "text": "Prokletí ne, spíš <b>hvězdicová topologie</b>. Všechny počítače tady jsou připojené k <b>centrálnímu prvku</b>, ke <b>switchi</b>.",
+     "hlas": "m0-3"
+    },
+    {
+     "kdo": "bilkova",
+     "text": "A to je dobře, nebo špatně?",
+     "hlas": "m0-4"
+    },
+    {
+     "kdo": "ty",
+     "text": "Dobře! <b>Každé zařízení má svůj vlastní kabel</b> a data jdou <b>vždy přes centrální prvek</b>.",
+     "hlas": "m0-5"
+    },
+    {
+     "kdo": "ty",
+     "text": "Takže když se poškodí jeden kabel, je <b>ovlivněno jen jedno zařízení</b>, a to je teď váš počítač. Ostatní jedou dál.",
+     "hlas": "m0-6"
+    },
+    {
+     "kdo": "bilkova",
+     "text": "Aha! A co kdyby se rozbil ten switch?",
+     "hlas": "m0-7"
+    },
+    {
+     "kdo": "ty",
+     "text": "Pak by nejela celá kancelář. Centrální prvek je <b>jediný bod selhání</b>, anglicky <b>single point of failure</b>.",
+     "hlas": "m0-8"
+    },
+    {
+     "kdo": "ty",
+     "text": "Další nevýhodou je <b>vyšší spotřeba kabelu</b>. Výhody ale převažují: <b>snadná diagnostika a rozšiřování</b> a <b>vysoká spolehlivost</b>.",
+     "hlas": "m0-9"
+    },
+    {
+     "kdo": "bilkova",
+     "text": "Proto to asi mají všude, ne?",
+     "hlas": "m0-10"
+    },
+    {
+     "kdo": "ty",
+     "text": "Přesně. Hvězda je dnes <b>nejběžnější topologie v moderních LAN sítích</b>. Tak, jdu na to!",
+     "hlas": "m0-11"
+    }
+   ],
+   "poznamky": [
+    "<b>Topologie</b> = jak jsou zařízení (uzly) propojena a jak komunikují.",
+    "<b>Fyzická</b> topologie = vedení kabelů, <b>logická</b> = jak putují data. Nemusí se shodovat.",
+    "<b>Hvězda</b>: všichni k centrálnímu prvku (switch/hub), každý vlastním kabelem, data jdou vždy přes střed.",
+    "Hvězda + porucha 1 kabelu = vypadne <b>jen 1 zařízení</b>.",
+    "Hvězda: centrální prvek = <b>single point of failure</b>; nevýhoda: <b>více kabelu</b>.",
+    "Hvězda = <b>nejběžnější v LAN</b>, vysoká spolehlivost, snadná diagnostika i rozšiřování."
+   ],
+   "kroky": [
+    {
+     "nazev": "Zkontrolovat patch kabel",
+     "hlaska": "Nejdřív kabel. Je vůbec zapojený?",
+     "tema": "",
+     "soucastka": "kabel"
+    },
+    {
+     "nazev": "Otestovat síťovou kartu",
+     "hlaska": "Kabel vypadá OK, mrknu na síťovku.",
+     "tema": "",
+     "soucastka": "sitovka"
+    },
+    {
+     "nazev": "Ověřit port na switchi",
+     "hlaska": "Ještě port na switchi v rozvaděči…",
+     "tema": "",
+     "soucastka": "switch"
+    },
+    {
+     "nazev": "Restart a test připojení",
+     "hlaska": "Restart a jdeme testovat.",
+     "tema": "",
+     "soucastka": "mb"
+    }
+   ],
+   "odmena": 1500,
+   "dokonceno": "Spokojený zákazník.",
+   "bonus": false
+  },
+  {
+   "id": "01-m2",
+   "nazev": "Bouřka ve škole",
+   "klient": "ZŠ Komenského – učebna IT",
+   "misto": {
+    "popis": "ZŠ Komenského – učebna IT",
+    "typ": "civic",
+    "ulice": "Bučovická",
+    "lat": 49.179604,
+    "lon": 16.684653
+   },
+   "problem": "Po bouřce nejede celá učebna!",
+   "temata": [
+    "Sběrnice"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "kos",
+     "text": "Po bouřce nejede celá učebna! Všech dvacet počítačů!",
+     "hlas": "m1-0"
+    },
+    {
+     "kdo": "ty",
+     "text": "Celá učebna najednou? Ukažte… No ne, vy tu máte ještě <b>sběrnicovou topologii</b>!",
+     "hlas": "m1-1"
+    },
+    {
+     "kdo": "kos",
+     "text": "Sběrnicovou? To je co?",
+     "hlas": "m1-2"
+    },
+    {
+     "kdo": "ty",
+     "text": "Všechna zařízení jsou připojena k <b>jedné společné kabeláži</b>, k <b>sběrnici</b>. Tady je to starý koaxiální kabel, síť <b>10Base2</b>, tzv. <b>tenký Ethernet</b>.",
+     "hlas": "m1-3"
+    },
+    {
+     "kdo": "ty",
+     "text": "Data po kabelu putují <b>oběma směry</b> a každé zařízení <b>přijímá pouze data určená jemu</b>.",
+     "hlas": "m1-4"
+    },
+    {
+     "kdo": "kos",
+     "text": "Kdysi nám tvrdili, že je to super řešení.",
+     "hlas": "m1-5"
+    },
+    {
+     "kdo": "ty",
+     "text": "Bylo <b>jednoduché a levné</b> a stačilo <b>málo kabelu</b>. Jenže <b>při poruše kabelu padá celá síť</b>, a to se vám právě stalo.",
+     "hlas": "m1-6"
+    },
+    {
+     "kdo": "ty",
+     "text": "Navíc se tu <b>obtížně hledají závady</b> a při větším provozu vznikají <b>kolize</b>. Řeší je metoda <b>CSMA/CD</b>.",
+     "hlas": "m1-7"
+    },
+    {
+     "kdo": "kos",
+     "text": "Takže to dneska už nikdo nepoužívá?",
+     "hlas": "m1-8"
+    },
+    {
+     "kdo": "ty",
+     "text": "Dnes se sběrnice <b>téměř nepoužívá</b>, je to historie. Opravím to a doporučím vám přechod na hvězdu se switchem.",
+     "hlas": "m1-9"
+    }
+   ],
+   "poznamky": [
+    "<b>Sběrnice (bus)</b>: všichni na <b>jedné společné kabeláži</b>.",
+    "Sběrnice: data jdou <b>oběma směry</b>, zařízení přijme jen data <b>určená jemu</b>.",
+    "Sběrnice: výhody <b>jednoduchá, levná, málo kabelu</b>.",
+    "Sběrnice: <b>porucha kabelu = padá celá síť</b>, obtížné hledání závad, <b>kolize → CSMA/CD</b>.",
+    "Sběrnice: historicky <b>10Base2 (tenký Ethernet)</b>, dnes se <b>nepoužívá</b>; spolehlivost <b>nízká</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Najít přerušení sběrnice",
+     "hlaska": "Kde je ten přerušený koax?",
+     "tema": "Sběrnice",
+     "soucastka": "kabel"
+    },
+    {
+     "nazev": "Zkontrolovat zdroj PC",
+     "hlaska": "Přepětí mohlo odrovnat i zdroj.",
+     "tema": "Sběrnice",
+     "soucastka": "zdroj"
+    },
+    {
+     "nazev": "Ověřit síťové karty",
+     "hlaska": "Teď síťovky v počítačích.",
+     "tema": "Sběrnice",
+     "soucastka": "sitovka"
+    },
+    {
+     "nazev": "Zapojit nový switch",
+     "hlaska": "A rovnou přechod na hvězdu!",
+     "tema": "Sběrnice",
+     "soucastka": "switch"
+    }
+   ],
+   "odmena": 2500,
+   "dokonceno": "Spokojený zákazník.",
+   "bonus": false
+  },
+  {
+   "id": "01-m3",
+   "nazev": "Kruh v muzeu",
+   "klient": "Muzeum počítačů",
+   "misto": {
+    "popis": "Muzeum počítačů",
+    "typ": "civic",
+    "ulice": "Přemyslovo náměstí",
+    "lat": 49.177342,
+    "lon": 16.685643
+   },
+   "problem": "Historická síť Token Ring přestala fungovat.",
+   "temata": [
+    "Kruh"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "vlk",
+     "text": "Vítejte v muzeu počítačů! Naše historická síť pro návštěvníky přestala fungovat.",
+     "hlas": "m2-0"
+    },
+    {
+     "kdo": "ty",
+     "text": "To je přece <b>kruhová topologie</b>! Každé zařízení je propojené se <b>dvěma sousedními</b> a dohromady tvoří kruh.",
+     "hlas": "m2-1"
+    },
+    {
+     "kdo": "vlk",
+     "text": "Ano, je to originální <b>Token Ring od IBM</b>. Vedle máme ještě <b>FDDI</b>.",
+     "hlas": "m2-2"
+    },
+    {
+     "kdo": "ty",
+     "text": "V kruhu data putují <b>jedním směrem</b> a <b>postupně procházejí všemi uzly</b>, dokud nedorazí k cíli.",
+     "hlas": "m2-3"
+    },
+    {
+     "kdo": "vlk",
+     "text": "A proč se to tak dělalo?",
+     "hlas": "m2-4"
+    },
+    {
+     "kdo": "ty",
+     "text": "Díky <b>token passing</b>: vysílá jen ten, kdo má token. Proto <b>nevznikají kolize</b> a zatížení je <b>rovnoměrné</b>.",
+     "hlas": "m2-5"
+    },
+    {
+     "kdo": "vlk",
+     "text": "Tak proč je teď celá síť mrtvá?",
+     "hlas": "m2-6"
+    },
+    {
+     "kdo": "ty",
+     "text": "U <b>jednoduchého kruhu</b> stačí <b>porucha jednoho zařízení nebo kabelu</b> a <b>může padnout celá síť</b>. A diagnostika je složitější.",
+     "hlas": "m2-7"
+    },
+    {
+     "kdo": "ty",
+     "text": "Odolnější je <b>dvojitý kruh</b>: když se jeden přeruší, data jdou druhým.",
+     "hlas": "m2-8"
+    },
+    {
+     "kdo": "vlk",
+     "text": "Dnes se to asi moc nevidí, co?",
+     "hlas": "m2-9"
+    },
+    {
+     "kdo": "ty",
+     "text": "Dnes je kruh <b>okrajový</b>. Ale do muzea se hodí! Jdu najít ten vadný uzel.",
+     "hlas": "m2-10"
+    }
+   ],
+   "poznamky": [
+    "<b>Kruh (ring)</b>: každé zařízení je propojené se <b>dvěma sousedními</b>.",
+    "Kruh: data jdou <b>jedním směrem</b> postupně přes všechny uzly.",
+    "Kruh: <b>token passing</b> → <b>žádné kolize</b>, rovnoměrné zatížení.",
+    "Kruh: porucha 1 zařízení/kabelu může shodit <b>celou síť</b> (jednoduchý kruh); odolnější je <b>dvojitý kruh</b>.",
+    "Kruh: <b>Token Ring (IBM)</b>, <b>FDDI</b>, dnes <b>okrajové</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Vyčistit starý počítač",
+     "hlaska": "Tady je prachu jak v jeskyni!",
+     "tema": "Kruh",
+     "soucastka": "ventilator"
+    },
+    {
+     "nazev": "Najít vadný uzel v kruhu",
+     "hlaska": "Který uzel přerušil kruh?",
+     "tema": "Kruh",
+     "soucastka": "sitovka"
+    },
+    {
+     "nazev": "Opravit spoj k sousedovi",
+     "hlaska": "Spoj mezi sousedy je přerušený.",
+     "tema": "Kruh",
+     "soucastka": "kabel"
+    },
+    {
+     "nazev": "Ověřit oběh tokenu",
+     "hlaska": "Token zase obíhá?",
+     "tema": "Kruh",
+     "soucastka": "mb"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Spokojený zákazník.",
+   "bonus": false
+  },
+  {
+   "id": "01-m4",
+   "nazev": "Výpadky na klinice",
+   "klient": "Poliklinika Jih",
+   "misto": {
+    "popis": "Poliklinika Jih",
+    "typ": "civic",
+    "ulice": "Kroměřížská",
+    "lat": 49.178963,
+    "lon": 16.686284
+   },
+   "problem": "Celé druhé patro je offline.",
+   "temata": [
+    "Strom"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "stastna",
+     "text": "Díky, že jste tu tak rychle. Celé druhé patro polikliniky je offline.",
+     "hlas": "m3-0"
+    },
+    {
+     "kdo": "ty",
+     "text": "Jakou tu máte síť?",
+     "hlas": "m3-1"
+    },
+    {
+     "kdo": "stastna",
+     "text": "<b>Stromovou topologii</b>. Nahoře je <b>kořenový switch</b>, pod ním switche na patrech a k nim počítače.",
+     "hlas": "m3-2"
+    },
+    {
+     "kdo": "ty",
+     "text": "Jasně, <b>hierarchické propojení</b>. Strom je vlastně <b>kombinace hvězdicové a sběrnicové topologie</b>.",
+     "hlas": "m3-3"
+    },
+    {
+     "kdo": "stastna",
+     "text": "Takže je to taková <b>hybridní topologie</b>?",
+     "hlas": "m3-4"
+    },
+    {
+     "kdo": "ty",
+     "text": "Přesně! Hybridní topologie je <b>kombinace dvou nebo více základních topologií</b> a strom je typický příklad.",
+     "hlas": "m3-5"
+    },
+    {
+     "kdo": "stastna",
+     "text": "Vybrali jsme ho, protože se <b>snadno rozšiřuje</b> a má <b>dobrou správu</b>. Je <b>vhodný pro velké sítě</b>.",
+     "hlas": "m3-6"
+    },
+    {
+     "kdo": "ty",
+     "text": "To ano, proto se používá v <b>podnikových a campus sítích</b> i v <b>datacentrech</b>. Má ale háček.",
+     "hlas": "m3-7"
+    },
+    {
+     "kdo": "stastna",
+     "text": "Jaký?",
+     "hlas": "m3-8"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Kořenový switch je kritický bod</b>. Když vypadne, odpojí se všechno pod ním. A má <b>vyšší nároky na hardware</b>, takže i <b>vyšší cenu</b>.",
+     "hlas": "m3-9"
+    },
+    {
+     "kdo": "stastna",
+     "text": "Tak to raději rychle opravte!",
+     "hlas": "m3-10"
+    }
+   ],
+   "poznamky": [
+    "<b>Strom (tree)</b>: <b>hierarchické</b> propojení, kořenový uzel → switche → zařízení.",
+    "Strom = <b>kombinace hvězdy a sběrnice</b> → je to příklad <b>hybridní</b> topologie.",
+    "<b>Hybridní topologie</b> = kombinace <b>dvou nebo více</b> základních topologií.",
+    "Strom: výhody <b>snadné rozšiřování, dobrá správa, velké sítě</b>.",
+    "Strom: <b>kořenový switch = kritický bod</b>, vyšší nároky na hardware a vyšší cena.",
+    "Strom: <b>podnikové a campus sítě, datacentra</b>; spolehlivost <b>vysoká</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Zkontrolovat kořenový switch",
+     "hlaska": "Nejdřív kořen stromu.",
+     "tema": "Strom",
+     "soucastka": "switch"
+    },
+    {
+     "nazev": "Propojit switch na patře",
+     "hlaska": "Uplink do druhého patra je vadný.",
+     "tema": "Strom",
+     "soucastka": "kabel"
+    },
+    {
+     "nazev": "Aktualizovat ovladače NIC",
+     "hlaska": "Ovladače síťovky jsou z doby kamenné.",
+     "tema": "Strom",
+     "soucastka": "sitovka"
+    },
+    {
+     "nazev": "Zkontrolovat disk",
+     "hlaska": "A pro jistotu kontrola disku.",
+     "tema": "Strom",
+     "soucastka": "disk"
+    }
+   ],
+   "odmena": 5000,
+   "dokonceno": "Spokojený zákazník.",
+   "bonus": false
+  },
+  {
+   "id": "01-m5",
+   "nazev": "Páteř datacentra",
+   "klient": "Datové centrum NetCore",
+   "misto": {
+    "popis": "Datové centrum NetCore",
+    "typ": "warehouse",
+    "ulice": "Langrova",
+    "lat": 49.17782,
+    "lon": 16.680257
+   },
+   "problem": "Potřebujeme redundantní síť, nic nesmí vypadnout.",
+   "temata": [
+    "Mesh"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "petr",
+     "text": "Ahoj! Tady nesmí vypadnout nic. Ani na vteřinu. Proto stavíme <b>mesh</b>.",
+     "hlas": "m4-0"
+    },
+    {
+     "kdo": "petr",
+     "text": "Poslední dobou mi v logu blikají divná přihlášení. Asi nic… Hlavně ať páteř drží.",
+     "hlas": "m4-1"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Full mesh</b>, tedy <b>úplné propojení</b>, kde je <b>každé zařízení propojené s každým</b>?",
+     "hlas": "m4-2"
+    },
+    {
+     "kdo": "petr",
+     "text": "Mezi páteřními routery ano. Jinde stačí <b>partial mesh</b>, kde je zařízení propojené <b>jen s některými</b>.",
+     "hlas": "m4-3"
+    },
+    {
+     "kdo": "ty",
+     "text": "Výhodou je <b>maximální spolehlivost a redundance</b>: <b>když vypadne linka, existuje alternativní cesta</b>.",
+     "hlas": "m4-4"
+    },
+    {
+     "kdo": "petr",
+     "text": "A nevýhodou cena. Full mesh potřebuje <b>n·(n−1)/2</b> spojení.",
+     "hlas": "m4-5"
+    },
+    {
+     "kdo": "ty",
+     "text": "Takže pro <b>4 zařízení 6 spojů</b>, pro <b>5 zařízení 10</b>. Proto je mesh <b>extrémně drahý</b>, spotřebuje <b>hodně kabelů</b> a má <b>složitou konfiguraci</b>.",
+     "hlas": "m4-6"
+    },
+    {
+     "kdo": "petr",
+     "text": "Proto se používá jen tam, kde to stojí za to: <b>páteřní sítě, WAN a kritická infrastruktura</b>.",
+     "hlas": "m4-7"
+    },
+    {
+     "kdo": "ty",
+     "text": "A doma? Tam mám <b>bezdrátovou mesh</b>. Zařízení se propojují bezdrátově a <b>každý uzel může být opakovačem</b>, třeba <b>WiFi Mesh</b> nebo <b>Zigbee</b>.",
+     "hlas": "m4-8"
+    },
+    {
+     "kdo": "petr",
+     "text": "Přesně. Tak si to shrňme: <b>nejspolehlivější je mesh</b>, ale <b>nejdražší</b> a nejnáročnější na správu.",
+     "hlas": "m4-9"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Nejméně spolehlivá je sběrnice</b>. <b>Hvězda</b> je spolehlivá, levnější a snadno se spravuje, proto je <b>standard v LAN</b>.",
+     "hlas": "m4-10"
+    },
+    {
+     "kdo": "petr",
+     "text": "A ještě něco o logické topologii: fyzicky hvězdicová síť může <b>logicky fungovat jako kruh</b>, třeba <b>Token Ring přes hub</b>.",
+     "hlas": "m4-11"
+    },
+    {
+     "kdo": "ty",
+     "text": "Rozumím. Jdu propojit páteř!",
+     "hlas": "m4-12"
+    }
+   ],
+   "poznamky": [
+    "<b>Full mesh</b> = každý s každým; <b>partial mesh</b> = jen s některými.",
+    "Mesh: <b>maximální spolehlivost a redundance</b>, při výpadku linky je <b>alternativní cesta</b>.",
+    "Full mesh: <b>n·(n−1)/2</b> spojů (4 → 6, 5 → 10, 6 → 15).",
+    "Mesh: <b>extrémně drahý</b>, hodně kabelů, složitá konfigurace; použití: <b>páteř, WAN, kritická infrastruktura</b>.",
+    "<b>Bezdrátová mesh</b>: každý uzel může být opakovačem (<b>WiFi Mesh, Zigbee</b>).",
+    "Srovnání spolehlivosti: sběrnice <b>nízká</b> · kruh <b>střední</b> · hvězda a strom <b>vysoká</b> · mesh <b>maximální</b>.",
+    "Logická ≠ fyzická: fyzická hvězda může logicky fungovat jako <b>kruh</b> (Token Ring přes hub)."
+   ],
+   "kroky": [
+    {
+     "nazev": "Navrhnout zapojení páteře",
+     "hlaska": "Páteř musí mít záložní cesty.",
+     "tema": "Mesh",
+     "soucastka": "switch"
+    },
+    {
+     "nazev": "Natáhnout záložní trasy",
+     "hlaska": "Táhnu druhou trasu kabelů.",
+     "tema": "Mesh",
+     "soucastka": "kabel"
+    },
+    {
+     "nazev": "Nastavit RAID",
+     "hlaska": "Data zrcadlíme na dva disky.",
+     "tema": "Mesh",
+     "soucastka": "disk"
+    },
+    {
+     "nazev": "Rozšířit paměť serveru",
+     "hlaska": "Server dostane víc RAM.",
+     "tema": "Mesh",
+     "soucastka": "ram"
+    }
+   ],
+   "odmena": 9000,
+   "dokonceno": "Páteř je redundantní, ale v logu je podpis v.zamek. Čekají tě bonusové zakázky.",
+   "bonus": false
+  },
+  {
+   "id": "01-m6",
+   "nazev": "Šílený profesor",
+   "klient": "Univerzita – katedra fyziky",
+   "misto": {
+    "popis": "Univerzita – katedra fyziky",
+    "typ": "civic",
+    "ulice": "Řípská",
+    "lat": 49.174973,
+    "lon": 16.681054
+   },
+   "problem": "Moje laboratorní síť je hybrid, a teď se hybridně rozbila!",
+   "temata": [
+    "Další"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "profesor",
+     "text": "Á, technik! Vstupte, ale nešlapejte na ty kabely, jsou to… experimenty.",
+     "hlas": "m5-0"
+    },
+    {
+     "kdo": "ty",
+     "text": "Dobrý den, pane profesore. Co se tu stalo?",
+     "hlas": "m5-1"
+    },
+    {
+     "kdo": "ty",
+     "text": "Hledám Viktora Zámka. Prý byl váš student.",
+     "hlas": "m5-2"
+    },
+    {
+     "kdo": "profesor",
+     "text": "Viktor? Můj nejlepší a nejtvrdohlavější student! Pořád tvrdil, že <b>sběrnice</b> stačí na všechno, protože je <b>levná</b>.",
+     "hlas": "m5-3"
+    },
+    {
+     "kdo": "profesor",
+     "text": "Byl tu včera večer, prý mi „vylepšoval“ laboratoř. A od té doby nic nefunguje!",
+     "hlas": "m5-4"
+    },
+    {
+     "kdo": "profesor",
+     "text": "Moje laboratorní síť je <b>hybridní topologie</b>! To je <b>kombinace dvou nebo více základních topologií</b>.",
+     "hlas": "m5-5"
+    },
+    {
+     "kdo": "ty",
+     "text": "Takže tu máte kousek hvězdy a kousek sběrnice?",
+     "hlas": "m5-6"
+    },
+    {
+     "kdo": "profesor",
+     "text": "Přesně! Mimochodem, i <b>stromová topologie je hybrid</b>: je to <b>kombinace hvězdy a sběrnice</b>. Hvězdy navěšené na páteř!",
+     "hlas": "m5-7"
+    },
+    {
+     "kdo": "ty",
+     "text": "A co ty krabičky na stropě?",
+     "hlas": "m5-8"
+    },
+    {
+     "kdo": "profesor",
+     "text": "To je <b>bezdrátová mesh</b>! Zařízení se <b>propojují bezdrátově</b> a tvoří <b>síťovou strukturu</b>.",
+     "hlas": "m5-9"
+    },
+    {
+     "kdo": "profesor",
+     "text": "A nejlepší na tom je, že <b>každý uzel může být opakovačem</b>. Přepošle signál dál, i když je hlavní router daleko.",
+     "hlas": "m5-10"
+    },
+    {
+     "kdo": "ty",
+     "text": "To znám. Doma máme <b>WiFi Mesh</b>, a chytré žárovky jedou přes <b>Zigbee</b>.",
+     "hlas": "m5-11"
+    },
+    {
+     "kdo": "profesor",
+     "text": "Výborně, mladý muži! A teď otázka za milion: <b>musí se logická topologie shodovat s fyzickou</b>?",
+     "hlas": "m5-12"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Nemusí.</b> Fyzická je <b>jak vedou kabely</b>, logická <b>jak data skutečně putují</b>.",
+     "hlas": "m5-13"
+    },
+    {
+     "kdo": "profesor",
+     "text": "Bravo! Třeba <b>fyzicky hvězdicová síť</b> může <b>logicky fungovat jako kruh</b>, to je <b>Token Ring přes hub</b>. Kabely do hvězdy, data dokola!",
+     "hlas": "m5-14"
+    },
+    {
+     "kdo": "ty",
+     "text": "Tak jdu na to, než něco vybuchne. A kde je Viktor teď?",
+     "hlas": "m5-15"
+    },
+    {
+     "kdo": "profesor",
+     "text": "Kdysi dělal technika na <b>taxi dispečinku</b> u pana Rychlíka. Zkuste to tam. A nic nevybuchne! …Asi.",
+     "hlas": "m5-16"
+    }
+   ],
+   "poznamky": [
+    "<b>Hybridní topologie</b> = kombinace <b>dvou nebo více</b> základních topologií.",
+    "<b>Stromová</b> topologie je hybrid <b>hvězdy a sběrnice</b>.",
+    "<b>Bezdrátová mesh</b>: zařízení se propojují bezdrátově, <b>každý uzel může být opakovačem</b>.",
+    "Příklady bezdrátové mesh: <b>WiFi Mesh</b>, <b>Zigbee</b>.",
+    "Logická topologie se <b>nemusí shodovat</b> s fyzickou: fyzická hvězda → logicky <b>kruh</b> (Token Ring přes hub)."
+   ],
+   "kroky": [
+    {
+     "nazev": "Najít, kde se potkává hvězda a sběrnice",
+     "hlaska": "Tady se hvězda napojuje na starou sběrnici.",
+     "tema": "Další",
+     "soucastka": "switch"
+    },
+    {
+     "nazev": "Vyměnit páteřní kabel hybridu",
+     "hlaska": "Páteřní kabel je přepálený.",
+     "tema": "Další",
+     "soucastka": "kabel"
+    },
+    {
+     "nazev": "Spárovat bezdrátové mesh uzly",
+     "hlaska": "Mesh uzly se zase vidí navzájem.",
+     "tema": "Další",
+     "soucastka": "sitovka"
+    },
+    {
+     "nazev": "Ověřit logický tok dat",
+     "hlaska": "Data teď putují tak, jak mají.",
+     "tema": "Další",
+     "soucastka": "mb"
+    }
+   ],
+   "odmena": 6000,
+   "dokonceno": "Spokojený zákazník.",
+   "bonus": true
+  },
+  {
+   "id": "01-m7",
+   "nazev": "Naštvaný řidič",
+   "klient": "Taxi Rychlík – dispečink",
+   "misto": {
+    "popis": "Taxi Rychlík – dispečink",
+    "typ": "warehouse",
+    "ulice": "Mikulčická",
+    "lat": 49.178313,
+    "lon": 16.683308
+   },
+   "problem": "Dispečink nevidí auta a já tu troubím už hodinu!",
+   "temata": [
+    "Srovnání"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "ridic",
+     "text": "No KONEČNĚ! Troubím tu na vás hodinu! Dispečink nevidí ani jedno auto!",
+     "hlas": "m6-0"
+    },
+    {
+     "kdo": "ty",
+     "text": "Klid, pane Rychlík, hned to bude. Jakou tu máte síť?",
+     "hlas": "m6-1"
+    },
+    {
+     "kdo": "ridic",
+     "text": "Co já vím! Zapojoval to Viktor, co u mě kdysi dělal techniku. <b>Sběrnicí</b>, že prý je to <b>levné</b>!",
+     "hlas": "m6-2"
+    },
+    {
+     "kdo": "ridic",
+     "text": "A dneska ráno tu zase byl! S notebookem. Ptal se, kudy vede kabel… a pak to celé lehlo!",
+     "hlas": "m6-3"
+    },
+    {
+     "kdo": "ty",
+     "text": "Levné je. Sběrnice má <b>nízkou cenu</b> a <b>nízkou náročnost správy</b>. Ale taky <b>nízkou spolehlivost</b>, a dnes se <b>skoro nepoužívá</b>.",
+     "hlas": "m6-4"
+    },
+    {
+     "kdo": "ridic",
+     "text": "Tak co mám mít? Řekněte mi to rovnou, nemám čas!",
+     "hlas": "m6-5"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Hvězdu.</b> Má <b>vysokou spolehlivost</b>, <b>střední cenu</b> a <b>nízkou náročnost správy</b>. Je to <b>nejrozšířenější topologie v LAN</b>.",
+     "hlas": "m6-6"
+    },
+    {
+     "kdo": "ridic",
+     "text": "A ten kruh, co má kamarád v autoservisu?",
+     "hlas": "m6-7"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Kruh</b> má <b>střední spolehlivost</b>, <b>střední cenu</b> i <b>střední náročnost správy</b>. Dnes je to spíš <b>okrajové</b>.",
+     "hlas": "m6-8"
+    },
+    {
+     "kdo": "ridic",
+     "text": "Hmpf. A ty velký firmy?",
+     "hlas": "m6-9"
+    },
+    {
+     "kdo": "ty",
+     "text": "Ty mají <b>strom</b>: <b>vysoká spolehlivost</b>, ale <b>vyšší cena</b> a <b>střední náročnost správy</b>. Používá se v <b>podnikových sítích a kampusech</b>.",
+     "hlas": "m6-10"
+    },
+    {
+     "kdo": "ty",
+     "text": "A úplně nahoře je <b>mesh</b>: <b>maximální spolehlivost</b>, <b>velmi vysoká cena</b> a <b>vysoká náročnost správy</b>. To je pro <b>páteřní a kritické sítě a WAN</b>.",
+     "hlas": "m6-11"
+    },
+    {
+     "kdo": "ridic",
+     "text": "Takže sběrnice a kruh jsou staré krámy?",
+     "hlas": "m6-12"
+    },
+    {
+     "kdo": "ty",
+     "text": "Dá se to tak říct. <b>Sběrnicová a kruhová topologie jsou dnes převážně historické.</b>",
+     "hlas": "m6-13"
+    },
+    {
+     "kdo": "ridic",
+     "text": "Tak mi tu udělejte tu hvězdu. A rychle, zákazníci čekají!",
+     "hlas": "m6-14"
+    },
+    {
+     "kdo": "ridic",
+     "text": "Jo, a ten Viktor? Jel jsem kolem nádraží a viděl jsem ho, jak tam leze do <b>rozvaděče</b>!",
+     "hlas": "m6-15"
+    }
+   ],
+   "poznamky": [
+    "Sběrnice: spolehlivost <b>nízká</b>, cena <b>nízká</b>, správa <b>nízká</b>, dnes <b>téměř žádné použití</b>.",
+    "Hvězda: spolehlivost <b>vysoká</b>, cena <b>střední</b>, správa <b>nízká</b>, <b>nejrozšířenější v LAN</b>.",
+    "Kruh: spolehlivost <b>střední</b>, cena <b>střední</b>, správa <b>střední</b>, dnes <b>okrajové</b>.",
+    "Strom: spolehlivost <b>vysoká</b>, cena <b>vyšší</b>, správa <b>střední</b>, <b>podnikové sítě, campus</b>.",
+    "Mesh: spolehlivost <b>maximální</b>, cena <b>velmi vysoká</b>, správa <b>vysoká</b>, <b>páteřní, kritické, WAN</b>.",
+    "Sběrnice a kruh jsou dnes <b>převážně historické</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Zkontrolovat záložní zdroj",
+     "hlaska": "Záložní zdroj pípá, baterka je mrtvá.",
+     "tema": "Srovnání",
+     "soucastka": "zdroj"
+    },
+    {
+     "nazev": "Vyměnit přetížený switch",
+     "hlaska": "Starý switch už to nedával.",
+     "tema": "Srovnání",
+     "soucastka": "switch"
+    },
+    {
+     "nazev": "Přepojit kabely do hvězdy",
+     "hlaska": "Každý počítač svůj kabel, jako v učebnici.",
+     "tema": "Srovnání",
+     "soucastka": "kabel"
+    },
+    {
+     "nazev": "Obnovit databázi jízd",
+     "hlaska": "Databáze jízd je zpátky.",
+     "tema": "Srovnání",
+     "soucastka": "disk"
+    }
+   ],
+   "odmena": 7000,
+   "dokonceno": "Spokojený zákazník.",
+   "bonus": true
+  },
+  {
+   "id": "01-m8",
+   "nazev": "Velké finále",
+   "klient": "Hlavní nádraží – tabule",
+   "misto": {
+    "popis": "Hlavní nádraží – tabule",
+    "typ": "civic",
+    "ulice": "Přemyslovo náměstí",
+    "lat": 49.177063,
+    "lon": 16.68649
+   },
+   "problem": "Zhasly všechny odjezdové tabule. Pan Plecháček to viděl jako první.",
+   "temata": [
+    "Základy",
+    "Hvězda",
+    "Sběrnice",
+    "Kruh",
+    "Strom",
+    "Mesh",
+    "Další",
+    "Srovnání"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "plechacek",
+     "text": "Dobrý den, mladej! Sbírám tu plechovky dvacet let a tabule nikdy nezhasly. Až dneska.",
+     "hlas": "m7-0"
+    },
+    {
+     "kdo": "ty",
+     "text": "Dobrý den. Vy jste to nahlásil? Nebyl tu kluk v černé kapuci?",
+     "hlas": "m7-1"
+    },
+    {
+     "kdo": "plechacek",
+     "text": "Byl. Seděl tamhle u rozvaděče s notebookem a mumlal něco o <b>jednom bodu selhání</b>. Pak tabule zhasly.",
+     "hlas": "m7-2"
+    },
+    {
+     "kdo": "plechacek",
+     "text": "Jo. A víte, co vám řeknu? Kdysi jsem dělal na poště u počítačů. Tak si to s váma zopakuju, ať to nespletete.",
+     "hlas": "m7-3"
+    },
+    {
+     "kdo": "plechacek",
+     "text": "<b>Topologie</b> určuje, <b>jak jsou zařízení v síti fyzicky nebo logicky propojena</b>. Fyzická = kabely, logická = cesta dat.",
+     "hlas": "m7-4"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Sběrnice</b>: všichni na <b>jedné společné kabeláži</b>, data jdou <b>oběma směry</b>. Když se kabel přeruší, padá <b>celá síť</b>.",
+     "hlas": "m7-5"
+    },
+    {
+     "kdo": "plechacek",
+     "text": "<b>Kruh</b>: data jdou <b>jedním směrem</b> postupně přes všechny uzly. Vysílá jen ten, kdo má <b>token</b>, proto <b>žádné kolize</b>.",
+     "hlas": "m7-6"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Hvězda</b>: všichni přes <b>centrální switch</b>. Vadný kabel vyřadí <b>jen jedno zařízení</b>, vadný switch celou síť.",
+     "hlas": "m7-7"
+    },
+    {
+     "kdo": "plechacek",
+     "text": "<b>Strom</b>: hvězdy pověšené na páteři, hierarchicky. Pro <b>velké podnikové sítě</b>.",
+     "hlas": "m7-8"
+    },
+    {
+     "kdo": "ty",
+     "text": "A <b>mesh</b>: každý s každým, <b>n·(n−1)/2</b> spojů, <b>maximální spolehlivost</b>, ale <b>nejdražší</b>.",
+     "hlas": "m7-9"
+    },
+    {
+     "kdo": "plechacek",
+     "text": "Dneska je <b>standardem v LAN hvězda</b>, <b>strom</b> pro firmy, <b>mesh</b> pro kritickou infrastrukturu. <b>Sběrnice a kruh</b> jsou <b>historie</b>, jako já.",
+     "hlas": "m7-10"
+    },
+    {
+     "kdo": "ty",
+     "text": "Vy ještě nejste historie, pane Plecháček. Díky za opakování!",
+     "hlas": "m7-11"
+    },
+    {
+     "kdo": "plechacek",
+     "text": "Tak běžte. A kdybyste našel nějakou plechovku, víte, kde mě najdete. ♻️",
+     "hlas": "m7-12"
+    }
+   ],
+   "poznamky": [
+    "<b>Shrnutí</b>: topologie určuje, jak jsou zařízení <b>fyzicky nebo logicky</b> propojena.",
+    "<b>Hvězda</b> = dnešní <b>standard LAN</b> (spolehlivá, snadná správa).",
+    "<b>Strom</b> = rozsáhlé <b>podnikové sítě</b>; <b>mesh</b> = <b>kritická infrastruktura a páteř</b>.",
+    "<b>Sběrnice a kruh</b> jsou dnes převážně <b>historické</b>.",
+    "Finále: otázky ze <b>všech</b> témat, a je jich <b>šest</b>!"
+   ],
+   "kroky": [
+    {
+     "nazev": "Nahodit napájení tabulí",
+     "hlaska": "Nejdřív proud, jinak se nic nerozsvítí.",
+     "tema": "",
+     "soucastka": "zdroj"
+    },
+    {
+     "nazev": "Zkontrolovat switch v rozvaděči",
+     "hlaska": "Rozvaděč je plný holubího peří…",
+     "tema": "",
+     "soucastka": "switch"
+    },
+    {
+     "nazev": "Vyměnit kabel k nástupišti 3",
+     "hlaska": "Tenhle kabel někdo přejel vozíkem.",
+     "tema": "",
+     "soucastka": "kabel"
+    },
+    {
+     "nazev": "Vyčistit ventilátor serveru",
+     "hlaska": "Ventilátor je ucpaný prachem.",
+     "tema": "",
+     "soucastka": "ventilator"
+    },
+    {
+     "nazev": "Ověřit síťovku řídicího PC",
+     "hlaska": "Síťovka v řídicím PC je v pořádku.",
+     "tema": "",
+     "soucastka": "sitovka"
+    },
+    {
+     "nazev": "Spustit tabule a test",
+     "hlaska": "Rozsvěcujeme tabule!",
+     "tema": "",
+     "soucastka": "mb"
+    }
+   ],
+   "odmena": 12000,
+   "dokonceno": "Tabule zase svítí a Viktor dostal druhou šanci.",
+   "bonus": true
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "marta",
+   "text": "Síť města je zase v pořádku. Viktor pochopil, že stačí <b>jeden bod selhání</b> a všechno padne."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Nastupuju u vás na zkoušku. Pod dohledem a bez sběrnic, slibuju."
+  },
+  {
+   "kdo": "marta",
+   "text": "Dobře. Brno má ale devětadvacet městských částí a telefon mi nepřestává zvonit. Příště jedete do Černovic."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "01-a01",
+   "tema": "Základy",
+   "text": "Co popisuje topologie sítě?",
+   "moznosti": [
+    "Jak jsou zařízení (uzly) propojena a jak spolu komunikují",
+    "Jakou rychlostí běží internet",
+    "Kolik stojí síťové prvky",
+    "Jaký operační systém mají počítače"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Topologie popisuje, jak jsou jednotlivá zařízení (uzly) v síti propojena a jak spolu komunikují.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-a02",
+   "tema": "Základy",
+   "text": "Co popisuje FYZICKÁ topologie?",
+   "moznosti": [
+    "Jak jsou vedeny kabely",
+    "Jak data skutečně putují",
+    "Kdo je správce sítě",
+    "Jaké jsou IP adresy"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Fyzická topologie = jak jsou kabely vedeny (skutečné zapojení).",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-a03",
+   "tema": "Základy",
+   "text": "Co popisuje LOGICKÁ topologie?",
+   "moznosti": [
+    "Jak data skutečně putují",
+    "Jak jsou vedeny kabely",
+    "Barvy kabelů",
+    "Umístění serverovny"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Logická topologie = způsob, jakým data skutečně putují.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-a04",
+   "tema": "Základy",
+   "text": "Musí se logická topologie shodovat s fyzickou?",
+   "moznosti": [
+    "Ne, může se lišit",
+    "Ano, vždy musí být stejné",
+    "Ano, jinak síť nefunguje",
+    "Logická topologie neexistuje"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Logická topologie se nemusí shodovat s fyzickou. Např. fyzicky hvězdicová síť může logicky fungovat jako kruh (Token Ring přes hub).",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-a05",
+   "tema": "Základy",
+   "text": "Jak se v textu o topologiích nazývají jednotlivá zařízení v síti?",
+   "moznosti": [
+    "Uzly",
+    "Kořeny",
+    "Tokeny",
+    "Sběrnice"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zařízení v síti se označují jako uzly.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-b01",
+   "tema": "Hvězda",
+   "text": "Jak jsou zapojena zařízení v hvězdicové topologii?",
+   "moznosti": [
+    "K centrálnímu prvku, každé svým vlastním kabelem",
+    "Na jeden společný kabel",
+    "Do kruhu, každé ke dvěma sousedům",
+    "Každé s každým"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Ve hvězdě jsou všechna zařízení připojena k centrálnímu prvku a každé má svůj vlastní kabel.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-b02",
+   "tema": "Hvězda",
+   "text": "Jaký prvek je centrem hvězdicové topologie?",
+   "moznosti": [
+    "Switch (nebo hub)",
+    "Token",
+    "Koaxiální kabel",
+    "Terminátor"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Centrálním prvkem hvězdy je switch, případně hub.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-b03",
+   "tema": "Hvězda",
+   "text": "Kudy jdou data ve hvězdicové topologii?",
+   "moznosti": [
+    "Vždy přes centrální prvek",
+    "Postupně přes všechny uzly",
+    "Přímo mezi každými dvěma zařízeními",
+    "Oběma směry po jednom kabelu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Ve hvězdě jdou data vždy přes centrální prvek (switch/hub).",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-b04",
+   "tema": "Hvězda",
+   "text": "Co se stane ve hvězdě při poruše JEDNOHO kabelu?",
+   "moznosti": [
+    "Je ovlivněno jen jedno zařízení",
+    "Spadne celá síť",
+    "Data se otočí opačným směrem",
+    "Vzniknou kolize v celé síti"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Každé zařízení má vlastní kabel, takže porucha jednoho kabelu ovlivní jen jedno zařízení.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-b05",
+   "tema": "Hvězda",
+   "text": "Co je ve hvězdicové topologii „single point of failure“?",
+   "moznosti": [
+    "Centrální prvek (switch/hub)",
+    "Kabel k jednomu počítači",
+    "Síťová karta",
+    "Token"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Centrální prvek je jediný bod selhání. Když vypadne, nejede nic.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-b06",
+   "tema": "Hvězda",
+   "text": "Co je nevýhodou hvězdicové topologie?",
+   "moznosti": [
+    "Vyšší spotřeba kabelu",
+    "Obtížné hledání závad",
+    "Časté kolize kvůli tokenu",
+    "Nedá se rozšiřovat"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nevýhody hvězdy: vyšší spotřeba kabelu a centrální prvek jako single point of failure.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-b07",
+   "tema": "Hvězda",
+   "text": "Která topologie je nejběžnější v moderních LAN sítích?",
+   "moznosti": [
+    "Hvězdicová",
+    "Sběrnicová",
+    "Kruhová",
+    "Full mesh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Hvězdicová topologie je dnes standardem pro LAN díky spolehlivosti a snadné správě.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-b08",
+   "tema": "Hvězda",
+   "text": "Co je VÝHODOU hvězdicové topologie?",
+   "moznosti": [
+    "Snadná diagnostika a rozšiřování",
+    "Nejmenší spotřeba kabelu",
+    "Nemá žádný kritický bod",
+    "Data jdou jen jedním směrem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Výhody hvězdy: porucha kabelu ovlivní jen 1 zařízení, snadná diagnostika a rozšiřování, vysoká spolehlivost.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-c01",
+   "tema": "Sběrnice",
+   "text": "Jak jsou zapojena zařízení ve sběrnicové topologii?",
+   "moznosti": [
+    "K jedné společné kabeláži (sběrnici)",
+    "Každé vlastním kabelem do switche",
+    "Do kruhu",
+    "Každé s každým"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Ve sběrnici jsou všechna zařízení připojena k jedné společné kabeláži.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-c02",
+   "tema": "Sběrnice",
+   "text": "Kterým směrem putují data po sběrnici?",
+   "moznosti": [
+    "Oběma směry",
+    "Jen jedním směrem",
+    "Jen ke switchi",
+    "Jen od kořene dolů"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Po sběrnici putují data oběma směry.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-c03",
+   "tema": "Sběrnice",
+   "text": "Které zařízení na sběrnici data přijme?",
+   "moznosti": [
+    "Pouze to, kterému jsou určena",
+    "Všechna zařízení je zpracují",
+    "Jen první zařízení na kabelu",
+    "Jen to, které má token"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Každé zařízení na sběrnici přijímá pouze data určená jemu.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-c04",
+   "tema": "Sběrnice",
+   "text": "Co se stane při poruše kabelu ve sběrnicové topologii?",
+   "moznosti": [
+    "Padá celá síť",
+    "Vypadne jen jedno zařízení",
+    "Data půjdou záložní cestou",
+    "Nic, síť se sama opraví"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při poruše kabelu sběrnice padá celá síť, protože všichni sdílejí jeden kabel.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-c05",
+   "tema": "Sběrnice",
+   "text": "Jaká metoda se ve sběrnici používá kvůli kolizím?",
+   "moznosti": [
+    "CSMA/CD",
+    "Token passing",
+    "Mesh routing",
+    "Dvojitý kruh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při větším provozu vznikají kolize, sběrnice používá metodu CSMA/CD.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-c06",
+   "tema": "Sběrnice",
+   "text": "Co je VÝHODOU sběrnicové topologie?",
+   "moznosti": [
+    "Jednoduchá a levná, malá spotřeba kabelu",
+    "Maximální spolehlivost",
+    "Snadné hledání závad",
+    "Žádné kolize"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Sběrnice je jednoduchá, levná a stačí jí málo kabelu.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-c07",
+   "tema": "Sběrnice",
+   "text": "Ve které historické síti se používala sběrnice?",
+   "moznosti": [
+    "10Base2 (tenký Ethernet)",
+    "WiFi Mesh",
+    "Zigbee",
+    "FDDI"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Sběrnice se používala v sítích 10Base2 (tenký Ethernet). Dnes se nepoužívá.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-c08",
+   "tema": "Sběrnice",
+   "text": "Jak je to se sběrnicovou topologií dnes?",
+   "moznosti": [
+    "Téměř se nepoužívá, je historická",
+    "Je nejběžnější v LAN",
+    "Používá se v páteři internetu",
+    "Je standardem v datacentrech"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Sběrnicová topologie se dnes již téměř nepoužívá.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-c09",
+   "tema": "Sběrnice",
+   "text": "Jaká je spolehlivost sběrnicové topologie (podle srovnání)?",
+   "moznosti": [
+    "Nízká",
+    "Střední",
+    "Vysoká",
+    "Maximální"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Srovnání: sběrnice má nízkou spolehlivost, nízkou cenu a nízkou náročnost správy.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-d01",
+   "tema": "Kruh",
+   "text": "Jak jsou zapojena zařízení v kruhové topologii?",
+   "moznosti": [
+    "Každé je propojeno se dvěma sousedními",
+    "Každé s každým",
+    "Všechna k jednomu switchi",
+    "Všechna na jeden kabel s konci"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V kruhu je každé zařízení propojeno se dvěma sousedními.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-d02",
+   "tema": "Kruh",
+   "text": "Jak putují data v kruhové topologii?",
+   "moznosti": [
+    "Jedním směrem, postupně přes všechny uzly",
+    "Oběma směry najednou",
+    "Vždy přes centrální switch",
+    "Přímo k cíli bez mezikroků"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Data putují jedním směrem a procházejí postupně všemi uzly, dokud nedorazí k cíli.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-d03",
+   "tema": "Kruh",
+   "text": "Proč v kruhové topologii nevznikají kolize?",
+   "moznosti": [
+    "Díky token passing",
+    "Díky CSMA/CD",
+    "Díky switchi uprostřed",
+    "Protože má jen dvě zařízení"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kruh používá token passing: vysílá jen ten, kdo má token, takže nejsou kolize.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-d04",
+   "tema": "Kruh",
+   "text": "Co je nevýhodou jednoduchého kruhu?",
+   "moznosti": [
+    "Porucha jednoho zařízení nebo kabelu může shodit celou síť",
+    "Vysoká spotřeba kabelu jako u mesh",
+    "Neustálé kolize",
+    "Nelze jím posílat data"
+   ],
+   "spravna": 0,
+   "vysvetleni": "U jednoduchého kruhu může porucha jediného zařízení nebo kabelu shodit celou síť.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-d05",
+   "tema": "Kruh",
+   "text": "Které sítě jsou příkladem kruhové topologie?",
+   "moznosti": [
+    "Token Ring (IBM) a FDDI",
+    "10Base2 a Zigbee",
+    "WiFi Mesh a WAN",
+    "Campus sítě"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kruhová topologie: Token Ring (IBM) a FDDI, dnes již okrajové.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-d06",
+   "tema": "Kruh",
+   "text": "Jaká varianta kruhu je odolnější?",
+   "moznosti": [
+    "Dvojitý kruh",
+    "Poloviční kruh",
+    "Kruh bez tokenu",
+    "Kruh se sběrnicí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Odolnější variantou je dvojitý kruh: při přerušení jednoho kruhu může provoz jít druhým.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-d07",
+   "tema": "Kruh",
+   "text": "Co je VÝHODOU kruhové topologie?",
+   "moznosti": [
+    "Rovnoměrné zatížení a žádné kolize",
+    "Nejnižší cena ze všech",
+    "Porucha neovlivní nic",
+    "Nejjednodušší diagnostika"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Výhody kruhu: rovnoměrné zatížení a žádné kolize (token passing).",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-d08",
+   "tema": "Kruh",
+   "text": "Jak se kruhová topologie používá dnes?",
+   "moznosti": [
+    "Okrajově",
+    "Je nejrozšířenější v LAN",
+    "Ve všech domácnostech",
+    "Jako páteř internetu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kruhová topologie je dnes okrajová.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-e01",
+   "tema": "Strom",
+   "text": "Co je stromová topologie?",
+   "moznosti": [
+    "Hierarchické propojení: kombinace hvězdy a sběrnice",
+    "Každé zařízení propojené s každým",
+    "Jeden kruh se dvěma tokeny",
+    "Bezdrátová síť bez kabelů"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Strom je kombinace hvězdicové a sběrnicové topologie, tedy hierarchické propojení.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-e02",
+   "tema": "Strom",
+   "text": "Co je kritickým bodem stromové topologie?",
+   "moznosti": [
+    "Kořenový switch",
+    "Kabel ke koncovému zařízení",
+    "Token",
+    "Terminátor"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kořenový switch je kritický bod. Když vypadne, odpojí se vše pod ním.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-e03",
+   "tema": "Strom",
+   "text": "Co je VÝHODOU stromové topologie?",
+   "moznosti": [
+    "Snadné rozšiřování a dobrá správa, vhodná pro velké sítě",
+    "Nejnižší cena",
+    "Žádný kritický bod",
+    "Nepotřebuje switche"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Výhody stromu: snadné rozšiřování, dobrá správa, vhodnost pro velké sítě.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-e04",
+   "tema": "Strom",
+   "text": "Kde se stromová topologie používá?",
+   "moznosti": [
+    "V podnikových a campus sítích a datacentrech",
+    "Jen v historických sítích 10Base2",
+    "Jen v muzeích",
+    "Jen mezi dvěma počítači"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Strom: rozsáhlé podnikové sítě, campus sítě, datacentra.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-e05",
+   "tema": "Strom",
+   "text": "Co je nevýhodou stromové topologie (kromě kořenového switche)?",
+   "moznosti": [
+    "Vyšší nároky na hardware",
+    "Data jdou jen jedním směrem",
+    "Nedá se rozšiřovat",
+    "Časté kolize na koaxu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Strom má vyšší nároky na hardware, a tedy i vyšší cenu.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-e06",
+   "tema": "Strom",
+   "text": "Co je hybridní topologie?",
+   "moznosti": [
+    "Kombinace dvou nebo více základních topologií",
+    "Topologie jen pro bezdrátové sítě",
+    "Kruh se dvěma tokeny",
+    "Síť s jedním počítačem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Hybridní topologie je kombinace dvou nebo více základních topologií.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-e07",
+   "tema": "Strom",
+   "text": "Která topologie je uváděna jako příklad hybridu hvězdy a sběrnice?",
+   "moznosti": [
+    "Stromová",
+    "Kruhová",
+    "Full mesh",
+    "Bezdrátová mesh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Stromová topologie je hybrid hvězdy a sběrnice.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-f01",
+   "tema": "Mesh",
+   "text": "Co znamená FULL mesh?",
+   "moznosti": [
+    "Každé zařízení je propojeno s každým",
+    "Každé je propojeno jen s některými",
+    "Všechna jsou na jednom kabelu",
+    "Všechna vedou do jednoho switche"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Full mesh = úplné propojení: každé zařízení s každým.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-f02",
+   "tema": "Mesh",
+   "text": "Co znamená PARTIAL mesh?",
+   "moznosti": [
+    "Zařízení jsou propojena jen s některými",
+    "Každé s každým",
+    "Jen dvě zařízení v síti",
+    "Polovina sítě je vypnutá"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Partial mesh = částečné propojení: zařízení jsou propojena jen s některými dalšími.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-f03",
+   "tema": "Mesh",
+   "text": "Kolik spojení vyžaduje full mesh pro n zařízení?",
+   "moznosti": [
+    "n·(n−1)/2",
+    "n",
+    "2·n",
+    "n·n"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Full mesh vyžaduje n·(n−1)/2 spojení.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-f04",
+   "tema": "Mesh",
+   "text": "Kolik spojení potřebuje full mesh pro 4 zařízení?",
+   "moznosti": [
+    "6",
+    "4",
+    "8",
+    "12"
+   ],
+   "spravna": 0,
+   "vysvetleni": "4·(4−1)/2 = 4·3/2 = 6 spojení.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vypocet": "4*3/2"
+  },
+  {
+   "id": "01-f05",
+   "tema": "Mesh",
+   "text": "Kolik spojení potřebuje full mesh pro 5 zařízení?",
+   "moznosti": [
+    "10",
+    "5",
+    "20",
+    "25"
+   ],
+   "spravna": 0,
+   "vysvetleni": "5·(5−1)/2 = 5·4/2 = 10 spojení.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vypocet": "5*4/2"
+  },
+  {
+   "id": "01-f06",
+   "tema": "Mesh",
+   "text": "Co je hlavní VÝHODOU mesh topologie?",
+   "moznosti": [
+    "Maximální spolehlivost a redundance, existuje alternativní cesta",
+    "Nejnižší cena",
+    "Nejmenší spotřeba kabelu",
+    "Nejjednodušší konfigurace"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Mesh má maximální spolehlivost a redundanci. Při výpadku linky existuje alternativní cesta.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-f07",
+   "tema": "Mesh",
+   "text": "Co je NEVÝHODOU mesh topologie?",
+   "moznosti": [
+    "Extrémně vysoká cena, spotřeba kabelů a složitá konfigurace",
+    "Porucha kabelu shodí celou síť",
+    "Kolize řešené CSMA/CD",
+    "Data jdou jen jedním směrem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Mesh je extrémně drahý, spotřebuje mnoho kabelů a má složitou konfiguraci.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-f08",
+   "tema": "Mesh",
+   "text": "Kde se mesh topologie používá?",
+   "moznosti": [
+    "Páteřní sítě, WAN, kritická infrastruktura",
+    "Historické sítě 10Base2",
+    "Jen v jedné kanceláři",
+    "Muzeum počítačů"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Mesh: páteřní sítě, WAN, kritická infrastruktura a bezdrátové mesh sítě.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-f09",
+   "tema": "Mesh",
+   "text": "Co platí o bezdrátové mesh síti?",
+   "moznosti": [
+    "Každý uzel může být opakovačem (např. WiFi Mesh, Zigbee)",
+    "Používá koaxiální kabel",
+    "Funguje jen s tokenem",
+    "Má jediný centrální switch"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Bezdrátová mesh: zařízení se propojují bezdrátově a každý uzel může být opakovačem (WiFi Mesh, Zigbee).",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-f10",
+   "tema": "Mesh",
+   "text": "Která topologie má podle srovnání MAXIMÁLNÍ spolehlivost?",
+   "moznosti": [
+    "Mesh",
+    "Hvězdicová",
+    "Kruhová",
+    "Sběrnicová"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Srovnání: mesh má maximální spolehlivost, ale velmi vysokou cenu a vysokou náročnost správy.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-f11",
+   "tema": "Mesh",
+   "text": "Fyzicky hvězdicová síť může LOGICKY fungovat jako…",
+   "moznosti": [
+    "Kruh (např. Token Ring přes hub)",
+    "Full mesh",
+    "Strom bez kořene",
+    "Bezdrátová mesh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Logická topologie se nemusí shodovat s fyzickou: fyzická hvězda může logicky fungovat jako kruh (Token Ring přes hub).",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-f12",
+   "tema": "Mesh",
+   "text": "Která topologie má podle srovnání NEJVYŠŠÍ cenu?",
+   "moznosti": [
+    "Mesh",
+    "Sběrnicová",
+    "Hvězdicová",
+    "Kruhová"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Mesh má velmi vysokou cenu, sběrnice nízkou, hvězda a kruh střední, strom vyšší.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-g01",
+   "tema": "Další",
+   "text": "Co je HYBRIDNÍ topologie?",
+   "moznosti": [
+    "Kombinace dvou nebo více základních topologií",
+    "Síť jen pro bezdrátová zařízení",
+    "Kruh se dvěma tokeny",
+    "Síť bez jakýchkoli kabelů"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Hybridní topologie kombinuje dvě nebo více základních topologií.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-g02",
+   "tema": "Další",
+   "text": "Která topologie je příkladem hybridu hvězdy a sběrnice?",
+   "moznosti": [
+    "Stromová",
+    "Kruhová",
+    "Full mesh",
+    "Žádná, to nejde kombinovat"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Stromová topologie je hybrid: kombinace hvězdicové a sběrnicové topologie.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-g03",
+   "tema": "Další",
+   "text": "Čím může být v bezdrátové mesh síti KAŽDÝ uzel?",
+   "moznosti": [
+    "Opakovačem",
+    "Terminátorem",
+    "Jediným bodem selhání",
+    "Pouze koncovým zařízením"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V bezdrátové mesh může každý uzel fungovat jako opakovač a přeposílat signál dál.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-g04",
+   "tema": "Další",
+   "text": "Která technologie je příkladem bezdrátové mesh sítě?",
+   "moznosti": [
+    "Zigbee",
+    "Token Ring",
+    "10Base2",
+    "Koaxiální kabel"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Bezdrátová mesh: třeba WiFi Mesh sítě nebo Zigbee.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-g05",
+   "tema": "Další",
+   "text": "Jak se propojují zařízení v bezdrátové mesh?",
+   "moznosti": [
+    "Bezdrátově a tvoří síťovou strukturu",
+    "Jedním společným koaxem",
+    "Kabelem do kruhu",
+    "Jen přes jeden centrální switch"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zařízení se propojují bezdrátově a vzájemně tvoří síťovou (mesh) strukturu.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-g06",
+   "tema": "Další",
+   "text": "Kabely vedou do hvězdy, ale data obíhají dokola. Co to dokazuje?",
+   "moznosti": [
+    "Logická topologie se nemusí shodovat s fyzickou",
+    "Síť je určitě rozbitá",
+    "Je to full mesh",
+    "Kabely ve skutečnosti vedou do kruhu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Logická topologie (jak putují data) se nemusí shodovat s fyzickou (jak vedou kabely).",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-g07",
+   "tema": "Další",
+   "text": "Jak může LOGICKY fungovat fyzicky hvězdicová síť (Token Ring přes hub)?",
+   "moznosti": [
+    "Jako kruh",
+    "Jako full mesh",
+    "Jako bezdrátová mesh",
+    "Nijak, logika = fyzika"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Fyzicky hvězdicová síť může logicky fungovat jako kruh – Token Ring přes hub.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-g08",
+   "tema": "Další",
+   "text": "Proč WiFi Mesh pokryje signálem celý dům?",
+   "moznosti": [
+    "Každý uzel může přeposílat signál dál jako opakovač",
+    "Používá jeden dlouhý koaxiální kabel",
+    "Má token, který obíhá dům",
+    "Všechno jde jen přes jeden router"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V bezdrátové mesh je každý uzel potenciální opakovač, takže signál „doskáče“ všude.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-h01",
+   "tema": "Srovnání",
+   "text": "Jakou SPOLEHLIVOST má sběrnicová topologie?",
+   "moznosti": [
+    "Nízkou",
+    "Vysokou",
+    "Maximální",
+    "Střední"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Sběrnice: spolehlivost nízká, cena nízká, správa nízká, dnes téměř žádné použití.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-h02",
+   "tema": "Srovnání",
+   "text": "Která topologie je dnes NEJROZŠÍŘENĚJŠÍ v LAN sítích?",
+   "moznosti": [
+    "Hvězdicová",
+    "Sběrnicová",
+    "Kruhová",
+    "Full mesh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Hvězda je dnes standard LAN: vysoká spolehlivost, střední cena, nízká náročnost správy.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-h03",
+   "tema": "Srovnání",
+   "text": "Jakou CENU má kruhová topologie?",
+   "moznosti": [
+    "Střední",
+    "Nízkou",
+    "Velmi vysokou",
+    "Maximální"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kruh: spolehlivost, cena i náročnost správy jsou střední.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-h04",
+   "tema": "Srovnání",
+   "text": "Jakou NÁROČNOST SPRÁVY má hvězdicová topologie?",
+   "moznosti": [
+    "Nízkou",
+    "Vysokou",
+    "Střední",
+    "Extrémní"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Hvězda se spravuje snadno – náročnost správy je nízká.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-h05",
+   "tema": "Srovnání",
+   "text": "Kde se dnes používá stromová topologie?",
+   "moznosti": [
+    "V podnikových sítích a kampusech",
+    "Téměř nikde",
+    "Jen v chytrých žárovkách",
+    "Jen ve sbírkách muzeí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Strom: vysoká spolehlivost, vyšší cena, střední správa – podnikové sítě, campus.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-h06",
+   "tema": "Srovnání",
+   "text": "Jak se dnes používá sběrnicová topologie?",
+   "moznosti": [
+    "Téměř vůbec",
+    "Je nejrozšířenější v LAN",
+    "V páteřních sítích",
+    "V datových centrech"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Sběrnice se dnes téměř nepoužívá – je převážně historická.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-h07",
+   "tema": "Srovnání",
+   "text": "Která topologie má VYSOKOU náročnost správy?",
+   "moznosti": [
+    "Mesh",
+    "Hvězdicová",
+    "Sběrnicová",
+    "Kruhová"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Správa: sběrnice a hvězda nízká, kruh a strom střední, mesh vysoká.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-h08",
+   "tema": "Srovnání",
+   "text": "Jakou SPOLEHLIVOST má kruhová topologie?",
+   "moznosti": [
+    "Střední",
+    "Maximální",
+    "Nízkou",
+    "Vysokou"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kruh má střední spolehlivost; dnes se používá jen okrajově.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-h09",
+   "tema": "Srovnání",
+   "text": "Které topologie jsou dnes převážně HISTORICKÉ?",
+   "moznosti": [
+    "Sběrnicová a kruhová",
+    "Hvězdicová a stromová",
+    "Mesh a hvězdicová",
+    "Stromová a mesh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Sběrnice a kruh jsou dnes převážně historické; standardem je hvězda.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "01-h10",
+   "tema": "Srovnání",
+   "text": "Jakou CENU má stromová topologie?",
+   "moznosti": [
+    "Vyšší",
+    "Nízkou",
+    "Nulovou",
+    "Nejnižší ze všech"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Strom má vyšší cenu (víc switchů a páteř), ale vysokou spolehlivost.",
+   "obtiznost": 1,
+   "cas": 60
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "Učební text „Topologie počítačových sítí“ použitý ve webové hře (v2/hra)",
+   "url": ""
+  }
+ ]
+}
