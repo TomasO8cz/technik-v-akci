@@ -430,7 +430,11 @@ def body_na_usecich(sit, body):
                             continue
                     elif not sit.useky[k]["attr"]["jedno"] and ((L - s) > s) != bool(r):
                         continue                                  # platí pro bližší konec
-                out[(k, r)].append((L - s if r else s, typ or "traffic_calming"))
+                x = L - s if r else s
+                if typ:
+                    out[(k, r)].append((x, typ))
+                if t.get("traffic_calming") in ("bump", "hump", "table", "cushion"):
+                    out[(k, r)].append((x, "prah"))
     return out
 
 
@@ -784,7 +788,7 @@ def main():
                 x = int(round((u["L"] - s if r else s) * 100))
                 if typ == "crossing":
                     prechody.add(x)
-                elif typ == "traffic_calming":
+                elif typ == "prah":
                     prahy.add(x)
         if prechody:
             z["prechody"] = sorted(prechody)
