@@ -13,6 +13,27 @@ Všechny postavy jsou smyšlené a nevznikly podle skutečných lidí.
 | `import_ue.py` | import všeho do `/Game/Postavy` včetně materiálů (UE Python) |
 | `zdroj/` | skripty pro Blender, kterými to celé vzniklo |
 
+## Seznam
+
+| | Postava | Cena | Vzácnost | Trojúhelníky |
+|---|---|---|---|---|
+| <img src="nahledy/technik.png" width="90"> | Technik Kuba | zdarma | běžná | 30 853 |
+| <img src="nahledy/technicka.png" width="90"> | Technička Eliška | zdarma | běžná | 28 731 |
+| <img src="nahledy/elektrikar.png" width="90"> | Elektrikář Ondra | 5 000 Kč | běžná | 36 656 |
+| <img src="nahledy/sitar.png" width="90"> | Síťař Marek | 8 000 Kč | běžná | 30 416 |
+| <img src="nahledy/makerka.png" width="90"> | Makerka Nela | 10 000 Kč | běžná | 34 427 |
+| <img src="nahledy/revizni.png" width="90"> | Revizní technička Jana | 15 000 Kč | běžná | 35 943 |
+| <img src="nahledy/solar.png" width="90"> | Montér solárů Dan | 18 000 Kč | běžná | 43 765 |
+| <img src="nahledy/ucitel.png" width="90"> | Učitel Karel | 20 000 Kč | běžná | 31 480 |
+| <img src="nahledy/vanocni.png" width="90"> | Vánoční směna Matěj | 24 120 Kč | vzácná | 33 963 |
+| <img src="nahledy/ridicka.png" width="90"> | Řidička šaliny Lenka | 25 000 Kč | běžná | 34 640 |
+| <img src="nahledy/energetik.png" width="90"> | Energetik Standa | 35 000 Kč | vzácná | 37 440 |
+| <img src="nahledy/volt.png" width="90"> | Kapitán Volt | 60 000 Kč | epická | 38 030 |
+| <img src="nahledy/budoucnost.png" width="90"> | Technička 2099 | 80 000 Kč | epická | 49 898 |
+| <img src="nahledy/robot.png" width="90"> | Robot VOLT-3 | 120 000 Kč | legendární | 35 048 |
+
+Ceny vychází z odměn za mise (zhruba 1 500 až 12 000 Kč za misi).
+
 ## Technicky
 
 - Binární FBX, 1 jednotka = 1 cm, Z nahoru, postava čelem k +Y (v Characteru yaw -90), počátek na zemi mezi chodidly.
@@ -24,13 +45,14 @@ Všechny postavy jsou smyšlené a nevznikly podle skutečných lidí.
 
 ## Jak to znovu vyrobit
 
-Blender 4.2 LTS, rozšíření MPFB 2 a balíčky MakeHuman (system assets, shirts01, pants01, shoes01, hats01, hair01, glasses01, gloves01, suits01, suits02, skins02) rozbalené v uživatelských datech MPFB, do Pythonu Blenderu `pillow`.
+Blender 4.2 LTS, rozšíření MPFB 2 a balíčky MakeHuman (system assets, shirts01, pants01, shoes01, hair01, glasses01, gloves01, suits01, suits02, skins02) rozbalené v uživatelských datech MPFB, do Pythonu Blenderu `pillow`.
 
 ```bash
 blender -b -P zdroj/kostra.py                      # společná kostra (jen při změně, potom vše znovu)
 UAL1=…/AL_Standard.fbx UAL2=…/UAL2_Standard.glb blender -b -P zdroj/animace.py
-blender -b -P zdroj/sestav.py -- elektrikar        # model a textury
-python3 zdroj/katalog.py
+blender -b -P zdroj/sestav.py -- elektrikar        # model a textury (id z postavy.py, může jich být víc)
+blender -b -P zdroj/nahled.py -- elektrikar nahledy/elektrikar.png front 768 1024 32 - alfa   # obrázek do obchodu
+blender -b -P zdroj/katalog.py
 blender -b -P zdroj/over.py                        # kontrola zpětným importem
 ```
 
@@ -40,6 +62,6 @@ blender -b -P zdroj/over.py                        # kontrola zpětným importem
 |---|---|---|
 | těla, kůže, oblečení, vlasy | MakeHuman a jeho komunita, balíčky označené CC0 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | animace | Quaternius, Universal Animation Library 1 a 2 (Standard) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| přilby, opasky, vesty, batohy a další doplňky | vlastní, vznikají skriptem | součást projektu |
+| robot, přilby, opasky, vesty, brnění, batohy, potisky a další doplňky | vlastní, vznikají skriptem (`robot.py`, `doplnky.py`, `skorapka.py`) | součást projektu |
 
 CC0 nevyžaduje uvedení autora a dovoluje šíření ve hře. Assety od Epicu tu nejsou.

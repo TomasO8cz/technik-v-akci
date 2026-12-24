@@ -12,12 +12,14 @@ class Kit:
     """Sbírá díly; každý má barvy z palety a váhu na jednu kost, nebo váhy převzaté z oblečení."""
     def __init__(self, bones, surf, body_all, skin):
         self.bones, self.surf, self.parts, self.skin = bones, surf, [], skin
+        self.prints, self.over, self.over_obj = [], [], []
         self.W = weights(surf, bones)
         bm = bmesh.new(); bm.from_mesh(surf.data); bmesh.ops.triangulate(bm, faces=bm.faces)
         self.bvh = BVHTree.FromBMesh(bm); bm.free()
         self.co = np.array([v.co for v in surf.data.vertices])
         t = [bones.index(b) for b in ("pelvis", "spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r")]
         self.torso = self.W[:, t].sum(1) > .6
+        self.trup = self.torso | ((self.W[:, t + [bones.index("thigh_l"), bones.index("thigh_r")]].sum(1) > .6) & (self.co[:, 2] > .80))
         W = weights(body_all, bones); hc = np.array([v.co for v in body_all.data.vertices])
         self.head = hc[W[:, bones.index("head")] > .6]
 
@@ -77,7 +79,7 @@ class Kit:
     # ---- povrch trupu
     def ring(self, z, n=48, band=.03, out=.004, smooth=3):
         """Obvod trupu ve výšce z: poloměr podle nejvzdálenějších vrcholů oblečení."""
-        s = self.torso & (np.abs(self.co[:, 2] - z) < band); p = self.co[s]
+        s = self.trup & (np.abs(self.co[:, 2] - z) < band); p = self.co[s]
         c = np.array([0., (p[:, 1].min() + p[:, 1].max()) / 2]); r = np.zeros(n)
         a = np.arctan2(p[:, 1] - c[1], p[:, 0]); d = np.hypot(p[:, 0], p[:, 1] - c[1])
         for i in range(n):
@@ -117,6 +119,30 @@ class Kit:
                 rr.append(loc + n * thick * 1.6 if loc is not None else Vector(q))
             Q.append(rr)
         return self.grid(Q, color, bone, thick=-thick, name=name)
+
+    def decal(self, key, x, z, w, side=-1, out=.0022):
+        """Potisk z atlasu T_Potisky promítnutý na hruď (side=-1) nebo záda (+1); x, z = střed, w = šířka v metrech."""
+        from textury import POTISKY
+        from skorapka import Skorapka
+        u0, v0, u1, v1 = POTISKY[key]; h = w * (v1 - v0) / (u1 - u0); zdroj = self.over_obj[-1] if self.over_obj else self.surf; bv = self.over[-1] if self.over_obj else self.bvh; m = .02
+
+        def kde(P, n):                                          # jen vnější vrstva otočená k pohledu
+            c = P.mean(1); ok = (n[:, 1] * side > .1) & (np.abs(c[:, 0] - x) < w / 2 + m) & (np.abs(c[:, 2] - z) < h / 2 + m)
+            for i in np.nonzero(ok)[0]:
+                q = bv.ray_cast(Vector((c[i, 0], side, c[i, 2])), Vector((0, -side, 0)))[0]; ok[i] = q is not None and abs(q.y - c[i, 1]) < .003
+            return ok
+        S = Skorapka.z_objektu(zdroj, self.bones, kde)
+        for f in (lambda P: P[:, 0] - x + w / 2, lambda P: x + w / 2 - P[:, 0], lambda P: P[:, 2] - z + h / 2, lambda P: z + h / 2 - P[:, 2]): S.rozdel(f, True)
+        V = S.V + S.N * out; s = (S.V[:, 0] - x) / w + .5; s = s if side < 0 else 1 - s; t = (S.V[:, 2] - z) / h + .5; U = np.c_[u0 + (u1 - u0) * s, v0 + (v1 - v0) * t]
+        me = bpy.data.meshes.new("potisk"); me.from_pydata([tuple(v) for v in V], [], [tuple(int(i) for i in f) for f in S.F]); me.update(); o = bpy.data.objects.new("potisk", me); bpy.context.collection.objects.link(o)
+        uv = me.uv_layers.new(name="UVMap")
+        for p in me.polygons:
+            for l in p.loop_indices: uv.data[l].uv = U[me.loops[l].vertex_index]
+        set_weights(o, S.W, self.bones); self.prints.append(o); return o
+
+    def cover(self, o):
+        """Přidá díl (např. vestu) mezi povrchy, na které se promítají potisky a popruhy."""
+        bm = bmesh.new(); bm.from_mesh(o.data); self.over.append(BVHTree.FromBMesh(bm)); self.over_obj.append(o); bm.free()
 
     # ---- hotové doplňky
     def helmet(self, color="zluta", stripe=None, lift=.0, lamp=False, ears=False):
@@ -191,8 +217,8 @@ class Kit:
                 P.append([(p.x, p.y, p.z + .0025), (p.x + .003, p.y - .003, p.z), (p.x, p.y, p.z - .0025)])
             self.grid(P, color, "head", thick=.002); self.sphere(.009, b, "guma", "head", (1.3, 1, 1))
 
-    def cap(self, color="modra", visor=None, backwards=False):
-        h = self.head; top = h[:, 2].max(); zb = top - .085; s = h[h[:, 2] > zb - .015]
+    def cap(self, color="modra", visor=None, backwards=False, badge=None, band=None):
+        h = self.head; top = h[:, 2].max(); zb = top - .078; s = h[h[:, 2] > zb - .015]
         cy = (s[:, 1].min() + s[:, 1].max()) / 2; rx = (s[:, 0].max() - s[:, 0].min()) / 2 + .012; ry = (s[:, 1].max() - s[:, 1].min()) / 2 + .012; H = top - zb + .018
         n = 40; rows = [[(math.cos(i / n * 2 * math.pi) * rx * math.cos(f) ** .72, cy + math.sin(i / n * 2 * math.pi) * ry * math.cos(f) ** .72, zb + H * math.sin(f)) for i in range(n)]
                         for f in [j / 10 * math.pi / 2 for j in range(11)]]
@@ -205,14 +231,17 @@ class Kit:
                 row.append((math.sin(a) * (rx - .001), cy + sd * (math.cos(a) * (ry - .001) + e), zb + .006 - .020 * (j / 5) ** 1.5 - .012 * (math.sin(a) ** 2)))
             V.append(row)
         self.grid(V, visor or color, "head", thick=.003, name="ksilt", flip=not backwards)
+        if band: self.grid([[(p[0] * 1.012, cy + (p[1] - cy) * 1.012, zb + z) for p in rows[0]] for z in (.012, .017)], band, "head", closed_u=True, name="pasek")
+        if badge: self.cyl(.013, .006, (0, cy - ry * .965, zb + .040), badge, "head", rot=Matrix.Rotation(math.radians(76), 4, "X"), seg=8, bevel=.002)
         self.helmet_z = zb
 
-    def belt(self, z, color="kuze", h=.042, tools=True, pouch="kuze_tmava", side=1):
-        lo = self.ring(z - h / 2, out=.006); hi = self.ring(z + h / 2, out=.006); r = np.maximum(np.hypot(lo[:, 0], lo[:, 1]), np.hypot(hi[:, 0], hi[:, 1]))
+    def belt(self, z, color="kuze", h=.042, tools=True, pouch="kuze_tmava", side=1, out=.006, buckle=None):
+        lo = self.ring(z - h / 2, out=out); hi = self.ring(z + h / 2, out=out); r = np.maximum(np.hypot(lo[:, 0], lo[:, 1]), np.hypot(hi[:, 0], hi[:, 1]))
         self.grid([[tuple(p) for p in lo], [tuple((np.array(p) + np.array(q)) / 2 + [0, 0, 0]) for p, q in zip(lo, hi)], [tuple(p) for p in hi]], color, "pelvis", closed_u=True, thick=-.005, name="opasek")
         mid = (lo + hi) / 2; n = len(mid)
         fr = mid[int(n * .75)]
-        self.box((.05, .010, .046), (fr[0], fr[1] - .004, z), "ocel", "pelvis", .003); self.box((.032, .012, .026), (fr[0], fr[1] - .006, z), color, "pelvis", .002)
+        if buckle: self.cyl(.034, .012, (fr[0], fr[1] - .006, z), "antracit", "pelvis", rot=Matrix.Rotation(math.pi / 2, 4, "X"), seg=6, bevel=.003); self.cyl(.026, .006, (fr[0], fr[1] - .012, z), "mosaz", "pelvis", rot=Matrix.Rotation(math.pi / 2, 4, "X"), seg=6, bevel=.002)
+        else: self.box((.05, .010, .046), (fr[0], fr[1] - .004, z), "ocel", "pelvis", .003); self.box((.032, .012, .026), (fr[0], fr[1] - .006, z), color, "pelvis", .002)
 
         def at(deg):
             i = int((deg % 360) / 360 * n) % n; p = mid[i]; a = math.atan2(p[1] - mid[:, 1].mean(), p[0]); return Vector(p), Matrix.Rotation(a - math.pi / 2, 4, "Z")
@@ -269,50 +298,25 @@ class Kit:
         for k in range(3):
             self.box((.020, .002, .0035), (.013, p.y - .005, z_card + .006 - k * .010), "antracit", b, 0)
 
-    def glasses(self, color="cerna", safety=False):
-        h = self.head; return None
-
-    def vest(self, base="reflex_zluta", stripe="odraz", hem=.86, armpit=1.27, out=.012, xs=.168, xn=.070, vneck=1.30, zipper="seda"):
-        """Reflexní vesta: spodní tubus kolem trupu + díl přes ramena, s odrazovými pruhy."""
-        bands = ((hem + .07, hem + .12), (hem + .21, hem + .26))
-        zs = sorted({hem, armpit, *[b for x in bands for b in x], *np.linspace(hem, armpit, 14).round(4)})
-        zs = [z for k, z in enumerate(zs) if k == 0 or z - zs[k - 1] > .006 or z in [b for x in bands for b in x]]
-        R = np.array([self.ring(z, 64, out=out) for z in zs])
-        rad = np.hypot(R[..., 0], R[..., 1] - 0)
-        for _ in range(3):                                   # vesta volně splývá: poloměr vyhladit po výšce, nikdy dovnitř
-            R2 = R.copy(); R2[1:-1, :, :2] = (R[:-2, :, :2] + R[1:-1, :, :2] + R[2:, :, :2]) / 3
-            g = np.hypot(R2[..., 0], R2[..., 1]) > np.hypot(R[..., 0], R[..., 1]); R[g] = R2[g]
-        col = lambda p: stripe if any(a - 1e-4 < p.center.z < b + 1e-4 for a, b in bands) else base
-        self.grid([[tuple(q) for q in r] for r in R], col, closed_u=True, thick=-.003, name="vesta_dole")
-        # horní díl
-        yc = float(np.mean(self.ring(armpit, 48)[:, 1]))
-        vb = (.088, .128); cols = sorted({*np.linspace(-xs, xs, 33).round(4), *[s * v for s in (-1, 1) for v in (*vb, xn)]})
-        zc = armpit - .02
-        def cast(x, f):
-            d = Vector((0, -math.cos(f), math.sin(f))); c = Vector((x, yc, zc)); loc, n, _, _ = self.bvh.ray_cast(c + d * .6, -d)
-            return None if loc is None else loc + d * (out + .002)
-        nk = 16
-        for side in (0, 1):
-            P = []
-            for x in cols:
-                lim = math.pi / 2
-                if abs(x) < xn - 1e-6:
-                    zl = (vneck + (1.475 - vneck) * (abs(x) / xn) ** .9) if side == 0 else 1.455 + .02 * (abs(x) / xn) ** 2
-                    for f in np.linspace(0, math.pi / 2, 90):
-                        q = cast(x, f if side == 0 else math.pi - f)
-                        if q is None or q.z > zl:
-                            lim = max(f - math.pi / 180, .02); break
-                P.append([(cast(x, (t * lim) if side == 0 else math.pi - t * lim)) for t in np.linspace(-.06, 1, nk)])
-            good = [p for p in P if all(q is not None for q in p)]
-            A = np.array([[tuple(q) for q in p] for p in good]).transpose(1, 0, 2)
-            for _ in range(2):                               # lehké vyhlazení podél dráhy
-                B = A.copy(); B[1:-1] = (A[:-2] + 2 * A[1:-1] + A[2:]) / 4
-                A[1:-1, :, 1:] = B[1:-1, :, 1:]
-            A[..., 1] += (-1 if side == 0 else 1) * .002
-            c2 = lambda p: stripe if vb[0] - 1e-4 < abs(p.center.x) < vb[1] + 1e-4 else base
-            self.grid([[tuple(q) for q in r] for r in A], c2, thick=-.003 if side == 0 else .003, name="vesta_nahore", flip=(side == 1))
-        if zipper:
-            pts = [self.hit(0, z, -1, out + .004) for z in np.linspace(hem + .005, vneck - .01, 14)]
-            pts = [p for p in pts if p]
-            front = [(0, min(r[int(64 * .75)][1], p.y) if z < armpit else p.y, p.z) for p, z in zip(pts, [q.z for q in pts]) for r in [R[min(range(len(zs)), key=lambda k: abs(zs[k] - p.z))]]]
-            self.grid([[(-.006, y - .003, z), (.006, y - .003, z)] for _, y, z in front], zipper, thick=.002, name="zip")
+    def santa(self, color="cervena", fur="bila"):
+        """Vánoční čepice: huňatý lem, ohnutý kužel a bambule."""
+        h = self.head; top = h[:, 2].max(); zb = top - .072; s = h[h[:, 2] > zb - .015]; cy = (s[:, 1].min() + s[:, 1].max()) / 2 + .004; rx = (s[:, 0].max() - s[:, 0].min()) / 2 + .012; ry = (s[:, 1].max() - s[:, 1].min()) / 2 + .012
+        rng = np.random.default_rng(3); n = 44; P = []
+        for j in range(12):                                            # lem = nerovný prstenec
+            a = j / 12 * 2 * math.pi; row = []
+            for i in range(n):
+                t = i / n * 2 * math.pi; b = .017 + .0022 * rng.random(); e = b * math.cos(a) * .75; row.append((math.cos(t) * (rx + e), cy + math.sin(t) * (ry + e), zb + .012 + b * 1.15 * math.sin(a) + .010 * math.sin(t)))
+            P.append(row)
+        P.append(P[0]); self.grid(P, fur, "head", closed_u=True, name="lem", flip=True)
+        C = [Vector((0, cy, zb + .01)), Vector((0, cy + .004, zb + .075)), Vector((-.012, cy + .018, zb + .125)), Vector((-.045, cy + .040, zb + .158)), Vector((-.092, cy + .062, zb + .150)), Vector((-.128, cy + .075, zb + .108)), Vector((-.142, cy + .080, zb + .055))]
+        R = [1.0, .93, .74, .53, .36, .23, .13]; rows = []; m = 24
+        def cr(a, t):
+            i = min(int(t * (len(a) - 1)), len(a) - 2); u = t * (len(a) - 1) - i; p = [a[max(i - 1, 0)], a[i], a[i + 1], a[min(i + 2, len(a) - 1)]]
+            return (p[1] * 2 + (p[2] - p[0]) * u + (p[0] * 2 - p[1] * 5 + p[2] * 4 - p[3]) * u ** 2 + (p[1] * 3 - p[0] - p[2] * 3 + p[3]) * u ** 3) * .5
+        for j in range(m + 1):
+            t = j / m; c = cr(C, t); dd = (cr(C, min(t + .02, 1)) - cr(C, max(t - .02, 0))).normalized(); q = Vector((0, 0, 1)).rotation_difference(dd).to_matrix(); r = cr(R, t); w = 1 + .025 * math.sin(j * 1.9)
+            rows.append([c + q @ Vector((math.cos(i / n * 2 * math.pi) * rx * r * w, math.sin(i / n * 2 * math.pi) * ry * r * w, 0)) for i in range(n)])
+        self.grid(rows, color, "head", closed_u=True, name="cepice")
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=.030)
+        for v in bm.verts: v.co *= 1 + .07 * (rng.random() - .5)
+        bm.transform(Matrix.Translation(C[-1] + Vector((-.003, .002, -.020)))); self.add(bm, fur, "head", "bambule"); self.helmet_z = zb

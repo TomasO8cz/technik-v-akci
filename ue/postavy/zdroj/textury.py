@@ -119,3 +119,54 @@ def write_palette(d):
         if k.startswith("svit_") or k == "displej":
             em[y:y + c, x:x + c] = rgb(col) * (1 if k != "displej" else .25)
     return (save(bc, os.path.join(d, "T_Doplnky_BC.png")), save(orm, os.path.join(d, "T_Doplnky_ORM.png")), save(em, os.path.join(d, "T_Doplnky_E.png")))
+
+
+# ---------------------------------------------------------------- potisky (jeden atlas s průhledností)
+def blesk(d, x, y, s, fill):
+    d.polygon([(x + s * a, y + s * b) for a, b in ((.58, 0), (.18, .56), (.46, .56), (.36, 1), (.82, .40), (.53, .40), (.70, 0))], fill=fill)
+
+
+POTISKY = {}
+
+
+def write_prints(d):
+    n = 1024; im = Image.new("RGBA", (n, n), (255, 255, 255, 0)); g = ImageDraw.Draw(im)
+    def reg(k, x0, y0, x1, y1): POTISKY[k] = (x0 / n, 1 - y1 / n, x1 / n, 1 - y0 / n)
+    def text(k, s, y, h, col):
+        f = font(int(h * .92)); w = g.textlength(s, font=f); b = g.textbbox((0, 0), s, font=f); x0, x1 = 16, 496
+        f = font(int(h * .92 * min(1, (x1 - x0 - 12) / w))); w = g.textlength(s, font=f); b = g.textbbox((0, 0), s, font=f)
+        g.text(((x0 + x1 - w) / 2, y + (h - (b[3] - b[1])) / 2 - b[1]), s, font=f, fill=col); reg(k, x0, y, x1, y + h)
+    text("TECHNIK", "TECHNIK", 10, 100, (245, 247, 250, 255)); text("ELEKTRO", "ELEKTRO", 120, 100, (24, 26, 32, 255)); text("REVIZE", "REVIZE", 230, 100, (24, 26, 32, 255))
+    text("ENERGETIKA", "ENERGETIKA", 340, 90, (24, 26, 32, 255)); text("SOLAR", "SOLÁR", 440, 100, (24, 26, 32, 255)); text("SITE", "SÍTĚ", 550, 100, (245, 247, 250, 255))
+    # odznak s bleskem
+    g.ellipse((530, 10, 770, 250), fill=(250, 200, 30, 255)); g.ellipse((546, 26, 754, 234), fill=(24, 28, 40, 255)); blesk(g, 566, 46, 168, (250, 200, 30, 255)); reg("odznak", 526, 6, 774, 254)
+    # velký blesk pro Kapitána Volta
+    blesk(g, 780, 8, 240, (255, 214, 40, 255)); reg("blesk", 800, 6, 1000, 250)
+    # plošný spoj na tričko
+    c = (90, 240, 190, 255); r = np.random.default_rng(4); X, Y, S = 530, 270, 240
+    g.rounded_rectangle((X + 78, Y + 78, X + 162, Y + 162), 8, outline=c, width=7); g.rounded_rectangle((X + 98, Y + 98, X + 142, Y + 142), 4, fill=c)
+    for i in range(5):
+        p = 88 + i * 16
+        for (x0, y0, dx, dy) in ((X + p, Y + 78, 0, -1), (X + p, Y + 162, 0, 1), (X + 78, Y + p, -1, 0), (X + 162, Y + p, 1, 0)):
+            l1 = 14 + 8 * abs(i - 2); k = (i - 2) * 14; l2 = 70 - l1 - abs(k) * .6; q = [(x0, y0), (x0 + dx * l1, y0 + dy * l1)]
+            q.append((q[-1][0] + (dx * abs(k) if dx else k), q[-1][1] + (dy * abs(k) if dy else k))); q.append((q[-1][0] + dx * l2 * .5, q[-1][1] + dy * l2 * .5)); g.line(q, fill=c, width=4, joint="curve")
+            e = q[-1]; g.ellipse((e[0] - 7, e[1] - 7, e[0] + 7, e[1] + 7), outline=c, width=4)
+    reg("spoj", X - 8, Y - 8, X + S + 8, Y + S + 8)
+    # wifi / síť
+    X, Y = 800, 280; w = (245, 247, 250, 255); P = [(X + 100, Y + 30), (X + 30, Y + 100), (X + 170, Y + 100), (X + 60, Y + 180), (X + 140, Y + 180)]
+    for a in range(5):
+        for b in range(a): g.line((P[a], P[b]), fill=w, width=5)
+    for p in P: g.ellipse((p[0] - 16, p[1] - 16, p[0] + 16, p[1] + 16), fill=(24, 170, 180, 255), outline=w, width=5)
+    reg("mesh", X, Y, X + 200, Y + 210)
+    # vločka
+    X, Y, c = 640, 660, (250, 250, 252, 255); import math as M
+    for i in range(6):
+        a = i * M.pi / 3; e = (X + 110 * M.cos(a), Y + 110 * M.sin(a)); g.line((X, Y, *e), fill=c, width=10)
+        for q in (.5, .75):
+            for s in (-1, 1): o = (X + 110 * q * M.cos(a), Y + 110 * q * M.sin(a)); g.line((*o, o[0] + 34 * M.cos(a + s * .9), o[1] + 34 * M.sin(a + s * .9)), fill=c, width=8)
+    reg("vlocka", X - 122, Y - 122, X + 122, Y + 122)
+    a = np.asarray(im).astype(np.float32) / 255; solid = a[..., 3:] > .02; rgb_ = a[..., :3].copy(); im.close()
+    # barva pod průhledností = barva okolí, ať na hraně není světlý lem
+    base = Image.fromarray((np.dstack([rgb_ * solid, solid.astype(np.float32)]) * 255).astype(np.uint8)); bl = np.asarray(base.filter(ImageFilter.GaussianBlur(6))).astype(np.float32) / 255
+    fill = bl[..., :3] / np.maximum(bl[..., 3:], 1e-3); a = np.dstack([np.where(solid, rgb_, np.clip(fill, 0, 1)), a[..., 3]])
+    return save(a, os.path.join(d, "T_Potisky_BC.png"))

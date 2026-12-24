@@ -14,7 +14,7 @@ from bl_ext.user_default.mpfb.services.targetservice import TargetService
 from bl_ext.user_default.mpfb.services.locationservice import LocationService
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.dirname(HERE)
+OUT = os.environ.get("POSTAVY_OUT", os.path.dirname(HERE))
 DATA = LocationService.get_user_data()
 MPFB = LocationService.get_mpfb_data("")
 WORK = os.environ.get("POSTAVY_WORK", os.path.join(HERE, "_prace"))
@@ -116,7 +116,7 @@ def transfer_weights(src, dst, bones):
     for v in dst.data.vertices:
         loc, _, fi, _ = bvh.find_nearest(v.co)
         f = bm.faces[fi]; vs = [x.index for x in f.verts]
-        d = np.array([1 / (1e-5 + (x.co - loc).length) for x in f.verts]); d /= d.sum()
+        a, b, c = (np.array(x.co) for x in f.verts); d = np.clip(np.linalg.lstsq(np.vstack([np.c_[a, b, c], np.ones(3)]), np.r_[np.array(loc), 1], rcond=None)[0], 0, 1); d /= d.sum()     # barycentricky
         W[v.index] = (WS[vs] * d[:, None]).sum(0)
     bm.free(); set_weights(dst, W, bones)
 
@@ -184,6 +184,70 @@ def conform(objs, rd, master, girth=1.):
         h = np.c_[co, np.ones(n)]
         r = np.einsum("vb,bij,vj->vi", W, T, h)[:, :3]
         o.data.vertices.foreach_set("co", r.ravel()); o.data.update()
+
+
+# ---------------------------------------------------------------- vrstvy oblečení
+def _bvh(objs):
+    bm = bmesh.new()
+    for o in objs: bm.from_mesh(o.data)
+    b = BVHTree.FromBMesh(bm); bm.free(); return b
+
+
+def nad(horni, spodni, d=.005, dosah=.035, kde=None, kol=3):
+    """Vytlačí vrchní vrstvu ven tam, kde ji spodní prostupuje."""
+    b = _bvh([spodni]); me = horni.data
+    for _ in range(kol):
+        for v in me.vertices:
+            if kde and not kde(v.co): continue
+            q, n, _, _ = b.find_nearest(v.co, dosah)
+            if q is None: continue
+            s = (v.co - q).dot(n)
+            if s < d: v.co += n * (d - s)
+    me.update()
+
+
+def orizni(o, z, nad_rovinou=True):
+    """Odstraní část dílu nad (pod) vodorovnou rovinou, třeba pas kalhot schovaný pod svetrem."""
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, z), plane_no=(0, 0, 1), clear_outer=nad_rovinou, clear_inner=not nad_rovinou)
+    bm.to_mesh(o.data); bm.free()
+
+
+def skryj_kuzi(skin, oblec, ven=.035, dovnitr=.02):
+    """Smaže kůži, která je celá pod oblečením, aby při pohybu neprostupovala. Okraje (límec, rukávy) zůstanou."""
+    b = _bvh(oblec); bm = bmesh.new(); bm.from_mesh(skin.data); bm.normal_update(); H = {}
+    for v in bm.verts:
+        h = b.ray_cast(v.co + v.normal * 1e-4, v.normal, ven)[0] is not None
+        if not h and v.link_faces:
+            q, n, _, dist = b.ray_cast(v.co - v.normal * 1e-4, -v.normal, dovnitr); h = q is not None and n.dot(v.normal) > .3
+        H[v] = h
+    vid = {v for v in bm.verts if not H[v]}
+    for _ in range(2): vid |= {e.other_vert(v) for v in list(vid) for e in v.link_edges}     # dvě řady navíc u okraje
+    f = [f for f in bm.faces if not any(v in vid for v in f.verts)]; n = len(f)
+    bmesh.ops.delete(bm, geom=f, context="FACES"); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS"); bm.to_mesh(skin.data); bm.free(); return n
+
+
+def zjednodus(o, cil):
+    n = sum(len(p.vertices) - 2 for p in o.data.polygons)
+    if n <= cil: return
+    m = o.modifiers.new("dec", "DECIMATE"); m.ratio = cil / n; me = evaluated_mesh(o); g = [x.name for x in o.vertex_groups]
+    o.modifiers.clear(); o.data = me; print("ZJEDNODUSENO", o.name, n, "->", sum(len(p.vertices) - 2 for p in me.polygons))
+
+
+def mapa_poloh(o, size=1024):
+    """Pro každý bod textury vrátí polohu na modelu (NaN mimo UV), aby šlo barvit podle tvaru těla."""
+    me = o.data; me.calc_loop_triangles(); uv = me.uv_layers.active.data; P = np.full((size, size, 3), np.nan, np.float32)
+    co = np.array([v.co for v in me.vertices])
+    for t in me.loop_triangles:
+        a = np.array([uv[i].uv for i in t.loops]) * size; a[:, 1] = size - a[:, 1]; p = co[list(t.vertices)]
+        x0, y0 = np.floor(a.min(0) - 2).astype(int); x1, y1 = np.ceil(a.max(0) + 2).astype(int); x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, size), min(y1, size)
+        if x1 <= x0 or y1 <= y0: continue
+        X, Y = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5); (ax, ay), (bx, by), (cx, cy) = a; den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+        if abs(den) < 1e-9: continue
+        u = ((by - cy) * (X - cx) + (cx - bx) * (Y - cy)) / den; v = ((cy - ay) * (X - cx) + (ax - cx) * (Y - cy)) / den; w = 1 - u - v; e = 2. / max(np.sqrt(abs(den)), 1)
+        m = (u > -e) & (v > -e) & (w > -e); inside = (u >= 0) & (v >= 0) & (w >= 0); S = P[y0:y1, x0:x1]; m &= np.isnan(S[..., 0]) | inside
+        S[m] = (u[..., None] * p[0] + v[..., None] * p[1] + w[..., None] * p[2])[m]
+    return P
 
 
 # ---------------------------------------------------------------- materiály

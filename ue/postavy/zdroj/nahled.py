@@ -1,4 +1,5 @@
-"""Náhled postavy (Cycles). blender -b -P nahled.py -- <id> <výstup.png> [pohled] [šířka výška vzorky] [animace snímek]"""
+"""Náhled postavy (Cycles). blender -b -P nahled.py -- <id> <výstup.png> [pohled] [šířka výška vzorky] [animace|- snímek] [alfa]
+Náhled do obchodu: nahled.py -- <id> ../nahledy/<id>.png front 768 1024 48 - alfa"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 a = sys.argv[sys.argv.index("--") + 1:]
@@ -16,28 +17,29 @@ for m in meta["materialy"]:
 rig = bpy.data.objects["Armature"]; sc = bpy.context.scene
 if any(x.startswith("seq=") for x in a):
     pass
-elif len(a) > 7 or (len(a) > 6 and a[6] != "-"):
+elif len(a) > 6 and a[6] not in ("-", "alfa"):
     import anim_data
-    anim_data.apply(rig, a[6]); sc.frame_set(int(a[7]) if len(a) > 7 else 1)
+    anim_data.apply(rig, a[6]); sc.frame_set(int(a[7]) if len(a) > 7 and a[7].isdigit() else 1)
 elif view != "apose":
     import anim_data
     if os.path.exists(anim_data.path("Idle")):
         anim_data.apply(rig, "Idle"); sc.frame_set(10)
 sc.render.engine = "CYCLES"; sc.cycles.samples = N; sc.cycles.use_denoising = True; sc.render.resolution_x, sc.render.resolution_y = W, H
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.render.film_transparent = "alfa" in a
-w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.55, .62, .72, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .55
+w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.55, .62, .72, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .42
 def light(loc, e, size, col=(1, 1, 1)):
     d = bpy.data.lights.new("l", "AREA"); d.energy = e; d.size = size; d.color = col; o = bpy.data.objects.new("l", d); sc.collection.objects.link(o); o.location = loc
     o.rotation_euler = (Vector((0, 0, 1.1)) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
 az = {"front": -18, "apose": 0, "side": 75, "back": 165, "head": -22, "headside": 60}.get(view, -18)
 R = Matrix.Rotation(math.radians(az), 3, "Z")
-light(R @ Vector((-1.6, -2.4, 2.9)), 190, 1.6, (1, .95, .88)); light(R @ Vector((2.4, -1.4, 1.6)), 60, 2., (.85, .92, 1)); light(R @ Vector((1.2, 2.4, 2.6)), 190, 1.2)
+light(R @ Vector((-1.6, -2.4, 2.9)), 120, 1.6, (1, .95, .88)); light(R @ Vector((2.4, -1.4, 1.6)), 42, 2., (.85, .92, 1)); light(R @ Vector((1.2, 2.4, 2.6)), 140, 1.2)
 if "alfa" not in a:
     bpy.ops.mesh.primitive_plane_add(size=30); g = bpy.context.object; mt = material("zem", color=(.42, .47, .54), rough=.9); g.data.materials.append(mt)
 cam = bpy.data.objects.new("c", bpy.data.cameras.new("c")); sc.collection.objects.link(cam); sc.camera = cam
 hd = view.startswith("head"); tgt = Vector((0, 0, 1.62 if hd else .93)); dist = 1.35 if hd else 4.6; cam.data.lens = 70
 cam.location = tgt + R @ Vector((0, -dist, .06 if hd else .35)); cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
 if hd: cam.data.lens = 75
+elif "alfa" in a: cam.data.lens = 78                                 # náhled do obchodu: postava přes celou výšku
 sc.cycles.device = "CPU"
 def cam_to(v):
     az = {"front": -18, "apose": 0, "side": 75, "back": 165, "head": -22, "headside": 60}.get(v, -18); R = Matrix.Rotation(math.radians(az), 3, "Z")
