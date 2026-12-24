@@ -7,6 +7,9 @@ Stejný přehled je ve hře v nabídce „O hře a zdroje“.
 | 3D model budov, výškopis, výšky stromů, městské části | Statutární město Brno, data.brno.cz | CC BY 4.0, upraveno |
 | Ulice, chodníky, koleje, obchody, parkoviště, stromy, lampy | přispěvatelé OpenStreetMap | ODbL, upraveno |
 | Intenzity dopravy | BKOM, data.brno.cz | CC BY 4.0 |
+| Zastávky, nástupiště a jejich vybavení | přispěvatelé OpenStreetMap; KORDIS JMK; data.brno.cz; ČÚZK (ortofoto pro kontrolu) | ODbL 1.0, upraveno |
+| Silniční pruhy a semafory (fáze jsou odhad) | přispěvatelé OpenStreetMap | ODbL 1.0 |
+| Zastoupení modelů aut | Ministerstvo dopravy ČR, registr silničních vozidel | otevřená data |
 | Jízdní řády | KORDIS JMK (GTFS) | CC BY 4.0, upraveno |
 | Trasy linek pro MHD | data.brno.cz | CC BY-SA 4.0 a CC BY 4.0 |
 | Těla, oblečení a vlasy postav | MakeHuman | CC0 |
