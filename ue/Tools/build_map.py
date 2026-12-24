@@ -49,6 +49,27 @@ def to_local(e, n):
 
 
 # ---------------------------------------------------------------- terén
+def read_dmt(p):
+    """Dlaždicový TIFF z ArcGIS vynechává prázdné dlaždice (offset 0). PIL z nich načte
+    nesmysly, které dělaly v terénu stometrové špičky, proto se čte po dlaždicích ručně."""
+    im = Image.open(p)
+    t = im.tag_v2
+    if 322 not in t:
+        return np.array(im, dtype=np.float32)
+    w, h, tw, th = t[256], t[257], t[322], t[323]
+    b = p.read_bytes()
+    dt = "<f4" if b[:2] == b"II" else ">f4"
+    a = np.full((h, w), np.nan, np.float32)
+    k = 0
+    for y in range(0, h, th):
+        for x in range(0, w, tw):
+            if t[324][k] and t[325][k]:
+                tile = np.frombuffer(b, dt, tw * th, t[324][k]).reshape(th, tw)
+                a[y:y + th, x:x + tw] = tile[:h - y, :w - x]
+            k += 1
+    return a
+
+
 class Terrain:
     """Výšková mřížka 4 m přes celé město; uzel (col,row) leží v x=col*4, y=row*4."""
 
@@ -65,8 +86,8 @@ class Terrain:
         self.h = np.full((h, w), np.nan, dtype=np.float32)
         for bx, by in blocks:
             p = RAW / "dmt" / f"{bx}_{by}.tif"
-            a = np.array(Image.open(p), dtype=np.float32)
-            a[(a < 100) | (a > 900)] = np.nan
+            a = read_dmt(p)
+            a[(a < 150) | (a > 600)] = np.nan  # Brno leží asi mezi 185 a 525 m
             x, y = to_local(bx * BLOCK, (by + 1) * BLOCK)
             c, r = int(x // STEP) - self.c0, int(y // STEP) - self.r0
             sub = self.h[r:r + a.shape[0], c:c + a.shape[1]]

@@ -1,0 +1,48 @@
+# Technik v akci – verze pro Unreal Engine 5.1
+
+Výuková hra z elektra a počítačových sítí pro 3. ročník SŠ. Hraje se v modelu Brna 1:1, každá městská část je jedna kapitola. Kapitola 1 (Slatina) jsou topologie počítačových sítí.
+
+## Ovládání
+
+| Klávesa | Akce |
+|---|---|
+| W A S D / šipky | pohyb, řízení auta |
+| Shift | běh |
+| myš, kolečko | rozhlížení, přiblížení |
+| E | promluvit, nastoupit, vystoupit |
+| V | přivolat auto |
+| M | mapa Brna |
+| N | zápisník |
+| H / F1 | nápověda |
+| Esc / P | pauza |
+| Mezerník / Enter | pokračovat |
+| 1–4 | odpověď v otázce |
+
+## Sestavení od nuly
+
+Potřebuje UE 5.1, Visual Studio s C++ a Python 3.11 ve `.venv` (numpy, pillow, shapely, pyproj, pyogrio, mapbox_earcut, imageio_ffmpeg). Cesta k enginu je ve skriptech `T:\Epic Games\UE_5.1`.
+
+1. `Tools\download_data.py` a `Tools\build_map.py` – stáhne podklady a postaví mapu do `Content\Data\map`.
+2. `Tools\sync_data.py` – zkopíruje učivo, jízdní řády, katalogy, dabing a videa.
+3. `Tools\build.ps1` – přeloží kód.
+4. V editoru (`-run=pythonscript`) spustit `Tools\make_assets.py`, `postavy\import_ue.py`, `Tools\import_vehicles.py` a `Tools\fix_assets.py`.
+5. `Tools\package.ps1` – zabalí hru, nainstaluje ji a udělá zástupce na ploše.
+
+## Automatická zkouška
+
+`UnrealEditor.exe TechnikVAkci.uproject -game -TVAAutotest -windowed -resx=1600 -resy=900 -nosound`
+
+Projde menu, obchod, dvě zakázky, mapu, auto i MHD, uloží snímky do `Saved\Autotest` a skončí. Používá vlastní uloženou pozici, hráčovu nepřepíše.
+
+## Výsledky pro učitele
+
+Menu → Výsledky → Exportovat (CSV). Soubor jde do `Dokumenty\TechnikVAkci`. Když Windows zápis do Dokumentů blokuje (řízený přístup ke složkám), uloží se do složky uložených her a hra cestu ukáže.
+
+## Co není hotové
+
+- Kapitoly bez hotového učiva se dají jen procházet.
+- Hra není schválená pro školy a učivo neprošlo posouzením učitele.
+- Jízdní řád se bere podle dne v týdnu, svátky se nerozlišují.
+- Budovy mají zjednodušené fasády (okna se kreslí výpočtem, nejsou podle fotek).
+
+Zdroje a licence: [ZDROJE.md](ZDROJE.md).

@@ -3,8 +3,8 @@ param([string]$Config = 'Shipping', [string]$InstallDir = 'T:\Claude\TechnikVAkc
 $ue = Split-Path $PSScriptRoot -Parent
 $env:DOTNET_ROLL_FORWARD = 'LatestMajor'
 $out = "$ue\Build\Package"
-& 'T:\Epic Games\UE_5.1\Engine\Build\BatchFiles\RunUAT.bat' BuildCookRun -project="$ue\TechnikVAkci.uproject" `
-    -platform=Win64 -clientconfig=$Config -build -cook -stage -pak -archive -archivedirectory="$out" `
+& 'T:\Epic Games\UE_5.1\Engine\Build\BatchFiles\RunUAT.bat' BuildCookRun "-project=$ue\TechnikVAkci.uproject" `
+    -platform=Win64 "-clientconfig=$Config" -build -cook -stage -pak -archive "-archivedirectory=$out" `
     -nop4 -nodebuginfo -utf8output *> "$ue\_raw\package.log"
 if ($LASTEXITCODE -ne 0) {
     "balení selhalo (exit=$LASTEXITCODE)"

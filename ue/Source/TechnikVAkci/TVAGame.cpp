@@ -1478,6 +1478,15 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
             SkipVideo();
         }
     }
+    if (Client && Hero)
+    {
+        // zákazník se otáčí za technikem, když je poblíž
+        const FVector To = Hero->GetActorLocation() - Client->GetActorLocation();
+        if (To.SizeSquared2D() < FMath::Square(1500.f))
+        {
+            Client->SetActorRotation(FMath::RInterpTo(Client->GetActorRotation(), FRotator(0, To.Rotation().Yaw, 0), DeltaSeconds, 5.f));
+        }
+    }
     if (Hero)
     {
         UpdateHud(DeltaSeconds);
@@ -1675,13 +1684,27 @@ void ATVAPlayerController::TickAutotest(float DeltaSeconds)
     }
     case 28: Shot(TEXT("18_jizda_mhd")); Next(1.f); break;
     case 29:
-        UE_LOG(LogTVA, Display, TEXT("AUTOTEST export=%s"), *ExportResults());
+    {
+        // v Shipping se UE_LOG vypustí i s argumenty, export se proto volá zvlášť
+        const FString Csv = ExportResults();
+        UE_LOG(LogTVA, Display, TEXT("AUTOTEST export=%s"), *Csv);
         Show(ETVAScreen::Results);
         Next(1.5f);
         break;
+    }
     case 30: Shot(TEXT("19_vysledky")); Next(1.f); break;
     case 31: Back(); Show(ETVAScreen::Sources); Next(1.f); break;
     case 32: Shot(TEXT("20_zdroje")); Next(2.f); break;
+    case 33:
+        // zkouška přehrávání videa: v testu se jinak přeskakuje
+        Back();
+        bAutotest = false;
+        PlayVideo(TEXT("alarm"), []() {});
+        bAutotest = true;
+        Next(3.f);
+        break;
+    case 34: Shot(TEXT("21_video")); Next(1.f); break;
+    case 35: SkipVideo(); Next(1.f); break;
     default:
         UE_LOG(LogTVA, Display, TEXT("AUTOTEST hotovo, mince=%d splneno=%d"), GI->Save->Coins,
                Chapter() ? GI->DoneCount(*Chapter()) : 0);
