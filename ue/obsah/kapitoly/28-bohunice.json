@@ -231,7 +231,7 @@
    "poznamky": [
     "<b>Dieselagregát</b>: naftový motor otáčí generátorem. Startuje automaticky, ale trvá to sekundy.",
     "<b>Důležité obvody</b>: zelené zásuvky, napájí je při výpadku náhradní zdroj.",
-    "<b>Méně důležité obvody</b>: bílé a hnědé zásuvky, při výpadku čekají na síť.",
+    "<b>Méně důležité obvody</b>: bílé a hnědé zásuvky, při výpadku čekají na síť. Značení si vždy ověř v místním předpisu.",
     "Přepínač záskoku nesmí spojit síť s generátorem. Říká se tomu <b>blokování</b>.",
     "Velké motory se připojují <b>postupně</b>, kvůli záběrovým proudům.",
     "Agregát se zkouší pravidelně a <b>pod zátěží</b>. Spaliny musí jít ven, obsahují jedovatý oxid uhelnatý."
@@ -558,7 +558,7 @@
    "text": "Stará baterie má naprázdno 12,7 V. Proč to nestačí k tomu, abychom ji prohlásili za dobrou?",
    "moznosti": [
     "Při zátěži může její napětí prudce klesnout",
-    "Dobrá baterie má mít naprázdno nulu",
+    "Dobrá baterie má mít naprázdno aspoň 24 V",
     "Napětí se měří jen u střídavých zdrojů",
     "Voltmetr ukazuje kapacitu, ne napětí"
    ],
@@ -589,7 +589,7 @@
    "moznosti": [
     "Kov by mohl baterii zkratovat",
     "Kov by baterii vybil pouhým dotykem",
-    "Zlato oslabuje magnetické pole baterie",
+    "Kov by se vedle baterie indukcí zahřál",
     "Nářadí by jinak narušilo signál UPS"
    ],
    "spravna": 0,
@@ -649,7 +649,7 @@
    "moznosti": [
     "Baterie překlenou dobu, než agregát naběhne",
     "Agregát pracuje ve dne a baterie jen v noci a o víkendu",
-    "Baterie dobíjejí naftu v nádrži agregátu",
+    "Baterie pohánějí motor agregátu, dokud běží",
     "Každý z nich napájí jinou fázi"
    ],
    "spravna": 0,
@@ -675,7 +675,7 @@
   {
    "id": "28-b04",
    "tema": "Náhradní zdroj a obvody",
-   "text": "V nemocnici vypadla síť. Která zásuvka patří k důležitým obvodům s dieselagregátem?",
+   "text": "V nemocnici vypadla síť. Která zásuvka podle obvyklého barevného značení patří k obvodům s dieselagregátem?",
    "moznosti": [
     "Zelená",
     "Bílá",
@@ -725,7 +725,7 @@
    "moznosti": [
     "Ukáže se, zda odběr opravdu převezme",
     "Motor si tím zvyšuje výkon",
-    "Nafta by jinak v nádrži zmrzla",
+    "Nafta by se jinak v nádrži vypařila",
     "Generátor se tím znovu zmagnetuje na rok"
    ],
    "spravna": 0,
@@ -740,7 +740,7 @@
    "moznosti": [
     "Spaliny obsahují jedovatý oxid uhelnatý",
     "Uvnitř má napětí nižší kmitočet",
-    "Garáž ruší její magnetické pole",
+    "Uvnitř by rušila domovní rozvod",
     "V chladu generátor nevyrábí střídavý proud"
    ],
    "spravna": 0,
@@ -832,7 +832,7 @@
     "Druhá porucha už může způsobit zkrat",
     "Hlídač by se po hodině vypnul i s celým sálem",
     "Každá porucha zdvojnásobí napětí sítě",
-    "Transformátor by se zastavil"
+    "Transformátor by přestal oddělovat fáze"
    ],
    "spravna": 0,
    "vysvetleni": "Po první poruše je jeden vodič spojený se zemí. Když se poruší i druhý, uzavře se obvod a ochrany přístroje vypnou.",
@@ -890,9 +890,9 @@
    "text": "Proč se na sále vodivě propojují všechny kovové části v okolí pacienta?",
    "moznosti": [
     "Aby mezi nimi nebyl rozdíl napětí",
-    "Aby se daly snáze umývat a dezinfikovat",
+    "Aby na nich nevznikal magnetismus",
     "Aby se nepřehřívaly od světel",
-    "Aby lépe odrážely světlo"
+    "Aby jimi mohl téct pracovní proud"
    ],
    "spravna": 0,
    "vysvetleni": "I malé napětí mezi stolem a přístrojem by mohlo protlačit proud pacientem. Pospojování drží všechno na stejném potenciálu.",
@@ -902,7 +902,7 @@
   {
    "id": "28-c09",
    "tema": "Zdravotnická IT soustava",
-   "text": "Co označuje žlutá zásuvka v nemocnici?",
+   "text": "Co podle obvyklého barevného značení označuje žlutá zásuvka v nemocnici?",
    "moznosti": [
     "Zdravotnickou izolovanou soustavu",
     "Zásuvku pro úklidové a údržbářské stroje",
@@ -920,7 +920,7 @@
    "text": "Proč je pacient při operaci na elektrický proud citlivější než zdravý člověk na chodbě?",
    "moznosti": [
     "Proud může jít tělem přímo přes srdce",
-    "Při narkóze má tělo mnohem vyšší teplotu",
+    "Při operaci má kůže větší odpor",
     "Operační stůl zesiluje napětí",
     "Sterilní kůže vede proud lépe než voda"
    ],

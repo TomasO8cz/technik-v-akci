@@ -73,7 +73,7 @@ mise:
   poznamky:
   - "<b>Dieselagregát</b>: naftový motor otáčí generátorem. Startuje automaticky, ale trvá to sekundy."
   - "<b>Důležité obvody</b>: zelené zásuvky, napájí je při výpadku náhradní zdroj."
-  - "<b>Méně důležité obvody</b>: bílé a hnědé zásuvky, při výpadku čekají na síť."
+  - "<b>Méně důležité obvody</b>: bílé a hnědé zásuvky, při výpadku čekají na síť. Značení si vždy ověř v místním předpisu."
   - "Přepínač záskoku nesmí spojit síť s generátorem. Říká se tomu <b>blokování</b>."
   - "Velké motory se připojují <b>postupně</b>, kvůli záběrovým proudům."
   - "Agregát se zkouší pravidelně a <b>pod zátěží</b>. Spaliny musí jít ven, obsahují jedovatý oxid uhelnatý."
@@ -175,7 +175,7 @@ otazky:
     d: 2
   - o: "Stará baterie má naprázdno 12,7 V. Proč to nestačí k tomu, abychom ji prohlásili za dobrou?"
     s: "Při zátěži může její napětí prudce klesnout"
-    n: ["Dobrá baterie má mít naprázdno nulu", "Napětí se měří jen u střídavých zdrojů", "Voltmetr ukazuje kapacitu, ne napětí"]
+    n: ["Dobrá baterie má mít naprázdno aspoň 24 V", "Napětí se měří jen u střídavých zdrojů", "Voltmetr ukazuje kapacitu, ne napětí"]
     v: "Stárnutím roste vnitřní odpor. Bez proudu se to neprojeví, při odběru se na něm napětí ztratí. Proto se zkouší pod zátěží."
     d: 2
   - o: "Olověná baterie vydrží při 25 °C pět let. Kolik asi při trvalých 35 °C?"
@@ -185,7 +185,7 @@ otazky:
     d: 2
   - o: "Proč se při práci na bateriích UPS sundávají prsteny a používá izolované nářadí?"
     s: "Kov by mohl baterii zkratovat"
-    n: ["Kov by baterii vybil pouhým dotykem", "Zlato oslabuje magnetické pole baterie", "Nářadí by jinak narušilo signál UPS"]
+    n: ["Kov by baterii vybil pouhým dotykem", "Kov by se vedle baterie indukcí zahřál", "Nářadí by jinak narušilo signál UPS"]
     v: "Baterie dá do zkratu i tisíce ampérů. Vznikne oblouk, roztavený kov a těžké popáleniny. Vypnout se baterie nedá."
     d: 1
   - o: "Přívod do UPS je vypnutý. Je na jejím výstupu bezpečno?"
@@ -206,7 +206,7 @@ otazky:
     d: 1
   - o: "Proč má nemocnice záložní baterie i dieselagregát?"
     s: "Baterie překlenou dobu, než agregát naběhne"
-    n: ["Agregát pracuje ve dne a baterie jen v noci a o víkendu", "Baterie dobíjejí naftu v nádrži agregátu", "Každý z nich napájí jinou fázi"]
+    n: ["Agregát pracuje ve dne a baterie jen v noci a o víkendu", "Baterie pohánějí motor agregátu, dokud běží", "Každý z nich napájí jinou fázi"]
     v: "Agregát potřebuje několik sekund na start. Některé přístroje ale nesmějí vypadnout ani na okamžik."
     d: 1
   - o: "Proč přepínač záskoku nesmí spojit síť a generátor dohromady?"
@@ -214,7 +214,7 @@ otazky:
     n: ["Napětí by se sečetlo na 800 V stejnosměrných", "Generátor by začal vyrábět naftu ze sítě", "Elektroměr by přestal měřit spotřebu"]
     v: "Mezi zdroji s různou fází napětí by tekl obrovský vyrovnávací proud. Generátor by navíc mohl napájet vypnutou síť, kde někdo pracuje."
     d: 3
-  - o: "V nemocnici vypadla síť. Která zásuvka patří k důležitým obvodům s dieselagregátem?"
+  - o: "V nemocnici vypadla síť. Která zásuvka podle obvyklého barevného značení patří k obvodům s dieselagregátem?"
     s: "Zelená"
     n: ["Bílá", "Hnědá", "Šedá"]
     v: "Zelené zásuvky dostanou napětí z náhradního zdroje. Bílé a hnědé patří k méně důležitým obvodům a čekají na návrat sítě."
@@ -232,12 +232,12 @@ otazky:
     d: 1
   - o: "Proč se agregát pravidelně zkouší i se skutečnou zátěží?"
     s: "Ukáže se, zda odběr opravdu převezme"
-    n: ["Motor si tím zvyšuje výkon", "Nafta by jinak v nádrži zmrzla", "Generátor se tím znovu zmagnetuje na rok"]
+    n: ["Motor si tím zvyšuje výkon", "Nafta by se jinak v nádrži vypařila", "Generátor se tím znovu zmagnetuje na rok"]
     v: "Při běhu naprázdno se neprojeví slabé palivové čerpadlo, špatný regulátor ani přepínač. Bez zátěže se navíc motor zanáší."
     d: 2
   - o: "Proč nesmí přenosná elektrocentrála běžet v garáži nebo ve sklepě?"
     s: "Spaliny obsahují jedovatý oxid uhelnatý"
-    n: ["Uvnitř má napětí nižší kmitočet", "Garáž ruší její magnetické pole", "V chladu generátor nevyrábí střídavý proud"]
+    n: ["Uvnitř má napětí nižší kmitočet", "Uvnitř by rušila domovní rozvod", "V chladu generátor nevyrábí střídavý proud"]
     v: "Oxid uhelnatý není vidět ani cítit a zabíjí během minut. Centrála patří ven, dál od oken, a k domu se připojuje jen přes přepínač."
     d: 1
   - o: "Agregát má výkon 100 kVA a pracuje s účiníkem 0,8. Jaký činný výkon dodá?"
@@ -269,7 +269,7 @@ otazky:
     d: 1
   - o: "Proč se první porucha v IT soustavě musí co nejdřív odstranit?"
     s: "Druhá porucha už může způsobit zkrat"
-    n: ["Hlídač by se po hodině vypnul i s celým sálem", "Každá porucha zdvojnásobí napětí sítě", "Transformátor by se zastavil"]
+    n: ["Hlídač by se po hodině vypnul i s celým sálem", "Každá porucha zdvojnásobí napětí sítě", "Transformátor by přestal oddělovat fáze"]
     v: "Po první poruše je jeden vodič spojený se zemí. Když se poruší i druhý, uzavře se obvod a ochrany přístroje vypnou."
     d: 2
   - o: "Který přístroj vytvoří na sále soustavu oddělenou od země?"
@@ -289,17 +289,17 @@ otazky:
     d: 1
   - o: "Proč se na sále vodivě propojují všechny kovové části v okolí pacienta?"
     s: "Aby mezi nimi nebyl rozdíl napětí"
-    n: ["Aby se daly snáze umývat a dezinfikovat", "Aby se nepřehřívaly od světel", "Aby lépe odrážely světlo"]
+    n: ["Aby na nich nevznikal magnetismus", "Aby se nepřehřívaly od světel", "Aby jimi mohl téct pracovní proud"]
     v: "I malé napětí mezi stolem a přístrojem by mohlo protlačit proud pacientem. Pospojování drží všechno na stejném potenciálu."
     d: 2
-  - o: "Co označuje žlutá zásuvka v nemocnici?"
+  - o: "Co podle obvyklého barevného značení označuje žlutá zásuvka v nemocnici?"
     s: "Zdravotnickou izolovanou soustavu"
     n: ["Zásuvku pro úklidové a údržbářské stroje", "Obvod bez záložního napájení", "Zásuvku, která je mimo provoz"]
     v: "Žlutá je pro přístroje, které se nesmějí vypnout při první závadě izolace. Bílá slouží pro úklid a běžné spotřebiče."
     d: 2
   - o: "Proč je pacient při operaci na elektrický proud citlivější než zdravý člověk na chodbě?"
     s: "Proud může jít tělem přímo přes srdce"
-    n: ["Při narkóze má tělo mnohem vyšší teplotu", "Operační stůl zesiluje napětí", "Sterilní kůže vede proud lépe než voda"]
+    n: ["Při operaci má kůže větší odpor", "Operační stůl zesiluje napětí", "Sterilní kůže vede proud lépe než voda"]
     v: "Kůže většinu proudu obvykle zadrží. Nástroje a katetry ji obcházejí, takže srdci může ublížit i proud menší než miliampér."
     d: 3
 zaver:

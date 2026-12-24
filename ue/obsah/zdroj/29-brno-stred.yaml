@@ -190,7 +190,7 @@ otazky:
     n: ["4 000 K", "6 500 K", "10 000 K"]
     v: "Nižší číslo v kelvinech znamená teplejší, žlutější světlo. Hodnota 6 500 K je studená bílá podobná dennímu světlu."
     d: 2
-  - o: "Malý reflektor je dvakrát dál od stěny. Co se stane s osvětleností osvětleného místa?"
+  - o: "Malý reflektor posuneme do dvojnásobné vzdálenosti od stěny. Jak se přibližně změní osvětlenost?"
     s: "Klesne asi na čtvrtinu"
     n: ["Klesne asi na polovinu", "Zůstane stejná", "Klesne asi na osminu"]
     v: "Světlo se rozloží na dvojnásobnou šířku i výšku, tedy na čtyřikrát větší plochu. Platí to pro zdroj malý proti vzdálenosti."
@@ -243,7 +243,7 @@ otazky:
     n: ["Změří se jen jeho příkon ze sítě", "Zkontroluje se, zda svítí zelená kontrolka", "Vymění se baterie a tím je hotovo"]
     v: "Jen skutečné svícení z baterie ukáže, zda vydrží předepsanou dobu. Výsledek se zapíše do provozního deníku."
     d: 2
-  - o: "Obvod 230 V má jistič 16 A. Kolik reflektorů po 460 W na něm smí svítit najednou?"
+  - o: "Obvod 230 V má jistič 16 A. Kolik reflektorů po 460 W na něm smí svítit najednou, když počítáš s účiníkem 1?"
     s: "Nejvýš 8"
     n: ["Nejvýš 16", "Nejvýš 28", "Nejvýš 2"]
     v: "Obvod unese 16 A · 230 V = 3 680 W. To je 3 680 W : 460 W = 8 reflektorů. Rozumné je nechat si rezervu."
@@ -392,10 +392,10 @@ otazky:
     d: 1
   - o: "Proč se konektor solárních panelů nesmí rozpojit, když jím teče proud?"
     s: "Stejnosměrný oblouk sám snadno nezhasne"
-    n: ["Panely by se začaly točit za sluncem", "Panely by trvale ztratily napětí", "Střídač by obrátil směr proudu"]
+    n: ["Panely by se ihned přehřály a praskly", "Panely by trvale ztratily napětí", "Střídač by obrátil směr proudu"]
     v: "Stejnosměrný proud neprochází nulou, oblouk hoří dál a pálí. Nejdřív se proud vypne. Zopakuj si Tuřany."
     d: 2
-  - o: "Auto se nabíjí ze střídavé wallboxu. Kde se proud mění na stejnosměrný?"
+  - o: "Auto se nabíjí ze střídavého wallboxu. Kde se proud mění na stejnosměrný?"
     s: "V palubní nabíječce auta"
     n: ["Ve skříňce wallboxu na zdi", "V zástrčce nabíjecího kabelu", "Přímo v článcích baterie"]
     v: "Wallbox proud jen bezpečně připojí a řídí. Usměrnění mimo auto dělá až rychlá stejnosměrná stanice. Zopakuj si Ivanovice."

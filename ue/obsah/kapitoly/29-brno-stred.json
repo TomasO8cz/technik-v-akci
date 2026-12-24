@@ -619,7 +619,7 @@
   {
    "id": "29-a09",
    "tema": "Světlo a osvětlení",
-   "text": "Malý reflektor je dvakrát dál od stěny. Co se stane s osvětleností osvětleného místa?",
+   "text": "Malý reflektor posuneme do dvojnásobné vzdálenosti od stěny. Jak se přibližně změní osvětlenost?",
    "moznosti": [
     "Klesne asi na čtvrtinu",
     "Klesne asi na polovinu",
@@ -770,7 +770,7 @@
   {
    "id": "29-b09",
    "tema": "Stmívání a nouzové osvětlení",
-   "text": "Obvod 230 V má jistič 16 A. Kolik reflektorů po 460 W na něm smí svítit najednou?",
+   "text": "Obvod 230 V má jistič 16 A. Kolik reflektorů po 460 W na něm smí svítit najednou, když počítáš s účiníkem 1?",
    "moznosti": [
     "Nejvýš 8",
     "Nejvýš 16",
@@ -1188,7 +1188,7 @@
    "text": "Proč se konektor solárních panelů nesmí rozpojit, když jím teče proud?",
    "moznosti": [
     "Stejnosměrný oblouk sám snadno nezhasne",
-    "Panely by se začaly točit za sluncem",
+    "Panely by se ihned přehřály a praskly",
     "Panely by trvale ztratily napětí",
     "Střídač by obrátil směr proudu"
    ],
@@ -1200,7 +1200,7 @@
   {
    "id": "29-c27",
    "tema": "Velká závěrečná zkouška",
-   "text": "Auto se nabíjí ze střídavé wallboxu. Kde se proud mění na stejnosměrný?",
+   "text": "Auto se nabíjí ze střídavého wallboxu. Kde se proud mění na stejnosměrný?",
    "moznosti": [
     "V palubní nabíječce auta",
     "Ve skříňce wallboxu na zdi",

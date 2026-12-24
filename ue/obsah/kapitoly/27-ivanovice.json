@@ -492,7 +492,7 @@
    "text": "K čemu slouží konektor Typ 2?",
    "moznosti": [
     "Ke střídavému nabíjení elektromobilů",
-    "K nabíjení notebooků a telefonů",
+    "K nabíjení elektrokol malým napětím",
     "Ke stejnosměrnému rychlonabíjení",
     "K propojení panelů na střeše"
    ],
@@ -537,7 +537,7 @@
    "text": "Co má konektor CCS navíc proti konektoru Typ 2?",
    "moznosti": [
     "Dva silné kontakty pro stejnosměrný proud",
-    "Druhou sadu kontaktů pro přívěs",
+    "Dva kontakty pro napájení přívěsu",
     "Pojistku, kterou může řidič vyměnit",
     "Čtvrtou fázi pro rychlejší nabíjení"
    ],
@@ -614,7 +614,7 @@
    "moznosti": [
     "Tenké vodiče a další spoje se přehřívají",
     "Prodlužovačka mění kmitočet sítě",
-    "Auto se přes ni vybije zpátky do sítě",
+    "Auto se přes něj vybije zpátky do sítě",
     "Delší kabel zvýší napětí na baterii"
    ],
    "spravna": 0,
@@ -784,7 +784,7 @@
    "tema": "Výkon a čas nabíjení",
    "text": "Proč má elektromobil v mrazu kratší dojezd?",
    "moznosti": [
-    "Topí z baterie a ta je studená slabší",
+    "Topí z baterie, která za studena dá méně energie",
     "Studený vzduch klade autu dvojnásobný odpor",
     "V zimě je v nabíječkách nižší napětí",
     "Studené kabely mají větší odpor"
@@ -888,7 +888,7 @@
   {
    "id": "27-c07",
    "tema": "Ochrana a řízení zátěže",
-   "text": "Falešný kabel má odpor tam a zpět 0,12 Ω. Jaký tepelný výkon v něm vzniká při 32 A?",
+   "text": "Nabíjecí kabel má odpor vodičů tam a zpět 0,12 Ω. Jaký tepelný výkon v něm vzniká při 32 A?",
    "moznosti": [
     "Asi 123 W",
     "Asi 3,8 W",
@@ -924,7 +924,7 @@
     "Ano, když je kabel i konektor v pořádku",
     "Ne, voda by zkratovala baterii",
     "Jen pomalu z domácí zásuvky",
-    "Ano, i s prasklou zástrčkou"
+    "Ano, ale jen pod střechou nebo deštníkem"
    ],
    "spravna": 0,
    "vysvetleni": "Venkovní stanice jsou proti dešti chráněné a napětí se zapne až po zasunutí a kontrole. Poškozený kabel se nesmí použít nikdy.",
@@ -961,8 +961,8 @@
    "url": "https://viox.com/cs/rccb-ev-charging-type-b-vs-type-f-vs-type-ev/"
   },
   {
-   "nazev": "Správa železnic: Bezpečnostní aspekty dobíjení elektromobilů",
-   "url": "https://spravazeleznic.cz/documents/50004227/168424888/Bezpe%C4%8Dnostn%C3%AD+aspekty+dob%C3%ADjen%C3%AD+elektromobil%C5%AF.pdf/b7b9628a-7eb5-45f1-b5d3-3d4315599297"
+   "nazev": "U.S. Fire Administration: Lithium-ion batteries, risks and response strategies",
+   "url": "https://www.usfa.fema.gov/a-z/lithium-ion-batteries/risks-and-response-strategies/"
   },
   {
    "nazev": "ČEZ: Jak nabíjet elektromobil doma",

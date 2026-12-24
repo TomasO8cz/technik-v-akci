@@ -150,7 +150,7 @@ otazky:
   "Režimy a konektory":
   - o: "K čemu slouží konektor Typ 2?"
     s: "Ke střídavému nabíjení elektromobilů"
-    n: ["K nabíjení notebooků a telefonů", "Ke stejnosměrnému rychlonabíjení", "K propojení panelů na střeše"]
+    n: ["K nabíjení elektrokol malým napětím", "Ke stejnosměrnému rychlonabíjení", "K propojení panelů na střeše"]
     v: "V Evropě je to běžný konektor pro střídavé nabíjení, jednofázové i třífázové."
     d: 1
   - o: "Jak se označuje nabíjení z pevné střídavé stanice, která s autem komunikuje?"
@@ -165,7 +165,7 @@ otazky:
     d: 2
   - o: "Co má konektor CCS navíc proti konektoru Typ 2?"
     s: "Dva silné kontakty pro stejnosměrný proud"
-    n: ["Druhou sadu kontaktů pro přívěs", "Pojistku, kterou může řidič vyměnit", "Čtvrtou fázi pro rychlejší nabíjení"]
+    n: ["Dva kontakty pro napájení přívěsu", "Pojistku, kterou může řidič vyměnit", "Čtvrtou fázi pro rychlejší nabíjení"]
     v: "Díky tomu má auto jednu zásuvku pro střídavé i stejnosměrné nabíjení. Dolní dva kontakty vedou velký proud do baterie."
     d: 2
   - o: "Kdy pustí nabíjecí stanice napětí do kabelu?"
@@ -191,7 +191,7 @@ otazky:
     d: 1
   - o: "Proč se auto nemá nabíjet přes prodlužovací kabel?"
     s: "Tenké vodiče a další spoje se přehřívají"
-    n: ["Prodlužovačka mění kmitočet sítě", "Auto se přes ni vybije zpátky do sítě", "Delší kabel zvýší napětí na baterii"]
+    n: ["Prodlužovačka mění kmitočet sítě", "Auto se přes něj vybije zpátky do sítě", "Delší kabel zvýší napětí na baterii"]
     v: "Auto odebírá velký proud celé hodiny. Každý další kontakt a smotaný kabel je místo, kde může začít hořet."
     d: 1
   - o: "Proč auto při nabíjení zástrčku zamkne?"
@@ -255,7 +255,7 @@ otazky:
     vyp: "45 / 18 * 100"
     d: 1
   - o: "Proč má elektromobil v mrazu kratší dojezd?"
-    s: "Topí z baterie a ta je studená slabší"
+    s: "Topí z baterie, která za studena dá méně energie"
     n: ["Studený vzduch klade autu dvojnásobný odpor", "V zimě je v nabíječkách nižší napětí", "Studené kabely mají větší odpor"]
     v: "Vytápění kabiny a baterie odebírá energii navíc. Chemické děje v chladné baterii jsou pomalejší a její odpor je větší."
     d: 1
@@ -291,7 +291,7 @@ otazky:
     n: ["Nabíjet polovičním proudem", "Použít místo něj střední vodič", "Nabíjet dál a rozsvítit kontrolku"]
     v: "Bez ochranného vodiče by se při poruše mohla karoserie dostat pod napětí a chránič nebo jistič by nemusely včas vypnout."
     d: 1
-  - o: "Falešný kabel má odpor tam a zpět 0,12 Ω. Jaký tepelný výkon v něm vzniká při 32 A?"
+  - o: "Nabíjecí kabel má odpor vodičů tam a zpět 0,12 Ω. Jaký tepelný výkon v něm vzniká při 32 A?"
     s: "Asi 123 W"
     n: ["Asi 3,8 W", "Asi 61 W", "Asi 1 230 W"]
     v: "P = R · I² = 0,12 · 32², vyjde asi 123 W. Kabel se šestkou by měl čtvrtinový odpor, a tedy i čtvrtinové ztráty."
@@ -304,7 +304,7 @@ otazky:
     d: 1
   - o: "Smí se auto venku nabíjet v dešti?"
     s: "Ano, když je kabel i konektor v pořádku"
-    n: ["Ne, voda by zkratovala baterii", "Jen pomalu z domácí zásuvky", "Ano, i s prasklou zástrčkou"]
+    n: ["Ne, voda by zkratovala baterii", "Jen pomalu z domácí zásuvky", "Ano, ale jen pod střechou nebo deštníkem"]
     v: "Venkovní stanice jsou proti dešti chráněné a napětí se zapne až po zasunutí a kontrole. Poškozený kabel se nesmí použít nikdy."
     d: 1
   - o: "Proč je pro síť výhodné nabíjet auta v noci nebo v poledne za slunečného dne?"
@@ -322,5 +322,5 @@ zdroje:
 - ["Typhoon HIL: střídavé nabíjení elektromobilů, režim 3 a rezistory v zástrčce", "https://typhoon-hil.com/documentation/typhoon-hil-application-notes/References/electric_vehicle_ac_charging.html"]
 - ["Electrical Installation Guide: základy nabíjení elektromobilů", "https://www.electrical-installation.org/enwiki/Electric_Vehicle_and_EV_charging_fundamentals"]
 - ["VIOX: chrániče pro nabíječky, typ B a hlídání 6 mA", "https://viox.com/cs/rccb-ev-charging-type-b-vs-type-f-vs-type-ev/"]
-- ["Správa železnic: Bezpečnostní aspekty dobíjení elektromobilů", "https://spravazeleznic.cz/documents/50004227/168424888/Bezpe%C4%8Dnostn%C3%AD+aspekty+dob%C3%ADjen%C3%AD+elektromobil%C5%AF.pdf/b7b9628a-7eb5-45f1-b5d3-3d4315599297"]
+- ["U.S. Fire Administration: Lithium-ion batteries, risks and response strategies", "https://www.usfa.fema.gov/a-z/lithium-ion-batteries/risks-and-response-strategies/"]
 - ["ČEZ: Jak nabíjet elektromobil doma", "https://www.cez.cz/cs/clanky/elektromobilita/nabijeci-stanice-pro-elektromobil-jak-nabijet-doma-174023"]
