@@ -18,6 +18,7 @@ import { Mapa } from './ui/mapa.js';
 import { Navigace } from './game/navigace.js';
 import { Hud, $ } from './ui/hud.js';
 import { Menu } from './ui/menu.js';
+import { Mise } from './game/mise.js';
 
 const G = {
   save, input,
@@ -71,6 +72,23 @@ G.naChodniku = (x, z) => {
   return { x: n.x - dz * o * strana, z: n.z + dx * o * strana, yaw: Math.atan2(-dx * strana, dz * strana), ulice: { x: n.x, z: n.z, dx, dz, strana, sirka } };
 };
 
+// po načtení okolí: bod nesmí být za zdí (domy těsně u silnice)
+G.venku = (m) => {
+  const u = m.ulice;
+  if (!u) return m;
+  const o = u.sirka / 2 + 1.4;
+  const y = G.world.povrch(u.x, u.z) + 1;
+  let nej = null;
+  for (const s of [u.strana, -u.strana]) {
+    const nx = -u.dz * s, nz = u.dx * s;
+    const f = G.world.paprsek(u.x, u.z, y, u.x + nx * (o + 0.7), u.z + nz * (o + 0.7), y);
+    const d = f >= 1 ? o : Math.max(0, (o + 0.7) * f - 0.7);
+    if (!nej || d > nej.d + 0.5) nej = { d, s, nx, nz };
+    if (f >= 1) break;
+  }
+  return { ...m, x: u.x + nej.nx * nej.d, z: u.z + nej.nz * nej.d, yaw: Math.atan2(-nej.nz, -nej.nx), ulice: { ...u, strana: nej.s } };
+};
+
 G.presun = (x, z, nazev) => {
   const m = G.naChodniku(x, z);
   if (G.hrac.rezim !== 'pesky') {
@@ -79,8 +97,9 @@ G.presun = (x, z, nazev) => {
   }
   G.nav.zrus();
   G.cekejNaSvet(m.x, m.z, () => {
-    G.hrac.postav(m.x, m.z, m.yaw);
-    G.dodavkaK(m.x, m.z);
+    const b = G.venku(m);
+    G.hrac.postav(b.x, b.z, b.yaw);
+    G.dodavkaK(b.x, b.z);
     if (nazev) G.hud.zprava(nazev, 3);
   });
 };
@@ -166,6 +185,7 @@ async function start() {
   });
 
   G.menu = new Menu(G);
+  G.mise = new Mise(G);
   initInput(platno, document.body);
   G.hud.akce.addEventListener('pointerdown', (e) => e.stopPropagation());
 
@@ -178,8 +198,18 @@ async function start() {
     const [x, z, yaw] = !nova && save.poloha ? save.poloha : [m.x, m.z, 0];
     const c = G.naChodniku(x, z);
     G.cekejNaSvet(c.x, c.z, () => {
-      G.hrac.postav(c.x, c.z, !nova && save.poloha ? yaw : c.yaw);
-      G.dodavkaK(c.x, c.z);
+      if (!nova && save.poloha) G.hrac.postav(x, z, yaw);
+      else {
+        // kousek od klienta první mise, čelem k němu
+        const q = G.venku(c), u = q.ulice;
+        let sx = q.x, sz = q.z;
+        if (u) for (const k of [-7, 7, -4, 4]) {
+          const yy = G.world.povrch(q.x, q.z) + 1;
+          if (G.world.paprsek(q.x, q.z, yy, q.x + u.dx * k, q.z + u.dz * k, yy) >= 1) { sx = q.x + u.dx * k; sz = q.z + u.dz * k; break; }
+        }
+        G.hrac.postav(sx, sz, sx === q.x && sz === q.z ? q.yaw : Math.atan2(q.z - sz, q.x - sx));
+      }
+      G.dodavkaK(G.hrac.x, G.hrac.z);
       G.hud.zprava(input.dotyk ? 'Joystickem chodíš, tažením se rozhlížíš.' : 'WASD chodíš, myší táhni pro rozhlížení, M mapa, Esc nabídka.', 7);
       G.mise?.zacni(nova);
     });
@@ -254,6 +284,7 @@ function krok(dt) {
   }
   if (stisk('m')) { if (G.mapa.otevrena) G.zavriMapu(); else G.otevriMapu(); }
   if (stisk('e') || stisk('f')) G.hud.proved();
+  if (stisk('j') && !G.zamceno) G.mise.denik();
 
   const h = G.hrac;
   if (!h.y && G.world.teren(h.x, h.z) !== null) h.y = G.world.povrch(h.x, h.z);

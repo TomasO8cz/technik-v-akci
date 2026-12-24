@@ -45,6 +45,44 @@ td { padding: 6px 8px; border-bottom: 1px solid var(--linka); vertical-align: to
 .nastaveni label { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .nastaveni select, .nastaveni input { background: #1a2434; border: 1px solid var(--linka); border-radius: 8px; padding: 6px 8px; min-width: 190px; }
 
+#dialog { position: fixed; left: 0; right: 0; bottom: 14px; z-index: 28; display: flex; justify-content: center; }
+#dialog .panel { width: min(760px, 96vw); max-width: none; }
+#dialog p { margin: 6px 0 0; font-size: 17px; }
+.dialog-tl { display: flex; justify-content: flex-end; gap: 8px; padding: 0 18px 14px; }
+.otazka { font-size: 17px; font-weight: 600; margin-top: 0; }
+.moznosti { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.moznost { text-align: left; }
+.moznost.dobre, .svorka.dobre { background: #17603a; border-color: #2fbf71; opacity: 1; }
+.moznost.spatne { background: #6b2230; border-color: #e5484d; }
+.vysvetleni { border-top: 1px solid var(--linka); margin-top: 10px; }
+.poradi { padding-left: 22px; }
+.vypocet { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.vypocet input, .denik-hlava input { background: #1a2434; border: 1px solid var(--linka); border-radius: 8px; padding: 8px 10px; }
+.multimetr { display: flex; flex-direction: column; align-items: center; gap: 12px; background: #c9a227; border-radius: 18px; padding: 16px; max-width: 340px; margin: 0 auto 8px; }
+.displej { width: 100%; text-align: right; background: #9fb89a; color: #15230f; border-radius: 8px; padding: 10px 14px; font: 700 26px/1.2 ui-monospace, monospace; min-height: 52px; }
+.prepinac { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.poloha { min-width: 58px; background: #222; }
+.zaskrt { display: block; margin: 8px 0; }
+.svorkovnice { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 12px; }
+.svorkovnice .sloupec { min-width: 0; flex: 1; }
+.vodic { border-width: 0 0 0 26px; border-style: solid; text-align: left; }
+.vodic.hneda { border-left-color: #8b5a2b; } .vodic.modra { border-left-color: #2f7bd8; }
+.vodic.zz { border-image: repeating-linear-gradient(45deg, #3fae3f 0 8px, #ffe04a 8px 16px) 1; }
+.svorka { font: 700 18px ui-monospace, monospace; }
+.dily { flex-direction: row; flex-wrap: wrap; } .dily .ikona { font-size: 30px; display: block; text-align: center; }
+.topologie { width: 100%; max-height: 46vh; background: #0f1622; border-radius: 12px; touch-action: none; }
+.topologie line { stroke: #2f9bff; stroke-width: 5; cursor: pointer; }
+.topologie circle { fill: #223049; stroke: #6c7f9e; stroke-width: 2; cursor: pointer; }
+.topologie circle.vybrany { stroke: var(--oranz); stroke-width: 5; }
+.topologie text { font-size: 20px; text-anchor: middle; pointer-events: none; }
+.video { width: 100%; max-height: 62vh; background: #000; border-radius: 10px; margin-bottom: 10px; }
+.denik-hlava { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.kapitola { border: 1px solid var(--linka); border-radius: 10px; padding: 8px 12px; margin-bottom: 6px; }
+.kapitola summary { cursor: pointer; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.kapitola summary span { color: var(--slabe); font-size: 13px; }
+.tlacitka.vlevo { justify-content: flex-start; }
+a { color: var(--modra); }
+
 #nacitani { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 35%, #1b2840, #0a0f18 70%); text-align: center; padding: 20px; }
 #nacitani h1 { margin: 0; color: var(--oranz); font-size: clamp(30px, 7vw, 52px); }
 #postup { width: min(420px, 80vw); height: 10px; border-radius: 6px; background: #1d2839; overflow: hidden; }
@@ -112,6 +150,13 @@ td { padding: 6px 8px; border-bottom: 1px solid var(--linka); vertical-align: to
     <button data-k="shift">běh</button><button data-k="space">skok / brzda</button>
     <button data-k="e">použít</button><button data-k="h">zvonek</button>
     <button data-k="q">◀ výh.</button><button data-k="r">výh. ▶</button>
+  </div>
+</div>
+
+<div id="dialog" hidden>
+  <div class="panel">
+    <div class="telo"><b id="dialog-kdo"></b><p id="dialog-text"></p></div>
+    <div class="dialog-tl"><button id="dialog-preskoc">Přeskočit</button><button id="dialog-dal" class="hlavni">Dál ▶</button></div>
   </div>
 </div>
 

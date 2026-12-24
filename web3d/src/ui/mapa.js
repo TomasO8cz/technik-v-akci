@@ -1,7 +1,7 @@
 // Minimapa a velká klikací mapa: silnice, voda, parky, koleje, zastávky, obchody, parkoviště, mise, trasa.
 import { naCare } from '../core/mesto.js';
 
-const BARVY = { pozadi: '#1b222b', zastavba: '#262f3a', prumysl: '#2a2c36', park: '#24402f', les: '#1d3a27', voda: '#1f4a6e', trat: '#6d6f78', tram: '#a0434f' };
+const BARVY = { pozadi: '#1b222b', zastavba: '#262f3a', prumysl: '#2a2c36', park: '#24402f', les: '#1d3a27', voda: '#1f4a6e', trat: '#6d6f78', tram: '#c4515d' };
 const STYL = [ // [barva, šířka m, minimální přiblížení px/m]
   ['#ffcf6b', 14, 0], ['#ffe08a', 12, 0], ['#fff0b8', 10, 0], ['#f3f5f8', 9, 0], ['#dfe4ea', 7, 0.09], ['#cdd4dd', 6, 0.2], ['#9aa5b3', 4, 0.35],
   ['#b9ae9a', 5, 0.45], ['#7f8a7a', 2, 0.8], ['#77806f', 1.5, 1.1], ['#8a7a60', 2, 0.8], ['#6f8a94', 2, 0.9], ['#8a8a8a', 2, 1.1], ['#888', 2, 2],
@@ -40,9 +40,9 @@ export class Mapa {
       path.moveTo(p[0], p[1]);
       for (let i = 2; i < p.length; i += 2) path.lineTo(p[i], p[i + 1]);
     }
-    this.trate = new Path2D(); this.koleje = new Path2D();
+    this.vlaky = new Path2D(); this.tramvaj = new Path2D();
     for (const t of M.trate) {
-      const path = t.typ === 1 ? this.trate : this.koleje;
+      const path = t.typ === 1 ? this.vlaky : this.tramvaj;
       path.moveTo(t.pts[0], t.pts[1]);
       for (let i = 2; i < t.pts.length; i += 2) path.lineTo(t.pts[i], t.pts[i + 1]);
     }
@@ -77,8 +77,8 @@ export class Mapa {
         kresli(this.cesty[c], barva, Math.max(m, (c <= 3 ? 2.4 : 1) / merit));
       }
     }
-    kresli(this.koleje, BARVY.trat, Math.max(2.5, 1.2 / merit));
-    kresli(this.trate, BARVY.tram, Math.max(2, 1.2 / merit));
+    kresli(this.vlaky, BARVY.trat, Math.max(2.5, 1.2 / merit));
+    kresli(this.tramvaj, BARVY.tram, Math.max(1.8, 1.3 / merit));
   }
 
   trasaNa(g, merit) {
@@ -253,6 +253,7 @@ export class Mapa {
     const r = document.createElement('div');
     const tl = (t, f) => { const bt = document.createElement('button'); bt.textContent = t; bt.onclick = f; r.append(bt); };
     tl('Nastavit cíl', () => { this.G.nav.nastav({ x, z, nazev }); this.info.hidden = true; this.kresli(); });
+    if (nej?.kapitola) tl('Vybrat kapitolu', () => { this.G.save.kapitola = nej.kapitola.id; this.G.mise.ukol(); this.info.hidden = true; this.kresli(); });
     tl('Přesunout se tam', () => { this.zavri(); this.G.presun(x, z, nazev); });
     if (this.G.nav?.cil) tl('Zrušit cíl', () => { this.G.nav.zrus(); this.info.hidden = true; this.kresli(); });
     tl('Zavřít', () => { this.info.hidden = true; });
