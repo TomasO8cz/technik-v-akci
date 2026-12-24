@@ -3,6 +3,7 @@
 Souřadnice ve zdrojových popisech: metry, x od zádi vozu dopředu, y doleva, z od země
 (u tramvají od temene kolejnice). Export: cm, Z nahoru, předek +X, počátek pod středem článku.
 """
+import contextlib
 import math
 import numpy as np
 import shapely
@@ -29,6 +30,17 @@ MATERIALY = {
     "svetla_predni": ("#f4f8ff", 0.12, 0.0, 1.5),
     "svetla_zadni": ("#c4100c", 0.15, 0.0, 0.8),
     "displej": ("#0c0f0d", 0.15, 0.0, 0.0),
+    # interiér
+    "int_stena": ("#d3d6d6", 0.55, 0.0, 0.0),
+    "int_strop": ("#e9eaea", 0.60, 0.0, 0.0),
+    "int_podlaha": ("#4c5055", 0.80, 0.0, 0.0),
+    "int_tmava": ("#2b2d30", 0.60, 0.0, 0.0),
+    "int_svetlo": ("#fbfaf2", 0.30, 0.0, 1.2),
+    "sedak": ("#b3202a", 0.90, 0.0, 0.0),
+    "sedak2": ("#2f4a6e", 0.90, 0.0, 0.0),
+    "sed_skorepina": ("#596168", 0.45, 0.0, 0.0),
+    "tyc": ("#c3c6c8", 0.30, 0.8, 0.0),
+    "obrazovka": ("#2f6fb0", 0.20, 0.0, 1.0),
 }
 
 
@@ -92,11 +104,35 @@ def text(s, h, x=0.0, z=0.0, anchor="c"):
 
 # ---------- síť ----------
 class Mesh:
+    """Síť. Každý trojúhelník patří do skupiny (kar, sklo, dv0…, kolo, podvozek, valec, celo, dal, int).
+    Skupiny s "+" jsou jen v rozloženém modelu zblízka, ostatní tvoří dosavadní model z jednoho kusu."""
     def __init__(s):
-        s.v, s.f, s.m, s.n = [], [], [], []
+        s.v, s.f, s.m, s.n, s.t = [], [], [], [], []
+        s.sk = "kar"
+        s.plaste, s.kola, s.podvozky, s.podbehy, s.klouby, s.capy, s.kridla = [], [], [], [], [], [], []
+        s.zdroj = None
+
+    @contextlib.contextmanager
+    def skup(s, t):
+        old, s.sk = s.sk, t
+        try:
+            yield s
+        finally:
+            s.sk = old
+
+    def cast(s, f):
+        """Nová síť jen ze skupin, pro které platí f(skupina)."""
+        K = Mesh()
+        for (a, b, c), m, t in zip(s.f, s.m, s.t):
+            if f(t):
+                i = len(K.v)
+                K.v += [s.v[a], s.v[b], s.v[c]]; K.n += [s.n[a], s.n[b], s.n[c]]
+                K.f.append((i, i + 1, i + 2)); K.m.append(m); K.t.append(t)
+        return K
 
     def tri(s, a, b, c, mat, na=None, nb=None, nc=None):
         i = len(s.v)
+        s.t.append(s.sk)
         s.v += [a, b, c]
         s.f.append((i, i + 1, i + 2))
         s.m.append(mat)
@@ -229,6 +265,13 @@ class Mesh:
                 s.tri(*[(x, y, zf(x)) for x, y in (t if up else t[::-1])], mat, n, n, n)
 
 
+def polygony(g):
+    """Všechny neprázdné polygony v geometrii."""
+    if g is None or g.is_empty:
+        return []
+    return [p for q in (g.geoms if hasattr(g, "geoms") else [g]) for p in ([q] if q.geom_type == "Polygon" else polygony(q) if hasattr(q, "geoms") else [])]
+
+
 # ---------- plášť ----------
 class Shell:
     """Plášť článku: půdorys (zaoblená čela) x svislý profil boku a čel."""
@@ -269,6 +312,7 @@ class Shell:
         s.h, s.px, s.py = map(np.array, (hs, px, py))
         s.U = s.h[-1]
         s.layers = []
+        s.kridla = []                                # (strana, obrys (h, v), údaje) křídel dveří
         # jemná tabulka pro inverzi
         s.hh = np.unique(np.r_[s.h, np.linspace(0, s.U, 1500)])
         s.pxx = np.interp(s.hh, s.h, s.px)
@@ -385,16 +429,26 @@ class Shell:
 
     def side(s, g, mat, depth=0.0, on="LR"):
         """Kresba boku v (x, z). on: L/R/LR."""
+        q = s.mapuj(g)
+        for k in on:
+            s.layers.append((1 if k == "L" else -1, q, mat, depth))
+        return s
+
+    def kridlo(s, x0, x1, z0, z1, on, **k):
+        """Křídlo dveří: část boku, která bude v rozloženém modelu samostatný díl."""
+        q = s.mapuj(rect(x0, x1, z0, z1))
+        for a in on:
+            s.kridla.append((1 if a == "L" else -1, q, dict(x0=x0, x1=x1, z0=z0, z1=z1, strana=a, **k)))
+
+    def mapuj(s, g):
+        """Kresba boku (x, z) -> souřadnice pláště (h, v)."""
         b = g.bounds
         curved = b[3] > s.ze or ("f" in s.cab and b[2] > s.x1 - s.cab["f"]["D"] - .05) or \
             ("r" in s.cab and b[0] < s.x0 + s.cab["r"]["D"] + .05)
 
         def fn(c):
             return np.c_[s._inv_side(c[:, 0], c[:, 1])]
-        q = s._map(g, fn, 0.09 if curved else None)
-        for k in on:
-            s.layers.append((1 if k == "L" else -1, q, mat, depth))
-        return s
+        return s._map(g, fn, 0.09 if curved else None)
 
     def band(s, z0, z1, mat, depth=0.0):
         """Pruh přes celý obvod (výšky z boku)."""
@@ -448,8 +502,18 @@ class Shell:
                 out.append(x)
         vs = out
         grid = [LineString([(u, s.v0), (u, s.V)]) for u in us] + [LineString([(0, v), (s.U, v)]) for v in vs]
+        s.mriz = grid
         ringtop = {}
+        s.M = M
+        M.plaste.append(s)
+        nk = len(M.kridla)
+        M.kridla += [(k, q, dict(i, S=s)) for k, q, i in s.kridla]
+        s.sklo, s.diry = {}, {}                      # sklo a díry v karoserii podle strany
         for sd in (1, -1):
+            kr = [(nk + i, q) for i, (k, q, _) in enumerate(s.kridla) if k == sd]
+            for _, q in kr:
+                shapely.prepare(q)
+            sk, di, ks = [], [], {i: [] for i, _ in kr}
             lay = [(dom, base, 0.0)]
             for k, q, m, d in s.layers:
                 if k != sd:
@@ -462,6 +526,7 @@ class Shell:
                 for g in (q.geoms if hasattr(q, "geoms") else [q]):
                     if g.geom_type == "Polygon":
                         lines += [g.exterior, *g.interiors]
+            lines += [q.exterior for _, q in kr]
             net = shapely.unary_union(lines, grid_size=2e-4)
             faces = [f for f in polygonize(net) if f.area > 2e-7]
             geoms = [l[0] for l in lay]
@@ -476,12 +541,18 @@ class Shell:
             for f, t in zip(faces, top):
                 m, d = lay[t][1], lay[t][2]
                 rp = f.representative_point(); ce = (rp.x, rp.y)
+                dv = next((i for i, q in kr if q.intersects(rp)), None)
+                sku = f"dv{dv}" if dv is not None else "sklo" if m == "sklo" else "kar"
                 for r in (f.exterior, *f.interiors):
                     c = [tuple(np.round(p, 4)) for p in r.coords]
                     for a, b in zip(c[:-1], c[1:]):
-                        edges.setdefault((min(a, b), max(a, b)), []).append((m, d, ce))
+                        edges.setdefault((min(a, b), max(a, b)), []).append((m, d, ce, dv))
                 if m == HOLE:
+                    di.append(f)
                     continue
+                if m == "sklo":
+                    (sk if dv is None else ks[dv]).append(f)
+                M.sk = sku
                 tri = shapely.constrained_delaunay_triangles(f)
                 T = np.array([np.array(g.exterior.coords)[:3] for g in tri.geoms])
                 if not len(T):
@@ -497,9 +568,13 @@ class Shell:
                     if np.dot(g, n.sum(0)) < 0:
                         p, n = p[::-1], n[::-1]
                     M.tri(*p, m, *n)
+            M.sk = "kar"
             for (a, b), l in edges.items():
                 if len(l) == 2:
-                    (m1, d1, c1), (m2, d2, c2) = l
+                    (m1, d1, c1, k1), (m2, d2, c2, k2) = l
+                    M.sk = "dal" if k1 != k2 else "kar" if k1 is None else f"dv{k1}"
+                    if k1 != k2:                     # obvod křídla a ostění dveří
+                        s._hrana_dveri(M, sd, a, b, l)
                     if m1 == HOLE and m2 == HOLE:
                         continue
                     if m1 == HOLE or m2 == HOLE:
@@ -517,12 +592,84 @@ class Shell:
                         M.quad(A[0], A[1], B[1], B[0], "cerna")
                     else:
                         M.quad(B[0], B[1], A[1], A[0], "cerna")
+            M.sk = "kar"
+            s.sklo[sd], s.diry[sd] = shapely.unary_union(sk), shapely.unary_union(di)
+            for i, q in kr:
+                with M.skup(f"+dv{i}"):
+                    s.vnitrek(M, sd, q, shapely.unary_union(ks[i]), .04, M.kridla[i][2].get("vnitrni", "svetleseda"))
             hs = sorted({c[0] for e in edges for c in e if abs(c[1] - s.V) < 1e-3})
             ringtop[sd] = hs
             lo = sorted({c[0] for e in edges for c in e if abs(c[1] - s.v0) < 1e-3})
             ringtop[(sd, "lo")] = lo
         s.ring = ringtop
         return s
+
+    def _hrana_dveri(s, M, sd, a, b, l):
+        """Bok křídla (tloušťka 4 cm) a ostění otvoru (6 cm)."""
+        h, v = np.array([a[0], b[0]]), np.array([a[1], b[1]])
+        P, N = s.pos(h, v, sd), s.nor(h, v, sd)
+        for (m, d, c, k), (_, _, c2, _) in ((l[0], l[1]), (l[1], l[0])):
+            if m == HOLE:
+                continue
+            A, B = P + N * d, P - N * (.06 if k is None else .04)
+            to = s.pos(*c2, sd) - s.pos(*c, sd)      # ven z plochy, ke které hrana patří
+            with M.skup("+kar" if k is None else f"+dv{k}"):
+                if np.dot(np.cross(A[1] - A[0], B[1] - A[0]), to) > 0:
+                    M.quad(A[0], A[1], B[1], B[0], "cerna")
+                else:
+                    M.quad(B[0], B[1], A[1], A[0], "cerna")
+
+    def vnitrek(s, M, sd, g, sklo, t, mat, ram="cerna", od=.004):
+        """Vnitřní strana pláště v oblasti g (h, v): plocha o t hlouběji, otvory v místě skel a ostění oken."""
+        sklo = sklo.buffer(.0165, join_style=2).buffer(-.0165, join_style=2).intersection(g) if not sklo.is_empty else sklo
+        plne = g.difference(sklo)
+        lines = [o for q in polygony(plne) for o in (q.exterior, *q.interiors)]
+        b = g.bounds
+        net = shapely.unary_union(lines + [m for m in s.mriz if m.intersects(box(*b))], grid_size=2e-4)
+        shapely.prepare(plne)
+        for f in polygonize(net):
+            rp = f.representative_point()
+            if f.area < 1e-6 or not plne.intersects(rp):
+                continue
+            T = np.array([np.array(q.exterior.coords)[:3] for q in shapely.constrained_delaunay_triangles(f).geoms])
+            if not len(T):
+                continue
+            N = s.nor(T[..., 0], T[..., 1], sd)
+            P = s.pos(T[..., 0], T[..., 1], sd) - N * t
+            mm = mat(*s.pos(rp.x, rp.y, sd)) if callable(mat) else mat
+            for p, n in zip(P, -N):
+                c = np.cross(p[1] - p[0], p[2] - p[0])
+                if np.linalg.norm(c) < 1e-9:
+                    continue
+                if np.dot(c, n.sum(0)) < 0:
+                    p, n = p[::-1], n[::-1]
+                M.tri(*p, mm, *n)
+        for q in polygony(sklo):
+            q = shapely.geometry.polygon.orient(q.simplify(.002).segmentize(.30), 1)
+            for r in (q.exterior, *q.interiors):
+                c = np.array(r.coords)
+                P, N = s.pos(c[:, 0], c[:, 1], sd), s.nor(c[:, 0], c[:, 1], sd)
+                A, B = P - N * od, P - N * t
+                stred = np.array(q.representative_point().coords[0])
+                for i in range(len(c) - 1):
+                    if np.linalg.norm(c[i + 1] - c[i]) < 1e-5 or abs(c[i][1] - b[1]) + abs(c[i + 1][1] - b[1]) < 1e-3:
+                        continue
+                    e = c[i + 1] - c[i]
+                    m = (c[i] + c[i + 1]) / 2 + np.array([-e[1], e[0]]) / np.linalg.norm(e) * .01     # dovnitř skla
+                    to = s.pos(m[0], m[1], sd) - (P[i] + P[i + 1]) / 2
+                    if np.dot(np.cross(A[i + 1] - A[i], B[i + 1] - A[i]), to) > 0:
+                        M.quad(A[i], A[i + 1], B[i + 1], B[i], ram)
+                    else:
+                        M.quad(B[i], B[i + 1], A[i + 1], A[i], ram)
+
+    def pudorys(s, z, ins=0.0):
+        """Vnitřní půdorys ve výšce z (m), odsazený o ins dovnitř."""
+        hh = np.unique(np.r_[s.h, np.linspace(0, s.U, 240)])
+        v = float(s._v_side(z))
+        a = s.pos(hh, np.full(len(hh), v), 1)[:, :2]
+        b = s.pos(hh, np.full(len(hh), v), -1)[:, :2]
+        p = Polygon(np.r_[a, b[::-1]]).buffer(0)
+        return p.buffer(-ins, join_style=2).simplify(.004) if ins else p
 
     def outline(s, v, key=None):
         """Půdorysný obrys ve výšce v jako polygon (x, y)."""
@@ -571,6 +718,11 @@ class Shell:
 
     def cap(s, M, x, d, mat="podvozek"):
         """Rovné čelo v místě kloubu, d = +1 dopředu / -1 dozadu."""
+        M.capy.append((s, x, d, mat))
+        with M.skup("celo"):
+            s._cap(M, x, d, mat)
+
+    def _cap(s, M, x, d, mat):
         r = np.c_[s.w - s.si, s.sz]
         p = Polygon(np.r_[r, np.c_[-r[::-1, 0], r[::-1, 1]]]).buffer(0)
         for t in shapely.constrained_delaunay_triangles(p).geoms:
@@ -582,6 +734,7 @@ class Shell:
 # ---------- společné díly ----------
 def bellows(M, xa, xb, w, z0, z1, r=0.22, folds=9, d=0.045, mat="mech", drum=True, top=None):
     """Polovina měchu od čela článku xa ke středu kloubu xb; drum = válec v ose kloubu."""
+    M.klouby.append(dict(xa=xa, xb=xb, w=w, z0=z0, z1=z1, r=r, mat=mat, valec=drum))
     def sect(ins):
         p = rnd(box(-w + ins, z0 + ins, w - ins, z1 - ins), r, 3)
         return np.array(p.exterior.coords)[:-1]
@@ -601,6 +754,7 @@ def bellows(M, xa, xb, w, z0, z1, r=0.22, folds=9, d=0.045, mat="mech", drum=Tru
             j = (i + 1) % len(a)
             M.quad(a[i], b[i], b[j], a[j], mat)
     if drum:
+        old, M.sk = M.sk, "valec"
         R = w - 0.16
         seg = 40
         for i in range(seg):
@@ -610,10 +764,17 @@ def bellows(M, xa, xb, w, z0, z1, r=0.22, folds=9, d=0.045, mat="mech", drum=Tru
             zt = z1 - .1
             M.quad((*A, z0 + .05), (*B, z0 + .05), (*B, zt), (*A, zt), mat)
             M.tri((xb, 0, zt), (*A, zt), (*B, zt), mat)
+        M.sk = old
 
 
 def road_wheel(M, x, side, w, R=0.478, tw=0.285, twin=False, rim="kov"):
     """Kolo autobusu/trolejbusu; w = polovina šířky vozu."""
+    M.kola.append(dict(druh="kolo", x=x, y=side * (w - 0.045), r=R, strana=side, klic=(R, tw, twin, rim)))
+    with M.skup("kolo"):
+        _road_wheel(M, x, side, w, R, tw, twin, rim)
+
+
+def _road_wheel(M, x, side, w, R, tw, twin, rim):
     yo = w - 0.045
     s = side
     rr = R * 0.60
@@ -637,6 +798,7 @@ def road_wheel(M, x, side, w, R=0.478, tw=0.285, twin=False, rim="kov"):
 
 def wheel_well(M, x, side, w, r, z0, zc, depth=0.62):
     """Podběh: vnitřní plášť a zadní stěna."""
+    M.podbehy.append(dict(x=x, strana=side, w=w, r=r, zc=zc, hloubka=depth))
     a = np.linspace(math.radians(-8), math.radians(188), 15)
     P = [(x + r * math.cos(t), max(z0, zc + r * math.sin(t))) for t in a]
     s = side
@@ -655,12 +817,24 @@ def arch(x, r, zc, z0):
 
 def tram_bogie(M, x, base, R=0.33, cover=None, w=1.2, frame="podvozek", gauge=0.7175):
     """Podvozek tramvaje, u zakrytých vozů s boční kapotou (cover = funkce kreslící kapotu)."""
+    M.podvozky.append(dict(x=x, klic=(base, R, frame, gauge)))
     for sx in (-1, 1):
-        cx = x + sx * base / 2
+        M.kola.append(dict(druh="dvojkoli", x=x + sx * base / 2, y=0.0, r=R, strana=0, klic=(R, "kov" if cover is None else "podvozek", gauge), podvozek=len(M.podvozky) - 1))
+    with M.skup("kolo"):
+        _dvojkoli(M, [x - base / 2, x + base / 2], R, "kov" if cover is None else "podvozek", gauge)
+    with M.skup("podvozek"):
+        _ram_podvozku(M, x, base, R, frame, gauge)
+
+
+def _dvojkoli(M, xs, R, mat, gauge):
+    for cx in xs:
         for s in (1, -1):
             y = s * (gauge + .10)
-            M.lathe([(R + .03, -.13), (R + .025, -.105), (R, -.10), (R - .003, -.005), (R - .06, 0), (R - .07, -.03), (.11, -.02), (.10, .05), (0, .05)], cx, R, "kov" if cover is None else "podvozek", 24, s, y)
+            M.lathe([(R + .03, -.13), (R + .025, -.105), (R, -.10), (R - .003, -.005), (R - .06, 0), (R - .07, -.03), (.11, -.02), (.10, .05), (0, .05)], cx, R, mat, 24, s, y)
         M.tube([(cx, -gauge, R), (cx, gauge, R)], .07, "podvozek", 8)
+
+
+def _ram_podvozku(M, x, base, R, frame, gauge):
     L = base / 2
     for s in (1, -1):
         y0, y1 = sorted((s * (gauge + .16), s * (gauge + .27)))

@@ -32,6 +32,8 @@ def dvere(S, x0, x1, z0, z1, on="R", n=2, ram="cerna", okraj=.075, sg0=None, sg1
     if spodek:
         S.side(rect(x0 + .03, x1 - .03, z0 + .02, spodek[0]), spodek[1], -.004, on)
     w = (x1 - x0) / n
+    for i in range(n):
+        S.kridlo(x0 + i * w, x0 + (i + 1) * w, z0, z1, on, poradi=i, pocet=n, druh=getattr(S, "otvirani", "posuvne"), dvere=(round(x0, 2), round(x1, 2)))
     g0 = z0 + .22 if sg0 is None else sg0
     g1 = z1 - .17 if sg1 is None else sg1
     for i in range(n):
@@ -56,6 +58,8 @@ def dvere_skladaci(S, x0, x1, z0, z1, on="R", n=4, barva="seda", zm=None, sg0=No
     """Starší skládací dveře se čtyřmi úzkými křídly a dvojicí skel nad sebou."""
     S.side(rect(x0, x1, z0, z1), barva, -.02, on)
     w = (x1 - x0) / n
+    for i in range(n):
+        S.kridlo(x0 + i * w, x0 + (i + 1) * w, z0, z1, on, poradi=i, pocet=n, druh="skladaci", dvere=(round(x0, 2), round(x1, 2)))
     zm = zm or (z0 + z1) / 2 + .02
     g0, g1 = sg0 or z0 + .16, sg1 or z1 - .1
     for i in range(n):
@@ -129,7 +133,8 @@ def otoc(M, xs):
         K.v.append((2 * xs - x, -y, z))
         n = M.n[i]
         K.n.append(np.array((-n[0], -n[1], n[2])))
-    K.f, K.m = list(M.f), list(M.m)
+    K.f, K.m, K.t = list(M.f), list(M.m), list(M.t)
+    K.zdroj = (M, xs)
     return K
 
 
@@ -137,7 +142,7 @@ def spoj(*Ms):
     K = Mesh()
     for M in Ms:
         o = len(K.v)
-        K.v += M.v; K.n += M.n; K.m += M.m
+        K.v += M.v; K.n += M.n; K.m += M.m; K.t += M.t
         K.f += [(a + o, b + o, c + o) for a, b, c in M.f]
     return K
 
