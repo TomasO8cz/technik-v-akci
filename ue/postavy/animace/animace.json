@@ -74,7 +74,11 @@
   "snimky": 51,
   "delka_s": 1.667,
   "smycka": true,
-  "k_cemu": "sezení"
+  "k_cemu": "sezení",
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
  },
  "Repair": {
   "soubor": "animace/A_Repair.fbx",
@@ -143,21 +147,33 @@
   "snimky": 40,
   "delka_s": 1.3,
   "smycka": false,
-  "k_cemu": "sednutí ze stoje, navazuje na Idle a Sit"
+  "k_cemu": "sednutí ze stoje, navazuje na Idle a Sit",
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
  },
  "StandUp": {
   "soubor": "animace/A_StandUp.fbx",
   "snimky": 32,
   "delka_s": 1.033,
   "smycka": false,
-  "k_cemu": "vstávání, navazuje na Sit a Idle"
+  "k_cemu": "vstávání, navazuje na Sit a Idle",
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
  },
  "SitTalk": {
   "soubor": "animace/A_SitTalk.fbx",
   "snimky": 89,
   "delka_s": 2.933,
   "smycka": true,
-  "k_cemu": "rozhovor vsedě"
+  "k_cemu": "rozhovor vsedě",
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
  },
  "WalkFormal": {
   "soubor": "animace/A_WalkFormal.fbx",
@@ -495,7 +511,11 @@
   "snimky": 151,
   "delka_s": 5.0,
   "smycka": true,
-  "k_cemu": "sezení v MHD: tělo se houpe s vozem, kouká z okna"
+  "k_cemu": "sezení v MHD: tělo se houpe s vozem, kouká z okna",
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
  },
  "SitPhone": {
   "soubor": "animace/A_SitPhone.fbx",
@@ -508,7 +528,11 @@
     "model": "SM_Mobil",
     "kost": "hand_r"
    }
-  ]
+  ],
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
  },
  "HoldPole": {
   "soubor": "animace/A_HoldPole.fbx",
@@ -576,6 +600,163 @@
   "delka_s": 2.4,
   "smycka": false,
   "k_cemu": "mávnutí na přijíždějící spoj"
+ },
+ "RideWalk": {
+  "soubor": "animace/A_RideWalk.fbx",
+  "snimky": 46,
+  "delka_s": 1.5,
+  "smycka": true,
+  "k_cemu": "chůze uličkou jedoucího vozu: nohy víc od sebe, tělo vyrovnává houpání, ruce hledají oporu"
+ },
+ "HoldPoleL": {
+  "soubor": "animace/A_HoldPoleL.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "stání v MHD, levou rukou se drží svislé tyče",
+  "okoli_cm": {
+   "tyc": [
+    27.0,
+    33.0
+   ]
+  }
+ },
+ "HoldSeat": {
+  "soubor": "animace/A_HoldSeat.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "stání v uličce, pravou rukou se drží madla na opěradle sedadla",
+  "okoli_cm": {
+   "madlo": [
+    -33,
+    20,
+    103
+   ]
+  }
+ },
+ "SideStepL": {
+  "soubor": "animace/A_SideStepL.fbx",
+  "snimky": 31,
+  "delka_s": 1.0,
+  "smycka": true,
+  "k_cemu": "úkroky doleva mezi sedadly k místu u okna, na místě",
+  "okoli_cm": {
+   "posun_za_smycku": [
+    40.0,
+    0,
+    0
+   ]
+  }
+ },
+ "SideStepR": {
+  "soubor": "animace/A_SideStepR.fbx",
+  "snimky": 31,
+  "delka_s": 1.0,
+  "smycka": true,
+  "k_cemu": "úkroky doprava mezi sedadly k místu u okna, na místě",
+  "okoli_cm": {
+   "posun_za_smycku": [
+    -40.0,
+    0,
+    0
+   ]
+  }
+ },
+ "TurnL": {
+  "soubor": "animace/A_TurnL.fbx",
+  "snimky": 28,
+  "delka_s": 0.9,
+  "smycka": true,
+  "k_cemu": "otočení na místě o 90° doleva, třeba zády k sedadlu",
+  "okoli_cm": {
+   "otoceni_za_smycku": 90
+  }
+ },
+ "TurnR": {
+  "soubor": "animace/A_TurnR.fbx",
+  "snimky": 28,
+  "delka_s": 0.9,
+  "smycka": true,
+  "k_cemu": "otočení na místě o 90° doprava, třeba zády k sedadlu",
+  "okoli_cm": {
+   "otoceni_za_smycku": -90
+  }
+ },
+ "StairsUp": {
+  "soubor": "animace/A_StairsUp.fbx",
+  "snimky": 40,
+  "delka_s": 1.3,
+  "smycka": true,
+  "k_cemu": "schody nahoru do vozu, pravá ruka na madle, na místě; za jednu smyčku dva schody",
+  "okoli_cm": {
+   "posun_za_smycku": [
+    0,
+    56.0,
+    44.0
+   ],
+   "schod": [
+    28.0,
+    22.0
+   ]
+  }
+ },
+ "StairsDown": {
+  "soubor": "animace/A_StairsDown.fbx",
+  "snimky": 40,
+  "delka_s": 1.3,
+  "smycka": true,
+  "k_cemu": "schody dolů z vozu, pravá ruka na madle, na místě; za jednu smyčku dva schody",
+  "okoli_cm": {
+   "posun_za_smycku": [
+    0,
+    56.0,
+    -44.0
+   ],
+   "schod": [
+    28.0,
+    22.0
+   ]
+  }
+ },
+ "SitDoze": {
+  "soubor": "animace/A_SitDoze.fbx",
+  "snimky": 181,
+  "delka_s": 6.0,
+  "smycka": true,
+  "k_cemu": "cestující dřímá na sedadle, hlava mu padá a zase se narovná",
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
+ },
+ "CarIn": {
+  "soubor": "animace/A_CarIn.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": false,
+  "k_cemu": "nasednutí do auta zleva: levá ruka na dveřích, pravá noha dovnitř, navazuje na Idle vedle auta a Drive",
+  "okoli_cm": {
+   "zacatek": [
+    74,
+    0,
+    0
+   ]
+  }
+ },
+ "CarOut": {
+  "soubor": "animace/A_CarOut.fbx",
+  "snimky": 55,
+  "delka_s": 1.8,
+  "smycka": false,
+  "k_cemu": "vystoupení z auta doleva, navazuje na Drive a Idle vedle auta",
+  "okoli_cm": {
+   "konec": [
+    74,
+    0,
+    0
+   ]
+  }
  },
  "Wave": {
   "soubor": "animace/A_Wave.fbx",

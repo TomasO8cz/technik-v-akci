@@ -213,6 +213,70 @@ def _(c):
     K = stoj(c); w = c.k((0, 0), (.5, 1), (1.8, 1), (2.4, 0)); K.trup(3 * w, uklon=3 * w, otoceni=10 * w); K.hlava(-2 * w, otoceni=-28 * w); K.rameno("_r", 16 * w); t = np.sin(c.t * 2 * math.pi * 1.6) * w; return K.ruka("_r", c.v(-.40 + .05 * t, -.30, 1.70), (-.2, -.35, 1), (-.25, -1, -.2), "rovne", (-1, .2, -.4), w=w, zapesti=rotv([0, 1, 0], -12 * t), uchop=False)
 
 
+# ---------------------------------------------------------------- cestující uvnitř vozu
+SEDAK = .45; ZA = .27                                                          # výška sedáku a o kolik je jeho střed za chodidly
+KROK = .40; SCHOD = (.28, .22)                                                 # délka úkroku; hloubka a výška schodu
+def kroky(K, c, draha, zvedni=.05, sirka=1., prvni="_l", schod=0.):
+    """Dva kroky za smyčku na místě: noha stojí na zemi, tělo jede rovnoměrně o draha (x, y). Vrátí K."""
+    u = c.t / c.d; dr = np.r_[np.asarray(draha, float), schod]
+    for s, a in (("_l", 0. if prvni == "_l" else .5), ("_r", .5 if prvni == "_l" else 0.)):
+        f = np.clip(((u - a) % 1.) / .5, 0, 1); f = np.where((u - a) % 1. < .5, f, 1.); e = f ** 3 * (10 - 15 * f + 6 * f * f); st = np.floor(u - a + 1e-9) + 1 + 0. ; sv = (st - 1 + e) * 1.
+        z = np.sin(np.pi * f) * zvedni * (f < 1); p = P0[IX["foot" + s]] * np.array([sirka, 1, 1]) + dr * (sv - u + (a - .25))[:, None]; p[:, 2] += z + (np.sin(np.pi * np.minimum(f * 1.15, 1)) * abs(schod) * .32 if schod else 0)
+        K.noha(s, p, rotv([1, 0, 0], 16 * np.sin(np.pi * f) * (f < 1)))
+    return K
+@kl("RideWalk", 1.5, True, "chůze uličkou jedoucího vozu: nohy víc od sebe, tělo vyrovnává houpání, ruce hledají oporu")
+def _(c):
+    K = Klip("Walk", c); n = {s: (K.P[:, IX["foot" + s]].copy(), K.D[:, IX["foot" + s]].copy()) for s in ("_l", "_r")}; K.panev(c.v(c.s(1, .6, .014), 0, -.03), drz_nohy=False)
+    for z, s in ((1, "_l"), (-1, "_r")): p, D = n[s]; K.noha(s, np.c_[p[:, 0] + z * .045, p[:, 1] * .86, p[:, 2]], D)
+    K.trup(5 + c.s(2, 0, 1), uklon=c.s(1, 1.2, 4.5), hlava=.8); oba(lambda z, s: K.rameno(s, 5)); o = c.s(1, 0, .05)
+    K.ruka("_l", hr(K, c.v(.40, -.24 - o, 1.12)), (.35, -1, .15), (0, -.1, -1), "volne", (.9, .5, -.6), w=.85, uchop=False); return K.ruka("_r", hr(K, c.v(-.40, -.24 + o, 1.16)), (-.35, -1, .25), (0, -.25, -1), "volne", (-.9, .5, -.6), w=.85, uchop=False)
+@kl("HoldPoleL", 4, True, "stání v MHD, levou rukou se drží svislé tyče")
+def _(c):
+    K = stoj(c, klid=.9); K.panev(c.v(c.sum(.022, 25, (1, 2, 3)), c.sum(.016, 26, (1, 2, 3)), -.012)); K.trup(c.sum(1.6, 27), uklon=c.sum(2.6, 28), otoceni=6, hlava=.6); K.hlava(otoceni=c.k((0, 0), (.8, 0), (1.3, -24), (2.5, -24), (3, 0))); return K.ruka("_l", c.v(-TYC[0], TYC[1], 1.36), (-.55, -.75, .22), (-.72, .55, -.1), "tyc", (.9, .1, -.9))
+@kl("HoldSeat", 4, True, "stání v uličce, pravou rukou se drží madla na opěradle sedadla")
+def _(c):
+    K = stoj(c, klid=.9); K.panev(c.v(-.02 + c.sum(.02, 35, (1, 2, 3)), c.sum(.016, 36, (1, 2, 3)), -.012)); K.trup(3 + c.sum(1.6, 37), uklon=-3 + c.sum(2.4, 38), hlava=.7); K.hlava(otoceni=c.k((0, 0), (1.8, 0), (2.3, 30), (3.2, 30), (3.7, 0))); return K.ruka("_r", c.v(-.33, -.20, 1.03), (-.35, -.75, -.55), (.1, -.45, -.9), "tyc", (-.7, .7, -.5))
+def ukrok(c, z):
+    K = stoj(c, klid=1.); K.panev(c.v(z * c.s(2, 0, .008), 0, -.035 + c.s(2, 1.2, .008)), drz_nohy=False); kroky(K, c, (z * KROK, 0), .055, 1.05, "_l" if z > 0 else "_r"); K.trup(6, uklon=z * c.s(1, 0, 2.5), hlava=.7); K.hlava(8, otoceni=z * 14)
+    K.ruka("_l", c.v(.27, -.30, 1.05), (0, -1, -.1), (0, 0, -1), "volne", (.8, .5, -.7), w=.7); return K.ruka("_r", c.v(-.27, -.30, 1.05), (0, -1, -.1), (0, 0, -1), "volne", (-.8, .5, -.7), w=.7)
+@kl("SideStepL", 1, True, "úkroky doleva mezi sedadly k místu u okna, na místě")
+def _(c): return ukrok(c, 1)
+@kl("SideStepR", 1, True, "úkroky doprava mezi sedadly k místu u okna, na místě")
+def _(c): return ukrok(c, -1)
+def otocka(c, z):
+    K = stoj(c, klid=1.); u = c.t / c.d; K.panev((0, 0, -.02), drz_nohy=False)
+    for s, a in (("_l", 0. if z > 0 else .5), ("_r", .5 if z > 0 else 0.)):
+        f = np.clip((u - a) / .5, 0, 1); e = f ** 3 * (10 - 15 * f + 6 * f * f); R = euler(0, 0, z * 90 * (e - u) * (1. if a else 1.)); p = np.einsum("fij,j->fi", R, P0[IX["foot" + s]]); p[:, 2] += np.sin(np.pi * f) * .05; K.noha(s, p, R)
+    K.trup(2, otoceni=z * 8 * np.sin(np.pi * u)); return K.hlava(otoceni=z * 16 * np.sin(np.pi * u))
+@kl("TurnL", .9, True, "otočení na místě o 90° doleva, třeba zády k sedadlu")
+def _(c): return otocka(c, 1)
+@kl("TurnR", .9, True, "otočení na místě o 90° doprava, třeba zády k sedadlu")
+def _(c): return otocka(c, -1)
+def schody(c, z):
+    h, v = SCHOD; K = Klip("Walk", c); K.zmraz(.9); K.panev((0, -.03 * z, -.075 if z > 0 else -.10), drz_nohy=False); K.pan[:, 0] *= .3; K.fk(); kroky(K, c, (0, -2 * h), .09, 1., "_l", 2 * v * z); K.trup(9 if z > 0 else 3, uklon=c.s(1, 0, 2.5), otoceni=c.s(1, 0, 3), hlava=.7); K.hlava(6 if z > 0 else 16)
+    K.ruka("_r", c.v(-.36, -.24 + c.s(1, 0, .04), 1.10 + .08 * z), (-.1, -1, .3 * z), (0, -.2, -1), "tyc", (-.9, .5, -.6)); return K.ruka("_l", c.v(.27, .02 + c.s(1, 0, .10), .88), (.1, -.35, -1), (-1, 0, 0), "volne", (.6, 1, -.2), w=.8)
+@kl("StairsUp", 1.3, True, "schody nahoru do vozu, pravá ruka na madle, na místě; za jednu smyčku dva schody")
+def _(c): return schody(c, 1)
+@kl("StairsDown", 1.3, True, "schody dolů z vozu, pravá ruka na madle, na místě; za jednu smyčku dva schody")
+def _(c): return schody(c, -1)
+@kl("SitDoze", 6, True, "cestující dřímá na sedadle, hlava mu padá a zase se narovná")
+def _(c):
+    K = sed(c, .9, "Sit"); K.trup(7 + c.s(2, 0, 1.2) + c.sum(.8, 41, (4, 6, 9)), uklon=5 + c.sum(1.6, 42, (3, 5, 7)), hlava=.2); K.hlava(c.k((0, 24), (2.6, 34), (3.0, 40), (3.25, 14), (3.9, 16), (5.4, 24)), uklon=c.k((0, 10), (2.6, 14), (3.25, 4), (5.4, 10))); K.ruka("_l", c.v(.07, .02, .74), (-.75, -.65, -.1), (0, .1, -1), "volne", (.9, .6, -.3), uchop=False); return K.ruka("_r", c.v(-.07, -.01, .775), (.75, -.65, -.1), (0, .1, -1), "volne", (-.9, .6, -.3), uchop=False)
+def do_auta(c, w0):
+    """Nasednutí zleva do sedadla řidiče: kořen je po celou dobu na místě řidiče, postava začíná vedle auta. w0 = čas 0…1 (1 = sedí)."""
+    K = Klip("Idle", c).zmraz(1.); V = Klip("Drive", c).zmraz(1.); u = w0; g = lambda a, b: (lambda q: q ** 3 * (10 - 15 * q + 6 * q * q))(np.clip((u - a) / (b - a), 0, 1)); X = .74
+    bok, dolu = g(.08, .62), g(.24, .80); A, B = K.pan.copy(), V.pan.copy(); st = {s: (K.P[:, IX["foot" + s]].copy(), V.P[:, IX["foot" + s]].copy(), K.D[:, IX["foot" + s]].copy(), V.D[:, IX["foot" + s]].copy()) for s in ("_l", "_r")}
+    K.D = smes(K.D, V.D, np.repeat(g(.25, .85)[:, None], len(JM), 1)); K.pan = A * (1 - dolu)[:, None] + B * dolu[:, None]; K.pan[:, 0] = A[:, 0] * (1 - bok) + B[:, 0] * bok + X * (1 - bok); K.fk()
+    sk = np.sin(np.pi * np.clip((u - .12) / .72, 0, 1)); K.trup(34 * sk, uklon=-14 * sk, hlava=.45)
+    for s, a, b in (("_r", .05, .44), ("_l", .54, .90)):
+        p0, p1, D0, D1 = st[s]; e = g(a, b); q = np.clip((u - a) / (b - a), 0, 1); p = p0 * (1 - e)[:, None] + p1 * e[:, None]; p[:, 0] += X * (1 - e); p[:, 2] += np.sin(np.pi * q) * .24; K.noha(s, p, smes(D0, D1, e))
+    d = g(.0, .10) * (1 - g(.55, .72)); K.ruka("_l", c.v(.86, -.36, 1.12), (.1, -1, .1), (0, -.1, -1), "tyc", (.9, .5, -.5), w=d); r = g(.45, .75); m = V.P[:, IX["hand_r"]]; return K.ruka("_r", m, None, None, "tyc", (-.9, .4, -.8), w=r, uchop=False, H=V.D[:, IX["hand_r"]]).ruka("_l", V.P[:, IX["hand_l"]], None, None, "tyc", (.9, .4, -.8), w=g(.72, .96), uchop=False, H=V.D[:, IX["hand_l"]])
+@kl("CarIn", 2, False, "nasednutí do auta zleva: levá ruka na dveřích, pravá noha dovnitř, navazuje na Idle vedle auta a Drive")
+def _(c): return do_auta(c, c.t / c.d)
+@kl("CarOut", 1.8, False, "vystoupení z auta doleva, navazuje na Drive a Idle vedle auta")
+def _(c): return do_auta(c, 1 - c.t / c.d)
+
+
 # ================================================================ lidé: rozhovor, radost, gesta
 @kl("Wave", 2.4, False, "zamávání na pozdrav")
 def _(c):
@@ -340,6 +404,9 @@ MISTO = {  # kde v okolí má něco stát; cm v souřadnicích UE (postava čele
     **{n: dict(zebrik_y=-ZEBRIK * 100, prvni_pricka_z=15, roztec_pricek=PRICKA * 100, posun_za_smycku=PRICKA * 200 * (1 if n == "LadderUp" else -1 if n == "LadderDown" else 0)) for n in ("LadderUp", "LadderDown", "LadderWork")},
     "HoldPole": dict(tyc=[TYC[0] * 100, -TYC[1] * 100]), "HoldBrake": dict(tyc=[TYC[0] * 100, -TYC[1] * 100]), "HoldBar": dict(madlo=[-20, 20, 184]), "Validate": dict(oznacovac=[-12, 52, 122]),
     **{n: dict(volant_stred=[V["stred"][0] * 100, -V["stred"][1] * 100, V["stred"][2] * 100], volant_polomer=V["r"] * 100, sklon_od_svisle=V["sklon"]) for n, V in (("DriveLeft", VOLANT), ("DriveRight", VOLANT), ("DriveBus", BUS))}, "DriveTram": dict(paka=[27, 13, 88]),
+    "HoldPoleL": dict(tyc=[-TYC[0] * 100, -TYC[1] * 100]), "HoldSeat": dict(madlo=[-33, 20, 103]), **{n: dict(posun_za_smycku=[z * KROK * 100, 0, 0]) for n, z in (("SideStepL", 1), ("SideStepR", -1))}, **{n: dict(otoceni_za_smycku=z * 90) for n, z in (("TurnL", 1), ("TurnR", -1))},
+    **{n: dict(posun_za_smycku=[0, SCHOD[0] * 200, SCHOD[1] * 200 * z], schod=[SCHOD[0] * 100, SCHOD[1] * 100]) for n, z in (("StairsUp", 1), ("StairsDown", -1))}, "CarIn": dict(zacatek=[74, 0, 0]), "CarOut": dict(konec=[74, 0, 0]),
+    **{n: dict(sedak_z=SEDAK * 100, stred_sedaku_y=-ZA * 100) for n in ("Sit", "SitDown", "StandUp", "SitRide", "SitPhone", "SitTalk", "SitDoze")},
 }
 
 if __name__ == "__main__":

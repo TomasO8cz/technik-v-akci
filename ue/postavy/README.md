@@ -109,8 +109,25 @@ Jméno je bez předpony `A_`. ↻ = smyčka, jinak se přehraje jednou a skonč�
 | `HoldBrake`  | 2,0 | vůz zabrzdí: postava u tyče se předkloní, udělá krok a srovná se |  |
 | `Validate`  | 2,2 | pípnutí karty na označovači ve voze nebo na zastávce | `SM_Karta` P |
 | `Hail`  | 2,4 | mávnutí na přijíždějící spoj |  |
+| `RideWalk` ↻ | 1,5 | chůze uličkou jedoucího vozu, nohy víc od sebe; 0,74 m/s při rychlosti 1 |  |
+| `StairsUp` ↻, `StairsDown` ↻ | 1,3 | schody do vozu a z vozu, pravá ruka na madle; za smyčku dva schody (56 cm dopředu, 44 cm výš nebo níž) |  |
+| `TurnL` ↻, `TurnR` ↻ | 0,9 | otočení na místě o 90°, třeba zády k sedadlu |  |
+| `SideStepL` ↻, `SideStepR` ↻ | 1,0 | úkroky mezi sedadly k místu u okna, za smyčku 40 cm |  |
+| `HoldPoleL` ↻ | 4,0 | stání v MHD, levou rukou se drží svislé tyče |  |
+| `HoldSeat` ↻ | 4,0 | stání v uličce, pravou rukou se drží madla na opěradle sedadla |  |
+| `SitDoze` ↻ | 6,0 | cestující dřímá na sedadle |  |
+| `CarIn`, `CarOut` | 2,0 a 1,8 | nasednutí do auta zleva a vystoupení, navazuje na `Idle` vedle auta a na `Drive` |  |
 | `LeanRail` ↻ | 2,5 | opření o zábradlí, čekání na mostě nebo na zastávce |  |
 | `CheckWatch`  | 2,6 | podívá se na hodinky |  |
+
+**Jak si sednout na kterékoli sedadlo.** Kořen postavy patří 27 cm před střed sedáku, postava čelem stejně jako sedadlo; pohyby počítají s výškou sedáku 45 cm nad podlahou (`okoli_cm.sedak_z`), u jiné výšky posuňte postavu o rozdíl. Postup:
+
+1. `RideWalk` (ve stojícím voze `Walk`) uličkou k řadě sedadel. Do vozu se schody `StairsUp`, u nízké podlahy stačí `Walk`.
+2. `TurnL` nebo `TurnR`, dokud není postava zády k opěradlu. Kořen se otáčí rovnoměrně o 90° za smyčku.
+3. K místu u okna `SideStepL` nebo `SideStepR`, kořen jede do strany 40 cm/s. K místu u uličky stačí jeden krok.
+4. `SitDown`, pak ve smyčce `SitRide`, `SitPhone`, `SitTalk` nebo `SitDoze`. Zpátky `StandUp` a úkroky na druhou stranu.
+
+Schody, otočky a úkroky jsou na místě jako chůze. Když se kořen posouvá uvedenou rychlostí (`okoli_cm.posun_za_smycku` nebo `otoceni_za_smycku` za jednu smyčku), nohy nekloužou. `CarIn` a `CarOut` mají kořen po celou dobu na místě řidiče, postava začíná a končí 74 cm vlevo od něj.
 
 **Rozhovor se zákazníkem**
 
@@ -186,7 +203,7 @@ Hra postavu během jedné smyčky (1,2 s) plynule zvedne o 56 cm, u `LadderDown`
 ## glTF pro HTML verzi
 
 Metry, Y nahoru, postava čelem k +Z. Vyzkoušeno s three.js r128 a `GLTFLoader` z `v2/hra/lib`, nepotřebuje žádný dekodér. Animace jsou jen kostra
-(84 klipů, 1,8 MB) a hrají na libovolné postavě, protože se kosti jmenují stejně.
+(96 klipů, 2,0 MB) a hrají na libovolné postavě, protože se kosti jmenují stejně.
 
 ```js
 const animace = {}; (await nacti("gltf/animace.glb")).animations.forEach(k => animace[k.name] = k);

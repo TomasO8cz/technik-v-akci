@@ -85,7 +85,7 @@ export class Lide {
   }
 
   #potrebne() {
-    const D = this.data, s = new Set(['Idle', 'Talk', 'Listen', 'Run', 'Walk', 'SitRide', 'SitPhone', 'HoldPole', 'Tablet', 'DriveBus', 'DriveTram', 'HoldBrake', 'Validate']);
+    const D = this.data, s = new Set(['Idle', 'Talk', 'Listen', 'Run', 'Walk', 'SitRide', 'SitPhone', 'HoldPole', 'Tablet', 'DriveBus', 'DriveTram', 'HoldBrake', 'Validate', 'RideWalk', 'StairsUp', 'StairsDown']);
     for (const t of Object.values(D.typy)) t.chuze.forEach((c) => s.add(c.pohyb));
     for (const m of Object.values(D.mista)) for (const k of ['stoji', 'sedi', 'prijezd']) (m[k] || []).forEach((c) => s.add(c.pohyb));
     return [...s];

@@ -44,7 +44,8 @@
   "WalkHappy": 1.07,
   "WalkTired": 0.8,
   "Run": 5.68,
-  "Carry": 0.67
+  "Carry": 0.67,
+  "RideWalk": 0.74
  },
  "typy": {
   "zena": {
@@ -479,35 +480,64 @@
    "sedi": [
     {
      "pohyb": "SitRide",
-     "vaha": 55
+     "vaha": 52
     },
     {
      "pohyb": "SitPhone",
-     "vaha": 32
+     "vaha": 30
     },
     {
      "pohyb": "SitTalk",
-     "vaha": 13
+     "vaha": 12
+    },
+    {
+     "pohyb": "SitDoze",
+     "vaha": 6
     }
    ],
    "stoji": [
     {
      "pohyb": "HoldPole",
-     "vaha": 60
+     "vaha": 34
+    },
+    {
+     "pohyb": "HoldPoleL",
+     "vaha": 26
     },
     {
      "pohyb": "HoldBar",
-     "vaha": 30
+     "vaha": 20
+    },
+    {
+     "pohyb": "HoldSeat",
+     "vaha": 14
     },
     {
      "pohyb": "Phone",
-     "vaha": 10
+     "vaha": 6
     }
    ],
    "brzdeni": "HoldBrake",
    "nastup": [
     "Walk",
     "Validate"
+   ],
+   "schody": [
+    "StairsUp",
+    "StairsDown"
+   ],
+   "ulicka": "RideWalk",
+   "k_oknu": [
+    "SideStepL",
+    "SideStepR"
+   ],
+   "otocka": [
+    "TurnL",
+    "TurnR"
+   ],
+   "usednuti": [
+    "SitDown",
+    "StandUp"
    ],
    "prednost_sedadla": [
     "seniorka",

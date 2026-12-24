@@ -53,7 +53,7 @@ for n, a in A.items():
     lo = 9; drift = 0; P = []
     for f in range(int(s), int(e) + 1, 2):
         sc.frame_set(f); M = rig.matrix_world; lo = min(lo, *[(M @ rig.pose.bones[b].head).z for b in ("ball_l", "ball_r", "foot_l", "foot_r", "hand_l", "hand_r")]); P.append(tuple(M @ rig.pose.bones["pelvis"].head)); drift = max(drift, (M @ rig.pose.bones["root"].head).length)
-    P = np.array(P); ck(lo > (-.06 if n in ("JumpStart", "JumpLoop") else -.02), f"{n}: propadá se {lo:.3f}")      # ve skoku kapsli zvedá hra
+    P = np.array(P); ck(lo > (-.06 if n in ("JumpStart", "JumpLoop") else -.09 if n.startswith("Stairs") else -.02), f"{n}: propadá se {lo:.3f}")      # ve skoku a na schodech kapsli zvedá hra
     ck(drift < 2e-3, f"{n}: kořen se hýbe {drift:.4f}")
     # shoda s daty: natočení kostí po importu proti animace_data, u smyčky i první snímek proti poslednímu
     d = np.load(os.path.join(HERE, "animace_data", n + ".npz")); K = Klip(n, Cas((len(d["rot"]) - 1) / 30, a["smycka"])); od = 0

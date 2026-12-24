@@ -13,7 +13,7 @@ H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(H); W = os
 def rychlosti():
     """Skutečná rychlost chůze (m/s) z pohybu chodidla, které zrovna stojí na zemi. Podle ní nohy nekloužou."""
     from klip import JM, IX, RODIC, R0, P0, q2mat; V = {}
-    for n in ("Walk", "WalkFormal", "WalkPhone", "WalkOld", "WalkHurry", "WalkBag", "WalkHappy", "WalkTired", "Run", "Carry"):
+    for n in ("Walk", "WalkFormal", "WalkPhone", "WalkOld", "WalkHurry", "WalkBag", "WalkHappy", "WalkTired", "Run", "Carry", "RideWalk"):
         d = np.load(os.path.join(H, "animace_data", n + ".npz")); ii = [list(d["bones"]).index(b) for b in JM]; Q = d["rot"][:, ii].astype(float); L = d["loc"][:, IX["pelvis"]].astype(float); F = len(Q); R = np.zeros((F, len(JM), 3, 3)); P = np.zeros((F, len(JM), 3))
         for i in range(len(JM)):
             p = RODIC[i]; q = q2mat(Q[:, i])
@@ -39,7 +39,7 @@ VAHY = dict(chodnik=dict(zena=30, muz=30, seniorka=8, senior=8, holka=3, kluk=3,
 MISTA = {
     "chodnik": dict(popis="ulice a chodníky", typy=VAHY["chodnik"], chodi=.93, na_100m=5, stoji=[("Phone", 40), ("LookAround", 25), ("Talk", 20), ("CheckWatch", 15)], dvojice=.12),
     "zastavka": dict(popis="nástupiště a okolí označníku", typy=dict(zena=30, muz=28, seniorka=12, senior=9, holka=3, kluk=3, student=15), chodi=.12, pocet=(1, 9), stoji=[("Wait", 28), ("Phone", 28), ("LookAround", 14), ("CheckWatch", 10), ("Idle", 8), ("HandsOnHips", 4), ("Drink", 4), ("Stretch", 2)], dvojice=.18, prijezd=[("LookAround", 70), ("Hail", 10), ("Point", 20)], jen_smyslene="Hail jen u zastávky na znamení a jen jeden člověk"),
-    "ve_voze": dict(popis="uvnitř šaliny, autobusu a trolejbusu", typy=dict(zena=29, muz=27, seniorka=12, senior=9, holka=4, kluk=4, student=14, revizor=1), sedi=[("SitRide", 55), ("SitPhone", 32), ("SitTalk", 13)], stoji=[("HoldPole", 60), ("HoldBar", 30), ("Phone", 10)], brzdeni="HoldBrake", nastup=["Walk", "Validate"], prednost_sedadla=["seniorka", "senior"], obsazenost=dict(rano=(.5, .95), den=(.2, .6), vecer=(.05, .3))),
+    "ve_voze": dict(popis="uvnitř šaliny, autobusu a trolejbusu", typy=dict(zena=29, muz=27, seniorka=12, senior=9, holka=4, kluk=4, student=14, revizor=1), sedi=[("SitRide", 52), ("SitPhone", 30), ("SitTalk", 12), ("SitDoze", 6)], stoji=[("HoldPole", 34), ("HoldPoleL", 26), ("HoldBar", 20), ("HoldSeat", 14), ("Phone", 6)], brzdeni="HoldBrake", nastup=["Walk", "Validate"], schody=["StairsUp", "StairsDown"], ulicka="RideWalk", k_oknu=["SideStepL", "SideStepR"], otocka=["TurnL", "TurnR"], usednuti=["SitDown", "StandUp"], prednost_sedadla=["seniorka", "senior"], obsazenost=dict(rano=(.5, .95), den=(.2, .6), vecer=(.05, .3))),
     "namesti": dict(popis="náměstí Svobody, Zelný trh, nádraží, trhy", typy=dict(zena=30, muz=29, seniorka=8, senior=8, holka=5, kluk=5, student=12, straznik=2, delnik=1), chodi=.62, na_100m2=1.2, stoji=[("Talk", 22), ("Listen", 14), ("Phone", 18), ("LookAround", 14), ("Laugh", 8), ("Drink", 10), ("Point", 5), ("Clap", 3), ("Explain", 6)], dvojice=.35),
     "u_skoly": dict(popis="do 80 m od školy", typy=dict(student=48, holka=14, kluk=14, zena=12, muz=9, seniorka=3), chodi=.55, casy=["7:20-8:05", "12:30-15:30"], stoji=[("Talk", 26), ("Phone", 24), ("Laugh", 14), ("Listen", 12), ("Wave", 8), ("Shrug", 5), ("Drink", 6), ("LookAround", 5)], dvojice=.5),
     "obchod": dict(popis="před obchodem a u pultu", typy=dict(zena=36, muz=28, seniorka=14, senior=8, student=9, prodavac=5), chodi=.5, stoji=[("LookAround", 40), ("Phone", 25), ("Talk", 20), ("Think", 15)], dvojice=.2),
