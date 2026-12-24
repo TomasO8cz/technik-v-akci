@@ -149,7 +149,8 @@
     "Rezistor do báze: <b>R = (U − 0,7 V) / I_B</b>.",
     "K cívce stejnosměrného relé nebo motoru patří <b>ochranná dioda</b> v závěrném směru. Ke střídavé cívce ne, tam se dává varistor nebo člen RC.",
     "<b>MOSFET</b> se řídí napětím mezi vývody gate a source. V sepnutém stavu se chová jako malý odpor.",
-    "Ztráta sepnutého MOSFETu: <b>P = R_DS(on) · I²</b>."
+    "Ztráta sepnutého MOSFETu: <b>P = R_DS(on) · I²</b>.",
+    "<b>PWM</b>: tranzistor rychle spíná a vypíná. Jas nebo otáčky určuje poměr doby zapnutí a vypnutí."
    ],
    "kroky": [
     {

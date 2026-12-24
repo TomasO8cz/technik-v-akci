@@ -47,6 +47,7 @@ mise:
   - "Síla signálu se měří v <b>dBm</b>. Minus 50 je silnější než minus 80."
   - "Přístupový bod patří doprostřed a výš, ne do skříňky."
   - "Signál tlumí hlavně <b>kov, voda a železobeton</b>."
+  - "Vlnová délka: <b>λ = c / f</b>. Vyšší kmitočet znamená kratší vlnu."
   kroky:
   - ["Změřit okolní sítě", "Dvacet sítí a jeden kanál."]
   - ["Vybrat volnější kanál", "Jedna, šest, nebo jedenáct?"]

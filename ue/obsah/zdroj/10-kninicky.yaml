@@ -44,6 +44,7 @@ mise:
   - "<b>Železné jádro</b> pole výrazně zesílí."
   - "Pravidlo <b>pravé ruky</b>: palec proud, prsty siločáry."
   - "Magnetická indukce B se měří v <b>teslech (T)</b>."
+  - "Síla na vodič kolmý k poli: <b>F = B · I · l</b>. Na ní stojí elektromotory."
   kroky:
   - ["Změřit proud cívky", "Zahřátá cívka bere míň."]
   - ["Zkontrolovat jádro", "Vzduchová mezera pole zeslabí."]
@@ -73,6 +74,7 @@ mise:
   - "Vodič pohybující se v poli: <b>U = B · l · v</b>."
   - "<b>Lenzův zákon</b>: indukovaný proud brání změně, která ho vyvolala."
   - "Víc závitů = víc napětí."
+  - "Vlastní indukce cívky: <b>U = L · ΔI / Δt</b>. Čím rychlejší vypnutí, tím vyšší napětí."
   kroky:
   - ["Vyzkoušet klidový magnet", "Nula. A to je správně."]
   - ["Zatočit klikou rychleji", "Rychlejší změna, větší napětí."]

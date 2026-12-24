@@ -117,7 +117,7 @@ mise:
 - nazev: Voda a proud
   klient: Skleník Orchidea
   misto: ["skleník s orchidejemi", "skleník", "Pod zahradami", 49.25727, 16.59239]
-  problem: "Celý systém se má spustit naostro. Před tím je potřeba prověřit úplně všechno."
+  problem: "Celý systém se má spustit naostro. Předtím je potřeba prověřit úplně všechno."
   temata: ["Vstupy a výstupy", "Senzory", "Program a sběrnice"]
   rozhovor:
   - alena: "Zítra mi přijde sto nových orchidejí. Bude to připravené?"

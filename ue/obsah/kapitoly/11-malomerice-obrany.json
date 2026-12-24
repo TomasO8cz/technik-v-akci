@@ -953,15 +953,15 @@
   {
    "id": "11-c08",
    "tema": "Rezonance",
-   "text": "Kde rezonance škodí?",
+   "text": "Zdroj dává 10 V a kondenzátor snese 50 V. Kdy ho v obvodu s cívkou přesto může prorazit?",
    "moznosti": [
-    "Při kompenzaci účiníku, když se obvod naladí na harmonickou",
-    "Při ladění rádia na stanici",
-    "V oscilátoru s obvodem LC",
-    "Ve výhybce reproduktorů"
+    "Při sériové rezonanci",
+    "Při kmitočtu hluboko pod rezonancí",
+    "Při paralelní rezonanci",
+    "Při stejnosměrném napětí po ustálení"
    ],
    "spravna": 0,
-   "vysvetleni": "Kondenzátory kompenzace mohou s indukčností sítě vytvořit rezonanci s harmonickými a proudy je přetíží. Proto se do série zapojuje tlumivka.",
+   "vysvetleni": "Při sériové rezonanci teče velký proud a napětí U = X_C · I může být mnohokrát vyšší než na zdroji. V ostatních případech zůstane na kondenzátoru zhruba napětí zdroje.",
    "obtiznost": 3,
    "cas": 60
   },

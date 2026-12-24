@@ -259,6 +259,7 @@
     "Asi od 10 mA střídavého proudu se člověk nemusí umět pustit.",
     "<b>Fibrilace komor</b>: srdce se chvěje a nepumpuje krev.",
     "Mokrá kůže má <b>menší odpor</b>, proud je větší.",
+    "Střídavé napětí: do 50 V <b>malé</b>, do 1 000 V <b>nízké</b>, nad ním <b>vysoké</b>. U stejnosměrného jsou meze 120 V a 1 500 V.",
     "Poškozený kabel <b>vyřadit</b>, neopravovat páskou."
    ],
    "kroky": [

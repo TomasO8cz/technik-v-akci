@@ -84,7 +84,7 @@ mise:
   problem: "Velká truhlárna s vlastní trafostanicí platí za jalovou energii."
   temata: ["Výkon a účiník"]
   rozhovor:
-  - pekar: "Truhlárna vedle má vlastní trafostanici a přišel jí účet za jalovou energii. Teta tomu vůbec nerozumí."
+  - pekar: "Tuhle truhlárnu vede moje teta. Má vlastní trafostanici a přišel jí účet za jalovou energii. Vůbec tomu nerozumíme."
   - ty: "Motory potřebují <b>jalový výkon</b> pro magnetické pole. Práci koná jen <b>činný</b>, vedení ale musí unést proud pro celý <b>zdánlivý</b>."
   - viktor: "Takže platíme za proud, který jen běhá sem a tam?"
   - ty: "Skoro. Poměr činného a zdánlivého je <b>účiník cos φ</b>. Tady ho máme 0,6 a distributor chce aspoň 0,95."

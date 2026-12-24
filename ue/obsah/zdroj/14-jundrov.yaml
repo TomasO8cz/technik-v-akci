@@ -44,6 +44,7 @@ mise:
   - "Předřadný rezistor LED: <b>R = (U − U_LED) / I</b>."
   - "Červená LED asi 2 V, modrá a bílá asi 3 V."
   - "<b>Zenerova</b> dioda pracuje v závěrném směru a drží stálé napětí."
+  - "Polovodič typu <b>N</b> má navíc volné elektrony, typ <b>P</b> díry. Světlo na přechodu PN uvolní náboje, tak funguje <b>fotodioda</b>."
   kroky:
   - ["Zjistit napětí a proud LED", "V katalogu je všechno."]
   - ["Spočítat předřadný rezistor", "Zbylé volty děleno ampéry."]
@@ -64,7 +65,7 @@ mise:
   - viktor: "A ten tady měří jen zlomek toho, co má napsáno."
   - ty: "Vyschl stářím. Kapacita klesla, zvlnění vzrostlo a slyšíš ho v reproduktoru."
   - vasek: "Dáme větší? Klidně desetkrát."
-  - ty: "Trochu větší ano, desetkrát ne. Při zapnutí by se nabíjel obrovským proudem a <b>diody by neprežily</b>."
+  - ty: "Trochu větší ano, desetkrát ne. Při zapnutí by se nabíjel obrovským proudem a <b>diody by nepřežily</b>."
   - viktor: "Stejná kapacita, stejné nebo vyšší napětí, polarita podle pruhu. Hotovo."
   - vasek: "Ticho! Teda dokud nezačnou hrát."
   poznamky:

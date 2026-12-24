@@ -54,7 +54,7 @@ mise:
 - nazev: Letní kino na baterii
   klient: Letní kino Milan
   misto: ["letní kino na Špilberku", "park", "Špilberk", 49.19529, 16.59793]
-  problem: "Milan dnes promítá na Špilberku. Na baterii napojil světla, zesilovač a chladničku a jen se diví, jak rychle je prázdná."
+  problem: "Milan dnes promítá na Špilberku. Na baterii napojil světla, zesilovač a chladničku a teď se diví, jak rychle je prázdná."
   temata: ["Paralelní řazení"]
   rozhovor:
   - milan: "Mám baterii 24 V. Připojil jsem světla, bednu a lednici. Všechno jede, ale za chvíli je po všem."

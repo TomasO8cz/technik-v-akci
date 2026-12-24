@@ -283,10 +283,10 @@ otazky:
     n: ["Obvod propouští všechny kmitočty stejně", "Obvod má velkou kapacitu a malou cívku", "Obvod se rychle zahřívá"]
     v: "Čím menší odpor cívky, tím ostřejší rezonance. Pro příjem je to výhoda, u zvuku se naopak chce plošší průběh."
     d: 3
-  - o: "Kde rezonance škodí?"
-    s: "Při kompenzaci účiníku, když se obvod naladí na harmonickou"
-    n: ["Při ladění rádia na stanici", "V oscilátoru s obvodem LC", "Ve výhybce reproduktorů"]
-    v: "Kondenzátory kompenzace mohou s indukčností sítě vytvořit rezonanci s harmonickými a proudy je přetíží. Proto se do série zapojuje tlumivka."
+  - o: "Zdroj dává 10 V a kondenzátor snese 50 V. Kdy ho v obvodu s cívkou přesto může prorazit?"
+    s: "Při sériové rezonanci"
+    n: ["Při kmitočtu hluboko pod rezonancí", "Při paralelní rezonanci", "Při stejnosměrném napětí po ustálení"]
+    v: "Při sériové rezonanci teče velký proud a napětí U = X_C · I může být mnohokrát vyšší než na zdroji. V ostatních případech zůstane na kondenzátoru zhruba napětí zdroje."
     d: 3
   - o: "Paralelní LC obvod má C = 220 pF a L = 1 mH. Zhruba jaký je jeho rezonanční kmitočet?"
     s: "Asi 339 kHz"
