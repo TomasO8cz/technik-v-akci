@@ -1,0 +1,33 @@
+{
+ "id": "26tr",
+ "typ": "trolejbus",
+ "nazev": "Škoda 26Tr Solaris",
+ "delka_cm": 1200,
+ "clanky": [
+  {
+   "fbx": "26tr.fbx",
+   "delka_cm": 1200,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    -263,
+    330
+   ],
+   "trojuhelniku": 53886
+  }
+ ],
+ "displej_celo": {
+  "x": 584,
+  "y": 0,
+  "z": 255,
+  "sirka": 160,
+  "vyska": 30
+ },
+ "displej_bok": {
+  "x": 345,
+  "y": 127,
+  "z": 216,
+  "sirka": 130,
+  "vyska": 30
+ },
+ "pocet_2025": 10
+}
