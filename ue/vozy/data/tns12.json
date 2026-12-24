@@ -1,0 +1,33 @@
+{
+ "id": "tns12",
+ "typ": "trolejbus",
+ "nazev": "SOR TNS 12",
+ "delka_cm": 1200,
+ "clanky": [
+  {
+   "fbx": "tns12.fbx",
+   "delka_cm": 1200,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    -261,
+    328
+   ],
+   "trojuhelniku": 53444
+  }
+ ],
+ "displej_celo": {
+  "x": 588,
+  "y": 0,
+  "z": 242,
+  "sirka": 156,
+  "vyska": 29
+ },
+ "displej_bok": {
+  "x": 202,
+  "y": 131,
+  "z": 260,
+  "sirka": 159,
+  "vyska": 22
+ },
+ "pocet_2025": 12
+}

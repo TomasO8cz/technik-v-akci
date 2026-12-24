@@ -134,4 +134,6 @@ def shot(path, loc, target, lens=50, ortho=None, res=None):
         sc.render.resolution_x, sc.render.resolution_y = res
     sc.camera = o
     sc.render.filepath = path
+    sc.render.image_settings.file_format = 'JPEG' if path.endswith('.jpg') else 'PNG'
+    sc.render.image_settings.quality = 88
     bpy.ops.render.render(write_still=True)

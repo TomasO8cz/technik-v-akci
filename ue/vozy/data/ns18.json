@@ -1,0 +1,42 @@
+{
+ "id": "ns18",
+ "typ": "bus",
+ "nazev": "SOR NS 18",
+ "delka_cm": 1875,
+ "clanky": [
+  {
+   "fbx": "ns18_a.fbx",
+   "delka_cm": 1025,
+   "mezera_cm": 166,
+   "napravy_x_cm": [
+    -349,
+    241
+   ],
+   "trojuhelniku": 35160
+  },
+  {
+   "fbx": "ns18_b.fbx",
+   "delka_cm": 684,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    -4
+   ],
+   "trojuhelniku": 21048
+  }
+ ],
+ "displej_celo": {
+  "x": 500,
+  "y": 0,
+  "z": 242,
+  "sirka": 156,
+  "vyska": 29
+ },
+ "displej_bok": {
+  "x": 114,
+  "y": 131,
+  "z": 260,
+  "sirka": 159,
+  "vyska": 22
+ },
+ "pocet_2025": 0
+}

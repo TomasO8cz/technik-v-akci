@@ -119,3 +119,6 @@ def t45():
     return Vuz("45t", "tram", "Škoda 45T", [
         Clanek(k, 21.1, 31.0, podvozky=[26.25]), Clanek(stred(), 10.78, 20.22, podvozky=[12.7, 18.3]), Clanek(z, 0, 9.9, podvozky=[4.75])],
         displej_celo=(30.35, 0, 2.64, 1.28, .28), displej_bok=(25.45, 1.25, 2.725, 1.34, .25), obousmerna=True, pocet_2025=20)
+
+
+VOZY = {"45t": t45}
