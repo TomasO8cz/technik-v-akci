@@ -10,7 +10,7 @@ const VMAX = { tram: 16.7, trolejbus: 18, bus: 22 };
 const hash = (a) => ((a * 2654435761) >>> 0) / 4294967296;
 
 // lomená čára se vzdálenostmi; prodlouží se i před začátek a za konec
-class Cesta {
+export class Cesta {
   constructor() { this.p = []; this.s = []; this.delka = 0; }
   pridej(x, z, y = 0) {
     const n = this.s.length;

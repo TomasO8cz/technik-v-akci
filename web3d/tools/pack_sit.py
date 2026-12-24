@@ -34,7 +34,9 @@ def main():
         useky.append([u["a"], u["b"], u.get("v", 50), round(u.get("sirka", 600) / 10), u.get("vpred", 1), u.get("vzad", 0),
                       delta_cm(u["body"]),
                       [d[0] * 2 + d[1] for d in u.get("dal_a", [])], [d[0] * 2 + d[1] for d in u.get("dal_b", [])],
-                      riz(u.get("rizeni_a")), riz(u.get("rizeni_b")), u.get("voz24", 0) // 100])
+                      riz(u.get("rizeni_a")), riz(u.get("rizeni_b")), u.get("voz24", 0) // 100,
+                      # příznaky: 1 tunel, 2 most, 4 jen k cíli, 8 souvislá síť vpřed, 16 vzad
+                      (1 if u.get("tunel") else 0) | (2 if u.get("most") else 0) | (4 if u.get("jen_cil") else 0) | ((u.get("sit", 0) & 3) << 3)])
     kriz = []
     for k in sem["krizovatky"]:
         kriz.append([k["cyklus"], k["posun"],
