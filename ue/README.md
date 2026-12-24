@@ -40,7 +40,7 @@ Menu → Výsledky → Exportovat (CSV). Soubor jde do `Dokumenty\TechnikVAkci`.
 
 ## Co není hotové
 
-- Kapitoly bez hotového učiva se dají jen procházet.
+- Hotové učivo má 10 kapitol z 29 (44 zakázek, 337 otázek). Ostatních 19 má zatím jen osnovu a jejich městské části se dají jen projít.
 - Hra není schválená pro školy a učivo neprošlo posouzením učitele.
 - Jízdní řád se bere podle dne v týdnu, svátky se nerozlišují.
 - Budovy mají zjednodušené fasády (okna se kreslí výpočtem, nejsou podle fotek).

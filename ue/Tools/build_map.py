@@ -182,6 +182,25 @@ def parse_building(wkb):
     return np.concatenate(out) if out else np.zeros((0, 3, 3))
 
 
+def split_parts(tris, cell=100.0):
+    """Některé záznamy 3D modelu spojují domy vzdálené i kilometry; rozdělí je na souvislé části.
+    Bez toho z nich v dálkovém pohledu vznikaly kilometrové kvádry přes celé čtvrti."""
+    keys = [tuple(k) for k in np.floor(tris.mean(1)[:, :2] / cell).astype(int).tolist()]
+    todo, label, count = set(keys), {}, 0
+    while todo:
+        stack = [todo.pop()]
+        while stack:
+            k = stack.pop()
+            label[k] = count
+            for q in [(k[0] + dx, k[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]:
+                if q in todo:
+                    todo.remove(q)
+                    stack.append(q)
+        count += 1
+    lab = np.array([label[k] for k in keys])
+    return [tris[lab == i] for i in range(count)]
+
+
 def load_buildings():
     """Vrátí {(tx,ty): [(trojúhelníky_local, pata, id)]}."""
     cache = RAW / "buildings_by_tile.npz"
@@ -191,8 +210,18 @@ def load_buildings():
         tris, lens, base, ids, tx, ty = (z[k] for k in ("tris", "lens", "base", "ids", "tx", "ty"))
         off = 0
         for i, n in enumerate(lens):
-            tiles[(int(tx[i]), int(ty[i]))].append((tris[off:off + n], float(base[i]), int(ids[i])))
+            t, b, bid = tris[off:off + n], float(base[i]), int(ids[i])
             off += n
+            if np.ptp(t[..., 0]) > 150 or np.ptp(t[..., 1]) > 150:
+                parts = split_parts(t)
+                if len(parts) > 1:
+                    for part in parts:
+                        c = part.reshape(-1, 3).mean(0)
+                        low = float(part[..., 2].min())
+                        tiles[(int(c[0] // TILE), int(c[1] // TILE))].append(
+                            (part, b if abs(b - low) < 5 else low, bid))
+                    continue
+            tiles[(int(tx[i]), int(ty[i]))].append((t, b, bid))
         return tiles
     import pyogrio
     gdb = RAW / "brno3d" / "x" / "Multipatch_S_JTSK" / "Multipatch_S_JTSK.gdb"
@@ -309,6 +338,8 @@ def far_boxes(blds):
             continue
         c = np.array(rect.exterior.coords)[:4]
         a, b = c[1] - c[0], c[2] - c[1]
+        if max(np.linalg.norm(a), np.linalg.norm(b)) > 600:  # tak dlouhý dům v Brně není
+            continue
         h = (bid * 2654435761) & 0xFFFFFFFF
         col = FACADES[(h >> 8) % len(FACADES)]
         cx, cy = c.mean(0)

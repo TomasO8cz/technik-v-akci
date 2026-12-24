@@ -1134,6 +1134,10 @@ void ATVAPlayerController::SummonCar()
         {
             FVector G;
             GroundAt(Lane + Dir * Shift, G);
+            if (FVector::Dist2D(Me, G) < 420.0) // auto nesmí přistát na hráči
+            {
+                continue;
+            }
             if (!GetWorld()->OverlapBlockingTestByChannel(G + FVector(0, 0, 140), FRotator(0, Yaw, 0).Quaternion(),
                                                           ECC_Pawn, FCollisionShape::MakeBox(FVector(230, 100, 60)), Q))
             {

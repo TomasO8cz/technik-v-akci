@@ -72,6 +72,8 @@ float near = 1.0 - smoothstep(18.0, 75.0, dist);
 float aa = saturate(1.0 - max(length(ddx(p)), length(ddy(p))) * 14.0);
 float lum = dot(avg, float3(0.3, 0.59, 0.11));
 float grass = smoothstep(0.98, 1.12, avg.g / max(max(avg.r, avg.b * 1.15), 0.001));
+// tmavý zelenavý povrch je les nebo stín v trávě, ne dlažba
+grass = max(grass, (1.0 - smoothstep(0.05, 0.1, lum)) * smoothstep(0.92, 1.0, avg.g / max(max(avg.r, avg.b), 0.001)));
 float blades = n.N(p * 14.0) * 0.6 + n.N(p * 3.0) * 0.4;
 float3 g = avg * float3(0.85, 1.05, 0.7) * (1.0 + (blades - 0.5) * 0.9 * aa + (n.N(p * 0.35) - 0.5) * 0.35);
 float2 tile = abs(frac(p / 0.6) - 0.5);

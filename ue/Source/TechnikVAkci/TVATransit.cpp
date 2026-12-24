@@ -498,9 +498,13 @@ int32 ATVATransit::Boardable(const FVector& Pos) const
         {
             continue;
         }
+        // kdo čeká u sloupku zastávky, ve které vůz stojí, nastoupí i z většího odstupu
+        const TArray<int32>& Served = Patterns[Trips[Pair.Key].Pattern].Stops;
+        const bool bAtStop = Served.IsValidIndex(Dwell) && Stops.IsValidIndex(Served[Dwell]) &&
+                             FVector2D::Distance(Stops[Served[Dwell]].Pos, FVector2D(Pos)) < 1200.0;
         for (const USceneComponent* Part : Pair.Value.Parts)
         {
-            const double D = FVector::Dist2D(Part->GetComponentLocation(), Pos);
+            const double D = FVector::Dist2D(Part->GetComponentLocation(), Pos) - (bAtStop ? 1000.0 : 0.0);
             if (D < BestD && Part->IsVisible())
             {
                 BestD = D;
