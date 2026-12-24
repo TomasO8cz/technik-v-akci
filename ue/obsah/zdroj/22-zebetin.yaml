@@ -34,7 +34,7 @@ mise:
   - ty: "Děkujeme. Tohle zapíšeme jako první radu: <b>mechanický klíč</b> patří ke každému chytrému zámku."
   - viktor: "Uvnitř. Takže motor zámku je rozbitý?"
   - ty: "Pomalu. Chytrý dům má tři části. <b>Snímač</b> zjistí stav, <b>řídicí jednotka</b> rozhodne a <b>akční člen</b> to udělá. Zámek jen poslouchá. Kdo mu řekl, že je otevřeno?"
-  - viktor: "Magnetický kontakt na dveřích! Na křídle má být <b>magnet</b> a na rámu jazýčkové relé. A magnet leží na podlaze."
+  - viktor: "Magnetický kontakt na dveřích! Na křídle má být <b>magnet</b> a na rámu jazýčkový kontakt. A magnet leží na podlaze."
   - tonda: "Aha. To jsem asi vzal na lednici. Držel na něm rozvrh."
   - ty: "Snímač bez magnetu hlásil otevřeno a jednotka udělala, co měla v programu. Ta chyba není v motoru, ale ve <b>vstupu</b>."
   - viktor: "A světlo na chodbě se rozsvítí pokaždé, když zapne topení."
@@ -42,7 +42,7 @@ mise:
   poznamky:
   - "<b>Snímač</b> měří nebo hlásí stav, <b>řídicí jednotka</b> rozhoduje, <b>akční člen</b> koná."
   - "Snímače: pohyb, teplota, světlo, kouř, dveřní kontakt. Akční členy: relé, stmívač, ventil, motor."
-  - "Magnetický kontakt: magnet na křídle, <b>jazýčkové relé</b> na rámu."
+  - "Magnetický kontakt: magnet na křídle, <b>jazýčkový kontakt</b> na rámu."
   - "<b>PIR</b> reaguje na změny tepelného záření. Nemiř ho na radiátor ani do slunce."
   - "<b>Hystereze</b>: topení zapne třeba při 20,5 °C a vypne při 21,5 °C, aby nekmitalo."
   - "Hledej chybu po cestě signálu: <b>vstup, program, výstup</b>."
@@ -165,7 +165,7 @@ otazky:
     v: "Viditelné světlo sklem projde, tepelné záření lidského těla ne. Pro hlídání venku se používá venkovní čidlo."
     d: 2
   - o: "Co je uvnitř magnetického kontaktu na rámu dveří?"
-    s: "Jazýčkové relé, které sepne magnet"
+    s: "Jazýčkový kontakt, který spíná magnet"
     n: ["Mikrofon, který slyší zavření", "Tlačítko, které stiskne křídlo", "Fotodioda, která vidí škvíru"]
     v: "Dva pružné plíšky ve skleněné trubičce se v magnetickém poli přitáhnou. Když se dveře otevřou, magnet se vzdálí a kontakt se rozpojí."
     d: 2
@@ -219,7 +219,7 @@ otazky:
     d: 1
   - o: "Dvě tlačítka na sběrnici mají omylem stejnou adresu. Co se stane?"
     s: "Systém je nerozezná a povely se pletou"
-    n: ["Zprávy budou chodit dvakrát rychleji", "Tlačítka si adresu sama rozdělí na půl", "Sběrnice zvýší napětí pro obě tlačítka"]
+    n: ["Zprávy budou chodit dvakrát rychleji", "Druhé tlačítko si samo nastaví volnou adresu", "Sběrnice zvýší napětí pro obě tlačítka"]
     v: "Adresa je jako číslo domu. Každý přístroj musí mít svou, jinak nejde poznat, kdo zprávu poslal."
     d: 1
   - o: "K čemu slouží skupinová adresa?"
@@ -229,7 +229,7 @@ otazky:
     d: 2
   - o: "Proč vodiče sběrnice nesmějí ležet volně v krabici mezi vodiči na 230 V?"
     s: "Při poruše by na sběrnici mohlo být 230 V"
-    n: ["Sběrnice by odebírala proud ze sítě zdarma", "Vodiče 230 V by se od sběrnice ohřály", "Zprávy by se na 230 V přenášely rychleji"]
+    n: ["Sběrnice by rušila spotřebiče v síti 230 V", "Vodiče 230 V by se od sběrnice ohřály", "Zprávy by se na 230 V přenášely rychleji"]
     v: "Sběrnice má bezpečné malé napětí a její přístroje na síť stavěné nejsou. Oddělení chrání lidi i elektroniku a omezuje rušení."
     d: 2
   - o: "Kde se nejvíc hodí bezdrátové ovladače?"
@@ -239,7 +239,7 @@ otazky:
     d: 2
   - o: "Podle čeho bezdrátové tlačítko pozná, že povel dorazil?"
     s: "Přijde mu potvrzení"
-    n: ["Změří svítivost žárovky", "Slyší cvaknutí relé", "Baterie se mu dobije"]
+    n: ["Změří svítivost žárovky", "Slyší cvaknutí relé", "Uplyne nastavená doba"]
     v: "Příjemce odpoví krátkou zprávou. Když nepřijde, tlačítko povel zopakuje."
     d: 2
   - o: "Co je hlavní úkol centrální jednotky (brány) v chytré domácnosti?"
@@ -260,7 +260,7 @@ otazky:
     d: 1
   - o: "Výrobce chytrého zámku skončil a aktualizace nevydává. Co je rozumné?"
     s: "Odpojit zámek od internetu nebo ho vyměnit"
-    n: ["Nechat ho být, nový software škodí víc než starý", "Heslo zveřejnit, stejně ho brzy někdo prolomí", "Zámek restartovat vždy jednou za měsíc"]
+    n: ["Nechat ho být, nový software škodí víc než starý", "Vypnout šifrování, aby se dal snáz spravovat", "Zámek restartovat vždy jednou za měsíc"]
     v: "Nalezené chyby už nikdo neopraví. Útočníci je přitom znají a hledají přístroje, které je mají."
     d: 1
   - o: "Internet nejde. Co musí v dobře navrženém chytrém domě fungovat dál?"
@@ -296,7 +296,7 @@ otazky:
     d: 2
   - o: "Domovní kamera zabírá i sousedovu zahradu. Co s tím?"
     s: "Natočit ji jen na vlastní pozemek"
-    n: ["Nic, kamera i nahrávky patří mně", "Nahrávat jen v noci, kdy soused spí", "Dát sousedovi heslo ke kameře"]
+    n: ["Nic, kamera i nahrávky patří mně", "Nahrávat jen v noci, kdy soused spí", "Nechat ji tak a vyvěsit ceduli o kameře"]
     v: "Sledovat cizí lidi v jejich soukromí se nesmí. Některé kamery umějí část obrazu trvale zakrýt."
     d: 1
 zaver:

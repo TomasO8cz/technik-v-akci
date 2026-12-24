@@ -295,11 +295,11 @@
    "nazev": "Rozvodna Komárov",
    "tema": "Transformátory a rozvod energie",
    "blok": "Stroje a energetika",
-   "popis": "Převod, ztráty, chlazení, spínací přístroje a cesta elektřiny z elektrárny.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Tovární areál v Komárově má vlastní trafostanici, a ta hučí, topí a hlásí plyn v oleji. Převod, ztráty, chlazení a cesta elektřiny z elektrárny až do zásuvky.",
+   "soubor": "kapitoly/23-brno-jih.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "24-jehnice",

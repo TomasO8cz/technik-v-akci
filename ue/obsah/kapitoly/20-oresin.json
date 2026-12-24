@@ -489,7 +489,7 @@
    "moznosti": [
     "Část napětí zůstane na odporu vodičů",
     "Část proudu cestou zmizí do vzduchu",
-    "Napětí se cestou mění na kmitočet",
+    "Na konci vedení klesá kmitočet sítě",
     "Jistič na začátku napětí omezuje"
    ],
    "spravna": 0,
@@ -578,7 +578,7 @@
   {
    "id": "20-a07",
    "tema": "Úbytek napětí",
-   "text": "Napětí na svorkách motoru klesne při rozběhu na 80 %. Jaký zůstane záběrový moment?",
+   "text": "Napětí na svorkách motoru klesne při rozběhu na 80 %. Kolik zbude z původního záběrového momentu?",
    "moznosti": [
     "Asi 64 %",
     "Asi 80 %",
@@ -609,7 +609,7 @@
   {
    "id": "20-a09",
    "tema": "Úbytek napětí",
-   "text": "Vodiče tam i zpět mají dohromady odpor 1,4 Ω a teče jimi 10 A. Kolik tepla v nich vzniká?",
+   "text": "Vodiče tam i zpět mají dohromady odpor 1,4 Ω a teče jimi 10 A. Jaký tepelný výkon v nich vzniká?",
    "moznosti": [
     "140 W",
     "14 W",
@@ -751,7 +751,7 @@
    "text": "Proč se hliníkový a měděný vodič nesmějí jen zkroutit k sobě?",
    "moznosti": [
     "Spoj koroduje, jeho odpor roste a hřeje",
-    "Hliník by z mědi odsál proud",
+    "Proud by se mezi kovy rozdělil nerovně",
     "Měď má jinou barvu, spletla by se fáze",
     "Na spoji by se změnil kmitočet"
    ],
@@ -763,7 +763,7 @@
   {
    "id": "20-b09",
    "tema": "Průřezy a kabely",
-   "text": "Motor bere 15 A a vedení snese trvale 21 A. Který jistič je správný?",
+   "text": "Motor bere 15 A a vedení snese trvale 21 A. Jaký jmenovitý proud má mít jistič?",
    "moznosti": [
     "16 A",
     "10 A",
@@ -778,7 +778,7 @@
   {
    "id": "20-b10",
    "tema": "Průřezy a kabely",
-   "text": "Třemi žilami kabelu teče po 15 A, každá má odpor 1,42 Ω. Kolik tepla v kabelu vzniká?",
+   "text": "Třemi žilami kabelu teče po 15 A, každá má odpor 1,42 Ω. Jaký tepelný výkon v kabelu vzniká?",
    "moznosti": [
     "Asi 960 W",
     "Asi 320 W",
@@ -872,7 +872,7 @@
    "text": "Proč nesmí výložník jeřábu k vedení vysokého napětí, ani když se ho nedotkne?",
    "moznosti": [
     "Proud může přeskočit vzduchem",
-    "Vedení by přitáhlo ocel jako magnet",
+    "Výložník by mohl vypnout ochrany v rozvodně",
     "Jeřáb by rušil přenos elektřiny",
     "Výložník by vedení ochladil"
    ],
@@ -933,7 +933,7 @@
    "moznosti": [
     "Rozdíl napětí mezi nohama na zemi",
     "Napětí, které roste po krocích",
-    "Napětí mezi dvěma schody",
+    "Napětí mezi rukou a nohou",
     "Napětí krokového motoru"
    ],
    "spravna": 0,

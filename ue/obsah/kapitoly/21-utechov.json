@@ -557,7 +557,7 @@
    "moznosti": [
     "Vlhká půda vede proud lépe",
     "Suchá půda blesk přitahuje",
-    "V hloubce je menší napětí sítě",
+    "V hloubce zemnič nerezaví",
     "Vlhká půda drží zemnič pevněji"
    ],
    "spravna": 0,
@@ -588,7 +588,7 @@
     "Aby na ně nepřeskočil výboj",
     "Aby se svod o ně nezahříval",
     "Aby anténa lépe přijímala",
-    "Aby okap rychleji nerezavěl"
+    "Aby spoje různých kovů nekorodovaly"
    ],
    "spravna": 0,
    "vysvetleni": "Při průchodu blesku je na svodu obrovské napětí. Dostatečná vzdálenost nebo vyrovnání potenciálů zabrání přeskoku.",
@@ -618,7 +618,7 @@
     "Kontrola hromosvodu revizním technikem",
     "Nic, hromosvod je na zásahy stavěný",
     "Výměna všech jističů v rozvaděči",
-    "Odpojení svodu, než se vybije zem"
+    "Odpojení zemniče na den, aby se vybil"
    ],
    "spravna": 0,
    "vysvetleni": "Proud může natavit jímač nebo povolit svorky. Poškozený hromosvod by při dalším úderu nemusel fungovat.",
@@ -707,7 +707,7 @@
    "moznosti": [
     "Špatně, nemá kam přepětí svést",
     "Dobře, stačí jí fáze a střední vodič",
-    "Dobře, energii spotřebuje kontrolka",
+    "Dobře, přepětí zastaví její kontrolka",
     "Lépe, proud do domu vůbec nevstoupí"
    ],
    "spravna": 0,
@@ -767,7 +767,7 @@
    "moznosti": [
     "Přepětí přišlo po elektrickém nebo datovém vedení",
     "Router vyzařuje rádiové vlny, a ty blesk přitáhly",
-    "Blesk zvýšil kmitočet sítě a adaptér se roztočil",
+    "Blesk zvýšil kmitočet sítě a adaptér to nevydržel",
     "Hromosvod na domě přitáhl druhý, slabší blesk"
    ],
    "spravna": 0,
@@ -858,7 +858,7 @@
    "moznosti": [
     "Bude mezi nimi menší krokové napětí",
     "Tělo bude mít menší elektrický odpor",
-    "Blesk pozná, že nejsi strom",
+    "Tělo bude od země lépe izolované",
     "Půda pod nohama se rychleji vybije"
    ],
    "spravna": 0,
@@ -903,7 +903,7 @@
    "moznosti": [
     "Asi 30 minut po posledním zahřmění",
     "Hned, jakmile přestane pršet",
-    "Hned, jakmile se objeví duha",
+    "Asi 10 minut po posledním blesku",
     "Asi 2 minuty po posledním blesku"
    ],
    "spravna": 0,

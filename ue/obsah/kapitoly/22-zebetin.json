@@ -115,7 +115,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Magnetický kontakt na dveřích! Na křídle má být <b>magnet</b> a na rámu jazýčkové relé. A magnet leží na podlaze."
+     "text": "Magnetický kontakt na dveřích! Na křídle má být <b>magnet</b> a na rámu jazýčkový kontakt. A magnet leží na podlaze."
     },
     {
      "kdo": "tonda",
@@ -137,7 +137,7 @@
    "poznamky": [
     "<b>Snímač</b> měří nebo hlásí stav, <b>řídicí jednotka</b> rozhoduje, <b>akční člen</b> koná.",
     "Snímače: pohyb, teplota, světlo, kouř, dveřní kontakt. Akční členy: relé, stmívač, ventil, motor.",
-    "Magnetický kontakt: magnet na křídle, <b>jazýčkové relé</b> na rámu.",
+    "Magnetický kontakt: magnet na křídle, <b>jazýčkový kontakt</b> na rámu.",
     "<b>PIR</b> reaguje na změny tepelného záření. Nemiř ho na radiátor ani do slunce.",
     "<b>Hystereze</b>: topení zapne třeba při 20,5 °C a vypne při 21,5 °C, aby nekmitalo.",
     "Hledej chybu po cestě signálu: <b>vstup, program, výstup</b>."
@@ -535,7 +535,7 @@
    "tema": "Snímače a akční členy",
    "text": "Co je uvnitř magnetického kontaktu na rámu dveří?",
    "moznosti": [
-    "Jazýčkové relé, které sepne magnet",
+    "Jazýčkový kontakt, který spíná magnet",
     "Mikrofon, který slyší zavření",
     "Tlačítko, které stiskne křídlo",
     "Fotodioda, která vidí škvíru"
@@ -689,7 +689,7 @@
    "moznosti": [
     "Systém je nerozezná a povely se pletou",
     "Zprávy budou chodit dvakrát rychleji",
-    "Tlačítka si adresu sama rozdělí na půl",
+    "Druhé tlačítko si samo nastaví volnou adresu",
     "Sběrnice zvýší napětí pro obě tlačítka"
    ],
    "spravna": 0,
@@ -718,7 +718,7 @@
    "text": "Proč vodiče sběrnice nesmějí ležet volně v krabici mezi vodiči na 230 V?",
    "moznosti": [
     "Při poruše by na sběrnici mohlo být 230 V",
-    "Sběrnice by odebírala proud ze sítě zdarma",
+    "Sběrnice by rušila spotřebiče v síti 230 V",
     "Vodiče 230 V by se od sběrnice ohřály",
     "Zprávy by se na 230 V přenášely rychleji"
    ],
@@ -750,7 +750,7 @@
     "Přijde mu potvrzení",
     "Změří svítivost žárovky",
     "Slyší cvaknutí relé",
-    "Baterie se mu dobije"
+    "Uplyne nastavená doba"
    ],
    "spravna": 0,
    "vysvetleni": "Příjemce odpoví krátkou zprávou. Když nepřijde, tlačítko povel zopakuje.",
@@ -809,7 +809,7 @@
    "moznosti": [
     "Odpojit zámek od internetu nebo ho vyměnit",
     "Nechat ho být, nový software škodí víc než starý",
-    "Heslo zveřejnit, stejně ho brzy někdo prolomí",
+    "Vypnout šifrování, aby se dal snáz spravovat",
     "Zámek restartovat vždy jednou za měsíc"
    ],
    "spravna": 0,
@@ -916,7 +916,7 @@
     "Natočit ji jen na vlastní pozemek",
     "Nic, kamera i nahrávky patří mně",
     "Nahrávat jen v noci, kdy soused spí",
-    "Dát sousedovi heslo ke kameře"
+    "Nechat ji tak a vyvěsit ceduli o kameře"
    ],
    "spravna": 0,
    "vysvetleni": "Sledovat cizí lidi v jejich soukromí se nesmí. Některé kamery umějí část obrazu trvale zakrýt.",

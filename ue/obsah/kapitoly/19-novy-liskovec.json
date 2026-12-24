@@ -507,7 +507,7 @@
     "Vedení před přetížením a zkratem",
     "Člověka před úrazem při dotyku fáze",
     "Spotřebiče před bouřkou",
-    "Elektroměr před přetočením"
+    "Spotřebiče před kolísáním napětí"
    ],
    "spravna": 0,
    "vysvetleni": "Jmenovitý proud jističe se volí podle vedení. Před dotykem živé části chrání doplňkově proudový chránič, ne jistič.",
@@ -579,7 +579,7 @@
   {
    "id": "19-a06",
    "tema": "Jističe a rozvaděč",
-   "text": "Při jakém proudu vypne jistič B16 zaručeně okamžitě?",
+   "text": "Od jakého nejmenšího proudu vypne jistič B16 zaručeně okamžitě?",
    "moznosti": [
     "Od 80 A",
     "Od 16 A",
@@ -644,7 +644,7 @@
    "moznosti": [
     "Selektivita",
     "Symetrie",
-    "Rekuperace",
+    "Redundance",
     "Pospojování"
    ],
    "spravna": 0,
@@ -749,7 +749,7 @@
    "moznosti": [
     "Zajistím jistič a ověřím, že tu není napětí",
     "Vodičů se krátce dotknu hřbetem ruky",
-    "Zhasnu světlo a počkám, až vychladnou svorky",
+    "Zhasnu vypínač a zkontroluji, že světlo nesvítí",
     "Podle barev poznám, kterých se nesmím dotknout"
    ],
    "spravna": 0,
@@ -793,9 +793,9 @@
    "text": "Zásuvkový obvod je z mědi 2,5 mm². Jaký jistič se k němu obvykle volí?",
    "moznosti": [
     "B16",
-    "B6",
-    "B40",
-    "C63"
+    "B10",
+    "B25",
+    "B32"
    ],
    "spravna": 0,
    "vysvetleni": "Vodiče 2,5 mm² snesou při běžném uložení 16 A s rezervou. Přesnou hodnotu určuje způsob uložení a teplota okolí.",
@@ -852,8 +852,8 @@
    "tema": "Koupelna a revize",
    "text": "Jaký chránič musí mít zásuvka v koupelně?",
    "moznosti": [
-    "S citlivostí nejvýš 30 mA",
-    "S citlivostí nejméně 300 mA",
+    "Se jmenovitým reziduálním proudem nejvýš 30 mA",
+    "Se jmenovitým reziduálním proudem nejméně 300 mA",
     "Žádný, stačí jistič s charakteristikou B",
     "Se jmenovitým proudem nejvýš 30 A"
    ],
@@ -925,7 +925,7 @@
   {
    "id": "19-c09",
    "tema": "Koupelna a revize",
-   "text": "Falešná B16 držela hodinu 24 A. Proč je to důkaz vady?",
+   "text": "Jistič s nápisem B16 vydržel hodinu proud 24 A. Proč je to důkaz vady?",
    "moznosti": [
     "Do hodiny má vypnout při 23,2 A",
     "Okamžitě má vypnout při 16,1 A",
