@@ -2,9 +2,9 @@
 import sys, os, json, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import tramvaje, tatry, silnicni
+import tramvaje, tatry, silnicni, autobusy
 OUT = os.path.dirname(HERE)
-VOZY = {**tramvaje.VOZY, **tatry.VOZY, **silnicni.VOZY}
+VOZY = {**tramvaje.VOZY, **tatry.VOZY, **silnicni.VOZY, **autobusy.VOZY}
 
 
 def main():

@@ -115,7 +115,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Je obráceně. Dioda pouští proud jen <b>jedním směrem</b>, od <b>anody ke katodě</b>. Delší nožička je anoda."
+     "text": "Je obráceně. Dioda pouští proud jen <b>jedním směrem</b>, od <b>anody ke katodě</b>. Delší nožička je anoda. Ale pozor, obráceně snese LED jen asi 5 V."
     },
     {
      "kdo": "viktor",
@@ -232,7 +232,7 @@
    ],
    "kroky": [
     {
-     "nazev": "Vybít kondenzátor zdroje",
+     "nazev": "Odpojit ze sítě a vybít kondenzátor",
      "hlaska": "Napřed rezistor, potom ruce.",
      "tema": "Usměrnění a vyhlazení"
     },
@@ -289,7 +289,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Zpětná vazba měla jít přes <b>optočlen</b>, světlem. Tady je jen rezistor."
+     "text": "Zpětná vazba měla jít přes <b>optočlen</b>, světlem. Tady je místo něj rezistor a ten spojuje síť s USB."
     },
     {
      "kdo": "inspektorka",
@@ -314,7 +314,7 @@
    ],
    "poznamky": [
     "<b>Galvanické oddělení</b>: mezi sítí a výstupem nevede žádný vodič.",
-    "Oddělení zajišťuje <b>transformátor</b> a zpětnou vazbu přenáší <b>optočlen</b>.",
+    "Oddělení zajišťuje <b>transformátor</b>, zpětnou vazbu obvykle přenáší <b>optočlen</b>.",
     "Spínaný zdroj je lehký, protože pracuje na <b>vysokém kmitočtu</b>.",
     "Lineární stabilizátor mění přebytek napětí v <b>teplo</b>: P = (U₁ − U₂) · I.",
     "Podezřelá nabíječka: bez výrobce, bez údajů, lehká a příliš levná.",
@@ -389,7 +389,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "A na vstup pojistku, na výstup diodu proti přepólování."
+     "text": "Na vstup i výstup pojistku a přes výstup diodu v závěrném směru, kdyby někdo připojil baterii obráceně."
     },
     {
      "kdo": "vasek",
@@ -403,7 +403,7 @@
    "poznamky": [
     "Síťovou část zdroje kupuj <b>hotovou a schválenou</b>.",
     "Snižující měnič má mnohem menší ztráty než lineární stabilizátor.",
-    "Stopa: nabíječka <b>SidiVolt</b> bez optočlenu a s mezerou pod milimetr."
+    "Stopa: nabíječka <b>SidiVolt</b> s rezistorem mezi sítí a USB a s mezerou pod milimetr."
    ],
    "kroky": [
     {
@@ -444,11 +444,11 @@
  "zaver": [
   {
    "kdo": "marta",
-   "text": "Inspekce má nabíječku, fotky i protokol. Říkají, že o SidiVoltu slyší poprvé, ale rozhodně ne naposled."
+   "text": "Inspekce má nabíječku, fotky i protokol. Říkají, že o SidiVoltu neslyší poprvé a rozhodně ani naposled."
   },
   {
    "kdo": "viktor",
-   "text": "Kdyby se paní Lenka opřela o topení mokrou rukou, dopadlo to jinak."
+   "text": "Kdyby se paní Lenka opřela o topení mokrou rukou, dopadlo by to hůř."
   },
   {
    "kdo": "ty",
@@ -698,7 +698,7 @@
     "Vyschlý kondenzátor zdroje",
     "Přepálená kontrolka",
     "Vadný reproduktor",
-    "Uvolněný knoflík hlasitosti"
+    "Špatně stíněný kabel, který chytá 50 Hz"
    ],
    "spravna": 0,
    "vysvetleni": "Kapacita elektrolytu stářím klesá a zvlnění proniká do zvuku. Kmitočet 100 Hz ukazuje právě na můstkový zdroj.",
@@ -834,7 +834,7 @@
    "moznosti": [
     "Pracuje na vysokém kmitočtu a stačí mu malé trafo",
     "Nemá žádný transformátor ani cívku",
-    "Je vyrobený z lehčí mědi",
+    "Má vinutí z hliníku místo mědi",
     "Dodává jen čtvrtinový výkon"
    ],
    "spravna": 0,
@@ -864,7 +864,7 @@
    "moznosti": [
     "Ne, je to jen prohlášení výrobce a dá se zfalšovat",
     "Ano, uděluje ji stát po zkouškách každého kusu",
-    "Ano, pokud je vytištěná barevně",
+    "Ano, bez ní se výrobek nesmí prodávat",
     "Ano, pokud je u ní číslo zkušebny"
    ],
    "spravna": 0,

@@ -23,6 +23,12 @@
   "kov": 0.0,
   "svitivost": 0.0
  },
+ "svetleseda": {
+  "barva": "#cdcecd",
+  "drsnost": 0.4,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
  "seda": {
   "barva": "#a9a9a8",
   "drsnost": 0.45,

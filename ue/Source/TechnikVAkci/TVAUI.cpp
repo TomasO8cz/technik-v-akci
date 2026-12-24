@@ -751,6 +751,9 @@ TSharedRef<SWidget> STVARoot::Menu()
     Add(TEXT("Zdroje a licence"), [this]() { PC->Show(ETVAScreen::Sources); });
     Add(TEXT("Konec"), [this]() { UKismetSystemLibrary::QuitGame(PC, PC, EQuitPreference::Quit, false); });
 
+    List->AddSlot().AutoHeight().Padding(0, 16, 0, 0)
+    [Label(TEXT("Učivo je před použitím ve výuce potřeba nechat zkontrolovat učitelem."), 13, TVAStyle::Dim)];
+
     return SNew(SOverlay)
         + SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(70, 0, 0, 0)
         [SNew(SBox).WidthOverride(560)[Box(List, nullptr, FMargin(34))]];
@@ -791,7 +794,7 @@ TSharedRef<SWidget> STVARoot::Chapters()
             SNew(SVerticalBox)
             + SVerticalBox::Slot().FillHeight(1)[SNew(STVAMap).Owner(PC).Pick(true)]
             + SVerticalBox::Slot().AutoHeight().Padding(0, 8)
-            [Label(TEXT("Klikni na městskou část. Oranžově orámované mají hotové učivo."), 14, TVAStyle::Dim)]
+            [Label(TEXT("Klikni na městskou část. Oranžově orámované mají hotové učivo.\nUčivo připravila AI; před použitím ve výuce ho musí zkontrolovat učitel."), 14, TVAStyle::Dim)]
         ]
         + SHorizontalBox::Slot().FillWidth(1)[List],
         [this]() { PC->Show(ETVAScreen::Menu); }, 1640, 940);
@@ -989,7 +992,7 @@ TSharedRef<SWidget> STVARoot::Sources()
             Add(FString::Printf(TEXT("Učivo: %s"), *C.Name), FString::Join(C.Sources, TEXT("\n")));
         }
     }
-    Add(TEXT("Upozornění"), TEXT("Hra je výuková pomůcka. Není schválená ministerstvem ani jinou institucí; správnost učiva před použitím ve výuce ověří vyučující. Projekt není spojen s DPMB ani se statutárním městem Brnem."));
+    Add(TEXT("Upozornění"), TEXT("Hra je výuková pomůcka. Není schválená ministerstvem ani jinou institucí; učivo připravila AI a před použitím ve výuce ho musí zkontrolovat učitel. Projekt není spojen s DPMB ani se statutárním městem Brnem."));
     return Window(TEXT("Zdroje a licence"), List, [this]() { PC->Back(); }, 1000, 900);
 }
 
@@ -1179,8 +1182,10 @@ TSharedRef<SWidget> STVARoot::Quiz()
         V->AddSlot().AutoHeight().HAlign(HAlign_Right)
         [Button(!Q.Right() && bStep ? TEXT("Zkusit jinou otázku  (Enter)") : TEXT("Pokračovat  (Enter)"), [this]() { PC->QuizContinue(); }, TVAStyle::Primary(), 17)];
     }
+    // dlouhá otázka s vysvětlením se na nízkém okně nevejde: pak se posouvá kolečkem
+    TSharedRef<SScrollBox> Scroll = SNew(SScrollBox) + SScrollBox::Slot()[V];
     return SNew(SBorder).BorderImage(TVAStyle::ShadeBrush()).HAlign(HAlign_Center).VAlign(VAlign_Center)
-        [SNew(SBox).WidthOverride(1000)[Box(V, nullptr, FMargin(32, 26))]];
+        [SNew(SBox).WidthOverride(1000).MaxDesiredHeight(1040)[Box(Scroll, nullptr, FMargin(32, 26))]];
 }
 
 TSharedRef<SWidget> STVARoot::Video()

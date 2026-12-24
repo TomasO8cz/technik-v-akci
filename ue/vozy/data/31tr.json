@@ -1,0 +1,42 @@
+{
+ "id": "31tr",
+ "typ": "trolejbus",
+ "nazev": "Škoda 31Tr SOR",
+ "delka_cm": 1875,
+ "clanky": [
+  {
+   "fbx": "31tr_a.fbx",
+   "delka_cm": 1025,
+   "mezera_cm": 166,
+   "napravy_x_cm": [
+    -350,
+    268
+   ],
+   "trojuhelniku": 32550
+  },
+  {
+   "fbx": "31tr_b.fbx",
+   "delka_cm": 684,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    11
+   ],
+   "trojuhelniku": 26806
+  }
+ ],
+ "displej_celo": {
+  "x": 496,
+  "y": 0,
+  "z": 242,
+  "sirka": 176,
+  "vyska": 28
+ },
+ "displej_bok": {
+  "x": 240,
+  "y": 125,
+  "z": 226,
+  "sirka": 115,
+  "vyska": 25
+ },
+ "pocet_2025": 30
+}

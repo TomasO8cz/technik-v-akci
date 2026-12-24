@@ -103,7 +103,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Přesně. Kondenzátor musí snést <b>maximální</b> hodnotu a ještě rezervu. Do sítě patří jen typ, který je k tomu výslovně určený."
+     "text": "Přesně. Kondenzátor musí snést <b>maximální</b> hodnotu, rezervu i střídání polarity. To běžný elektrolyt nesnese vůbec. Do sítě patří jen typ, který je k tomu výslovně určený."
     },
     {
      "kdo": "eliska",
@@ -155,7 +155,7 @@
     },
     {
      "nazev": "Změřit průběh osciloskopem",
-     "hlaska": "Přes oddělovací transformátor.",
+     "hlaska": "Jen diferenciální sondou určenou pro síť.",
      "tema": "Sinusový průběh"
     }
    ],
@@ -204,7 +204,7 @@
     },
     {
      "kdo": "ty",
-     "text": "A <b>cívka</b> to dělá obráceně: X = 2π · f · L. Čím vyšší kmitočet, tím větší odpor. Ta patří k basovému."
+     "text": "A <b>cívka</b> to dělá obráceně: X = 2π · f · L. Čím vyšší kmitočet, tím větší reaktance. Ta patří k basovému."
     },
     {
      "kdo": "pavel",
@@ -223,7 +223,7 @@
     "Reaktance cívky: <b>X_L = 2π · f · L</b>, s kmitočtem roste.",
     "Reaktance kondenzátoru: <b>X_C = 1 / (2π · f · C)</b>, s kmitočtem klesá.",
     "Na cívce se proud za napětím <b>zpožďuje</b>, na kondenzátoru ho <b>předbíhá</b>.",
-    "Impedance sériového obvodu: <b>Z = √(R² + X²)</b>.",
+    "Impedance sériového obvodu: <b>Z = √(R² + X²)</b>, kde X = X_L − X_C.",
     "Ideální cívka a kondenzátor mají <b>nulový činný výkon</b>."
    ],
    "kroky": [
@@ -289,7 +289,7 @@
     },
     {
      "kdo": "ty",
-     "text": "<b>f₀ = 1 / (2π · √(L · C))</b>. Pro 100 µH a 253 pF vyjde asi 1 MHz, to jsou střední vlny."
+     "text": "<b>f₀ = 1 / (2π · √(L · C))</b>. Pro 0,1 µH a 25,3 pF vyjde asi 100 MHz, to je pásmo FM."
     },
     {
      "kdo": "viktor",
@@ -297,7 +297,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Otočíš ladicím kondenzátorem. Menší kapacita, vyšší kmitočet. To je celé ladění v radiu."
+     "text": "Otočíš ladicím kondenzátorem. Menší kapacita, vyšší kmitočet. To je celé ladění v rádiu."
     },
     {
      "kdo": "eliska",
@@ -369,7 +369,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Napájení z <b>malého napětí</b> přes oddělený zdroj. Se sítí si děti hrát nebudou."
+     "text": "Napájení jen ze zdroje <b>bezpečného malého napětí</b> (SELV). Se sítí si děti hrát nebudou."
     },
     {
      "kdo": "viktor",
@@ -497,7 +497,7 @@
    "tema": "Sinusový průběh",
    "text": "Co znamená efektivní hodnota střídavého proudu?",
    "moznosti": [
-    "Stejnosměrný proud, který dá stejné teplo na odporu",
+    "Hodnota stejnosměrného proudu, který na odporu vyvine za stejnou dobu stejné teplo",
     "Největší okamžitá hodnota proudu",
     "Průměr kladné a záporné půlvlny",
     "Proud, který protéká jen polovinu času"
@@ -576,7 +576,7 @@
    "tema": "Sinusový průběh",
    "text": "Proč má síťové napětí v Evropě sinusový průběh?",
    "moznosti": [
-    "Vzniká otáčením vinutí v magnetickém poli generátoru",
+    "Magnetické pole rotoru se rovnoměrně otáčí vůči vinutí statoru",
     "Sinusovka má vždy větší výkon než stejnosměrný proud",
     "Obdélník by nešel přenášet po drátech",
     "Sinusovka nemá žádné ztráty"
@@ -675,7 +675,7 @@
     "48 Ω"
    ],
    "spravna": 0,
-   "vysvetleni": "Z = √(R² + X²) = √(3 600 + 6 400) = 100 Ω. Odpor a reaktance se nesčítají přímo, protože jsou posunuté o čtvrt periody.",
+   "vysvetleni": "Z = √(R² + X²) = √(3 600 + 6 400) = 100 Ω. Odpor a reaktance se nesčítají přímo, protože napětí na nich jsou posunutá o čtvrt periody.",
    "obtiznost": 2,
    "cas": 90,
    "vypocet": "sqrt(60**2+80**2)"
@@ -761,7 +761,7 @@
    "tema": "Cívka a kondenzátor",
    "text": "Co znamená fázový posun φ = 0 mezi napětím a proudem?",
    "moznosti": [
-    "Zátěž je čistě odporová, výkon je největší",
+    "Zátěž se chová jako čistý odpor, cos φ = 1",
     "Obvod je přerušený",
     "Zátěž je čistá cívka",
     "Zdroj dává stejnosměrné napětí"
@@ -813,7 +813,7 @@
     "Nezmění se"
    ],
    "spravna": 0,
-   "vysvetleni": "Kmitočet závisí na odmocnině z L · C, a √4 = 2. Proto stačí na ladění poměrně malá změna.",
+   "vysvetleni": "Kmitočet závisí na odmocnině z L · C, a √4 = 2. Na dvojnásobný kmitočet proto potřebuješ čtvrtinovou kapacitu.",
    "obtiznost": 3,
    "cas": 60
   },
@@ -838,7 +838,7 @@
    "text": "Jak ladíš rádiový přijímač na jinou stanici?",
    "moznosti": [
     "Změním kapacitu nebo indukčnost obvodu",
-    "Prodloužím napájecí kabel",
+    "Změním odpor v obvodu",
     "Zvýším napájecí napětí",
     "Zesílím hlasitost na maximum"
    ],
@@ -938,8 +938,8 @@
    "url": "http://fyzika.jreichl.com/main.article/view/319-vykon-stridaveho-proudu"
   },
   {
-   "nazev": "Český telekomunikační úřad: rušení",
-   "url": "https://ctu.gov.cz/ruseni"
+   "nazev": "Portál veřejné správy: Odstranění zdroje rušení rádiového zařízení (ČTÚ)",
+   "url": "https://portal.gov.cz/sluzby-vs/S8823"
   }
  ]
 }

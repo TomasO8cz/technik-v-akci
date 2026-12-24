@@ -1,0 +1,33 @@
+{
+ "id": "citelis",
+ "typ": "bus",
+ "nazev": "Irisbus Citelis 12 CNG",
+ "delka_cm": 1199,
+ "clanky": [
+  {
+   "fbx": "citelis.fbx",
+   "delka_cm": 1199,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    -280,
+    334
+   ],
+   "trojuhelniku": 55759
+  }
+ ],
+ "displej_celo": {
+  "x": 589,
+  "y": -5,
+  "z": 241,
+  "sirka": 160,
+  "vyska": 27
+ },
+ "displej_bok": {
+  "x": 187,
+  "y": 125,
+  "z": 228,
+  "sirka": 120,
+  "vyska": 21
+ },
+ "pocet_2025": 5
+}

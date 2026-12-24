@@ -17,6 +17,27 @@ typedef TArray<TSharedPtr<FJsonValue>> FArr;
 
 namespace
 {
+    /** Český státní nebo ostatní svátek: MHD v ten den jezdí jako v neděli. */
+    bool IsHoliday(const FDateTime& T)
+    {
+        const int32 Y = T.GetYear(), M = T.GetMonth(), D = T.GetDay();
+        const int32 Fixed[][2] = {{1, 1}, {5, 1}, {5, 8}, {7, 5}, {7, 6}, {9, 28}, {10, 28}, {11, 17}, {12, 24}, {12, 25}, {12, 26}};
+        for (const auto& F : Fixed)
+        {
+            if (M == F[0] && D == F[1])
+            {
+                return true;
+            }
+        }
+        // Velikonoce (gregoriánský výpočet): Velký pátek a Velikonoční pondělí
+        const int32 A = Y % 19, B = Y / 100, C = Y % 100;
+        const int32 H = (19 * A + B - B / 4 - (B - (B + 8) / 25 + 1) / 3 + 15) % 30;
+        const int32 L = (32 + 2 * (B % 4) + 2 * (C / 4) - H - C % 4) % 7;
+        const int32 N = H + L - 7 * ((A + 11 * H + 22 * L) / 451) + 114;
+        const FDateTime Easter(Y, N / 31, N % 31 + 1);
+        const int32 Diff = (FDateTime(Y, M, D) - Easter).GetDays();
+        return Diff == -2 || Diff == 1;
+    }
     FArr ArrayOf(const FObj& O, const TCHAR* Key)
     {
         const FArr* A = nullptr;
@@ -69,6 +90,8 @@ void ATVATransit::LoadModels()
             const FString Id = O->GetStringField(TEXT("id"));
             M.Id = Id;
             M.Type = O->GetStringField(TEXT("typ"));
+            O->TryGetNumberField(TEXT("pocet_2025"), M.Count);
+            M.Count = FMath::Max(1, M.Count);
             for (const auto& PV : ArrayOf(O, TEXT("clanky")))
             {
                 const FObj P = PV->AsObject();
@@ -132,7 +155,7 @@ bool ATVATransit::Load(ATVACity* InCity)
     FString Source, Date;
     Root->TryGetStringField(TEXT("zdroj"), Source);
     Root->TryGetStringField(TEXT("stazeno"), Date);
-    Info = Date.IsEmpty() ? FString() : TEXT("Data stažena ") + Date + TEXT(".");
+    Info = Date.IsEmpty() ? FString() : TEXT("Data stažena ") + Date + TEXT(". Ve svátky se jezdí podle nedělního řádu.");
 
     for (const auto& V : ArrayOf(Root, TEXT("zastavky")))
     {
@@ -209,8 +232,9 @@ bool ATVATransit::Load(ATVACity* InCity)
     {
         Days = *J;
     }
-    const EDayOfWeek Day = FDateTime::Now().GetDayOfWeek();
-    const TCHAR* Key = Day == EDayOfWeek::Saturday ? TEXT("sobota") : Day == EDayOfWeek::Sunday ? TEXT("nedele") : TEXT("vsedni");
+    const FDateTime Today = FDateTime::Now();
+    const EDayOfWeek Day = Today.GetDayOfWeek();
+    const TCHAR* Key = Day == EDayOfWeek::Sunday || IsHoliday(Today) ? TEXT("nedele") : Day == EDayOfWeek::Saturday ? TEXT("sobota") : TEXT("vsedni");
     for (const auto& V : ArrayOf(Days, Key))
     {
         const FArr& T = V->AsArray();
@@ -261,10 +285,14 @@ bool ATVATransit::Locate(const FTVATrip& T, float Time, double& S, int32& Dwell,
         if (Tau <= P.Times[I + 1])
         {
             const float Span = FMath::Max(1, P.Times[I + 1] - P.Times[I]);
-            const float Stand = I + 2 < N ? FMath::Min(15.f, Span * 0.3f) : 0.f;
+            const float Stand = I + 2 < N ? FMath::Min(18.f, Span * 0.35f) : 0.f;
             const float Move = FMath::Max(1.f, Span - Stand);
             const float A = FMath::Clamp((Tau - P.Times[I]) / Move, 0.f, 1.f);
-            const float Ease = A * A * (3.f - 2.f * A) * 0.6f + A * 0.4f;
+            // rozjezd a brzdění vždy čtvrtinu času, mezi nimi stálá rychlost
+            const float Acc = 0.25f, Cruise = 1.f / (1.f - Acc);
+            const float Ease = A < Acc       ? Cruise * A * A / (2.f * Acc)
+                               : A <= 1 - Acc ? Cruise * (Acc * 0.5f + A - Acc)
+                                              : 1.f - Cruise * (1.f - A) * (1.f - A) / (2.f * Acc);
             S = FMath::Lerp(P.Dist[I], P.Dist[I + 1], (double)Ease);
             Next = I + 1;
             if (A >= 1.f)
@@ -286,14 +314,28 @@ void ATVATransit::Spawn(int32 Trip)
     const FTVAPattern& P = Patterns[Trips[Trip].Pattern];
     const FString& Type = Lines[P.Line].Type;
     TArray<int32> Fit;
+    int32 Total = 0;
     for (int32 I = 0; I < Models.Num(); ++I)
     {
         if (Models[I].Type == Type || (Type != TEXT("tram") && Type != TEXT("trolejbus") && Models[I].Type == TEXT("bus")))
         {
             Fit.Add(I);
+            Total += Models[I].Count;
         }
     }
-    Live.Add(Trip, Build(Fit.Num() ? Fit[Trip % Fit.Num()] : 0, Lines[P.Line].Number));
+    // vážený výběr podle počtu vozů v parku, pro tentýž spoj vždy stejný
+    int32 Pick = Total > 0 ? static_cast<int32>((static_cast<uint32>(Trip) * 2654435761u >> 8) % static_cast<uint32>(Total)) : 0;
+    int32 Model = 0;
+    for (int32 I : Fit)
+    {
+        Model = I;
+        Pick -= Models[I].Count;
+        if (Pick < 0)
+        {
+            break;
+        }
+    }
+    Live.Add(Trip, Build(Model, Lines[P.Line].Number));
 }
 
 FTVAVehicleActor ATVATransit::Build(int32 Model, const FString& Number)
@@ -349,6 +391,7 @@ FTVAVehicleActor ATVATransit::Build(int32 Model, const FString& Number)
         Box->SetupAttachment(Holder);
         Box->SetRelativeLocation(FVector(0, 0, 175.f));
         Box->SetCollisionProfileName(TEXT("BlockAll"));
+        Box->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore); // kamera jinak skáče hráči do zad
         Box->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         Box->RegisterComponent();
         V.Boxes.Add(Box);
@@ -612,6 +655,56 @@ int32 ATVATransit::NearestStop(const FVector2D& Pos, double MaxDist) const
         }
     }
     return Best;
+}
+
+float ATVATransit::SecondsToDeparture(int32 Stop, float Time) const
+{
+    float Best = 1e9f;
+    if (!Stops.IsValidIndex(Stop))
+    {
+        return Best;
+    }
+    for (const auto& Pat : Stops[Stop].Patterns)
+    {
+        const FTVAPattern& P = Patterns[Pat.Key];
+        if (Pat.Value == 0 || Pat.Value == P.Stops.Num() - 1)
+        {
+            continue;
+        }
+        const int32 Offset = P.Times[Pat.Value];
+        const int32 K = Algo::LowerBound(P.Starts, (int32)Time - Offset);
+        if (P.Starts.IsValidIndex(K))
+        {
+            Best = FMath::Min(Best, P.Starts[K] + Offset - Time);
+        }
+    }
+    return Best;
+}
+
+bool ATVATransit::Push(const FVector& Pos, float Radius, FVector& Out) const
+{
+    for (const auto& Pair : Live)
+    {
+        const TArray<FTVAPart>& Parts = Models[Pair.Value.Model].Parts;
+        for (int32 I = 0; I < Pair.Value.Parts.Num() && I < Parts.Num(); ++I)
+        {
+            const USceneComponent* C = Pair.Value.Parts[I];
+            if (!C->IsVisible())
+            {
+                continue;
+            }
+            const FVector L = C->GetComponentTransform().InverseTransformPositionNoScale(Pos);
+            const float Half = Parts[I].Length * 0.5f + Radius, Wide = 125.f + Radius;
+            if (FMath::Abs(L.X) < Half && FMath::Abs(L.Y) < Wide && L.Z > -100.f && L.Z < 330.f)
+            {
+                // ven bokem, na tu stranu, která je blíž
+                Out = C->GetRightVector() * ((L.Y >= 0 ? Wide : -Wide) - L.Y);
+                Out.Z = 0;
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 FString ATVATransit::Departures(int32 Stop, float Time, int32 Count) const

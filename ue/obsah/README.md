@@ -10,17 +10,29 @@ Jedna městská část = jedna kapitola = jedno téma 3. ročníku elektro obor�
 
 ## Stav kapitol
 
+Stav k 24. 12. 2026: všech 29 kapitol, 120 misí, 925 otázek.
+
 | Kapitoly | Napsáno | Výpočty (skript) | Otázky naslepo | Odborná korektura |
 |---|---|---|---|---|
-| 1 Slatina | převzato z webové hry (v2) | ano | ne | ne |
-| 2 až 10 | ano | ano | ano, 270 z 270 | ano, připomínky zapracované |
-| 11 až 14 | ano | ano | ano, 120 z 120 | **ne** |
-| 15 až 29 | **ne**, jen osnova | | | |
+| 1 Slatina | převzato z webové hry (v2), opravené | ano | 67 z 67 | ano, připomínky zapracované |
+| 2 až 10 | ano | ano | 270 z 270 | ano, připomínky zapracované |
+| 11 až 14 | ano | ano | 120 ze 120 | ano, připomínky zapracované |
+| 15 až 18 | ano | ano | 120 ze 120 | ano, připomínky zapracované |
+| 19 až 22 | ano | ano | 119 ze 120 | ano, připomínky zapracované |
+| 23 až 26 | ano | ano | 119 ze 120 | ano, připomínky zapracované |
+| 27 až 29 | ano | ano | 108 ze 108 | ano, připomínky zapracované |
 
 „Otázky naslepo“: nezávislá kontrola odpověděla na všechny otázky bez klíče a výsledek se porovnal s klíčem.
-Po těchto kontrolách se některé špatné možnosti přeformulovaly, nové znění už podruhé naslepo neprošlo.
-V kapitolách 2 a 4 je správná odpověď pořád častěji nejdelší, než by odpovídalo náhodě.
-Kontroly i korekturu dělala AI podle zdrojů uvedených u kapitol. Placené normy ČSN nebyly k dispozici v plném znění.
+Obě neshody se prověřily: u 20-b03 se přeformulovala matoucí možnost, u 23-c03 se spletl řešitel (desetkrát vyšší napětí znamená stokrát menší ztráty).
+
+Co kontroly nepokrývají:
+
+- Po kontrolách se část možností, otázek a rozhovorů přeformulovala, nové znění už podruhé naslepo neprošlo.
+- Kontroly i korekturu dělala AI podle zdrojů uvedených u kapitol. Placené normy ČSN nebyly k dispozici v plném znění.
+- Namluvené rozhovory kapitoly 1 jsou společné s webovou hrou a mají pár známých nepřesností. Oprava znamená nahrát hlasy znovu.
+- V kapitolách 2, 4, 15 a 18 je správná odpověď častěji nejdelší, než by odpovídalo náhodě.
+- Barvy nemocničních zásuvek v kapitole 28 vycházejí ze starší normy ČSN 33 2140.
+
 Před použitím ve výuce má texty přečíst učitel elektro předmětů. O vhodnosti pro výuku rozhoduje škola.
 
 ## Skripty

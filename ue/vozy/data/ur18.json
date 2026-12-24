@@ -1,0 +1,42 @@
+{
+ "id": "ur18",
+ "typ": "bus",
+ "nazev": "Solaris Urbino 18 (3. generace)",
+ "delka_cm": 1800,
+ "clanky": [
+  {
+   "fbx": "ur18_a.fbx",
+   "delka_cm": 891,
+   "mezera_cm": 160,
+   "napravy_x_cm": [
+    -338,
+    176
+   ],
+   "trojuhelniku": 33925
+  },
+  {
+   "fbx": "ur18_b.fbx",
+   "delka_cm": 749,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    -39
+   ],
+   "trojuhelniku": 24520
+  }
+ ],
+ "displej_celo": {
+  "x": 430,
+  "y": 0,
+  "z": 255,
+  "sirka": 160,
+  "vyska": 30
+ },
+ "displej_bok": {
+  "x": 40,
+  "y": 127,
+  "z": 216,
+  "sirka": 130,
+  "vyska": 30
+ },
+ "pocet_2025": 35
+}

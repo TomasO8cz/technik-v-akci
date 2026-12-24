@@ -1,0 +1,44 @@
+{
+ "id": "k3rn",
+ "typ": "tram",
+ "nazev": "Tatra K3R-N",
+ "delka_cm": 2825,
+ "clanky": [
+  {
+   "fbx": "k3rn_a.fbx",
+   "delka_cm": 984,
+   "mezera_cm": 96,
+   "podvozky_x_cm": [
+    106
+   ],
+   "trojuhelniku": 28405
+  },
+  {
+   "fbx": "k3rn_b.fbx",
+   "delka_cm": 662,
+   "mezera_cm": 97,
+   "podvozky_x_cm": [
+    -393,
+    388
+   ],
+   "trojuhelniku": 10022
+  },
+  {
+   "fbx": "k3rn_c.fbx",
+   "delka_cm": 986,
+   "mezera_cm": 0,
+   "podvozky_x_cm": [
+    -104
+   ],
+   "trojuhelniku": 24599
+  }
+ ],
+ "displej_celo": {
+  "x": 453,
+  "y": 0,
+  "z": 262,
+  "sirka": 152,
+  "vyska": 24
+ },
+ "pocet_2025": 4
+}

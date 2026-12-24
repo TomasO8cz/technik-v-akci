@@ -1,0 +1,33 @@
+{
+ "id": "nbg12",
+ "typ": "bus",
+ "nazev": "SOR NBG 12",
+ "delka_cm": 1218,
+ "clanky": [
+  {
+   "fbx": "nbg12.fbx",
+   "delka_cm": 1218,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    -255,
+    364
+   ],
+   "trojuhelniku": 55551
+  }
+ ],
+ "displej_celo": {
+  "x": 593,
+  "y": 0,
+  "z": 242,
+  "sirka": 176,
+  "vyska": 28
+ },
+ "displej_bok": {
+  "x": 336,
+  "y": 125,
+  "z": 226,
+  "sirka": 115,
+  "vyska": 25
+ },
+ "pocet_2025": 50
+}

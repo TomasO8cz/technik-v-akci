@@ -34,7 +34,7 @@ mise:
   - viktor: "Zbylé napětí musí zůstat na rezistoru: 12 V − 2 V = 10 V. A proud chceme 20 mA."
   - ty: "Takže R = 10 V / 0,02 A = 500 Ω. V řadě se vyrábí 510 Ω, ten vezmeme."
   - vasek: "A proč jedna nesvítí vůbec, ani neshoří?"
-  - ty: "Je obráceně. Dioda pouští proud jen <b>jedním směrem</b>, od <b>anody ke katodě</b>. Delší nožička je anoda."
+  - ty: "Je obráceně. Dioda pouští proud jen <b>jedním směrem</b>, od <b>anody ke katodě</b>. Delší nožička je anoda. Ale pozor, obráceně snese LED jen asi 5 V."
   - viktor: "Jako turniket v metru. Jedním směrem projdeš, druhým ne."
   - ty: "Uvnitř je <b>přechod PN</b>. V propustném směru stačí u křemíku asi <b>0,7 V</b>, v závěrném teče skoro nic, dokud se dioda neprorazí."
   - vasek: "Svítí! A pořád svítí!"
@@ -75,7 +75,7 @@ mise:
   - "V můstku vedou vždy <b>dvě diody</b> v sérii, ztratí se asi 1,4 V."
   - "Zvlnění: <b>ΔU ≈ I / (f · C)</b>. Větší C, menší zvlnění."
   kroky:
-  - ["Vybít kondenzátor zdroje", "Napřed rezistor, potom ruce."]
+  - ["Odpojit ze sítě a vybít kondenzátor", "Napřed rezistor, potom ruce."]
   - ["Změřit diody můstku", "Jedním směrem ano, druhým ne."]
   - ["Změřit kapacitu", "Kde je zbytek?"]
   - ["Vyměnit kondenzátor", "Pruh je mínus."]
@@ -91,7 +91,7 @@ mise:
   - ty: "Rozebereme ji. Kvalitní nabíječka má <b>transformátor</b>, který oddělí síť od USB. Žádný vodič přes něj nevede."
   - viktor: "Tady je měnič, tady trafo… a hele, mezera mezi síťovou a USB stranou je užší než milimetr."
   - ty: "A izolace vinutí je jeden kus lepicí pásky. Prorazila se. Na USB pak bylo <b>síťové napětí</b>."
-  - viktor: "Zpětná vazba měla jít přes <b>optočlen</b>, světlem. Tady je jen rezistor."
+  - viktor: "Zpětná vazba měla jít přes <b>optočlen</b>, světlem. Tady je místo něj rezistor a ten spojuje síť s USB."
   - inspektorka: "Přesně tohle při kontrolách hledáme. V roce 2022 jsme u třetiny kontrolovaných nabíječek našli nedostatky a některé byly nebezpečné."
   - lenka: "Koupila jsem ji na tržnici. Na krabičce je blesk."
   - viktor: "Žlutý. V kolečku. My ho známe."
@@ -99,7 +99,7 @@ mise:
   - inspektorka: "Samotná značka CE nestačí. Tu si na krabičku natiskne každý podvodník."
   poznamky:
   - "<b>Galvanické oddělení</b>: mezi sítí a výstupem nevede žádný vodič."
-  - "Oddělení zajišťuje <b>transformátor</b> a zpětnou vazbu přenáší <b>optočlen</b>."
+  - "Oddělení zajišťuje <b>transformátor</b>, zpětnou vazbu obvykle přenáší <b>optočlen</b>."
   - "Spínaný zdroj je lehký, protože pracuje na <b>vysokém kmitočtu</b>."
   - "Lineární stabilizátor mění přebytek napětí v <b>teplo</b>: P = (U₁ − U₂) · I."
   - "Podezřelá nabíječka: bez výrobce, bez údajů, lehká a příliš levná."
@@ -123,13 +123,13 @@ mise:
   - ty: "Z toho stabilizátor udělá 12 V a druhý 5 V. Jenže při 5 V a proudu 1 A se v něm ztratí 10,6 V · 1 A = 10,6 W."
   - vasek: "To bude hřát!"
   - ty: "Proto radši <b>snižující měnič</b>. Ten spíná a má účinnost třeba 90 procent. Teplem se ztratí jen zlomek."
-  - viktor: "A na vstup pojistku, na výstup diodu proti přepólování."
+  - viktor: "Na vstup i výstup pojistku a přes výstup diodu v závěrném směru, kdyby někdo připojil baterii obráceně."
   - vasek: "Můžu ho pak půjčit bráchovi do zkušebny?"
   - ty: "Radši ne. Nebo se už nikdy nevrátí."
   poznamky:
   - "Síťovou část zdroje kupuj <b>hotovou a schválenou</b>."
   - "Snižující měnič má mnohem menší ztráty než lineární stabilizátor."
-  - "Stopa: nabíječka <b>SidiVolt</b> bez optočlenu a s mezerou pod milimetr."
+  - "Stopa: nabíječka <b>SidiVolt</b> s rezistorem mezi sítí a USB a s mezerou pod milimetr."
   kroky:
   - ["Navrhnout usměrňovač", "Čtyři diody, obě půlvlny.", "Usměrnění a vyhlazení"]
   - ["Vybrat kondenzátor", "Napětí s rezervou.", "Usměrnění a vyhlazení"]
@@ -221,7 +221,7 @@ otazky:
     cas: 120
   - o: "Zesilovač začal bručet na 100 Hz. Co je nejpravděpodobnější závada?"
     s: "Vyschlý kondenzátor zdroje"
-    n: ["Přepálená kontrolka", "Vadný reproduktor", "Uvolněný knoflík hlasitosti"]
+    n: ["Přepálená kontrolka", "Vadný reproduktor", "Špatně stíněný kabel, který chytá 50 Hz"]
     v: "Kapacita elektrolytu stářím klesá a zvlnění proniká do zvuku. Kmitočet 100 Hz ukazuje právě na můstkový zdroj."
     d: 2
   - o: "Kolik diod vede v můstku současně?"
@@ -267,7 +267,7 @@ otazky:
     d: 3
   - o: "Proč je spínaný zdroj menší a lehčí než zdroj s klasickým transformátorem?"
     s: "Pracuje na vysokém kmitočtu a stačí mu malé trafo"
-    n: ["Nemá žádný transformátor ani cívku", "Je vyrobený z lehčí mědi", "Dodává jen čtvrtinový výkon"]
+    n: ["Nemá žádný transformátor ani cívku", "Má vinutí z hliníku místo mědi", "Dodává jen čtvrtinový výkon"]
     v: "Síťové napětí se usměrní a rozseká na desítky až stovky kilohertzů. Při vyšším kmitočtu stačí menší jádro."
     d: 2
   - o: "Podle čeho poznáš podezřelou nabíječku?"
@@ -276,7 +276,7 @@ otazky:
     v: "Poctivý prodejce uvádí výrobce nebo dovozce a technické údaje. Lehká nabíječka nemá pořádný transformátor ani filtr."
   - o: "Stačí značka CE na obalu jako důkaz bezpečnosti?"
     s: "Ne, je to jen prohlášení výrobce a dá se zfalšovat"
-    n: ["Ano, uděluje ji stát po zkouškách každého kusu", "Ano, pokud je vytištěná barevně", "Ano, pokud je u ní číslo zkušebny"]
+    n: ["Ano, uděluje ji stát po zkouškách každého kusu", "Ano, bez ní se výrobek nesmí prodávat", "Ano, pokud je u ní číslo zkušebny"]
     v: "Značkou CE výrobce prohlašuje, že výrobek splňuje předpisy EU. Kdo podvádí, natiskne ji také. Důležitý je i výrobce, dovozce a dokumentace."
     d: 2
   - o: "Kam nahlásíš výrobek, který dal člověku ránu?"
@@ -295,8 +295,8 @@ otazky:
     vyp: "12*3/0.9"
     d: 3
 zaver:
-- marta: "Inspekce má nabíječku, fotky i protokol. Říkají, že o SidiVoltu slyší poprvé, ale rozhodně ne naposled."
-- viktor: "Kdyby se paní Lenka opřela o topení mokrou rukou, dopadlo to jinak."
+- marta: "Inspekce má nabíječku, fotky i protokol. Říkají, že o SidiVoltu neslyší poprvé a rozhodně ani naposled."
+- viktor: "Kdyby se paní Lenka opřela o topení mokrou rukou, dopadlo by to hůř."
 - ty: "Proto to děláme."
 - marta: "Královo Pole. Studentské rádio má v zesilovači tranzistory, které nejsou tím, za co se vydávají."
 zdroje:
