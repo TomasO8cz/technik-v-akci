@@ -53,7 +53,12 @@ STYLY = {
     "garaz": ("omitka", ["#b9b4a8", "#a8a49a", "#c7c0b0"]),
     "sklenik": ("sklo", ["#c8dcdc"]),
     "drevostavba": ("drevo", ["#8a6a4a", "#9b7b58", "#6f5540"]),
+    "chatka": ("omitka_drevo", ["#d8ccb0", "#a98c66", "#c2b59b", "#8f7355", "#e2ddd0"]),
 }
+
+
+OSM_MATERIAL = {"brick": "cihla", "plaster": "omitka", "concrete": "beton", "glass": "sklo", "metal": "plech",
+                "wood": "drevo", "stone": "kamen", "sandstone": "kamen", "timber_framing": "drevo"}
 
 
 def style_of(use, survey_uses, construction, floors, year, church, central):
@@ -67,6 +72,8 @@ def style_of(use, survey_uses, construction, floors, year, church, central):
         survey_uses & {"průmyslová výroba", "sklad, distribuce, logistika"})
     if industry:
         return "tovarna_cihlova" if year and year < 1945 else "hala"
+    if survey_uses and survey_uses <= {"zahrádky", "rekreace", "bez využití"} or use == "rekreace" and (floors or 1) <= 1:
+        return "chatka"
     if construction == "drevo":
         return "drevostavba"
     if construction == "panel" and (floors or 0) >= 4:
@@ -200,8 +207,8 @@ def build(blocks, data, gj, outdir):
         if osm_color(tags.get("building:colour")):
             facade = osm_color(tags["building:colour"])
             estimated.remove("fasada_barva")
-        if tags.get("building:material"):
-            material = tags["building:material"]
+        if tags.get("building:material") in OSM_MATERIAL:
+            material = OSM_MATERIAL[tags["building:material"]]
             estimated.remove("fasada_material")
         rec = {"podlazi": floors, "rok": year, "konstrukce": construction, "ucel": use,
                "styl": style, "strecha": Counter(sur["roof"]).most_common(1)[0][0] if sur and sur["roof"] else None,

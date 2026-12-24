@@ -15,6 +15,7 @@ import budovy  # noqa: E402
 import linie  # noqa: E402
 import mobiliar  # noqa: E402
 import nacteni  # noqa: E402
+import okoli  # noqa: E402
 import povrchy  # noqa: E402
 import stromy  # noqa: E402
 import teren  # noqa: E402
@@ -56,6 +57,7 @@ def poles_in(block, data):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--casti", nargs="*", help="jen tyto městské části")
+    ap.add_argument("--bez-okoli", action="store_true", help="nezpracovávat krajinu za hranicí města")
     ap.add_argument("--bloky", nargs="*", help="jen tyto bloky, např. -298_-581")
     args = ap.parse_args()
     t0 = time.time()
@@ -90,6 +92,9 @@ def main():
     table = budovy.build(blocks, data, gj, RAW / "budovy_info")
     log(f"  {len(table)} budov")
     log(f"3D mosty: {teren.bridges3d(blocks, RAW / 'mosty3d')} trojúhelníků")
+    if not args.bez_okoli:
+        log("okolí…")
+        okoli.build(gj, RAW / "okoli")
     (RAW / "mapa_statistika.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"hotovo za {time.time() - t0:.0f} s")
 

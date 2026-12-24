@@ -53,22 +53,17 @@ def main():
     box = ((e0 - bx * BLOCK) * ppm, ((by + 1) * BLOCK - n0 - side) * ppm,
            (e0 - bx * BLOCK + side) * ppm, ((by + 1) * BLOCK - n0) * ppm)
     base = ortho.resize((args.px, args.px), Image.LANCZOS, box=box)
-    img = base.copy()
+    # plochy se berou z rastru tříd, tím se zkontroluje i ten
+    mask = Image.open(RAW / "povrchy" / f"{args.blok}.png")
+    mpm = mask.width / BLOCK
+    mbox = tuple(v / ppm * mpm for v in box)
+    classes = mask.resize((args.px, args.px), Image.NEAREST, box=mbox)
+    palette = Image.new("P", classes.size)
+    palette.putdata(classes.getdata())
+    palette.putpalette([v for t in TRIDY for v in BARVY.get(t, (0, 0, 0))])
+    alpha = classes.point(lambda v: 205 if v else 0)
+    img = Image.composite(palette.convert("RGB"), base, alpha)
     d = ImageDraw.Draw(img, "RGBA")
-    for f in load("povrchy", args.blok):
-        rings = f["geometry"]["coordinates"]
-        color = BARVY[f["properties"]["typ"]]
-        d.polygon([px(c) for c in rings[0]], fill=color + (215,))
-        for hole in rings[1:]:
-            pts = [px(c) for c in hole]
-            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-            crop = (int(min(xs)), int(min(ys)), int(max(xs)) + 2, int(max(ys)) + 2)
-            if crop[2] - crop[0] < 3 or crop[3] - crop[1] < 3:
-                continue
-            m = Image.new("L", (crop[2] - crop[0], crop[3] - crop[1]), 0)
-            ImageDraw.Draw(m).polygon([(x - crop[0], y - crop[1]) for x, y in pts], fill=255)
-            img.paste(base.crop(crop), crop[:2], m)
-            d = ImageDraw.Draw(img, "RGBA")
     for f in load("znaceni", args.blok):
         d.polygon([px(c) for c in f["geometry"]["coordinates"][0]], fill=(255, 255, 255, 255))
     for f in load("linie", args.blok):
@@ -90,7 +85,7 @@ def main():
     both.paste(base, (0, 0))
     both.paste(img, (args.px + 20, 0))
     both.save(args.out)
-    print(args.out, "tříd povrchu:", len(TRIDY))
+    print(args.out)
 
 
 if __name__ == "__main__":

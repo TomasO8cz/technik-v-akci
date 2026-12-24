@@ -1,0 +1,64 @@
+# Podklady mapy: ulice, zeleň, mobiliář, budovy a okolí
+
+Doplňuje `Tools/download_data.py` a `Tools/build_map.py` o věci, které v mapě chyběly. Skripty všechno stáhnou z otevřených zdrojů a zpracují do `ue/_raw/`; do gitu se data nedávají.
+
+## Spuštění
+
+Stačí knihovny, které projekt už má (`numpy`, `pillow`, `shapely`, `pyproj`, `pyogrio`, `requests`).
+
+```
+.venv\Scripts\python.exe -I mapa\stahnout.py                        # celé Brno i okolí (několik GB)
+.venv\Scripts\python.exe -I mapa\zpracovat.py                       # vyrobí vrstvy
+
+.venv\Scripts\python.exe -I mapa\stahnout.py --casti Brno-Slatina   # jen ukázka
+.venv\Scripts\python.exe -I mapa\zpracovat.py --casti Brno-Slatina
+.venv\Scripts\python.exe -I mapa\nahled.py --vyrez -593000 -1163150 220 -- -297_-582   # kontrolní obrázek
+```
+
+Souřadnice jsou S-JTSK (EPSG:5514) v metrech, výšky Bpv. Bloky 2 × 2 km mají jméno `{E//2000}_{N//2000}`. Do souřadnic hry: `x = E - E0`, `y = N0 - N` (viz `KONTRAKT.md`).
+
+## Co vznikne
+
+| Složka v `_raw/` | Obsah |
+|---|---|
+| `povrchy/{blok}.geojson` | plochy, které se nepřekrývají, atribut `typ` (tráva, keře, živý plot, záhon, dlažba, beton, mlat, písek, chodník, vozovka, parkoviště, koleje, schody, voda, …) |
+| `povrchy/{blok}.png` | totéž jako rastr 4000 × 4000 (0,5 m), hodnota = pořadí v `povrchy/tridy.json`, řádek 0 je sever |
+| `znaceni/{blok}.geojson` | zebry, čáry mezi pruhy a stopčáry jako plošky s výškou |
+| `linie/{blok}.geojson` | `obrubnik`, `obrubnik_snizeny`, `prechod`, `plot`, `zed`, `operna_zed`, `zidka`, `hradba`, `protihlukova_stena`, `zivy_plot`, `svodidlo`, `zabradli`, `kolej_tram`, `kolej_zeleznice`, `trolej_tram`, `trolej_trolejbus`, `prevesny_drat`, `most`, `tunel`, `vodni_tok`; body `[E, N, výška]` |
+| `stromy/{blok}.geojson` | strom/keř/pařez s `vyska`, `koruna` (průměr), `list`, `druh`, `les` |
+| `mobiliar/{blok}.geojson` | lampy s výškou a natočením, trakční stožáry, lavičky, koše, kontejnery s barvou, sušáky, klepadla, stojany na kola, sloupky, závory, hroby, herní prvky, parkovací místa s natočením a další |
+| `budovy_info/budovy.json`, `.csv` | podle `RUIAN_IBO`: podlaží, rok, konstrukce, účel, styl, tvar a barva střechy, barva a materiál fasády, obchody v přízemí |
+| `dmt_upraveny/{blok}.tif` | stejný formát jako `_raw/dmt`, ale v pruhu kolejí a silnic srovnaný na niveletu, takže šalina nezajede do svahu |
+| `mosty3d/{blok}.geojson` | 3D model mostů města (trojúhelníky `[E, N, výška]`) |
+| `okoli/` | 6 km za hranicí města: terén 16 m, ortofoto 4 m, lesy, voda, zástavba, domy, silnice (`popis.json` popisuje dlaždice) |
+
+## Jak to zapojit do `build_map.py`
+
+1. **Terén**: číst `dmt_upraveny/` místo `dmt/`. Formát i uzly jsou stejné.
+2. **Povrch**: `povrchy/{blok}.png` použít jako mapu materiálů terénu (tráva, dlažba, asfalt…) a ortofoto jen jako barevný nádech. Pásy silnic z OSM pak nejsou potřeba.
+3. **Obrubníky, ploty, zdi**: z linií vytáhnout stěnu výšky `vyska` nad body. Obrubník 0,12 m, u přechodu snížený.
+4. **Stromy a mobiliář**: instancované meshe (HISM) s dohledem zhruba 150 m pro drobnosti a 500 m pro stromy a lampy. Kvůli snímkům za sekundu kreslit `sloup`, `hrob`, `susak`, `parkovaci_misto` jen zblízka.
+5. **Fasády**: barvu a materiál brát z `budovy.json` podle čísla budovy, které už `build_map.py` čte (`RUIAN_IBO`), a podle `styl` volit rozvržení oken (panelák, činžák, funkcionalismus, rodinný dům, hala…). `prizemi` = výlohy.
+6. **Okolí**: hrubá síť terénu s ortofotem za hranicí města, lesy jako koruny nebo zvýšená plocha, domy vytažené na `vyska`.
+
+## Zdroje a licence
+
+Patří do `ZDROJE.md` a do menu „Zdroje a licence“ ve hře.
+
+| Co | Zdroj | Licence |
+|---|---|---|
+| Plochy zeleně, technické prvky, stromy a keře, lampy, mobiliář, koše, kontejnery, hroby, průzkum budov, DMT, digitální model povrchu, 3D mosty | Statutární město Brno, data.brno.cz | CC BY 4.0, upraveno |
+| Chodníky, přechody, úseky placeného stání | data.brno.cz | CC BY-SA 4.0; odvozené vrstvy `povrchy`, `linie`, `znaceni` a `mobiliar` jsou proto pod CC BY-SA 4.0 |
+| Registr budov a parcel (RÚIAN), ortofoto, DMR 5G | ČÚZK | CC BY 4.0, upraveno |
+| Silnice, koleje, ploty, voda, parkoviště, okolí | přispěvatelé OpenStreetMap (výřezy BBBike a openstreetmap.fr) | ODbL |
+
+Adresy jednotlivých sad jsou v `zdroje.py`. Data Googlu se nepoužívají. Z hry hrejbrno.cz není převzatý žádný kód ani modely.
+
+## Co je odhad a co chybí
+
+- **Barva a materiál fasády** nejsou v žádných otevřených datech. Jsou odhadnuté podle roku, konstrukce a účelu (pole `odhad`), skutečné jsou jen tam, kde je zná OpenStreetMap.
+- **Ploty u zahrad** (`plot` s `odhad: true`) jsou dopočítané z hranic parcel podél ulic.
+- **Stromy mimo městskou zeleň** (`zdroj: dmp`) jsou rozpoznané z výškového modelu. Poloha a výška sedí, druh se neví.
+- **Koleje a troleje** vycházejí z OSM; výška trolejí je jednotná.
+- **Čáry mezi pruhy** jsou podle počtu pruhů v OSM, ne podle skutečného značení. Směrové šipky chybí.
+- Zídky a ploty, které nejsou v OSM ani v pasportu zeleně, chybí. Přesnější by byla digitální technická mapa kraje, ta se ale stahuje jen po přihlášení přes NIA.
