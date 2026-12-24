@@ -23,7 +23,7 @@ uvod:
 mise:
 - nazev: Mrtvý jeřáb na hrázi
   klient: Správa přehrady
-  misto: ["hráz přehrady", "vodní dílo", "Hrázní", 49.23637, 16.51793]
+  misto: ["hráz přehrady", "vodní dílo"]
   problem: "Magnetický zdvih na čištění česlí drží vždycky jen pár minut."
   temata: ["Magnetické pole"]
   rozhovor:
@@ -54,7 +54,7 @@ mise:
   dokonceno: "Česle jsou čisté a kolo od kočárku už má nového majitele."
 - nazev: Napětí z pohybu
   klient: Školní exkurze
-  misto: ["interaktivní herna v technickém muzeu", "muzeum", "Purkyňova", 49.2278, 16.5815]
+  misto: ["interaktivní herna v technickém muzeu", "muzeum"]
   problem: "Exkurze z elektrárny končí v technickém muzeu v Králově Poli. Model generátoru tam ukazuje žákům napětí, ale jen občas."
   temata: ["Elektromagnetická indukce"]
   rozhovor:
@@ -84,7 +84,7 @@ mise:
   dokonceno: "Exkurze ví, proč se elektřina netočí zadarmo."
 - nazev: Čtyři póly a otáčky
   klient: Vodní elektrárna
-  misto: ["strojovna elektrárny", "elektrárna", "Hrázní", 49.23637, 16.51793]
+  misto: ["strojovna elektrárny", "elektrárna"]
   problem: "Generátor musí běžet přesně tak rychle, aby dával 50 Hz."
   temata: ["Generátory a stroje"]
   rozhovor:
@@ -113,7 +113,7 @@ mise:
   dokonceno: "Generátor běží s kmitočtem 50,00 Hz a Hana kývla."
 - nazev: Noc na hrázi
   klient: Vodní elektrárna
-  misto: ["strojovna elektrárny", "elektrárna", "Hrázní", 49.23637, 16.51793]
+  misto: ["strojovna elektrárny", "elektrárna"]
   problem: "Při noční údržbě je potřeba bezpečně zastavit stroj a zkontrolovat celý systém."
   temata: ["Magnetické pole", "Elektromagnetická indukce", "Generátory a stroje"]
   rozhovor:

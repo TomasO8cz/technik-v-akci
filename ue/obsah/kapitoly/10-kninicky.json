@@ -81,12 +81,13 @@
     "popis": "hráz přehrady",
     "typ": "vodní dílo",
     "ulice": "Hrázní",
-    "lat": 49.23637,
-    "lon": 16.51793,
+    "lat": 49.232461,
+    "lon": 16.519108,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Kníničky",
     "zastavka": {
      "nazev": "Přístaviště",
-     "metru": 1220,
+     "metru": 660,
      "linky": [
       "1",
       "3",
@@ -185,18 +186,19 @@
     "popis": "interaktivní herna v technickém muzeu",
     "typ": "muzeum",
     "ulice": "Purkyňova",
-    "lat": 49.2278,
-    "lon": 16.5815,
+    "lat": 49.228397,
+    "lon": 16.58196,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Královo Pole",
     "zastavka": {
      "nazev": "Technické muzeum",
-     "metru": 80,
+     "metru": 30,
      "linky": [
       "12"
      ]
     },
     "cesta": {
-     "minut": 49,
+     "minut": 41,
      "useky": [
       {
        "linka": "3",
@@ -309,12 +311,13 @@
     "popis": "strojovna elektrárny",
     "typ": "elektrárna",
     "ulice": "Hrázní",
-    "lat": 49.23637,
-    "lon": 16.51793,
+    "lat": 49.232555,
+    "lon": 16.519126,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Kníničky",
     "zastavka": {
      "nazev": "Přístaviště",
-     "metru": 1220,
+     "metru": 670,
      "linky": [
       "1",
       "3",
@@ -322,7 +325,7 @@
      ]
     },
     "cesta": {
-     "minut": 47,
+     "minut": 38,
      "useky": [
       {
        "linka": "12",
@@ -431,12 +434,13 @@
     "popis": "strojovna elektrárny",
     "typ": "elektrárna",
     "ulice": "Hrázní",
-    "lat": 49.23637,
-    "lon": 16.51793,
+    "lat": 49.232555,
+    "lon": 16.519126,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Kníničky",
     "zastavka": {
      "nazev": "Přístaviště",
-     "metru": 1220,
+     "metru": 670,
      "linky": [
       "1",
       "3",

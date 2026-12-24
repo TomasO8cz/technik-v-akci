@@ -78,9 +78,10 @@
    "misto": {
     "popis": "dílna vozovny",
     "typ": "vozovna",
-    "ulice": "Vozovna Komín",
-    "lat": 49.21322,
-    "lon": 16.55953,
+    "ulice": "Hlavní",
+    "lat": 49.214118,
+    "lon": 16.559484,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Komín",
     "zastavka": {
      "nazev": "Vozovna Komín",
@@ -185,9 +186,10 @@
    "misto": {
     "popis": "hala historických vozidel",
     "typ": "vozovna",
-    "ulice": "Vozovna Komín",
-    "lat": 49.21322,
-    "lon": 16.55953,
+    "ulice": "Hlavní",
+    "lat": 49.214118,
+    "lon": 16.559484,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Komín",
     "zastavka": {
      "nazev": "Vozovna Komín",
@@ -293,8 +295,9 @@
     "popis": "točna trolejbusů v Kohoutovicích",
     "typ": "ulice",
     "ulice": "Jírovcova",
-    "lat": 49.18831,
-    "lon": 16.53411,
+    "lat": 49.18827,
+    "lon": 16.533847,
+    "povrch": "nastupiste",
     "mestska_cast": "Brno-Kohoutovice",
     "zastavka": {
      "nazev": "Jírovcova",
@@ -305,7 +308,7 @@
      ]
     },
     "cesta": {
-     "minut": 29,
+     "minut": 28,
      "useky": [
       {
        "linka": "44",
@@ -414,9 +417,10 @@
    "misto": {
     "popis": "vozovna Komín",
     "typ": "vozovna",
-    "ulice": "Vozovna Komín",
-    "lat": 49.21322,
-    "lon": 16.55953,
+    "ulice": "Hlavní",
+    "lat": 49.214118,
+    "lon": 16.559484,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Komín",
     "zastavka": {
      "nazev": "Vozovna Komín",
@@ -437,15 +441,15 @@
        "linka": "37",
        "typ": "trolejbus",
        "z": "Jírovcova",
-       "do": "Pisárky",
-       "minut": 10
+       "do": "Anthropos",
+       "minut": 9
       },
       {
-       "linka": "1",
-       "typ": "tramvaj",
-       "z": "Pisárky",
+       "linka": "84",
+       "typ": "autobus",
+       "z": "Anthropos",
        "do": "Vozovna Komín",
-       "minut": 5
+       "minut": 7
       }
      ]
     }

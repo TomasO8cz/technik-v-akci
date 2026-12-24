@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Světýlka pro model
   klient: Klub modelářů
-  misto: ["modelářská klubovna", "klubovna", "Veslařská", 49.20349, 16.56304]
+  misto: ["modelářská klubovna", "klubovna"]
   problem: "Vaškovi shoří každá svítivá dioda hned po připojení na baterii."
   temata: ["Diody a přechod PN"]
   rozhovor:
@@ -54,7 +54,7 @@ mise:
   dokonceno: "Model svítí jako opravdové letadlo a balíček diod vydrží do Vánoc."
 - nazev: Brum v reproduktorech
   klient: Zkušebna kapely
-  misto: ["zkušebna kapely", "zkušebna", "Cejl", 49.19626, 16.61605]
+  misto: ["zkušebna kapely", "zkušebna"]
   problem: "Kapela Vaškova bratra zkouší až na Cejlu. Zesilovač od včerejška hlasitě bručí, i když nikdo nehraje."
   temata: ["Usměrnění a vyhlazení"]
   rozhovor:
@@ -83,7 +83,7 @@ mise:
   dokonceno: "Zesilovač mlčí, když má mlčet. Kapela bohužel ne."
 - nazev: Rána z telefonu
   klient: Rodina na Nálepkově
-  misto: ["byt v rodinném domě", "byt", "Nálepkova", 49.2094, 16.556]
+  misto: ["byt v rodinném domě", "byt"]
   problem: "Lenka dostala ránu, když držela nabíjený telefon a opřela se o radiátor."
   temata: ["Zdroje a bezpečnost"]
   rozhovor:
@@ -113,7 +113,7 @@ mise:
   dokonceno: "Lenka má bezpečnou nabíječku a inspekce další vzorek SidiVoltu."
 - nazev: Zdroj, jak má být
   klient: Klub modelářů
-  misto: ["modelářská klubovna", "klubovna", "Veslařská", 49.20349, 16.56304]
+  misto: ["modelářská klubovna", "klubovna"]
   problem: "Klub chce vlastní dílenský zdroj 5 V a 12 V, který nikoho neohrozí."
   temata: ["Diody a přechod PN", "Usměrnění a vyhlazení", "Zdroje a bezpečnost"]
   rozhovor:

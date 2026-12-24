@@ -25,7 +25,7 @@ uvod:
 mise:
 - nazev: Kamery, které usínají
   klient: Sklad Hrubá Logistika
-  misto: ["nový sklad na Černovické terase", "sklad", "Vlastimila Pecha", 49.18204, 16.65733]
+  misto: ["nový sklad na Černovické terase", "sklad"]
   problem: "Kamery naběhnou a po chvíli zhasnou. Čím dál od rozvaděče, tím hůř."
   temata: ["Kroucená dvojlinka"]
   rozhovor:
@@ -57,7 +57,7 @@ mise:
   dokonceno: "Kamery drží obraz. Krabice se žlutým bleskem a telefonním číslem putuje k důkazům."
 - nazev: Světlo mezi halami
   klient: Strojírna Kolář
-  misto: ["dvě výrobní haly", "výrobní hala", "Těžební", 49.18436, 16.65719]
+  misto: ["dvě výrobní haly", "výrobní hala"]
   problem: "Měděná linka mezi halami vypadává, kdykoli se rozjede velký stroj."
   temata: ["Optická vlákna"]
   rozhovor:
@@ -90,7 +90,7 @@ mise:
   dokonceno: "Svářečky jedou naplno a síť mezi halami ani nemrkne."
 - nazev: Smyčka v knihovně
   klient: Místní knihovna
-  misto: ["malá knihovna u náměstí", "občanská budova", "Faměrovo náměstí", 49.17605, 16.639]
+  misto: ["malá knihovna u náměstí", "občanská budova"]
   problem: "Všechny kontrolky na switchi blikají jako o Vánocích a nic nejde."
   temata: ["Aktivní prvky"]
   rozhovor:
@@ -122,7 +122,7 @@ mise:
   dokonceno: "Kontrolky blikají v klidu a paní Jelínková si na kabely lepí štítky."
 - nazev: Přejímka na Terase
   klient: Sklad Hrubá Logistika
-  misto: ["řídicí místnost skladu", "sklad", "Vlastimila Pecha", 49.18204, 16.65733]
+  misto: ["řídicí místnost skladu", "sklad"]
   problem: "Přejímka celé sítě. Paní Hrubá se bude ptát na všechno."
   temata: ["Kroucená dvojlinka", "Optická vlákna", "Aktivní prvky"]
   rozhovor:

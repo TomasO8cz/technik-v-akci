@@ -23,7 +23,7 @@ uvod:
 mise:
 - nazev: Kolik je v zásuvce
   klient: Radioklub Obřany
-  misto: ["klubovna radioklubu", "klubovna", "Obřanská", 49.22748, 16.64971]
+  misto: ["klubovna radioklubu", "klubovna"]
   problem: "Kondenzátor pro 250 V stejnosměrných praskl hned po připojení na síť 230 V."
   temata: ["Sinusový průběh"]
   rozhovor:
@@ -52,7 +52,7 @@ mise:
   dokonceno: "Nový kondenzátor drží a radioklub ví, proč ten starý bouchl."
 - nazev: Basy do basů
   klient: Klub na Štefánikově
-  misto: ["hudební klub", "klub", "Štefánikova", 49.20885, 16.60366]
+  misto: ["hudební klub", "klub"]
   problem: "Pavel z radioklubu zvučí v klubu na Štefánikově. Výškové reproduktory tam odcházejí jeden za druhým."
   temata: ["Cívka a kondenzátor"]
   rozhovor:
@@ -81,7 +81,7 @@ mise:
   dokonceno: "Výškáče přežily celý koncert i přídavek."
 - nazev: Jeden hlas z tisíce
   klient: Radioklub Obřany
-  misto: ["anténní stanoviště pod Hády", "louka", "Hády", 49.221, 16.65518]
+  misto: ["anténní stanoviště pod Hády", "louka"]
   problem: "Přijímač slyší pět stanic najednou a žádnou pořádně."
   temata: ["Rezonance"]
   rozhovor:
@@ -112,7 +112,7 @@ mise:
   dokonceno: "Radioklub slyší jednu stanici, čistě, a hned taky dvě další, když chce."
 - nazev: Vysílání pro školu
   klient: Radioklub Obřany
-  misto: ["klubovna radioklubu", "klubovna", "Obřanská", 49.22748, 16.64971]
+  misto: ["klubovna radioklubu", "klubovna"]
   problem: "Klub chystá ukázku pro školu: přijímač, reproduktory a bezpečné napájení."
   temata: ["Sinusový průběh", "Cívka a kondenzátor", "Rezonance"]
   rozhovor:

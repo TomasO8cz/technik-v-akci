@@ -81,12 +81,13 @@
     "popis": "činžovní dům",
     "typ": "dům",
     "ulice": "Merhautova",
-    "lat": 49.21366,
-    "lon": 16.62574,
+    "lat": 49.213602,
+    "lon": 16.625519,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-sever",
     "zastavka": {
      "nazev": "Venhudova",
-     "metru": 170,
+     "metru": 160,
      "linky": [
       "5"
      ]
@@ -178,12 +179,13 @@
     "popis": "pekárna",
     "typ": "provozovna",
     "ulice": "Provazníkova",
-    "lat": 49.21435,
-    "lon": 16.63347,
+    "lat": 49.214681,
+    "lon": 16.632318,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-sever",
     "zastavka": {
      "nazev": "Tomkovo náměstí",
-     "metru": 110,
+     "metru": 230,
      "linky": [
       "4",
       "25",
@@ -277,18 +279,19 @@
     "popis": "dílna",
     "typ": "dílna",
     "ulice": "Vranovská",
-    "lat": 49.20599,
-    "lon": 16.62648,
+    "lat": 49.20619,
+    "lon": 16.626683,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-sever",
     "zastavka": {
      "nazev": "Mostecká",
-     "metru": 130,
+     "metru": 100,
      "linky": [
       "4"
      ]
     },
     "cesta": {
-     "minut": 13,
+     "minut": 15,
      "useky": [
       {
        "linka": "4",
@@ -382,12 +385,13 @@
     "popis": "pekárna",
     "typ": "provozovna",
     "ulice": "Provazníkova",
-    "lat": 49.21435,
-    "lon": 16.63347,
+    "lat": 49.214681,
+    "lon": 16.632318,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-sever",
     "zastavka": {
      "nazev": "Tomkovo náměstí",
-     "metru": 110,
+     "metru": 230,
      "linky": [
       "4",
       "25",
@@ -399,7 +403,7 @@
      ]
     },
     "cesta": {
-     "minut": 15,
+     "minut": 16,
      "useky": [
       {
        "linka": "4",

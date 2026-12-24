@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Kabel, který lže
   klient: Obchodní centrum v Ivanovicích
-  misto: ["parkoviště obchodního centra", "parkoviště", "Hatě", 49.26836, 16.56664]
+  misto: ["parkoviště obchodního centra", "parkoviště"]
   problem: "Nabíjecí kabel ze stánku je po půl hodině horký a jeho plášť měkne."
   temata: ["Režimy a konektory"]
   rozhovor:
@@ -55,7 +55,7 @@ mise:
   dokonceno: "Stánek je zavřený a kabely čekají na inspekci. Filip chce raději na brigádu k nám."
 - nazev: Proč to trvá tak dlouho
   klient: Kurýr Honza
-  misto: ["nabíjecí stání u výstaviště", "parkoviště", "Křížkovského", 49.18442, 16.58193]
+  misto: ["nabíjecí stání u výstaviště", "parkoviště"]
   problem: "Kurýr Honza volá od výstaviště. Jeho dodávka stojí na nabíječce 22 kW, ale nabíjí se polovičním výkonem."
   temata: ["Výkon a čas nabíjení"]
   rozhovor:
@@ -86,7 +86,7 @@ mise:
   dokonceno: "Honza stihl všech čtyřicet balíků. V tom našem byla nová kávová konvice."
 - nazev: Hlavní jistič to vzdal
   klient: Obchodní centrum v Ivanovicích
-  misto: ["rozvodna obchodního centra", "průmysl", "Hatě", 49.26836, 16.56664]
+  misto: ["rozvodna obchodního centra", "průmysl"]
   problem: "Když se zapojí čtvrté auto, za chvíli zhasne celé parkoviště i kavárna."
   temata: ["Ochrana a řízení zátěže"]
   rozhovor:
@@ -117,7 +117,7 @@ mise:
   dokonceno: "Šest aut, šest chráničů a žádná tma. Kamila pustila kávu zdarma."
 - nazev: Den elektromobility, druhý pokus
   klient: Obchodní centrum v Ivanovicích
-  misto: ["parkoviště obchodního centra", "parkoviště", "Hatě", 49.26836, 16.56664]
+  misto: ["parkoviště obchodního centra", "parkoviště"]
   problem: "Stanice čekají na revizi před odpoledním programem. A Filip si na něco vzpomněl."
   temata: ["Režimy a konektory", "Výkon a čas nabíjení", "Ochrana a řízení zátěže"]
   rozhovor:

@@ -86,12 +86,13 @@
     "popis": "nový sklad na Černovické terase",
     "typ": "sklad",
     "ulice": "Vlastimila Pecha",
-    "lat": 49.18204,
-    "lon": 16.65733,
+    "lat": 49.181322,
+    "lon": 16.656727,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Černovice",
     "zastavka": {
      "nazev": "Těžební",
-     "metru": 10,
+     "metru": 100,
      "linky": [
       "77"
      ]
@@ -192,16 +193,15 @@
     "popis": "dvě výrobní haly",
     "typ": "výrobní hala",
     "ulice": "Těžební",
-    "lat": 49.18436,
-    "lon": 16.65719,
+    "lat": 49.183739,
+    "lon": 16.655177,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Černovice",
     "zastavka": {
-     "nazev": "Staré letiště",
+     "nazev": "Těžební",
      "metru": 200,
      "linky": [
-      "21",
-      "31",
-      "33"
+      "77"
      ]
     }
    },
@@ -304,12 +304,13 @@
     "popis": "malá knihovna u náměstí",
     "typ": "občanská budova",
     "ulice": "Faměrovo náměstí",
-    "lat": 49.17605,
-    "lon": 16.639,
+    "lat": 49.17587,
+    "lon": 16.638795,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Černovice",
     "zastavka": {
      "nazev": "Faměrovo náměstí",
-     "metru": 170,
+     "metru": 200,
      "linky": [
       "47",
       "49"
@@ -430,18 +431,19 @@
     "popis": "řídicí místnost skladu",
     "typ": "sklad",
     "ulice": "Vlastimila Pecha",
-    "lat": 49.18204,
-    "lon": 16.65733,
+    "lat": 49.181322,
+    "lon": 16.656727,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Černovice",
     "zastavka": {
      "nazev": "Těžební",
-     "metru": 10,
+     "metru": 100,
      "linky": [
       "77"
      ]
     },
     "cesta": {
-     "minut": 24,
+     "minut": 26,
      "useky": [
       {
        "linka": "47",

@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Trafo, které přezpívá sousedy
   klient: Správa areálu
-  misto: ["trafostanice továrního areálu", "průmysl", "Svatopetrská", 49.17930, 16.62172]
+  misto: ["trafostanice továrního areálu", "průmysl"]
   problem: "Transformátor hlasitě hučí, v areálu praskají žárovky a odcházejí napájecí zdroje."
   temata: ["Transformátor"]
   rozhovor:
@@ -56,7 +56,7 @@ mise:
   dokonceno: "Trafo nikdo nezesílil. Někdo mu jen ubral závity a vzal si za to devět tisíc."
 - nazev: Potichu, až k požáru
   klient: Správa areálu
-  misto: ["trafostanice továrního areálu", "průmysl", "Svatopetrská", 49.17930, 16.62172]
+  misto: ["trafostanice továrního areálu", "průmysl"]
   problem: "Teploměr oleje ukazuje 94 °C, zvoní výstražná signalizace a v trafostanici je horko jako v sauně."
   temata: ["Provoz a chlazení"]
   rozhovor:
@@ -87,7 +87,7 @@ mise:
   dokonceno: "Trafostanice zase dýchá. A Viktor už ví, že zvonek není hluk, ale zpráva."
 - nazev: Nejdřív vypnout, pak věřit
   klient: Správa areálu
-  misto: ["rozvodna vysokého napětí v areálu", "průmysl", "Svatopetrská", 49.17930, 16.62172]
+  misto: ["rozvodna vysokého napětí v areálu", "průmysl"]
   problem: "Transformátor se musí bezpečně odstavit od sítě 22 kV."
   temata: ["Rozvod elektřiny"]
   rozhovor:
@@ -119,7 +119,7 @@ mise:
   dokonceno: "Transformátor stojí, uzemněný a tichý. Jitka pochválila Viktora, že celou dobu držel ruce v kapsách."
 - nazev: Přejímka trafostanice a prázdná dílna
   klient: Správa areálu
-  misto: ["tovární areál v Komárově", "průmysl", "Svatopetrská", 49.17930, 16.62172]
+  misto: ["tovární areál v Komárově", "průmysl"]
   problem: "Po čtyřech dnech se transformátor vrací do provozu. A Radka má klíče od opuštěné dílny."
   temata: ["Transformátor", "Provoz a chlazení", "Rozvod elektřiny"]
   rozhovor:

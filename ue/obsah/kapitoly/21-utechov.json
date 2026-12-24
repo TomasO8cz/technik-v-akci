@@ -85,12 +85,13 @@
     "popis": "penzion na kraji lesa",
     "typ": "penzion",
     "ulice": "Adamovská",
-    "lat": 49.28835,
-    "lon": 16.63079,
+    "lat": 49.290267,
+    "lon": 16.630074,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Útěchov",
     "zastavka": {
      "nazev": "Útěchov",
-     "metru": 20,
+     "metru": 100,
      "linky": [
       "57"
      ]
@@ -183,12 +184,13 @@
     "popis": "okraj lesa nad Útěchovem",
     "typ": "les",
     "ulice": "Včelařská",
-    "lat": 49.28983,
-    "lon": 16.63229,
+    "lat": 49.290622,
+    "lon": 16.634875,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Útěchov",
     "zastavka": {
      "nazev": "Útěchov",
-     "metru": 180,
+     "metru": 450,
      "linky": [
       "57"
      ]
@@ -285,12 +287,13 @@
     "popis": "technická místnost penzionu",
     "typ": "penzion",
     "ulice": "Adamovská",
-    "lat": 49.28835,
-    "lon": 16.63079,
+    "lat": 49.290267,
+    "lon": 16.630074,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Útěchov",
     "zastavka": {
      "nazev": "Útěchov",
-     "metru": 20,
+     "metru": 100,
      "linky": [
       "57"
      ]
@@ -383,12 +386,13 @@
     "popis": "penzion na kraji lesa",
     "typ": "penzion",
     "ulice": "Adamovská",
-    "lat": 49.28835,
-    "lon": 16.63079,
+    "lat": 49.290267,
+    "lon": 16.630074,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Útěchov",
     "zastavka": {
      "nazev": "Útěchov",
-     "metru": 20,
+     "metru": 100,
      "linky": [
       "57"
      ]

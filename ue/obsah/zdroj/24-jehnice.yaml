@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Linka bez brzdy
   klient: Pivovar v Jehnicích
-  misto: ["stáčírna pivovaru", "průmysl", "Havláskova", 49.27045, 16.59980]
+  misto: ["stáčírna pivovaru", "průmysl"]
   problem: "Dopravník lahví jede dál i po stisku STOP a nouzového tlačítka."
   temata: ["Stykače a rozběh"]
   rozhovor:
@@ -55,7 +55,7 @@ mise:
   dokonceno: "Linka zastaví na STOP i na hřib. Zdena si to vyzkoušela jedenáctkrát."
 - nazev: Čerpadlo, které jen vrčí
   klient: Pivovar v Jehnicích
-  misto: ["strojovna pivovaru", "průmysl", "Havláskova", 49.27045, 16.59980]
+  misto: ["strojovna pivovaru", "průmysl"]
   problem: "Nový motor čerpadla vrčí, stojí a je z něj cítit spálený lak."
   temata: ["Asynchronní motor"]
   rozhovor:
@@ -86,7 +86,7 @@ mise:
   dokonceno: "Čerpadlo dostalo dvoupólový motor od poctivého výrobce. A Ota nový zvyk: čte štítky lupou."
 - nazev: Míchadlo na dálku
   klient: Pivovar v Jehnicích
-  misto: ["varna pivovaru", "průmysl", "Havláskova", 49.27045, 16.59980]
+  misto: ["varna pivovaru", "průmysl"]
   problem: "Míchadlo se po výpadku proudu samo rozběhlo a STOP občas nereaguje."
   temata: ["Měniče a PLC"]
   rozhovor:
@@ -118,7 +118,7 @@ mise:
   dokonceno: "Míchadlo míchá, jen když má. Ota dostal zámek na vypínač a klíč nosí v zapnuté kapse."
 - nazev: Přejímka linky a balík navíc
   klient: Pivovar v Jehnicích
-  misto: ["stáčírna pivovaru", "průmysl", "Havláskova", 49.27045, 16.59980]
+  misto: ["stáčírna pivovaru", "průmysl"]
   problem: "Linka má projít zkouškou před večerní akademií. A ve skladu leží balík, který sem nepatří."
   temata: ["Asynchronní motor", "Stykače a rozběh", "Měniče a PLC"]
   rozhovor:

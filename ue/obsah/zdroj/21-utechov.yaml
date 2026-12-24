@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Drát, který nikam nevede
   klient: Penzion U Lesa
-  misto: ["penzion na kraji lesa", "penzion", "Adamovská", 49.28835, 16.63079]
+  misto: ["penzion na kraji lesa", "penzion"]
   problem: "Po opravě fasády chybí kus svodu hromosvodu."
   temata: ["Hromosvod a uzemnění"]
   rozhovor:
@@ -54,7 +54,7 @@ mise:
   dokonceno: "Hosté čekají uvnitř, dál od oken a zásuvek. Svod se spojí, až bouřka přejde."
 - nazev: Ztraceni pod smrkem
   klient: Turisté v lese
-  misto: ["okraj lesa nad Útěchovem", "les", "Včelařská", 49.28983, 16.63229]
+  misto: ["okraj lesa nad Útěchovem", "les"]
   problem: "Dva turisté volají o radu. Bouřka je chytila na louce u lesa."
   temata: ["Bezpečně za bouřky"]
   rozhovor:
@@ -85,7 +85,7 @@ mise:
   dokonceno: "Ze smrku zbyly třísky. Petr s kamarádem pijí čaj a celou dobu o něm mluví."
 - nazev: Zelená kontrolka lže
   klient: Penzion U Lesa
-  misto: ["technická místnost penzionu", "penzion", "Adamovská", 49.28835, 16.63079]
+  misto: ["technická místnost penzionu", "penzion"]
   problem: "Blesk uhodil do smrku opodál a v penzionu shořel router, televize i řízení kotle."
   temata: ["Přepěťové ochrany"]
   rozhovor:
@@ -115,7 +115,7 @@ mise:
   dokonceno: "Penzion má tři stupně ochrany a zelená krabička jde do sáčku s důkazy."
 - nazev: Po bouřce
   klient: Penzion U Lesa
-  misto: ["penzion na kraji lesa", "penzion", "Adamovská", 49.28835, 16.63079]
+  misto: ["penzion na kraji lesa", "penzion"]
   problem: "Obloha je čistá. Zbývá spojit svod, změřit uzemnění a získat revizi."
   temata: ["Hromosvod a uzemnění", "Přepěťové ochrany", "Bezpečně za bouřky"]
   rozhovor:

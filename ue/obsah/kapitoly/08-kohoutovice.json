@@ -84,13 +84,14 @@
    "misto": {
     "popis": "montážní hala",
     "typ": "výroba elektroniky",
-    "ulice": "Libušina třída",
-    "lat": 49.19367,
-    "lon": 16.54317,
+    "ulice": "Vaňhalova",
+    "lat": 49.193597,
+    "lon": 16.540559,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Kohoutovice",
     "zastavka": {
-     "nazev": "Glinkova",
-     "metru": 110,
+     "nazev": "Stamicova",
+     "metru": 180,
      "linky": [
       "37"
      ]
@@ -186,13 +187,14 @@
    "misto": {
     "popis": "servisní dílna",
     "typ": "dílna",
-    "ulice": "Libušina třída",
-    "lat": 49.19367,
-    "lon": 16.54317,
+    "ulice": "Vaňhalova",
+    "lat": 49.193597,
+    "lon": 16.540559,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Kohoutovice",
     "zastavka": {
-     "nazev": "Glinkova",
-     "metru": 110,
+     "nazev": "Stamicova",
+     "metru": 180,
      "linky": [
       "37"
      ]
@@ -289,14 +291,15 @@
     "popis": "klub sběratelů radiopřijímačů",
     "typ": "klubovna",
     "ulice": "Chalabalova",
-    "lat": 49.19355,
-    "lon": 16.54271,
+    "lat": 49.192735,
+    "lon": 16.541823,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Kohoutovice",
     "zastavka": {
-     "nazev": "Glinkova",
-     "metru": 160,
+     "nazev": "Výletní",
+     "metru": 280,
      "linky": [
-      "37"
+      "52"
      ]
     }
    },
@@ -390,13 +393,14 @@
    "misto": {
     "popis": "nová výrobní hala",
     "typ": "výroba elektroniky",
-    "ulice": "Libušina třída",
-    "lat": 49.19367,
-    "lon": 16.54317,
+    "ulice": "Richtrova",
+    "lat": 49.195467,
+    "lon": 16.541436,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Kohoutovice",
     "zastavka": {
-     "nazev": "Glinkova",
-     "metru": 110,
+     "nazev": "Stamicova",
+     "metru": 190,
      "linky": [
       "37"
      ]

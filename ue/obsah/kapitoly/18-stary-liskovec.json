@@ -91,12 +91,13 @@
     "popis": "chodba s rozvaděči",
     "typ": "panelový dům",
     "ulice": "Osová",
-    "lat": 49.16923,
-    "lon": 16.56706,
+    "lat": 49.17076,
+    "lon": 16.56831,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Starý Lískovec",
     "zastavka": {
      "nazev": "Osová",
-     "metru": 30,
+     "metru": 250,
      "linky": [
       "6",
       "7",
@@ -193,8 +194,9 @@
     "popis": "byt s původní instalací",
     "typ": "byt",
     "ulice": "Nováčkova",
-    "lat": 49.20971,
-    "lon": 16.63053,
+    "lat": 49.20966,
+    "lon": 16.630584,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-sever",
     "zastavka": {
      "nazev": "Vozovna Husovice",
@@ -204,7 +206,7 @@
      ]
     },
     "cesta": {
-     "minut": 35,
+     "minut": 38,
      "useky": [
       {
        "linka": "7",
@@ -314,15 +316,14 @@
     "popis": "kutilská dílna v suterénu",
     "typ": "dílna",
     "ulice": "U hřiště",
-    "lat": 49.16816,
-    "lon": 16.5587,
+    "lat": 49.167958,
+    "lon": 16.558797,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Starý Lískovec",
     "zastavka": {
-     "nazev": "Dunajská",
-     "metru": 240,
+     "nazev": "U hřiště",
+     "metru": 250,
      "linky": [
-      "6",
-      "7",
       "69"
      ]
     },
@@ -340,8 +341,8 @@
        "linka": "7",
        "typ": "tramvaj",
        "z": "Körnerova",
-       "do": "Dunajská",
-       "minut": 19
+       "do": "Karpatská",
+       "minut": 18
       }
      ]
     }
@@ -433,12 +434,13 @@
     "popis": "chodba s rozvaděči",
     "typ": "panelový dům",
     "ulice": "Osová",
-    "lat": 49.16923,
-    "lon": 16.56706,
+    "lat": 49.17076,
+    "lon": 16.56831,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Starý Lískovec",
     "zastavka": {
      "nazev": "Osová",
-     "metru": 30,
+     "metru": 250,
      "linky": [
       "6",
       "7",

@@ -23,7 +23,7 @@ uvod:
 mise:
 - nazev: Pět žárovek v řadě
   klient: Depozitář historických tramvají
-  misto: ["depozitář městské dopravy", "muzeum", "Holzova", 49.19786, 16.69409]
+  misto: ["depozitář městské dopravy", "muzeum"]
   problem: "V historické tramvaji zhaslo celé osvětlení najednou."
   temata: ["Sériové řazení"]
   rozhovor:
@@ -53,7 +53,7 @@ mise:
   dokonceno: "Stará tramvaj září a paní Růža nám dala zvonek na památku."
 - nazev: Letní kino na baterii
   klient: Letní kino Milan
-  misto: ["letní kino na Špilberku", "park", "Špilberk", 49.19529, 16.59793]
+  misto: ["letní kino na Špilberku", "park"]
   problem: "Milan dnes promítá na Špilberku. Na baterii napojil světla, zesilovač a chladničku a teď se diví, jak rychle je prázdná."
   temata: ["Paralelní řazení"]
   rozhovor:
@@ -83,7 +83,7 @@ mise:
   dokonceno: "Film doběhl až po titulky a baterie ještě mohla."
 - nazev: Slábnoucí trolej
   klient: Dílna depozitáře
-  misto: ["dílna depozitáře", "dílna", "Holzova", 49.19786, 16.69409]
+  misto: ["dílna depozitáře", "dílna"]
   problem: "Zkušební zdroj dílny drží napětí naprázdno, ale při rozjezdu motoru spadne."
   temata: ["Zdroje a děliče"]
   rozhovor:
@@ -113,7 +113,7 @@ mise:
   dokonceno: "Zdroj drží napětí i při rozjezdu. Bohouš už hledá další vůz."
 - nazev: Jízda pro návštěvníky
   klient: Depozitář historických tramvají
-  misto: ["depozitář městské dopravy", "muzeum", "Holzova", 49.19786, 16.69409]
+  misto: ["depozitář městské dopravy", "muzeum"]
   problem: "Muzeum chystá noc otevřených dveří a chce mít osvětlení i ozvučení vozu v pořádku."
   temata: ["Sériové řazení", "Paralelní řazení", "Zdroje a děliče"]
   rozhovor:

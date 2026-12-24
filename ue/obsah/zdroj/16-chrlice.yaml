@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Závory, které neklesnou
   klient: Železniční spolek Chrlice
-  misto: ["cvičný přejezd", "přejezd", "Nad Nádražím", 49.13153, 16.66008]
+  misto: ["cvičný přejezd", "přejezd"]
   problem: "Cvičný přejezd spouští výstrahu jen tehdy, když jsou vlaky na obou kolejích."
   temata: ["Logické funkce"]
   rozhovor:
@@ -54,7 +54,7 @@ mise:
   dokonceno: "Závory klesají, když mají, a i když někdo ustřihne drát."
 - nazev: Tajné adresy
   klient: Železniční spolek Chrlice
-  misto: ["klubovna s kolejištěm", "klubovna", "Zámecká", 49.13472, 16.6525]
+  misto: ["klubovna s kolejištěm", "klubovna"]
   problem: "Výhybka číslo 26 na kolejišti neposlouchá, místo ní cvaká výhybka číslo 11."
   temata: ["Číselné soustavy"]
   rozhovor:
@@ -84,7 +84,7 @@ mise:
   dokonceno: "Výhybka 26 cvaká na povel a Vlasta má na destičce popisky."
 - nazev: Náprava navíc
   klient: Železniční spolek Chrlice
-  misto: ["cvičný přejezd", "přejezd", "Nad Nádražím", 49.13153, 16.66008]
+  misto: ["cvičný přejezd", "přejezd"]
   problem: "Po průjezdu vlaku zůstanou závory dole, jako by na koleji stál vagon."
   temata: ["Klopné obvody a čítače"]
   rozhovor:
@@ -113,7 +113,7 @@ mise:
   dokonceno: "Dvacet náprav dovnitř, dvacet ven a závory jdou nahoru. Děda Jarda zasalutoval."
 - nazev: Vzkaz na krabicích
   klient: Sklady Chrlice
-  misto: ["pronajatý sklad", "sklad", "Tovární", 49.13346, 16.67335]
+  misto: ["pronajatý sklad", "sklad"]
   problem: "V pronajatém boxu zůstaly krabice s podivnými kódy a čtečka, která je nepřečte."
   temata: ["Číselné soustavy", "Logické funkce", "Klopné obvody a čítače"]
   rozhovor:

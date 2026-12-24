@@ -85,12 +85,13 @@
     "popis": "rodinný dům",
     "typ": "dům",
     "ulice": "Bartolomějská",
-    "lat": 49.2036,
-    "lon": 16.48943,
+    "lat": 49.203403,
+    "lon": 16.490036,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Žebětín",
     "zastavka": {
      "nazev": "Bartolomějská",
-     "metru": 10,
+     "metru": 70,
      "linky": [
       "52"
      ]
@@ -183,12 +184,13 @@
     "popis": "rozvaděč rodinného domu",
     "typ": "dům",
     "ulice": "Bartolomějská",
-    "lat": 49.2036,
-    "lon": 16.48943,
+    "lat": 49.203403,
+    "lon": 16.490036,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Žebětín",
     "zastavka": {
      "nazev": "Bartolomějská",
-     "metru": 10,
+     "metru": 70,
      "linky": [
       "52"
      ]
@@ -281,12 +283,13 @@
     "popis": "obývací pokoj",
     "typ": "dům",
     "ulice": "Bartolomějská",
-    "lat": 49.2036,
-    "lon": 16.48943,
+    "lat": 49.203403,
+    "lon": 16.490036,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Žebětín",
     "zastavka": {
      "nazev": "Bartolomějská",
-     "metru": 10,
+     "metru": 70,
      "linky": [
       "52"
      ]
@@ -379,12 +382,13 @@
     "popis": "rodinný dům",
     "typ": "dům",
     "ulice": "Bartolomějská",
-    "lat": 49.2036,
-    "lon": 16.48943,
+    "lat": 49.203403,
+    "lon": 16.490036,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Žebětín",
     "zastavka": {
      "nazev": "Bartolomějská",
-     "metru": 10,
+     "metru": 70,
      "linky": [
       "52"
      ]

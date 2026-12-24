@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Motor, který jen bručí
   klient: Pila v Ořešíně
-  misto: ["pila na kraji lesa", "dílna", "Odlehlá", 49.27705, 16.60927]
+  misto: ["pila na kraji lesa", "dílna"]
   problem: "Trojfázový motor pily se nerozběhne, i když je na přívodu 400 V."
   temata: ["Úbytek napětí"]
   rozhovor:
@@ -54,7 +54,7 @@ mise:
   dokonceno: "Motor je zdravý. Napětí se ztrácí cestou a stopa vede ke kabelu."
 - nazev: Šest milimetrů na papíře
   klient: Pila v Ořešíně
-  misto: ["dvůr pily", "venkovní dvůr", "Odlehlá", 49.27705, 16.60927]
+  misto: ["dvůr pily", "venkovní dvůr"]
   problem: "Kabel je označený 5×6 mm², ale hřeje a má velký odpor."
   temata: ["Průřezy a kabely"]
   rozhovor:
@@ -85,7 +85,7 @@ mise:
   dokonceno: "Ošizený kabel jde k důkazům a Vojta objednal poctivý 5×10 od výrobce."
 - nazev: Bagr stát!
   klient: Pila v Ořešíně
-  misto: ["louka mezi pilou a silnicí", "venkovní prostranství", "Klimešova", 49.27632, 16.60673]
+  misto: ["louka mezi pilou a silnicí", "venkovní prostranství"]
   problem: "Nový kabel půjde do země. Přes louku ale vede cizí kabel a nad ní vysoké napětí."
   temata: ["Přípojka a ochranná pásma"]
   rozhovor:
@@ -117,7 +117,7 @@ mise:
   dokonceno: "Výkop je hotový, cizí kabel celý a Bára má mozoly."
 - nazev: První prkno
   klient: Pila v Ořešíně
-  misto: ["pila na kraji lesa", "dílna", "Odlehlá", 49.27705, 16.60927]
+  misto: ["pila na kraji lesa", "dílna"]
   problem: "Nový kabel je v zemi. Zbývá osvětlení dvora, výpočty a první rozběh."
   temata: ["Úbytek napětí", "Průřezy a kabely", "Přípojka a ochranná pásma"]
   rozhovor:

@@ -25,7 +25,7 @@ uvod:
 mise:
 - nazev: Dva počítače, jedna adresa
   klient: Herní studio Pixelka
-  misto: ["kancelář v technologickém parku", "kancelářská budova", "Purkyňova", 49.23208, 16.57635]
+  misto: ["kancelář v technologickém parku", "kancelářská budova"]
   problem: "Počítač grafika hlásí konflikt IP adres a každou chvíli vypadne."
   temata: ["Adresa a maska"]
   rozhovor:
@@ -56,7 +56,7 @@ mise:
   dokonceno: "Grafik zase kreslí. Router s bleskem leží v dodávce vedle krabice s kabelem."
 - nazev: Síť na porce
   klient: Robotická laboratoř
-  misto: ["laboratoř v technologickém parku", "laboratoř", "Hudcova", 49.23823, 16.57836]
+  misto: ["laboratoř v technologickém parku", "laboratoř"]
   problem: "Roboti, kamery a kanceláře sdílejí jednu síť a navzájem se ruší."
   temata: ["Podsítě"]
   rozhovor:
@@ -86,7 +86,7 @@ mise:
   dokonceno: "Roboti jezdí, kamery natáčejí a hosté mají svou vlastní síť."
 - nazev: Internet jde, stránky ne
   klient: Kavárna U Parku
-  misto: ["kavárna u náměstí", "kavárna", "náměstí Odboje", 49.24079, 16.57054]
+  misto: ["kavárna u náměstí", "kavárna"]
   problem: "Hosté jsou připojení, ale neotevřou jedinou stránku."
   temata: ["Cesta do internetu"]
   rozhovor:
@@ -118,7 +118,7 @@ mise:
   dokonceno: "Kavárna je online a my máme oběd zdarma."
 - nazev: Stěhování serverů
   klient: Datové centrum NetCore
-  misto: ["pobočka datového centra", "kancelářská budova", "Purkyňova", 49.23208, 16.57635]
+  misto: ["pobočka datového centra", "kancelářská budova"]
   problem: "Petr otevírá v parku novou pobočku a potřebuje kompletní plán adres."
   temata: ["Adresa a maska", "Podsítě", "Cesta do internetu"]
   rozhovor:

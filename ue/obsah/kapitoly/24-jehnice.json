@@ -79,13 +79,14 @@
    "misto": {
     "popis": "stáčírna pivovaru",
     "typ": "průmysl",
-    "ulice": "Havláskova",
-    "lat": 49.27045,
-    "lon": 16.5998,
+    "ulice": "Ořešínská",
+    "lat": 49.273545,
+    "lon": 16.600189,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Jehnice",
     "zastavka": {
-     "nazev": "Kleštínek",
-     "metru": 380,
+     "nazev": "Ořešínská",
+     "metru": 20,
      "linky": [
       "70"
      ]
@@ -181,13 +182,14 @@
    "misto": {
     "popis": "strojovna pivovaru",
     "typ": "průmysl",
-    "ulice": "Havláskova",
-    "lat": 49.27045,
-    "lon": 16.5998,
+    "ulice": "Ořešínská",
+    "lat": 49.273545,
+    "lon": 16.600189,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Jehnice",
     "zastavka": {
-     "nazev": "Kleštínek",
-     "metru": 380,
+     "nazev": "Ořešínská",
+     "metru": 20,
      "linky": [
       "70"
      ]
@@ -283,13 +285,14 @@
    "misto": {
     "popis": "varna pivovaru",
     "typ": "průmysl",
-    "ulice": "Havláskova",
-    "lat": 49.27045,
-    "lon": 16.5998,
+    "ulice": "Ořešínská",
+    "lat": 49.273545,
+    "lon": 16.600189,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Jehnice",
     "zastavka": {
-     "nazev": "Kleštínek",
-     "metru": 380,
+     "nazev": "Ořešínská",
+     "metru": 20,
      "linky": [
       "70"
      ]
@@ -389,13 +392,14 @@
    "misto": {
     "popis": "stáčírna pivovaru",
     "typ": "průmysl",
-    "ulice": "Havláskova",
-    "lat": 49.27045,
-    "lon": 16.5998,
+    "ulice": "Ořešínská",
+    "lat": 49.273545,
+    "lon": 16.600189,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Jehnice",
     "zastavka": {
-     "nazev": "Kleštínek",
-     "metru": 380,
+     "nazev": "Ořešínská",
+     "metru": 20,
      "linky": [
       "70"
      ]

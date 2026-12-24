@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Všechno najednou
   klient: Skleník Orchidea
-  misto: ["skleník s orchidejemi", "skleník", "Pod zahradami", 49.25727, 16.59239]
+  misto: ["skleník s orchidejemi", "skleník"]
   problem: "Relé v řídicí krabičce spínají náhodně, i když se nikdo ničeho nedotýká."
   temata: ["Vstupy a výstupy"]
   rozhovor:
@@ -54,7 +54,7 @@ mise:
   dokonceno: "Tlačítka poslouchají a světla svítí tak, jak si Alena přeje."
 - nazev: Půda, která lže
   klient: Komunitní zahrada
-  misto: ["komunitní zahrada u arboreta", "zahrada", "třída Generála Píky", 49.22027, 16.61951]
+  misto: ["komunitní zahrada u arboreta", "zahrada"]
   problem: "Alenin známý Tonda má zahradu až u arboreta v Černých Polích. Závlaha tam běží i v dešti, protože čidlo pořád hlásí suchou půdu."
   temata: ["Senzory"]
   rozhovor:
@@ -85,7 +85,7 @@ mise:
   dokonceno: "Závlaha za deště mlčí a rajčata přestala plavat."
 - nazev: Dva na jedné adrese
   klient: Skleník Orchidea
-  misto: ["skleník s orchidejemi", "skleník", "Pod zahradami", 49.25727, 16.59239]
+  misto: ["skleník s orchidejemi", "skleník"]
   problem: "Jedno čidlo ukazuje 22 stupňů, druhé 25 a připojená obě najednou 16."
   temata: ["Program a sběrnice"]
   rozhovor:
@@ -116,7 +116,7 @@ mise:
   dokonceno: "Čidla ukazují 22 a 25 stupňů a tlačítko STOP reaguje okamžitě."
 - nazev: Voda a proud
   klient: Skleník Orchidea
-  misto: ["skleník s orchidejemi", "skleník", "Pod zahradami", 49.25727, 16.59239]
+  misto: ["skleník s orchidejemi", "skleník"]
   problem: "Celý systém se má spustit naostro. Předtím je potřeba prověřit úplně všechno."
   temata: ["Vstupy a výstupy", "Senzory", "Program a sběrnice"]
   rozhovor:

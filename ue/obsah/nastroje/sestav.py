@@ -6,7 +6,8 @@
 
 Potřebuje PyYAML. Pořadí kapitol určuje poradi.yaml, číslo v id s ním nesouvisí.
 Kapitola 01-slatina se převádí z webové hry skriptem prevod_slatina.mjs, tady se jí jen doplní pořadí a doprava.
-Městskou část, zastávku a spojení k misím počítá doprava.py do souboru doprava.json.
+Souřadnice misí hledá mista.py do mista.json, městskou část, zastávku a spojení k nim počítá doprava.py do doprava.json.
+Každá mise musí stát na pěší ploše mimo vozovku, koleje a budovy, ověřuje se to podle okolí uloženého v mista_okoli.json.
 Kontroluje se: úplnost polí, duplicity, délky textů, značky <b>, mluvčí, dost otázek na téma,
 správné odpovědi výpočtů (pole vyp) a každá rovnost s čísly v textech, např. „230 V / 46 Ω = 5 A“.
 """
@@ -16,6 +17,9 @@ import yaml
 KOREN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHYBY, VAROVANI = [], []
 PORADI = yaml.safe_load(open(os.path.join(KOREN, "poradi.yaml"), encoding="utf-8"))
+MISTA = {m: v for v in json.load(open(os.path.join(KOREN, "mista.json"), encoding="utf-8"))["mista"] for m in v["mise"]}
+OKOLI = {m: v for v in json.load(open(os.path.join(KOREN, "mista_okoli.json"), encoding="utf-8"))["mista"] for m in v["mise"]}
+ODSTUP = {"vozovka": 0.5, "koleje": 1.0, "budovy": 1.1}     # nejmenší dovolená vzdálenost v metrech
 DOPRAVA = json.load(open(os.path.join(KOREN, "doprava.json"), encoding="utf-8")) if os.path.exists(os.path.join(KOREN, "doprava.json")) else {"mise": {}}
 
 
@@ -26,10 +30,61 @@ def poradi(kid):
     return PORADI.index(kid) + 1
 
 
-def doplnit_dopravu(k):
-    """Přidá k místu mise městskou část, zastávku a spojení z předchozí mise. Data počítá doprava.py."""
+def uvnitr(x, y, kruhy):
+    v = False
+    for k in kruhy:
+        for i in range(0, len(k), 2):
+            x1, y1, x2, y2 = k[i], k[i + 1], k[i - 2], k[i - 1]
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                v = not v
+    return v
+
+
+def odstup(x, y, kruhy):
+    """Vzdálenost bodu od plochy v metrech, uvnitř 0."""
+    if uvnitr(x, y, kruhy):
+        return 0.0
+    n = 99.0
+    for k in kruhy:
+        for i in range(0, len(k), 2):
+            x1, y1, x2, y2 = k[i - 2], k[i - 1], k[i], k[i + 1]
+            d = (x2 - x1) ** 2 + (y2 - y1) ** 2
+            t = max(0, min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / d)) if d else 0
+            n = min(n, math.hypot(x1 + t * (x2 - x1) - x, y1 + t * (y2 - y1) - y))
+    return n
+
+
+def zkontrolovat_misto(mid, lat, lon):
+    """Mise nesmí stát ve vozovce, na kolejích ani v domě a musí mít pod sebou pěší plochu."""
+    o = OKOLI.get(mid)
+    if not o:
+        CHYBY.append(f"{mid}: chybí v mista_okoli.json, spusť nastroje/mista.py")
+        return
+    # posun od uloženého středu v metrech, osy S-JTSK jsou v Brně stočené proti severu asi o 6 stupňů
+    a, b = lat - o["bod"][0], lon - o["bod"][1]
+    x, y = 72448 * b + 11965 * a, 110557 * a - 7841 * b
+    if math.hypot(x, y) > 10:
+        CHYBY.append(f"{mid}: místo je {math.hypot(x, y):.0f} m od ověřeného bodu, spusť nastroje/mista.py")
+        return
+    if not uvnitr(x, y, o["pesi"]) and odstup(x, y, o["pesi"]) > 0.1:
+        CHYBY.append(f"{mid}: místo není na chodníku ani jiné pěší ploše")
+    for co, mez in ODSTUP.items():
+        d = odstup(x, y, o[co])
+        if d < mez:
+            CHYBY.append(f"{mid}: místo je {d:.1f} m od překážky „{co}“, musí být aspoň {mez} m")
+
+
+def doplnit_misto(k):
+    """Přidá k misi souřadnice z mista.json, městskou část, zastávku a spojení z předchozí mise z doprava.json."""
     for m in k["mise"]:
-        misto = {c: v for c, v in m["misto"].items() if c in ("popis", "typ", "ulice", "lat", "lon")}
+        misto = {c: v for c, v in m["misto"].items() if c in ("popis", "typ", "ulice")}
+        z = MISTA.get(m["id"])
+        if not z:
+            CHYBY.append(f"{m['id']}: nemá místo v mista.json, doplň mista.yaml a spusť nastroje/mista.py")
+            m["misto"] = misto
+            continue
+        misto.update({"ulice": z["ulice"], "lat": z["lat"], "lon": z["lon"], "povrch": z["povrch"]})
+        zkontrolovat_misto(m["id"], z["lat"], z["lon"])
         d = DOPRAVA["mise"].get(m["id"])
         if not d or [misto.get("lat"), misto.get("lon")] != d["bod"]:
             VAROVANI.append(f"{m['id']}: místo se změnilo, spusť nastroje/doprava.py")
@@ -235,11 +290,9 @@ def kapitola(cesta):
             if t not in temata:
                 CHYBY.append(f"{kde}: téma „{t}“ nemá otázky")
         mm = {"id": f"{kid[:2]}-m{i}", "nazev": m["nazev"], "klient": m["klient"],
-              "misto": {"popis": m["misto"][0], "typ": m["misto"][1], "ulice": m["misto"][2]},
+              "misto": {"popis": m["misto"][0], "typ": m["misto"][1]},
               "problem": m["problem"], "temata": tm, "rozhovor": rozhovor(m["rozhovor"], postavy, kde),
               "poznamky": m["poznamky"], "kroky": [], "odmena": m["odmena"], "dokonceno": m["dokonceno"]}
-        if len(m["misto"]) > 3:
-            mm["misto"]["lat"], mm["misto"]["lon"] = m["misto"][3:5]
         for t in m["poznamky"]:
             pocet_rovnic += text_ok(t, "poznamka", kde + " poznámky")
         for j, kr in enumerate(m["kroky"]):
@@ -298,7 +351,7 @@ def kapitola(cesta):
             if q.get("z"):
                 o["zdroj"] = q["z"]
             k["otazky"].append(o)
-    doplnit_dopravu(k)
+    doplnit_misto(k)
     n = len(k["otazky"])
     if delsi > 0.3 * n:
         VAROVANI.append(f"{kid}: správná odpověď je nápadně nejdelší u {delsi} z {n} otázek")
@@ -319,7 +372,7 @@ def main():
     if os.path.exists(sl):
         hotove["01-slatina"] = json.load(open(sl, encoding="utf-8"))
         hotove["01-slatina"]["poradi"] = poradi("01-slatina")
-        doplnit_dopravu(hotove["01-slatina"])
+        doplnit_misto(hotove["01-slatina"])
     if len(set(PORADI)) != 29 or set(PORADI) != {r["id"] for r in osnova["kapitoly"]}:
         CHYBY.append("poradi.yaml neobsahuje přesně 29 kapitol z osnovy")
     for r in sorted(osnova["kapitoly"], key=lambda r: poradi(r["id"])):

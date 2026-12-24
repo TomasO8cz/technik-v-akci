@@ -84,13 +84,14 @@
    "misto": {
     "popis": "pila na kraji lesa",
     "typ": "dílna",
-    "ulice": "Odlehlá",
-    "lat": 49.27705,
-    "lon": 16.60927,
+    "ulice": "Klimešova",
+    "lat": 49.28226,
+    "lon": 16.609964,
+    "povrch": "kraj_cesty",
     "mestska_cast": "Brno-Ořešín",
     "zastavka": {
      "nazev": "Ořešín",
-     "metru": 250,
+     "metru": 880,
      "linky": [
       "70"
      ]
@@ -182,13 +183,14 @@
    "misto": {
     "popis": "dvůr pily",
     "typ": "venkovní dvůr",
-    "ulice": "Odlehlá",
-    "lat": 49.27705,
-    "lon": 16.60927,
+    "ulice": "Klimešova",
+    "lat": 49.28226,
+    "lon": 16.609964,
+    "povrch": "kraj_cesty",
     "mestska_cast": "Brno-Ořešín",
     "zastavka": {
      "nazev": "Ořešín",
-     "metru": 250,
+     "metru": 880,
      "linky": [
       "70"
      ]
@@ -285,12 +287,13 @@
     "popis": "louka mezi pilou a silnicí",
     "typ": "venkovní prostranství",
     "ulice": "Klimešova",
-    "lat": 49.27632,
-    "lon": 16.60673,
+    "lat": 49.280933,
+    "lon": 16.608569,
+    "povrch": "kraj_cesty",
     "mestska_cast": "Brno-Ořešín",
     "zastavka": {
      "nazev": "Ořešín",
-     "metru": 20,
+     "metru": 660,
      "linky": [
       "70"
      ]
@@ -390,13 +393,14 @@
    "misto": {
     "popis": "pila na kraji lesa",
     "typ": "dílna",
-    "ulice": "Odlehlá",
-    "lat": 49.27705,
-    "lon": 16.60927,
+    "ulice": "Klimešova",
+    "lat": 49.28226,
+    "lon": 16.609964,
+    "povrch": "kraj_cesty",
     "mestska_cast": "Brno-Ořešín",
     "zastavka": {
      "nazev": "Ořešín",
-     "metru": 250,
+     "metru": 880,
      "linky": [
       "70"
      ]
