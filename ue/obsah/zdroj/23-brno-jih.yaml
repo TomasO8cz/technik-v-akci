@@ -187,7 +187,7 @@ otazky:
     d: 3
   - o: "Proč je jádro transformátoru složené z tenkých izolovaných plechů?"
     s: "Omezí to vířivé proudy"
-    n: ["Zvětší to počet závitů", "Olej pak lépe maže jádro", "Napětí se rozdělí mezi plechy"]
+    n: ["Zvětší to počet závitů", "Zlepší to chlazení vinutí", "Napětí se rozdělí mezi plechy"]
     v: "V plném kusu železa by se indukovaly velké vířivé proudy a jádro by se silně hřálo. Izolace mezi plechy jim cestu přeruší."
     d: 1
   - o: "Třífázový transformátor má výkon 400 kVA. Jaký je jmenovitý proud na straně 400 V?"
@@ -232,7 +232,7 @@ otazky:
     d: 3
   - o: "Proč transformátor hučí víc, když je na něm vyšší napětí?"
     s: "V jádře je větší magnetický tok"
-    n: ["Proud ve vinutí má vyšší kmitočet", "Rotor se v něm otáčí rychleji", "Olej se začne vařit"]
+    n: ["Proud ve vinutí má vyšší kmitočet", "Vinutí klade proudu větší odpor", "Olej se začne vařit"]
     v: "Vyšší napětí potřebuje větší magnetický tok. Jádro se blíží nasycení, víc kmitá a rostou i ztráty."
     d: 2
   - o: "Buchholzovo relé hlásí plyn v oleji. Co to může znamenat?"

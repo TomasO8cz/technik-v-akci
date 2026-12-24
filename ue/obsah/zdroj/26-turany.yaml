@@ -238,7 +238,7 @@ otazky:
     d: 1
   - o: "Slunce svítí stejně silně v chladném dubnu i v horkém červenci. Proč dá panel v červenci menší výkon?"
     s: "S vyšší teplotou klesá jeho napětí"
-    n: ["V horku se zvětší odpor vzduchu", "Střídač v létě pracuje s nižším kmitočtem", "Horký panel světlo odráží do prostoru"]
+    n: ["Horký vzduch propustí méně světla", "Střídač v létě pracuje s nižším kmitočtem", "Horký panel světlo odráží do prostoru"]
     v: "Proud se s teplotou skoro nemění, ale napětí klesá. Proto se mezi panely a střechou nechává mezera na chlazení."
     d: 2
   - o: "Panel má plochu 2 m² a účinnost 22 %. Jaký dá výkon při ozáření 1 000 W/m²?"
@@ -270,7 +270,7 @@ otazky:
     v: "Střídavý proud klesne stokrát za sekundu na nulu a oblouk má šanci zhasnout. Proto jsou pro stejnosměrný proud zvláštní vypínače."
     d: 2
   - o: "Dva konektory od různých výrobců do sebe zapadly. Proč se přesto nesmějí použít?"
-    s: "Kontakty nemusí dobře dosednout a spoj hoří"
+    s: "Kontakty špatně dosednou a spoj může začít hořet"
     n: ["Každý výrobce používá jiný kmitočet proudu", "Panely by pak pracovaly na střídavý proud", "Spoj by zvýšil napětí celého řetězce"]
     v: "Malé rozdíly v rozměrech a materiálu zvýší přechodový odpor. Spoj se léta přehřívá a může zapálit střechu."
     d: 2
@@ -285,7 +285,7 @@ otazky:
     n: ["Konektor, ověřit proud, DC odpojovač, střídač", "DC odpojovač, konektor, střídač, ověřit proud", "Konektor, střídač, DC odpojovač, ověřit proud"]
     v: "Nejdřív přestane odebírat střídač, pak se obvod rozpojí přístrojem, který je na to stavěný. Konektor se rozpojuje, až když jím nic neteče."
     d: 1
-  - o: "Proč zkrat na kabelu od jednoho řetězce panelů nemusí vypnout pojistka?"
+  - o: "Proč pojistka nemusí vypnout zkrat na kabelu od jednoho řetězce panelů?"
     s: "Zkratový proud je jen o málo větší než pracovní"
     n: ["Pojistky na stejnosměrný proud vůbec nereagují", "Zkratovaný panel přestane okamžitě vyrábět", "Panely mají při zkratu záporné napětí"]
     v: "Proud panelu omezuje slunce. Při zkratu dá třeba 11 A místo 10 A, takže se závada musí hledat měřením izolace a oblouku."
@@ -297,12 +297,12 @@ otazky:
     d: 2
   - o: "Hoří dům, který má na střeše panely. Co řekneš hasičům hned při volání?"
     s: "Že je tam fotovoltaika, případně baterie"
-    n: ["Že je proud vypnutý, takže nic nehrozí", "Že jsou panely ze skla, takže nemohou hořet", "Že mají panely hned polít vodou"]
+    n: ["Že je proud vypnutý, takže nic nehrozí", "Že panely nehoří, takže nejsou důležité", "Že mají panely hned polít vodou"]
     v: "Hasiči pak vědí, že na střeše zůstává stejnosměrné napětí, a zvolí odstup i postup. Pomůže jim schéma u rozvaděče."
     d: 1
   - o: "Začínáš montovat panely na šikmou střechu. Co musí být připravené jako první?"
     s: "Ochrana proti pádu"
-    n: ["Spojené konektory", "Zapnutý střídač", "Měření výroby v aplikaci"]
+    n: ["Spojené konektory", "Zapnutý střídač", "Rozvinuté kabely k panelům"]
     v: "Přednost má zábradlí, lešení nebo síť. Když nestačí, použije se postroj s určeným kotvicím bodem a s vyškolenou osobou."
     d: 1
 zaver:

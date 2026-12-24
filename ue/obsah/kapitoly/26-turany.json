@@ -737,7 +737,7 @@
    "text": "Slunce svítí stejně silně v chladném dubnu i v horkém červenci. Proč dá panel v červenci menší výkon?",
    "moznosti": [
     "S vyšší teplotou klesá jeho napětí",
-    "V horku se zvětší odpor vzduchu",
+    "Horký vzduch propustí méně světla",
     "Střídač v létě pracuje s nižším kmitočtem",
     "Horký panel světlo odráží do prostoru"
    ],
@@ -828,7 +828,7 @@
    "tema": "Bezpečnost fotovoltaiky",
    "text": "Dva konektory od různých výrobců do sebe zapadly. Proč se přesto nesmějí použít?",
    "moznosti": [
-    "Kontakty nemusí dobře dosednout a spoj hoří",
+    "Kontakty špatně dosednou a spoj může začít hořet",
     "Každý výrobce používá jiný kmitočet proudu",
     "Panely by pak pracovaly na střídavý proud",
     "Spoj by zvýšil napětí celého řetězce"
@@ -872,7 +872,7 @@
   {
    "id": "26-c07",
    "tema": "Bezpečnost fotovoltaiky",
-   "text": "Proč zkrat na kabelu od jednoho řetězce panelů nemusí vypnout pojistka?",
+   "text": "Proč pojistka nemusí vypnout zkrat na kabelu od jednoho řetězce panelů?",
    "moznosti": [
     "Zkratový proud je jen o málo větší než pracovní",
     "Pojistky na stejnosměrný proud vůbec nereagují",
@@ -906,7 +906,7 @@
    "moznosti": [
     "Že je tam fotovoltaika, případně baterie",
     "Že je proud vypnutý, takže nic nehrozí",
-    "Že jsou panely ze skla, takže nemohou hořet",
+    "Že panely nehoří, takže nejsou důležité",
     "Že mají panely hned polít vodou"
    ],
    "spravna": 0,
@@ -922,7 +922,7 @@
     "Ochrana proti pádu",
     "Spojené konektory",
     "Zapnutý střídač",
-    "Měření výroby v aplikaci"
+    "Rozvinuté kabely k panelům"
    ],
    "spravna": 0,
    "vysvetleni": "Přednost má zábradlí, lešení nebo síť. Když nestačí, použije se postroj s určeným kotvicím bodem a s vyškolenou osobou.",

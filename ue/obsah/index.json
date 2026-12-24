@@ -347,11 +347,11 @@
    "nazev": "Nabíječka u obchoďáku",
    "tema": "Elektromobilita a nabíjení",
    "blok": "Stroje a energetika",
-   "popis": "Režimy nabíjení, konektory, výkon a čas, chrániče a řízení zátěže.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Den elektromobility v Ivanovicích: kabely, které pálí, fronta na nabíječky a hlavní jistič, který to vzdal. Režimy nabíjení, výkon a čas, chrániče a řízení zátěže.",
+   "soubor": "kapitoly/27-ivanovice.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "28-bohunice",

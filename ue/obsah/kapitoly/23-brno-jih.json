@@ -593,7 +593,7 @@
    "moznosti": [
     "Omezí to vířivé proudy",
     "Zvětší to počet závitů",
-    "Olej pak lépe maže jádro",
+    "Zlepší to chlazení vinutí",
     "Napětí se rozdělí mezi plechy"
    ],
    "spravna": 0,
@@ -716,7 +716,7 @@
    "moznosti": [
     "V jádře je větší magnetický tok",
     "Proud ve vinutí má vyšší kmitočet",
-    "Rotor se v něm otáčí rychleji",
+    "Vinutí klade proudu větší odpor",
     "Olej se začne vařit"
    ],
    "spravna": 0,

@@ -649,9 +649,9 @@
    "text": "Z čeho bývají kartáče, které přivádějí proud na komutátor?",
    "moznosti": [
     "Z uhlíku",
-    "Z gumy",
+    "Z hliníku",
     "Z tvrdé oceli",
-    "Ze skla"
+    "Z keramiky"
    ],
    "spravna": 0,
    "vysvetleni": "Uhlík vede proud, dobře klouže a je měkčí než měď. Opotřebí se tedy levný kartáč, a ne drahý komutátor.",
@@ -713,7 +713,7 @@
     "Má velký záběrový moment",
     "Nepotřebuje kartáče",
     "Drží stálé otáčky při každé zátěži",
-    "Jde napájet jen z baterie"
+    "Při brzdění se sám odpojí"
    ],
    "spravna": 0,
    "vysvetleni": "Buzením teče stejný proud jako kotvou. Při rozjezdu je proud velký, takže je silné pole i moment.",
@@ -728,7 +728,7 @@
     "Může se roztočit nad dovolené otáčky",
     "Začne se točit střídavě oběma směry",
     "Zastaví se a vypne pojistky",
-    "Změní se v transformátor"
+    "Vypadne jistič kvůli velkému proudu"
    ],
    "spravna": 0,
    "vysvetleni": "Bez zátěže klesne proud, tím i buzení, a slabší pole znamená vyšší otáčky. Odstředivá síla může kotvu poškodit.",
@@ -743,7 +743,7 @@
     "Slabý přítlak nebo poškrábaný komutátor",
     "Příliš velký průřez přívodního kabelu",
     "Malé napětí v troleji",
-    "Příliš čistý komutátor"
+    "Příliš nízké otáčky motoru"
    ],
    "spravna": 0,
    "vysvetleni": "Kartáč, který poskakuje, přerušuje proud a při každém odskoku vznikne oblouk. Pomůže správná směs, přítlak a hladký povrch.",
@@ -756,7 +756,7 @@
    "text": "Rozjezdové odpory nahradil pulzní měnič. Co se tím hlavně zlepšilo?",
    "moznosti": [
     "Při rozjezdu se neprotápí tolik energie",
-    "Motor nepotřebuje žádný proud",
+    "Motor dosáhne vyšších otáček",
     "V troleji může být střídavý proud",
     "Motor má při rozjezdu nulový moment"
    ],
@@ -772,7 +772,7 @@
    "moznosti": [
     "Nemají komutátor, takže stačí méně údržby",
     "Dají se připojit přímo k troleji bez měniče",
-    "Jedou i bez napájení",
+    "Dají se brzdit jen mechanicky",
     "Mají větší kartáče, které déle vydrží"
    ],
    "spravna": 0,
@@ -785,7 +785,7 @@
    "tema": "Trolej a rekuperace",
    "text": "Proč má trolejbus dva trolejové dráty a tramvaj jen jeden?",
    "moznosti": [
-    "Tramvaji slouží jako druhý pól kolejnice",
+    "Tramvaj má jako druhý pól kolejnice",
     "Trolejbus jezdí na střídavý proud",
     "Druhý drát je záložní pro případ poruchy",
     "Trolejbus potřebuje dvojnásobné napětí"
@@ -926,7 +926,7 @@
    "moznosti": [
     "Zůstanu daleko, varuji ostatní a zavolám 112",
     "Odsunu ho suchou větví ke kraji vozovky",
-    "Vyzkouším, jestli jiskří o obrubník",
+    "Zkoušečkou ověřím, jestli je pod napětím",
     "Překročím ho, když se nehýbe"
    ],
    "spravna": 0,

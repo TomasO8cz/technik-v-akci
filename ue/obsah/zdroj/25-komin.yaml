@@ -206,7 +206,7 @@ otazky:
     d: 1
   - o: "Z čeho bývají kartáče, které přivádějí proud na komutátor?"
     s: "Z uhlíku"
-    n: ["Z gumy", "Z tvrdé oceli", "Ze skla"]
+    n: ["Z hliníku", "Z tvrdé oceli", "Z keramiky"]
     v: "Uhlík vede proud, dobře klouže a je měkčí než měď. Opotřebí se tedy levný kartáč, a ne drahý komutátor."
     d: 1
   - o: "Kotva motoru má odpor 0,2 Ω. Jaký proud by jí tekl hned po přímém připojení na 600 V?"
@@ -229,32 +229,32 @@ otazky:
     d: 2
   - o: "Proč se do trolejbusů a tramvají hodil sériový motor?"
     s: "Má velký záběrový moment"
-    n: ["Nepotřebuje kartáče", "Drží stálé otáčky při každé zátěži", "Jde napájet jen z baterie"]
+    n: ["Nepotřebuje kartáče", "Drží stálé otáčky při každé zátěži", "Při brzdění se sám odpojí"]
     v: "Buzením teče stejný proud jako kotvou. Při rozjezdu je proud velký, takže je silné pole i moment."
     d: 2
   - o: "Čím je nebezpečný sériový motor spuštěný úplně bez zátěže?"
     s: "Může se roztočit nad dovolené otáčky"
-    n: ["Začne se točit střídavě oběma směry", "Zastaví se a vypne pojistky", "Změní se v transformátor"]
+    n: ["Začne se točit střídavě oběma směry", "Zastaví se a vypne pojistky", "Vypadne jistič kvůli velkému proudu"]
     v: "Bez zátěže klesne proud, tím i buzení, a slabší pole znamená vyšší otáčky. Odstředivá síla může kotvu poškodit."
     d: 3
   - o: "Nové kartáče silně jiskří. Co patří k pravděpodobným příčinám?"
     s: "Slabý přítlak nebo poškrábaný komutátor"
-    n: ["Příliš velký průřez přívodního kabelu", "Malé napětí v troleji", "Příliš čistý komutátor"]
+    n: ["Příliš velký průřez přívodního kabelu", "Malé napětí v troleji", "Příliš nízké otáčky motoru"]
     v: "Kartáč, který poskakuje, přerušuje proud a při každém odskoku vznikne oblouk. Pomůže správná směs, přítlak a hladký povrch."
     d: 1
   - o: "Rozjezdové odpory nahradil pulzní měnič. Co se tím hlavně zlepšilo?"
     s: "Při rozjezdu se neprotápí tolik energie"
-    n: ["Motor nepotřebuje žádný proud", "V troleji může být střídavý proud", "Motor má při rozjezdu nulový moment"]
+    n: ["Motor dosáhne vyšších otáček", "V troleji může být střídavý proud", "Motor má při rozjezdu nulový moment"]
     v: "Odpor sráží napětí a mění ho v teplo. Měnič napětí spíná v pulzech, takže ztráty jsou mnohem menší a rozjezd plynulejší."
     d: 2
   - o: "Proč mají dnešní trolejbusy většinou asynchronní motory?"
     s: "Nemají komutátor, takže stačí méně údržby"
-    n: ["Dají se připojit přímo k troleji bez měniče", "Jedou i bez napájení", "Mají větší kartáče, které déle vydrží"]
+    n: ["Dají se připojit přímo k troleji bez měniče", "Dají se brzdit jen mechanicky", "Mají větší kartáče, které déle vydrží"]
     v: "Dříve je nešlo na stejnosměrné troleji dobře řídit. To změnily až výkonové měniče, které z ní udělají třífázové napětí."
     d: 1
   "Trolej a rekuperace":
   - o: "Proč má trolejbus dva trolejové dráty a tramvaj jen jeden?"
-    s: "Tramvaji slouží jako druhý pól kolejnice"
+    s: "Tramvaj má jako druhý pól kolejnice"
     n: ["Trolejbus jezdí na střídavý proud", "Druhý drát je záložní pro případ poruchy", "Trolejbus potřebuje dvojnásobné napětí"]
     v: "Proud potřebuje cestu tam i zpátky. Trolejbus na pneumatikách se kolejnic nedotýká, takže má plus i minus nahoře."
     d: 1
@@ -305,7 +305,7 @@ otazky:
     d: 2
   - o: "Na ulici leží spadlý trolejový drát. Co uděláš?"
     s: "Zůstanu daleko, varuji ostatní a zavolám 112"
-    n: ["Odsunu ho suchou větví ke kraji vozovky", "Vyzkouším, jestli jiskří o obrubník", "Překročím ho, když se nehýbe"]
+    n: ["Odsunu ho suchou větví ke kraji vozovky", "Zkoušečkou ověřím, jestli je pod napětím", "Překročím ho, když se nehýbe"]
     v: "Drát může být pod napětím, i když nejiskří. Napětí je i v zemi kolem něj. Vypnout ho může jen provozovatel."
     d: 1
 zaver:
