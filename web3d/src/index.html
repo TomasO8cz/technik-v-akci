@@ -101,6 +101,15 @@ a { color: var(--modra); }
 #minimapa { left: 10px; bottom: 10px; width: 210px; height: 210px; border-radius: 16px; border: 2px solid rgba(255,255,255,.25); cursor: pointer; background: #1b222b; }
 #tacho { right: 12px; bottom: 12px; font: 700 28px/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 #akce { bottom: 86px; left: 50%; transform: translateX(-50%); background: var(--panel); border-color: var(--oranz); white-space: nowrap; font-weight: 600; }
+#akce2 { bottom: 40px; left: 50%; transform: translateX(-50%); background: var(--panel); white-space: nowrap; }
+#odjezdy { right: 10px; top: 110px; min-width: 250px; max-width: 340px; font-size: 13px; }
+#odjezdy b { display: block; margin-bottom: 4px; }
+#odjezdy > div { display: grid; grid-template-columns: 40px 1fr auto; gap: 8px; align-items: center; padding: 2px 0; }
+.cislo { display: inline-block; text-align: center; border-radius: 5px; font-weight: 700; color: #fff; padding: 0 4px; }
+.vyh { display: flex; justify-content: center; gap: 8px; margin: 4px 0; }
+.vyh span { font-size: 28px; line-height: 1.3; width: 40px; border-radius: 8px; background: #1a2434; border: 2px solid transparent; }
+.vyh span.na { border-color: var(--oranz); color: var(--oranz); }
+.vyh span.linka { background: #14406b; }
 #zpravy { bottom: 136px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none; width: min(640px, 92vw); }
 #zpravy div { background: rgba(12, 18, 28, .85); border-radius: 10px; padding: 7px 14px; text-align: center; }
 #vyhybka { bottom: 140px; right: 12px; text-align: center; min-width: 150px; }
@@ -144,12 +153,15 @@ a { color: var(--modra); }
   <div id="tacho" class="stitek" hidden></div>
   <div id="vyhybka" class="stitek" hidden></div>
   <button id="akce" hidden></button>
+  <button id="akce2" hidden></button>
+  <div id="odjezdy" class="stitek" hidden></div>
   <div id="zpravy"></div>
   <div id="joy"><div></div></div>
   <div id="tl-dotyk">
     <button data-k="shift">běh</button><button data-k="space">skok / brzda</button>
     <button data-k="e">použít</button><button data-k="h">zvonek</button>
     <button data-k="q">◀ výh.</button><button data-k="r">výh. ▶</button>
+    <button data-k="o">dveře</button><button data-k="v">pohled</button>
   </div>
 </div>
 

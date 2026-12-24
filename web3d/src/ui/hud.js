@@ -22,7 +22,12 @@ export class Hud {
     this.nabidka = null;
     this.t = 0;
     this.akce.onclick = () => this.proved();
+    this.akce2 = $('akce2');
+    this.akce2.onclick = () => this.proved2();
   }
+  // druhá nabídka (převzít řízení, dveře), klávesa T nebo O
+  nabidni2(text, fn, klavesa = 't') { this.kandidat2 = { text, fn, klavesa }; }
+  proved2() { if (this.nabidka2 && !input.zamceno) this.nabidka2.fn(); }
   zprava(text, s = 3) {
     for (const z of this.zpravy.children) if (z.textContent === text) return;
     const d = el('div', {}, text);
@@ -36,6 +41,16 @@ export class Hud {
   }
   proved() { if (this.nabidka && !input.zamceno) this.nabidka.fn(); }
   konecSnimku() {
+    const k2 = this.kandidat2;
+    this.kandidat2 = null;
+    this.nabidka2 = input.zamceno ? null : k2;
+    const t2 = this.nabidka2 ? this.nabidka2.text : '';
+    if (t2 !== this.textAkce2) {
+      this.textAkce2 = t2;
+      this.akce2.hidden = !t2;
+      this.akce2.innerHTML = '';
+      if (t2) this.akce2.append(el('kbd', {}, this.nabidka2.klavesa.toUpperCase()), ' ' + t2);
+    }
     const k = this.kandidat;
     this.kandidat = null;
     this.nabidka = input.zamceno ? null : k;
@@ -62,8 +77,8 @@ export class Hud {
     this.nastav('hodiny', `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor((h % 1) * 60)).padStart(2, '0')}`);
     const u = G.mesto.ulice(G.hrac.x, G.hrac.z), c = G.mesto.ctvrt(G.hrac.x, G.hrac.z).replace('Brno-', '');
     this.nastav('misto', [u, c].filter(Boolean).join(' · '));
-    const n = G.nav.popis();
-    this.nastav('navi', n ? `${n.pokyn ? n.pokyn + ' · ' : ''}${n.delka > 950 ? (n.delka / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(n.delka / 10) * 10 + ' m'} · ${G.nav.cil.nazev}` : '');
+    const n = G.mhd?.rizene ? null : G.nav.popis();
+    if (!G.mhd?.rizene) this.nastav('navi', n ? `${n.pokyn ? n.pokyn + ' · ' : ''}${n.delka > 950 ? (n.delka / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(n.delka / 10) * 10 + ' m'} · ${G.nav.cil.nazev}` : '');
     const hr = G.hrac;
     let rychl = null;
     if (hr.rezim === 'auto') rychl = Math.round(Math.abs(hr.vozidlo.fyz.v) * 3.6);

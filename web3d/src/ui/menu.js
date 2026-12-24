@@ -20,6 +20,7 @@ const OVLADANI = [
   ['táhnutí myší', 'rozhlížení'], ['kolečko', 'přiblížení kamery'], ['V', 'pohled z očí / od volantu'],
   ['E', 'nastoupit, vystoupit, mluvit, použít'], ['M', 'velká mapa (klikni na místo a dej si navigaci)'],
   ['H', 'klakson, zvonek'], ['Q / R', 'výhybka vlevo / vpravo (šalina)'], ['O', 'dveře vozu MHD'],
+  ['T', 'převzít řízení šaliny, trolejbusu nebo autobusu (když stojí)'],
   ['J', 'zápisník s misemi'], ['Esc / Tab', 'nabídka'],
 ];
 

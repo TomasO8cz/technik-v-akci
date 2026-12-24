@@ -20,6 +20,7 @@ import { Hud, $ } from './ui/hud.js';
 import { Menu } from './ui/menu.js';
 import { Mise } from './game/mise.js';
 import { Lide } from './entities/lide.js';
+import { MHD } from './entities/mhd.js';
 
 const G = {
   save, input,
@@ -200,6 +201,7 @@ async function start() {
   G.menu = new Menu(G);
   G.mise = new Mise(G);
   G.lide = new Lide(G);
+  G.mhd = new MHD(G);
   initInput(platno, document.body);
   G.hud.akce.addEventListener('pointerdown', (e) => e.stopPropagation());
 
@@ -289,6 +291,7 @@ function krok(dt) {
   }
   if (stisk('m')) { if (G.mapa.otevrena) G.zavriMapu(); else G.otevriMapu(); }
   if (stisk('e') || stisk('f')) G.hud.proved();
+  if (stisk('t')) G.hud.proved2();
   if (stisk('j') && !G.zamceno) G.mise.denik();
 
   const h = G.hrac;
