@@ -203,6 +203,8 @@ async function start() {
   G.menu = new Menu(G);
   G.mise = new Mise(G);
   G.lide = new Lide(G);
+  popis.textContent = 'Připravuji lidi…';
+  await G.lide.nacti();
   G.mhd = new MHD(G);
   G.doprava = new Doprava(G);
   G.zastavkyVybaveni = new Zastavky(G);

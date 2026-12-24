@@ -18,14 +18,15 @@ const json = async (j) => JSON.parse(new TextDecoder().decode(await gunzip(await
 
 export async function nactiData(prubeh) {
   const kroky = [];
-  const krok = (nazev, p) => p.then((v) => { kroky.push(nazev); prubeh(kroky.length / 12, nazev); return v; });
-  const [city, tiles, tilesIdx, vozy, auta, postavy, mhd, obsah, zast, media, zvuky, sit] = await Promise.all([
+  const krok = (nazev, p) => p.then((v) => { kroky.push(nazev); prubeh(kroky.length / 13, nazev); return v; });
+  const [city, tiles, tilesIdx, vozy, auta, postavy, dav, mhd, obsah, zast, media, zvuky, sit] = await Promise.all([
     krok('město', surova('city').then(gunzip)),
     krok('dlaždice mapy', surova('tiles')),
     krok('rejstřík mapy', surova('tilesidx').then((u) => JSON.parse(new TextDecoder().decode(u)))),
     krok('vozy DPMB', surova('vozy').then(gunzip)),
     krok('auta', surova('auta').then(gunzip)),
     krok('postavy', surova('postavy').then(gunzip)),
+    krok('lidé ve městě', surova('dav').then(gunzip)),
     krok('jízdní řády', json('mhd')),
     krok('učivo', json('obsah')),
     krok('zastávky', json('zast')),
@@ -35,7 +36,7 @@ export async function nactiData(prubeh) {
   ]);
   return {
     city, tiles, tilesIdx,
-    vozy: hlavickaData(vozy, true), auta: hlavickaData(auta), postavy: hlavickaData(postavy),
+    vozy: hlavickaData(vozy, true), auta: hlavickaData(auta), postavy: hlavickaData(postavy), dav: hlavickaData(dav),
     mhd, obsah, zast, media: hlavickaData(media), zvuky: hlavickaData(zvuky), sit,
   };
 }

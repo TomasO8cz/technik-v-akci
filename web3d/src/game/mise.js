@@ -4,15 +4,30 @@ import { el, $ } from '../ui/hud.js';
 import { save, uloz } from '../core/save.js';
 import { input, stisk } from '../core/input.js';
 import { hrajKrok, zkouska, mTopologie, html } from './minihry.js';
+import { Postava } from '../entities/character.js';
 
 const TOPOLOGIE = ['Hvězda', 'Kruh', 'Sběrnice', 'Strom', 'Mesh'];
 const hash = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
+const VYPRAVECI = new Set(['ty', 'viktor', 'marta', 'sefova']);
+// kdo z učiva je žena (podle něj se vybírá postava klienta); ostatní jsou muži
+const ZENY = new Set('lektorka klara sona kapitan elektrarnik eliska metrolozka lenka nela vlasta mia bilkova stastna sklad knihovna inspektorka olga dana iva bara jitka hana iveta radka zdena mila tereza kamila jana zuzana alena'.split(' '));
+const SENIORKY = new Set(['babicka', 'ruza', 'sousedka']);
+const SENIORI = new Set(['dedek', 'jarda', 'benes', 'plechacek', 'profesor']);
+function typKlienta(p) {
+  if (/syn, 1[0-5] let/.test(p.role || '')) return 'kluk';
+  if (SENIORKY.has(p.klic)) return 'seniorka';
+  if (SENIORI.has(p.klic)) return 'senior';
+  return ZENY.has(p.klic) ? 'zena' : 'muz';
+}
+const maViktora = (m) => (m.rozhovor || []).some((r) => r.kdo === 'viktor');
 
 export class Mise {
   constructor(G) {
     this.G = G;
     this.kapitoly = G.data.obsah.kapitoly;
     this.klienti = new Map();
+    this.osoby = new Map();        // id mise -> postava klienta (vytvoří se jen jednou)
+    this.pribeh = {};              // Viktor a Marta
     this.dialogFronta = null;
     this.t = 0;
     this.vykricnik = this.textura('!', '#ff9f1c');
@@ -79,6 +94,7 @@ export class Mise {
       this.ukol();
     };
     if (!this.stav(k).uvod) {
+      this.privolejMartu(k.uvod);
       this.dialog(k, k.uvod || [], () => { this.stav(k).uvod = true; uloz(); pokracuj(); });
     } else if (nova) pokracuj();
     else this.ukol();
@@ -112,6 +128,9 @@ export class Mise {
     $('dialog-kdo').textContent = p.jmeno;
     $('dialog-kdo').style.color = p.barva;
     $('dialog-text').innerHTML = html('span', r.text).innerHTML;
+    const kdo = r.kdo === 'ty' ? save.skin : r.kdo === 'sefova' ? 'marta' : r.kdo, obr = this.G.postavy.portretURL(kdo), portret = $('dialog-portret');
+    portret.hidden = !obr;
+    if (obr) portret.src = obr;
     $('dialog-dal').textContent = d.i === d.repliky.length - 1 ? 'Hotovo ✓' : 'Dál ▶';
     this.G.audio.hlas(r.hlas, r.text);
     this.mluvi = r.kdo;
@@ -124,6 +143,8 @@ export class Mise {
     $('dialog').hidden = true;
     this.G.audio.ztichni();
     this.G.zamkni(false);
+    this.pribeh.marta?.zrus();
+    this.pribeh.martaTu = false;
     d.konec?.();
   }
 
@@ -148,6 +169,7 @@ export class Mise {
     try {
       if (k.id === '01-slatina' && m === k.mise[k.mise.length - 1]) await this.video('alarm');
       const klient = this.klienti.get(m.id);
+      this.aktivni = m.id;
       klient?.postava?.hraj('Talk');
       await new Promise((res) => this.dialog(k, m.rozhovor || [], res));
       const ctx = { kapitola: k, mise: m, pouzite: new Set(), pravidlaHotova: false };
@@ -197,6 +219,7 @@ export class Mise {
   }
 
   async konecKapitoly(k) {
+    this.privolejMartu(k.zaver);
     await new Promise((res) => this.dialog(k, k.zaver || [], res));
     await this.zkousej(k);
   }
@@ -265,24 +288,78 @@ export class Mise {
   }
 
   // ------------------------------------------------------------ klienti ve městě
-  async postavKlienta(k, m) {
-    const zaznam = { postava: null, sprite: null };
-    this.klienti.set(m.id, zaznam);
-    const skiny = ['ucitel', 'makerka', 'sitar', 'technicka', 'vanocni', 'technik'];
-    const skin = skiny[hash(m.klient) % skiny.length];
-    const p = await this.G.postavy.vytvor(skin, true);
-    if (this.klienti.get(m.id) !== zaznam) return;
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.vykricnik, depthTest: true }));
-    s.scale.set(0.38, 0.38, 1);
-    zaznam.postava = p; zaznam.sprite = s;
-    const q = this.misto(m);
-    zaznam.x = q.x; zaznam.z = q.z; zaznam.yaw = q.yaw;
-    const W = this.G.world;
+  postavKlienta(k, m) {
+    let p = this.osoby.get(m.id);
+    if (!p) {
+      const mluvci = (m.rozhovor || []).find((r) => !VYPRAVECI.has(r.kdo));
+      const o = mluvci && k.postavy.find((x) => x.klic === mluvci.kdo);
+      const typ = o ? typKlienta(o) : /Paní/.test(m.klient) ? 'zena' : 'muz';
+      p = new Postava(this.G.lide.osoba(typ, hash(o ? o.jmeno + o.role : m.klient)), this.G.postavy.klipy);
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.vykricnik, depthTest: true }));
+      s.scale.set(0.38, 0.38, 1);
+      s.position.set(0, 2.25, 0);
+      p.root.add(s);
+      p.vykricnik = s;
+      this.osoby.set(m.id, p);
+    } else { p.ted = null; p.hraj('Idle', 0); }
+    const q = this.misto(m), W = this.G.world;
     p.root.position.set(q.x, W.povrch(q.x, q.z, (W.teren(q.x, q.z) ?? 250) + 2.5), q.z);
     p.yaw = q.yaw;
-    s.position.set(0, 2.25, 0);
-    p.root.add(s);
     this.G.scene.add(p.root);
+    this.klienti.set(m.id, { postava: p, x: q.x, z: q.z, yaw: q.yaw, viktor: maViktora(m) });
+  }
+
+  // Viktor a Marta: načtou se při prvním použití
+  async postavaPribehu(id) {
+    const P = this.pribeh;
+    P[id + 'P'] ||= this.G.postavy.vytvor(id, true).then((p) => (P[id] = p));
+    return P[id + 'P'];
+  }
+  // volné místo ve vzdálenosti d od bodu, nejdřív ve směru a
+  volne(x, z, y, a, d) {
+    const W = this.G.world;
+    for (const o of [0, 0.7, -0.7, 1.5, -1.5, 2.4, -2.4, Math.PI]) {
+      const px = x + Math.cos(a + o) * d, pz = z + Math.sin(a + o) * d;
+      if (!W.kolize(px, pz, 0.3, y)) return { x: px, z: pz, y: W.povrch(px, pz, y + 1) };
+    }
+    return { x, z, y };
+  }
+  async privolejMartu(repliky) {
+    const h = this.G.hrac;
+    if (h.rezim !== 'pesky' || !(repliky || []).some((r) => r.kdo === 'marta')) return;
+    this.pribeh.martaTu = true;
+    const p = await this.postavaPribehu('marta');
+    if (!this.pribeh.martaTu) return;                 // rozhovor mezitím skončil
+    const q = this.volne(h.x, h.z, h.y, this.G.kamera.yaw + 0.45, 2);
+    p.root.position.set(q.x, q.y, q.z);
+    p.yaw = Math.atan2(h.z - q.z, h.x - q.x);
+    p.ted = null;
+    p.hraj('Idle', 0);
+    this.G.scene.add(p.root);
+  }
+  // Viktor stojí vedle klienta nejbližší mise, ve které mluví
+  viktor(dt) {
+    let z = null, d = 60;
+    const h = this.G.hrac;
+    for (const q of this.klienti.values()) {
+      const dq = Math.hypot(q.x - h.x, q.z - h.z);
+      if (q.viktor && dq < d) { z = q; d = dq; }
+    }
+    const v = this.pribeh.viktor;
+    if (!z) { v?.root.removeFromParent(); this.pribeh.u = null; return; }
+    if (!v) { this.postavaPribehu('viktor'); return; }
+    if (this.pribeh.u !== z) {
+      const q = this.volne(z.x, z.z, z.postava.root.position.y, z.yaw + Math.PI / 2, 0.95);
+      v.root.position.set(q.x, q.y, q.z);
+      this.pribeh.u = z;
+      v.ted = null;
+      v.hraj('Idle', 0);
+      this.G.scene.add(v.root);
+    }
+    const p = v.root.position;
+    v.yaw = d < 4 ? Math.atan2(h.z - p.z, h.x - p.x) : z.yaw;
+    v.hraj(this.mluvi === 'viktor' ? 'Talk' : 'Idle');
+    v.update(dt);
   }
 
   update(dt) {
@@ -297,29 +374,33 @@ export class Mise {
         if (q !== k && m !== this.dalsiMise(q)) continue;
         chci.set(m.id, [q, m]);
       }
-      for (const [id, z] of this.klienti) if (!chci.has(id) && !this.probiha) { z.postava?.zrus(); this.klienti.delete(id); }
+      for (const [id, z] of this.klienti) if (!chci.has(id) && !this.probiha) { z.postava.zrus(); this.klienti.delete(id); }
       for (const [id, [q, m]] of chci) if (!this.klienti.has(id) && G.world.teren(m.misto.x, m.misto.z) !== null) this.postavKlienta(q, m);
     }
     for (const [id, z] of this.klienti) {
-      const p = z.postava;
-      if (!p) continue;
+      const p = z.postava, sprite = p.vykricnik;
       const d = Math.hypot(z.x - h.x, z.z - h.z);
       p.root.visible = d < 150;
       if (!p.root.visible) continue;
       p.update(dt);
       const y = G.world.povrch(z.x, z.z, p.root.position.y + 1);
       p.root.position.y = y;
-      z.sprite.position.y = 2.2 + Math.sin(G.cas.t * 3) * 0.06;
-      z.sprite.visible = d > 3 && this.G.camera.position.distanceTo(p.root.position) > 4;
+      sprite.position.y = 2.2 + Math.sin(G.cas.t * 3) * 0.06;
+      sprite.visible = d > 3 && this.G.camera.position.distanceTo(p.root.position) > 4;
       if (!this.probiha) {
         if (d < 12 && d > 4) p.hraj('Wave');
         else if (d <= 4) { p.hraj('Idle'); p.yaw = Math.atan2(h.z - z.z, h.x - z.x); }
         else { p.hraj('Idle'); p.yaw = z.yaw; }
-      }
+      } else if (this.dialogFronta && id === this.aktivni) p.hraj(VYPRAVECI.has(this.mluvi) ? 'Idle' : 'Talk');
       if (h.rezim === 'pesky' && d < 3.5 && !this.probiha) {
         const [q, m] = this.najdi(id);
         G.hud.nabidni(d, `Promluvit: ${m.klient}`, () => this.hraj(q, m));
       }
+    }
+    this.viktor(dt);
+    if (this.pribeh.martaTu && this.pribeh.marta?.root.parent) {
+      this.pribeh.marta.hraj(this.mluvi === 'marta' ? 'Talk' : 'Idle');
+      this.pribeh.marta.update(dt);
     }
   }
   najdi(id) {

@@ -163,7 +163,7 @@ export class MHD {
       for (const m of c.s.stani) if (hash(s.j * 53 + n++) < obsazeni * 0.45) s.pas.push({ i, x: m[0], y: m[1], z: m[2], sedi: false, c: this.clovekPro(s.j * 89 + n), yaw: hash(n) * 6.28 });
     });
   }
-  clovekPro(k) { let i = k; return this.G.lide.nahodny(() => hash(i++ * 13 + 5)); }
+  clovekPro(k) { let i = k; return this.G.lide.nahodny(() => hash(i++ * 13 + 5), 've_voze'); }
 
   // ------------------------------------------------------------ snímek
   update(dt) {
@@ -245,14 +245,14 @@ export class MHD {
       // kdo stojí těsně u hráče, by zakryl výhled
       if (s === this.cestujici?.spoj && !c.sedi && Math.hypot(p.x - hr.x, p.z - hr.z) < 1.1) continue;
       const yaw = vz.clanky[c.i].yaw + (c.sedi ? 0 : c.yaw);
-      L.clovek(c.c, p.x, p.y, p.z, yaw, c.sedi ? 'sedi' : 'drzi', Math.hypot(p.x - cam.x, p.z - cam.z));
+      L.clovek(c.c, p.x, p.y, p.z, yaw, c.sedi ? c.c.sed : c.c.stoj, Math.hypot(p.x - cam.x, p.z - cam.z));
     }
     // řidič
     const r = vz.clanky[0].s.ridic;
     if (r && s !== this.ridim?.spoj) {
       vz.doSveta(0, r[0], r[1], r[2], p);
-      s.ridicC ||= this.clovekPro(s.j * 7 + 3);
-      L.clovek(s.ridicC, p.x, p.y, p.z, vz.clanky[0].yaw, 'sedi', Math.hypot(p.x - cam.x, p.z - cam.z));
+      s.ridicC ||= this.G.lide.nahodny(() => hash(s.j * 7 + 3), 've_voze', 'ridic');
+      L.clovek(s.ridicC, p.x, p.y, p.z, vz.clanky[0].yaw, s.linka.typ === 'tram' ? 'DriveTram' : 'DriveBus', Math.hypot(p.x - cam.x, p.z - cam.z));
     }
   }
 
@@ -462,7 +462,7 @@ export class MHD {
         G.audio.hlaseni([['zastavky', r.cil.nazev]]);
         // výměna cestujících
         s.pas = s.pas.filter(() => Math.random() > 0.2);
-        for (const c of s.vuz.clanky.entries()) for (const m of c[1].s.sedadla) if (Math.random() < 0.08) s.pas.push({ i: c[0], x: m[0], y: m[1], z: m[2], sedi: true, c: this.G.lide.nahodny() });
+        for (const c of s.vuz.clanky.entries()) for (const m of c[1].s.sedadla) if (Math.random() < 0.08) s.pas.push({ i: c[0], x: m[0], y: m[1], z: m[2], sedi: true, c: this.G.lide.nahodny(Math.random, 've_voze') });
       }
     } else if (!s.dvereOtevrene && r.obslouzena === r.k) {
       if (r.k + 1 < s.v[3].length) {

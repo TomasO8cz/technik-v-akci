@@ -48,6 +48,9 @@ td { padding: 6px 8px; border-bottom: 1px solid var(--linka); vertical-align: to
 #dialog { position: fixed; left: 0; right: 0; bottom: 14px; z-index: 28; display: flex; justify-content: center; }
 #dialog .panel { width: min(760px, 96vw); max-width: none; }
 #dialog p { margin: 6px 0 0; font-size: 17px; }
+#dialog .telo { display: flex; gap: 14px; align-items: flex-start; }
+#dialog-portret { width: 84px; height: 84px; flex: none; border-radius: 50%; background: rgba(255,255,255,0.1); }
+@media (max-height: 480px) { #dialog-portret { width: 52px; height: 52px; } #dialog p { font-size: 15px; } }
 .dialog-tl { display: flex; justify-content: flex-end; gap: 8px; padding: 0 18px 14px; }
 .otazka { font-size: 17px; font-weight: 600; margin-top: 0; }
 .moznosti { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
@@ -175,7 +178,7 @@ a { color: var(--modra); }
 
 <div id="dialog" hidden>
   <div class="panel">
-    <div class="telo"><b id="dialog-kdo"></b><p id="dialog-text"></p></div>
+    <div class="telo"><img id="dialog-portret" alt="" hidden><div><b id="dialog-kdo"></b><p id="dialog-text"></p></div></div>
     <div class="dialog-tl"><button id="dialog-preskoc">Přeskočit</button><button id="dialog-dal" class="hlavni">Dál ▶</button></div>
   </div>
 </div>

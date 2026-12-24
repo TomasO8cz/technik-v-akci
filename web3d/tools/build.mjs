@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const p = (...a) => path.join(root, ...a);
-const DATA = { city: 'city.bin', tiles: 'tiles.bin', tilesidx: 'tiles.json', vozy: 'vozy.bin', auta: 'auta.bin', postavy: 'postavy.bin', mhd: 'mhd.bin', obsah: 'obsah.bin', zast: 'zast.bin', media: 'media.bin', zvuky: 'zvuky.bin', sit: 'sit.bin' };
+const DATA = { city: 'city.bin', tiles: 'tiles.bin', tilesidx: 'tiles.json', vozy: 'vozy.bin', auta: 'auta.bin', postavy: 'postavy.bin', dav: 'dav.bin', mhd: 'mhd.bin', obsah: 'obsah.bin', zast: 'zast.bin', media: 'media.bin', zvuky: 'zvuky.bin', sit: 'sit.bin' };
 const min = !process.argv.includes('--debug');
 const spolecne = { bundle: true, format: 'iife', minify: min, write: false, target: 'es2022', legalComments: 'none', charset: 'utf8', logLevel: 'warning' };
 

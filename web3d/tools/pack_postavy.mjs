@@ -43,12 +43,17 @@ const katalog = JSON.parse(git('katalog.json'));
 const animace = JSON.parse(git('animace/animace.json'));
 const postavy = [];
 const dav = ['technik', 'technicka', 'ucitel', 'makerka', 'sitar', 'vanocni', 'elektrikar', 'revizni', 'solar', 'ridicka', 'energetik', 'volt', 'budoucnost', 'robot'];
-for (const s of katalog) {
+// postavy příběhu (Marta, Viktor): neprodávají se, ve hře stojí jen u misí a v rozhovorech
+const npc = JSON.parse(git('npc.json')).map((s) => ({ ...s, npc: true }));
+for (const s of [...katalog, ...npc]) {
   const jm = 'SK_' + path.basename(s.mesh, '.fbx').replace(/^SK_/, '');
   const glb = await zmensi(git(`gltf/${jm}.glb`), 14000, 512);
-  const nahled = await sharp(git(s.nahled)).resize(300, 400, { fit: 'inside' }).webp({ quality: 78 }).toBuffer();
-  const p = { id: s.id, nazev: s.nazev, popis: s.popis, cena: s.cena, vzacnost: s.vzacnost, glb: pridej(glb), nahled: pridej(nahled) };
-  if (dav.includes(s.id)) p.dav = pridej(await zmensi(git(`gltf/${jm}_dav.glb`), 4500, 256));
+  const obr = git(s.nahled);
+  const nahled = await sharp(obr).resize(300, 400, { fit: 'inside' }).webp({ quality: 78 }).toBuffer();
+  const portret = await sharp(obr).extract({ left: 268, top: 110, width: 200, height: 200 }).resize(128, 128).webp({ quality: 80 }).toBuffer();
+  const p = { id: s.id, nazev: s.nazev, popis: s.popis, cena: s.cena, vzacnost: s.vzacnost, glb: pridej(glb), nahled: pridej(nahled), portret: pridej(portret) };
+  if (s.npc) p.npc = true;
+  if (dav.includes(s.id) || s.npc) p.dav = pridej(await zmensi(git(`gltf/${jm}_dav.glb`), 4500, 256));
   postavy.push(p);
   console.log(s.id, (glb.length / 1024).toFixed(0), 'kB');
 }

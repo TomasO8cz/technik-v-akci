@@ -19,11 +19,15 @@ export class Postavy {
     const g = await nactiGLB(this.kus(this.h.anim));
     for (const c of g.animations) this.klipy.set(c.name.replace(/^.*\|/, ''), c);
   }
-  katalog() { return this.h.postavy; }
+  katalog() { return this.h.postavy.filter((p) => !p.npc); }
   info(id) { return this.h.postavy.find((p) => p.id === id); }
-  nahledURL(id) {
+  nahledURL(id, co = 'nahled') {
     const p = this.info(id);
-    return URL.createObjectURL(new Blob([this.kus(p.nahled)], { type: 'image/webp' }));
+    return URL.createObjectURL(new Blob([this.kus(p[co])], { type: 'image/webp' }));
+  }
+  portretURL(id) {
+    if (!this.info(id)?.portret) return null;
+    return (this.portrety ||= new Map()).get(id) || this.portrety.set(id, this.nahledURL(id, 'portret')).get(id);
   }
   sablona(id, dav) {
     const k = id + (dav ? ':dav' : '');
