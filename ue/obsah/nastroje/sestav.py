@@ -91,7 +91,7 @@ def rovnosti(text, kde):
     n = 0
     t = re.sub(r"</?b>", "", text)
     t = re.sub(r"(?<=\d)\.(?=\s|$)", " ;", t)
-    for veta in re.split(r"[;?!]|(?<!\d)\.\s|,\s|\s[–—-]\s(?=\D)|\btakže\b|\btedy\b|\bproto\b|\bje\b|\ba\b|\bza\b|\bzbývá\b|\bto\b", t):
+    for veta in re.split(r"[;?!]|(?<!\d)\.\s|,\s|(?<=\S):\s|\s[–—-]\s(?=\D)|\btakže\b|\btedy\b|\bproto\b|\bje\b|\ba\b|\bza\b|\bzbývá\b|\bto\b", t):
         if "=" not in veta and "≈" not in veta and "≐" not in veta:
             continue
         casti = re.split(r"\s*([=≈≐])\s*", veta)
@@ -150,7 +150,8 @@ def sedi(vyraz, text):
             return False, h
         c = nums[i]
         des = len(c.split(".")[1]) if "." in c else 0
-        if abs(float(c) - h) > max(0.51 * 10 ** (-des), 0.004 * abs(h)):
+        cele = des == 0 and abs(h - round(h)) < 1e-9 and abs(h) < 5000  # celá čísla (adresy, bity) musí sedět přesně
+        if abs(float(c) - h) > (1e-6 if cele else max(0.51 * 10 ** (-des), 0.004 * abs(h))):
             return False, h
     return True, None
 
@@ -190,7 +191,7 @@ def kapitola(cesta):
     pouzite = set()
     pocet_rovnic = 0
     k = {"id": kid, "poradi": z["poradi"], "mestska_cast": z["mestska_cast"], "nazev": z["nazev"], "tema": z["tema"],
-         "popis": z["popis"], "obtiznost": z.get("obtiznost", 1), "rvp": z["rvp"], "cile": z["cile"], "postavy": [], "uvod": [], "mise": [], "zaver": [], "otazky": [], "zdroje": z["zdroje"]}
+         "popis": z["popis"], "obtiznost": z.get("obtiznost", 1), "rvp": z["rvp"], "cile": z["cile"], "postavy": [], "uvod": [], "mise": [], "zaver": [], "otazky": [], "zdroje": [{"nazev": a, "url": b} for a, b in z["zdroje"]]}
     k["uvod"] = rozhovor(z["uvod"], postavy, f"{kid} úvod")
     k["zaver"] = rozhovor(z["zaver"], postavy, f"{kid} závěr")
     temata = list(z["otazky"].keys())

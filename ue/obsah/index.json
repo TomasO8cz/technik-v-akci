@@ -22,11 +22,11 @@
    "nazev": "Kabely na Terase",
    "tema": "Kabeláž a síťové prvky",
    "blok": "Počítačové sítě",
-   "popis": "Kroucená dvojlinka, optika, switch, router a PoE.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Na Černovické terase zhasínají kamery. Zjisti, z čeho je kabel, kdy patří do země optika a co dělá switch, když ho někdo zapojí sám do sebe.",
+   "soubor": "kapitoly/02-cernovice.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "03-medlanky",
@@ -35,11 +35,11 @@
    "nazev": "Adresy v technologickém parku",
    "tema": "IP adresace a podsítě",
    "blok": "Počítačové sítě",
-   "popis": "IPv4, maska, podsítě, brána, DHCP, DNS a NAT.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "V technologickém parku se dvě firmy hádají o jednu adresu. Nauč se číst IPv4, masku a bránu, rozdělit síť na podsítě a najít, proč nejdou stránky.",
+   "soubor": "kapitoly/03-medlanky.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "04-vinohrady",
