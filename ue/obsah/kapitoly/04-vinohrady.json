@@ -1,0 +1,942 @@
+{
+ "id": "04-vinohrady",
+ "poradi": 4,
+ "mestska_cast": "Brno-Vinohrady",
+ "nazev": "Zloděj hesel na sídlišti",
+ "tema": "Wi-Fi a bezpečnost sítí",
+ "popis": "Na sídlišti mizí hesla a internet se seká. Nauč se vybrat kanál, umístit přístupový bod, zapnout správné šifrování a poznat falešnou síť.",
+ "obtiznost": 2,
+ "rvp": [
+  "18-20-M/01 Informační technologie, okruh Počítačové sítě: Bezdrátové sítě, Prostředky zabezpečení sítě před zneužitím",
+  "18-20-M/01 Informační technologie, okruh Hardware: Ochrana dat proti zneužití a ztrátě",
+  "26-45-M/01 Telekomunikace, okruh Telekomunikační zařízení a sítě"
+ ],
+ "cile": [
+  "porovnat pásma 2,4 GHz, 5 GHz a 6 GHz podle dosahu a rychlosti",
+  "zvolit kanál a umístění přístupového bodu",
+  "rozlišit zastaralé a dnešní zabezpečení Wi-Fi",
+  "poznat falešnou síť a podvodnou stránku",
+  "zabezpečit domácí router a oddělit síť pro hosty"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "dvorak",
+   "jmeno": "Pan Dvořák",
+   "role": "předseda společenství vlastníků",
+   "barva": "#eab308"
+  },
+  {
+   "klic": "klara",
+   "jmeno": "Klára",
+   "role": "studentka průmyslovky",
+   "barva": "#14b8a6"
+  },
+  {
+   "klic": "kavarnik",
+   "jmeno": "Tonda",
+   "role": "majitel kavárny",
+   "barva": "#f472b6"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Vinohrady, sídliště nad Židenicemi. Lidem se seká internet a dvěma někdo ukradl heslo k e-mailu."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Klidně přiznám, že o hádání hesel něco vím. Teď je to ale poprvé, co to použiju na správné straně."
+  },
+  {
+   "kdo": "ty",
+   "text": "Hodí se to. Musíme přemýšlet jako útočník, abychom ho předběhli."
+  },
+  {
+   "kdo": "marta",
+   "text": "<b>Wi-Fi</b> je rádio. Kdo je v dosahu, ten ji slyší. O to víc záleží na <b>šifrování</b> a dobrém hesle."
+  }
+ ],
+ "mise": [
+  {
+   "id": "04-m1",
+   "nazev": "Dvacet sítí v jednom domě",
+   "klient": "Panelák na Bzenecké",
+   "misto": {
+    "popis": "panelový dům",
+    "typ": "byt",
+    "ulice": "Bzenecká",
+    "lat": 49.20698,
+    "lon": 16.66351
+   },
+   "problem": "Večer se internet přes Wi-Fi skoro zastaví, po kabelu jde v pořádku.",
+   "temata": [
+    "Rádio a kanály"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "dvorak",
+     "text": "Po kabelu to letí, přes Wi-Fi to stojí. Vždycky mezi sedmou a desátou večer."
+    },
+    {
+     "kdo": "ty",
+     "text": "Analyzátor ukazuje dvacet sítí v pásmu <b>2,4 GHz</b> a polovina vysílá na <b>stejném kanálu</b>. Všichni se střídají o jeden vzduch."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Tak jim přidáme výkon, ne?"
+    },
+    {
+     "kdo": "ty",
+     "text": "To by jen víc rušilo sousedy. Lepší je <b>jiný kanál</b>. V pásmu 2,4 GHz se nepřekrývají kanály <b>1, 6 a 11</b>."
+    },
+    {
+     "kdo": "klara",
+     "text": "A co pásmo 5 GHz? Doma ho mám taky."
+    },
+    {
+     "kdo": "ty",
+     "text": "Má <b>víc kanálů a vyšší rychlost</b>, ale <b>kratší dosah</b> a hůř prochází zdí. V paneláku je to skoro výhoda, soused tě tolik neruší."
+    },
+    {
+     "kdo": "dvorak",
+     "text": "Router mám schovaný ve skříňce za televizí. Nelíbil se manželce."
+    },
+    {
+     "kdo": "ty",
+     "text": "Kov, voda a železobeton signál tlumí. Přístupový bod patří <b>doprostřed bytu a výš</b>, volně do prostoru."
+    },
+    {
+     "kdo": "klara",
+     "text": "Mně telefon ukazuje minus 48. To je dobře, nebo špatně?"
+    },
+    {
+     "kdo": "ty",
+     "text": "To je síla signálu v <b>dBm</b>. Čím blíž nule, tím silnější. Minus 48 je výborné, <b>minus 80</b> už je slabé."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Přeladěno na kanál 11 a notebooky na 5 GHz. Teď to letí i vzduchem!"
+    }
+   ],
+   "poznamky": [
+    "Pásmo <b>2,4 GHz</b>: větší dosah, málo kanálů, hodně rušení.",
+    "Pásma <b>5 a 6 GHz</b>: vyšší rychlost, víc kanálů, kratší dosah.",
+    "V pásmu 2,4 GHz se nepřekrývají kanály <b>1, 6 a 11</b>.",
+    "Síla signálu se měří v <b>dBm</b>. Minus 50 je silnější než minus 80.",
+    "Přístupový bod patří doprostřed a výš, ne do skříňky.",
+    "Signál tlumí hlavně <b>kov, voda a železobeton</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Změřit okolní sítě",
+     "hlaska": "Dvacet sítí a jeden kanál.",
+     "tema": "Rádio a kanály"
+    },
+    {
+     "nazev": "Vybrat volnější kanál",
+     "hlaska": "Jedna, šest, nebo jedenáct?",
+     "tema": "Rádio a kanály"
+    },
+    {
+     "nazev": "Vytáhnout router ze skříňky",
+     "hlaska": "Rádio potřebuje vidět ven.",
+     "tema": "Rádio a kanály"
+    },
+    {
+     "nazev": "Přepojit notebooky na 5 GHz",
+     "hlaska": "Kratší dosah, větší rychlost.",
+     "tema": "Rádio a kanály"
+    }
+   ],
+   "odmena": 2800,
+   "dokonceno": "Pan Dvořák kouká večer na film a nic se neseká."
+  },
+  {
+   "id": "04-m2",
+   "nazev": "Heslo 12345678",
+   "klient": "Rodina na Velkopavlovické",
+   "misto": {
+    "popis": "rodinný byt",
+    "typ": "byt",
+    "ulice": "Velkopavlovická",
+    "lat": 49.20489,
+    "lon": 16.66157
+   },
+   "problem": "Na domácí síti visí tři neznámá zařízení a router nikdo nikdy neaktualizoval.",
+   "temata": [
+    "Šifrování a hesla"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "klara",
+     "text": "V seznamu zařízení je televize, kterou nemáme. A heslo je 12345678, táta říkal, že si ho aspoň pamatuje."
+    },
+    {
+     "kdo": "viktor",
+     "text": "To heslo uhodnu dřív, než dopiju čaj. A nejsem žádný génius."
+    },
+    {
+     "kdo": "ty",
+     "text": "Změníme ho na <b>dlouhé</b>, klidně větu ze čtyř slov. <b>Délka</b> pomáhá víc než jeden vykřičník."
+    },
+    {
+     "kdo": "klara",
+     "text": "V nastavení je WEP, WPA2 a WPA3. Co vybrat?"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>WPA3</b>, a kde ho starý přístroj neumí, aspoň <b>WPA2 s AES</b>. <b>WEP</b> je prolomený, ten nepoužívej nikdy."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A co když síť prostě skryju, aby nebyla vidět?"
+    },
+    {
+     "kdo": "ty",
+     "text": "To není ochrana. Síť vysílá dál a běžný nástroj ji najde. Pomáhá jen <b>šifrování a heslo</b>."
+    },
+    {
+     "kdo": "klara",
+     "text": "Router má pořád heslo admin, jak přišel z krabice."
+    },
+    {
+     "kdo": "ty",
+     "text": "Tak to je druhá věc: <b>změnit heslo správce</b> a nainstalovat <b>nový firmware</b>. Aktualizace zavírá díry, o kterých útočníci už vědí."
+    },
+    {
+     "kdo": "ty",
+     "text": "A návštěvám dáme <b>síť pro hosty</b>. Dostanou internet, ale k vašim počítačům a tiskárně se nedostanou."
+    }
+   ],
+   "poznamky": [
+    "<b>WEP</b> je prolomený. Používej <b>WPA3</b>, případně <b>WPA2 s AES</b>.",
+    "Dobré heslo je hlavně <b>dlouhé</b> a na každém místě <b>jiné</b>.",
+    "Změň i heslo <b>správce routeru</b>, nejen heslo k Wi-Fi.",
+    "<b>Firmware</b> routeru aktualizuj, vypni správu z internetu.",
+    "<b>Síť pro hosty</b> odděluje cizí zařízení od domácích.",
+    "Skrytí názvu sítě není zabezpečení."
+   ],
+   "kroky": [
+    {
+     "nazev": "Najít cizí zařízení v síti",
+     "hlaska": "Tahle televize není naše.",
+     "tema": "Šifrování a hesla"
+    },
+    {
+     "nazev": "Zapnout WPA3 nebo WPA2 s AES",
+     "hlaska": "WEP patří do muzea.",
+     "tema": "Šifrování a hesla"
+    },
+    {
+     "nazev": "Změnit heslo správce a firmware",
+     "hlaska": "Admin admin už nikdy.",
+     "tema": "Šifrování a hesla"
+    },
+    {
+     "nazev": "Vytvořit síť pro hosty",
+     "hlaska": "Návštěva vítaná, k tiskárně ne.",
+     "tema": "Šifrování a hesla"
+    }
+   ],
+   "odmena": 2800,
+   "dokonceno": "Cizí televize je pryč a heslo má pětadvacet znaků."
+  },
+  {
+   "id": "04-m3",
+   "nazev": "Dvě stejné kavárny",
+   "klient": "Kavárna U Hroznu",
+   "misto": {
+    "popis": "kavárna na náměstí",
+    "typ": "kavárna",
+    "ulice": "Pálavské náměstí",
+    "lat": 49.20604,
+    "lon": 16.65711
+   },
+   "problem": "V kavárně vysílají dvě sítě se stejným názvem a jedna z nich chce heslo k e-mailu.",
+   "temata": [
+    "Útoky a obrana"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "kavarnik",
+     "text": "Lidi se připojí a vyskočí stránka, ať zadají heslo k e-mailu. Já nic takového nemám!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Někdo postavil <b>falešný přístupový bod</b> se stejným názvem. Telefon se klidně připojí k tomu silnějšímu."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A stránka vypadá jako přihlášení. Lidi napíšou heslo a útočník ho má. To je <b>phishing</b>."
+    },
+    {
+     "kdo": "klara",
+     "text": "Já jsem tam málem taky napsala heslo. Podle čeho jsem to měla poznat?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Kavárna nikdy nepotřebuje tvoje heslo k e-mailu. Kontroluj <b>adresu stránky</b>. Zámek <b>HTTPS</b> říká, že je spojení šifrované, ne že je stránka poctivá."
+    },
+    {
+     "kdo": "kavarnik",
+     "text": "A co mám dělat já?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Vyvěsit správný název a <b>heslo k síti</b>, oddělit hosty od pokladny a pravidelně kontrolovat, co tu vysílá."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Mám to! Za květináčem u okna je zapojený malý router. Nálepka: žlutý blesk v kolečku."
+    },
+    {
+     "kdo": "ty",
+     "text": "Zase SidiVolt. Prodávají je už <b>předem nastavené</b>. Někdo jiný pak jen sbírá hesla."
+    },
+    {
+     "kdo": "klara",
+     "text": "Heslo jsem si pro jistotu změnila a zapnula jsem <b>dvoufázové ověření</b>."
+    },
+    {
+     "kdo": "ty",
+     "text": "Přesně tak se to dělá. Ani ukradené heslo pak samo nestačí."
+    }
+   ],
+   "poznamky": [
+    "<b>Falešný přístupový bod</b> má stejný název jako pravá síť.",
+    "<b>Phishing</b> láká heslo na podvodné stránce nebo v e-mailu.",
+    "<b>HTTPS</b> šifruje cestu, ale poctivost stránky nezaručuje. Čti adresu.",
+    "<b>VPN</b> vytvoří šifrovaný tunel i přes cizí síť.",
+    "<b>Dvoufázové ověření</b> chrání, i když heslo unikne.",
+    "Unikne-li heslo: změnit ho, a to všude, kde bylo stejné."
+   ],
+   "kroky": [
+    {
+     "nazev": "Porovnat dvě sítě stejného jména",
+     "hlaska": "Která je pravá?",
+     "tema": "Útoky a obrana"
+    },
+    {
+     "nazev": "Najít falešný přístupový bod",
+     "hlaska": "Za květináčem bych nehledal.",
+     "tema": "Útoky a obrana"
+    },
+    {
+     "nazev": "Varovat hosty a změnit hesla",
+     "hlaska": "Raději hned než zítra.",
+     "tema": "Útoky a obrana"
+    },
+    {
+     "nazev": "Oddělit síť hostů od pokladny",
+     "hlaska": "Kafe ano, účetnictví ne.",
+     "tema": "Útoky a obrana"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Falešný router je v pytlíku na důkazy. Tonda má pravou síť s heslem."
+  },
+  {
+   "id": "04-m4",
+   "nazev": "Bezpečná knihovna",
+   "klient": "Sídlištní knihovna",
+   "misto": {
+    "popis": "knihovna",
+    "typ": "knihovna",
+    "ulice": "Velkopavlovická",
+    "lat": 49.20489,
+    "lon": 16.66157
+   },
+   "problem": "Nová knihovna chce Wi-Fi pro čtenáře, pro personál i pro čtečky knih.",
+   "temata": [
+    "Rádio a kanály",
+    "Šifrování a hesla",
+    "Útoky a obrana"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "dvorak",
+     "text": "Domluvil jsem vám knihovnu. Tři přístupové body, padesát čtenářů a žádné trápení, prosím."
+    },
+    {
+     "kdo": "ty",
+     "text": "Každý přístupový bod dostane <b>jiný kanál</b>, aby se nerušily. Pokrytí se mírně překrývá, takže při chůzi se telefon přepojí."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Udělám tři sítě: personál, čtečky a hosté. Každá ve své <b>VLAN</b>?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Správně. Rozdělíme je i ve switchi, takže host nevidí na výpůjční systém."
+    },
+    {
+     "kdo": "klara",
+     "text": "A čtenáři? Mají mít heslo na nástěnce?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Ano, a izolaci klientů, aby neviděli navzájem svoje počítače. Kdo řeší něco citlivého, zapne si <b>VPN</b>."
+    },
+    {
+     "kdo": "dvorak",
+     "text": "A zaměstnanci?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Každý bude mít <b>vlastní účet</b>. Když někdo odejde, zrušíme jeho účet a nemusíme měnit heslo všem."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Zálohu nastavení ukládám. Tentokrát opravdu."
+    }
+   ],
+   "poznamky": [
+    "Sousední přístupové body mají <b>různé kanály</b>.",
+    "<b>VLAN</b> rozdělí jednu fyzickou síť na několik oddělených.",
+    "Stopa: router <b>SidiVolt</b> s předem nastaveným falešným hotspotem."
+   ],
+   "kroky": [
+    {
+     "nazev": "Rozmístit přístupové body",
+     "hlaska": "Ať signál dosáhne i do čítárny.",
+     "tema": "Rádio a kanály"
+    },
+    {
+     "nazev": "Nastavit kanály",
+     "hlaska": "Tři body, tři kanály.",
+     "tema": "Rádio a kanály"
+    },
+    {
+     "nazev": "Zapnout šifrování",
+     "hlaska": "Personál, čtečky, hosté.",
+     "tema": "Šifrování a hesla"
+    },
+    {
+     "nazev": "Nastavit účty personálu",
+     "hlaska": "Každý má svůj klíč.",
+     "tema": "Šifrování a hesla"
+    },
+    {
+     "nazev": "Oddělit hosty",
+     "hlaska": "K výpůjčkám se nedostanou.",
+     "tema": "Útoky a obrana"
+    },
+    {
+     "nazev": "Vyzkoušet útok naslepo",
+     "hlaska": "Viktor zkouší, jestli to drží.",
+     "tema": "Útoky a obrana"
+    }
+   ],
+   "odmena": 6000,
+   "dokonceno": "Knihovna má tři sítě a žádnou díru. Viktor to zkoušel dvě hodiny."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "marta",
+   "text": "Dva ukradené účty máme zpátky a policie dostala ten falešný router."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Kdyby mě někdo takhle nachytal dřív, možná bych tehdy nehádal cizí hesla."
+  },
+  {
+   "kdo": "ty",
+   "text": "Teď aspoň víš, jak to vypadá z druhé strany."
+  },
+  {
+   "kdo": "marta",
+   "text": "Zítra Bosonohy. Nejdřív bezpečnost práce, teprve potom vás pustím k elektřině."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "04-a01",
+   "tema": "Rádio a kanály",
+   "text": "Které kanály se v pásmu 2,4 GHz při šířce 20 MHz navzájem nepřekrývají?",
+   "moznosti": [
+    "1, 6 a 11",
+    "1, 2 a 3",
+    "5, 6 a 7",
+    "1, 4 a 8"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kanál je široký asi 20 MHz, ale jejich středy jsou od sebe jen 5 MHz. Proto se bez překryvu vejdou jen tři, nejčastěji 1, 6 a 11.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-a02",
+   "tema": "Rádio a kanály",
+   "text": "Čím se pásmo 5 GHz liší od pásma 2,4 GHz?",
+   "moznosti": [
+    "Má více kanálů a vyšší rychlost, ale kratší dosah",
+    "Má menší rychlost, ale mnohem delší dosah",
+    "Projde snáz zdí i podlahou",
+    "Funguje jen pro mobilní telefony"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vyšší kmitočet se hůř dostává přes překážky, zato v pásmu 5 GHz je víc místa a méně rušení.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-a03",
+   "tema": "Rádio a kanály",
+   "text": "Dva telefony ukazují sílu signálu −50 dBm a −80 dBm. Který má lepší signál?",
+   "moznosti": [
+    "Ten s −50 dBm",
+    "Ten s −80 dBm",
+    "Oba stejný",
+    "Podle dBm to nejde poznat"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Stupnice dBm je logaritmická a u Wi-Fi vychází záporná. Čím blíž nule, tím silnější signál.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "04-a04",
+   "tema": "Rádio a kanály",
+   "text": "Kam nejlépe umístit přístupový bod v bytě?",
+   "moznosti": [
+    "Doprostřed bytu a výš, volně do prostoru",
+    "Do kovové skříňky u podlahy",
+    "Za ledničku, aby nepřekážel",
+    "Do rohu vedle akvária"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kov, voda a železobeton signál tlumí. Volné místo uprostřed pokryje byt rovnoměrně.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-a05",
+   "tema": "Rádio a kanály",
+   "text": "Co se stane, když vedle sebe vysílá deset sítí na stejném kanálu?",
+   "moznosti": [
+    "Všechny se dělí o čas vysílání a zpomalí se",
+    "Sečte se jejich rychlost",
+    "Signál zesílí a dosah se prodlouží",
+    "Každá dostane vlastní kabel"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Na jednom kanálu může v daném okamžiku vysílat jen jedno zařízení. Ostatní čekají, takže rychlost klesá.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-a06",
+   "tema": "Rádio a kanály",
+   "text": "Přístroj vysílá Wi-Fi signál o kmitočtu 5 GHz. Jaká je přibližně jeho vlnová délka?",
+   "moznosti": [
+    "6 cm",
+    "15 m",
+    "0,6 mm",
+    "60 cm"
+   ],
+   "spravna": 0,
+   "vysvetleni": "λ = c / f. Rychlost světla je 300 000 000 m/s a kmitočet 5 000 000 000 Hz, takže λ = 0,06 m, tedy 6 cm.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vypocet": "3e8/5e9*100"
+  },
+  {
+   "id": "04-a07",
+   "tema": "Rádio a kanály",
+   "text": "Proč může mikrovlnná trouba rušit Wi-Fi?",
+   "moznosti": [
+    "Pracuje také v okolí 2,4 GHz",
+    "Odebírá proud routeru",
+    "Ohřívá vzduch kolem antény",
+    "Má stejný název sítě"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Trouba ohřívá jídlo na kmitočtu asi 2,45 GHz. Malá část energie uniká a ruší Wi-Fi ve stejném pásmu. Pásmu 5 GHz nevadí.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "04-a08",
+   "tema": "Rádio a kanály",
+   "text": "Proč při velkém počtu sítí nepomůže přidat routeru výkon?",
+   "moznosti": [
+    "Víc by rušil sousedy a oni jeho",
+    "Router by vysílal jinou barvou",
+    "Zkrátil by se kabel k modemu",
+    "Zvýšilo by se napětí v zásuvce"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Problém není ve slabém signálu, ale v obsazeném kanálu. Pomůže jiný kanál nebo pásmo. Výkon navíc omezují předpisy.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "04-a09",
+   "tema": "Rádio a kanály",
+   "text": "Jak se jmenuje název Wi-Fi sítě, který vidíš v seznamu?",
+   "moznosti": [
+    "SSID",
+    "MAC",
+    "DNS",
+    "NAT"
+   ],
+   "spravna": 0,
+   "vysvetleni": "SSID je název sítě. MAC je adresa síťové karty, DNS překládá jména na adresy a NAT sdílí jednu veřejnou adresu.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-a10",
+   "tema": "Rádio a kanály",
+   "text": "Co zajistí víc přístupových bodů se stejným názvem, ale různými kanály?",
+   "moznosti": [
+    "Větší pokrytí a přepojování při chůzi",
+    "Dvojnásobnou rychlost internetové přípojky",
+    "Vyšší bezpečnost bez hesla",
+    "Menší spotřebu telefonů"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zařízení se při pohybu přepojí na silnější přístupový bod. Kanály mají různé, aby se body navzájem nerušily.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "04-b01",
+   "tema": "Šifrování a hesla",
+   "text": "Které zabezpečení Wi-Fi se dnes už nesmí používat, protože je prolomené?",
+   "moznosti": [
+    "WEP",
+    "WPA2 s AES",
+    "WPA3",
+    "WPA3-Enterprise"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Klíč WEP jde zjistit během několika minut běžným nástrojem. Dnes patří na síť WPA3, případně WPA2 s AES.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-b02",
+   "tema": "Šifrování a hesla",
+   "text": "Které heslo je pro útočníka nejtěžší?",
+   "moznosti": [
+    "modry-tramvaj-kouzli-42-okurka",
+    "Heslo123",
+    "12345678",
+    "Brno!"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Rozhoduje hlavně délka a nepředvídatelnost. Krátká a běžná hesla má útočník ve slovníku.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-b03",
+   "tema": "Šifrování a hesla",
+   "text": "Proč má mít každý účet jiné heslo?",
+   "moznosti": [
+    "Únik z jedné služby pak neohrozí ostatní",
+    "Prohlížeč si pamatuje jen různá hesla",
+    "Stejná hesla zpomalují internet",
+    "Jinak heslo přestane za měsíc platit"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Uniklá hesla útočníci automaticky zkoušejí jinde. S pamatováním pomůže správce hesel.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-b04",
+   "tema": "Šifrování a hesla",
+   "text": "Nový router přišel s heslem správce „admin“. Co s ním?",
+   "moznosti": [
+    "Hned ho změnit na vlastní silné heslo",
+    "Nechat ho, jinak přestane platit záruka",
+    "Změnit ho jen při poruše",
+    "Napsat ho na nálepku u dveří"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Výchozí hesla jsou veřejně známá. Kdo se do routeru přihlásí, může přesměrovat celou síť.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-b05",
+   "tema": "Šifrování a hesla",
+   "text": "Proč se aktualizuje firmware routeru?",
+   "moznosti": [
+    "Opravuje bezpečnostní díry a chyby",
+    "Zvyšuje napájecí napětí",
+    "Mění fyzickou adresu všech počítačů",
+    "Prodlužuje dosah antény dvakrát"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Výrobce v aktualizacích zavírá díry, které útočníci znají. Router bez podpory výrobce je lepší vyměnit.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-b06",
+   "tema": "Šifrování a hesla",
+   "text": "Znaky v hesle vybíráš náhodně z 26 malých písmen. Kolikrát víc možností bude s jedním dalším znakem?",
+   "moznosti": [
+    "26krát",
+    "2krát",
+    "10krát",
+    "52krát"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Každá pozice násobí počet kombinací počtem možných znaků, tedy 26. Proto tolik záleží na délce hesla.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vypocet": "26**9/26**8"
+  },
+  {
+   "id": "04-b07",
+   "tema": "Šifrování a hesla",
+   "text": "K čemu slouží síť pro hosty?",
+   "moznosti": [
+    "Host má internet, ale nevidí domácí zařízení",
+    "Host získá rychlejší internet než domácí",
+    "Host může měnit nastavení routeru",
+    "Host se připojí bez elektřiny"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Cizí nebo zavirovaný telefon zůstane oddělený od tvých počítačů, tiskárny a úložiště.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-b08",
+   "tema": "Šifrování a hesla",
+   "text": "Stačí skrýt název sítě, aby byla v bezpečí?",
+   "moznosti": [
+    "Ne, skrytou síť běžný nástroj najde",
+    "Ano, neviditelnou síť nikdo nenajde",
+    "Ano, pokud je heslo krátké",
+    "Ne, skrytá síť se nedá použít"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Síť vysílá dál, jen neposílá název. Ochranou je šifrování a dobré heslo, ne skrývání.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "04-b09",
+   "tema": "Šifrování a hesla",
+   "text": "Jakou výhodu má ve firmě vlastní účet pro každého místo společného hesla?",
+   "moznosti": [
+    "Při odchodu člověka stačí zrušit jeho účet",
+    "Wi-Fi pak nepotřebuje šifrování",
+    "Zaměstnanci se mohou připojit jen kabelem",
+    "Signál dosáhne o patro dál"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Společné heslo by se muselo měnit všem. Účty navíc ukazují, kdo se kdy připojil. Říká se tomu režim Enterprise.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "04-b10",
+   "tema": "Šifrování a hesla",
+   "text": "Kde je nejrozumnější uchovávat mnoho různých hesel?",
+   "moznosti": [
+    "Ve správci hesel chráněném silným heslem",
+    "Na lístku pod klávesnicí",
+    "V nezamčené poznámce v telefonu",
+    "V e-mailu na vlastní adresu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Správce hesel je ukládá zašifrovaně a umí vytvořit náhodná hesla. Pamatuješ si jen jedno, zato silné.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-c01",
+   "tema": "Útoky a obrana",
+   "text": "Co je phishing?",
+   "moznosti": [
+    "Podvod, který z tebe vyláká heslo nebo platbu",
+    "Program na měření síly signálu",
+    "Zařízení na zesílení Wi-Fi",
+    "Způsob zálohování dat"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Útočník se vydává za banku, školu nebo kavárnu a čeká, že údaje zadáš sám. Vždy ověř adresu stránky a odesílatele.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-c02",
+   "tema": "Útoky a obrana",
+   "text": "Stránka má v adrese HTTPS. Co to znamená?",
+   "moznosti": [
+    "Spojení je šifrované, ale podvod to nevylučuje",
+    "Stránku ověřila policie",
+    "Stránka nemůže obsahovat viry",
+    "Heslo tam lze psát bez obav"
+   ],
+   "spravna": 0,
+   "vysvetleni": "HTTPS chrání data po cestě. I podvodná stránka ho může mít, proto kontroluj celou adresu webu.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "04-c03",
+   "tema": "Útoky a obrana",
+   "text": "V kavárně jsou dvě sítě stejného názvu, jedna bez hesla. Co uděláš?",
+   "moznosti": [
+    "Zeptám se obsluhy na správnou síť a heslo",
+    "Připojím se k té silnější",
+    "Připojím se k té bez hesla, je to rychlejší",
+    "Zadám heslo k e-mailu, aby mě pustila"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Síť se stejným názvem může být past. Pravou pozná obsluha. Heslo k e-mailu kavárna nikdy nepotřebuje.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-c04",
+   "tema": "Útoky a obrana",
+   "text": "Co dělá VPN?",
+   "moznosti": [
+    "Vytvoří šifrovaný tunel přes cizí síť",
+    "Zesílí signál Wi-Fi o deset decibelů",
+    "Zálohuje fotografie na disk",
+    "Opraví poškozený kabel"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Provozovatel cizí sítě pak vidí jen šifrovaná data. VPN ale neochrání před tím, že heslo vyplníš na podvodné stránce.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-c05",
+   "tema": "Útoky a obrana",
+   "text": "K čemu je dvoufázové ověření?",
+   "moznosti": [
+    "Samotné ukradené heslo k přihlášení nestačí",
+    "Heslo se nemusí nikdy zadávat",
+    "Heslo může být krátké a jednoduché",
+    "Přihlášení proběhne dvakrát rychleji"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kromě hesla potvrzuješ přihlášení něčím, co máš u sebe, třeba aplikací v telefonu nebo bezpečnostním klíčem.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-c06",
+   "tema": "Útoky a obrana",
+   "text": "Právě teď odešlo tvoje heslo na podvodnou stránku. Co uděláš jako první?",
+   "moznosti": [
+    "Změním heslo tam i všude, kde bylo stejné",
+    "Počkám, jestli si toho někdo všimne",
+    "Vypnu na hodinu telefon",
+    "Smažu ikonu prohlížeče"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Čím dřív heslo změníš, tím méně útočník stihne. Potom zapni dvoufázové ověření a oznam to správci sítě nebo bance.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-c07",
+   "tema": "Útoky a obrana",
+   "text": "Co je ransomware?",
+   "moznosti": [
+    "Program, který zašifruje data a chce výkupné",
+    "Nástroj na zrychlení počítače",
+    "Doplněk na blokování reklam",
+    "Druh záložního disku"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nejlepší obrana jsou zálohy odpojené od počítače, aktualizace a opatrnost u příloh.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-c08",
+   "tema": "Útoky a obrana",
+   "text": "Která záloha obstojí i při napadení počítače?",
+   "moznosti": [
+    "Kopie na odpojeném disku uloženém jinde",
+    "Kopie ve stejné složce",
+    "Kopie na druhém oddílu téhož disku",
+    "Kopie na stále připojeném disku"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Škodlivý program zašifruje i všechno, co je zrovna připojené. Proto má být aspoň jedna kopie odpojená.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "04-c09",
+   "tema": "Útoky a obrana",
+   "text": "Co dělá firewall v routeru?",
+   "moznosti": [
+    "Propouští jen povolenou komunikaci",
+    "Chladí procesor routeru",
+    "Hlídá požár v rozvaděči",
+    "Zvyšuje rychlost stahování"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Firewall porovnává provoz s pravidly a nevyžádané spojení zvenčí zahodí. Přestože se tak jmenuje, s ohněm nemá nic společného.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "04-c10",
+   "tema": "Útoky a obrana",
+   "text": "Chceš vyzkoušet, jak snadno se dá prolomit Wi-Fi. Kde to smíš?",
+   "moznosti": [
+    "Jen na vlastní síti nebo se souhlasem majitele",
+    "Na síti souseda, když nespí",
+    "Na jakékoli síti bez hesla",
+    "Ve škole kdykoli o přestávce"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Neoprávněný přístup do cizího systému je trestný čin. Bezpečnostní testy se dělají s písemným souhlasem majitele.",
+   "obtiznost": 2,
+   "cas": 60
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "Wi-Fi Alliance: Security (WPA3)",
+   "url": "https://www.wi-fi.org/discover-wi-fi/security"
+  },
+  {
+   "nazev": "TP-Link: kanály, šířka kanálu a DFS",
+   "url": "https://www.tp-link.com/cz/support/faq/4309/"
+  },
+  {
+   "nazev": "ASUS: Co je to WPA3",
+   "url": "https://www.asus.com/cz/support/faq/1042478/"
+  },
+  {
+   "nazev": "Zákon č. 40/2009 Sb., trestní zákoník, § 230",
+   "url": "https://www.zakonyprolidi.cz/cs/2009-40"
+  }
+ ]
+}
