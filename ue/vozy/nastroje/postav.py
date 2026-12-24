@@ -2,15 +2,9 @@
 import sys, os, json, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import tramvaje
-try:
-    import silnicni
-except ImportError:
-    silnicni = None
+import tramvaje, tatry, silnicni
 OUT = os.path.dirname(HERE)
-VOZY = dict(getattr(tramvaje, "VOZY", {"45t": tramvaje.t45}))
-if silnicni:
-    VOZY.update(silnicni.VOZY)
+VOZY = {**tramvaje.VOZY, **tatry.VOZY, **silnicni.VOZY}
 
 
 def main():

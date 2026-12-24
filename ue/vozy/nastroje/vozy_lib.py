@@ -696,6 +696,12 @@ def pantograph(M, x, d, zr, top, mat="zluta", half=0.8, base=True, L1=None):
         M.tube([(k[0], y * .35, k[1]), (t[0], y, t[1])], [.032, .02], mat, 8)
     M.tube([(k[0], -.14, k[1]), (k[0], .14, k[1])], .04, mat, 8)
     M.tube([(t[0], -.36, t[1]), (t[0], .36, t[1])], .02, mat, 6)
+    lista(M, t, mat, half)
+    return t
+
+
+def lista(M, t, mat, half=.8):
+    """Smykadla pantografu; t = (x, z) kloubu lišty."""
     for dx in (-.17, .17):
         X = t[0] + dx
         M.box(X - .025, X + .025, -half + .18, half - .18, t[1] + .03, t[1] + .075, "podvozek", .006)
@@ -703,7 +709,27 @@ def pantograph(M, x, d, zr, top, mat="zluta", half=0.8, base=True, L1=None):
             M.tube([(X, s * (half - .2), t[1] + .055), (X, s * (half - .08), t[1] + .03), (X, s * half, t[1] - .07)], .014, mat, 6)
         for y in (-.28, .28):
             M.tube([(t[0], y, t[1]), (X, y, t[1] + .04)], .013, mat, 5)
-    return t
+
+
+def pantograf_plny(M, x, zr, top, a=1.75, mat="zluta"):
+    """Dvouramenný (kosočtvercový) pantograf; a = vyložení kolen."""
+    zb = zr + .24
+    t = (x, top - .08)
+    zk = zb + (t[1] - zb) * .5
+    for y in (-.45, .45):
+        M.box(x - .65, x + .65, y - .04, y + .04, zr + .13, zr + .22, mat, .01)
+        for xx in (x - .55, x + .55):
+            M.box(xx - .05, xx + .05, y - .05, y + .05, zr, zr + .13, "podvozek", .01)
+    for d in (1, -1):
+        M.box(x + d * .5 - .05, x + d * .5 + .05, -.48, .48, zr + .15, zr + .24, mat, .01)
+        K = (x + d * a, zk)
+        M.tube([(K[0], -.5, K[1]), (K[0], .5, K[1])], .028, mat, 7)
+        for y in (-.42, .42):
+            M.tube([(x + d * .55, y, zb), (K[0], y * 1.1, K[1])], [.04, .03], mat, 7)
+            M.tube([(K[0], y * 1.1, K[1]), (t[0] + d * .05, y * .85, t[1])], [.024, .018], mat, 6)
+        M.tube([(x + d * (.55 + (a - .55) * .45), -.44, zb + (zk - zb) * .45), (K[0] - d * .1, .45, K[1] - (zk - zb) * .1)], .012, mat, 5)
+    M.tube([(x - .4, .15, zb), (x + .4, .15, zb)], .05, "podvozek", 8)
+    lista(M, t, mat)
 
 
 def trolley_poles(M, xb, zb, zt, L=6.1, gap=0.30, mat1="seda", tipx=None):

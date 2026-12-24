@@ -140,3 +140,42 @@ def spoj(*Ms):
         K.v += M.v; K.n += M.n; K.m += M.m
         K.f += [(a + o, b + o, c + o) for a, b, c in M.f]
     return K
+
+
+def svetlo(S, y, z, r, which="f", mat="svetla_predni", d=.012):
+    """Kulatý světlomet: rámeček, parabola, jádro."""
+    S.end(ell(y, z, r + .014, n=16), "podvozek", d, which)
+    S.end(ell(y, z, r, n=16), "kov", d + .003, which)
+    S.end(ell(y, z, r * .62, n=14), mat, d + .006, which)
+
+
+def lem(S, z0, z1, d, mat, h0=0.0, h1=None):
+    """Vystouplý pruh po obvodu (nárazník, okapnice); h = vzdálenost po obvodu od osy nosu."""
+    a, b = S._v_side(z0), S._v_side(z1)
+    for k in (1, -1):
+        S.layers.append((k, box(h0 - .01, a, S.U + .01 if h1 is None else h1, b), mat, d))
+
+
+def jama(M, S, x, h, w, z0, z1, h2=None, skos=.12):
+    """Otevřený výřez pro nezakrytý podvozek: díra v boku, strop a čela."""
+    h2 = h if h2 is None else h2
+    S.side(poly((x - h, z0 - .3), (x + h2, z0 - .3), (x + h2, z1 - skos), (x + h2 - skos, z1), (x - h + skos, z1), (x - h, z1 - skos)), HOLE)
+    M.box(x - h, x + h2, -w + .05, w - .05, z1 - .01, z1 + .05, "podvozek")
+    for a in (x - h - .03, x + h2):
+        M.box(a, a + .03, -w + .05, w - .05, z0, z1, "podvozek")
+    return box(x - h, -3, x + h2, 3)
+
+
+def sprahlo(M, x, d, z=.48, L=.55):
+    """Automatické spřáhlo; d = směr ven z vozu."""
+    M.tube([(x - d * .35, 0, z), (x + d * (L - .18), 0, z)], .038, "podvozek", 8)
+    a, b = sorted((x + d * (L - .2), x + d * L))
+    M.box(a, b, -.10, .10, z - .09, z + .09, "podvozek", .025)
+
+
+def cislo_vozu(S, t, h, x, z, mat, on="LR", d=.003):
+    g = text(t, h, x, z)
+    if "R" in on:
+        S.side(g, mat, d, "R")
+    if "L" in on:
+        S.side(affinity.scale(g, -1, 1, origin=(x, 0)), mat, d, "L")

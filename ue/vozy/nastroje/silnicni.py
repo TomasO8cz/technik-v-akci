@@ -33,13 +33,6 @@ def lano(M, xb, zb, zt, L=6.1, gap=.30, x=-.03, z=1.35):
         M.box(x - .09, x + .02, s * .32 - .07, s * .32 + .07, z - .14, z + .13, "podvozek", .02)
 
 
-def svetlo(S, y, z, r, which="f", mat="svetla_predni", d=.012):
-    """Kulatý světlomet: rámeček, parabola, jádro."""
-    S.end(ell(y, z, r + .014, n=16), "podvozek", d, which)
-    S.end(ell(y, z, r, n=16), "kov", d + .003, which)
-    S.end(ell(y, z, r * .62, n=14), mat, d + .006, which)
-
-
 def spz(S, which, z=.44):
     S.end(rect(-.275, .275, z - .07, z + .07, .015), "podvozek", .010, which, mirror=False)
     S.end(rect(-.255, .255, z - .053, z + .053, .012), "bila", .013, which, mirror=False)

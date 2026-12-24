@@ -1,0 +1,53 @@
+{
+ "id": "kt8",
+ "typ": "tram",
+ "nazev": "Tatra KT8D5R.N2",
+ "delka_cm": 3030,
+ "clanky": [
+  {
+   "fbx": "kt8_a.fbx",
+   "delka_cm": 1090,
+   "mezera_cm": 100,
+   "podvozky_x_cm": [
+    155
+   ],
+   "trojuhelniku": 32506
+  },
+  {
+   "fbx": "kt8_b.fbx",
+   "delka_cm": 650,
+   "mezera_cm": 100,
+   "podvozky_x_cm": [
+    -375,
+    375
+   ],
+   "trojuhelniku": 13436
+  },
+  {
+   "fbx": "kt8_c.fbx",
+   "delka_cm": 1090,
+   "mezera_cm": 0,
+   "podvozky_x_cm": [
+    -155
+   ],
+   "trojuhelniku": 32506
+  }
+ ],
+ "displej_celo": {
+  "x": 514,
+  "y": 0,
+  "z": 268,
+  "sirka": 160,
+  "vyska": 25
+ },
+ "displej_bok": {
+  "x": -410,
+  "y": -121,
+  "z": 256,
+  "sirka": 146,
+  "vyska": 26
+ },
+ "obousmerna": true,
+ "delka_se_sprahly_cm": 3124,
+ "pocet_2025": 22
+}
