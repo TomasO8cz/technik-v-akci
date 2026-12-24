@@ -375,7 +375,7 @@ FVector ATVAPlayerController::PlayerPos() const
     {
         return P->GetActorLocation();
     }
-    return Camera ? ViewCam->GetActorLocation() : FVector::ZeroVector;
+    return ViewCam ? ViewCam->GetActorLocation() : FVector::ZeroVector;
 }
 
 float ATVAPlayerController::PlayerYaw() const
@@ -501,7 +501,7 @@ void ATVAPlayerController::SpawnClient()
     TArray<const FTVASkin*> Others;
     for (const FTVASkin& S : GI->Skins)
     {
-        if (!S.bTint && S.Id != GI->Save->Skin)
+        if (S.bCommon && S.Id != GI->Save->Skin)
         {
             Others.Add(&S);
         }
@@ -1089,7 +1089,7 @@ void ATVAPlayerController::LeaveVehicle()
     }
     RideTrip = -1;
     const FVector2D Dir(FMath::Cos(FMath::DegreesToRadians(Yaw)), FMath::Sin(FMath::DegreesToRadians(Yaw)));
-    SpawnPlayer(FVector2D(Pos) + FVector2D(-Dir.Y, Dir.X) * 420.0, Dir);
+    SpawnPlayer(FVector2D(Pos) + FVector2D(-Dir.Y, Dir.X) * 270.0, Dir);
 }
 
 void ATVAPlayerController::SummonCar()

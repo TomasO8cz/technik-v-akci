@@ -24,7 +24,9 @@ struct FTVARoute
 {
     TArray<FVector2D> Pts;
     TArray<double> Len; // ujetá vzdálenost k bodu (cm)
+    TArray<FVector2D> Hidden; // úseky v tunelu [od, do] v cm po trase
     FVector2D At(double S, FVector2D& Dir) const;
+    bool IsHidden(double S) const { return Hidden.ContainsByPredicate([S](const FVector2D& H) { return S >= H.X && S <= H.Y; }); }
 };
 
 struct FTVAPattern

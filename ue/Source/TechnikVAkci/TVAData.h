@@ -109,6 +109,8 @@ struct FTVASkin
     FString AnimPrefix;              // složka s animacemi importovaného skinu, prázdné = mannequin
     FLinearColor Tint = FLinearColor::White;
     bool bTint = false;
+    FString ThumbPath;               // náhled do obchodu
+    bool bCommon = true;             // běžný vzhled (může ho mít i zákazník)
 };
 
 namespace TVAData

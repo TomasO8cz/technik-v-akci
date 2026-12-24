@@ -132,6 +132,29 @@ namespace
         return FText::FromString(S);
     }
 
+    /** Štětec s náhledem postavy; texturu drží naživu, dokud hra běží. */
+    const FSlateBrush* Thumb(const FString& Path)
+    {
+        static TMap<FString, TSharedPtr<FSlateBrush>> Brushes;
+        TSharedPtr<FSlateBrush>& B = Brushes.FindOrAdd(Path);
+        if (!B.IsValid())
+        {
+            B = MakeShared<FSlateBrush>();
+            UTexture2D* Tex = LoadObject<UTexture2D>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet);
+            if (Tex)
+            {
+                Tex->AddToRoot();
+                B->SetResourceObject(Tex);
+                B->ImageSize = FVector2D(96, 128);
+            }
+            else
+            {
+                B->DrawAs = ESlateBrushDrawType::NoDrawType;
+            }
+        }
+        return B.Get();
+    }
+
     TSharedRef<STextBlock> Label(const FString& S, int32 Size = 18, const FLinearColor& Color = TVAStyle::Ink,
                                  const char* Face = "Regular", float Wrap = 0.f)
     {
@@ -788,8 +811,7 @@ TSharedRef<SWidget> STVARoot::Shop()
         TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
         Row->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 16, 0)
         [
-            SNew(SBorder).BorderImage(TVAStyle::WhiteBrush()).BorderBackgroundColor(S.bTint ? S.Tint : FLinearColor(0.03f, 0.07f, 0.2f))
-            [SNew(SBox).WidthOverride(14).HeightOverride(70)]
+            SNew(SBox).WidthOverride(96).HeightOverride(128)[SNew(SImage).Image(Thumb(S.ThumbPath))]
         ];
         Row->AddSlot().FillWidth(1).VAlign(VAlign_Center)
         [
@@ -950,7 +972,7 @@ TSharedRef<SWidget> STVARoot::Sources()
     Add(TEXT("3D model budov a výškopis"), TEXT("© Statutární město Brno, data.brno.cz, CC BY 4.0. Upraveno pro hru."));
     Add(TEXT("Letecké snímky"), TEXT("Ortofoto © ČÚZK, CC BY 4.0. Upraveno pro hru."));
     Add(TEXT("Ulice, koleje, stromy a hranice městských částí"), TEXT("© přispěvatelé OpenStreetMap, ODbL."));
-    Add(TEXT("Jízdní řády MHD"), TEXT("© KORDIS JMK, a.s., data.brno.cz, CC BY 4.0. ") + PC->GetTransit()->Info);
+    Add(TEXT("Jízdní řády a trasy MHD"), TEXT("Jízdní řády: KORDIS JMK (CC BY 4.0). Trasy linek, ulice a městské části: statutární město Brno, data.brno.cz (CC BY-SA a CC BY 4.0). Upraveno; data MHD ve hře jsou pod CC BY-SA 4.0.\n") + PC->GetTransit()->Info);
     Add(TEXT("Postavy a animace"), TEXT("Těla, oblečení a vlasy: MakeHuman (CC0). Animace: Quaternius, Universal Animation Library (CC0). Postavy jsou smyšlené."));
     Add(TEXT("Vozidla"), TEXT("Vlastní modely podle skutečných brněnských vozů, bez log dopravce a výrobců."));
     Add(TEXT("Herní engine"), TEXT("Unreal® Engine, © Epic Games, Inc. Unreal je ochranná známka společnosti Epic Games."));

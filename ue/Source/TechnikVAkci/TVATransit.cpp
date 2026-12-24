@@ -168,6 +168,14 @@ bool ATVATransit::Load(ATVACity* InCity)
             R.Pts.Add(P);
             R.Len.Add(Sum);
         }
+        for (const auto& H : ArrayOf(V->AsObject(), TEXT("skryte")))
+        {
+            const FArr& Range = H->AsArray();
+            if (Range.Num() == 2)
+            {
+                R.Hidden.Add(FVector2D(Range[0]->AsNumber(), Range[1]->AsNumber()));
+            }
+        }
         Routes.Add(MoveTemp(R));
     }
     for (const auto& V : ArrayOf(Root, TEXT("vzory")))
@@ -361,9 +369,9 @@ void ATVATransit::Remove(int32 Trip)
     {
         for (USceneComponent* Holder : V->Parts)
         {
-            TArray<USceneComponent*> Children;
-            Holder->GetChildrenComponents(true, Children);
-            for (USceneComponent* C : Children)
+            TArray<USceneComponent*> Kids;
+            Holder->GetChildrenComponents(true, Kids);
+            for (USceneComponent* C : Kids)
             {
                 C->DestroyComponent();
             }
@@ -394,12 +402,17 @@ void ATVATransit::Place(int32 Trip, double S)
             City->HeightAt(A, ZA);
             City->HeightAt(B, ZB);
         }
-        // tramvaje mají kolejnice v ose trasy, ostatní jedou v pravém pruhu
+        // trasa je osa ulice nebo trati: vůz patří doprava po směru jízdy
         const FVector2D Side(-Dir.Y, Dir.X);
-        const FVector2D Pos = M.Type == TEXT("tram") ? C : C + Side * 170.0;
+        const FVector2D Pos = C + Side * (M.Type == TEXT("tram") ? 160.0 : 175.0);
         const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X));
         const float Pitch = FMath::RadiansToDegrees(FMath::Atan2(ZA - ZB, FMath::Max(100.f, Part.Base)));
         V.Parts[I]->SetWorldLocationAndRotation(FVector(Pos.X, Pos.Y, (ZA + ZB) * 0.5f + 8.f), FRotator(Pitch, Yaw, 0));
+        const bool bShow = !R.IsHidden(Mid);
+        if (V.Parts[I]->IsVisible() != bShow)
+        {
+            V.Parts[I]->SetVisibility(bShow, true);
+        }
         Front -= Part.Length + Part.Gap;
     }
 }
@@ -464,7 +477,7 @@ void ATVATransit::Update(float Time, const FVector& Focus)
         // kolize jen u stojícího vozu, jedoucí by hráče odhazoval
         for (UBoxComponent* B : Live[I].Boxes)
         {
-            const ECollisionEnabled::Type Want = Dwell >= 0 ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision;
+            const ECollisionEnabled::Type Want = Dwell >= 0 && !Routes[Patterns[Trips[I].Pattern].Route].IsHidden(S) ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision;
             if (B->GetCollisionEnabled() != Want)
             {
                 B->SetCollisionEnabled(Want);
@@ -488,7 +501,7 @@ int32 ATVATransit::Boardable(const FVector& Pos) const
         for (const USceneComponent* Part : Pair.Value.Parts)
         {
             const double D = FVector::Dist2D(Part->GetComponentLocation(), Pos);
-            if (D < BestD)
+            if (D < BestD && Part->IsVisible())
             {
                 BestD = D;
                 Best = Pair.Key;
@@ -506,7 +519,8 @@ bool ATVATransit::State(int32 Trip, float Time, FVector& Pos, float& Yaw, int32&
         return false;
     }
     FVector2D Dir;
-    const FVector2D P = Routes[Patterns[Trips[Trip].Pattern].Route].At(S, Dir);
+    FVector2D P = Routes[Patterns[Trips[Trip].Pattern].Route].At(S, Dir);
+    P += FVector2D(-Dir.Y, Dir.X) * (Lines[Patterns[Trips[Trip].Pattern].Line].Type == TEXT("tram") ? 160.0 : 175.0);
     float Z = 0;
     if (City)
     {
@@ -576,14 +590,14 @@ FString ATVATransit::Departures(int32 Stop, float Time, int32 Count) const
         {
             continue;
         }
-        for (const auto& PI : S.Patterns)
+        for (const auto& Pat : S.Patterns)
         {
-            const FTVAPattern& P = Patterns[PI.Key];
-            if (PI.Value == P.Stops.Num() - 1)
+            const FTVAPattern& P = Patterns[Pat.Key];
+            if (Pat.Value == P.Stops.Num() - 1)
             {
                 continue; // konečná: odsud už nikam
             }
-            const int32 Offset = P.Times[PI.Value];
+            const int32 Offset = P.Times[Pat.Value];
             const int32 First = Algo::LowerBound(P.Starts, Now32 - Offset);
             for (int32 K = First; K < FMath::Min(First + 2, P.Starts.Num()); ++K)
             {

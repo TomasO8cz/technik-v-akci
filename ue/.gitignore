@@ -11,3 +11,7 @@ Content/Data/
 Content/Generated/
 # obsah Epic Games se do veřejného repa nedává
 Content/Characters/
+# naimportované a zkopírované soubory (vyrobí je import skripty a Tools/sync_data.py)
+Content/Postavy/
+Content/Vozy/
+Content/Movies/

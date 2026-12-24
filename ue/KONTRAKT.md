@@ -1,4 +1,4 @@
-# Kontrakt mezi vlákny (UE verze)
+﻿# Kontrakt mezi vlákny (UE verze)
 
 ## Mapa: souřadnice
 - Projekce **S-JTSK / Krovak East North, EPSG:5514** (nativní pro data Brna a ČÚZK). Výšky Bpv v metrech.
@@ -9,10 +9,10 @@
 - Výšku země dopočítá hra, data z jiných vláken `z` nepotřebují.
 
 ## DPMB (`ue/dpmb/`)
-Výstup `ue/dpmb/dpmb.json` (UTF-8) a skript, který ho vytvoří z GTFS KORDIS (CC BY 4.0). Jen linky DPMB (tram, trolejbus, autobus). Souřadnice v **UE cm** podle výše, celá čísla.
+Výstup `ue/dpmb/dpmb.json` (UTF-8) a skript, který ho vytvoří z GTFS KORDIS (CC BY 4.0) a tras linek z data.brno.cz (CC BY-SA; výsledný dpmb.json je proto pod CC BY-SA 4.0). Jen linky DPMB (tram, trolejbus, autobus). Souřadnice v **UE cm** podle výše, celá čísla.
 ```json
 {
- "zdroj": "KORDIS JMK GTFS, CC BY 4.0", "stazeno": "2026-12-24",
+ "zdroj": "KORDIS JMK GTFS (CC BY 4.0); trasy: data.brno.cz (CC BY-SA)", "stazeno": "2026-12-24",
  "zastavky": [{"nazev": "Hlavní nádraží", "x": 0, "y": 0}],
  "linky": [{"cislo": "1", "typ": "tram|trolejbus|bus", "barva": "#rrggbb"}],
  "trasy": [{"body": [x0, y0, x1, y1]}],
