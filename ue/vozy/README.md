@@ -7,7 +7,7 @@ Vlastní modely podle skutečných brněnských vozů. Míry délky a šířky j
 - Každý článek je samostatný static mesh `<id>_a.fbx`, `_b`, `_c`… zepředu dozadu, jednočlánkové vozy `<id>.fbx`.
 - Kola, dveře a sběrače jsou zapečené. Měchy: každý článek nese polovinu měchu až do osy kloubu a jeden z nich i válec uvnitř, takže se v zatáčce neotevře díra.
 - Import: Normal Import Method = **Import Normals**, Combine Meshes vypnuto, měřítko 1.0, žádná rotace. Trojúhelníků do 60 tisíc na článek.
-- Materiály jsou jen barvy a mají ve všech vozech stejné názvy, takže stačí jedna sada: `cervena, bila, cerna, tmavoseda, seda, sklo, podvozek, kov, mech, zluta, oranzova, svetla_predni, svetla_zadni, displej`. Hodnoty jsou v `materialy.json`.
+- Materiály jsou jen barvy a mají ve všech vozech stejné názvy, takže stačí jedna sada: `cervena, bila, cerna, tmavoseda, seda, svetleseda, sklo, podvozek, kov, mech, zluta, oranzova, svetla_predni, svetla_zadni, displej`. Hodnoty jsou v `materialy.json`.
 
 ## katalog.json
 `id, typ (tram|trolejbus|bus), nazev, delka_cm, clanky[]`; článek: `fbx, delka_cm` (skříň bez měchu), `mezera_cm` (mezera k dalšímu článku), navíc

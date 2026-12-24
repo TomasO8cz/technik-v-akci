@@ -283,4 +283,169 @@ def kt8():
                displej_celo=(L - .31, 0, 2.675, 1.6, .25), displej_bok=(20.75, -1.21, 2.56, 1.46, .26), obousmerna=True, delka_se_sprahly_cm=3124, pocet_2025=22)
 
 
-VOZY = {"kt8": kt8, "t6a5": t6a5, "t3": t3}
+# ---------------- Vario LFR.E a LF2R.E ----------------
+def vario(dlouhe):
+    L = 22.52 if dlouhe else 14.97
+    W, ze = 1.24, 2.55
+    F = L - 14.97
+    cis = "1072" if dlouhe else "1523"
+    bok = simp(sm([(.02, .26), (0, .5), (0, 1.3), (.015, 2.0), (.05, 2.55), (.085, 2.66), (.15, 2.78), (.28, 2.90), (.46, 2.98), (.70, 3.03), (.95, 3.055)]))
+    nos = dict(plan=simp(sm([(0, 0), (.015, .4), (.06, .72), (.14, .92), (.27, 1.05), (.55, 1.145), (.95, 1.21), (1.35, 1.24)], 4), .001),
+               prof=simp(sm([(.11, .26), (.055, .38), (.03, .6), (.015, .8), (0, 1.05), (0, 1.40), (.04, 1.72), (.11, 2.05), (.205, 2.38), (.27, 2.55), (.35, 2.72), (.43, 2.83), (.56, 2.90), (.85, 2.955), (1.5, 2.99)]), .002), D=2.5)
+    niz = (5.35, 17.17 if dlouhe else 9.65)              # nízkopodlažní část (rohy pásu oken)
+
+    def pruhy(S):
+        a, b = niz
+        S.band(0, .77, "bila"); S.band(.77, 1.24, "cervena"); S.band(1.24, 1.42, "bila"); S.band(1.42, 2.575, "cerna"); S.band(2.575, 4, "svetleseda")
+        S.side(poly((a - .12, 1.42), (a - .12, 1.24), (a + .15, .93), (b - .15, .93), (b + .12, 1.24), (b + .12, 1.42)), "bila")
+        S.side(poly((a, 1.43), (a + .30, 1.12), (b - .30, 1.12), (b, 1.43)), "cerna")
+        S.side(poly((a - .47, .78), (a - .30, .50), (b + .30, .50), (b + .47, .78), (b + .12, .94), (b - .12, .932), (a + .12, .932), (a - .12, .94)), "cervena")
+        lem(S, 2.575, 2.595, .006, "seda")
+
+    def velka(S, l, on):
+        for a, b in l:
+            okno(S, a, b, 1.455, 2.52, on, vent=2.21, r=.05, t=.022)
+
+    def nizka(S, a, b, on, sk=0, vent=True):
+        """Okno nízkopodlažní části; sk = -1/+1 zkosený levý/pravý dolní roh."""
+        c = .24
+        p = [(a, 2.52), (b, 2.52)]
+        p += [(b, 1.45), (b - c, 1.155)] if sk == 1 else [(b, 1.155)]
+        p += [(a + c, 1.155), (a, 1.45)] if sk == -1 else [(a, 1.155)]
+        S.side(rnd(poly(*p), .05), "sklo", -.004, on)
+        if vent:
+            S.side(rect(a, b, 2.19, 2.235), "cerna", .003, on); S.side(rect((a + b) / 2 - .02, (a + b) / 2 + .02, 2.21, 2.53), "cerna", .003, on)
+
+    def dv(S, a):
+        S.side(rect(a, a + 1.34, .35, 2.545), "seda", 0, "R")
+        dvere_skladaci(S, a, a + 1.34, .365, 2.54, "R", 4, zm=1.62, sg0=.74, sg1=2.50)
+        poutace(S, [a - .10, a + 1.44], 1.35)
+
+    def kab(S, pred):
+        X = (lambda t: L - t) if pred else (lambda t: t)
+        w = "f" if pred else "r"
+        k = rnd(poly((X(.75), 1.46), (X(.14), 1.46), (X(.36), 2.44), (X(.72), 2.48)), .06)
+        S.side(k.buffer(.012), "podvozek", .002); S.side(k, "sklo", -.005)
+        s = rnd(poly((-1.0, 1.425), (1.0, 1.425), (.985, 2.5), (.93, 2.74), (.78, 2.835), (-.78, 2.835), (-.93, 2.74), (-.985, 2.5)), .08)
+        S.end(s, "cerna", .004, w, mirror=False)
+        S.end(rnd(poly((-.945, 1.48), (.945, 1.48), (.93, 2.48), (.88, 2.69), (.74, 2.78), (-.74, 2.78), (-.88, 2.69), (-.93, 2.48)), .07), "sklo", -.004, w, mirror=False)
+        S.end(rnd(poly((-.82, 1.30), (.82, 1.30), (.80, 1.13), (.68, 1.03), (-.68, 1.03), (-.80, 1.13)), .05), "bila", .003, w, mirror=False)
+        S.end(rect(-.82, .82, 1.25, 1.41), "bila", .003, w, mirror=False)
+        if pred:
+            svetlo(S, .68, 1.155, .058, w); svetlo(S, .52, 1.14, .05, w)
+            S.end(ell(.70, 1.32, .032, n=10), "podvozek", .006, w); S.end(ell(.56, 1.33, .026, n=10), "oranzova", .008, w)
+            S.end(rect(-.72, .72, 2.44, 2.70, .03), "displej", 0, w, mirror=False)
+            S.end(line([(-.03, 1.38), (.55, 2.02)], .03), "podvozek", .014, w, mirror=False)
+        else:
+            for y, z, m in ((.70, 1.30, "svetla_zadni"), (.70, 1.15, "svetla_zadni"), (.55, 1.15, "oranzova"), (.55, 1.30, "bila")):
+                svetlo(S, y, z, .048, w, m)
+            S.end(rect(-.28, .28, 2.46, 2.70, .03), "displej", 0, w, mirror=False)
+        t = text(cis, .13, 0, 1.115)
+        S.end(t if pred else affinity.scale(t, -1, 1, origin=(0, 0)), "cervena", .007, w, mirror=False)
+        if dlouhe:
+            S.end(rnd(rect(-.62, .62, .42, .66), .06), "podvozek", -.002, w, mirror=False); S.end(rnd(rect(-.608, .608, .432, .648), .055), "bila", .002, w, mirror=False)
+            S.end(rect(.36, .56, .545, .585, .015), "podvozek", -.01, w)
+        else:
+            S.end(rnd(rect(-.76, .76, .40, .62), .05), "podvozek", -.02, w, mirror=False)
+        S.end(ell(.80, .68, .03, n=10), "podvozek", .003, w)
+        S.side(rect(X(.72), X(.58), 1.24, 1.29), "oranzova", .01)
+        for zz in (.26,):
+            spara(S, X(.81), zz, 1.42)
+        S.side(poly((X(-1), .77), (X(.81), .77), (X(.81), .782), (X(-1), .782)), "podvozek", -.003)
+
+    def kapota(S, a, b, sl, sp):
+        """Kapota podvozku; sl/sp = šikmý levý/pravý konec."""
+        S.side(rect(a, b, .785, .81), "podvozek", .006)
+        for x, d in ((a, sl), (b, sp)):
+            if d:
+                S.side(line([(x, .79), (x + d, .27)], .012), "podvozek", -.003)
+            else:
+                spara(S, x, .26, .79)
+        for x in (a + .1, b - .12):
+            S.side(ell(x, .48, .02, n=8), "podvozek", .003)
+
+    def stresni(M, a, b, boxy):
+        M.box(a, b, -.95, .95, 2.99, 3.075, "seda", .02)
+        for u, v, h in boxy:
+            strecha_box(M, u, v, .72, 3.06, 3.06 + h, "tmavoseda" if h > .14 else "seda", .02, .02)
+            if h > .14:
+                mrizka(M, u + .1, v - .1, .55, 3.06 + h, n=6)
+
+    def predek_dily(M):
+        if dlouhe:
+            strecha_box(M, 20.72, 21.70, .75, 2.95, 3.28, "bila", .02, .03, sk2=.02); strecha_box(M, 20.74, 21.68, .74, 3.27, 3.48, "seda", .01, .03, sk2=.10)
+            mrizka(M, 20.85, 21.45, .55, 3.48)
+        else:
+            strecha_box(M, 13.72, 14.45, .62, 2.93, 3.19, "bila", .06, .05); mrizka(M, 13.85, 14.3, .4, 3.19)
+        strecha_box(M, 12.60 + F, 13.05 + F, .4, 3.0, 3.09, "svetleseda", .02, .012)
+        for q in (1, -1):
+            rameno(M, L - .50, 2.90, q, .88, 1.37, .34, (.15, .38))
+        M.box(L - 1.15, L - .55, -.85, .85, .10, .27, "podvozek", .02)
+        if not dlouhe:
+            sprahlo(M, L - .20, 1, .52, .62)
+
+    def zad_dily(M):
+        strecha_box(M, 1.22, 1.67, .4, 3.0, 3.09, "svetleseda", .02, .012)
+        if not dlouhe:
+            sprahlo(M, .20, -1, .52, .62)
+
+    if not dlouhe:
+        M = Mesh()
+        S = Shell(0, L, W, bok, ze, front=nos, rear=nos)
+        pruhy(S); kab(S, True); kab(S, False)
+        velka(S, [(2.53, 3.83), (3.97, 5.27), (9.72, 11.03), (11.17, 12.48)], "LR"); velka(S, [(1.03, 2.38), (12.63, 13.99)], "L")
+        nizka(S, 5.42, 6.62, "LR", -1); nizka(S, 8.38, 9.58, "LR", 1); nizka(S, 6.78, 8.22, "L")
+        S.side(rect(8.42, 9.55, 2.27, 2.50), "displej", .004, "R")
+        for a in (.98, 6.83, 12.68):
+            dv(S, a)
+        S.side(rect(6.85, 8.15, .24, .35), "seda", .012, "R")
+        kapota(S, 2.50, 4.88, 0, .32); kapota(S, 10.09, 12.48, -.30, 0)
+        cislo_vozu(S, cis, .11, 11.85, 1.275, "cervena")
+        wells = [box(x - 1.3, -3, x + 1.3, 3) for x in (3.79, 11.21)]
+        for x in (3.79, 11.21):
+            tram_bogie(M, x, 1.88, .35, cover=True)
+        S.build(M, "bila"); S.roof(M, "svetleseda"); S.floor(M, wells)
+        stresni(M, 5.55, 9.40, [(5.95, 6.88, .15), (7.25, 7.72, .10), (8.10, 9.05, .15)])
+        predek_dily(M); zad_dily(M)
+        pantograph(M, 11.40, 1, 3.05, 5.5)
+        cl = [Clanek(M, 0, L, podvozky=[3.79, 11.21])]
+    else:
+        k0, k1 = 10.82, 11.75; kc = 11.285
+        A = Mesh(); S = Shell(k1, L, W, bok, ze, front=nos)
+        pruhy(S); kab(S, True)
+        okno(S, 11.95, 12.78, 1.48, 2.52, "LR", vent=2.21, split=False)
+        nizka(S, 12.95, 14.12, "LR", -1); nizka(S, 15.92, 17.10, "LR", 1); nizka(S, 14.30, 15.74, "L")
+        velka(S, [(17.25, 18.54), (18.70, 20.00)], "LR"); velka(S, [(20.17, 21.53)], "L")
+        S.side(rect(15.96, 17.06, 2.27, 2.50), "displej", .004, "R")
+        dv(S, 14.35); dv(S, 20.21)
+        S.side(rect(14.37, 15.67, .24, .35), "seda", .012, "R")
+        kapota(S, k1 - .1, 12.38, 0, .32); kapota(S, 17.63, 20.02, -.30, 0)
+        cislo_vozu(S, cis, .11, 19.3, 1.275, "cervena")
+        x = 18.74
+        tram_bogie(A, x, 1.88, .35, cover=True)
+        S.build(A, "bila"); S.roof(A, "svetleseda"); S.floor(A, [box(x - 1.3, -3, x + 1.3, 3), box(0, -3, 12.62, 3)]); S.cap(A, k1, -1)
+        stresni(A, 13.10, 16.95, [(13.43, 14.42, .15), (14.78, 15.26, .15), (15.62, 16.60, .15)])
+        predek_dily(A); pantograph(A, 18.90, -1, 3.05, 5.5)
+        bellows(A, k1, kc, W - .05, .27, 3.04, .2, 6, .05, "mech", drum=False)
+        B = Mesh(); S = Shell(0, k0, W, bok, ze, rear=nos)
+        pruhy(S); kab(S, False)
+        velka(S, [(2.53, 3.83), (3.98, 5.28)], "LR"); velka(S, [(1.03, 2.38)], "L")
+        nizka(S, 5.43, 6.63, "LR", -1); nizka(S, 6.80, 8.24, "L"); nizka(S, 8.43, 9.62, "LR", 1)
+        okno(S, 9.78, 10.60, 1.48, 2.52, "LR", vent=2.21, split=False)
+        S.side(rect(5.47, 6.59, 2.27, 2.50), "displej", .004, "R")
+        dv(S, .98); dv(S, 6.84)
+        kapota(S, 2.52, 4.88, 0, .32); kapota(S, 10.17, k0 + .1, -.30, 0)
+        cislo_vozu(S, cis, .11, 3.2, 1.275, "cervena")
+        for x in (3.79, kc):
+            tram_bogie(B, x, 1.88, .35, cover=True)
+        S.build(B, "bila"); S.roof(B, "svetleseda"); S.floor(B, [box(2.49, -3, 5.09, 3), box(9.95, -3, 12, 3)]); S.cap(B, k0, 1)
+        stresni(B, 5.57, 9.45, [(5.92, 6.90, .15), (7.27, 7.75, .15), (8.12, 9.10, .15)])
+        zad_dily(B)
+        bellows(B, k0, kc, W - .05, .27, 3.04, .2, 6, .05, "mech", drum=True)
+        cl = [Clanek(A, k1, L, podvozky=[18.74]), Clanek(B, 0, k0, podvozky=[3.79, kc])]
+    return Vuz("variolf2" if dlouhe else "variolf", "tram", "Vario LF2R.E" if dlouhe else "Vario LFR.E", cl,
+               displej_celo=(L - .30, 0, 2.57, 1.44, .26), displej_bok=((16.51 if dlouhe else 8.985), 1.22, 2.385, 1.12, .23),
+               **({} if dlouhe else dict(delka_se_sprahly_cm=1620)), pocet_2025=32)
+
+
+VOZY = {"variolf2": lambda: vario(True), "variolf": lambda: vario(False), "kt8": kt8, "t6a5": t6a5, "t3": t3}

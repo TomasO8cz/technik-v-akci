@@ -1,6 +1,5 @@
 """Tramvaje DPMB. Míry: DPMB (délka, šířka), ostatní odečteno z bočních nákresů."""
 from spolecne import *
-from spolecne import _krabice_x
 
 
 # ---------------- Škoda 45T ----------------
@@ -131,15 +130,6 @@ def podvozek(M, x, base=1.9, R=.35, h=1.3):
 
 def oblouk(pts, n=5):
     return [tuple(p) for p in sm(pts, n)]
-
-
-def rameno(M, x, z, s, y=.95, ven=1.27, dolu=.62, zr=(.17, .34)):
-    """Zrcátko na dlouhém ohnutém rameni ze střechy."""
-    M.tube([(x - .30, s * y, z), (x - .12, s * (y + .14), z + .03), (x, s * (ven - .07), z - .04), (x + .05, s * ven, z - .22), (x + .06, s * (ven + .01), z - dolu)],
-           [.05, .05, .048, .042, .036], "cerna", 9)
-    w, h = zr
-    p = rnd(rect(s * (ven + .01) - w / 2, s * (ven + .01) + w / 2, z - dolu - h, z - dolu + .03), .05, 3)
-    _krabice_x(M, p, x + .01, x + .12, "cerna", .03, zad="sklo")
 
 
 # ---------------- Škoda 13T ----------------

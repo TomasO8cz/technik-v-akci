@@ -1,0 +1,42 @@
+{
+ "id": "variolf2",
+ "typ": "tram",
+ "nazev": "Vario LF2R.E",
+ "delka_cm": 2252,
+ "clanky": [
+  {
+   "fbx": "variolf2_a.fbx",
+   "delka_cm": 1077,
+   "mezera_cm": 93,
+   "podvozky_x_cm": [
+    161
+   ],
+   "trojuhelniku": 35368
+  },
+  {
+   "fbx": "variolf2_b.fbx",
+   "delka_cm": 1082,
+   "mezera_cm": 0,
+   "podvozky_x_cm": [
+    -162,
+    588
+   ],
+   "trojuhelniku": 36058
+  }
+ ],
+ "displej_celo": {
+  "x": 509,
+  "y": 0,
+  "z": 257,
+  "sirka": 144,
+  "vyska": 26
+ },
+ "displej_bok": {
+  "x": -62,
+  "y": 122,
+  "z": 238,
+  "sirka": 112,
+  "vyska": 23
+ },
+ "pocet_2025": 32
+}
