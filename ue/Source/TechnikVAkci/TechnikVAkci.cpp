@@ -1,4 +1,4 @@
-#include "TechnikVAkci.h"
+﻿#include "TechnikVAkci.h"
 #include "Modules/ModuleManager.h"
 
 IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, TechnikVAkci, "TechnikVAkci");

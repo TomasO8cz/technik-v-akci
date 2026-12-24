@@ -1,0 +1,879 @@
+﻿#include "TVACity.h"
+#include "TechnikVAkci.h"
+#include "ProceduralMeshComponent.h"
+#include "Engine/Texture2D.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Compression.h"
+#include "IImageWrapper.h"
+#include "IImageWrapperModule.h"
+#include "Modules/ModuleManager.h"
+#include "Async/Async.h"
+
+namespace
+{
+    struct FReader
+    {
+        const uint8* P;
+        const uint8* End;
+        bool bOk = true;
+
+        FReader(const TArray<uint8>& B, int64 Offset = 0) : P(B.GetData() + Offset), End(B.GetData() + B.Num()) {}
+
+        bool Raw(void* Out, int64 Size)
+        {
+            if (!bOk || Size < 0 || End - P < Size)
+            {
+                bOk = false;
+                FMemory::Memzero(Out, FMath::Max<int64>(Size, 0));
+                return false;
+            }
+            FMemory::Memcpy(Out, P, Size);
+            P += Size;
+            return true;
+        }
+
+        template <class T>
+        T Get()
+        {
+            T V{};
+            Raw(&V, sizeof(T));
+            return V;
+        }
+    };
+
+#pragma pack(push, 1)
+    struct FPackedVertex
+    {
+        float X, Y, Z;
+        int8 NX, NY, NZ, NW;
+        float U, V;
+        uint8 R, G, B, A;
+    };
+#pragma pack(pop)
+
+    bool Unpack(const FString& Path, TArray<uint8>& Out)
+    {
+        TArray<uint8> File;
+        if (!FFileHelper::LoadFileToArray(File, *Path, FILEREAD_Silent) || File.Num() < 16 ||
+            FMemory::Memcmp(File.GetData(), "TVAT", 4) != 0)
+        {
+            return false;
+        }
+        uint32 RawSize = 0, CompSize = 0;
+        FMemory::Memcpy(&RawSize, File.GetData() + 8, 4);
+        FMemory::Memcpy(&CompSize, File.GetData() + 12, 4);
+        if ((int64)CompSize + 16 > File.Num())
+        {
+            return false;
+        }
+        Out.SetNumUninitialized(RawSize);
+        return FCompression::UncompressMemory(NAME_Zlib, Out.GetData(), RawSize, File.GetData() + 16, CompSize);
+    }
+
+    bool DecodeJpeg(const FString& Path, int32& Size, TArray<TArray<uint8>>& Mips)
+    {
+        TArray<uint8> File;
+        if (!FFileHelper::LoadFileToArray(File, *Path, FILEREAD_Silent))
+        {
+            return false;
+        }
+        IImageWrapperModule& Module = FModuleManager::GetModuleChecked<IImageWrapperModule>("ImageWrapper");
+        TSharedPtr<IImageWrapper> Wrapper = Module.CreateImageWrapper(EImageFormat::JPEG);
+        TArray64<uint8> Raw;
+        if (!Wrapper.IsValid() || !Wrapper->SetCompressed(File.GetData(), File.Num()) ||
+            !Wrapper->GetRaw(ERGBFormat::BGRA, 8, Raw) || Wrapper->GetWidth() != Wrapper->GetHeight())
+        {
+            return false;
+        }
+        Size = Wrapper->GetWidth();
+        Mips.Reset();
+        Mips.Emplace(Raw.GetData(), (int32)Raw.Num());
+        for (int32 S = Size; S > 4 && S % 2 == 0; S /= 2)
+        {
+            const int32 H = S / 2;
+            TArray<uint8> Next;
+            Next.SetNumUninitialized(H * H * 4);
+            const uint8* Src = Mips.Last().GetData();
+            for (int32 Y = 0; Y < H; ++Y)
+            {
+                const uint8* A = Src + (Y * 2) * S * 4;
+                const uint8* B = A + S * 4;
+                uint8* D = Next.GetData() + Y * H * 4;
+                for (int32 X = 0; X < H; ++X, A += 8, B += 8, D += 4)
+                {
+                    for (int32 C = 0; C < 4; ++C)
+                    {
+                        D[C] = (uint8)((A[C] + A[C + 4] + B[C] + B[C + 4] + 2) >> 2);
+                    }
+                }
+            }
+            Mips.Add(MoveTemp(Next));
+        }
+        return true;
+    }
+
+    UTexture2D* MakeTexture(int32 Size, const TArray<TArray<uint8>>& Mips)
+    {
+        if (!Size || !Mips.Num())
+        {
+            return nullptr;
+        }
+        UTexture2D* T = UTexture2D::CreateTransient(Size, Size, PF_B8G8R8A8);
+        if (!T)
+        {
+            return nullptr;
+        }
+        FTexturePlatformData* Data = T->GetPlatformData();
+        for (int32 I = 0; I < Mips.Num(); ++I)
+        {
+            if (I > 0)
+            {
+                FTexture2DMipMap* Mip = new FTexture2DMipMap();
+                Data->Mips.Add(Mip);
+                Mip->SizeX = Size >> I;
+                Mip->SizeY = Size >> I;
+                Mip->SizeZ = 1;
+                Mip->BulkData.Lock(LOCK_READ_WRITE);
+                Mip->BulkData.Realloc(Mips[I].Num());
+                Mip->BulkData.Unlock();
+            }
+            void* Dst = Data->Mips[I].BulkData.Lock(LOCK_READ_WRITE);
+            FMemory::Memcpy(Dst, Mips[I].GetData(), Mips[I].Num());
+            Data->Mips[I].BulkData.Unlock();
+        }
+        T->SRGB = true;
+        T->NeverStream = true;
+        T->AddressX = TA_Clamp;
+        T->AddressY = TA_Clamp;
+        T->Filter = TF_Trilinear;
+        T->LODGroup = TEXTUREGROUP_World;
+        T->UpdateResource();
+        return T;
+    }
+
+    /** Přidá trojúhelník tak, aby jeho přední strana mířila podle normály. */
+    void Tri(FTVASection& S, int32 A, int32 B, int32 C)
+    {
+        S.I.Add(A);
+        S.I.Add(B);
+        S.I.Add(C);
+    }
+
+    void AddTree(FTVASection& S, const FVector& Base, float Height, float Radius, int32 Seed)
+    {
+        const uint8 G = 78 + (Seed * 37) % 40;
+        const FColor Leaf((uint8)(G * 0.62f), G, (uint8)(G * 0.45f));
+        const FColor Trunk(92, 70, 52);
+        const float TrunkH = Height * 0.38f;
+        const float TR = FMath::Max(12.f, Radius * 0.09f);
+        for (int32 K = 0; K < 4; ++K)
+        {
+            const float A0 = K * HALF_PI, A1 = (K + 1) * HALF_PI;
+            const FVector D0(FMath::Cos(A0), FMath::Sin(A0), 0), D1(FMath::Cos(A1), FMath::Sin(A1), 0);
+            const int32 B = S.V.Num();
+            S.V.Append({Base + D0 * TR - FVector(0, 0, 40), Base + D1 * TR - FVector(0, 0, 40),
+                        Base + D0 * TR + FVector(0, 0, TrunkH), Base + D1 * TR + FVector(0, 0, TrunkH)});
+            S.N.Append({D0, D1, D0, D1});
+            for (int32 J = 0; J < 4; ++J) { S.C.Add(Trunk); S.UV.Add(FVector2D::ZeroVector); }
+            Tri(S, B, B + 1, B + 2);
+            Tri(S, B + 1, B + 3, B + 2);
+        }
+        // koruna: mírně nepravidelný dvacetistěn
+        static const float P = 1.618034f;
+        static const FVector Ico[12] = {
+            {-1, P, 0}, {1, P, 0}, {-1, -P, 0}, {1, -P, 0}, {0, -1, P}, {0, 1, P},
+            {0, -1, -P}, {0, 1, -P}, {P, 0, -1}, {P, 0, 1}, {-P, 0, -1}, {-P, 0, 1}};
+        static const int32 Faces[60] = {
+            0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8,
+            3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1};
+        const float CrownH = Height - TrunkH;
+        const FVector Center = Base + FVector(0, 0, TrunkH + CrownH * 0.45f);
+        const int32 B = S.V.Num();
+        for (int32 I = 0; I < 12; ++I)
+        {
+            const FVector D = Ico[I].GetSafeNormal();
+            const float Wobble = 0.82f + ((Seed * 31 + I * 17) % 37) / 100.f;
+            S.V.Add(Center + FVector(D.X * Radius * Wobble, D.Y * Radius * Wobble, D.Z * CrownH * 0.58f * Wobble));
+            S.N.Add((D + FVector(0, 0, 0.35f)).GetSafeNormal());
+            const float Shade = 0.82f + 0.3f * FMath::Max(0.f, (float)D.Z);
+            S.C.Add(FColor((uint8)FMath::Min(255.f, Leaf.R * Shade), (uint8)FMath::Min(255.f, Leaf.G * Shade),
+                           (uint8)FMath::Min(255.f, Leaf.B * Shade)));
+            S.UV.Add(FVector2D::ZeroVector);
+        }
+        for (int32 I = 0; I < 60; I += 3)
+        {
+            Tri(S, B + Faces[I], B + Faces[I + 2], B + Faces[I + 1]);
+        }
+    }
+
+    /** Svislý lem pod okrajem mřížky, aby mezi dlaždicemi nebyly škvíry. */
+    void AddSkirt(FTVASection& S, int32 N, float Depth)
+    {
+        auto Edge = [&](int32 Start, int32 Stride, bool bFlip)
+        {
+            int32 Prev = -1;
+            for (int32 K = 0; K < N; ++K)
+            {
+                const int32 Top = Start + K * Stride;
+                const int32 B = S.V.Num();
+                const FVector TopV = S.V[Top];
+                const FVector2D TopUV = S.UV[Top];
+                const FColor TopC = S.C[Top];
+                S.V.Add(TopV - FVector(0, 0, Depth));
+                S.N.Add(FVector::UpVector);
+                S.UV.Add(TopUV);
+                S.C.Add(TopC);
+                if (K)
+                {
+                    const int32 PT = Top - Stride, PB = Prev;
+                    if (bFlip) { Tri(S, PT, Top, PB); Tri(S, PB, Top, B); }
+                    else { Tri(S, PT, PB, Top); Tri(S, PB, B, Top); }
+                }
+                Prev = B;
+            }
+        };
+        Edge(0, 1, false);
+        Edge((N - 1) * N, 1, true);
+        Edge(0, N, true);
+        Edge(N - 1, N, false);
+    }
+
+    void AddGrid(FTVASection& S, const TArray<float>& H, int32 N, float Step, TFunctionRef<FVector2D(float, float)> UV)
+    {
+        for (int32 J = 0; J < N; ++J)
+        {
+            for (int32 I = 0; I < N; ++I)
+            {
+                S.V.Add(FVector(I * Step, J * Step, H[J * N + I]));
+                const float DX = H[J * N + FMath::Min(I + 1, N - 1)] - H[J * N + FMath::Max(I - 1, 0)];
+                const float DY = H[FMath::Min(J + 1, N - 1) * N + I] - H[FMath::Max(J - 1, 0) * N + I];
+                S.N.Add(FVector(-DX, -DY, 2 * Step).GetSafeNormal());
+                S.UV.Add(UV(I * Step, J * Step));
+                S.C.Add(FColor::White);
+            }
+        }
+        for (int32 J = 0; J + 1 < N; ++J)
+        {
+            for (int32 I = 0; I + 1 < N; ++I)
+            {
+                const int32 A = J * N + I, B = A + 1, C = A + N, D = C + 1;
+                Tri(S, A, C, D);
+                Tri(S, A, D, B);
+            }
+        }
+    }
+}
+
+ATVACity::ATVACity()
+{
+    PrimaryActorTick.bCanEverTick = true;
+    RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+    RootComponent->SetMobility(EComponentMobility::Static);
+}
+
+bool ATVACity::EnsureMeta()
+{
+    FModuleManager::LoadModuleChecked<IImageWrapperModule>("ImageWrapper");
+    if (!Meta.bValid)
+    {
+        if (!TVAData::LoadCity(Meta))
+        {
+            UE_LOG(LogTVA, Error, TEXT("Chybí data mapy (Content/Data/map). Spusť Tools/build_map.py."));
+            return false;
+        }
+        Known.Append(Meta.Keys);
+    }
+    auto Mat = [](const TCHAR* Name)
+    {
+        return LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/Generated/%s.%s"), Name, Name));
+    };
+    MatTerrain = Mat(TEXT("M_Terrain"));
+    MatWall = Mat(TEXT("M_Wall"));
+    MatRoof = Mat(TEXT("M_Roof"));
+    MatFlat = Mat(TEXT("M_Flat"));
+    MatWater = Mat(TEXT("M_Water"));
+    if (!FarTexture)
+    {
+        int32 Size = 0;
+        TArray<TArray<uint8>> Mips;
+        if (DecodeJpeg(TVAData::Dir() / TEXT("map/far.jpg"), Size, Mips))
+        {
+            FarTexture = MakeTexture(Size, Mips);
+        }
+    }
+    return true;
+}
+
+void ATVACity::BeginPlay()
+{
+    Super::BeginPlay();
+    if (EnsureMeta())
+    {
+        LoadFar();
+    }
+}
+
+FIntPoint ATVACity::KeyAt(const FVector2D& Pos) const
+{
+    const double S = Meta.TileSize * 100.0;
+    return FIntPoint(FMath::FloorToInt(Pos.X / S), FMath::FloorToInt(Pos.Y / S));
+}
+
+UTexture2D* ATVACity::GetTileTexture(const FIntPoint& Key) const
+{
+    UTexture2D* const* T = Textures.Find(Key);
+    return T ? *T : nullptr;
+}
+
+TSharedPtr<FTVATileData> ATVACity::ReadTile(const FString& Dir, FIntPoint Key, double TileSize, double Margin)
+{
+    TSharedPtr<FTVATileData> D = MakeShared<FTVATileData>();
+    D->Key = Key;
+    TArray<uint8> Raw;
+    if (!Unpack(Dir / FString::Printf(TEXT("tiles/t_%d_%d.bin"), Key.X, Key.Y), Raw))
+    {
+        return D;
+    }
+    DecodeJpeg(Dir / FString::Printf(TEXT("tex/t_%d_%d.jpg"), Key.X, Key.Y), D->TexSize, D->Mips);
+
+    FReader R(Raw);
+    const float X0 = R.Get<float>() * 100.f, Y0 = R.Get<float>() * 100.f;
+    D->N = R.Get<uint32>();
+    D->Step = R.Get<float>() * 100.f;
+    if (D->N < 2 || D->N > 1024)
+    {
+        return D;
+    }
+    D->H.SetNumUninitialized(D->N * D->N);
+    R.Raw(D->H.GetData(), D->H.Num() * sizeof(float));
+    for (float& H : D->H)
+    {
+        H *= 100.f;
+    }
+
+    // terén
+    {
+        FTVASection& S = D->Sections.AddDefaulted_GetRef();
+        S.Mat = 0;
+        const double Span = (TileSize + 2 * Margin) * 100.0, M = Margin * 100.0;
+        AddGrid(S, D->H, D->N, D->Step, [&](float X, float Y) { return FVector2D((X + M) / Span, (Y + M) / Span); });
+        AddSkirt(S, D->N, 800.f);
+    }
+
+    const uint32 NumSec = R.Get<uint32>();
+    for (uint32 K = 0; K < NumSec && R.bOk && K < 16; ++K)
+    {
+        const uint32 Mat = R.Get<uint32>(), NV = R.Get<uint32>(), NI = R.Get<uint32>();
+        if ((int64)NV * (int64)sizeof(FPackedVertex) + (int64)NI * 4 > (int64)(R.End - R.P))
+        {
+            R.bOk = false;
+            break;
+        }
+        FTVASection& S = D->Sections.AddDefaulted_GetRef();
+        S.Mat = Mat;
+        S.V.SetNumUninitialized(NV);
+        S.N.SetNumUninitialized(NV);
+        S.UV.SetNumUninitialized(NV);
+        S.C.SetNumUninitialized(NV);
+        for (uint32 V = 0; V < NV; ++V)
+        {
+            const FPackedVertex P = R.Get<FPackedVertex>();
+            S.V[V] = FVector(P.X * 100.f, P.Y * 100.f, P.Z * 100.f);
+            S.N[V] = FVector(P.NX, P.NY, P.NZ).GetSafeNormal();
+            S.UV[V] = FVector2D(P.U, P.V);
+            S.C[V] = FColor(P.R, P.G, P.B, P.A);
+        }
+        S.I.SetNumUninitialized(NI);
+        R.Raw(S.I.GetData(), NI * sizeof(int32));
+    }
+
+    const uint32 NumTrees = R.Get<uint32>();
+    if (NumTrees && (int64)NumTrees * 20 <= R.End - R.P)
+    {
+        FTVASection& S = D->Sections.AddDefaulted_GetRef();
+        S.Mat = 5;
+        for (uint32 T = 0; T < NumTrees; ++T)
+        {
+            const float X = R.Get<float>() * 100.f, Y = R.Get<float>() * 100.f, Z = R.Get<float>() * 100.f;
+            const float H = R.Get<float>() * 100.f, Rad = R.Get<float>() * 100.f;
+            AddTree(S, FVector(X, Y, Z), H, Rad, (int32)(FMath::Abs(X * 7 + Y * 13)) % 1009);
+        }
+    }
+
+    const uint32 NumStreets = R.Get<uint32>();
+    for (uint32 K = 0; K < NumStreets && R.bOk; ++K)
+    {
+        const uint16 Len = R.Get<uint16>();
+        TArray<ANSICHAR> Name;
+        Name.SetNumZeroed(Len + 1);
+        R.Raw(Name.GetData(), Len);
+        FTVAStreet& S = D->Streets.AddDefaulted_GetRef();
+        S.Name = UTF8_TO_TCHAR(Name.GetData());
+        const uint32 NP = R.Get<uint32>();
+        for (uint32 P = 0; P < NP && R.bOk; ++P)
+        {
+            const float X = R.Get<float>() * 100.f, Y = R.Get<float>() * 100.f;
+            S.Pts.Add(FVector2D(X0 + X, Y0 + Y));
+        }
+    }
+    D->bValid = R.bOk;
+    if (!R.bOk)
+    {
+        UE_LOG(LogTVA, Error, TEXT("Poškozená dlaždice %d,%d"), Key.X, Key.Y);
+    }
+    return D;
+}
+
+void ATVACity::ApplyTile(const TSharedPtr<FTVATileData>& Data, bool bSyncCollision)
+{
+    if (!Data.IsValid() || !Data->bValid || Loaded.Contains(Data->Key))
+    {
+        return;
+    }
+    const FIntPoint Key = Data->Key;
+    const double S = Meta.TileSize * 100.0;
+    UProceduralMeshComponent* Mesh = NewObject<UProceduralMeshComponent>(this, NAME_None, RF_Transient);
+    Mesh->SetupAttachment(RootComponent);
+    Mesh->SetMobility(EComponentMobility::Movable);
+    Mesh->bUseAsyncCooking = !bSyncCollision;
+    Mesh->SetRelativeLocation(FVector(Key.X * S, Key.Y * S, 0));
+    Mesh->SetCollisionProfileName(TEXT("BlockAll"));
+    Mesh->RegisterComponent();
+
+    UTexture2D* Tex = MakeTexture(Data->TexSize, Data->Mips);
+    if (Tex)
+    {
+        Textures.Add(Key, Tex);
+    }
+    auto Textured = [&](UMaterialInterface* Base) -> UMaterialInterface*
+    {
+        if (!Base || !Tex)
+        {
+            return Base;
+        }
+        UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(Base, Mesh);
+        M->SetTextureParameterValue(TEXT("Ortho"), Tex);
+        return M;
+    };
+    UMaterialInterface* Mats[6] = {Textured(MatTerrain), MatWall, Textured(MatRoof), MatFlat, MatWater, MatFlat};
+    int32 Index = 0;
+    for (const FTVASection& Sec : Data->Sections)
+    {
+        const bool bCollide = Sec.Mat <= 2;
+        Mesh->CreateMeshSection(Index, Sec.V, Sec.I, Sec.N, Sec.UV, Sec.C, TArray<FProcMeshTangent>(), bCollide);
+        if (Sec.Mat >= 0 && Sec.Mat < 6 && Mats[Sec.Mat])
+        {
+            Mesh->SetMaterial(Index, Mats[Sec.Mat]);
+        }
+        ++Index;
+    }
+    Loaded.Add(Key, Mesh);
+    Data->Sections.Empty();
+    Data->Mips.Empty();
+    Info.Add(Key, Data);
+    SetFarVisible(Key, false);
+}
+
+void ATVACity::UnloadTile(const FIntPoint& Key)
+{
+    if (UProceduralMeshComponent** M = Loaded.Find(Key))
+    {
+        (*M)->DestroyComponent();
+        Loaded.Remove(Key);
+    }
+    Textures.Remove(Key);
+    Info.Remove(Key);
+    SetFarVisible(Key, true);
+}
+
+void ATVACity::LoadImmediate(const FVector& Pos, float Radius)
+{
+    if (!EnsureMeta())
+    {
+        return;
+    }
+    const double S = Meta.TileSize * 100.0;
+    const FVector2D P(Pos);
+    const int32 R = FMath::CeilToInt(Radius / S);
+    const FIntPoint C = KeyAt(P);
+    for (int32 DY = -R; DY <= R; ++DY)
+    {
+        for (int32 DX = -R; DX <= R; ++DX)
+        {
+            const FIntPoint Key(C.X + DX, C.Y + DY);
+            const FVector2D Near(FMath::Clamp(P.X, Key.X * S, (Key.X + 1) * S), FMath::Clamp(P.Y, Key.Y * S, (Key.Y + 1) * S));
+            if (Known.Contains(Key) && !Loaded.Contains(Key) && FVector2D::Distance(Near, P) <= Radius)
+            {
+                ApplyTile(ReadTile(TVAData::Dir() / TEXT("map"), Key, Meta.TileSize, Meta.TexMargin), true);
+            }
+        }
+    }
+}
+
+void ATVACity::Preview()
+{
+    TArray<FIntPoint> Keys;
+    Loaded.GetKeys(Keys);
+    for (const FIntPoint& K : Keys)
+    {
+        UnloadTile(K);
+    }
+    LoadImmediate(GetActorLocation(), PreviewRadius);
+}
+
+void ATVACity::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    if (!Meta.bValid || !GetWorld() || !GetWorld()->IsGameWorld())
+    {
+        return;
+    }
+    BuildFarSome(40);
+
+    FVector Focus = FVector::ZeroVector;
+    if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+    {
+        FRotator Rot;
+        PC->GetPlayerViewPoint(Focus, Rot);
+        if (PC->GetPawn())
+        {
+            Focus = PC->GetPawn()->GetActorLocation();
+        }
+    }
+    const FVector2D P(Focus);
+    const double S = Meta.TileSize * 100.0;
+    auto Dist = [&](const FIntPoint& K)
+    {
+        const FVector2D Near(FMath::Clamp(P.X, K.X * S, (K.X + 1) * S), FMath::Clamp(P.Y, K.Y * S, (K.Y + 1) * S));
+        return FVector2D::Distance(Near, P);
+    };
+
+    TSharedPtr<FTVATileData> Data;
+    if (Ready.Dequeue(Data))
+    {
+        Pending.Remove(Data->Key);
+        if (Dist(Data->Key) <= LoadRadius + S * 0.5)
+        {
+            ApplyTile(Data, false);
+        }
+    }
+
+    TArray<FIntPoint> Drop;
+    for (const auto& Pair : Loaded)
+    {
+        if (Dist(Pair.Key) > LoadRadius + S * 0.6)
+        {
+            Drop.Add(Pair.Key);
+        }
+    }
+    if (Drop.Num())
+    {
+        UnloadTile(Drop[0]);
+    }
+
+    if (Pending.Num() >= 3)
+    {
+        return;
+    }
+    const FIntPoint C = KeyAt(P);
+    const int32 R = FMath::CeilToInt(LoadRadius / S);
+    FIntPoint Best;
+    double BestD = TNumericLimits<double>::Max();
+    for (int32 DY = -R; DY <= R; ++DY)
+    {
+        for (int32 DX = -R; DX <= R; ++DX)
+        {
+            const FIntPoint Key(C.X + DX, C.Y + DY);
+            const double D = Dist(Key);
+            if (D <= LoadRadius && D < BestD && Known.Contains(Key) && !Loaded.Contains(Key) && !Pending.Contains(Key))
+            {
+                BestD = D;
+                Best = Key;
+            }
+        }
+    }
+    if (BestD < TNumericLimits<double>::Max())
+    {
+        Pending.Add(Best);
+        const FString Dir = TVAData::Dir() / TEXT("map");
+        const double Size = Meta.TileSize, Margin = Meta.TexMargin;
+        TWeakObjectPtr<ATVACity> Weak(this);
+        Async(EAsyncExecution::ThreadPool, [Weak, Dir, Best, Size, Margin]()
+        {
+            TSharedPtr<FTVATileData> Tile = ReadTile(Dir, Best, Size, Margin);
+            AsyncTask(ENamedThreads::GameThread, [Weak, Tile]()
+            {
+                if (ATVACity* City = Weak.Get())
+                {
+                    City->Ready.Enqueue(Tile);
+                }
+            });
+        });
+    }
+}
+
+void ATVACity::LoadFar()
+{
+    if (!Unpack(TVAData::Dir() / TEXT("map/far.bin"), FarRaw) || FarRaw.Num() < 4)
+    {
+        return;
+    }
+    FMemory::Memcpy(&FarLeft, FarRaw.GetData(), 4);
+    FarTotal = FarLeft;
+    FarOffset = 4;
+    UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Generated/M_Terrain.M_Terrain"));
+    if (Base && FarTexture)
+    {
+        UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(Base, this);
+        M->SetTextureParameterValue(TEXT("Ortho"), FarTexture);
+        MatFar = M;
+    }
+}
+
+float ATVACity::FarProgress() const
+{
+    return FarTotal ? 1.f - (float)FarLeft / FarTotal : 1.f;
+}
+
+void ATVACity::SetFarVisible(const FIntPoint& Key, bool bVisible)
+{
+    if (UProceduralMeshComponent** M = Far.Find(Key))
+    {
+        (*M)->SetVisibility(bVisible);
+    }
+}
+
+void ATVACity::BuildFarSome(int32 Count)
+{
+    if (!FarLeft)
+    {
+        return;
+    }
+    FReader R(FarRaw, FarOffset);
+    const double S = Meta.TileSize * 100.0;
+    for (; Count > 0 && FarLeft > 0 && R.bOk; --Count, --FarLeft)
+    {
+        const int32 TX = R.Get<int32>(), TY = R.Get<int32>();
+        const FIntPoint Key(TX, TY);
+        TArray<float> H;
+        H.SetNumUninitialized(121);
+        R.Raw(H.GetData(), 121 * sizeof(float));
+        for (float& V : H)
+        {
+            V *= 100.f;
+        }
+
+        FTVASection Ground, Walls, Roofs;
+        const double FX = Meta.FarOrigin.X * 100.0, FY = Meta.FarOrigin.Y * 100.0, FS = Meta.FarSize * 100.0;
+        AddGrid(Ground, H, 11, (float)(S / 10.0), [&](float X, float Y)
+        {
+            return FVector2D((TX * S + X - FX) / FS, (TY * S + Y - FY) / FS);
+        });
+        AddSkirt(Ground, 11, 2500.f);
+
+        const uint32 NB = R.Get<uint32>();
+        for (uint32 B = 0; B < NB && R.bOk; ++B)
+        {
+            const float CX = R.Get<float>() * 100.f - (float)(TX * S), CY = R.Get<float>() * 100.f - (float)(TY * S);
+            const float Z0 = R.Get<float>() * 100.f - 200.f, Z1 = R.Get<float>() * 100.f;
+            const float HW = R.Get<float>() * 100.f, HL = R.Get<float>() * 100.f, Yaw = R.Get<float>();
+            uint8 Col[4];
+            R.Raw(Col, 4);
+            const FVector AX(FMath::Cos(Yaw), FMath::Sin(Yaw), 0), AY(-AX.Y, AX.X, 0);
+            const FVector C(CX, CY, 0);
+            const FVector Corner[4] = {C - AX * HW - AY * HL, C + AX * HW - AY * HL, C + AX * HW + AY * HL, C - AX * HW + AY * HL};
+            for (int32 E = 0; E < 4; ++E)
+            {
+                const FVector A = Corner[E], Bn = Corner[(E + 1) % 4];
+                const FVector Normal = FVector::CrossProduct(Bn - A, FVector::UpVector).GetSafeNormal();
+                const float Len = FVector::Dist(A, Bn) / 100.f, Tall = (Z1 - Z0) / 100.f - 2.f;
+                const int32 I0 = Walls.V.Num();
+                Walls.V.Append({A + FVector(0, 0, Z0), Bn + FVector(0, 0, Z0), A + FVector(0, 0, Z1), Bn + FVector(0, 0, Z1)});
+                Walls.N.Append({Normal, Normal, Normal, Normal});
+                Walls.UV.Append({FVector2D(0, -2), FVector2D(Len, -2), FVector2D(0, Tall), FVector2D(Len, Tall)});
+                for (int32 J = 0; J < 4; ++J) { Walls.C.Add(FColor(Col[0], Col[1], Col[2])); }
+                Tri(Walls, I0, I0 + 2, I0 + 1);
+                Tri(Walls, I0 + 1, I0 + 2, I0 + 3);
+            }
+            const int32 I0 = Roofs.V.Num();
+            for (int32 E = 0; E < 4; ++E)
+            {
+                Roofs.V.Add(Corner[E] + FVector(0, 0, Z1));
+                Roofs.N.Add(FVector::UpVector);
+                Roofs.UV.Add(FVector2D::ZeroVector);
+                Roofs.C.Add(FColor(128, 112, 104));
+            }
+            Tri(Roofs, I0, I0 + 3, I0 + 2);
+            Tri(Roofs, I0, I0 + 2, I0 + 1);
+        }
+        FarHeights.Add(Key, MoveTemp(H));
+
+        UProceduralMeshComponent* Mesh = NewObject<UProceduralMeshComponent>(this, NAME_None, RF_Transient);
+        Mesh->SetupAttachment(RootComponent);
+        Mesh->SetMobility(EComponentMobility::Movable);
+        Mesh->SetRelativeLocation(FVector(TX * S, TY * S, 0));
+        Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Mesh->SetCastShadow(false);
+        Mesh->RegisterComponent();
+        int32 Index = 0;
+        auto AddSec = [&](const FTVASection& Sec, UMaterialInterface* M)
+        {
+            if (Sec.V.Num())
+            {
+                Mesh->CreateMeshSection(Index, Sec.V, Sec.I, Sec.N, Sec.UV, Sec.C, TArray<FProcMeshTangent>(), false);
+                Mesh->SetMaterial(Index++, M);
+            }
+        };
+        AddSec(Ground, MatFar ? MatFar : MatTerrain);
+        AddSec(Walls, MatWall);
+        AddSec(Roofs, MatFlat);
+        Mesh->SetVisibility(!Loaded.Contains(Key));
+        Far.Add(Key, Mesh);
+    }
+    FarOffset = R.P - FarRaw.GetData();
+    if (!R.bOk)
+    {
+        FarLeft = 0;
+    }
+    if (!FarLeft)
+    {
+        FarRaw.Empty();
+    }
+}
+
+bool ATVACity::HeightAt(const FVector2D& Pos, float& OutZ) const
+{
+    const FIntPoint Key = KeyAt(Pos);
+    const double S = Meta.TileSize * 100.0;
+    const TArray<float>* H = nullptr;
+    int32 N = 11;
+    float Step = (float)(S / 10.0);
+    if (const TSharedPtr<FTVATileData>* D = Info.Find(Key))
+    {
+        H = &(*D)->H;
+        N = (*D)->N;
+        Step = (*D)->Step;
+    }
+    else
+    {
+        H = FarHeights.Find(Key);
+    }
+    if (!H)
+    {
+        return false;
+    }
+    const float X = (float)(Pos.X - Key.X * S) / Step, Y = (float)(Pos.Y - Key.Y * S) / Step;
+    const int32 I = FMath::Clamp(FMath::FloorToInt(X), 0, N - 2), J = FMath::Clamp(FMath::FloorToInt(Y), 0, N - 2);
+    const float FX = FMath::Clamp(X - I, 0.f, 1.f), FY = FMath::Clamp(Y - J, 0.f, 1.f);
+    const float H00 = (*H)[J * N + I], H10 = (*H)[J * N + I + 1], H01 = (*H)[(J + 1) * N + I], H11 = (*H)[(J + 1) * N + I + 1];
+    OutZ = FY > FX ? H00 + (H11 - H01) * FX + (H01 - H00) * FY : H00 + (H10 - H00) * FX + (H11 - H10) * FY;
+    return true;
+}
+
+FString ATVACity::StreetAt(const FVector2D& Pos) const
+{
+    const FIntPoint C = KeyAt(Pos);
+    double Best = 3500.0;
+    const FString* Name = nullptr;
+    for (int32 DY = -1; DY <= 1; ++DY)
+    {
+        for (int32 DX = -1; DX <= 1; ++DX)
+        {
+            const TSharedPtr<FTVATileData>* D = Info.Find(FIntPoint(C.X + DX, C.Y + DY));
+            if (!D)
+            {
+                continue;
+            }
+            for (const FTVAStreet& S : (*D)->Streets)
+            {
+                for (int32 I = 0; I + 1 < S.Pts.Num(); ++I)
+                {
+                    const double Dist = FVector2D::Distance(Pos, FMath::ClosestPointOnSegment2D(Pos, S.Pts[I], S.Pts[I + 1]));
+                    if (Dist < Best)
+                    {
+                        Best = Dist;
+                        Name = &S.Name;
+                    }
+                }
+            }
+        }
+    }
+    return Name ? *Name : FString();
+}
+
+namespace
+{
+    bool PickStreetPoint(ATVACity& City, const FString& Street, const FTVADistrict& District, int32 Seed,
+                         TFunctionRef<void(TArray<TPair<FVector2D, FVector2D>>&)> Collect, FVector2D& Out, FVector2D& OutDir)
+    {
+        TArray<TPair<FVector2D, FVector2D>> Found;
+        Collect(Found);
+        if (!Found.Num())
+        {
+            return false;
+        }
+        FRandomStream Rand(Seed);
+        const auto& P = Found[Rand.RandRange(0, Found.Num() - 1)];
+        Out = P.Key;
+        OutDir = P.Value;
+        return true;
+    }
+}
+
+bool ATVACity::FindStreetPoint(const FString& Street, const FTVADistrict& District, int32 Seed, FVector2D& Out, FVector2D& OutDir)
+{
+    if (!EnsureMeta() || District.Rings.Num() == 0)
+    {
+        return false;
+    }
+    FBox2D Box(ForceInit);
+    for (const auto& Ring : District.Rings)
+    {
+        for (const FVector2D& P : Ring)
+        {
+            Box += P;
+        }
+    }
+    const FIntPoint A = KeyAt(Box.Min), B = KeyAt(Box.Max);
+    auto Collect = [&](TArray<TPair<FVector2D, FVector2D>>& Found)
+    {
+        for (int32 Y = A.Y; Y <= B.Y; ++Y)
+        {
+            for (int32 X = A.X; X <= B.X; ++X)
+            {
+                const FIntPoint Key(X, Y);
+                if (!Known.Contains(Key))
+                {
+                    continue;
+                }
+                TSharedPtr<FTVATileData> D = Info.FindRef(Key);
+                if (!D.IsValid())
+                {
+                    D = ReadTile(TVAData::Dir() / TEXT("map"), Key, Meta.TileSize, Meta.TexMargin);
+                }
+                for (const FTVAStreet& S : D->Streets)
+                {
+                    if (!Street.IsEmpty() && S.Name != Street)
+                    {
+                        continue;
+                    }
+                    for (int32 I = 0; I + 1 < S.Pts.Num(); ++I)
+                    {
+                        const FVector2D Mid = (S.Pts[I] + S.Pts[I + 1]) * 0.5;
+                        if (District.Contains(Mid))
+                        {
+                            Found.Add({Mid, (S.Pts[I + 1] - S.Pts[I]).GetSafeNormal()});
+                        }
+                    }
+                }
+            }
+        }
+    };
+    return PickStreetPoint(*this, Street, District, Seed, Collect, Out, OutDir);
+}
+
+bool ATVACity::FindAnyStreetPoint(const FTVADistrict& District, int32 Seed, FVector2D& Out, FVector2D& OutDir)
+{
+    return FindStreetPoint(FString(), District, Seed, Out, OutDir);
+}
