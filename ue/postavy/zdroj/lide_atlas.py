@@ -175,7 +175,8 @@ def vyrob(D, W, OUT):
     for i, k in enumerate(kl): pal[i // 8 * 16:i // 8 * 16 + 16, i % 8 * 16:i % 8 * 16 + 16] = T.rgb(T.PALETA[k][0]) if k in T.PALETA else LATKY[k]
     ims.append(("paleta", pal))
     vel = lambda n: (576, 704) if n.startswith("oblicej") else (512, 512) if n[:4] in ("saty", "plas") else (320, 320) if n.startswith("vlasy") else (256, 256) if n[:4] in ("telo", "boty") else (112, 112) if n.startswith("oko") else (144, 144)
-    at = np.zeros((N, N, 3), np.float32) + .5; D_ = {}; x = y = rada = 0
+    at = np.zeros((N, N, 3), np.float32) + .74; D_ = {}      # volné místo je neutrální šedá, z ní se barví věci do ruky
+    x = y = rada = 0
     for n, a in sorted(ims, key=lambda t: (-vel(t[0])[1], t[0])):
         w, h = vel(n)
         if x + w > N: x = 0; y += rada; rada = 0

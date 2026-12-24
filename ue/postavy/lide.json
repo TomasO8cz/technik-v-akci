@@ -3885,5 +3885,59 @@
    "vyska_cm": 175.2
   }
  ],
+ "veci": {
+  "SM_Mobil": [
+   "#272729",
+   "#306f95"
+  ],
+  "SM_Hrnek": [
+   "#00adb5",
+   "#956c45"
+  ],
+  "SM_Hulka": [
+   "#956c45",
+   "#272729"
+  ],
+  "SM_Kufrik": [
+   "#272729",
+   "#00adb5",
+   "#ced1d6"
+  ],
+  "SM_Sroubovak": [
+   "#00adb5",
+   "#272729",
+   "#ced1d6"
+  ],
+  "SM_Vrtacka": [
+   "#272729",
+   "#00adb5",
+   "#ced1d6",
+   "#ce3030"
+  ],
+  "SM_Karta": [
+   "#ededeb",
+   "#ce3030"
+  ],
+  "SM_Tablet": [
+   "#272729",
+   "#306f95",
+   "#ededeb",
+   "#efc427"
+  ]
+ },
+ "v_ruce": {
+  "Phone": "SM_Mobil",
+  "Screw": "SM_Sroubovak",
+  "Drill": "SM_Vrtacka",
+  "Tablet": "SM_Tablet",
+  "RepairLoop": "SM_Sroubovak",
+  "LadderWork": "SM_Sroubovak",
+  "Drink": "SM_Hrnek",
+  "SitPhone": "SM_Mobil",
+  "Validate": "SM_Karta",
+  "WalkPhone": "SM_Mobil",
+  "WalkOld": "SM_Hulka",
+  "WalkBag": "SM_Kufrik"
+ },
  "kombinaci": 310952
 }

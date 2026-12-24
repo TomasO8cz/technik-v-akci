@@ -167,6 +167,18 @@ def cepice(kit, barva="latka", bambule=False, lem=None, vys=.0):
     kit.helmet_z = zb; return zb, cy, rx, ry
 
 
+def temeno(skin, vlasy, jm):
+    """Kůže hlavy schovaná pod vlasy dostane barvu vlasů, aby řídkými vlasy a ve zjednodušené verzi neprosvítala."""
+    t = BVHTree.FromPolygons([v.co for v in vlasy.data.vertices], [list(p.vertices) for p in vlasy.data.polygons]); me = skin.data; zem = min(v.co.z for v in vlasy.data.vertices); U = uvs(skin); r = np.array([a.value for a in me.attributes["oblast"].data])
+    from PIL import Image, ImageFilter
+    x, y, w, h = DL["vlasy_" + ("toigo_blunt_bob" if jm in VLASY_JAKO else jm)]; im = np.asarray(Image.open(os.path.join(OUT, "textury", "T_Lide_BC.jpg")).crop([round(v * N) for v in (x, y, x + w, y + h)]).convert("L").filter(ImageFilter.GaussianBlur(3))).astype(float); j, i = np.unravel_index(np.abs(im - np.percentile(im, 40)).argmin(), im.shape); bod = ((x * N + i + .5) / N, 1 - (y * N + j + .5) / N)      # jedno místo z vlasů, ať plochy zůstanou spojené
+    kryte = [v.co.z > max(zem, 1.40) and t.ray_cast(v.co + v.normal * .0005, v.normal, .045)[0] is not None for v in me.vertices]
+    for p in me.polygons:
+        if all(kryte[i] for i in p.vertices) and t.ray_cast(p.center + p.normal * .0005, p.normal, .045)[0] is not None:
+            U[p.loop_start:p.loop_start + p.loop_total] = bod; r[p.index] = VLASY
+    zapis(skin, U); me.attributes["oblast"].data.foreach_set("value", r)
+
+
 def vlasy_pod(o, zb, cy, rx, ry, dz=.012):
     """Vlasy pod čepicí: nad lemem pryč, co leží těsně u lemu, přitáhnout k hlavě."""
     orizni(o, zb + dz, True)
@@ -304,6 +316,7 @@ def sestav(S, uloz=True):
     for o in saty: zjednodus(o, 3000 if n == 1 else 1900)
     zjednodus(fr["boty"], 800)
     if "vlasy" in fr: zjednodus(fr["vlasy"], 1900)
+    if "vlasy" in fr and len(fr["vlasy"].data.polygons): temeno(skin, fr["vlasy"], S["vlasy"])
     if "bryle" in fr: zjednodus(fr["bryle"], 260)
     for q in kit.parts: usporne(q)
     casti_ = [skin, *fr.values(), *kit.parts]; casti_ = [o for o in casti_ if len(o.data.polygons)]
