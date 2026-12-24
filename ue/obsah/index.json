@@ -204,11 +204,11 @@
    "nazev": "Logika přejezdu",
    "tema": "Číslicová technika",
    "blok": "Elektronika a řízení",
-   "popis": "Číselné soustavy, hradla, Booleova algebra, klopné obvody a čítače.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Cvičný přejezd zvedá závory, když má jet vlak. Dvojková a šestnáctková soustava, hradla, klopné obvody a čítače, které nesmějí minout ani jednu nápravu.",
+   "soubor": "kapitoly/16-chrlice.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "17-reckovice-mokra-hora",
