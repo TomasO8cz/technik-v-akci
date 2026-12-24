@@ -19,7 +19,7 @@ import shapely
 from shapely.geometry import LineString, Point
 
 from koleje import mestske_casti
-from spolecne import HERE, UE, jtsk, pbf, stahni, ue, ue_body, unit, uloz_json, z_ue
+from spolecne import HERE, UE, Prekazky, jtsk, pbf, stahni, ue, ue_body, unit, uloz_json, z_ue
 
 INTENZITA_URL = ("https://services6.arcgis.com/fUWVlHWZNxUvTUh8/arcgis/rest/services/"
                  "intenzita_dopravy_pentlogram_2024/FeatureServer/0/query")
@@ -581,7 +581,31 @@ def bod_stavu(sit, k, r, pred_koncem):
     return np.array([p.x, p.y]), -h if r else h
 
 
+def prekazky(sit):
+    povrch = [i for i, u in enumerate(sit.useky) if not u["attr"]["tunel"]]
+    koleje = []
+    cesta = HERE / "koleje.json"
+    if cesta.exists():
+        for k in json.loads(cesta.read_text(encoding="utf-8"))["koleje"]:
+            b = np.array(k["body"], float).reshape(-1, 2)
+            koleje.append(LineString(np.column_stack(z_ue(b[:, 0], b[:, 1]))))
+    return Prekazky([sit.linie[i] for i in povrch], [sit.useky[i]["attr"]["sirka"] / 2 for i in povrch],
+                    koleje, 0.2, 1.5)
+
+
+def volne_misto(prek, bod, ven, podel):
+    """Nejbližší místo pro sloupek: dál od vozovky (vektor ven) nebo podél ní (vektor podel)."""
+    posuny = sorted(((a, b) for a in (0, 0.5, 1.0, 1.6, 2.4, 3.4, 4.8) for b in (0, 1.0, -1.0, 2.0, -2.0, 4.0, 6.0, -4.0)),
+                    key=lambda t: t[0] + abs(t[1]) * 0.8)
+    for a, b in posuny:
+        p = bod + ven * a + podel * b
+        if prek.volno(p):
+            return p
+    return bod
+
+
 def semafory(sit, body, zkr, casti_hry):
+    prek = prekazky(sit)
     na_siti = {}                                                 # uzel OSM -> [(úsek, s)]
     for k, u in enumerate(sit.useky):
         s = 0.0
@@ -689,9 +713,10 @@ def semafory(sit, body, zkr, casti_hry):
             a = sit.useky[k]["attr"]
             p, h = bod_stavu(sit, k, r, stop)
             bok = vpravo_od(h)
-            hlava(p + bok * (a["sirka"] / 2 + 0.6), -h, "semafor_auta", sk[st], st)
-            if a["jedno"] and sit.pocet_pruhu(k, r) >= 2:
-                hlava(p - bok * (a["sirka"] / 2 + 0.6), -h, "semafor_auta", sk[st], st)
+            strany = (1, -1) if a["jedno"] and sit.pocet_pruhu(k, r) >= 2 else (1,)
+            for strana in strany:
+                kraj = p + bok * strana * (a["sirka"] / 2 + 0.6)
+                hlava(volne_misto(prek, kraj, bok * strana, -h), -h, "semafor_auta", sk[st], st)
             rizeni[st] = (kid, sk[st], stop)
 
         chodci = {}
@@ -712,8 +737,9 @@ def semafory(sit, body, zkr, casti_hry):
             chodci[gid] = zel
             p = sit.pos[n]
             bok = vpravo_od(h) * (sit.useky[k]["attr"]["sirka"] / 2 + 0.7)
-            hlava(p + bok, -bok, "semafor_chodci", gid)
-            hlava(p - bok, bok, "semafor_chodci", gid)
+            ven = unit(bok)
+            for strana in (1, -1):
+                hlava(volne_misto(prek, p + bok * strana, ven * strana, h), -bok * strana, "semafor_chodci", gid)
         faze += [{"id": g, "typ": "chodci", "zelena": z} for g, z in sorted(chodci.items())]
         x, y = ue(*stred)
         zaznam = {"id": kid, "x": x, "y": y, "cyklus": cyklus, "posun": (kid * 17) % cyklus,

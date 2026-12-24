@@ -70,7 +70,7 @@ Nahrazují pro šaliny pole `trasy` a `vzdalenost` z `dpmb.json`; délky se liš
 
 Všechny ulice sjízdné autem v Brně a 1,5 km za hranicí: 1 880 km, 21 tisíc úseků, z toho na 504 km je
 intenzita dopravy z měření BKOM. Síť je orientovaný graf, dá se po ní hledat trasa (navigace) i řídit provoz.
-Vodorovné značení tu není, to kreslí `ue/mapa/znaceni.py`; šířka silnice se počítá stejně jako tam.
+Vodorovné značení tu není, to patří k mapě (`ue/mapa`); šířka silnice se počítá stejně jako tam.
 
 `uzly` = seznam `[x, y]`. Úsek:
 
@@ -110,16 +110,50 @@ Ukázka je ve funkci `trasa` v `zkontroluj_silnice.py`.
 - Úsek na křižovatku odkazuje v `rizeni_*`: `{typ: "semafor", krizovatka, skupina, stop}`.
 
 Polohy semaforů jsou z OpenStreetMap. **Fázové plány jsou odhad**: dva směry střídavě, zelená podle intenzity,
-chodci souběžně s kolmým směrem, bez samostatných šipek a bez preference MHD.
+chodci souběžně s kolmým směrem, bez samostatných šipek a bez preference MHD. Asi 3 % návěstidel stojí
+v těsných místech krajem ve vozovce nebo v průjezdu šaliny, protože jinde v okolí nebylo místo.
+
+## Svislé značky: `znacky.json`
+
+9 700 sloupků a 10 800 desek. `sloupky[]`: `x`, `y` (pata sloupku), `yaw`, `desky`, `zdroj`.
+
+- `yaw` je směr, kam se dívá líc značky (stejně jako +X modelu).
+- `desky`: `{kod, z}` shora dolů, `kod` = český kód značky (`P2`, `B20a_30`, `IZ4a_Brno` …), `z` = výška
+  středu desky nad zemí v cm.
+- `zdroj`: `osm` = značka je v datech (jen začátek a konec Brna); `osm_omezeni` = v datech je pravidlo
+  (jednosměrka, zóna, rychlost, zákaz odbočení), poloha sloupku je odvozená; `odhad` = odvozeno z toho,
+  jak by to na takové ulici mělo být (přednosti, přechody, slepé ulice, prahy).
+
+**Které značky skutečně stojí a kde, z otevřených dat zjistit nejde.** Rozmístění je odvozené z pravidel,
+od skutečnosti se bude lišit a část značek (parkování, zákazy zastavení, tabule, dodatkové tabulky) chybí.
+
+## Modely značek a semaforů: `modely/`
+
+FBX (1 jednotka = 1 cm, Z nahoru), totéž v `modely/glb/` pro HTML verzi (metry), grafika v `modely/textury/`,
+přehled v `modely/katalog.json`. Grafika je vlastní zjednodušená kresba podle českých vzorů.
+
+- **Deska** (`<kod>.fbx`): líc k +X, počátek uprostřed desky, zadní strana 3 cm před osou sloupku (počátek
+  stačí dát na osu sloupku do výšky `z`). Materiály `znacka_<kod>` (textura `textury/<kod>.png`) a
+  `znacka_rub`.
+- **Sloupek** (`sloupek.fbx`): 100 cm vysoký, průměr 6 cm, počátek dole. Měřítko Z = (výška horní desky
+  + polovina její výšky z `katalog.json`) / 100.
+- **Semafory** `semafor_auta.fbx` (356 cm) a `semafor_chodci.fbx` (296 cm) i se sloupem, počátek dole,
+  světla k +X. Sloty `svetlo_cervene`, `svetlo_zlute`, `svetlo_zelene`, `svetlo_chodec_stuj`,
+  `svetlo_chodec_volno`: vypnuté = ztlumit, zapnuté = svítivý materiál (barvy v `katalog.json`).
+
+Do hry je vhodné dávat značky jako instance (jedna na kód), je jich přes deset tisíc.
 
 ## Sestavení a kontrola
 
 ```
-pip install osmium shapely pyproj numpy matplotlib
+pip install osmium shapely pyproj numpy matplotlib pillow bpy==5.1.0
 python koleje.py                 # výřez OSM stáhne do ue/_raw/doprava/
 python silnice.py                # sit.json a semafory.json
+python znacky.py                 # znacky.json (po silnice.py)
+python modely.py --nahled nahledy
 python zkontroluj_koleje.py      # návaznost, lomy, výhybky, trasy
 python zkontroluj_silnice.py     # pruhy, souvislost, hledání tras, fáze semaforů
+python zkontroluj_znacky.py      # modely ke všem značkám, rozměry FBX, sloupky mimo vozovku
 python nahled_koleje.py ceska.png --zastavka Česká --polomer 200
 python nahled_silnice.py krizovatka.png --xy 2614 1030 --polomer 60
 ```
@@ -133,4 +167,4 @@ Do titulků hry patří:
 - KORDIS JMK, jízdní řády GTFS (CC BY 4.0)
 - statutární město Brno, data.brno.cz (CC BY 4.0, CC BY-SA)
 
-`koleje.json`, `sit.json` a `semafory.json` jsou pod ODbL 1.0. Trasy vznikly s pomocí `ue/dpmb/dpmb.json` (CC BY-SA 4.0).
+`koleje.json`, `sit.json`, `semafory.json` a `znacky.json` jsou pod ODbL 1.0. Trasy vznikly s pomocí `ue/dpmb/dpmb.json` (CC BY-SA 4.0).

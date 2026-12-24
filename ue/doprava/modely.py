@@ -100,7 +100,8 @@ class Platno:
         self.d.line(pts, fill=barva, width=s, joint="curve")
 
     def elipsa(self, c, r, barva):
-        (x, y), rx, ry = self.px(c), r / 2 * self.W, r / 2 * self.H
+        (x, y), rx = self.px(c), r / 2 * min(self.W, self.H)
+        ry = rx
         self.d.ellipse([x - rx, y - ry, x + rx, y + ry], fill=barva)
 
     def text(self, c, t, vyska, barva, max_sirka=1.7):
@@ -262,6 +263,7 @@ def piktogram(barva, stoji):
 # ---------------------------------------------------------------- Blender
 def blender():
     import bpy
+    from mathutils import Matrix
 
     def lin(h):
         c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
@@ -339,13 +341,14 @@ def blender():
         ob.select_set(True)
         bpy.context.view_layer.objects.active = ob
         sc.unit_settings.scale_length = 0.01
-        ob.scale = (1, 1, 1)
+        ob.data.transform(Matrix.Scale(100, 4))     # FBX: 1 jednotka = 1 cm (UE)
         bpy.ops.export_scene.fbx(
             filepath=str(OUT / f"{jmeno}.fbx"), use_selection=True, object_types={"MESH"}, axis_forward="Y",
             axis_up="Z", global_scale=1.0, apply_unit_scale=True, apply_scale_options="FBX_SCALE_NONE",
             mesh_smooth_type="FACE", use_mesh_modifiers=False, bake_anim=False, add_leaf_bones=False,
             path_mode="STRIP", embed_textures=False)
         sc.unit_settings.scale_length = 1.0
+        ob.data.transform(Matrix.Scale(0.01, 4))    # glTF: metry
         bpy.ops.export_scene.gltf(filepath=str(OUT / "glb" / f"{jmeno}.glb"), export_format="GLB",
                                   use_selection=True, export_yup=True, export_animations=False)
 

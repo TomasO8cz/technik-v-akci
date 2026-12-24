@@ -18,12 +18,12 @@ import shapely
 from shapely.geometry import LineString, Point
 
 from koleje import mestske_casti
-from spolecne import HERE, jtsk, pbf, ue, unit, uloz_json
+from spolecne import HERE, Prekazky, jtsk, pbf, ue, unit, uloz_json
 
 # poloměr sloučení na jeden sloupek a pořadí desek shora
 SLOUCIT_CM, SPODEK_CM = 400, 220
 PORADI = ["P2", "P4", "P6", "B2", "IP4b", "C1"]
-VYSKA_CM = {"P2": 71, "P4": 79, "P6": 70, "IP": 75, "IP10a": 75, "IZ4a": 50, "IZ4b": 50, "IZ5": 75, "IZ8": 100,
+VYSKA_CM = {"P2": 71, "P4": 79, "P6": 70, "IP": 75, "IP4b": 60, "IP10a": 75, "IZ4a": 50, "IZ4b": 50, "IZ5": 75, "IZ8": 100,
             "A": 79, "B": 70, "C": 70}
 RANK = {"motorway": 7, "trunk": 6, "primary": 5, "secondary": 4, "tertiary": 3, "unclassified": 2,
         "residential": 2, "living_street": 1, "service": 0}
@@ -62,14 +62,30 @@ def natoceni(v):
 
 
 class Znacky:
-    def __init__(self):
+    def __init__(self, prekazky):
         self.vse = []
+        self.prekazky = prekazky
+        self.vypusteno = 0
 
     def pridej(self, usek, r, od_zacatku, kod, zdroj, strana=1, celem_vzad=True, odsazeni=70):
         """Sloupek vedle vozovky. strana 1 = vpravo po směru jízdy; celem_vzad = čelem k přijíždějícím."""
-        p, h = usek.misto(r, od_zacatku)
-        vpravo = np.array([-h[1], h[0]])
-        bod = p + vpravo * strana * (usek.u["sirka"] / 2 + odsazeni)
+        def misto(bok, dozadu, ven):
+            p, h = usek.misto(r, od_zacatku - dozadu)
+            vpravo = np.array([-h[1], h[0]])
+            return p + vpravo * bok * (usek.u["sirka"] / 2 + odsazeni + ven), h
+
+        # nejdřív na správné straně; druhá strana jen pro značky, které z dat plynou
+        strany = (strana,) if zdroj == "odhad" else (strana, -strana)
+        for bok, dozadu, ven in ((b, d, v) for b in strany for d in (0, 150, 300, 500, 800, 1200)
+                                 for v in (0, 60, 130, 220, 340, 500) if d <= max(od_zacatku, 0)):
+            bod, h = misto(bok, dozadu, ven)
+            if self.prekazky.volno(bod):
+                break
+        else:                                                   # není kam: odhadnutou značku radši vynechat
+            if zdroj == "odhad":
+                self.vypusteno += 1
+                return
+            bod, h = misto(strana, 0, 0)
         self.vse.append({"bod": bod, "yaw": natoceni(-h if celem_vzad else h), "kod": kod, "zdroj": zdroj})
 
     def sloupky(self):
@@ -314,7 +330,11 @@ def main():
     ap.add_argument("--pbf")
     args = ap.parse_args()
     d = json.loads((HERE / "sit.json").read_text(encoding="utf-8"))
-    z = Znacky()
+    kol = json.loads((HERE / "koleje.json").read_text(encoding="utf-8"))["koleje"]
+    povrch = [u for u in d["useky"] if not u.get("tunel")]
+    z = Znacky(Prekazky([LineString(np.array(u["body"], float).reshape(-1, 2)) for u in povrch],
+                        [u["sirka"] / 2 for u in povrch],
+                        [LineString(np.array(k["body"], float).reshape(-1, 2)) for k in kol], 20, 150))
     odvod(d, z)
     uzlu, desek = hranice_mesta(d, z, pbf(args.pbf))
     sloupky = z.sloupky()
@@ -324,7 +344,8 @@ def main():
         "poznamka": "zdroj: osm = značka je v datech; osm_omezeni = pravidlo je v datech, poloha odvozená; odhad",
         "sloupky": sloupky})
     kody = collections.Counter(x["kod"] for s in sloupky for x in s["desky"])
-    print(f"sloupků {len(sloupky)}, desek {sum(kody.values())}; hranice města {uzlu} bodů -> {desek} značek")
+    print(f"sloupků {len(sloupky)}, desek {sum(kody.values())}; hranice města {uzlu} bodů -> {desek} značek; "
+          f"pro {z.vypusteno} odhadnutých nebylo místo")
     print(dict(sorted(kody.items(), key=lambda t: -t[1])))
     print("zdroj:", dict(collections.Counter(s["zdroj"] for s in sloupky)))
 

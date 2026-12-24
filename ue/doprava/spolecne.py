@@ -66,6 +66,27 @@ def unit(v):
     return v / n if n > 1e-12 else np.array([1.0, 0.0])
 
 
+class Prekazky:
+    """Kde nesmí stát sloupek: na vozovce a v průjezdu šaliny. Vše ve stejných jednotkách (m nebo cm)."""
+
+    def __init__(self, vozovky, polosirky, koleje, odstup_kraj, odstup_kolej):
+        import shapely
+        self.shapely = shapely
+        self.vozovky = np.array(vozovky, dtype=object)
+        self.polosirky = np.asarray(polosirky, float) + odstup_kraj
+        self.sv = shapely.STRtree(self.vozovky)
+        self.koleje = np.array(koleje, dtype=object)
+        self.sk = shapely.STRtree(self.koleje) if len(koleje) else None
+        self.odstup_kolej = odstup_kolej
+
+    def volno(self, bod):
+        p = self.shapely.points(float(bod[0]), float(bod[1]))
+        j = self.sv.query(p, predicate="dwithin", distance=float(self.polosirky.max()))
+        if len(j) and (self.shapely.distance(p, self.vozovky[j]) < self.polosirky[j]).any():
+            return False
+        return self.sk is None or not len(self.sk.query(p, predicate="dwithin", distance=self.odstup_kolej))
+
+
 def uloz_json(path, data):
     """Zapíše JSON tak, aby každý prvek dlouhého seznamu byl na svém řádku (čitelný rozdíl v gitu)."""
     def kus(v):
