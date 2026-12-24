@@ -153,6 +153,30 @@
   [
    "jako kruh – Token Ring přes hub.",
    "jako kruh. Kabely vedou do rozbočovače MAU, data obíhají dokola."
+  ],
+  [
+   "Jak může LOGICKY fungovat fyzicky hvězdicová síť (Token Ring přes MAU)?",
+   "Kde v síti Token Ring s rozbočovačem MAU vzniká logický kruh?"
+  ],
+  [
+   "Jako kruh",
+   "Uvnitř rozbočovače, kabely tvoří hvězdu"
+  ],
+  [
+   "Jako full mesh",
+   "V kabelech natažených od počítače k počítači"
+  ],
+  [
+   "Jako bezdrátová mesh",
+   "V bezdrátovém spojení mezi počítači"
+  ],
+  [
+   "Nijak, logika = fyzika",
+   "Nikde, data jdou vždy všem najednou"
+  ],
+  [
+   "Fyzicky hvězdicová síť může logicky fungovat jako kruh. Kabely vedou do rozbočovače MAU, data obíhají dokola.",
+   "Kabely vedou od počítačů do rozbočovače MAU, takže síť vypadá jako hvězda. Data ale uvnitř obíhají od jednoho zařízení k druhému dokola."
   ]
  ],
  "01-g08": [
@@ -208,11 +232,31 @@
  "01-h06": [
   [
    "Jak se dnes používá sběrnicová topologie?",
-   "Jak se dnes používá sběrnicová topologie v běžných sítích LAN?"
+   "Proč se sběrnicová topologie v dnešních sítích LAN téměř nepoužívá?"
   ],
   [
    "téměř nepoužívá – je převážně historická",
    "v sítích LAN téměř nepoužívá, je převážně historická"
+  ],
+  [
+   "Téměř vůbec",
+   "Porucha společného kabelu vyřadí celou síť"
+  ],
+  [
+   "Je nejrozšířenější v LAN",
+   "Potřebuje nejvíc kabelů ze všech topologií"
+  ],
+  [
+   "V páteřních sítích",
+   "Dokáže propojit jen dva počítače"
+  ],
+  [
+   "V datových centrech",
+   "Nedá se připojit k internetu"
+  ],
+  [
+   "Sběrnice se dnes v sítích LAN téměř nepoužívá, je převážně historická.",
+   "Všichni sdílejí jeden kabel: porucha zastaví všechny a při větším provozu vznikají kolize. Proto ji nahradila hvězda se switchem."
   ]
  ],
  "01-h07": [
@@ -301,6 +345,52 @@
   [
    "Nejdřív proud, jinak se nic nerozsvítí.",
    "Nejdřív najdu příčinu výpadku, pak teprve zapnu."
+  ]
+ ],
+ "01-a05": [
+  [
+   "Jak se v textu o topologiích nazývají jednotlivá zařízení v síti?",
+   "Jak se v popisu topologie souhrnně nazývají zařízení zapojená do sítě?"
+  ]
+ ],
+ "01-g01": [
+  [
+   "Co je HYBRIDNÍ topologie?",
+   "Firma má v jedné budově hvězdu, v druhé kruh a obě sítě propojila. Jakou topologii má celek?"
+  ],
+  [
+   "Kombinace dvou nebo více základních topologií",
+   "Hybridní"
+  ],
+  [
+   "Síť jen pro bezdrátová zařízení",
+   "Full mesh"
+  ],
+  [
+   "Kruh se dvěma tokeny",
+   "Sběrnicovou"
+  ],
+  [
+   "Síť bez jakýchkoli kabelů",
+   "Dvojitý kruh"
+  ],
+  [
+   "Hybridní topologie kombinuje dvě nebo více základních topologií.",
+   "Spojením dvou nebo více základních topologií vznikne hybridní topologie."
+  ]
+ ],
+ "01-g02": [
+  [
+   "Která topologie je příkladem hybridu hvězdy a sběrnice?",
+   "Několik hvězd je připojených na společnou páteřní sběrnici. Jak se taková topologie jmenuje?"
+  ],
+  [
+   "Žádná, to nejde kombinovat",
+   "Bezdrátová"
+  ],
+  [
+   "Stromová topologie je hybrid: kombinace hvězdicové a sběrnicové topologie.",
+   "Stromová topologie kombinuje hvězdu a sběrnici. V dnešních sítích páteř nahrazuje kořenový switch."
   ]
  ]
 }

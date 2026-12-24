@@ -1190,7 +1190,7 @@
   {
    "id": "01-a05",
    "tema": "Základy",
-   "text": "Jak se v textu o topologiích nazývají jednotlivá zařízení v síti?",
+   "text": "Jak se v popisu topologie souhrnně nazývají zařízení zapojená do sítě?",
    "moznosti": [
     "Uzly",
     "Kořeny",
@@ -1867,30 +1867,30 @@
   {
    "id": "01-g01",
    "tema": "Další",
-   "text": "Co je HYBRIDNÍ topologie?",
+   "text": "Firma má v jedné budově hvězdu, v druhé kruh a obě sítě propojila. Jakou topologii má celek?",
    "moznosti": [
-    "Kombinace dvou nebo více základních topologií",
-    "Síť jen pro bezdrátová zařízení",
-    "Kruh se dvěma tokeny",
-    "Síť bez jakýchkoli kabelů"
+    "Hybridní",
+    "Full mesh",
+    "Sběrnicovou",
+    "Dvojitý kruh"
    ],
    "spravna": 0,
-   "vysvetleni": "Hybridní topologie kombinuje dvě nebo více základních topologií.",
+   "vysvetleni": "Spojením dvou nebo více základních topologií vznikne hybridní topologie.",
    "obtiznost": 1,
    "cas": 60
   },
   {
    "id": "01-g02",
    "tema": "Další",
-   "text": "Která topologie je příkladem hybridu hvězdy a sběrnice?",
+   "text": "Několik hvězd je připojených na společnou páteřní sběrnici. Jak se taková topologie jmenuje?",
    "moznosti": [
     "Stromová",
     "Kruhová",
     "Full mesh",
-    "Žádná, to nejde kombinovat"
+    "Bezdrátová"
    ],
    "spravna": 0,
-   "vysvetleni": "Stromová topologie je hybrid: kombinace hvězdicové a sběrnicové topologie.",
+   "vysvetleni": "Stromová topologie kombinuje hvězdu a sběrnici. V dnešních sítích páteř nahrazuje kořenový switch.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1957,15 +1957,15 @@
   {
    "id": "01-g07",
    "tema": "Další",
-   "text": "Jak může LOGICKY fungovat fyzicky hvězdicová síť (Token Ring přes MAU)?",
+   "text": "Kde v síti Token Ring s rozbočovačem MAU vzniká logický kruh?",
    "moznosti": [
-    "Jako kruh",
-    "Jako full mesh",
-    "Jako bezdrátová mesh",
-    "Nijak, logika = fyzika"
+    "Uvnitř rozbočovače, kabely tvoří hvězdu",
+    "V kabelech natažených od počítače k počítači",
+    "V bezdrátovém spojení mezi počítači",
+    "Nikde, data jdou vždy všem najednou"
    ],
    "spravna": 0,
-   "vysvetleni": "Fyzicky hvězdicová síť může logicky fungovat jako kruh. Kabely vedou do rozbočovače MAU, data obíhají dokola.",
+   "vysvetleni": "Kabely vedou od počítačů do rozbočovače MAU, takže síť vypadá jako hvězda. Data ale uvnitř obíhají od jednoho zařízení k druhému dokola.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -2062,15 +2062,15 @@
   {
    "id": "01-h06",
    "tema": "Srovnání",
-   "text": "Jak se dnes používá sběrnicová topologie v běžných sítích LAN?",
+   "text": "Proč se sběrnicová topologie v dnešních sítích LAN téměř nepoužívá?",
    "moznosti": [
-    "Téměř vůbec",
-    "Je nejrozšířenější v LAN",
-    "V páteřních sítích",
-    "V datových centrech"
+    "Porucha společného kabelu vyřadí celou síť",
+    "Potřebuje nejvíc kabelů ze všech topologií",
+    "Dokáže propojit jen dva počítače",
+    "Nedá se připojit k internetu"
    ],
    "spravna": 0,
-   "vysvetleni": "Sběrnice se dnes v sítích LAN téměř nepoužívá, je převážně historická.",
+   "vysvetleni": "Všichni sdílejí jeden kabel: porucha zastaví všechny a při větším provozu vznikají kolize. Proto ji nahradila hvězda se switchem.",
    "obtiznost": 1,
    "cas": 60
   },
