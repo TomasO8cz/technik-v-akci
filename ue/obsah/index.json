@@ -373,11 +373,11 @@
    "nazev": "Světla v divadle",
    "tema": "Světelná technika a velké opakování",
    "blok": "Velké finále",
-   "popis": "Lumeny, luxy, měrný výkon, LED a závěrečná zkouška ze všech kapitol.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Galavečer v plném divadle, pan Šidlo v první řadě a světla celého sálu na jeho krabici. Lumeny, luxy, stmívání, nouzové osvětlení a zkouška ze všech městských částí.",
+   "soubor": "kapitoly/29-brno-stred.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 48
   }
  ]
 }

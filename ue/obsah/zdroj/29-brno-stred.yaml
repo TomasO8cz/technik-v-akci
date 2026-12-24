@@ -1,0 +1,424 @@
+poradi: 29
+mestska_cast: Brno-střed
+nazev: Světla v divadle
+tema: Světelná technika a velké opakování
+popis: "Galavečer v plném divadle, pan Šidlo v první řadě a světla celého sálu na jeho krabici. Lumeny, luxy, stmívání, nouzové osvětlení a zkouška ze všech městských částí."
+obtiznost: 3
+rvp:
+- "26-51-H/01 Elektrikář, okruh Elektrická zařízení a spotřebiče: světelná technika, svítidla a světelné zdroje"
+- "26-41-L/01 Mechanik elektrotechnik: souhrnné opakování všech okruhů"
+cile:
+- "rozlišit světelný tok, osvětlenost a měrný výkon a spočítat je"
+- "vybrat světelný zdroj podle účinnosti, barvy světla a podání barev"
+- "vysvětlit napájení a stmívání LED a účel nouzového osvětlení"
+- "použít znalosti ze všech 28 předchozích kapitol"
+postavy:
+  zuzana: ["Zuzana", "osvětlovačka", "#c026d3"]
+  sidlo: ["Pan Šidlo", "majitel SidiVoltu", "#eab308"]
+  dana: ["Dana", "revizní technička", "#dc2626"]
+  profesor: ["Profesor Brázda", "vyučující elektroniky", "#0ea5e9"]
+  inspektorka: ["Inspektorka Nováková", "obchodní inspekce", "#64748b"]
+uvod:
+- marta: "Brno-střed. Divadlo je na večer vyprodané a první řada patří <b>panu Šidlovi</b>. Sponzor večera."
+- viktor: "Tak ho chytíme hned u šatny!"
+- marta: "Na to je tu inspekce s policií. Přijdou, až budou mít v ruce poslední důkaz. My jsme tu kvůli něčemu jinému."
+- ty: "Kvůli lidem v hledišti. Aby se rozsvítilo, když má, a hlavně aby se <b>dalo odejít</b>, kdyby zhaslo všechno."
+- marta: "Máme čas do sedmi večer. Tohle je velká zkouška. Ze všeho, co jste se po Brně naučili."
+mise:
+- nazev: Dvacet pět tisíc lumenů
+  klient: Divadlo v centru
+  misto: ["jeviště", "divadlo", "Dvořákova", 49.19631, 16.61254]
+  problem: "Nové reflektory svítí slabě a červený kostým v nich vypadá hnědě."
+  temata: ["Světlo a osvětlení"]
+  rozhovor:
+  - zuzana: "Kousek odsud, v Mahenově divadle, svítily žárovky už v roce <b>1882</b>. A já mám dnes na jevišti tmu. S úplně novými reflektory!"
+  - viktor: "Na krabici stojí 25 000 lumenů. A žlutý blesk. To je určitě spousta luxů!"
+  - ty: "Pozor, to není totéž. <b>Lumeny</b> říkají, kolik světla zdroj vydá. <b>Luxy</b>, kolik ho dopadne na metr čtvereční."
+  - viktor: "Luxmetr na podlaze ukazuje <b>180 luxů</b>. Zuzana potřebuje aspoň pět set."
+  - ty: "Jeviště pod reflektorem má 45 metrů čtverečních. 180 krát 45 je <b>8 100 lumenů</b>. Zbylých sedmnáct tisíc je jen na krabici."
+  - viktor: "Tak jsme to mohli poznat i bez luxmetru? Podle štítku?"
+  - ty: "Mohli. Příkon je 90 wattů. 25 000 děleno 90 je skoro <b>280 lumenů na watt</b>. Běžné LED reflektory mají zhruba 100 až 150."
+  - zuzana: "A proč je ten červený plášť hnědý?"
+  - ty: "Kvůli <b>podání barev</b>. Tyhle mají index 62 ze sta. Na jeviště chceš přes devadesát, jinak ve světle některé barvy chybí."
+  - viktor: "Vracím staré reflektory. Tah dolů na podlahu, vypnuto, zajištěno. A nechat <b>vychladnout</b>, halogen pálí ještě dlouho."
+  poznamky:
+  - "<b>Světelný tok</b> Φ v lumenech (lm): kolik světla zdroj vydá."
+  - "<b>Osvětlenost</b> E v luxech (lx): kolik světla dopadne na plochu. <b>E = Φ : S</b>. Měří se luxmetrem."
+  - "<b>Měrný výkon</b> v lm/W: kolik světla je z jednoho wattu. Halogen má asi 20, LED 100 a víc."
+  - "<b>Podání barev Ra</b>: nejvyšší hodnota je 100. Čím blíž, tím věrnější barvy."
+  - "<b>Barva světla</b> v kelvinech: 2 700 K teplá, 6 500 K studená bílá."
+  - "Svítidlo nad lidmi musí mít kromě držáku i <b>pojistné lanko</b> nebo řetízek."
+  kroky:
+  - ["Změřit osvětlenost luxmetrem", "180 lx. Kostýmy smutní."]
+  - ["Spočítat skutečný světelný tok", "8 100 lm místo 25 000."]
+  - ["Spustit tah a vyměnit reflektory", "Vypnuto, vychladlo, lanko drží."]
+  - ["Změřit znovu", "560 lx. Červená je zase červená."]
+  odmena: 6000
+  dokonceno: "Jeviště svítí. Zuzana si na zeď připsala dnešní datum hned pod rok 1882."
+- nazev: Krabice, která řídí všechno
+  klient: Divadlo v centru
+  misto: ["světelná kabina", "divadlo", "Rooseveltova", 49.19787, 16.61062]
+  problem: "Řídicí skříň SidiVolt stmívá sál. A s ním i to, co se stmívat nikdy nesmí."
+  temata: ["Stmívání a nouzové osvětlení"]
+  rozhovor:
+  - sidlo: "Á, technici! Moje skříň řídí celý sál jedním knoflíkem. Koukejte: stáhnu ho a je krásná tma."
+  - viktor: "Stropní LED při tom blikají jako diskotéka."
+  - ty: "Tahle skříň usekává kus každé <b>půlvlny</b>. Žárovce to stačí. LED má svůj napájecí zdroj a ten musí být na stmívání stavěný."
+  - zuzana: "A proč mi zhasly i zelené značky <b>východů</b>?"
+  - sidlo: "No přece aby nerušily! Diváci si to přáli."
+  - ty: "Diváci si hlavně přejí dostat se ven. Nouzové osvětlení musí svítit právě ve chvíli, kdy vypadne všechno ostatní. A <b>nikdo</b> ho nesmí stáhnout knoflíkem."
+  - sidlo: "Víte, kolik stojí baterie do každé takové značky?"
+  - ty: "Méně než jedna chyba. Nouzová svítidla vracím na <b>vlastní obvod</b>, mimo stmívač, a každé dostane zpátky svou baterii."
+  - viktor: "Vypínám skříň, zajišťuji a ověřuji, že je bez napětí. Uvnitř… svorky dohněda a <b>větrák není zapojený</b>!"
+  - zuzana: "Tak ven s ní. Dnes večer pojede můj starý stmívač a pult. Ty znám dvacet let."
+  poznamky:
+  - "LED se napájí <b>stálým proudem</b>. Malá změna napětí by proud změnila mnohonásobně."
+  - "<b>Fázový stmívač</b> s triakem sepne až v části půlvlny. Hodí se pro žárovky a pro zdroje označené jako stmívatelné."
+  - "<b>PWM</b>: LED se rychle zapíná a vypíná. Čím delší je zapnutá část, tím víc svítí."
+  - "Blikající světlo může budit dojem, že točící se stroj stojí. To je <b>stroboskopický jev</b>."
+  - "<b>Nouzové osvětlení</b> se rozsvítí samo při výpadku a má vlastní zdroj energie."
+  - "Nouzová svítidla se <b>pravidelně zkoušejí</b> a zkouška se zapisuje."
+  kroky:
+  - ["Vypnout a zajistit řídicí skříň", "Zámek visí, klíč v kapse."]
+  - ["Vrátit nouzová svítidla na vlastní obvod", "Baterie zpátky v každém."]
+  - ["Zapojit původní stmívač", "Sál se stmívá hladce."]
+  - ["Vyzkoušet výpadek", "Tma. A pak zelené značky všude."]
+  odmena: 6200
+  dokonceno: "Značky východů svítí i ve tmě. Panu Šidlovi se poprvé nesvítí oči."
+- nazev: Zkouška před zkouškou
+  klient: Divadlo v centru
+  misto: ["zkušebna", "divadlo", "Za Divadlem", 49.1968, 16.61358]
+  problem: "Dana s profesorem nepustí k večernímu provozu nikoho, kdo neprokáže, že ví, co dělá."
+  temata: ["Velká závěrečná zkouška"]
+  rozhovor:
+  - dana: "Večer bude v sále plno. Kdo chce k rozvaděči, odpoví. Viktore, <b>první krok</b> před prací?"
+  - viktor: "Vypnout! Pak zajistit, ověřit, uzemnit a zkratovat, zakrýt živé části vedle. <b>V tomhle pořadí.</b>"
+  - profesor: "Pět reflektorů po 460 wattech na jedné zásuvce 230 voltů. Jaký poteče proud?"
+  - viktor: "Dva ampéry každý, dohromady <b>deset</b>. Jistič 16 ampérů to unese."
+  - dana: "Chránič při zkoušce nevypnul. Ale test tlačítkem prý kdysi prošel."
+  - ty: "Vyřadit a vyměnit. A pak <b>změřit</b> vypínací proud i čas. Tlačítko samo nestačí."
+  - profesor: "Pult řídí světla po síti. Jeden kabel se přeruší. Ztratíme všechna světla?"
+  - viktor: "V <b>hvězdě</b> jen to jedno. Ve sběrnici všechna. A když mám na konci linky zakončovací odpor, signál se neodráží."
+  - dana: "A co uděláš, když nevíš?"
+  - viktor: "Zeptám se. Dřív, než <b>na to sáhnu</b>."
+  - profesor: "To byla ta nejdůležitější otázka. Ostatní se dá najít v tabulkách."
+  poznamky:
+  - "Pět kroků: <b>vypnout, zajistit, ověřit, uzemnit a zkratovat, zakrýt</b>."
+  - "<b>Ohmův zákon</b> U = R · I a výkon P = U · I najdeš skoro v každé městské části."
+  - "Jistič chrání <b>vedení</b>, chránič <b>člověka</b>. Potřebuješ oba."
+  - "Nejdřív <b>změřit</b>, potom věřit. Štítek, nálepka ani prodavač nejsou měření."
+  - "Když si nevíš rady, vrať se do městské části, kde se to učilo. Najdeš ji ve vysvětlení."
+  - "Nevíš? <b>Zeptej se</b> dřív, než na to sáhneš."
+  kroky:
+  - ["Odpovědět na bezpečnost", "Pět kroků, jedním dechem."]
+  - ["Spočítat zatížení obvodů", "10 A na okruh, rezerva zůstává."]
+  - ["Zkontrolovat chrániče měřením", "Každý vypnul včas."]
+  - ["Podepsat protokol", "Dana podepsala. Profesor se usmál."]
+  odmena: 6500
+  dokonceno: "Zkouška složená. K večernímu provozu smíte všichni. I Viktor."
+- nazev: Galavečer
+  klient: Divadlo v centru
+  misto: ["hlediště", "divadlo", "Divadelní", 49.19466, 16.61419]
+  problem: "Opona jde nahoru. A někdo v zákulisí zapojuje žlutou krabici zpátky."
+  temata: ["Světlo a osvětlení", "Stmívání a nouzové osvětlení", "Velká závěrečná zkouška"]
+  rozhovor:
+  - zuzana: "Sál je plný, všechno běží. Počkat… proč klesá světlo na <b>levé straně</b>?"
+  - viktor: "Šidlo! Je v zákulisí a zapojil tu svou krabici do zásuvky!"
+  - sidlo: "Ať všichni vidí, co dokáže SidiVolt!"
+  - ty: "Prásk. Zkrat v krabici. A teď se dívej: vypadl <b>jen jeden jistič</b>. Ten nejbližší."
+  - viktor: "Selektivita! Z Nového Lískovce. Zbytek jeviště svítí dál a diváci tleskají, myslí si, že to patří k představení."
+  - zuzana: "Levou stranu přebírám na záložní reflektory. Hotovo. <b>Čtyři vteřiny</b>."
+  - dana: "Skříň je odpojená, zajištěná a nikdo na ni nesahá. Je to důkaz."
+  - inspektorka: "A to byl ten poslední, který mi chyběl. Pane Šidlo, tady jsou vaše jističe, nabíječky, baterie, moduly i kabely. <b>Venku</b> na vás čeká policie."
+  - sidlo: "Ale vždyť to všechno skoro fungovalo!"
+  - viktor: "V elektrice <b>skoro</b> neexistuje."
+  - marta: "Tohle ti dám do rámečku, Viktore. Hned vedle nové smlouvy. Od zítřka jsi tu <b>bez zkušební doby</b>."
+  poznamky:
+  - "<b>Selektivita</b>: při poruše vypne jen nejbližší jištění, zbytek jede dál."
+  - "Po poruše se zařízení <b>odpojí, zajistí a znovu nezapíná</b>, dokud se nenajde příčina."
+  - "Nebezpečný výrobek patří nahlásit <b>České obchodní inspekci</b>."
+  kroky:
+  - ["Zkontrolovat osvětlení jeviště", "560 lx, plný sál.", "Světlo a osvětlení"]
+  - ["Zkontrolovat značky východů", "Všechny svítí zeleně.", "Stmívání a nouzové osvětlení"]
+  - ["Najít vypadlý jistič", "Jeden. Přesně ten správný.", "Velká závěrečná zkouška"]
+  - ["Odpojit a zajistit vadnou skříň", "Důkaz číslo jedna.", "Velká závěrečná zkouška"]
+  - ["Převést světla na zálohu", "Čtyři vteřiny.", "Stmívání a nouzové osvětlení"]
+  - ["Předat protokol inspekci", "Podepsáno. Opona.", "Velká závěrečná zkouška"]
+  odmena: 12000
+  dokonceno: "Potlesk ve stoje. Patřil hercům, ale vy víte svoje."
+otazky:
+  "Světlo a osvětlení":
+  - o: "Co udává světelný tok v lumenech?"
+    s: "Kolik světla zdroj celkem vydá"
+    n: ["Kolik světla dopadne na metr čtvereční", "Kolik elektřiny zdroj spotřebuje", "Jakou barvu má vydávané světlo"]
+    v: "Lumen patří ke zdroji. Kolik světla dopadne na plochu, udává osvětlenost v luxech."
+    d: 1
+  - o: "Kdy má plocha osvětlenost 1 lux?"
+    s: "Když na 1 m² dopadá světelný tok 1 lm"
+    n: ["Když zdroj s příkonem 1 W svítí na 1 m²", "Když je plocha 1 m od jakékoli žárovky", "Když na 1 cm² dopadá světelný tok 100 lm"]
+    v: "E = Φ : S. Lux je lumen na metr čtvereční. Záleží tedy na světle i na ploše, na kterou se rozloží."
+    d: 1
+  - o: "Na stůl s plochou 2 m² dopadá 1 000 lm. Jaká je průměrná osvětlenost?"
+    s: "500 lx"
+    n: ["2 000 lx", "1 000 lx", "250 lx"]
+    v: "E = Φ : S = 1 000 lm : 2 m² = 500 lx. To je hodnota běžná pro čtení a psaní."
+    vyp: "1000 / 2"
+    d: 1
+  - o: "Kterým přístrojem ověříš, zda je na pracovišti dost světla?"
+    s: "Luxmetrem položeným na místo práce"
+    n: ["Wattmetrem zapojeným u svítidla", "Voltmetrem na svorkách svítidla", "Teploměrem namířeným na zdroj světla"]
+    v: "Luxmetr měří světlo, které na dané místo opravdu dopadá. Příkon svítidla o tom nic jistého neřekne."
+    d: 1
+  - o: "LED žárovka má příkon 10 W a světelný tok 1 200 lm. Jaký má měrný výkon?"
+    s: "120 lm/W"
+    n: ["12 000 lm/W", "12 lm/W", "0,008 lm/W"]
+    v: "1 200 lm : 10 W = 120 lm/W. Klasická žárovka má jen něco přes deset lumenů na watt."
+    vyp: "1200 / 10"
+    d: 1
+  - o: "Proč se klasická žárovka tak hřeje?"
+    s: "Většina energie se mění na teplo, ne na světlo"
+    n: ["Sklo baňky odráží světlo zpátky do vlákna", "Vlákno má nulový odpor a teče jím velký proud", "Plyn v baňce uvnitř pomalu hoří"]
+    v: "Vlákno svítí, protože je rozžhavené, a vyzařuje hlavně teplo. LED mění na světlo mnohem větší část energie."
+    d: 1
+  - o: "Zářivky v obchodě mají podání barev Ra 60. Co na tom vadí?"
+    s: "Zboží v nich má zkreslené barvy"
+    n: ["Svítí jen na 60 % plochy", "Vydrží jen 60 hodin provozu", "Mají účinnost jen 60 %"]
+    v: "Čím blíž je Ra ke stovce, tím věrnější jsou barvy. Do obchodu, k lékaři nebo na jeviště se volí vysoké hodnoty."
+    d: 2
+  - o: "Která barva světla se hodí do ložnice, kde má být teplé a klidné světlo?"
+    s: "2 700 K"
+    n: ["4 000 K", "6 500 K", "10 000 K"]
+    v: "Nižší číslo v kelvinech znamená teplejší, žlutější světlo. Hodnota 6 500 K je studená bílá podobná dennímu světlu."
+    d: 2
+  - o: "Malý reflektor je dvakrát dál od stěny. Co se stane s osvětleností osvětleného místa?"
+    s: "Klesne asi na čtvrtinu"
+    n: ["Klesne asi na polovinu", "Zůstane stejná", "Klesne asi na osminu"]
+    v: "Světlo se rozloží na dvojnásobnou šířku i výšku, tedy na čtyřikrát větší plochu. Platí to pro zdroj malý proti vzdálenosti."
+    d: 2
+  - o: "Divadlo vyměnilo 40 reflektorů 1 000 W za LED s příkonem 200 W. Kolik energie ušetří za 5 hodin?"
+    s: "160 kWh"
+    n: ["200 kWh", "40 kWh", "32 kWh"]
+    v: "Rozdíl je 800 W na reflektor, celkem 40 · 0,8 kW = 32 kW. Za 5 hodin to je 160 kWh."
+    vyp: "40 * (1000 - 200) / 1000 * 5"
+    d: 3
+    cas: 120
+  "Stmívání a nouzové osvětlení":
+  - o: "Proč se výkonové LED napájejí ze zdroje stálého proudu?"
+    s: "Malá změna napětí by proud mnohonásobně změnila"
+    n: ["LED svítí jen na střídavý proud z transformátoru", "Stálý proud dává světlu věrnější barvy", "Při stálém proudu má LED nulovou spotřebu"]
+    v: "Dioda se od určitého napětí prudce otevře. Bez omezení proudu by se přehřála a zničila."
+    d: 2
+  - o: "Jak ztlumí LED pulzně šířková modulace (PWM)?"
+    s: "Rychle ji vypíná a zapíná, oko vnímá průměr"
+    n: ["Plynule snižuje napětí v celém domě", "Posouvá barvu světla k červené", "Zařazuje k LED postupně další odpory"]
+    v: "Když je LED zapnutá 30 % času, vypadá zhruba na 30 % světla. Kmitočet musí být tak vysoký, aby blikání nebylo znát."
+    d: 2
+  - o: "Obyčejná LED žárovka na starém stmívači bliká. Jaká je správná oprava?"
+    s: "Použít stmívatelnou LED a vhodný stmívač"
+    n: ["Přidat do obvodu silnější jistič", "Otočit žárovku v objímce obráceně", "Nastavit stmívač na nejnižší hodnotu"]
+    v: "Zdroj uvnitř běžné LED si s usekanými půlvlnami neporadí. Na obalu musí být napsáno, že je stmívatelná."
+    d: 1
+  - o: "Jak snižuje výkon žárovky fázový stmívač s triakem?"
+    s: "Propustí jen část každé půlvlny"
+    n: ["Sníží kmitočet sítě na 25 Hz", "Přemění přebytek výkonu na teplo v odporu", "Odebírá proud z jiné fáze sítě"]
+    v: "Triak sepne se zpožděním po průchodu nulou. Čím později, tím menší část půlvlny se k žárovce dostane."
+    d: 2
+  - o: "Proč je blikající osvětlení nebezpečné u soustruhu?"
+    s: "Točící se obrobek může vypadat, že stojí"
+    n: ["Blikání zvyšuje otáčky motoru", "Obrobek se světlem příliš zahřívá", "Světlo ruší činnost jističe"]
+    v: "Je to stroboskopický jev. Když záblesky přijdou vždy ve stejné poloze obrobku, oko pohyb nevidí."
+    d: 2
+  - o: "V sále vypadl proud. Z čeho svítí nouzové svítidlo s vlastním zdrojem?"
+    s: "Z baterie, kterou má v sobě"
+    n: ["Ze sousedního obvodu zásuvek", "Z kondenzátoru ve stmívači", "Z proudu, který zbyl v kabelech"]
+    v: "Baterie se dobíjí, dokud je síť v pořádku. Při výpadku se svítidlo samo rozsvítí a ukáže cestu ven."
+    d: 1
+  - o: "Proč nesmějí být značky východů připojené na stmívač sálu?"
+    s: "Zhasly by spolu se světly, i když je v sále plno"
+    n: ["Rušily by obraz promítaný na plátno", "Zelené světlo se stmívat fyzikálně nedá", "Stmívač by jim zkrátil záruku"]
+    v: "Lidé musí vidět cestu ven kdykoli, i při tmě na jevišti. Proto mají vlastní obvod a zálohu."
+    d: 1
+  - o: "Jak se zkouší, že nouzové svítidlo doopravdy funguje?"
+    s: "Odpojí se mu síť a měří se, jak dlouho svítí"
+    n: ["Změří se jen jeho příkon ze sítě", "Zkontroluje se, zda svítí zelená kontrolka", "Vymění se baterie a tím je hotovo"]
+    v: "Jen skutečné svícení z baterie ukáže, zda vydrží předepsanou dobu. Výsledek se zapíše do provozního deníku."
+    d: 2
+  - o: "Obvod 230 V má jistič 16 A. Kolik reflektorů po 460 W na něm smí svítit najednou?"
+    s: "Nejvýš 8"
+    n: ["Nejvýš 16", "Nejvýš 28", "Nejvýš 2"]
+    v: "Obvod unese 16 A · 230 V = 3 680 W. To je 3 680 W : 460 W = 8 reflektorů. Rozumné je nechat si rezervu."
+    vyp: "16 * 230 / 460"
+    d: 2
+    cas: 120
+  - o: "Na konec řídicí linky světel (DMX) patří zakončovací odpor 120 Ω. K čemu je?"
+    s: "Aby se signál na konci linky neodrážel"
+    n: ["Aby poslední světlo mělo vyšší napětí", "Aby se linka v zimě ohřívala", "Aby pult poznal počet světel"]
+    v: "Odražený signál se míchá s novým a světla pak poskakují. Odpor má stejnou hodnotu jako vlnová impedance kabelu."
+    d: 3
+  "Velká závěrečná zkouška":
+  - o: "Ve které síti zůstane bez spojení jen jeden počítač, když se přeruší jeho kabel?"
+    s: "Ve hvězdě s přepínačem uprostřed"
+    n: ["Ve sběrnici s jedním společným kabelem", "V řetězu, kde je počítač uprostřed", "V jednosměrném kruhu"]
+    v: "Ve hvězdě má každý vlastní kabel k přepínači. Zopakuj si Brno-Slatinu."
+    d: 1
+  - o: "Kde má optický kabel jasnou výhodu před měděným?"
+    s: "Na spoji dlouhém 2 km mezi budovami"
+    n: ["Při napájení kamery po datovém kabelu", "U krátké šňůry od počítače do zásuvky", "Tam, kde se kabel denně ostře ohýbá"]
+    v: "Měděný síťový kabel se používá do 100 m. Světlo ve vlákně zvládne kilometry a neruší ho okolní elektřina. Zopakuj si Černovice."
+    d: 1
+  - o: "Kolik adres pro zařízení nabízí podsíť s maskou /26?"
+    s: "62"
+    n: ["64", "30", "126"]
+    v: "Zbývá 6 bitů, tedy 64 adres. Adresa sítě a adresa všesměrového vysílání se zařízením nedávají. Zopakuj si Medlánky."
+    vyp: "2 ** (32 - 26) - 2"
+    d: 2
+  - o: "Přišel e-mail z banky: „Přihlaste se do hodiny, jinak účet zrušíme.“ Co uděláš?"
+    s: "Na odkaz nekliknu a do banky zavolám"
+    n: ["Kliknu, když má adresa zámek", "Přihlásím se a potom změním heslo", "Odpovím a zeptám se, jestli je pravý"]
+    v: "Spěch a výhrůžka jsou typické znaky podvodu. Zámek jen říká, že je spojení šifrované, ne s kým. Zopakuj si Vinohrady."
+    d: 1
+  - o: "Které pořadí kroků před prací na zařízení je správné?"
+    s: "Vypnout, zajistit, ověřit, uzemnit a zkratovat, zakrýt"
+    n: ["Vypnout, ověřit, zakrýt, zajistit, uzemnit a zkratovat", "Ověřit, vypnout, uzemnit a zkratovat, zajistit, zakrýt", "Vypnout, uzemnit a zkratovat, ověřit, zajistit, zakrýt"]
+    v: "Uzemnit před ověřením by znamenalo zkratovat obvod, který může být živý. Zopakuj si Bosonohy."
+    d: 2
+  - o: "Rychlovarná konvice má na štítku 230 V a 2 300 W. Jaký odpor má její topné těleso?"
+    s: "23 Ω"
+    n: ["10 Ω", "2,3 Ω", "100 Ω"]
+    v: "Proud je 2 300 W : 230 V = 10 A a odpor 230 V : 10 A = 23 Ω. Zopakuj si Židenice."
+    vyp: "230 ** 2 / 2300"
+    d: 2
+  - o: "Dva rezistory 60 Ω jsou paralelně a s nimi je v sérii třetí rezistor 60 Ω. Jaký je celkový odpor?"
+    s: "90 Ω"
+    n: ["180 Ω", "20 Ω", "40 Ω"]
+    v: "Dva stejné paralelně dají polovinu, tedy 30 Ω. K tomu 60 Ω v sérii je 90 Ω. Zopakuj si Líšeň."
+    vyp: "60 / 2 + 60"
+    d: 2
+  - o: "Dva kondenzátory po 10 µF jsou zapojené v sérii. Jakou mají celkovou kapacitu?"
+    s: "5 µF"
+    n: ["20 µF", "10 µF", "100 µF"]
+    v: "U kondenzátorů je to obráceně než u rezistorů: v sérii kapacita klesá, paralelně se sčítá. Zopakuj si Kohoutovice."
+    vyp: "10 * 10 / (10 + 10)"
+    d: 2
+  - o: "Akumulátor má 60 Ah a napájí spotřebič, který bere 5 A. Jak dlouho v ideálním případě vydrží?"
+    s: "12 hodin"
+    n: ["300 hodin", "5 hodin", "55 hodin"]
+    v: "Čas je 60 Ah : 5 A = 12 h. Ve skutečnosti méně, protože akumulátor se nemá vybíjet do nuly. Zopakuj si Bystrc."
+    vyp: "60 / 5"
+    d: 1
+  - o: "Kdy se v cívce indukuje napětí?"
+    s: "Když se mění magnetický tok, který jí prochází"
+    n: ["Když v ní leží silný magnet a nehýbe se", "Když má víc než sto závitů z mědi", "Když se zahřeje nad teplotu okolí"]
+    v: "Rozhoduje změna. Silný magnet v klidu nevyrobí nic, pohyblivý ano. Zopakuj si Kníničky."
+    d: 2
+  - o: "Kmitočet se zdvojnásobí. Co udělá reaktance kondenzátoru?"
+    s: "Klesne na polovinu"
+    n: ["Stoupne na dvojnásobek", "Zůstane stejná", "Klesne na čtvrtinu"]
+    v: "Kondenzátor propouští vyšší kmitočty snáz, reaktance je kmitočtu nepřímo úměrná. U cívky je to naopak. Zopakuj si Maloměřice a Obřany."
+    d: 2
+  - o: "Mezi fází a středním vodičem je 230 V. Kolik je mezi dvěma fázemi?"
+    s: "Asi 400 V"
+    n: ["Přesně 460 V", "Také 230 V", "Asi 325 V"]
+    v: "Sdružené napětí je √3krát větší: 230 V · 1,73 je asi 400 V. Zopakuj si Brno-sever."
+    d: 1
+  - o: "Jak se do obvodu zapojuje ampérmetr?"
+    s: "Do série se spotřebičem, má malý odpor"
+    n: ["Paralelně ke spotřebiči, má velký odpor", "Do série se spotřebičem, má velký odpor", "Paralelně ke zdroji, má malý odpor"]
+    v: "Musí jím projít celý měřený proud. Paralelně ke zdroji by ho zkratoval. Zopakuj si Žabovřesky."
+    d: 1
+  - o: "Co dělá v napájecím zdroji kondenzátor za usměrňovačem?"
+    s: "Vyhlazuje pulzující napětí"
+    n: ["Mění střídavé napětí na stejnosměrné", "Snižuje napětí ze sítě", "Odděluje výstup od sítě"]
+    v: "Nabije se ve špičce a mezi půlvlnami dodává proud. Usměrňují diody, odděluje transformátor. Zopakuj si Jundrov."
+    d: 1
+  - o: "Tranzistor má proudový zesilovací činitel 100 a má sepnout 200 mA. Jaký nejmenší proud báze potřebuje?"
+    s: "2 mA"
+    n: ["0,5 mA", "20 mA", "100 mA"]
+    v: "200 mA : 100 = 2 mA. V praxi se dává několikrát víc, aby sepnul spolehlivě. Zopakuj si Královo Pole."
+    vyp: "200 / 100"
+    d: 2
+  - o: "Kolik je dvojkové číslo 1101 v desítkové soustavě?"
+    s: "13"
+    n: ["11", "14", "7"]
+    v: "Sečteš váhy míst, kde je jednička: 8 + 4 + 1 = 13. Zopakuj si Chrlice."
+    vyp: "0b1101"
+    d: 1
+  - o: "K čemu je u tlačítka na vstupu mikrokontroléru pull-up rezistor?"
+    s: "Drží na vstupu jedničku, dokud tlačítko nestiskneš"
+    n: ["Omezuje proud, který teče svítivou diodou", "Zvyšuje napětí na vstupu nad napájecí", "Zrychluje program, který tlačítko čte"]
+    v: "Bez něj by vstup „plaval“ a četl náhodné hodnoty. Zopakuj si Řečkovice a Mokrou Horu."
+    d: 2
+  - o: "Na co reaguje proudový chránič?"
+    s: "Na rozdíl proudu tam a zpátky"
+    n: ["Na proud větší než jmenovitý", "Na příliš vysokou teplotu vodičů", "Na napětí vyšší než 253 V"]
+    v: "Když část proudu uniká jinudy, třeba přes člověka, součet nesedí a chránič vypne. Zopakuj si Starý Lískovec."
+    d: 1
+  - o: "Zkrat v jedné zásuvce vypnul jen její jistič, zbytek domu svítí. Jak se to jmenuje?"
+    s: "Selektivita jištění"
+    n: ["Symetrie zatížení", "Zpětné napájení", "Doplňkové pospojování"]
+    v: "Jištění jsou odstupňovaná tak, aby vypnulo to nejbližší k poruše. Zopakuj si Nový Lískovec."
+    d: 1
+  - o: "Přívod k pile má celkový odpor vodičů 0,5 Ω a teče jím 16 A. Kolik napětí se na něm ztratí?"
+    s: "8 V"
+    n: ["32 V", "16,5 V", "0,5 V"]
+    v: "Úbytek je 0,5 Ω · 16 A = 8 V. Silnější vodič má menší odpor a ztratí méně. Zopakuj si Ořešín."
+    vyp: "0.5 * 16"
+    d: 1
+  - o: "Proč musí mít svodič přepětí co nejkratší přívody?"
+    s: "Na dlouhém vodiči při rázu vznikne další napětí"
+    n: ["Dlouhý vodič by blesk přitáhl do domu", "Dlouhý vodič by v klidu moc hřál", "Dlouhý vodič snižuje napětí v zásuvkách"]
+    v: "Proud blesku roste velmi rychle a i metr drátu se chová jako cívka. Napětí na něm se přičte. Zopakuj si Útěchov."
+    d: 3
+  - o: "V chytrém domě vypadl internet. Co má fungovat dál?"
+    s: "Světla z tlačítek a topení"
+    n: ["Jen nouzové svítidlo na chodbě", "Nic, dům čeká na spojení", "Jen ovládání z mobilu na dálku"]
+    v: "Základní funkce mají běžet uvnitř domu a na cloudu nezávisí. Zopakuj si Žebětín."
+    d: 1
+  - o: "Jednofázový transformátor má 1 000 a 100 závitů. Na vstupu je 230 V. Kolik je naprázdno na výstupu?"
+    s: "23 V"
+    n: ["2 300 V", "100 V", "130 V"]
+    v: "Závitů je desetkrát méně, napětí také: 230 V : 10 = 23 V. Zopakuj si Brno-jih."
+    vyp: "230 * 100 / 1000"
+    d: 1
+  - o: "Trojfázový motor se točí na druhou stranu, než má. Jaká je oprava?"
+    s: "Prohodit dva fázové vodiče"
+    n: ["Prohodit fázi s ochranným vodičem", "Posunout všechny tři fáze o jedno místo", "Přepojit motor do hvězdy"]
+    v: "Prohozením dvou fází se obrátí točivé pole. Posun všech tří směr nezmění. Ochranný vodič se nepřehazuje nikdy. Zopakuj si Jehnice."
+    d: 2
+  - o: "Trolejbus při brzdění vrací energii. Jak se tomu říká a co při tom dělá motor?"
+    s: "Rekuperace, motor pracuje jako generátor"
+    n: ["Komutace, motor pracuje jako generátor", "Rekuperace, motor pracuje jako topení", "Indukce, motor je odpojený a volně se točí"]
+    v: "Kola točí motorem, ten vyrábí elektřinu a tím brzdí. Zopakuj si Komín."
+    d: 1
+  - o: "Proč se konektor solárních panelů nesmí rozpojit, když jím teče proud?"
+    s: "Stejnosměrný oblouk sám snadno nezhasne"
+    n: ["Panely by se začaly točit za sluncem", "Panely by trvale ztratily napětí", "Střídač by obrátil směr proudu"]
+    v: "Stejnosměrný proud neprochází nulou, oblouk hoří dál a pálí. Nejdřív se proud vypne. Zopakuj si Tuřany."
+    d: 2
+  - o: "Auto se nabíjí ze střídavé wallboxu. Kde se proud mění na stejnosměrný?"
+    s: "V palubní nabíječce auta"
+    n: ["Ve skříňce wallboxu na zdi", "V zástrčce nabíjecího kabelu", "Přímo v článcích baterie"]
+    v: "Wallbox proud jen bezpečně připojí a řídí. Usměrnění mimo auto dělá až rychlá stejnosměrná stanice. Zopakuj si Ivanovice."
+    d: 2
+  - o: "Záložní zdroj má využitelných 3 kWh a napájí zátěž 12 kW. Na jak dlouho to stačí?"
+    s: "Na 15 minut"
+    n: ["Na 4 hodiny", "Na 36 minut", "Na 25 minut"]
+    v: "Doba je 3 kWh / 12 kW = 0,25 h, tedy 15 minut. Dost na to, aby naběhl agregát. Zopakuj si Bohunice."
+    vyp: "3 / 12 * 60"
+    d: 2
+zaver:
+- zuzana: "Galavečer skončil a já mám nový nápis na zdi. Pod rokem 1882 stojí vaše jména."
+- inspektorka: "Všechno zboží SidiVoltu jde z prodeje. Kdo ho koupil, dostane zprávu."
+- viktor: "Dvacet devět městských částí. A já vím, že nejdřív se <b>vypíná</b>, potom zajišťuje, potom ověřuje…"
+- marta: "…a potom se jde na večeři. Dneska platí firma."
+- ty: "Telefon. Někomu v Brně právě vypadl jistič."
+- marta: "Tak vezmi nářadí. Brno na tebe <b>čeká</b>."
+zdroje:
+- ["Wikipedie: Osvětlenost", "https://cs.wikipedia.org/wiki/Osv%C4%9Btlenost"]
+- ["Wikipedie: Světelný tok", "https://cs.wikipedia.org/wiki/Sv%C4%9Bteln%C3%BD_tok"]
+- ["Wikipedie: Index podání barev", "https://cs.wikipedia.org/wiki/Index_pod%C3%A1n%C3%AD_barev"]
+- ["Wikipedie: LED", "https://cs.wikipedia.org/wiki/LED"]
+- ["Wikipedie: DMX512", "https://cs.wikipedia.org/wiki/DMX512"]
+- ["Wikipedie: Stroboskopický jev", "https://cs.wikipedia.org/wiki/Stroboskopick%C3%BD_jev"]
+- ["TZB-info: Nouzové osvětlení", "https://www.tzb-info.cz/pozarni-bezpecnost-staveb/14667-nouzove-osvetleni"]
+- ["Wikipedie: Mahenovo divadlo", "https://cs.wikipedia.org/wiki/Mahenovo_divadlo"]
