@@ -448,4 +448,112 @@ def vario(dlouhe):
                **({} if dlouhe else dict(delka_se_sprahly_cm=1620)), pocet_2025=32)
 
 
-VOZY = {"variolf2": lambda: vario(True), "variolf": lambda: vario(False), "kt8": kt8, "t6a5": t6a5, "t3": t3}
+# ---------------- Tatra KT8D5N ----------------
+def kt8n():
+    W, L = 1.24, 30.30
+    zi = [11.40, 18.90]
+
+    def dv(S, a, b, prah=.29):
+        S.side(rect(a, b, .30, 2.86), "seda", .001)
+        S.side(rect(a, b, .37, 2.665), "cerna", .004)
+        dvere(S, a + .06, b - .06, .41, 2.63, "LR", 2, ram="seda", okraj=.105, sg0=1.30, sg1=2.455, r=.09, spara=.05)
+        m = (a + b) / 2
+        poutace(S, [m - .10, m + .10], 1.595, "LR")
+
+    def pruhy(S):
+        S.band(0, .71, "bila"); S.band(.71, 1.47, "cervena"); S.band(1.47, 1.655, "bila"); S.band(1.655, 2.86, "tmavoseda"); S.band(2.945, 4, "seda")
+
+    def krajni(zdvih):
+        M = Mesh()
+        x0 = 19.40
+        X = lambda t: L - t
+        S = Shell(x0, L, W, hran_bok(.30), 2.88, front=hran_celo(sikme=.36))
+        pruhy(S)
+        hran_kresba(S, X, "1729")
+        # hranatý černý nárazník
+        S.side(poly((X(1.00), 0), (X(-1), 0), (X(-1), .84), (X(.12), .84), (X(.25), .80), (X(1.00), .80)), "podvozek", .03)
+        S.side(rect(X(.92), X(.30), .45, .68, .02), "cerna", .036)
+        S.end(rect(-1.12, 1.12, .2, .84), "podvozek", .05, mirror=False)
+        S.end(rect(-.85, .85, .50, .56), "cerna", .056, mirror=False)
+        S.end(ell(.52, .70, .05), "svetla_predni", .058); S.end(rect(-.40, .40, .64, .76, .02), "cerna", .056, mirror=False)
+        dv(S, X(2.43), X(1.28)); dv(S, X(8.44), X(6.96))
+        for a, b in ((4.79, 3.11), (6.63, 4.95), (10.45, 8.76)):
+            okna_ram(S, [(X(a), X(b))], 1.71, 2.785, "LR", 2.47)
+        S.side(rect(X(6.50), X(5.08), 2.50, 2.76, .02), "displej", -.001)
+        S.side(rect(X(4.90), X(4.84), 2.07, 2.24, .01), "oranzova", .012)
+        for a in (2.72, 6.25, 9.84):
+            S.side(ell(X(a), .555, .045, n=10), "oranzova", .012)
+        for a in (3.69, 9.48):
+            S.side(rect(X(a) - .13, X(a) + .13, 1.01, 1.17, .01), "podvozek", -.003)
+        cislo_vozu(S, "1729", .115, X(2.78), 2.44, "bila")
+        for a, b in ((-1, 1.04), (5.0, 6.70), (8.68, 10.10)):
+            S.side(rect(X(b), X(a), 0, .40), HOLE)
+        wells = [jama(M, S, X(3.90), 1.32, W, .40, .60, skos=.05)]
+        S.side(rect(x0 - 1, X(10.05), 0, .70), HOLE)
+        M.box(x0 + .02, X(10.05), -W + .06, W - .06, .69, .74, "podvozek")
+        wells.append(box(x0 - 1, -3, X(10.05), 3))
+        tram_bogie(M, X(3.90), 1.9, .35)
+        S.build(M, "bila"); S.roof(M, "seda"); S.floor(M, wells, .405)
+        for a, b in ((1.06, 2.60), (6.70, 8.68)):
+            M.box(X(b), X(a), -W + .16, W - .16, .30, .41, "podvozek", .01)
+        S.cap(M, x0, -1)
+        zr = 3.10
+        for i in range(3):
+            strecha_box(M, 20.38 + i * .87, 21.22 + i * .87, .70, zr - .04, zr + .30, "tmavoseda", .01, .02)
+        strecha_box(M, 24.85, 25.35, .36, zr - .06, zr + .05, "seda", .02, .012)
+        for r, u, v in ((.16, -.03, .06), (.12, .06, .12), (.09, .12, .19), (.035, .19, .27)):
+            M.tube([(25.75, .35, zr + u), (25.75, .35, zr + v)], r, "podvozek", 10)
+        if zdvih:
+            pantograph(M, 26.45, 1, zr - .02, 5.5)
+        else:
+            pantograph(M, 26.45, 1, zr - .02, zr + .50, L1=1.30)
+        strecha_box(M, X(1.62), X(.52), .62, 3.03, 3.32, "bila", .03, .06, sk2=.12)
+        mrizka(M, X(1.45), X(.80), .42, 3.32, n=7)
+        M.box(X(1.0), X(.40), -.9, .9, .10, .30, "podvozek", .02)
+        for s in (1, -1):
+            zrcatko(M, X(.24), s * 1.0, 2.0, s, .16, .30, .16, .16)
+        bellows(M, x0, zi[1], W - .05, .71, 3.06, .2, 7, .05, "mech", drum=False)
+        return M
+
+    def stred():
+        M = Mesh()
+        a, b = 11.90, 18.40
+        S = Shell(a, b, W, hran_bok(.22), 2.88)
+        pruhy(S)
+        S.side(poly((12.40, 1.657), (14.10, 1.365), (16.20, 1.365), (17.90, 1.657)), "tmavoseda")
+        S.side(poly((12.40, 1.47), (14.10, 1.18), (16.20, 1.18), (17.90, 1.47), (17.90, 1.656), (16.20, 1.364), (14.10, 1.364), (12.40, 1.656)), "bila")
+        for p in (poly((12.40, 2.785), (14.09, 2.785), (14.09, 1.44), (12.40, 1.72)), poly((17.90, 2.785), (16.21, 2.785), (16.21, 1.44), (17.90, 1.72))):
+            S.side(rnd(p, .09).buffer(.025), "cerna", .004); S.side(rnd(p, .09), "sklo", -.004)
+        for u, v in ((12.40, 14.09), (16.21, 17.90)):
+            S.side(rect(u, v, 2.455, 2.49), "cerna", .003); S.side(rect((u + v) / 2 - .015, (u + v) / 2 + .015, 2.47, 2.785), "cerna", .003)
+        dv(S, 14.42, 15.88)
+        for u in (12.71, 17.59):
+            S.side(ell(u, .46, .045, n=10), "oranzova", .012)
+        for u in (13.42, 16.88):
+            S.side(rect(u - .13, u + .13, 1.01, 1.17, .01), "podvozek", -.003)
+        for q in (1, -1):
+            f = (lambda t: a + t) if q == 1 else (lambda t: b - t)
+            S.side(poly((f(-1), 0), (f(.65), 0), (f(.65), .22), (f(.40), .70), (f(-1), .70)), HOLE)
+        for u, v in ((a + .02, a + .55), (b - .55, b - .02)):
+            M.box(u, v, -W + .06, W - .06, .69, .74, "podvozek")
+        S.build(M, "bila"); S.roof(M, "seda")
+        S.floor(M, [box(a - 1, -3, a + .62, 3), box(b - .62, -3, b + 1, 3)])
+        for u in (a + .60, b - .63):
+            M.box(u, u + .03, -W + .06, W - .06, .23, .72, "podvozek")
+        S.cap(M, a, -1); S.cap(M, b, 1)
+        for u in (14.0, 15.40):
+            strecha_box(M, u, u + .90, .62, 3.06, 3.32, "tmavoseda", .02, .02); mrizka(M, u + .1, u + .8, .45, 3.32)
+        for u in (12.62, 17.18):
+            strecha_box(M, u, u + .5, .36, 3.04, 3.15, "seda", .02, .012)
+        for i in (0, 1):
+            tram_bogie(M, zi[i], 1.9, .35)
+            bellows(M, (a, b)[i], zi[i], W - .05, .71, 3.06, .2, 7, .05, "mech", drum=True)
+        return M
+
+    k = krajni(True)
+    z = otoc(krajni(False), L / 2)
+    return Vuz("kt8n", "tram", "Tatra KT8D5N", [Clanek(k, 19.40, L, podvozky=[26.40]), Clanek(stred(), 11.90, 18.40, podvozky=zi), Clanek(z, 0, 10.90, podvozky=[3.90])],
+               displej_celo=(L - .31, 0, 2.675, 1.6, .25), displej_bok=(24.51, -1.21, 2.63, 1.42, .26), obousmerna=True, pocet_2025=7)
+
+
+VOZY = {"variolf2": lambda: vario(True), "variolf": lambda: vario(False), "kt8": kt8, "kt8n": kt8n, "t6a5": t6a5, "t3": t3}
