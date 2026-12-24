@@ -2,6 +2,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 import struct
+from klip import Klip, Cas, IX as KIX
 master = load_master(); names = [b["name"] for b in master]; chyby = []; katalog = json.load(open(os.path.join(OUT, "katalog.json")))
 
 
@@ -32,12 +33,22 @@ for k in katalog:
             if m.get(x): ck(os.path.exists(os.path.join(OUT, "textury", m[x])), f'{k["id"]}: chybí {m[x]}')
     if k.get("nahled"): ck(os.path.exists(os.path.join(OUT, k["nahled"])), f'{k["id"]}: chybí náhled')
     face = co[co[:, 2] > 1.55]; print("OK" if not bad else "??", k["id"], f"{tr} troj., výška {hi[2]*100:.1f} cm, UnitScale {v}, měřítko uzlu {tuple(round(x, 3) for x in sc)}")
-A = json.load(open(os.path.join(OUT, "animace", "animace.json"))); W = {}
+A = json.load(open(os.path.join(OUT, "animace", "animace.json"))); jen = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(A); A = {n: A[n] for n in jen}
 for n, a in A.items():
     rig, _ = nacti(os.path.join(OUT, a["soubor"])); sc = bpy.context.scene; act = rig.animation_data.action if rig.animation_data else None
     ck(act is not None, f"{n}: bez animace"); s, e = act.frame_range; ck(int(round(e - s)) + 1 == a["snimky"], f"{n}: snímky {e - s + 1}")
     lo = 9; drift = 0; P = []
     for f in range(int(s), int(e) + 1, 2):
         sc.frame_set(f); M = rig.matrix_world; lo = min(lo, *[(M @ rig.pose.bones[b].head).z for b in ("ball_l", "ball_r", "foot_l", "foot_r", "hand_l", "hand_r")]); P.append(tuple(M @ rig.pose.bones["pelvis"].head)); drift = max(drift, (M @ rig.pose.bones["root"].head).length)
-    P = np.array(P); ck(lo > (-.06 if n in ("JumpStart", "JumpLoop") else -.02), f"{n}: propadá se {lo:.3f}")      # ve skoku kapsli zvedá hra; ck(drift < 1e-3, f"{n}: kořen se hýbe"); print("OK", n, a["snimky"], f"nejníž {lo*100:.1f} cm, pánev {P[:,2].min():.2f}-{P[:,2].max():.2f} m, posun {np.ptp(P[:, :2], axis=0).max():.2f} m")
+    P = np.array(P); ck(lo > (-.06 if n in ("JumpStart", "JumpLoop") else -.02), f"{n}: propadá se {lo:.3f}")      # ve skoku kapsli zvedá hra
+    ck(drift < 2e-3, f"{n}: kořen se hýbe {drift:.4f}")
+    # shoda s daty: natočení kostí po importu proti animace_data, u smyčky i první snímek proti poslednímu
+    d = np.load(os.path.join(HERE, "animace_data", n + ".npz")); K = Klip(n, Cas((len(d["rot"]) - 1) / 30, a["smycka"])); od = 0
+    for f in (0, len(d["rot"]) // 3, len(d["rot"]) - 1):
+        sc.frame_set(int(s) + f); od = max(od, max((rig.matrix_world @ rig.pose.bones[b].head - Vector(K.P[f, KIX[b]])).length for b in ("hand_l", "hand_r", "foot_l", "foot_r", "head", "index_03_r")))
+    ck(od < .004, f"{n}: jiná póza než ve zdroji o {od*100:.1f} cm")
+    if a["smycka"]: v = np.abs(K.P[0] - K.P[-1]).max(); ck(v < .012, f"{n}: smyčka nenavazuje o {v*100:.1f} cm")
+    rych = np.abs(np.diff(K.P, axis=0)).max(); ck(rych < (.40 if n in ("Sprint", "JumpStart") else .30), f"{n}: skok {rych*100:.0f} cm mezi snímky")
+    for x in a.get("v_ruce", []): ck(os.path.exists(os.path.join(OUT, "rekvizity", x["model"] + ".fbx")), f'{n}: chybí {x["model"]}')
+    print("OK", n, a["snimky"], f"nejníž {lo*100:.1f} cm, pánev {P[:,2].min():.2f}-{P[:,2].max():.2f} m, odchylka {od*1000:.1f} mm, nejrychlejší kloub {rych*100:.0f} cm/snímek")
 print("KONTROLA", "chyb:", len(chyby)); [print("  -", c) for c in chyby]

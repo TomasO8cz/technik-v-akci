@@ -10,9 +10,12 @@ BARVY = {"Cerna": ((.02, .02, .022), .55, 0), "Seda": ((.22, .23, .25), .5, 0), 
          "Displej": ((.38, .52, .34), .25, 0), "Obraz": ((.03, .16, .30), .15, 0), "Drevo": ((.30, .15, .06), .6, 0), "Med": ((.72, .30, .12), .35, 1), "Modra": ((.03, .12, .55), .45, 0), "Svetlo": ((1., .95, .75), .2, 0)}
 
 
+RUCE = {}
+
+
 class Vec:
     def __init__(self, jm, ruka=None):
-        self.jm = jm; self.s = ruka; self.bm = bmesh.new(); self.mats = []; self.o = P0[IX["hand" + ruka]] if ruka else np.zeros(3)
+        self.jm = jm; self.s = ruka; RUCE[jm] = ruka; self.bm = bmesh.new(); self.mats = []; self.o = P0[IX["hand" + ruka]] if ruka else np.zeros(3)
 
     def w(self, v): return Vector(self.o + (lok(self.s, v) if self.s else np.asarray(v, float)))
     def m(self, b):
@@ -82,6 +85,8 @@ def udelej():
 
 if __name__ == "__main__":
     clean_scene(); D = os.path.join(OUT, "rekvizity"); os.makedirs(D, exist_ok=True); sc = bpy.context.scene; sc.unit_settings.system = "METRIC"; sc.unit_settings.scale_length = .01; tr = {}
+    J = {"materialy": {"M_" + k: dict(barva=c, drsnost=r, kov=m) for k, (c, r, m) in BARVY.items()}, "modely": {}}
     for o in udelej():
+        J["modely"][o.name] = dict(soubor=f"rekvizity/{o.name}.fbx", sloty=[m.name for m in o.data.materials], kost={"_r": "hand_r", "_l": "hand_l"}.get(RUCE[o.name[3:]]))
         o.data.transform(Matrix.Scale(100, 4)); tr[o.name] = sum(len(p.vertices) - 2 for p in o.data.polygons); export_fbx(os.path.join(D, o.name + ".fbx"), [o])
-    print("HOTOVO", tr)
+    json.dump(J, open(os.path.join(D, "rekvizity.json"), "w"), indent=1, ensure_ascii=False); print("HOTOVO", tr)

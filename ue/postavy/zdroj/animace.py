@@ -3,7 +3,7 @@ Vstup: cesty k AL_Standard.fbx a UAL2_Standard.glb v proměnných UAL1 a UAL2. V
 """
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
-import anim_data
+import anim_data, tvorba
 FPS = 30
 # jméno: (knihovna, zdrojová akce, od, do snímek [None = celé], smyčka)
 ANIM = {
@@ -16,6 +16,10 @@ ANIM = {
     "SitDown": (1, "Sitting_Enter", None, False), "StandUp": (1, "Sitting_Exit", None, False), "SitTalk": (1, "Sitting_Talking_Loop", None, True), "WalkFormal": (1, "Walk_Formal_Loop", None, True),
     "Push": (1, "Push_Loop", None, True), "LeanRail": (2, "Idle_Rail_Loop", None, True), "OpenToolbox": (2, "Chest_Open", None, False),
 }
+UCEL = {"Idle": "klid ve stoje", "Walk": "chůze", "Run": "běh", "Sprint": "sprint", "JumpStart": "odraz", "JumpLoop": "let vzduchem", "JumpLand": "dopad", "Interact": "stisk tlačítka, použití věci", "Talk": "rozhovor", "Drive": "řízení auta rovně", "Sit": "sezení",
+        "Repair": "klekne, opraví a vstane", "PickUp": "zvednutí věci ze stolu", "Phone": "telefonování ve stoje", "Carry": "nesení krabice", "Yes": "souhlas", "No": "nesouhlas", "Wait": "čekání se založenýma rukama", "Dance": "tanec",
+        "SitDown": "sednutí ze stoje, navazuje na Idle a Sit", "StandUp": "vstávání, navazuje na Sit a Idle", "SitTalk": "rozhovor vsedě", "WalkFormal": "klidná vzpřímená chůze, chodci v obleku", "Push": "tlačení těžké věci nebo zaseklého vozíku",
+        "LeanRail": "opření o zábradlí, čekání na mostě nebo na zastávce", "OpenToolbox": "sehne se a otevře bednu s nářadím"}
 # úprava postoje: (záda nahoru °, hlava nahoru °, šířka stoje) – knihovní pózy jsou bojovnější, než se hodí pro technika
 POSTOJ = {"Idle": (9, 11, .5), "Talk": (9, 11, .5), "Phone": (9, 9, .5), "Wait": (9, 9, .5), "Yes": (9, 10, .5), "No": (9, 14, .5), "Dance": (5, 6, 1), "Interact": (6, 6, .8),
           "Walk": (11, 12, .85), "Carry": (6, 6, .85), "Run": (18, 15, 1), "Sprint": (14, 12, 1), "JumpStart": (6, 6, 1), "JumpLoop": (6, 8, 1), "JumpLand": (4, 4, 1),
@@ -126,9 +130,9 @@ def navaz(Q, L, zac, kon, n=12):
 
 
 if __name__ == "__main__":
-    master = load_master(); chce = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(ANIM); D = {}
+    master = load_master(); chce = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(ANIM) + list(tvorba.S); D = {}
     for lib in (1, 2):
-        sel = [n for n in chce if ANIM[n][0] == lib]
+        sel = [n for n in chce if n in ANIM and ANIM[n][0] == lib]
         if not sel: continue
         rig, acts = zdroj(lib)
         for n in sel:
@@ -137,14 +141,19 @@ if __name__ == "__main__":
             if ANIM[n][3]:                                               # smyčka: poslední snímek = první
                 d = abs((Q[0] * Q[-1]).sum(-1)).min(); print("SMYCKA", n, "shoda", round(float(d), 4))
             np.savez_compressed(anim_data.path(n), bones=np.array(names), rot=Q.astype(np.float32), loc=L.astype(np.float32)); D[n] = len(Q)
-    meta = {}
+    for n in chce:                                                       # vlastní animace složené ze základních klipů
+        if n in tvorba.S: tvorba.S[n][0]().uloz(n)
+        if n in tvorba.UPRAVY: tvorba.UPRAVY[n]().uloz(n)
+    meta = {}; vse = {**{n: (a[3], UCEL[n]) for n, a in ANIM.items()}, **{n: a[1:] for n, a in tvorba.S.items()}}
     for n in chce:                                                       # FBX v centimetrech, jen kostra
         clean_scene(); sc = bpy.context.scene; sc.render.fps = FPS; sc.unit_settings.system = "METRIC"; sc.unit_settings.scale_length = .01
         rig = build_armature(master, 100.); act, F = anim_data.apply(rig, n)
         for fc in act.fcurves:
             if fc.data_path.endswith("location"):
                 v = np.empty(len(fc.keyframe_points) * 2); fc.keyframe_points.foreach_get("co", v); v[1::2] *= 100; fc.keyframe_points.foreach_set("co", v); fc.update()
-        sc.frame_start = 1; sc.frame_end = F; act.name = "A_" + n; export_fbx(os.path.join(FB, "A_" + n + ".fbx"), [rig], anim=True)
-        meta[n] = dict(soubor=f"animace/A_{n}.fbx", snimky=F, delka_s=round((F - 1) / FPS, 3), smycka=ANIM[n][3])
+        sc.frame_start = 1; sc.frame_end = F; act.name = "A_" + n; export_fbx(os.path.join(FB, "A_" + n + ".fbx"), [rig], anim=True, zjednodusit=.1)
+        meta[n] = dict(soubor=f"animace/A_{n}.fbx", snimky=F, delka_s=round((F - 1) / FPS, 3), smycka=vse[n][0], k_cemu=vse[n][1])
+        if n in tvorba.VEC: meta[n]["v_ruce"] = [dict(model=f"SM_{v}", kost="hand_" + r) for v, r in tvorba.VEC[n]]
+        if n in tvorba.MISTO: meta[n]["okoli_cm"] = {k: [round(q, 1) for q in v] if isinstance(v, list) else round(v, 1) for k, v in tvorba.MISTO[n].items()}
     p = os.path.join(FB, "animace.json"); old = json.load(open(p)) if os.path.exists(p) else {}
-    old.update(meta); json.dump({k: old[k] for k in ANIM if k in old}, open(p, "w"), indent=1, ensure_ascii=False); print("ANIMACE", D)
+    old.update(meta); json.dump({k: old[k] for k in vse if k in old}, open(p, "w"), indent=1, ensure_ascii=False); print("ANIMACE", D)

@@ -304,7 +304,7 @@ def join(objs, name):
 
 
 # ---------------------------------------------------------------- export
-def export_fbx(path, objs, anim=False):
+def export_fbx(path, objs, anim=False, zjednodusit=0.):
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs:
         o.select_set(True)
@@ -315,4 +315,4 @@ def export_fbx(path, objs, anim=False):
                              use_tspace=False, add_leaf_bones=False, primary_bone_axis="Y", secondary_bone_axis="X",
                              use_armature_deform_only=False, armature_nodetype="NULL", path_mode="RELATIVE", embed_textures=False,
                              bake_anim=anim, bake_anim_use_all_bones=True, bake_anim_use_nla_strips=False,
-                             bake_anim_use_all_actions=False, bake_anim_force_startend_keying=True, bake_anim_step=1., bake_anim_simplify_factor=0.)
+                             bake_anim_use_all_actions=False, bake_anim_force_startend_keying=True, bake_anim_step=1., bake_anim_simplify_factor=zjednodusit)
