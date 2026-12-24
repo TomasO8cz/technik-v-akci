@@ -57,7 +57,12 @@ export class Sky {
     for (let i = 0; i < n; i++) p.set([Math.random() * 60 - 30, Math.random() * 30, Math.random() * 60 - 30], i * 3);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-    this.snih = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 0.09, transparent: true, opacity: 0.85, depthWrite: false }));
+    const vl = document.createElement('canvas');
+    vl.width = vl.height = 32;
+    const vg = vl.getContext('2d'), gr = vg.createRadialGradient(16, 16, 2, 16, 16, 16);
+    gr.addColorStop(0, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    vg.fillStyle = gr; vg.fillRect(0, 0, 32, 32);
+    this.snih = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 0.1, map: new THREE.CanvasTexture(vl), transparent: true, opacity: 0.9, depthWrite: false }));
     this.snih.frustumCulled = false;
     this.snih.visible = false;
     scene.add(this.snih);

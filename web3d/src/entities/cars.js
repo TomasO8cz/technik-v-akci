@@ -125,7 +125,7 @@ export function firemniDodavka(auta) {
     d.majak = majak;
     for (const s of [-1, 1]) {
       const n = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.4), new THREE.MeshBasicMaterial({ map: tex, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 }));
-      n.position.set(-0.75, 1.15, s * (d.info.sirka / 2 - 0.035));
+      n.position.set(-0.55, 0.88, s * (d.info.sirka / 2 - 0.02));
       if (s < 0) n.rotation.y = Math.PI;
       doplnky.add(n);
     }

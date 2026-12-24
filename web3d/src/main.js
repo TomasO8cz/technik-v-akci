@@ -1,0 +1,341 @@
+// Technik v akci – 3D hra v prohlížeči. Spuštění, herní smyčka a propojení částí.
+import * as THREE from 'three';
+import WORKER from 'virtual:worker';
+import { nactiData } from './core/data.js';
+import { gunzip } from './core/bin.js';
+import { dekodujMesto, T_AUTO, T_MOST, T_TUNEL } from './core/mesto.js';
+import { input, initInput, stisk, gamepad } from './core/input.js';
+import { save, uloz } from './core/save.js';
+import { Audio2 } from './core/audio.js';
+import { World, T } from './world/world.js';
+import { Sky } from './world/sky.js';
+import { U } from './world/materials.js';
+import { Postavy } from './entities/character.js';
+import { Auta, firemniDodavka } from './entities/cars.js';
+import { Hrac } from './entities/hrac.js';
+import { Kamera } from './entities/kamera.js';
+import { Mapa } from './ui/mapa.js';
+import { Navigace } from './game/navigace.js';
+import { Hud, $ } from './ui/hud.js';
+import { Menu } from './ui/menu.js';
+
+const G = {
+  save, input,
+  systemy: [],              // {update(dt)}
+  prekazky: [],             // {vytlac(x,z,r), naraz?, vlastnik}
+  zdrojeBodu: [],           // () => [{x,z,barva,nazev,znak}]
+  zastavky: [],
+  cas: { t: 0, hodina: 12, sekDne: 43200, den: 'vsedni' },
+  zamceno: 0,
+  pauza: false,
+};
+window.G = G;
+
+G.body = (vse) => {
+  const out = [];
+  for (const f of G.zdrojeBodu) for (const b of f(vse)) out.push(b);
+  if (!vse && G.nav?.cil) out.push({ x: G.nav.cil.x, z: G.nav.cil.z, barva: '#2f9bff', nazev: G.nav.cil.nazev });
+  return out;
+};
+G.zamkni = (ano) => {
+  G.zamceno = Math.max(0, G.zamceno + (ano ? 1 : -1));
+  input.zamceno = G.zamceno > 0;
+  if (input.zamceno) { input.keys.clear(); input.osa.x = input.osa.y = 0; }
+};
+G.zavriMapu = () => { if (G.mapa.otevrena) { G.mapa.zavri(); G.zamkni(false); } };
+G.otevriMapu = () => { if (!G.mapa.otevrena && !G.zamceno) { G.zamkni(true); G.mapa.otevri(); } };
+
+// obchody kolem bodu (z načtených dlaždic)
+G.obchodyVidet = (x, z, r) => {
+  const out = [];
+  for (const t of G.world.tiles.values()) {
+    if (Math.abs((t.tx + 0.5) * T - x) > r + T || Math.abs((t.tz + 0.5) * T - z) > r + T) continue;
+    out.push(...t.obchody);
+  }
+  return out;
+};
+
+// místo na chodníku poblíž bodu (mise, start, přesun)
+G.naChodniku = (x, z) => {
+  const n = G.mesto.nejblizsi(x, z, (h) => !(h.fl & (T_MOST | T_TUNEL)), 300);
+  if (!n) return { x, z, yaw: 0 };
+  const h = n.h;
+  const p = h.pts, k = n.i * 2;
+  let dx = p[k + 2] - p[k], dz = p[k + 3] - p[k + 1];
+  const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+  if (!(h.fl & T_AUTO) || h.cls >= 7) return { x: n.x, z: n.z, yaw: Math.atan2(dz, dx) };
+  // od osy vozovky na tu stranu, kde místo leží
+  const strana = (x - n.x) * -dz + (z - n.z) * dx >= 0 ? 1 : -1;
+  const sirka = [11, 10, 8.5, 7.5, 6, 5, 3.8][h.cls] ?? 6;
+  const o = sirka / 2 + 1.4;
+  return { x: n.x - dz * o * strana, z: n.z + dx * o * strana, yaw: Math.atan2(-dx * strana, dz * strana), ulice: { x: n.x, z: n.z, dx, dz, strana, sirka } };
+};
+
+G.presun = (x, z, nazev) => {
+  const m = G.naChodniku(x, z);
+  if (G.hrac.rezim !== 'pesky') {
+    if (G.hrac.rezim === 'auto') { G.hrac.vozidlo.fyz.v = 0; G.hrac.vystupAuto(); }
+    else G.mhd?.opustit();
+  }
+  G.nav.zrus();
+  G.cekejNaSvet(m.x, m.z, () => {
+    G.hrac.postav(m.x, m.z, m.yaw);
+    G.dodavkaK(m.x, m.z);
+    if (nazev) G.hud.zprava(nazev, 3);
+  });
+};
+
+// firemní dodávka zaparkovaná u bodu
+G.dodavkaK = (x, z) => {
+  const d = G.dodavka;
+  if (!d || d.obsazeno) return;
+  const n = G.mesto.nejblizsi(x, z, (h) => h.fl & T_AUTO && !(h.fl & (T_MOST | T_TUNEL)) && h.cls >= 2, 500);
+  if (!n) return;
+  const p = n.h.pts, k = n.i * 2;
+  let dx = p[k + 2] - p[k], dz = p[k + 3] - p[k + 1];
+  const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+  const sirka = [11, 10, 8.5, 7.5, 6, 5, 3.8][n.h.cls] ?? 6;
+  const o = Math.max(0, sirka / 2 - 1.15);
+  d.x = n.x - dz * o; d.z = n.z + dx * o; d.yaw = Math.atan2(dz, dx);
+  d.fyz = null;
+  d.auto.root.position.set(d.x, G.world.povrch(d.x, d.z), d.z);
+  d.auto.root.rotation.set(0, -d.yaw, 0);
+};
+
+let cekani = null;
+G.cekejNaSvet = (x, z, pak) => {
+  cekani = { x, z, pak, t: 0 };
+  $('cekani').hidden = false;
+  G.zamkni(true);
+};
+
+async function start() {
+  const bar = $('postup').firstElementChild, popis = $('postup-popis');
+  const prubeh = (p, n) => { bar.style.width = `${Math.round(p * 100)}%`; popis.textContent = `Načítám: ${n}…`; };
+  const data = await nactiData(prubeh);
+  popis.textContent = 'Stavím Brno…';
+  await new Promise((r) => setTimeout(r, 30));
+
+  const platno = $('c');
+  const renderer = new THREE.WebGLRenderer({ canvas: platno, antialias: !input.dotyk, powerPreference: 'high-performance', logarithmicDepthBuffer: false });
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(58, 1, 0.25, 3200);
+  G.renderer = renderer; G.scene = scene; G.camera = camera;
+
+  G.data = data;
+  G.mesto = dekodujMesto(data.city);
+  data.city = null;
+  // koleje: rozbalit rozdílové body na metry [x,z,y]
+  const koleje = data.mhd.koleje;
+  for (const e of koleje.h) {
+    const q = e[5], pts = new Float64Array(q.length);
+    let x = 0, z = 0, h = 0;
+    for (let i = 0; i < q.length; i += 3) {
+      x += q[i]; z += q[i + 1]; h += q[i + 2];
+      pts[i] = x / 10; pts[i + 1] = z / 10; pts[i + 2] = h / 20;
+    }
+    e.pts = pts;
+  }
+  G.zastavky = data.mhd.zastavky;
+
+  const workerURL = URL.createObjectURL(new Blob([WORKER], { type: 'text/javascript' }));
+  G.world = new World(scene, { tiles: data.tiles, index: data.tilesIdx, meta: G.mesto.meta, koleje, workerURL });
+  G.sky = new Sky(scene);
+  G.audio = new Audio2(data.zvuky, data.media);
+  G.postavy = new Postavy(data.postavy);
+  await G.postavy.animace();
+  G.auta = new Auta(data.auta);
+  G.kamera = new Kamera(camera, G.world);
+  G.hud = new Hud(G);
+  G.mapa = new Mapa(G);
+  G.nav = new Navigace(G);
+  G.hrac = new Hrac(G);
+  await G.hrac.skin(save.skin);
+
+  // firemní dodávka
+  const dauto = firemniDodavka(G.auta);
+  scene.add(dauto.root);
+  G.dodavka = { auto: dauto, x: 0, z: 0, yaw: 0, obsazeno: false, moje: true, vmax: 40 };
+  G.zdrojeBodu.push(() => (G.hrac.rezim === 'auto' ? [] : [{ x: G.dodavka.x, z: G.dodavka.z, barva: '#f28c00', nazev: 'Dodávka', znak: '🚐' }]));
+  G.prekazky.push({
+    vlastnik: G.dodavka,
+    vytlac: (x, z, r) => G.dodavka.obsazeno ? null : vytlacAuto(G.dodavka, x, z, r),
+  });
+
+  G.menu = new Menu(G);
+  initInput(platno, document.body);
+  G.hud.akce.addEventListener('pointerdown', (e) => e.stopPropagation());
+
+  velikost();
+  addEventListener('resize', velikost);
+  for (const e of ['pointerdown', 'keydown', 'touchstart']) addEventListener(e, () => G.audio.spust(), { passive: true });
+
+  G.spustHru = (nova) => {
+    const m = G.data.obsah.kapitoly[0].mise[0].misto;
+    const [x, z, yaw] = !nova && save.poloha ? save.poloha : [m.x, m.z, 0];
+    const c = G.naChodniku(x, z);
+    G.cekejNaSvet(c.x, c.z, () => {
+      G.hrac.postav(c.x, c.z, !nova && save.poloha ? yaw : c.yaw);
+      G.dodavkaK(c.x, c.z);
+      G.hud.zprava(input.dotyk ? 'Joystickem chodíš, tažením se rozhlížíš.' : 'WASD chodíš, myší táhni pro rozhlížení, M mapa, Esc nabídka.', 7);
+      G.mise?.zacni(nova);
+    });
+  };
+  // kamera na pozadí úvodní obrazovky
+  const m0 = G.data.obsah.kapitoly[0].mise[0].misto;
+  const c0 = G.naChodniku(...(save.poloha ? save.poloha.slice(0, 2) : [m0.x, m0.z]));
+  G.hrac.x = c0.x; G.hrac.z = c0.z; G.hrac.yaw = c0.yaw; G.kamera.yaw = c0.yaw;
+  G.world.update(c0.x, c0.z);
+
+  $('nacitani').hidden = true;
+  G.menu.uvodni();
+  smycka();
+}
+
+// vytlačení kruhu z obdélníku stojícího auta
+export function vytlacAuto(v, x, z, r) {
+  const info = v.auto.info;
+  const c = Math.cos(v.yaw), s = Math.sin(v.yaw);
+  const dx = x - v.x, dz = z - v.z;
+  let u = dx * c + dz * s, w = -dx * s + dz * c;
+  const a = info.delka / 2 + r, b = info.sirka / 2 + r;
+  if (Math.abs(u) >= a || Math.abs(w) >= b) return null;
+  if (a - Math.abs(u) < b - Math.abs(w)) u = Math.sign(u || 1) * a; else w = Math.sign(w || 1) * b;
+  const nx = v.x + u * c - w * s, nz = v.z + u * s + w * c;
+  const L = Math.hypot(nx - x, nz - z) || 1;
+  return { x: nx, z: nz, nx: (nx - x) / L, nz: (nz - z) / L };
+}
+G.vytlacAuto = vytlacAuto;
+
+let pomalu = 0;
+function velikost() {
+  const q = [0.7, 1, 1.5][save.nast.kvalita] ?? 1;
+  const d = Math.min(devicePixelRatio, input.dotyk ? 1.25 : 1.75) * q * (pomalu ? 0.8 : 1);
+  G.renderer.setPixelRatio(d);
+  G.renderer.setSize(innerWidth, innerHeight, false);
+  G.camera.aspect = innerWidth / innerHeight;
+  G.camera.updateProjectionMatrix();
+  G.world.plny = [450, 650, 800][save.nast.kvalita] ?? 650;
+  G.world.dal = [1100, 1600, 2200][save.nast.kvalita] ?? 1600;
+  G.sky.dohled = G.world.dal - 80;
+  G.sky.sun.castShadow = save.nast.kvalita > 0;
+}
+G.velikost = velikost;
+
+function hodiny() {
+  const d = new Date();
+  G.cas.sekDne = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000;
+  const den = d.getDay();
+  G.cas.den = den === 0 ? 'nedele' : den === 6 || (d.getMonth() === 11 && d.getDate() >= 24 && d.getDate() <= 26) ? (d.getDate() === 25 || d.getDate() === 26 ? 'nedele' : 'sobota') : 'vsedni';
+  const mod = save.nast.cas;
+  G.cas.hodina = mod === 'den' ? 11.5 : mod === 'vecer' ? 16.6 : mod === 'noc' ? 22 : G.cas.sekDne / 3600;
+}
+
+let posledni = performance.now(), snimky = 0, soucet = 0;
+function smycka(ted = performance.now()) {
+  requestAnimationFrame(smycka);
+  const dt = Math.min(0.05, Math.max(0.001, (ted - posledni) / 1000));
+  posledni = ted;
+  krok(dt);
+}
+
+function krok(dt) {
+  G.cas.t += dt;
+  hodiny();
+  gamepad();
+
+  if (stisk('escape') || stisk('tab')) {
+    if (G.mapa.otevrena) G.zavriMapu();
+    else if (G.hud.aktualniOkno) { if (G.hud.aktualniOkno.zavritelne) G.hud.aktualniOkno.zavri(); }
+    else if (!G.zamceno) G.menu.hlavni();
+  }
+  if (stisk('m')) { if (G.mapa.otevrena) G.zavriMapu(); else G.otevriMapu(); }
+  if (stisk('e') || stisk('f')) G.hud.proved();
+
+  const h = G.hrac;
+  if (!h.y && G.world.teren(h.x, h.z) !== null) h.y = G.world.povrch(h.x, h.z);
+  const x = cekani ? cekani.x : h.x, z = cekani ? cekani.z : h.z;
+  const f = h.rezim === 'auto' && h.vozidlo.fyz.v > 8 ? [Math.cos(h.yaw), Math.sin(h.yaw)] : null;
+  G.world.update(x, z, f);
+  G.world.zpracujFrontu();
+
+  if (cekani) {
+    cekani.t += dt;
+    G.world.zpracujFrontu();
+    if ((G.world.zbyvaPlnych(x, z, 180) === 0 && cekani.t > 0.3) || cekani.t > 25) {
+      const c = cekani; cekani = null;
+      $('cekani').hidden = true;
+      G.zamkni(false);
+      c.pak();
+    }
+  }
+
+  const stoji = G.pauza || cekani;
+  if (!stoji) {
+    G.kamera.vstup(dt);
+    h.update(dt);
+    interakce();
+    for (const s of G.systemy) s.update(dt);
+    G.nav.update(dt);
+  }
+  const oci = h.oci();
+  if (h.rezim === 'auto') {
+    const v = h.vozidlo;
+    G.kamera.sleduj(dt, h.x, h.y + 1.3, h.z, 7.5, h.yaw, v.fyz.v, oci);
+  } else if (h.rezim === 'mhd') {
+    G.mhd.kamera(dt);
+  } else {
+    G.kamera.sleduj(dt, h.x, h.y + 1.45, h.z, 4.6, undefined, 0, oci);
+  }
+  if (!G.dodavka.obsazeno) {
+    const d = Math.hypot(G.dodavka.x - h.x, G.dodavka.z - h.z);
+    G.dodavka.auto.lod(d);
+  }
+
+  G.sky.update(G.cas.hodina, dt, G.camera, h);
+  const noc = U.noc.value;
+  if (Math.abs(noc - (G.nocMinula ?? -1)) > 0.02) { G.nocMinula = noc; G.world.noc(noc); }
+  const zima = save.nast.snih;
+  G.sky.snih.visible = zima;
+  G.hud.update(dt);
+  G.hud.konecSnimku();
+  G.mapaT = (G.mapaT || 0) + dt;
+  if (G.mapaT > 0.1 && !G.mapa.otevrena) { G.mapaT = 0; G.mapa.kresliMini(); }
+  G.renderer.render(G.scene, G.camera);
+
+  // automaticky snížit rozlišení na slabém stroji
+  snimky++; soucet += dt;
+  if (soucet > 4) {
+    const fps = snimky / soucet;
+    G.fps = fps;
+    if (fps < 24 && !pomalu && !G.bezSnizovani) { pomalu = 1; velikost(); }
+    snimky = 0; soucet = 0;
+  }
+}
+G.krok = krok;
+
+// nabídky pro pěšího/řidiče: dodávka, auta
+function interakce() {
+  const h = G.hrac;
+  if (h.rezim === 'auto') {
+    if (Math.abs(h.vozidlo.fyz.v) < 2.5) G.hud.nabidni(50, 'Vystoupit', () => h.vystupAuto());
+    return;
+  }
+  if (h.rezim !== 'pesky') return;
+  const d = G.dodavka;
+  const vz = Math.hypot(d.x - h.x, d.z - h.z);
+  if (vz < 4) G.hud.nabidni(vz, 'Nastoupit do dodávky', () => h.nastupAuto(d));
+}
+
+addEventListener('beforeunload', () => { if (G.hrac) { G.hrac.uloz(); uloz(true); } });
+setInterval(() => { if (G.hrac && !cekani && G.hrac.rezim !== 'mhd') { G.hrac.uloz(); uloz(); } }, 10000);
+
+start().catch((e) => {
+  console.error(e);
+  $('nacitani').hidden = false;
+  $('postup-popis').textContent = 'Hru se nepodařilo spustit: ' + (e && e.message || e) + '. Zkus aktuální Chrome, Edge nebo Firefox.';
+});
+export { gunzip };
