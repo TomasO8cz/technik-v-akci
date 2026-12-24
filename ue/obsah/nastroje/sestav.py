@@ -133,7 +133,8 @@ FCE.update({"abs": abs, "round": round, "bin": bin, "hex": hex, "int": int, "str
 
 
 def cisla(t):
-    return [re.sub(r"[  \u202f]", "", c).replace(",", ".") for c in RE_CISLO.findall(re.sub(r"</?b>", "", t))]
+    t = re.sub(r"(?<![\w)])(?<!\d )−(?=\d)", "-", t.replace("-", "–"))  # záporné znaménko, ne odčítání
+    return [re.sub(r"[  \u202f]", "", c).replace(",", ".") for c in re.findall(r"-?(?:" + RE_CISLO.pattern + ")", re.sub(r"</?b>", "", t))]
 
 
 def bez_cisel(t):

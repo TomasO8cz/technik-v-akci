@@ -191,11 +191,11 @@
    "nazev": "Zkouška u profesora",
    "tema": "Tranzistory a operační zesilovače",
    "blok": "Elektronika a řízení",
-   "popis": "Tranzistor jako spínač, MOSFET, zesílení a zapojení operačních zesilovačů.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Studentské rádio chrčí, zámek dílny pálí výstupy a profesor chce vidět, že rozumíš tomu, co zapojuješ. Tranzistor, MOSFET a operační zesilovač.",
+   "soubor": "kapitoly/15-kralovo-pole.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "16-chrlice",
