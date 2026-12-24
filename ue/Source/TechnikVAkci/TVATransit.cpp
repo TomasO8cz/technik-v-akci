@@ -67,6 +67,7 @@ void ATVATransit::LoadModels()
             const FObj O = V->AsObject();
             FTVAModel M;
             const FString Id = O->GetStringField(TEXT("id"));
+            M.Id = Id;
             M.Type = O->GetStringField(TEXT("typ"));
             for (const auto& PV : ArrayOf(O, TEXT("clanky")))
             {
@@ -101,6 +102,7 @@ void ATVATransit::LoadModels()
         if (!Models.ContainsByPredicate([&](const FTVAModel& M) { return M.Type == Type; }))
         {
             FTVAModel M;
+            M.Id = FString(TEXT("nahradni_")) + Type;
             M.Type = Type;
             const bool bTram = FCString::Strcmp(Type, TEXT("tram")) == 0;
             for (int32 I = 0; I < (bTram ? 3 : 1); ++I)
@@ -291,8 +293,13 @@ void ATVATransit::Spawn(int32 Trip)
             Fit.Add(I);
         }
     }
+    Live.Add(Trip, Build(Fit.Num() ? Fit[Trip % Fit.Num()] : 0, Lines[P.Line].Number));
+}
+
+FTVAVehicleActor ATVATransit::Build(int32 Model, const FString& Number)
+{
     FTVAVehicleActor V;
-    V.Model = Fit.Num() ? Fit[Trip % Fit.Num()] : 0;
+    V.Model = Model;
     const FTVAModel& M = Models[V.Model];
     UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
     UMaterialInterface* Tint = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Generated/M_Tint.M_Tint"));
@@ -322,10 +329,10 @@ void ATVATransit::Spawn(int32 Trip)
                 C->SetMaterial(0, D);
             }
         };
-        UStaticMesh* Model = Part.Mesh.IsEmpty() ? nullptr : LoadObject<UStaticMesh>(nullptr, *Part.Mesh);
-        if (Model)
+        UStaticMesh* Asset = Part.Mesh.IsEmpty() ? nullptr : LoadObject<UStaticMesh>(nullptr, *Part.Mesh);
+        if (Asset)
         {
-            AddMesh(Model, FTransform::Identity, nullptr);
+            AddMesh(Asset, FTransform::Identity, nullptr);
         }
         else if (Cube)
         {
@@ -356,36 +363,70 @@ void ATVATransit::Spawn(int32 Trip)
             T->SetVerticalAlignment(EVRTA_TextCenter);
             T->SetWorldSize(34.f);
             T->SetTextRenderColor(FColor(255, 170, 30));
-            T->SetText(FText::FromString(Lines[P.Line].Number));
+            T->SetText(FText::FromString(Number));
             T->RegisterComponent();
         }
     }
-    Live.Add(Trip, V);
+    return V;
+}
+
+void ATVATransit::Destroy(FTVAVehicleActor& V)
+{
+    for (USceneComponent* Holder : V.Parts)
+    {
+        TArray<USceneComponent*> Kids;
+        Holder->GetChildrenComponents(true, Kids);
+        for (USceneComponent* C : Kids)
+        {
+            C->DestroyComponent();
+        }
+        Holder->DestroyComponent();
+    }
+    V.Parts.Reset();
+    V.Boxes.Reset();
 }
 
 void ATVATransit::Remove(int32 Trip)
 {
     if (FTVAVehicleActor* V = Live.Find(Trip))
     {
-        for (USceneComponent* Holder : V->Parts)
-        {
-            TArray<USceneComponent*> Kids;
-            Holder->GetChildrenComponents(true, Kids);
-            for (USceneComponent* C : Kids)
-            {
-                C->DestroyComponent();
-            }
-            Holder->DestroyComponent();
-        }
+        Destroy(*V);
         Live.Remove(Trip);
     }
 }
 
+void ATVATransit::Preview(int32 Model, const FTVARoute& Route, double S)
+{
+    Destroy(Shown);
+    if (Models.IsValidIndex(Model))
+    {
+        Shown = Build(Model, TEXT("31"));
+        Arrange(Shown, Route, S);
+    }
+}
+
+FString ATVATransit::PreviewReport(int32 Model) const
+{
+    FString Out;
+    const FTVAModel& M = Models[Model];
+    for (int32 I = 0; I < M.Parts.Num(); ++I)
+    {
+        const UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, *M.Parts[I].Mesh);
+        const FBox B = Mesh ? Mesh->GetBoundingBox() : FBox(ForceInit);
+        Out += FString::Printf(TEXT("%s %s clanek %d: delka katalog %.0f, mesh X %.0f..%.0f  Y %.0f..%.0f  Z %.0f..%.0f\r\n"),
+                               *M.Id, *M.Type, I, M.Parts[I].Length, B.Min.X, B.Max.X, B.Min.Y, B.Max.Y, B.Min.Z, B.Max.Z);
+    }
+    return Out;
+}
+
 void ATVATransit::Place(int32 Trip, double S)
 {
-    FTVAVehicleActor& V = Live[Trip];
+    Arrange(Live[Trip], Routes[Patterns[Trips[Trip].Pattern].Route], S);
+}
+
+void ATVATransit::Arrange(FTVAVehicleActor& V, const FTVARoute& R, double S)
+{
     const FTVAModel& M = Models[V.Model];
-    const FTVARoute& R = Routes[Patterns[Trips[Trip].Pattern].Route];
     double Front = S + M.Parts[0].Length * 0.5; // zastávka je zhruba u prvního článku
     for (int32 I = 0; I < M.Parts.Num() && I < V.Parts.Num(); ++I)
     {

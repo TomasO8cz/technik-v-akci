@@ -30,9 +30,15 @@
 
 namespace
 {
+    bool IsTestRun()
+    {
+        FString Mode;
+        return FParse::Param(FCommandLine::Get(), TEXT("TVAAutotest")) || FParse::Value(FCommandLine::Get(), TEXT("TVACheck="), Mode);
+    }
+
     const TCHAR* SaveSlot()
     {
-        return FParse::Param(FCommandLine::Get(), TEXT("TVAAutotest")) ? TEXT("TVA_autotest") : TEXT("TVA");
+        return IsTestRun() ? TEXT("TVA_autotest") : TEXT("TVA");
     }
 }
 
@@ -44,7 +50,7 @@ void UTVAGameInstance::Init()
     TVAData::LoadCity(City);
     TVAData::LoadChapters(Chapters, City);
     TVAData::LoadSkins(Skins);
-    if (!FParse::Param(FCommandLine::Get(), TEXT("TVAAutotest")))
+    if (!IsTestRun())
     {
         Save = Cast<UTVASave>(UGameplayStatics::LoadGameFromSlot(SaveSlot(), 0));
     }
@@ -162,6 +168,7 @@ void ATVAPlayerController::BeginPlay()
     bAutotest = FParse::Param(FCommandLine::Get(), TEXT("TVAAutotest"));
     GAreScreenMessagesEnabled = false; // hlášení enginu nepatří na obrazovku hry
     FParse::Value(FCommandLine::Get(), TEXT("TVAChapter="), AutoChapter);
+    FParse::Value(FCommandLine::Get(), TEXT("TVACheck="), CheckMode);
 
     for (TActorIterator<ATVACity> It(GetWorld()); It; ++It)
     {
@@ -1434,7 +1441,7 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
 
     if (!Hero)
     {
-        MenuCamera(DeltaSeconds);
+        if (CheckMode.IsEmpty()) { MenuCamera(DeltaSeconds); }
     }
     else if (Screen == ETVAScreen::Play)
     {
@@ -1498,6 +1505,10 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
     if (bAutotest)
     {
         TickAutotest(DeltaSeconds);
+    }
+    if (!CheckMode.IsEmpty())
+    {
+        TickCheck(DeltaSeconds);
     }
 }
 

@@ -56,6 +56,7 @@ struct FTVAPart
 
 struct FTVAModel
 {
+    FString Id;
     FString Type;
     TArray<FTVAPart> Parts;
     FVector Display = FVector::ZeroVector;
@@ -92,7 +93,17 @@ public:
     const TArray<FTVAStop>& GetStops() const { return Stops; }
     FString Info; // zdroj a datum stažení jízdních řádů
 
+    // kontrola vozů (-TVACheck=vozy)
+    int32 ModelCount() const { return Models.Num(); }
+    FString ModelName(int32 Model) const { return Models.IsValidIndex(Model) ? Models[Model].Id : FString(); }
+    void Preview(int32 Model, const FTVARoute& Route, double S);
+    FString PreviewReport(int32 Model) const;
+
 private:
+    FTVAVehicleActor Build(int32 Model, const FString& Number);
+    void Arrange(FTVAVehicleActor& V, const FTVARoute& R, double S);
+    void Destroy(FTVAVehicleActor& V);
+    UPROPERTY() FTVAVehicleActor Shown;
     void LoadModels();
     bool Locate(const FTVATrip& T, float Time, double& S, int32& Dwell, int32& Next) const;
     void Spawn(int32 Trip);

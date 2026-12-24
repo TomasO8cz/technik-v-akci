@@ -91,31 +91,73 @@ return lerp(sharp * 1.05, lerp(detail, sharp, 0.1), near);
 
 
 def road_material():
-    """Silnice, chodníky a koleje: barva z vrcholů se zrnem asfaltu."""
+    """Silnice, chodníky a koleje: barva z vrcholů, zrno asfaltu, vodorovné značení a spáry dlažby.
+    UV = (metry po délce, metry od osy), alfa = šířka v dm (silnice se značením) nebo 1 (dlažba)."""
     m = new_material("M_Road")
     vc = node(m, unreal.MaterialExpressionVertexColor, -700, 0)
     pos = node(m, unreal.MaterialExpressionWorldPosition, -700, 250)
+    uv = node(m, unreal.MaterialExpressionTextureCoordinate, -700, 400)
     c = custom(m, NOISE + """
 float2 p = P.xy / 100.0;
 float aa = saturate(1.0 - max(length(ddx(p)), length(ddy(p))) * 14.0);
 float grain = n.N(p * 25.0) * 0.55 + n.N(p * 7.0) * 0.45;
 float patch = n.N(p * 0.45) * 0.6 + n.N(p * 0.09) * 0.4;
-return pow(abs(Col), 2.2) * 0.82 * (1.0 + (grain - 0.5) * 0.55 * aa + (patch - 0.5) * 0.3);
-""", {"Col": (vc, ""), "P": (pos, "")})
+float3 c = pow(abs(Col), 2.2) * 0.82 * (1.0 + (grain - 0.5) * 0.55 * aa + (patch - 0.5) * 0.3);
+float code = floor(A * 255.0 + 0.5);
+float2 fw = max(fwidth(UV), 0.001);
+if (code > 0.5 && code < 1.5)
+{
+    float2 t = abs(frac(UV / 0.5 + float2(0.0, 0.25)) - 0.5);
+    float joint = smoothstep(0.44, 0.49, max(t.x, t.y)) * aa;
+    c *= 1.0 - joint * 0.3 + (n.H(floor(UV / 0.5 + float2(0.0, 0.25))) - 0.5) * 0.16 * aa;
+}
+else if (code >= 50.0 && code <= 200.0)
+{
+    float w = code / 10.0;
+    float v = abs(UV.y);
+    float dash = step(frac(UV.x / 9.0), 0.34);
+    float paint = (1.0 - smoothstep(0.07 - fw.y, 0.07 + fw.y, v)) * dash;
+    if (w >= 7.9)
+        paint = max(paint, 1.0 - smoothstep(0.06 - fw.y, 0.06 + fw.y, abs(v - (w * 0.5 - 0.35))));
+    if (w >= 11.5)
+        paint = max(paint, (1.0 - smoothstep(0.06 - fw.y, 0.06 + fw.y, abs(v - w * 0.25))) * dash);
+    float far = saturate(1.0 - fw.y * 2.5);
+    c = lerp(c, float3(0.5, 0.5, 0.47) * (0.75 + 0.5 * grain), paint * far * (0.6 + 0.4 * patch));
+}
+return c;
+""", {"Col": (vc, ""), "A": (vc, "A"), "P": (pos, ""), "UV": (uv, "")})
     mel.connect_material_property(c, "", unreal.MaterialProperty.MP_BASE_COLOR)
     const(m, 0.88, unreal.MaterialProperty.MP_ROUGHNESS, 300)
     const(m, 0.2, unreal.MaterialProperty.MP_SPECULAR, 400)
     m.set_editor_property("two_sided", True)
     finish(m)
 
+
 def roof_material():
     m = new_material("M_Roof")
     tex = node(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, 0, parameter_name="Ortho",
                texture=eal.load_asset("/Engine/EngineResources/DefaultTexture"))
-    # svislé plochy (komíny, věže) by z leteckého snímku dostaly jen šmouhy, proto dostanou beton
     nrm = node(m, unreal.MaterialExpressionVertexNormalWS, -700, 220)
-    c = custom(m, "return lerp(float3(0.23, 0.215, 0.2), T, smoothstep(0.2, 0.4, abs(N.z)));",
-               {"T": (tex, "RGB"), "N": (nrm, "")})
+    pos = node(m, unreal.MaterialExpressionWorldPosition, -700, 380)
+    # svislé plochy (komíny, věže) by z leteckého snímku dostaly jen šmouhy, proto dostanou beton;
+    # zblízka dostanou šikmé střechy řady tašek a ploché štěrk
+    c = custom(m, NOISE + """
+float3 c = lerp(float3(0.23, 0.215, 0.2), T, smoothstep(0.2, 0.4, abs(N.z)));
+float3 p = P / 100.0;
+float slope = smoothstep(0.985, 0.95, abs(N.z)) * step(0.3, abs(N.z));
+float2 along = normalize(float2(-N.y, N.x) + 1e-5);
+float2 q = float2(dot(p.xy, along) / 0.3, p.z / max(0.34 * length(N.xy), 0.08));
+float aa = saturate(1.0 - max(fwidth(q.x), fwidth(q.y)) * 1.6);
+float row = floor(q.y);
+float2 f = frac(float2(q.x + 0.5 * fmod(abs(row), 2.0), q.y));
+float shade = smoothstep(0.0, 0.3, f.y) * 0.3 + 0.78;
+float gap = 1.0 - 0.18 * (1.0 - smoothstep(0.0, 0.12, min(f.x, 1.0 - f.x)));
+float tone = 0.9 + 0.2 * n.H(float2(floor(q.x + 0.5 * fmod(abs(row), 2.0)), row));
+c *= lerp(1.0, shade * gap * tone, slope * aa);
+float flatAa = saturate(1.0 - max(length(ddx(p.xy)), length(ddy(p.xy))) * 8.0);
+c *= 1.0 + (n.N(p.xy * 11.0) - 0.5) * 0.3 * flatAa * (1.0 - slope);
+return c;
+""", {"T": (tex, "RGB"), "N": (nrm, ""), "P": (pos, "")})
     mel.connect_material_property(c, "", unreal.MaterialProperty.MP_BASE_COLOR)
     const(m, 0.8, unreal.MaterialProperty.MP_ROUGHNESS, 300)
     const(m, 0.25, unreal.MaterialProperty.MP_SPECULAR, 400)
@@ -124,46 +166,84 @@ def roof_material():
 
 
 def wall_material():
+    """Fasády: UV = metry po stěně a nad patou domu, barva = omítka domu, alfa = výška domu v metrech.
+    Vzhled (rozměry oken, římsy, dveře, panelák) se liší dům od domu."""
     m = new_material("M_Wall")
     uv = node(m, unreal.MaterialExpressionTextureCoordinate, -700, 0)
     vc = node(m, unreal.MaterialExpressionVertexColor, -700, 200)
     mask = custom(m, """
-float2 cell = float2(UV.x / 2.6, UV.y / 3.0);
+float seed = frac(sin(dot(floor(Col * 255.0 + 0.5), float3(0.1291, 0.7823, 0.3771))) * 43758.5453); // zaokrouhlené: jinak šum po pixelech
+float hm = floor(A * 255.0 + 0.5);
+float panel = step(16.5, hm) * step(hm, 250.0);
+float2 size = float2(lerp(lerp(2.3, 3.1, frac(seed * 7.13)), 3.0, panel),
+                     lerp(lerp(3.0, 3.35, frac(seed * 13.7)), 2.8, panel));
+float2 cell = UV / size;
 float2 f = frac(cell);
+float2 id = floor(cell);
 float2 w = fwidth(cell);
-float wx = smoothstep(0.27 - w.x, 0.27 + w.x, f.x) - smoothstep(0.73 - w.x, 0.73 + w.x, f.x);
-float wy = smoothstep(0.30 - w.y, 0.30 + w.y, f.y) - smoothstep(0.78 - w.y, 0.78 + w.y, f.y);
-float above = step(1.0, UV.y);
 float detail = saturate(1.0 - max(w.x, w.y) * 2.2);
-float win = lerp(0.22, wx * wy, detail) * above;
-float frame = (smoothstep(0.23, 0.27, f.x) - smoothstep(0.73, 0.77, f.x)) *
-              (smoothstep(0.26, 0.30, f.y) - smoothstep(0.78, 0.82, f.y));
+float ground = 1.0 - step(0.5, abs(id.y));
+float door = ground * step(frac(sin(id.x * 91.7 + seed * 53.1) * 4375.8), 0.14);
+float x0 = lerp(lerp(lerp(0.26, 0.33, frac(seed * 3.7)), 0.17, panel), 0.3, door);
+float y0 = lerp(lerp(lerp(0.24, 0.34, frac(seed * 5.3)), 0.34, panel), -0.1, door);
+float y1 = lerp(lerp(0.81, 0.79, panel), 0.74, door);
+float x1 = 1.0 - x0;
+float wx = smoothstep(x0 - w.x, x0 + w.x, f.x) - smoothstep(x1 - w.x, x1 + w.x, f.x);
+float wy = smoothstep(y0 - w.y, y0 + w.y, f.y) - smoothstep(y1 - w.y, y1 + w.y, f.y);
+float above = step(0.5, UV.y);
+above = max(above, door * step(0.0, UV.y));
+float win = lerp(0.2, wx * wy, detail) * above;
+float frame = (smoothstep(x0 - 0.05 - w.x, x0 - 0.05 + w.x, f.x) - smoothstep(x1 + 0.05 - w.x, x1 + 0.05 + w.x, f.x)) *
+              (smoothstep(y0 - 0.04 - w.y, y0 - 0.04 + w.y, f.y) - smoothstep(y1 + 0.04 - w.y, y1 + 0.04 + w.y, f.y));
 frame = saturate(frame - wx * wy) * detail * above;
-float cross = (1.0 - smoothstep(0.012, 0.02, abs(f.x - 0.5))) * wx * wy * detail * above;
-return float3(win, saturate(frame + cross), detail);
-""", {"UV": (uv, "")}, y=0)
+float mid = 1.0 - smoothstep(0.01, 0.022, abs(f.x - 0.5));
+float top = (1.0 - smoothstep(0.008, 0.018, abs(f.y - lerp(y0, y1, 0.7)))) * (1.0 - panel);
+float cross = saturate(mid + top) * wx * wy * detail * above * (1.0 - door);
+return float4(win, saturate(frame + cross), detail, door);
+""", {"UV": (uv, ""), "Col": (vc, ""), "A": (vc, "A")}, out=unreal.CustomMaterialOutputType.CMOT_FLOAT4, y=0)
     color = custom(m, """
+float seed = frac(sin(dot(floor(Col * 255.0 + 0.5), float3(0.1291, 0.7823, 0.3771))) * 43758.5453); // zaokrouhlené: jinak šum po pixelech
+float hm = floor(A * 255.0 + 0.5);
+float panel = step(16.5, hm) * step(hm, 250.0);
+float2 size = float2(lerp(lerp(2.3, 3.1, frac(seed * 7.13)), 3.0, panel),
+                     lerp(lerp(3.0, 3.35, frac(seed * 13.7)), 2.8, panel));
+float2 cell = UV / size;
+float2 f = frac(cell);
+float2 id = floor(cell);
+#define WH(q) frac(sin(dot(q, float2(12.9898, 78.233))) * 43758.5453)
 float3 base = pow(abs(Col), 2.2);
-base *= lerp(0.62, 1.0, step(0.7, UV.y));
 float2 wp = fmod(abs(UV), 512.0) * 3.0;
 float2 wi = floor(wp); float2 wf = frac(wp); wf = wf*wf*(3-2*wf);
-#define WH(q) frac(sin(dot(q, float2(12.9898, 78.233))) * 43758.5453)
 float stain = lerp(lerp(WH(wi), WH(wi+float2(1,0)), wf.x), lerp(WH(wi+float2(0,1)), WH(wi+float2(1,1)), wf.x), wf.y);
 base *= 0.92 + 0.13 * stain * M.z + 0.065 * (1 - M.z);
-float2 cell = floor(float2(UV.x / 2.6, UV.y / 3.0));
-float h = frac(sin(dot(cell, float2(12.9898, 78.233))) * 43758.5453);
-float3 glass = lerp(float3(0.025, 0.04, 0.07), float3(0.11, 0.16, 0.24), h * M.z + 0.5 * (1 - M.z));
-float ledge = 1.0 - 0.18 * (1.0 - smoothstep(0.0, 0.05, frac(UV.y / 3.0))) * M.z * step(1.0, UV.y);
-float3 c = lerp(base * ledge, glass, M.x);
-return lerp(c, float3(0.75, 0.74, 0.72), M.y);
-""", {"UV": (uv, ""), "Col": (vc, ""), "M": (mask, "")}, y=250)
-    rough = custom(m, "return lerp(0.85, 0.12, M.x);", {"M": (mask, "")},
+// panelák: barevné svislé pásy lodžií a spáry panelů
+float loggia = panel * step(WH(float2(id.x, seed * 31.0)), 0.28) * step(0.5, id.y);
+float3 accent = lerp(float3(0.42, 0.16, 0.08), float3(0.08, 0.2, 0.34), step(0.5, frac(seed * 23.0)));
+accent = lerp(accent, float3(0.45, 0.33, 0.07), step(0.75, frac(seed * 41.0)));
+base = lerp(base, accent, loggia * step(f.y, 0.34));
+float joint = panel * M.z * max(1.0 - smoothstep(0.0, 0.01, min(f.x, 1.0 - f.x)), 1.0 - smoothstep(0.0, 0.016, min(f.y, 1.0 - f.y)));
+base *= 1.0 - 0.3 * joint;
+// starší domy: světlá římsa mezi patry a bosáž v přízemí
+float cornice = (1.0 - panel) * step(0.4, frac(seed * 17.3)) * (1.0 - step(0.055, f.y)) * step(1.0, cell.y) * M.z;
+base = lerp(base, base * 0.5 + 0.35, cornice);
+float rustic = (1.0 - panel) * step(0.55, frac(seed * 29.7)) * step(cell.y, 1.0) * (1.0 - step(0.07, frac(UV.y / 0.45))) * M.z;
+base *= 1.0 - 0.22 * rustic;
+base *= lerp(0.55, 1.0, step(0.7, UV.y));
+float h = WH(id);
+float3 glass = lerp(float3(0.02, 0.035, 0.065), float3(0.11, 0.16, 0.24), h * M.z + 0.5 * (1 - M.z));
+float blind = step(0.78, WH(id + 17.0)) * step(lerp(0.45, 0.65, h), f.y) * M.z;
+glass = lerp(glass, float3(0.42, 0.4, 0.36), blind);
+glass = lerp(glass, float3(0.09, 0.045, 0.022) * (0.8 + 0.5 * step(0.5, frac(f.x * 7.0))), M.w);
+float3 c = lerp(base, glass, M.x);
+float3 frameColor = lerp(float3(0.75, 0.74, 0.72), float3(0.16, 0.09, 0.05), step(0.8, frac(seed * 9.7)) * (1.0 - panel));
+return lerp(c, frameColor, M.y);
+""", {"UV": (uv, ""), "Col": (vc, ""), "A": (vc, "A"), "M": (mask, "")}, y=250)
+    rough = custom(m, "return lerp(0.85, 0.12, M.x * (1.0 - M.w));", {"M": (mask, "")},
                    out=unreal.CustomMaterialOutputType.CMOT_FLOAT1, y=500)
     mel.connect_material_property(color, "", unreal.MaterialProperty.MP_BASE_COLOR)
     mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
     m.set_editor_property("two_sided", True)
     finish(m)
-
 
 def vertex_material(name, rough, spec):
     m = new_material(name)
@@ -209,11 +289,37 @@ def video_material():
     finish(m)
 
 
+def atmosphere_extras():
+    """Mraky a mírné doladění obrazu (stíny v koutech, záře, barvy). Přidá jen to, co v levelu chybí."""
+    actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    have = {a.get_class().get_name() for a in actors.get_all_level_actors()}
+    zero = unreal.Vector(0, 0, 30000)
+    if "VolumetricCloud" not in have:
+        cloud = actors.spawn_actor_from_class(unreal.VolumetricCloud, zero)
+        comp = cloud.get_component_by_class(unreal.VolumetricCloudComponent)
+        mat = eal.load_asset("/Engine/EngineSky/VolumetricClouds/m_SimpleVolumetricCloud_Inst")
+        if mat:
+            comp.set_editor_property("material", mat)
+    if "PostProcessVolume" not in have:
+        volume = actors.spawn_actor_from_class(unreal.PostProcessVolume, zero)
+        volume.set_editor_property("unbound", True)
+        s = volume.get_editor_property("settings")
+        for name, value in (("bloom_intensity", 0.35), ("ambient_occlusion_intensity", 0.7),
+                            ("ambient_occlusion_radius", 180.0), ("vignette_intensity", 0.25),
+                            ("color_saturation", unreal.Vector4(1.06, 1.06, 1.06, 1.0)),
+                            ("color_contrast", unreal.Vector4(1.04, 1.04, 1.04, 1.0))):
+            s.set_editor_property("override_" + name, True)
+            s.set_editor_property(name, value)
+        volume.set_editor_property("settings", s)
+
+
 def level():
     path = f"{DIR}/Brno"
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     if eal.does_asset_exist(path):
         les.load_level(path)
+        atmosphere_extras()
+        les.save_current_level()
         return
     les.new_level(path)
     spawn = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).spawn_actor_from_class
@@ -236,6 +342,7 @@ def level():
     fc.set_editor_property("fog_density", 0.004)
     fc.set_editor_property("fog_height_falloff", 0.05)
     fc.set_editor_property("start_distance", 60000.0)
+    atmosphere_extras()
     les.save_current_level()
 
 

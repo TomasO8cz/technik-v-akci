@@ -221,6 +221,7 @@ private:
     const FTVAQuestion* PickQuestion(const FString& Topic);
     void PlayVideo(const FString& Name, TFunction<void()> Done);
     void TickAutotest(float DeltaSeconds);
+    void TickCheck(float DeltaSeconds); // TVACheck.cpp
     bool GroundAt(const FVector2D& P, FVector& Out) const;
     FVector FreeSpot(const FVector2D& At, float Clearance) const;
 
@@ -251,4 +252,5 @@ private:
     int32 AutoStep = 0;
     float AutoWait = 0.f;
     int32 AutoChapter = 0;
+    FString CheckMode; // -TVACheck=vozy|fps|zvuk
 };

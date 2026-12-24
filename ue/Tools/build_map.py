@@ -277,6 +277,8 @@ def building_mesh(blds, x0, y0):
         keep = ln > 1e-4
         t, nrm = t[keep], nrm[keep] / ln[keep, None]
         is_roof = np.abs(nrm[:, 2]) > 0.3
+        # výška domu v metrech jde do alfy stěn, materiál podle ní volí vzhled fasády
+        height = int(np.clip(t[..., 2].max() - base, 1, 254)) if len(t) else 1
         h = (bid * 2654435761) & 0xFFFFFFFF
         color = FACADES[(h >> 8) % len(FACADES)]
         shade = 0.92 + ((h >> 20) % 16) / 100.0
@@ -310,7 +312,7 @@ def building_mesh(blds, x0, y0):
             pack_normals(v, np.repeat(wn, 3, axis=0))
             v["uv"][:, 0] = (p[:, 0] - x0) * tg[:, 0] + (p[:, 1] - y0) * tg[:, 1]
             v["uv"][:, 1] = p[:, 2] - base
-            v["c"] = (*color, 255)
+            v["c"] = (*color, height)
             walls.append(v)
     out = []
     for group in (walls, roofs):
@@ -393,7 +395,8 @@ def split_by_tile(pts):
             start = i
 
 
-def ribbon(pts, z, width, color, side_offset=0.0):
+def ribbon(pts, z, width, color, side_offset=0.0, code=255):
+    """code jde do alfy vrcholů: šířka v decimetrech = silnice s vodorovným značením, 1 = dlažba."""
     d = np.gradient(pts, axis=0)
     d /= np.maximum(np.linalg.norm(d, axis=1), 1e-6)[:, None]
     nr = np.column_stack([-d[:, 1], d[:, 0]])
@@ -405,7 +408,10 @@ def ribbon(pts, z, width, color, side_offset=0.0):
     zl, zr = z(left, 0), z(right, 1)
     v["p"][0::2, 2], v["p"][1::2, 2] = zl, zr
     v["n"][:, 2] = 127
-    v["c"] = (*color, 255)
+    v["c"] = (*color, code)
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
+    v["uv"][0::2, 0] = v["uv"][1::2, 0] = s
+    v["uv"][0::2, 1], v["uv"][1::2, 1] = -width / 2, width / 2
     a = np.arange(n - 1) * 2
     idx = np.stack([a, a + 2, a + 1, a + 1, a + 2, a + 3], axis=1).reshape(-1)
     return v, idx.astype(np.uint32)
@@ -467,7 +473,12 @@ def load_osm(terrain):
                 z = lambda side, _i, d=d, lift=lift: np.maximum(d, terrain.at(side[:, 0], side[:, 1])) + lift
             else:
                 z = lambda side, _i, lift=lift: terrain.at(side[:, 0], side[:, 1]) + lift
-            v, idx = ribbon(seg, z, width, color)
+            code = 255
+            if kind in ("motorway", "trunk", "primary", "secondary", "tertiary"):
+                code = int(round(width * 10))
+            elif kind in ("footway", "pedestrian"):
+                code = 1
+            v, idx = ribbon(seg, z, width, color, code=code)
             v["p"][:, 0] -= key[0] * TILE
             v["p"][:, 1] -= key[1] * TILE
             flat[key].append((v, orient_up(v, idx)))

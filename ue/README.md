@@ -34,6 +34,10 @@ Potřebuje UE 5.1, Visual Studio s C++ a Python 3.11 ve `.venv` (numpy, pillow, 
 
 Projde menu, obchod, dvě zakázky, mapu, auto i MHD, uloží snímky do `Saved\Autotest` a skončí. Používá vlastní uloženou pozici, hráčovu nepřepíše.
 
+## Kontrolní režimy
+
+`TechnikVAkci.exe -TVACheck=vozy|fps|zvuk|ovladani` zapíše výsledek do `Saved\Kontrola` a skončí: snímky všech modelů MHD, snímkovou frekvenci na čtyřech místech, špičky zvuku (z reproduktorů je test potichu) nebo průchod klávesnicí a myší. Na nainstalované hře 24. 12. 2026 (RTX 4060, 2560×1440) vyšlo 93–100 FPS.
+
 ## Výsledky pro učitele
 
 Menu → Výsledky → Exportovat (CSV). Soubor jde do `Dokumenty\TechnikVAkci`. Když Windows zápis do Dokumentů blokuje (řízený přístup ke složkám), uloží se do složky uložených her a hra cestu ukáže.
@@ -43,6 +47,7 @@ Menu → Výsledky → Exportovat (CSV). Soubor jde do `Dokumenty\TechnikVAkci`.
 - Hotové učivo má 10 kapitol z 29 (44 zakázek, 337 otázek). Ostatních 19 má zatím jen osnovu a jejich městské části se dají jen projít.
 - Hra není schválená pro školy a učivo neprošlo posouzením učitele.
 - Jízdní řád se bere podle dne v týdnu, svátky se nerozlišují.
-- Budovy mají zjednodušené fasády (okna se kreslí výpočtem, nejsou podle fotek).
+- Budovy mají zjednodušené fasády (okna, dveře a římsy se kreslí výpočtem, nejsou podle fotek).
+- Dabing mají jen rozhovory 1. kapitoly, ostatní kapitoly jsou jen s textem.
 
 Zdroje a licence: [ZDROJE.md](ZDROJE.md).
