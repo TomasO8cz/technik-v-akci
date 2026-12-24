@@ -1,0 +1,1172 @@
+﻿#include "TVAUI.h"
+#include "TVAGame.h"
+#include "TVACity.h"
+#include "TVATransit.h"
+#include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
+#include "Engine/Texture2D.h"
+#include "Brushes/SlateRoundedBoxBrush.h"
+#include "Brushes/SlateColorBrush.h"
+#include "Brushes/SlateImageBrush.h"
+#include "Styling/CoreStyle.h"
+#include "Styling/SlateStyle.h"
+#include "Rendering/DrawElements.h"
+#include "Fonts/FontMeasure.h"
+#include "Framework/Application/SlateApplication.h"
+#include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetSystemLibrary.h"
+#include "Widgets/SLeafWidget.h"
+#include "Widgets/SOverlay.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/Layout/SDPIScaler.h"
+#include "Widgets/Layout/SScrollBox.h"
+#include "Widgets/Layout/SWrapBox.h"
+#include "Widgets/Layout/SSpacer.h"
+#include "Widgets/Text/STextBlock.h"
+#include "Widgets/Text/SRichTextBlock.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Input/SEditableTextBox.h"
+#include "Widgets/Input/SSlider.h"
+#include "Widgets/Images/SImage.h"
+
+namespace TVAStyle
+{
+    const FLinearColor Ink(0.91f, 0.93f, 0.96f);
+    const FLinearColor Dim(0.55f, 0.6f, 0.68f);
+    const FLinearColor Accent(0.95f, 0.17f, 0.008f);
+    const FLinearColor Gold(1.f, 0.62f, 0.02f);
+    const FLinearColor Good(0.05f, 0.45f, 0.09f);
+    const FLinearColor Bad(0.55f, 0.03f, 0.03f);
+    const FLinearColor Card(0.016f, 0.022f, 0.04f, 0.96f);
+    const FLinearColor Panel(0.006f, 0.009f, 0.018f, 0.88f);
+
+    FSlateFontInfo Font(int32 Size, const char* Face = "Regular")
+    {
+        return FCoreStyle::GetDefaultFontStyle(Face, Size);
+    }
+
+    const FSlateBrush* PanelBrush()
+    {
+        static const FSlateRoundedBoxBrush B(Panel, 14.f);
+        return &B;
+    }
+    const FSlateBrush* CardBrush()
+    {
+        static const FSlateRoundedBoxBrush B(Card, 10.f);
+        return &B;
+    }
+    const FSlateBrush* ShadeBrush()
+    {
+        static const FSlateColorBrush B(FLinearColor(0.f, 0.f, 0.005f, 0.6f));
+        return &B;
+    }
+    const FSlateBrush* BlackBrush()
+    {
+        static const FSlateColorBrush B(FLinearColor::Black);
+        return &B;
+    }
+    const FSlateBrush* WhiteBrush()
+    {
+        static const FSlateColorBrush B(FLinearColor::White);
+        return &B;
+    }
+
+    FButtonStyle MakeButton(const FLinearColor& Normal, const FLinearColor& Hover)
+    {
+        FButtonStyle S;
+        S.SetNormal(FSlateRoundedBoxBrush(Normal, 9.f));
+        S.SetHovered(FSlateRoundedBoxBrush(Hover, 9.f));
+        S.SetPressed(FSlateRoundedBoxBrush(Hover * 0.7f, 9.f));
+        S.SetDisabled(FSlateRoundedBoxBrush(FLinearColor(0.03f, 0.035f, 0.045f, 0.8f), 9.f));
+        S.SetNormalPadding(FMargin(0));
+        S.SetPressedPadding(FMargin(0, 1, 0, 0));
+        return S;
+    }
+
+    const FButtonStyle* Plain()
+    {
+        static const FButtonStyle S = MakeButton(FLinearColor(0.045f, 0.06f, 0.1f), FLinearColor(0.09f, 0.13f, 0.22f));
+        return &S;
+    }
+    const FButtonStyle* Primary()
+    {
+        static const FButtonStyle S = MakeButton(Accent * 0.85f, Accent);
+        return &S;
+    }
+    const FButtonStyle* Right()
+    {
+        static const FButtonStyle S = MakeButton(Good, Good);
+        return &S;
+    }
+    const FButtonStyle* Wrong()
+    {
+        static const FButtonStyle S = MakeButton(Bad, Bad);
+        return &S;
+    }
+
+    /** Styl pro texty s <b>zvýrazněním</> z učiva. */
+    const ISlateStyle& Rich(int32 Size)
+    {
+        static TMap<int32, TSharedPtr<FSlateStyleSet>> Sets;
+        TSharedPtr<FSlateStyleSet>& S = Sets.FindOrAdd(Size);
+        if (!S.IsValid())
+        {
+            S = MakeShared<FSlateStyleSet>(FName(*FString::Printf(TEXT("TVARich%d"), Size)));
+            FTextBlockStyle Base = FCoreStyle::Get().GetWidgetStyle<FTextBlockStyle>("NormalText");
+            Base.SetFont(Font(Size)).SetColorAndOpacity(Ink);
+            FTextBlockStyle Bold = Base;
+            Bold.SetFont(Font(Size, "Bold")).SetColorAndOpacity(Gold);
+            S->Set("Default", Base);
+            S->Set("b", Bold);
+        }
+        return *S;
+    }
+}
+
+namespace
+{
+    FText T(const FString& S)
+    {
+        return FText::FromString(S);
+    }
+
+    TSharedRef<STextBlock> Label(const FString& S, int32 Size = 18, const FLinearColor& Color = TVAStyle::Ink,
+                                 const char* Face = "Regular", float Wrap = 0.f)
+    {
+        return SNew(STextBlock).Text(T(S)).Font(TVAStyle::Font(Size, Face)).ColorAndOpacity(Color)
+            .WrapTextAt(Wrap).AutoWrapText(Wrap <= 0.f);
+    }
+
+    TSharedRef<STextBlock> Line(const FString& S, int32 Size = 18, const FLinearColor& Color = TVAStyle::Ink, const char* Face = "Regular")
+    {
+        return SNew(STextBlock).Text(T(S)).Font(TVAStyle::Font(Size, Face)).ColorAndOpacity(Color);
+    }
+
+    TSharedRef<SWidget> RichText(FString S, int32 Size)
+    {
+        S.ReplaceInline(TEXT("</b>"), TEXT("</>"));
+        const ISlateStyle& Style = TVAStyle::Rich(Size);
+        return SNew(SRichTextBlock)
+            .Text(T(S))
+            .DecoratorStyleSet(&Style)
+            .TextStyle(&Style.GetWidgetStyle<FTextBlockStyle>("Default"))
+            .LineHeightPercentage(1.15f)
+            .AutoWrapText(true);
+    }
+
+    TSharedRef<SButton> Button(const FString& Text, TFunction<void()> Click, const FButtonStyle* Style = nullptr,
+                               int32 Size = 18, bool bEnabled = true)
+    {
+        return SNew(SButton)
+            .ButtonStyle(Style ? Style : TVAStyle::Plain())
+            .ContentPadding(FMargin(18, 10))
+            .HAlign(HAlign_Center)
+            .IsFocusable(false)
+            .IsEnabled(bEnabled)
+            .OnClicked_Lambda([Click]()
+            {
+                Click();
+                return FReply::Handled();
+            })
+            [
+                SNew(STextBlock).Text(T(Text)).Font(TVAStyle::Font(Size, "Bold")).ColorAndOpacity(TVAStyle::Ink)
+                    .AutoWrapText(true)
+            ];
+    }
+
+    TSharedRef<SBorder> Box(const TSharedRef<SWidget>& Inner, const FSlateBrush* Brush = nullptr, const FMargin& Pad = FMargin(22))
+    {
+        return SNew(SBorder).BorderImage(Brush ? Brush : TVAStyle::PanelBrush()).Padding(Pad)[Inner];
+    }
+
+    /** Okno uprostřed s nadpisem a tlačítkem zpět. */
+    TSharedRef<SWidget> Window(const FString& Title, const TSharedRef<SWidget>& Body, TFunction<void()> Close,
+                               float Width = 900.f, float Height = 860.f)
+    {
+        return SNew(SBorder).BorderImage(TVAStyle::ShadeBrush()).HAlign(HAlign_Center).VAlign(VAlign_Center)
+        [
+            SNew(SBox).WidthOverride(Width).MaxDesiredHeight(Height)
+            [
+                Box(SNew(SVerticalBox)
+                    + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 14)
+                    [
+                        SNew(SHorizontalBox)
+                        + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Label(Title, 30, TVAStyle::Ink, "Bold")]
+                        + SHorizontalBox::Slot().AutoWidth()[Button(TEXT("Zpět (Esc)"), Close, nullptr, 15)]
+                    ]
+                    + SVerticalBox::Slot().FillHeight(1)[Body])
+            ]
+        ];
+    }
+
+    // ------------------------------------------------------------ mapa
+
+    class STVAMap : public SLeafWidget
+    {
+    public:
+        SLATE_BEGIN_ARGS(STVAMap) : _Owner(nullptr), _Mini(false), _Pick(false) {}
+        SLATE_ARGUMENT(ATVAPlayerController*, Owner)
+        SLATE_ARGUMENT(bool, Mini)
+        SLATE_ARGUMENT(bool, Pick)
+        SLATE_END_ARGS()
+
+        void Construct(const FArguments& A)
+        {
+            PC = A._Owner;
+            bMini = A._Mini;
+            bPick = A._Pick;
+            SetClipping(EWidgetClipping::ClipToBounds);
+        }
+
+        virtual FVector2D ComputeDesiredSize(float) const override
+        {
+            return bMini ? FVector2D(300, 300) : FVector2D(1000, 800);
+        }
+
+        /** Střed pohledu (cm) a měřítko (jednotky widgetu na cm). */
+        void View(const FVector2D& Size, FVector2D& Center, double& Scale) const
+        {
+            const FTVACityMeta& M = PC->Game()->City;
+            const double Full = FMath::Min(Size.X, Size.Y) / FMath::Max(1.0, M.FarSize * 100.0);
+            if (bMini)
+            {
+                Center = FVector2D(PC->PlayerPos());
+                Scale = Size.X / (PC->IsDriving() || PC->IsRiding() ? 45000.0 : 26000.0);
+            }
+            else if (bPick)
+            {
+                FBox2D B(ForceInit);
+                for (const FTVADistrict& D : M.Districts)
+                {
+                    for (const auto& R : D.Rings) { for (const FVector2D& P : R) { B += P; } }
+                }
+                Center = B.GetCenter();
+                Scale = 0.97 * FMath::Min(Size.X / B.GetSize().X, Size.Y / B.GetSize().Y);
+            }
+            else
+            {
+                Center = PC->MapCenter;
+                Scale = Full * PC->MapZoom;
+            }
+        }
+
+        const FSlateBrush* Brush(UTexture2D* Tex, const FBox2f& UV) const
+        {
+            static FSlateBrush B;
+            B = FSlateBrush();
+            B.SetResourceObject(Tex);
+            B.ImageSize = FVector2D(Tex->GetSizeX(), Tex->GetSizeY());
+            B.DrawAs = ESlateBrushDrawType::Image;
+            B.SetUVRegion(UV);
+            return &B;
+        }
+
+        virtual int32 OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Cull, FSlateWindowElementList& Out,
+                              int32 Layer, const FWidgetStyle& Style, bool bParentEnabled) const override
+        {
+            if (!PC || !PC->GetCity())
+            {
+                return Layer;
+            }
+            const FVector2D Size = G.GetLocalSize();
+            FVector2D Center;
+            double Scale;
+            View(Size, Center, Scale);
+            auto Px = [&](const FVector2D& W) { return (W - Center) * Scale + Size * 0.5; };
+            auto Rect = [&](const FVector2D& At, const FVector2D& Dim, const FSlateBrush* B, const FLinearColor& C, int32 L)
+            {
+                FSlateDrawElement::MakeBox(Out, L, G.ToPaintGeometry(At, Dim), B, ESlateDrawEffect::None, C);
+            };
+            auto Dot = [&](const FVector2D& At, float R, const FLinearColor& C, int32 L)
+            {
+                static const FSlateRoundedBoxBrush Round(FLinearColor::White, 100.f);
+                Rect(At - FVector2D(R, R), FVector2D(2 * R, 2 * R), &Round, C, L);
+            };
+            auto Text = [&](const FVector2D& At, const FString& S, int32 FontSize, const FLinearColor& C, int32 L)
+            {
+                const FSlateFontInfo F = TVAStyle::Font(FontSize, "Bold");
+                const FVector2D Sz = FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(S, F);
+                FSlateDrawElement::MakeText(Out, L, G.ToPaintGeometry(At - Sz * 0.5 + FVector2D(1, 1), Sz), S, F, ESlateDrawEffect::None, FLinearColor(0, 0, 0, 0.9f));
+                FSlateDrawElement::MakeText(Out, L + 1, G.ToPaintGeometry(At - Sz * 0.5, Sz), S, F, ESlateDrawEffect::None, C);
+            };
+
+            Rect(FVector2D::ZeroVector, Size, TVAStyle::WhiteBrush(), FLinearColor(0.02f, 0.035f, 0.03f), Layer);
+            const FTVACityMeta& M = PC->Game()->City;
+            ATVACity* City = PC->GetCity();
+            if (UTexture2D* Far = City->GetFarTexture())
+            {
+                const FVector2D A = Px(M.FarOrigin * 100.0);
+                const FVector2D Dim(M.FarSize * 100.0 * Scale, M.FarSize * 100.0 * Scale);
+                Rect(A, Dim, Brush(Far, FBox2f(FVector2f(0, 0), FVector2f(1, 1))), bPick ? FLinearColor(0.35f, 0.35f, 0.4f) : FLinearColor::White, Layer + 1);
+            }
+            // podrobné dlaždice kolem hráče
+            const double TileCm = M.TileSize * 100.0;
+            if (!bPick && TileCm * Scale > 60.0)
+            {
+                const float E = M.TexMargin / (M.TileSize + 2 * M.TexMargin);
+                const FIntPoint A = City->KeyAt(Center - Size * 0.5 / Scale), B = City->KeyAt(Center + Size * 0.5 / Scale);
+                for (int32 Y = A.Y; Y <= FMath::Min(B.Y, A.Y + 8); ++Y)
+                {
+                    for (int32 X = A.X; X <= FMath::Min(B.X, A.X + 8); ++X)
+                    {
+                        if (UTexture2D* Tex = City->GetTileTexture(FIntPoint(X, Y)))
+                        {
+                            const FSlateBrush* Br = Brush(Tex, FBox2f(FVector2f(E, E), FVector2f(1 - E, 1 - E)));
+                            Rect(Px(FVector2D(X * TileCm, Y * TileCm)), FVector2D(TileCm * Scale + 0.6, TileCm * Scale + 0.6), Br,
+                                 FLinearColor::White, Layer + 2);
+                        }
+                    }
+                }
+            }
+            // hranice městských částí
+            if (!bMini)
+            {
+                const FTVAChapter* Cur = PC->Chapter();
+                for (int32 I = 0; I < M.Districts.Num(); ++I)
+                {
+                    const FTVADistrict& D = M.Districts[I];
+                    FLinearColor Col(1, 1, 1, 0.45f);
+                    float Width = 1.f;
+                    if (bPick)
+                    {
+                        const int32 Ch = PC->Game()->Chapters.IndexOfByPredicate([&](const FTVAChapter& C) { return C.District == D.Name; });
+                        if (Ch >= 0 && PC->Game()->Chapters[Ch].bReady)
+                        {
+                            Col = TVAStyle::Gold;
+                            Width = 2.5f;
+                        }
+                        if (I == Hover)
+                        {
+                            Col = TVAStyle::Accent;
+                            Width = 4.f;
+                        }
+                    }
+                    else if (Cur && Cur->District == D.Name)
+                    {
+                        Col = TVAStyle::Gold;
+                        Width = 3.f;
+                    }
+                    for (const auto& Ring : D.Rings)
+                    {
+                        TArray<FVector2D> Pts;
+                        for (const FVector2D& P : Ring) { Pts.Add(Px(P)); }
+                        if (Pts.Num() > 2)
+                        {
+                            Pts.Add(FVector2D(Pts[0]));
+                            FSlateDrawElement::MakeLines(Out, Layer + 3, G.ToPaintGeometry(), Pts, ESlateDrawEffect::None, Col, true, Width);
+                        }
+                    }
+                    if (bPick || PC->MapZoom < 5.f)
+                    {
+                        const int32 Ch = PC->Game()->Chapters.IndexOfByPredicate([&](const FTVAChapter& C) { return C.District == D.Name; });
+                        const bool bReady = Ch >= 0 && PC->Game()->Chapters[Ch].bReady;
+                        Text(Px(D.Center), D.Short, bPick && bReady ? 12 : 10, bReady ? TVAStyle::Gold : TVAStyle::Ink, Layer + 4);
+                    }
+                }
+            }
+            if (bPick)
+            {
+                return Layer + 6;
+            }
+            // zastávky
+            if (ATVATransit* Tr = PC->GetTransit())
+            {
+                if (bMini || PC->MapZoom >= 8.f)
+                {
+                    for (const FTVAStop& S : Tr->GetStops())
+                    {
+                        const FVector2D P = Px(S.Pos);
+                        if (P.X > 0 && P.Y > 0 && P.X < Size.X && P.Y < Size.Y)
+                        {
+                            Dot(P, 4.f, FLinearColor(0.1f, 0.35f, 0.9f), Layer + 6);
+                            if (!bMini && PC->MapZoom >= 16.f) { Text(P + FVector2D(0, 12), S.Name, 9, TVAStyle::Ink, Layer + 6); }
+                        }
+                    }
+                }
+            }
+            FVector Spot;
+            if (PC->MissionSpot(Spot))
+            {
+                FVector2D P = Px(FVector2D(Spot));
+                if (bMini)
+                {
+                    P = FVector2D(FMath::Clamp(P.X, 12.0, Size.X - 12.0), FMath::Clamp(P.Y, 12.0, Size.Y - 12.0));
+                }
+                Dot(P, 11.f, FLinearColor::Black, Layer + 8);
+                Dot(P, 8.5f, TVAStyle::Accent, Layer + 9);
+                Text(P, TEXT("!"), 11, FLinearColor::White, Layer + 10);
+            }
+            if (!bMini && PC->bHasTarget)
+            {
+                Dot(Px(PC->Target), 10.f, FLinearColor::White, Layer + 9);
+                Dot(Px(PC->Target), 7.f, TVAStyle::Good, Layer + 10);
+            }
+            // hráč
+            const FVector2D Me = Px(FVector2D(PC->PlayerPos()));
+            const float Yaw = FMath::DegreesToRadians(PC->PlayerYaw());
+            const FVector2D F(FMath::Cos(Yaw), FMath::Sin(Yaw)), R(-F.Y, F.X);
+            TArray<FVector2D> Arrow = {Me + F * 15.0, Me - F * 9.0 + R * 9.0, Me - F * 4.0, Me - F * 9.0 - R * 9.0, Me + F * 15.0};
+            FSlateDrawElement::MakeLines(Out, Layer + 11, G.ToPaintGeometry(), Arrow, ESlateDrawEffect::None, FLinearColor::Black, true, 7.f);
+            FSlateDrawElement::MakeLines(Out, Layer + 12, G.ToPaintGeometry(), Arrow, ESlateDrawEffect::None, FLinearColor::White, true, 3.f);
+            Text(FVector2D(Size.X * 0.5, 14), TEXT("S"), 12, TVAStyle::Ink, Layer + 13);
+            if (!bMini)
+            {
+                // měřítko
+                double Meters = 100;
+                while (Meters * 100 * Scale < 90) { Meters *= 2; }
+                const float W = Meters * 100 * Scale;
+                Rect(FVector2D(20, Size.Y - 26), FVector2D(W, 4), TVAStyle::WhiteBrush(), FLinearColor::White, Layer + 13);
+                Text(FVector2D(20 + W * 0.5, Size.Y - 40),
+                     Meters >= 1000 ? FString::Printf(TEXT("%.1f km"), Meters / 1000) : FString::Printf(TEXT("%.0f m"), Meters),
+                     11, TVAStyle::Ink, Layer + 13);
+            }
+            return Layer + 15;
+        }
+
+        FVector2D ToWorld(const FGeometry& G, const FPointerEvent& E) const
+        {
+            const FVector2D Size = G.GetLocalSize();
+            FVector2D Center;
+            double Scale;
+            View(Size, Center, Scale);
+            return Center + (G.AbsoluteToLocal(E.GetScreenSpacePosition()) - Size * 0.5) / Scale;
+        }
+
+        virtual FReply OnMouseButtonDown(const FGeometry& G, const FPointerEvent& E) override
+        {
+            if (bMini)
+            {
+                return FReply::Unhandled();
+            }
+            Down = E.GetScreenSpacePosition();
+            Last = Down;
+            bDown = true;
+            return FReply::Handled().CaptureMouse(SharedThis(this));
+        }
+
+        virtual FReply OnMouseMove(const FGeometry& G, const FPointerEvent& E) override
+        {
+            if (bPick)
+            {
+                const FVector2D W = ToWorld(G, E);
+                Hover = PC->Game()->City.Districts.IndexOfByPredicate([&](const FTVADistrict& D) { return D.Contains(W); });
+            }
+            else if (bDown && !bMini)
+            {
+                const FVector2D Size = G.GetLocalSize();
+                FVector2D Center;
+                double Scale;
+                View(Size, Center, Scale);
+                PC->MapCenter -= (G.AbsoluteToLocal(E.GetScreenSpacePosition()) - G.AbsoluteToLocal(Last)) / Scale;
+                Last = E.GetScreenSpacePosition();
+            }
+            return FReply::Unhandled();
+        }
+
+        virtual FReply OnMouseButtonUp(const FGeometry& G, const FPointerEvent& E) override
+        {
+            if (!bDown)
+            {
+                return FReply::Unhandled();
+            }
+            bDown = false;
+            FReply Reply = FReply::Handled().ReleaseMouseCapture();
+            if (FVector2D::Distance(E.GetScreenSpacePosition(), Down) < 6.0)
+            {
+                const FVector2D W = ToWorld(G, E);
+                if (bPick)
+                {
+                    const FTVADistrict* D = PC->Game()->City.DistrictAt(W);
+                    if (D)
+                    {
+                        const int32 Ch = PC->Game()->Chapters.IndexOfByPredicate([&](const FTVAChapter& C) { return C.District == D->Name; });
+                        if (Ch >= 0)
+                        {
+                            PC->StartChapter(Ch);
+                        }
+                    }
+                }
+                else
+                {
+                    PC->Target = W;
+                    PC->bHasTarget = true;
+                }
+            }
+            return Reply;
+        }
+
+        virtual FReply OnMouseWheel(const FGeometry& G, const FPointerEvent& E) override
+        {
+            if (bMini || bPick)
+            {
+                return FReply::Unhandled();
+            }
+            PC->MapZoom = FMath::Clamp(PC->MapZoom * (E.GetWheelDelta() > 0 ? 1.3f : 1.f / 1.3f), 1.f, 40.f);
+            return FReply::Handled();
+        }
+
+    private:
+        ATVAPlayerController* PC = nullptr;
+        bool bMini = false;
+        bool bPick = false;
+        bool bDown = false;
+        int32 Hover = -1;
+        FVector2D Down = FVector2D::ZeroVector;
+        FVector2D Last = FVector2D::ZeroVector;
+    };
+
+    /** Značka zákazníka nad postavou ve 3D světě. */
+    class STVAMarker : public SLeafWidget
+    {
+    public:
+        SLATE_BEGIN_ARGS(STVAMarker) : _Owner(nullptr) {}
+        SLATE_ARGUMENT(ATVAPlayerController*, Owner)
+        SLATE_END_ARGS()
+
+        void Construct(const FArguments& A) { PC = A._Owner; }
+        virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(10, 10); }
+
+        virtual int32 OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Cull, FSlateWindowElementList& Out,
+                              int32 Layer, const FWidgetStyle& Style, bool bParentEnabled) const override
+        {
+            FVector Spot;
+            if (!PC || !PC->MissionSpot(Spot))
+            {
+                return Layer;
+            }
+            FVector2D Screen;
+            const bool bFront = PC->ProjectWorldLocationToScreen(Spot + FVector(0, 0, 240), Screen, true);
+            int32 VX = 0, VY = 0;
+            PC->GetViewportSize(VX, VY);
+            const FVector2D Size = G.GetLocalSize();
+            if (!bFront || VX <= 0)
+            {
+                return Layer;
+            }
+            FVector2D P(Screen.X / VX * Size.X, Screen.Y / VY * Size.Y);
+            P.X = FMath::Clamp(P.X, 40.0, Size.X - 40.0);
+            P.Y = FMath::Clamp(P.Y, 160.0, Size.Y - 200.0);
+            static const FSlateRoundedBoxBrush Round(FLinearColor::White, 100.f);
+            auto Dot = [&](float R, const FLinearColor& C, int32 L)
+            {
+                FSlateDrawElement::MakeBox(Out, L, G.ToPaintGeometry(P - FVector2D(R, R), FVector2D(2 * R, 2 * R)), &Round, ESlateDrawEffect::None, C);
+            };
+            Dot(21, FLinearColor::White, Layer);
+            Dot(17, TVAStyle::Accent, Layer + 1);
+            const FSlateFontInfo F = TVAStyle::Font(20, "Bold");
+            FSlateDrawElement::MakeText(Out, Layer + 2, G.ToPaintGeometry(P - FVector2D(4, 17), FVector2D(20, 34)), TEXT("!"), F, ESlateDrawEffect::None, FLinearColor::White);
+            const FString Dist = FString::Printf(TEXT("%d m"), (int32)(FVector::Dist2D(PC->PlayerPos(), Spot) / 100));
+            const FSlateFontInfo F2 = TVAStyle::Font(13, "Bold");
+            const FVector2D Sz = FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(Dist, F2);
+            FSlateDrawElement::MakeText(Out, Layer + 2, G.ToPaintGeometry(P + FVector2D(-Sz.X * 0.5 + 1, 25), Sz), Dist, F2, ESlateDrawEffect::None, FLinearColor::Black);
+            FSlateDrawElement::MakeText(Out, Layer + 3, G.ToPaintGeometry(P + FVector2D(-Sz.X * 0.5, 24), Sz), Dist, F2, ESlateDrawEffect::None, FLinearColor::White);
+            return Layer + 4;
+        }
+
+    private:
+        ATVAPlayerController* PC = nullptr;
+    };
+}
+
+// ---------------------------------------------------------------- kořen
+
+void STVARoot::Construct(const FArguments& Args)
+{
+    PC = Args._Owner;
+    ChildSlot
+    [
+        SNew(SDPIScaler)
+        .DPIScale(TAttribute<float>::Create([]()
+        {
+            FVector2D V(1920, 1080);
+            if (GEngine && GEngine->GameViewport)
+            {
+                GEngine->GameViewport->GetViewportSize(V);
+            }
+            return FMath::Clamp(FMath::Min(V.Y / 1080.f, V.X / 1800.f), 0.55f, 2.5f);
+        }))
+        [
+            SNew(SOverlay)
+            + SOverlay::Slot()[Hud()]
+            + SOverlay::Slot()[SAssignNew(Content, SBox)]
+            + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 120, 0, 0)
+            [
+                SNew(SBox).MaxDesiredWidth(900)
+                .Visibility_Lambda([this]() { return PC->ToastLeft > 0.f && PC->Screen != ETVAScreen::Video ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+                [
+                    SNew(SBorder).BorderImage(TVAStyle::CardBrush()).Padding(FMargin(20, 12))
+                    [
+                        SNew(STextBlock).Text_Lambda([this]() { return T(PC->ToastText); })
+                            .Font(TVAStyle::Font(19, "Bold")).ColorAndOpacity(TVAStyle::Gold).AutoWrapText(true)
+                            .Justification(ETextJustify::Center)
+                    ]
+                ]
+            ]
+        ]
+    ];
+}
+
+void STVARoot::Refresh()
+{
+    TSharedRef<SWidget> W = SNullWidget::NullWidget;
+    switch (PC->Screen)
+    {
+    case ETVAScreen::Menu: W = Menu(); break;
+    case ETVAScreen::Chapters: W = Chapters(); break;
+    case ETVAScreen::Shop: W = Shop(); break;
+    case ETVAScreen::Settings: W = Settings(); break;
+    case ETVAScreen::Results: W = Results(); break;
+    case ETVAScreen::Sources: W = Sources(); break;
+    case ETVAScreen::Help: W = Help(); break;
+    case ETVAScreen::Pause: W = Pause(); break;
+    case ETVAScreen::Map: W = Map(); break;
+    case ETVAScreen::Notebook: W = Notebook(); break;
+    case ETVAScreen::Dialog: W = Dialog(); break;
+    case ETVAScreen::Quiz: W = Quiz(); break;
+    case ETVAScreen::Video: W = Video(); break;
+    default: break;
+    }
+    Content->SetContent(W);
+}
+
+TSharedRef<SWidget> STVARoot::Hud()
+{
+    auto Shown = [this](TFunction<bool()> Extra)
+    {
+        return TAttribute<EVisibility>::Create([this, Extra]()
+        {
+            return PC->Screen == ETVAScreen::Play && Extra() ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
+        });
+    };
+    auto Always = []() { return true; };
+    auto Dyn = [](TFunction<FString()> F, int32 Size, const FLinearColor& Color, const char* Face)
+    {
+        return SNew(STextBlock).Text_Lambda([F]() { return T(F()); }).Font(TVAStyle::Font(Size, Face)).ColorAndOpacity(Color)
+            .ShadowOffset(FVector2D(1, 1)).ShadowColorAndOpacity(FLinearColor(0, 0, 0, 0.8f));
+    };
+
+    return SNew(SOverlay).Visibility(EVisibility::SelfHitTestInvisible)
+        + SOverlay::Slot()
+        [
+            SNew(SBox).Visibility(Shown(Always))[SNew(STVAMarker).Owner(PC)]
+        ]
+        + SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(24)
+        [
+            SNew(SBorder).BorderImage(TVAStyle::PanelBrush()).Padding(FMargin(18, 12))
+            .Visibility(Shown([this]() { return !PC->Objective.IsEmpty(); }))
+            [Dyn([this]() { return PC->Objective; }, 17, TVAStyle::Ink, "Bold")]
+        ]
+        + SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(24)
+        [
+            SNew(SBorder).BorderImage(TVAStyle::PanelBrush()).Padding(FMargin(18, 10)).Visibility(Shown(Always))
+            [
+                Dyn([this]() { return FString::Printf(TEXT("%d Kč   ·   %s"), PC->Game()->Save->Coins, *PC->ClockText()); }, 20, TVAStyle::Gold, "Bold")
+            ]
+        ]
+        + SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(24)
+        [
+            SNew(SVerticalBox).Visibility(Shown(Always))
+            + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 6)
+            [Dyn([this]() { return PC->Place; }, 16, TVAStyle::Ink, "Bold")]
+            + SVerticalBox::Slot().AutoHeight()
+            [
+                SNew(SBorder).BorderImage(TVAStyle::PanelBrush()).Padding(5)
+                [SNew(SBox).WidthOverride(290).HeightOverride(290)[SNew(STVAMap).Owner(PC).Mini(true)]]
+            ]
+        ]
+        + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 40)
+        [
+            SNew(SBorder).BorderImage(TVAStyle::CardBrush()).Padding(FMargin(22, 12))
+            .Visibility(Shown([this]() { return !PC->Prompt.IsEmpty(); }))
+            [Dyn([this]() { return PC->Prompt; }, 20, TVAStyle::Ink, "Bold")]
+        ]
+        + SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(24)
+        [
+            SNew(SBorder).BorderImage(TVAStyle::PanelBrush()).Padding(FMargin(16, 12))
+            .Visibility(Shown([this]() { return !PC->DepartureText.IsEmpty(); }))
+            [Dyn([this]() { return PC->DepartureText; }, 14, TVAStyle::Ink, "Regular")]
+        ];
+}
+
+TSharedRef<SWidget> STVARoot::Menu()
+{
+    UTVAGameInstance* GI = PC->Game();
+    TSharedRef<SVerticalBox> List = SNew(SVerticalBox);
+    auto Add = [&](const FString& Text, TFunction<void()> Click, const FButtonStyle* Style = nullptr)
+    {
+        List->AddSlot().AutoHeight().Padding(0, 5)[Button(Text, Click, Style, 21)];
+    };
+    List->AddSlot().AutoHeight()[Label(TEXT("TECHNIK V AKCI"), 46, TVAStyle::Ink, "Bold")];
+    List->AddSlot().AutoHeight().Padding(0, 0, 0, 22)[Label(TEXT("Elektro a počítačové sítě v ulicích Brna"), 18, TVAStyle::Gold)];
+
+    // pokračovat v první rozpracované kapitole
+    int32 Continue = INDEX_NONE;
+    for (int32 I = 0; I < GI->Chapters.Num(); ++I)
+    {
+        const FTVAProgress* P = GI->Save->Chapters.Find(GI->Chapters[I].Id);
+        if (GI->Chapters[I].bReady && P && P->bIntroSeen && !P->bFinished)
+        {
+            Continue = I;
+            break;
+        }
+    }
+    if (Continue != INDEX_NONE)
+    {
+        Add(TEXT("Pokračovat: ") + GI->Chapters[Continue].Name, [this, Continue]() { PC->StartChapter(Continue); }, TVAStyle::Primary());
+    }
+    else if (GI->Chapters.Num())
+    {
+        Add(TEXT("Začít hrát"), [this]() { PC->StartChapter(0); }, TVAStyle::Primary());
+    }
+    Add(TEXT("Kapitoly – mapa Brna"), [this]() { PC->Show(ETVAScreen::Chapters); });
+    Add(TEXT("Obchod s postavami"), [this]() { PC->Show(ETVAScreen::Shop); });
+    Add(TEXT("Výsledky"), [this]() { PC->Show(ETVAScreen::Results); });
+    Add(TEXT("Nastavení"), [this]() { PC->Show(ETVAScreen::Settings); });
+    Add(TEXT("Zdroje a licence"), [this]() { PC->Show(ETVAScreen::Sources); });
+    Add(TEXT("Konec"), [this]() { UKismetSystemLibrary::QuitGame(PC, PC, EQuitPreference::Quit, false); });
+
+    return SNew(SOverlay)
+        + SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(70, 0, 0, 0)
+        [SNew(SBox).WidthOverride(500)[Box(List, nullptr, FMargin(34))]];
+}
+
+TSharedRef<SWidget> STVARoot::Chapters()
+{
+    UTVAGameInstance* GI = PC->Game();
+    TSharedRef<SScrollBox> List = SNew(SScrollBox);
+    for (int32 I = 0; I < GI->Chapters.Num(); ++I)
+    {
+        const FTVAChapter& C = GI->Chapters[I];
+        const int32 Done = GI->DoneCount(C);
+        const FString State = !C.bReady ? FString(TEXT("učivo se připravuje"))
+            : Done >= C.Missions.Num() ? FString(TEXT("dokončeno ✓"))
+            : FString::Printf(TEXT("%d z %d zakázek"), Done, C.Missions.Num());
+        List->AddSlot().Padding(0, 4, 8, 4)
+        [
+            Box(SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
+                [
+                    SNew(SVerticalBox)
+                    + SVerticalBox::Slot().AutoHeight()[Label(FString::Printf(TEXT("%d. %s"), C.Order, *C.District), 13, TVAStyle::Dim)]
+                    + SVerticalBox::Slot().AutoHeight()[Label(C.bReady ? C.Topic : C.Name, 18, C.bReady ? TVAStyle::Ink : TVAStyle::Dim, "Bold")]
+                    + SVerticalBox::Slot().AutoHeight()[Label(State, 13, C.bReady ? TVAStyle::Gold : TVAStyle::Dim)]
+                ]
+                + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10, 0, 0, 0)
+                [
+                    Button(C.bReady ? TEXT("Hrát") : TEXT("Prozkoumat"), [this, I]() { PC->StartChapter(I); },
+                           C.bReady ? TVAStyle::Primary() : nullptr, 15)
+                ], TVAStyle::CardBrush(), FMargin(16, 10))
+        ];
+    }
+    return Window(TEXT("Kapitoly – každá městská část Brna je jedna"),
+        SNew(SHorizontalBox)
+        + SHorizontalBox::Slot().FillWidth(1.1f).Padding(0, 0, 16, 0)
+        [
+            SNew(SVerticalBox)
+            + SVerticalBox::Slot().FillHeight(1)[SNew(STVAMap).Owner(PC).Pick(true)]
+            + SVerticalBox::Slot().AutoHeight().Padding(0, 8)
+            [Label(TEXT("Klikni na městskou část. Oranžově orámované mají hotové učivo."), 14, TVAStyle::Dim)]
+        ]
+        + SHorizontalBox::Slot().FillWidth(1)[List],
+        [this]() { PC->Show(ETVAScreen::Menu); }, 1640, 940);
+}
+
+TSharedRef<SWidget> STVARoot::Shop()
+{
+    UTVAGameInstance* GI = PC->Game();
+    TSharedRef<SScrollBox> List = SNew(SScrollBox);
+    for (const FTVASkin& S : GI->Skins)
+    {
+        const bool bOwned = GI->Owns(S);
+        const bool bWorn = GI->Save->Skin == S.Id;
+        const FString Id = S.Id;
+        const FString Action = bWorn ? FString(TEXT("Oblečeno ✓")) : bOwned ? FString(TEXT("Obléct"))
+                                     : FString::Printf(TEXT("Koupit za %d Kč"), S.Price);
+        const bool bCan = !bWorn && (bOwned || GI->Save->Coins >= S.Price);
+        TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
+        Row->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 16, 0)
+        [
+            SNew(SBorder).BorderImage(TVAStyle::WhiteBrush()).BorderBackgroundColor(S.bTint ? S.Tint : FLinearColor(0.03f, 0.07f, 0.2f))
+            [SNew(SBox).WidthOverride(14).HeightOverride(70)]
+        ];
+        Row->AddSlot().FillWidth(1).VAlign(VAlign_Center)
+        [
+            SNew(SVerticalBox)
+            + SVerticalBox::Slot().AutoHeight()[Label(S.Name, 22, TVAStyle::Ink, "Bold")]
+            + SVerticalBox::Slot().AutoHeight()[Label(S.Description, 14, TVAStyle::Dim)]
+        ];
+        Row->AddSlot().AutoWidth().VAlign(VAlign_Center)
+        [
+            SNew(SBox).WidthOverride(240)
+            [
+                Button(Action, [this, Id]()
+                {
+                    UTVAGameInstance* G = PC->Game();
+                    if (const FTVASkin* Sk = G->FindSkin(Id))
+                    {
+                        if (G->Owns(*Sk) || G->Buy(*Sk))
+                        {
+                            G->Save->Skin = Id;
+                            G->Write();
+                            PC->ApplySkin();
+                        }
+                    }
+                    Refresh();
+                }, bOwned ? nullptr : TVAStyle::Primary(), 16, bCan)
+            ]
+        ];
+        List->AddSlot().Padding(0, 5)[Box(Row, TVAStyle::CardBrush(), FMargin(16, 12))];
+    }
+    return Window(FString::Printf(TEXT("Obchod s postavami – máš %d Kč"), GI->Save->Coins),
+        SNew(SVerticalBox)
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
+        [Label(TEXT("Herní koruny získáváš za splněné zakázky. Za skutečné peníze se nic nekupuje."), 15, TVAStyle::Dim)]
+        + SVerticalBox::Slot().FillHeight(1)[List],
+        [this]() { PC->Back(); }, 900, 880);
+}
+
+TSharedRef<SWidget> STVARoot::Settings()
+{
+    UTVAGameInstance* GI = PC->Game();
+    UTVASave* S = GI->Save;
+    TSharedRef<SVerticalBox> V = SNew(SVerticalBox);
+    auto Row = [&](const FString& Name, const TSharedRef<SWidget>& W)
+    {
+        V->AddSlot().AutoHeight().Padding(0, 8)
+        [
+            SNew(SHorizontalBox)
+            + SHorizontalBox::Slot().FillWidth(0.45f).VAlign(VAlign_Center)[Label(Name, 18)]
+            + SHorizontalBox::Slot().FillWidth(0.55f).VAlign(VAlign_Center)[W]
+        ];
+    };
+    Row(TEXT("Hlasitost hlasů a videí"), SNew(SSlider).Value(S->Volume).IsFocusable(false)
+        .OnValueChanged_Lambda([S](float X) { S->Volume = X; }));
+    Row(TEXT("Citlivost myši"), SNew(SSlider).Value((S->Sensitivity - 0.2f) / 2.3f).IsFocusable(false)
+        .OnValueChanged_Lambda([S](float X) { S->Sensitivity = 0.2f + X * 2.3f; }));
+    TSharedRef<SHorizontalBox> Q = SNew(SHorizontalBox);
+    const TCHAR* Names[] = {TEXT("Nízká"), TEXT("Střední"), TEXT("Vysoká")};
+    for (int32 I = 0; I < 3; ++I)
+    {
+        Q->AddSlot().FillWidth(1).Padding(3, 0)
+        [Button(Names[I], [this, S, I]() { S->Quality = I; PC->ApplySettings(); Refresh(); }, S->Quality == I ? TVAStyle::Primary() : nullptr, 15)];
+    }
+    Row(TEXT("Kvalita obrazu"), Q);
+    Row(TEXT("Namluvené dialogy"), Button(S->bVoice ? TEXT("Zapnuté") : TEXT("Vypnuté"),
+        [this, S]() { S->bVoice = !S->bVoice; PC->StopVoice(); Refresh(); }, nullptr, 15));
+    Row(TEXT("Zobrazení"), Button(S->bFullscreen ? TEXT("Celá obrazovka") : TEXT("Okno"),
+        [this, S]() { S->bFullscreen = !S->bFullscreen; PC->ApplySettings(); Refresh(); }, nullptr, 15));
+    V->AddSlot().AutoHeight().Padding(0, 30, 0, 0)
+    [Label(TEXT("Pro dalšího žáka na stejném počítači: nejdřív exportuj výsledky, pak smaž postup."), 14, TVAStyle::Dim)];
+    V->AddSlot().AutoHeight().Padding(0, 8)
+    [
+        Button(bConfirmReset ? TEXT("Opravdu smazat postup, peníze i výsledky?") : TEXT("Smazat postup"), [this]()
+        {
+            if (bConfirmReset)
+            {
+                PC->Game()->ResetProgress();
+                PC->Toast(TEXT("Postup je smazaný."));
+                if (PC->Chapter())
+                {
+                    PC->ExitToMenu();
+                    return;
+                }
+            }
+            bConfirmReset = !bConfirmReset;
+            Refresh();
+        }, bConfirmReset ? TVAStyle::Wrong() : nullptr, 15)
+    ];
+    return Window(TEXT("Nastavení"), V, [this]() { bConfirmReset = false; PC->Game()->Write(); PC->Back(); }, 820, 800);
+}
+
+TSharedRef<SWidget> STVARoot::Results()
+{
+    UTVAGameInstance* GI = PC->Game();
+    TSharedRef<SScrollBox> List = SNew(SScrollBox);
+    int32 Total = 0, Good = 0;
+    for (const FTVAChapter& C : GI->Chapters)
+    {
+        const FTVAProgress* P = GI->Save->Chapters.Find(C.Id);
+        if (!P || (P->Correct + P->Wrong == 0 && !P->Done.Num()))
+        {
+            continue;
+        }
+        const int32 N = P->Correct + P->Wrong;
+        Total += N;
+        Good += P->Correct;
+        List->AddSlot().Padding(0, 4)
+        [
+            Box(SNew(SVerticalBox)
+                + SVerticalBox::Slot().AutoHeight()[Label(C.District + TEXT(" – ") + C.Topic, 18, TVAStyle::Ink, "Bold")]
+                + SVerticalBox::Slot().AutoHeight()
+                [Label(FString::Printf(TEXT("Zakázky %d/%d  ·  správně %d z %d odpovědí (%d %%)"), GI->DoneCount(C), C.Missions.Num(),
+                                       P->Correct, N, N ? FMath::RoundToInt(100.f * P->Correct / N) : 0), 15, TVAStyle::Gold)],
+                TVAStyle::CardBrush(), FMargin(16, 10))
+        ];
+    }
+    if (!Total)
+    {
+        List->AddSlot()[Label(TEXT("Zatím tu nic není. Splň první zakázku."), 17, TVAStyle::Dim)];
+    }
+    TSharedRef<SVerticalBox> V = SNew(SVerticalBox)
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
+        [
+            SNew(SHorizontalBox)
+            + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 12, 0)[Line(TEXT("Jméno žáka:"), 17)]
+            + SHorizontalBox::Slot().FillWidth(1)
+            [
+                SNew(SEditableTextBox).Text(T(GI->Save->PlayerName)).Font(TVAStyle::Font(17))
+                    .HintText(T(TEXT("jméno a třída (zapíše se do exportu)")))
+                    .OnTextChanged_Lambda([GI](const FText& X) { GI->Save->PlayerName = X.ToString().Left(60); })
+            ]
+        ]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)
+        [Label(FString::Printf(TEXT("Celkem správně %d z %d odpovědí (%d %%)."), Good, Total, Total ? FMath::RoundToInt(100.f * Good / Total) : 0), 18)]
+        + SVerticalBox::Slot().FillHeight(1)[List]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 0)
+        [
+            SNew(SHorizontalBox)
+            + SHorizontalBox::Slot().AutoWidth()
+            [Button(TEXT("Exportovat pro učitele (CSV)"), [this]() { PC->Game()->Write(); ExportedPath = PC->ExportResults(); Refresh(); }, TVAStyle::Primary(), 16)]
+            + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(14, 0)
+            [Label(ExportedPath.IsEmpty() ? FString() : TEXT("Uloženo: ") + ExportedPath, 13, TVAStyle::Dim)]
+        ];
+    return Window(TEXT("Výsledky"), V, [this]() { PC->Game()->Write(); PC->Back(); }, 900, 860);
+}
+
+TSharedRef<SWidget> STVARoot::Sources()
+{
+    TSharedRef<SScrollBox> List = SNew(SScrollBox);
+    auto Add = [&](const FString& Head, const FString& Body)
+    {
+        List->AddSlot().Padding(0, 6)
+        [
+            SNew(SVerticalBox)
+            + SVerticalBox::Slot().AutoHeight()[Label(Head, 17, TVAStyle::Gold, "Bold")]
+            + SVerticalBox::Slot().AutoHeight()[Label(Body, 15)]
+        ];
+    };
+    Add(TEXT("3D model budov a výškopis"), TEXT("© Statutární město Brno, data.brno.cz, CC BY 4.0. Upraveno pro hru."));
+    Add(TEXT("Letecké snímky"), TEXT("Ortofoto © ČÚZK, CC BY 4.0. Upraveno pro hru."));
+    Add(TEXT("Ulice, koleje, stromy a hranice městských částí"), TEXT("© přispěvatelé OpenStreetMap, ODbL."));
+    Add(TEXT("Jízdní řády MHD"), TEXT("© KORDIS JMK, a.s., data.brno.cz, CC BY 4.0. ") + PC->GetTransit()->Info);
+    Add(TEXT("Postavy a animace"), TEXT("Těla, oblečení a vlasy: MakeHuman (CC0). Animace: Quaternius, Universal Animation Library (CC0). Postavy jsou smyšlené."));
+    Add(TEXT("Vozidla"), TEXT("Vlastní modely podle skutečných brněnských vozů, bez log dopravce a výrobců."));
+    Add(TEXT("Herní engine"), TEXT("Unreal® Engine, © Epic Games, Inc. Unreal je ochranná známka společnosti Epic Games."));
+    for (const FTVAChapter& C : PC->Game()->Chapters)
+    {
+        if (C.Sources.Num())
+        {
+            Add(FString::Printf(TEXT("Učivo: %s"), *C.Name), FString::Join(C.Sources, TEXT("\n")));
+        }
+    }
+    Add(TEXT("Upozornění"), TEXT("Hra je výuková pomůcka. Není schválená ministerstvem ani jinou institucí; správnost učiva před použitím ve výuce ověří vyučující. Projekt není spojen s DPMB ani se statutárním městem Brnem."));
+    return Window(TEXT("Zdroje a licence"), List, [this]() { PC->Back(); }, 1000, 900);
+}
+
+TSharedRef<SWidget> STVARoot::Help()
+{
+    static const TCHAR* Rows[][2] = {
+        {TEXT("W A S D"), TEXT("chůze a řízení")}, {TEXT("myš"), TEXT("rozhlížení")}, {TEXT("Shift"), TEXT("běh")},
+        {TEXT("mezerník"), TEXT("skok, brzda, další replika")}, {TEXT("E"), TEXT("promluvit, nastoupit, vystoupit")},
+        {TEXT("V"), TEXT("přivolat auto")}, {TEXT("M"), TEXT("mapa a rychlý přesun")}, {TEXT("N"), TEXT("zápisník")},
+        {TEXT("1 – 4"), TEXT("odpověď na otázku")}, {TEXT("Esc / P"), TEXT("pauza")}, {TEXT("H"), TEXT("tato nápověda")}};
+    TSharedRef<SVerticalBox> V = SNew(SVerticalBox);
+    for (const auto& R : Rows)
+    {
+        V->AddSlot().AutoHeight().Padding(0, 4)
+        [
+            SNew(SHorizontalBox)
+            + SHorizontalBox::Slot().FillWidth(0.3f)[Label(R[0], 19, TVAStyle::Gold, "Bold")]
+            + SHorizontalBox::Slot().FillWidth(0.7f)[Label(R[1], 19)]
+        ];
+    }
+    V->AddSlot().AutoHeight().Padding(0, 16, 0, 0)
+    [Label(TEXT("Šaliny, trolejbusy a autobusy jezdí podle jízdního řádu. Počkej na zastávce, odjezdy vidíš vpravo dole; nastoupit můžeš, když vůz stojí."), 16, TVAStyle::Dim)];
+    return Window(TEXT("Ovládání"), V, [this]() { PC->Back(); }, 800, 800);
+}
+
+TSharedRef<SWidget> STVARoot::Pause()
+{
+    TSharedRef<SVerticalBox> V = SNew(SVerticalBox);
+    auto Add = [&](const FString& Text, TFunction<void()> Click, const FButtonStyle* Style = nullptr)
+    {
+        V->AddSlot().AutoHeight().Padding(0, 4)[Button(Text, Click, Style, 19)];
+    };
+    V->AddSlot().AutoHeight().Padding(0, 0, 0, 14)[Label(TEXT("Pauza"), 32, TVAStyle::Ink, "Bold")];
+    Add(TEXT("Zpátky do hry"), [this]() { PC->Show(ETVAScreen::Play); }, TVAStyle::Primary());
+    Add(TEXT("Mapa"), [this]() { PC->Show(ETVAScreen::Map); });
+    Add(TEXT("Zápisník"), [this]() { PC->Show(ETVAScreen::Notebook); });
+    if (PC->Chapter() && PC->Chapter()->Questions.Num())
+    {
+        Add(TEXT("Procvičit otázku z kapitoly"), [this]() { PC->Practice(); });
+    }
+    Add(TEXT("Obchod s postavami"), [this]() { PC->Show(ETVAScreen::Shop); });
+    Add(TEXT("Výsledky"), [this]() { PC->Show(ETVAScreen::Results); });
+    Add(TEXT("Ovládání"), [this]() { PC->Show(ETVAScreen::Help); });
+    Add(TEXT("Nastavení"), [this]() { PC->Show(ETVAScreen::Settings); });
+    Add(TEXT("Hlavní nabídka"), [this]() { PC->ExitToMenu(); });
+    return SNew(SBorder).BorderImage(TVAStyle::ShadeBrush()).HAlign(HAlign_Center).VAlign(VAlign_Center)
+        [SNew(SBox).WidthOverride(460)[Box(V, nullptr, FMargin(30))]];
+}
+
+TSharedRef<SWidget> STVARoot::Map()
+{
+    TSharedRef<SVerticalBox> V = SNew(SVerticalBox)
+        + SVerticalBox::Slot().FillHeight(1)
+        [SNew(SBox).HeightOverride(760)[SNew(STVAMap).Owner(PC)]]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)
+        [
+            SNew(SHorizontalBox)
+            + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
+            [Label(TEXT("Tažením posouváš, kolečkem přibližuješ, kliknutím vybereš cíl.  Červeně zakázka, modře zastávky."), 14, TVAStyle::Dim)]
+            + SHorizontalBox::Slot().AutoWidth().Padding(8, 0)
+            [Button(TEXT("Na zakázku"), [this]()
+            {
+                FVector Spot;
+                if (PC->MissionSpot(Spot))
+                {
+                    PC->Target = FVector2D(Spot) - FVector2D(500, 300);
+                    PC->bHasTarget = true;
+                    PC->MapCenter = FVector2D(Spot);
+                }
+            }, nullptr, 15)]
+            + SHorizontalBox::Slot().AutoWidth()
+            [
+                SNew(SBox).IsEnabled_Lambda([this]() { return PC->bHasTarget; })
+                [Button(TEXT("Přesunout se na vybrané místo"), [this]()
+                {
+                    PC->bHasTarget = false;
+                    PC->FastTravel(PC->Target);
+                }, TVAStyle::Primary(), 15)]
+            ]
+        ];
+    return Window(TEXT("Mapa Brna"), V, [this]() { PC->Back(); }, 1500, 940);
+}
+
+TSharedRef<SWidget> STVARoot::Notebook()
+{
+    TSharedRef<SScrollBox> List = SNew(SScrollBox);
+    UTVAGameInstance* GI = PC->Game();
+    const FTVAChapter* C = PC->Chapter();
+    if (C)
+    {
+        if (C->Goals.Num())
+        {
+            List->AddSlot().Padding(0, 0, 0, 6)[Label(TEXT("Co se v kapitole naučíš"), 20, TVAStyle::Gold, "Bold")];
+            for (const FString& G : C->Goals)
+            {
+                List->AddSlot().Padding(8, 2)[RichText(TEXT("•  ") + G, 16)];
+            }
+        }
+        const FTVAProgress* P = GI->Save->Chapters.Find(C->Id);
+        for (const FTVAMission& M : C->Missions)
+        {
+            if (P && P->Done.Contains(M.Id) && M.Notes.Num())
+            {
+                List->AddSlot().Padding(0, 16, 0, 6)[Label(M.Name, 19, TVAStyle::Gold, "Bold")];
+                for (const FString& N : M.Notes)
+                {
+                    List->AddSlot().Padding(8, 3)[RichText(TEXT("•  ") + N, 16)];
+                }
+            }
+        }
+    }
+    if (!C || !C->bReady)
+    {
+        List->AddSlot()[Label(TEXT("Zápisník se plní, když plníš zakázky."), 17, TVAStyle::Dim)];
+    }
+    return Window(C ? TEXT("Zápisník – ") + C->Name : FString(TEXT("Zápisník")), List, [this]() { PC->Back(); }, 1000, 900);
+}
+
+TSharedRef<SWidget> STVARoot::Dialog()
+{
+    const FTVADialog& D = PC->Dialog;
+    if (!D.Lines.IsValidIndex(D.Index))
+    {
+        return SNullWidget::NullWidget;
+    }
+    const FTVALine& L = D.Lines[D.Index];
+    const FTVAChapter* C = PC->Chapter();
+    FString Name = L.Who;
+    FLinearColor Color = TVAStyle::Gold;
+    if (Name.StartsWith(TEXT("#")))
+    {
+        Name.RightChopInline(1);
+    }
+    else if (C)
+    {
+        Name = C->PersonName(L.Who);
+        Color = FLinearColor::LerpUsingHSV(C->PersonColor(L.Who), FLinearColor::White, 0.25f);
+    }
+    TSharedRef<SVerticalBox> V = SNew(SVerticalBox)
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)[Label(Name, 21, Color, "Bold")]
+        + SVerticalBox::Slot().AutoHeight()[SNew(SBox).MinDesiredHeight(90)[RichText(L.Text, 21)]]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)
+        [
+            SNew(SHorizontalBox)
+            + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
+            [Label(FString::Printf(TEXT("%d / %d"), D.Index + 1, D.Lines.Num()), 13, TVAStyle::Dim)]
+            + SHorizontalBox::Slot().AutoWidth()
+            [Button(TEXT("Dál  (mezerník)"), [this]() { PC->NextLine(); }, TVAStyle::Primary(), 17)]
+        ];
+    return SNew(SOverlay)
+        + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 40)
+        [SNew(SBox).WidthOverride(1100)[Box(V, nullptr, FMargin(28, 20))]];
+}
+
+TSharedRef<SWidget> STVARoot::Quiz()
+{
+    const FTVAQuiz& Q = PC->Quiz;
+    TSharedRef<SVerticalBox> V = SNew(SVerticalBox)
+        + SVerticalBox::Slot().AutoHeight()[Label(Q.Title, 15, TVAStyle::Gold)]
+        + SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 18)[RichText(Q.Q.Text, 25)];
+    for (int32 I = 0; I < Q.Order.Num(); ++I)
+    {
+        const bool bCorrect = Q.Order[I] == Q.Q.Correct;
+        const FButtonStyle* Style = TVAStyle::Plain();
+        FString Mark;
+        if (Q.Answered() && bCorrect)
+        {
+            Style = TVAStyle::Right();
+            Mark = TEXT("   ✓");
+        }
+        else if (Q.Answered() && I == Q.Chosen)
+        {
+            Style = TVAStyle::Wrong();
+            Mark = TEXT("   ✗");
+        }
+        V->AddSlot().AutoHeight().Padding(0, 5)
+        [
+            Button(FString::Printf(TEXT("%d.  %s%s"), I + 1, *Q.Q.Options[Q.Order[I]], *Mark), [this, I]() { PC->Choose(I); }, Style, 18)
+        ];
+    }
+    if (Q.Answered())
+    {
+        V->AddSlot().AutoHeight().Padding(0, 16, 0, 0)
+        [Label(Q.Right() ? TEXT("Správně!") : TEXT("Tohle není ono."), 20, Q.Right() ? FLinearColor(0.2f, 0.8f, 0.25f) : FLinearColor(1.f, 0.3f, 0.25f), "Bold")];
+        V->AddSlot().AutoHeight().Padding(0, 6, 0, 14)[RichText(Q.Q.Explanation, 18)];
+        const bool bStep = Q.Title != TEXT("Procvičování");
+        V->AddSlot().AutoHeight().HAlign(HAlign_Right)
+        [Button(!Q.Right() && bStep ? TEXT("Zkusit jinou otázku  (Enter)") : TEXT("Pokračovat  (Enter)"), [this]() { PC->QuizContinue(); }, TVAStyle::Primary(), 17)];
+    }
+    return SNew(SBorder).BorderImage(TVAStyle::ShadeBrush()).HAlign(HAlign_Center).VAlign(VAlign_Center)
+        [SNew(SBox).WidthOverride(1000)[Box(V, nullptr, FMargin(32, 26))]];
+}
+
+TSharedRef<SWidget> STVARoot::Video()
+{
+    static FSlateBrush Brush;
+    Brush = FSlateBrush();
+    Brush.SetResourceObject(PC->GetVideoMaterial());
+    Brush.ImageSize = FVector2D(1280, 720);
+    return SNew(SOverlay)
+        + SOverlay::Slot()
+        [
+            SNew(SBorder).BorderImage(TVAStyle::BlackBrush()).HAlign(HAlign_Center).VAlign(VAlign_Center)
+            [SNew(SBox).WidthOverride(1600).HeightOverride(900)[SNew(SImage).Image(&Brush)]]
+        ]
+        + SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(30)
+        [Button(TEXT("Přeskočit (Esc)"), [this]() { PC->SkipVideo(); }, nullptr, 15)];
+}

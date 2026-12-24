@@ -212,6 +212,7 @@ namespace
             Mi.Problem = Str(M, TEXT("problem"));
             Mi.Talk = Lines(M, TEXT("rozhovor"));
             Mi.Notes = Strings(Arr(M, TEXT("poznamky")));
+            Mi.Topics = Strings(Arr(M, TEXT("temata")));
             for (const auto& SV : Arr(M, TEXT("kroky")))
             {
                 FObj S = Obj(SV);
@@ -347,30 +348,7 @@ namespace TVAData
 
     void LoadSkins(TArray<FTVASkin>& Out)
     {
-        const FString Manny = TEXT("/Game/Characters/Mannequins/Meshes/SKM_Manny.SKM_Manny");
-        const FString Quinn = TEXT("/Game/Characters/Mannequins/Meshes/SKM_Quinn.SKM_Quinn");
-        auto Add = [&](const TCHAR* Id, const TCHAR* Name, const TCHAR* Desc, int32 Price, const FString& Mesh, const TCHAR* Hex)
-        {
-            FTVASkin S;
-            S.Id = Id;
-            S.Name = Name;
-            S.Description = Desc;
-            S.Price = Price;
-            S.MeshPath = Mesh;
-            if (Hex)
-            {
-                S.bTint = true;
-                S.Tint = FLinearColor(FColor::FromHex(Hex));
-            }
-            Out.Add(S);
-        };
-        Add(TEXT("manny"), TEXT("Figurína Max"), TEXT("Základní postava."), 0, Manny, nullptr);
-        Add(TEXT("quinn"), TEXT("Figurína Ela"), TEXT("Základní postava."), 0, Quinn, nullptr);
-        Add(TEXT("reflex"), TEXT("Reflexní oblek"), TEXT("Na práci u silnice tě nikdo nepřehlédne."), 120, Manny, TEXT("E8F000"));
-        Add(TEXT("servis"), TEXT("Servisní červená"), TEXT("Barvy výjezdové skupiny."), 180, Quinn, TEXT("C8102E"));
-        Add(TEXT("datacentrum"), TEXT("Modrá z datacentra"), TEXT("Pro ty, kdo umí zapojit rack."), 240, Manny, TEXT("0A4DA2"));
-
-        // postavy dodané do hry (katalog vytvoří import v editoru)
+        // postavy z ue/postavy (do /Game/Postavy je nahraje postavy/import_ue.py)
         TSharedPtr<FJsonValue> Root = ParseFile(Dir() / TEXT("postavy/katalog.json"));
         FArr List;
         if (Root.IsValid())
@@ -385,14 +363,34 @@ namespace TVAData
             S.Name = Str(E, TEXT("nazev"));
             S.Description = Str(E, TEXT("popis"));
             S.Price = (int32)Num(E, TEXT("cena"));
-            S.MeshPath = FString::Printf(TEXT("/Game/Skins/%s/%s.%s"), *S.Id, *S.Id, *S.Id);
-            S.AnimPrefix = TEXT("/Game/Skins/") + S.Id + TEXT("/anim/");
-            if (!S.Id.IsEmpty())
+            const FString Asset = FPaths::GetBaseFilename(Str(E, TEXT("mesh")));
+            S.MeshPath = FString::Printf(TEXT("/Game/Postavy/Modely/%s.%s"), *Asset, *Asset);
+            S.AnimPrefix = TEXT("/Game/Postavy/Animace/A_");
+            if (!S.Id.IsEmpty() && !Asset.IsEmpty())
             {
-                Out.RemoveAll([&](const FTVASkin& O) { return O.Id == S.Id; });
                 Out.Add(S);
             }
         }
+        // barevné varianty pracovního oblečení první postavy
+        if (Out.Num())
+        {
+            const FTVASkin Base = Out[0];
+            auto Variant = [&](const TCHAR* Id, const TCHAR* Name, const TCHAR* Desc, int32 Price, const TCHAR* Hex)
+            {
+                FTVASkin S = Base;
+                S.Id = Base.Id + Id;
+                S.Name = Name;
+                S.Description = Desc;
+                S.Price = Price;
+                S.bTint = true;
+                S.Tint = FLinearColor(FColor::FromHex(Hex));
+                Out.Add(S);
+            };
+            Variant(TEXT("-reflex"), TEXT("Reflexní monterky"), TEXT("Na práci u silnice tě nikdo nepřehlédne."), 6000, TEXT("F2F53A"));
+            Variant(TEXT("-cervena"), TEXT("Výjezdová červená"), TEXT("Barvy pohotovostní skupiny."), 12000, TEXT("FF4A3D"));
+            Variant(TEXT("-modra"), TEXT("Modrá z datacentra"), TEXT("Pro ty, kdo umí zapojit rack."), 20000, TEXT("5AA0FF"));
+        }
+        Out.StableSort([](const FTVASkin& A, const FTVASkin& B) { return A.Price < B.Price; });
     }
 
     FVector2D FromLatLon(double Lat, double Lon)

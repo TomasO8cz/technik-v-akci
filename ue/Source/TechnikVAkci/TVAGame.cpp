@@ -1,0 +1,1651 @@
+﻿#include "TVAGame.h"
+#include "TVACity.h"
+#include "TVAPawns.h"
+#include "TVATransit.h"
+#include "TVAUI.h"
+#include "TechnikVAkci.h"
+#include "EngineUtils.h"
+#include "Engine/World.h"
+#include "Engine/GameViewportClient.h"
+#include "Kismet/GameplayStatics.h"
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "Components/AudioComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/InputComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "GameFramework/GameUserSettings.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Sound/SoundWaveProcedural.h"
+#include "MediaPlayer.h"
+#include "MediaTexture.h"
+#include "MediaSoundComponent.h"
+#include "Misc/CommandLine.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "UnrealClient.h"
+#include "HAL/FileManager.h"
+
+namespace
+{
+    const TCHAR* SaveSlot()
+    {
+        return FParse::Param(FCommandLine::Get(), TEXT("TVAAutotest")) ? TEXT("TVA_autotest") : TEXT("TVA");
+    }
+}
+
+// ---------------------------------------------------------------- instance
+
+void UTVAGameInstance::Init()
+{
+    Super::Init();
+    TVAData::LoadCity(City);
+    TVAData::LoadChapters(Chapters, City);
+    TVAData::LoadSkins(Skins);
+    if (!FParse::Param(FCommandLine::Get(), TEXT("TVAAutotest")))
+    {
+        Save = Cast<UTVASave>(UGameplayStatics::LoadGameFromSlot(SaveSlot(), 0));
+    }
+    if (!Save)
+    {
+        Save = Cast<UTVASave>(UGameplayStatics::CreateSaveGameObject(UTVASave::StaticClass()));
+    }
+    if (!FindSkin(Save->Skin) && Skins.Num())
+    {
+        Save->Skin = Skins[0].Id;
+    }
+}
+
+UTVAGameInstance* UTVAGameInstance::Get(const UObject* Context)
+{
+    return Cast<UTVAGameInstance>(UGameplayStatics::GetGameInstance(Context));
+}
+
+void UTVAGameInstance::Write()
+{
+    if (Save)
+    {
+        UGameplayStatics::SaveGameToSlot(Save, SaveSlot(), 0);
+    }
+}
+
+void UTVAGameInstance::ResetProgress()
+{
+    Save->Coins = 0;
+    Save->Owned.Empty();
+    Save->Chapters.Empty();
+    Save->Log.Empty();
+    Save->PlayerName.Empty();
+    Save->Skin = Skins.Num() ? Skins[0].Id : FString();
+    Write();
+}
+
+const FTVASkin* UTVAGameInstance::FindSkin(const FString& Id) const
+{
+    return Skins.FindByPredicate([&](const FTVASkin& S) { return S.Id == Id; });
+}
+
+const FTVASkin* UTVAGameInstance::CurrentSkin() const
+{
+    const FTVASkin* S = FindSkin(Save->Skin);
+    return S ? S : (Skins.Num() ? &Skins[0] : nullptr);
+}
+
+bool UTVAGameInstance::Owns(const FTVASkin& S) const
+{
+    return S.Price <= 0 || Save->Owned.Contains(S.Id);
+}
+
+bool UTVAGameInstance::Buy(const FTVASkin& S)
+{
+    if (Owns(S) || Save->Coins < S.Price)
+    {
+        return false;
+    }
+    Save->Coins -= S.Price;
+    Save->Owned.Add(S.Id);
+    Write();
+    return true;
+}
+
+FTVAProgress& UTVAGameInstance::Progress(const FString& ChapterId)
+{
+    return Save->Chapters.FindOrAdd(ChapterId);
+}
+
+int32 UTVAGameInstance::DoneCount(const FTVAChapter& C) const
+{
+    const FTVAProgress* P = Save->Chapters.Find(C.Id);
+    if (!P)
+    {
+        return 0;
+    }
+    int32 N = 0;
+    for (const FTVAMission& M : C.Missions)
+    {
+        N += P->Done.Contains(M.Id) ? 1 : 0;
+    }
+    return N;
+}
+
+// ---------------------------------------------------------------- game mode
+
+ATVAGameMode::ATVAGameMode()
+{
+    PlayerControllerClass = ATVAPlayerController::StaticClass();
+    DefaultPawnClass = nullptr;
+}
+
+void ATVAGameMode::StartPlay()
+{
+    Super::StartPlay();
+}
+
+// ---------------------------------------------------------------- controller
+
+ATVAPlayerController::ATVAPlayerController()
+{
+    PrimaryActorTick.bCanEverTick = true;
+    bAutoManageActiveCameraTarget = false;
+}
+
+void ATVAPlayerController::BeginPlay()
+{
+    Super::BeginPlay();
+    GI = UTVAGameInstance::Get(this);
+    if (!GI)
+    {
+        return;
+    }
+    bAutotest = FParse::Param(FCommandLine::Get(), TEXT("TVAAutotest"));
+    FParse::Value(FCommandLine::Get(), TEXT("TVAChapter="), AutoChapter);
+
+    for (TActorIterator<ATVACity> It(GetWorld()); It; ++It)
+    {
+        City = *It;
+        break;
+    }
+    if (!City)
+    {
+        City = GetWorld()->SpawnActor<ATVACity>(FVector::ZeroVector, FRotator::ZeroRotator);
+    }
+    Transit = GetWorld()->SpawnActor<ATVATransit>(FVector::ZeroVector, FRotator::ZeroRotator);
+    Transit->Load(City);
+
+    ViewCam = GetWorld()->SpawnActor<ACameraActor>(FVector::ZeroVector, FRotator::ZeroRotator);
+    ViewCam->GetCameraComponent()->SetConstraintAspectRatio(false);
+    ViewCam->GetCameraComponent()->SetFieldOfView(70.f);
+    SetViewTarget(ViewCam);
+
+    Media = NewObject<UMediaPlayer>(this);
+    Media->SetLooping(false);
+    MediaTexture = NewObject<UMediaTexture>(this);
+    MediaTexture->AutoClear = true;
+    MediaTexture->SetMediaPlayer(Media);
+    MediaTexture->UpdateResource();
+    if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Generated/M_Video.M_Video")))
+    {
+        VideoMaterial = UMaterialInstanceDynamic::Create(M, this);
+        VideoMaterial->SetTextureParameterValue(TEXT("Video"), MediaTexture);
+    }
+    MediaSound = NewObject<UMediaSoundComponent>(this);
+    MediaSound->bIsUISound = true;
+    MediaSound->SetMediaPlayer(Media);
+    MediaSound->RegisterComponent();
+
+    const FDateTime Now = FDateTime::Now();
+    GameSeconds = Now.GetHour() * 3600.f + Now.GetMinute() * 60.f + Now.GetSecond();
+    if (Now.GetHour() < 6 || Now.GetHour() >= 22)
+    {
+        GameSeconds = 8 * 3600.f; // v noci jezdí málo spojů
+    }
+
+    const FTVADistrict* Slatina = GI->City.FindDistrict(TEXT("Slatina"));
+    MapCenter = Slatina ? Slatina->Center : FVector2D(454500, 314000);
+
+    if (GEngine && GEngine->GameViewport)
+    {
+        Root = SNew(STVARoot).Owner(this);
+        GEngine->GameViewport->AddViewportWidgetContent(Root.ToSharedRef());
+    }
+    if (!bAutotest)
+    {
+        ApplySettings();
+    }
+    MenuCamera(0.f);
+    City->LoadImmediate(ViewCam->GetActorLocation() * FVector(1, 1, 0) + FVector(30000, 0, 0), 60000.f);
+    Show(ETVAScreen::Menu);
+}
+
+void ATVAPlayerController::EndPlay(const EEndPlayReason::Type Reason)
+{
+    if (Root.IsValid() && GEngine && GEngine->GameViewport)
+    {
+        GEngine->GameViewport->RemoveViewportWidgetContent(Root.ToSharedRef());
+        Root.Reset();
+    }
+    if (GI && GI->Save)
+    {
+        GI->Write();
+    }
+    Super::EndPlay(Reason);
+}
+
+void ATVAPlayerController::SetupInputComponent()
+{
+    Super::SetupInputComponent();
+    auto Bind = [this](const FKey& K, void (ATVAPlayerController::*F)())
+    {
+        InputComponent->BindKey(K, IE_Pressed, this, F);
+    };
+    Bind(EKeys::E, &ATVAPlayerController::KeyInteract);
+    Bind(EKeys::Gamepad_FaceButton_Left, &ATVAPlayerController::KeyInteract);
+    Bind(EKeys::SpaceBar, &ATVAPlayerController::KeyConfirm);
+    Bind(EKeys::Enter, &ATVAPlayerController::KeyConfirm);
+    Bind(EKeys::Gamepad_FaceButton_Bottom, &ATVAPlayerController::KeyConfirm);
+    Bind(EKeys::Escape, &ATVAPlayerController::KeyEscape);
+    Bind(EKeys::P, &ATVAPlayerController::KeyEscape);
+    Bind(EKeys::Gamepad_Special_Right, &ATVAPlayerController::KeyEscape);
+    Bind(EKeys::M, &ATVAPlayerController::KeyMap);
+    Bind(EKeys::Gamepad_Special_Left, &ATVAPlayerController::KeyMap);
+    Bind(EKeys::N, &ATVAPlayerController::KeyNotebook);
+    Bind(EKeys::H, &ATVAPlayerController::KeyHelp);
+    Bind(EKeys::F1, &ATVAPlayerController::KeyHelp);
+    Bind(EKeys::V, &ATVAPlayerController::KeyCar);
+    Bind(EKeys::One, &ATVAPlayerController::Key1);
+    Bind(EKeys::Two, &ATVAPlayerController::Key2);
+    Bind(EKeys::Three, &ATVAPlayerController::Key3);
+    Bind(EKeys::Four, &ATVAPlayerController::Key4);
+    InputComponent->BindAxisKey(EKeys::MouseX, this, &ATVAPlayerController::TurnMouse);
+    InputComponent->BindAxisKey(EKeys::MouseY, this, &ATVAPlayerController::LookMouse);
+    InputComponent->BindAxisKey(EKeys::MouseWheelAxis, this, &ATVAPlayerController::Zoom);
+}
+
+void ATVAPlayerController::TurnMouse(float V)
+{
+    if (Screen == ETVAScreen::Play && V != 0.f)
+    {
+        AddYawInput(V * GI->Save->Sensitivity);
+    }
+}
+
+void ATVAPlayerController::LookMouse(float V)
+{
+    if (Screen == ETVAScreen::Play && V != 0.f)
+    {
+        AddPitchInput(-V * GI->Save->Sensitivity);
+    }
+}
+
+void ATVAPlayerController::Zoom(float V)
+{
+    if (Screen == ETVAScreen::Map && V != 0.f)
+    {
+        MapZoom = FMath::Clamp(MapZoom * (V > 0 ? 1.25f : 0.8f), 1.f, 24.f);
+    }
+}
+
+void ATVAPlayerController::Show(ETVAScreen S)
+{
+    const bool bOverlay = S == ETVAScreen::Settings || S == ETVAScreen::Map || S == ETVAScreen::Notebook ||
+                          S == ETVAScreen::Help || S == ETVAScreen::Sources || S == ETVAScreen::Results ||
+                          S == ETVAScreen::Shop;
+    if (bOverlay && (Screen == ETVAScreen::Play || Screen == ETVAScreen::Menu || Screen == ETVAScreen::Pause))
+    {
+        ScreenBeforeOverlay = Screen;
+    }
+    Screen = S;
+    if (S == ETVAScreen::Map)
+    {
+        MapCenter = FVector2D(PlayerPos());
+        MapZoom = 6.f;
+    }
+    if (S == ETVAScreen::Play)
+    {
+        SetInputMode(FInputModeGameOnly());
+        bShowMouseCursor = false;
+    }
+    else
+    {
+        FInputModeGameAndUI Mode;
+        Mode.SetHideCursorDuringCapture(false);
+        SetInputMode(Mode);
+        bShowMouseCursor = true;
+    }
+    if (Car && Screen != ETVAScreen::Play)
+    {
+        Car->Drive(0, 0, true);
+    }
+    if (Root.IsValid())
+    {
+        Root->Refresh();
+    }
+}
+
+void ATVAPlayerController::Back()
+{
+    Show(ScreenBeforeOverlay);
+}
+
+void ATVAPlayerController::Toast(const FString& Text, float Seconds)
+{
+    ToastText = Text;
+    ToastLeft = Seconds;
+}
+
+const FTVAChapter* ATVAPlayerController::Chapter() const
+{
+    return GI && GI->Chapters.IsValidIndex(ChapterIndex) ? &GI->Chapters[ChapterIndex] : nullptr;
+}
+
+int32 ATVAPlayerController::NextMission() const
+{
+    const FTVAChapter* C = Chapter();
+    if (!C || !C->bReady)
+    {
+        return -1;
+    }
+    const FTVAProgress* P = GI->Save->Chapters.Find(C->Id);
+    for (int32 I = 0; I < C->Missions.Num(); ++I)
+    {
+        if (!P || !P->Done.Contains(C->Missions[I].Id))
+        {
+            return I;
+        }
+    }
+    return -1;
+}
+
+bool ATVAPlayerController::MissionSpot(FVector& Out) const
+{
+    const int32 M = NextMission();
+    if (Spots.IsValidIndex(M))
+    {
+        Out = Spots[M];
+        return true;
+    }
+    return false;
+}
+
+FVector ATVAPlayerController::PlayerPos() const
+{
+    if (const APawn* P = GetPawn())
+    {
+        return P->GetActorLocation();
+    }
+    return Camera ? ViewCam->GetActorLocation() : FVector::ZeroVector;
+}
+
+float ATVAPlayerController::PlayerYaw() const
+{
+    return GetControlRotation().Yaw;
+}
+
+bool ATVAPlayerController::IsDriving() const
+{
+    return Car && GetPawn() == Car;
+}
+
+bool ATVAPlayerController::IsRiding() const
+{
+    return Hero && Hero->IsHidden() && !IsDriving();
+}
+
+FString ATVAPlayerController::ClockText() const
+{
+    const int32 S = (int32)GameSeconds % 86400;
+    return FString::Printf(TEXT("%d:%02d"), S / 3600, S / 60 % 60);
+}
+
+bool ATVAPlayerController::GroundAt(const FVector2D& P, FVector& Out) const
+{
+    float Z = 0;
+    const bool bOk = City->HeightAt(P, Z);
+    Out = FVector(P.X, P.Y, Z);
+    return bOk;
+}
+
+/** Místa zakázek: podle GPS z učiva, jinak ulice v městské části. */
+void ATVAPlayerController::BuildSpots()
+{
+    Spots.Reset();
+    const FTVAChapter* C = Chapter();
+    if (!C)
+    {
+        return;
+    }
+    const FTVADistrict* D = GI->City.FindDistrict(C->District);
+    for (int32 I = 0; I < C->Missions.Num(); ++I)
+    {
+        const FTVAMission& M = C->Missions[I];
+        FVector2D P = D ? D->Center : MapCenter, Dir(1, 0);
+        if (M.Lat > 1 && M.Lon > 1)
+        {
+            P = TVAData::FromLatLon(M.Lat, M.Lon);
+        }
+        else if (D && !City->FindStreetPoint(M.Street, *D, I * 977 + 13, P, Dir))
+        {
+            City->FindAnyStreetPoint(*D, I * 977 + 13, P, Dir);
+        }
+        Spots.Add(FVector(P.X, P.Y, 0));
+    }
+}
+
+void ATVAPlayerController::SpawnPlayer(const FVector2D& At, const FVector2D& Dir)
+{
+    City->LoadImmediate(FVector(At.X, At.Y, 0), 60000.f);
+    FVector Ground;
+    GroundAt(At, Ground);
+    // nad případnou budovou dopadne na střechu; hledá se proto volné místo v okolí
+    FCollisionQueryParams Q(SCENE_QUERY_STAT(TVASpawn), true);
+    for (int32 Try = 0; Try < 40; ++Try)
+    {
+        const float A = Try * 2.4f, R = Try * 90.f;
+        const FVector2D P = At + FVector2D(FMath::Cos(A), FMath::Sin(A)) * R;
+        FVector G;
+        GroundAt(P, G);
+        FHitResult Hit;
+        const bool bHit = GetWorld()->LineTraceSingleByChannel(Hit, G + FVector(0, 0, 8000), G - FVector(0, 0, 500), ECC_WorldStatic, Q);
+        if (!bHit || Hit.Location.Z < G.Z + 120.f)
+        {
+            Ground = G;
+            break;
+        }
+    }
+    const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X));
+    if (!Hero)
+    {
+        FActorSpawnParameters Params;
+        Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+        Hero = GetWorld()->SpawnActor<ATVACharacter>(Ground + FVector(0, 0, 100), FRotator(0, Yaw, 0), Params);
+    }
+    Hero->SetActorHiddenInGame(false);
+    Hero->SetActorEnableCollision(true);
+    Hero->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+    Hero->GetCharacterMovement()->StopMovementImmediately();
+    Hero->Arm->TargetArmLength = 380.f;
+    Hero->SetActorLocationAndRotation(Ground + FVector(0, 0, 100), FRotator(0, Yaw, 0), false, nullptr, ETeleportType::TeleportPhysics);
+    Possess(Hero);
+    SetViewTarget(Hero);
+    SetControlRotation(FRotator(-10.f, Yaw, 0));
+    ApplySkin();
+}
+
+void ATVAPlayerController::ApplySkin()
+{
+    if (Hero)
+    {
+        Hero->SetSkin(GI->CurrentSkin());
+    }
+}
+
+void ATVAPlayerController::SpawnClient()
+{
+    if (Client)
+    {
+        Client->Destroy();
+        Client = nullptr;
+    }
+    const int32 M = NextMission();
+    if (!Spots.IsValidIndex(M))
+    {
+        return;
+    }
+    FVector G;
+    GroundAt(FVector2D(Spots[M]), G);
+    ATVANpc* Npc = GetWorld()->SpawnActor<ATVANpc>(G, FRotator::ZeroRotator);
+    // zákazníka hraje jiná postava než hráč, pokud je na výběr
+    const FTVASkin* Skin = nullptr;
+    TArray<const FTVASkin*> Others;
+    for (const FTVASkin& S : GI->Skins)
+    {
+        if (!S.bTint && S.Id != GI->Save->Skin)
+        {
+            Others.Add(&S);
+        }
+    }
+    if (Others.Num())
+    {
+        Skin = Others[M % Others.Num()];
+    }
+    else
+    {
+        Skin = GI->CurrentSkin();
+    }
+    Npc->SetSkin(Skin);
+    Npc->SetTalking(false);
+    Client = Npc;
+    Spots[M].Z = G.Z;
+}
+
+void ATVAPlayerController::StartChapter(int32 Index)
+{
+    if (!GI->Chapters.IsValidIndex(Index))
+    {
+        return;
+    }
+    StopVoice();
+    ChapterIndex = Index;
+    Asked.Empty();
+    bHasTarget = false;
+    const FTVAChapter& C = GI->Chapters[Index];
+    BuildSpots();
+
+    const FTVADistrict* D = GI->City.FindDistrict(C.District);
+    FVector2D Start = D ? D->Center : MapCenter, Dir(1, 0);
+    const int32 M = NextMission();
+    if (Spots.IsValidIndex(M))
+    {
+        Start = FVector2D(Spots[M]) - FVector2D(1800, 900);
+    }
+    else if (D)
+    {
+        City->FindAnyStreetPoint(*D, 7, Start, Dir);
+    }
+    if (Spots.IsValidIndex(M))
+    {
+        Dir = (FVector2D(Spots[M]) - Start).GetSafeNormal();
+    }
+    if (Car)
+    {
+        Car->Destroy();
+        Car = nullptr;
+    }
+    SpawnPlayer(Start, Dir);
+    SpawnClient();
+    Show(ETVAScreen::Play);
+    MapCenter = Start;
+
+    if (!C.bReady)
+    {
+        Toast(TEXT("Učivo pro tuto část se teprve připravuje. Můžeš ji projít pěšky, autem i MHD."), 7.f);
+        return;
+    }
+    FTVAProgress& P = GI->Progress(C.Id);
+    if (!P.bIntroSeen && C.Intro.Num())
+    {
+        Say(C.Intro, [this]()
+        {
+            GI->Progress(Chapter()->Id).bIntroSeen = true;
+            GI->Write();
+            Show(ETVAScreen::Play);
+            Toast(TEXT("Jdi za oranžovou značkou. E = promluvit, V = auto, M = mapa, H = ovládání."), 8.f);
+        });
+    }
+    else
+    {
+        Toast(FString::Printf(TEXT("%s – %s"), *C.District, *C.Name), 5.f);
+    }
+}
+
+void ATVAPlayerController::ExitToMenu()
+{
+    StopVoice();
+    if (Client) { Client->Destroy(); Client = nullptr; }
+    if (Car) { Car->Destroy(); Car = nullptr; }
+    UnPossess();
+    if (Hero) { Hero->Destroy(); Hero = nullptr; }
+    ChapterIndex = -1;
+    Spots.Reset();
+    SetViewTarget(ViewCam);
+    GI->Write();
+    Show(ETVAScreen::Menu);
+}
+
+// ---------------------------------------------------------------- dialogy a otázky
+
+void ATVAPlayerController::Say(const TArray<FTVALine>& Lines, TFunction<void()> Done)
+{
+    if (!Lines.Num())
+    {
+        if (Done) { Done(); }
+        return;
+    }
+    Dialog.Lines = Lines;
+    Dialog.Index = 0;
+    Dialog.Done = MoveTemp(Done);
+    Show(ETVAScreen::Dialog);
+    PlayVoice(Dialog.Lines[0].Voice);
+}
+
+void ATVAPlayerController::NextLine()
+{
+    if (Screen != ETVAScreen::Dialog)
+    {
+        return;
+    }
+    StopVoice();
+    if (++Dialog.Index < Dialog.Lines.Num())
+    {
+        Root->Refresh();
+        PlayVoice(Dialog.Lines[Dialog.Index].Voice);
+        return;
+    }
+    TFunction<void()> Done = MoveTemp(Dialog.Done);
+    Dialog = FTVADialog();
+    Screen = ETVAScreen::Play;
+    if (Done)
+    {
+        Done();
+    }
+    if (Screen == ETVAScreen::Play)
+    {
+        Show(ETVAScreen::Play);
+    }
+}
+
+void ATVAPlayerController::Ask(const FTVAQuestion& Q, const FString& Title, TFunction<void(bool)> Done)
+{
+    Quiz = FTVAQuiz();
+    Quiz.Q = Q;
+    Quiz.Title = Title;
+    Quiz.Done = MoveTemp(Done);
+    for (int32 I = 0; I < Q.Options.Num(); ++I)
+    {
+        Quiz.Order.Add(I);
+    }
+    for (int32 I = Quiz.Order.Num() - 1; I > 0; --I)
+    {
+        Quiz.Order.Swap(I, FMath::RandRange(0, I));
+    }
+    Show(ETVAScreen::Quiz);
+}
+
+void ATVAPlayerController::Choose(int32 Shown)
+{
+    if (Screen != ETVAScreen::Quiz || Quiz.Answered() || !Quiz.Order.IsValidIndex(Shown))
+    {
+        return;
+    }
+    Quiz.Chosen = Shown;
+    const bool bRight = Quiz.Right();
+    if (const FTVAChapter* C = Chapter())
+    {
+        FTVAProgress& P = GI->Progress(C->Id);
+        (bRight ? P.Correct : P.Wrong) += 1;
+        FTVAAnswer A;
+        A.Time = FDateTime::Now().ToString(TEXT("%d.%m.%Y %H:%M:%S"));
+        A.Chapter = C->Name;
+        A.Question = Quiz.Q.Id;
+        A.Text = Quiz.Q.Text;
+        A.Chosen = Quiz.Q.Options[Quiz.Order[Shown]];
+        A.bCorrect = bRight;
+        GI->Save->Log.Add(A);
+        GI->Write();
+    }
+    Root->Refresh();
+}
+
+void ATVAPlayerController::QuizContinue()
+{
+    if (Screen != ETVAScreen::Quiz || !Quiz.Answered())
+    {
+        return;
+    }
+    const bool bRight = Quiz.Right();
+    TFunction<void(bool)> Done = MoveTemp(Quiz.Done);
+    Screen = ETVAScreen::Play;
+    if (Done)
+    {
+        Done(bRight);
+    }
+    if (Screen == ETVAScreen::Play)
+    {
+        Show(ETVAScreen::Play);
+    }
+}
+
+const FTVAQuestion* ATVAPlayerController::PickQuestion(const FString& Topic)
+{
+    const FTVAChapter* C = Chapter();
+    if (!C || !C->Questions.Num())
+    {
+        return nullptr;
+    }
+    TArray<FString> Topics;
+    if (!Topic.IsEmpty())
+    {
+        Topics.Add(Topic);
+    }
+    else
+    {
+        const int32 M = NextMission();
+        if (C->Missions.IsValidIndex(M))
+        {
+            Topics = C->Missions[M].Topics;
+        }
+    }
+    TArray<const FTVAQuestion*> Fit;
+    for (const FTVAQuestion& Q : C->Questions)
+    {
+        if (!Topics.Num() || Topics.Contains(Q.Topic))
+        {
+            Fit.Add(&Q);
+        }
+    }
+    if (!Fit.Num())
+    {
+        for (const FTVAQuestion& Q : C->Questions)
+        {
+            Fit.Add(&Q);
+        }
+    }
+    TArray<const FTVAQuestion*> Fresh = Fit.FilterByPredicate([&](const FTVAQuestion* Q) { return !Asked.Contains(Q->Id); });
+    if (!Fresh.Num())
+    {
+        for (const FTVAQuestion* Q : Fit)
+        {
+            Asked.Remove(Q->Id);
+        }
+        Fresh = Fit;
+    }
+    const FTVAQuestion* Picked = Fresh[FMath::RandRange(0, Fresh.Num() - 1)];
+    Asked.Add(Picked->Id);
+    return Picked;
+}
+
+void ATVAPlayerController::Practice()
+{
+    const FTVAQuestion* Q = PickQuestion(FString());
+    if (!Q)
+    {
+        Toast(TEXT("V této kapitole zatím nejsou otázky."));
+        return;
+    }
+    Ask(*Q, TEXT("Procvičování"), [this](bool)
+    {
+        Show(ETVAScreen::Pause);
+    });
+}
+
+// ---------------------------------------------------------------- zakázky
+
+void ATVAPlayerController::RunMission(int32 M)
+{
+    const FTVAChapter* C = Chapter();
+    if (!C || !C->Missions.IsValidIndex(M))
+    {
+        return;
+    }
+    const FTVAMission& Mi = C->Missions[M];
+    if (ATVANpc* Npc = Cast<ATVANpc>(Client))
+    {
+        const FVector To = PlayerPos() - Npc->GetActorLocation();
+        Npc->SetActorRotation(FRotator(0, To.Rotation().Yaw, 0));
+        Npc->SetTalking(true);
+    }
+    TArray<FTVALine> Lines;
+    if (!Mi.Problem.IsEmpty())
+    {
+        Lines.Add({TEXT("#") + Mi.Client, Mi.Problem, TEXT("")});
+    }
+    Lines.Append(Mi.Talk);
+    auto Talk = [this, M, Lines]()
+    {
+        Say(Lines, [this, M]() { RunStep(M, 0); });
+    };
+    // před závěrečnou zakázkou první kapitoly běží poplachová scéna
+    if (C->Order == 1 && M == C->Missions.Num() - 1)
+    {
+        PlayVideo(TEXT("alarm"), Talk);
+    }
+    else
+    {
+        Talk();
+    }
+}
+
+void ATVAPlayerController::RunStep(int32 M, int32 S)
+{
+    const FTVAChapter* C = Chapter();
+    if (!C || !C->Missions.IsValidIndex(M))
+    {
+        return;
+    }
+    const FTVAMission& Mi = C->Missions[M];
+    if (!Mi.Steps.IsValidIndex(S))
+    {
+        FinishMission(M);
+        return;
+    }
+    if (Hero)
+    {
+        Hero->Gesture(TEXT("Repair"), 5.f);
+    }
+    const FTVAStep& Step = Mi.Steps[S];
+    TArray<FTVALine> Lines;
+    Lines.Add({TEXT("ty"), FString::Printf(TEXT("<b>%s.</b> %s"), *Step.Name, *Step.Message), TEXT("")});
+    Say(Lines, [this, M, S]() { AskStep(M, S); });
+}
+
+void ATVAPlayerController::AskStep(int32 M, int32 S)
+{
+    const FTVAChapter* C = Chapter();
+    if (!C || !C->Missions.IsValidIndex(M) || !C->Missions[M].Steps.IsValidIndex(S))
+    {
+        return;
+    }
+    const FTVAStep& Step = C->Missions[M].Steps[S];
+    const FTVAQuestion* Q = PickQuestion(Step.Topic);
+    if (!Q)
+    {
+        RunStep(M, S + 1);
+        return;
+    }
+    const FString Title = FString::Printf(TEXT("%s – krok %d z %d: %s"), *C->Missions[M].Name, S + 1,
+                                          C->Missions[M].Steps.Num(), *Step.Name);
+    Ask(*Q, Title, [this, M, S](bool bRight)
+    {
+        if (bRight)
+        {
+            RunStep(M, S + 1);
+        }
+        else
+        {
+            AskStep(M, S); // jiná otázka ke stejnému kroku
+        }
+    });
+}
+
+void ATVAPlayerController::FinishMission(int32 M)
+{
+    const FTVAChapter* C = Chapter();
+    const FTVAMission Mi = C->Missions[M];
+    FTVAProgress& P = GI->Progress(C->Id);
+    if (!P.Done.Contains(Mi.Id))
+    {
+        P.Done.Add(Mi.Id);
+        GI->Save->Coins += Mi.Reward;
+        GI->Write();
+    }
+    TArray<FTVALine> Lines = Mi.DoneLines;
+    for (FTVALine& L : Lines)
+    {
+        if (L.Who.IsEmpty())
+        {
+            L.Who = TEXT("#") + Mi.Client;
+        }
+    }
+    Lines.Add({TEXT("#Zakázka splněna"), FString::Printf(TEXT("Odměna <b>%d Kč</b>. Poznámky najdeš v zápisníku (N)."), Mi.Reward), TEXT("")});
+    Say(Lines, [this]()
+    {
+        const int32 Next = NextMission();
+        if (Next < 0)
+        {
+            FinishChapter();
+            return;
+        }
+        SpawnClient();
+        Show(ETVAScreen::Play);
+        const FTVAMission& N = Chapter()->Missions[Next];
+        Toast(FString::Printf(TEXT("Další zakázka: %s – %s"), *N.Name, *N.Street), 7.f);
+    });
+}
+
+void ATVAPlayerController::FinishChapter()
+{
+    const FTVAChapter* C = Chapter();
+    GI->Progress(C->Id).bFinished = true;
+    GI->Write();
+    if (Client)
+    {
+        Client->Destroy();
+        Client = nullptr;
+    }
+    const TArray<FTVALine> Outro = C->Outro;
+    auto Rest = [this, Outro]()
+    {
+        Say(Outro, [this]()
+        {
+            Show(ETVAScreen::Play);
+            Show(ETVAScreen::Results);
+        });
+    };
+    if (C->Order == 1)
+    {
+        PlayVideo(TEXT("finale"), Rest);
+    }
+    else
+    {
+        Rest();
+    }
+}
+
+// ---------------------------------------------------------------- video a hlas
+
+void ATVAPlayerController::PlayVideo(const FString& Name, TFunction<void()> Done)
+{
+    const FString Path = FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("Movies") / (Name + TEXT(".mp4")));
+    if (bAutotest || !VideoMaterial || !FPaths::FileExists(Path) || !Media->OpenFile(Path))
+    {
+        Done();
+        return;
+    }
+    VideoDone = MoveTemp(Done);
+    VideoTime = 0.f;
+    MediaSound->SetVolumeMultiplier(GI->Save->Volume);
+    MediaSound->Start();
+    Show(ETVAScreen::Video);
+}
+
+void ATVAPlayerController::SkipVideo()
+{
+    if (Screen != ETVAScreen::Video)
+    {
+        return;
+    }
+    Media->Close();
+    MediaSound->Stop();
+    Screen = ETVAScreen::Play;
+    TFunction<void()> Done = MoveTemp(VideoDone);
+    if (Done)
+    {
+        Done();
+    }
+    if (Screen == ETVAScreen::Play)
+    {
+        Show(ETVAScreen::Play);
+    }
+}
+
+void ATVAPlayerController::PlayVoice(const FString& Key)
+{
+    StopVoice();
+    if (Key.IsEmpty() || !GI->Save->bVoice || GI->Save->Volume <= 0.f)
+    {
+        return;
+    }
+    TArray<uint8> File;
+    if (!FFileHelper::LoadFileToArray(File, *(TVAData::Dir() / TEXT("voice") / (Key + TEXT(".wav"))), FILEREAD_Silent) ||
+        File.Num() < 44 || FMemory::Memcmp(File.GetData(), "RIFF", 4) != 0)
+    {
+        return;
+    }
+    int32 Pos = 12, Rate = 0, Channels = 0, Bits = 0, DataAt = 0, DataSize = 0;
+    while (Pos + 8 <= File.Num())
+    {
+        int32 Size = 0;
+        FMemory::Memcpy(&Size, &File[Pos + 4], 4);
+        if (Size < 0)
+        {
+            break;
+        }
+        if (FMemory::Memcmp(&File[Pos], "fmt ", 4) == 0 && Pos + 24 <= File.Num())
+        {
+            uint16 C16 = 0, B16 = 0;
+            FMemory::Memcpy(&C16, &File[Pos + 10], 2);
+            FMemory::Memcpy(&Rate, &File[Pos + 12], 4);
+            FMemory::Memcpy(&B16, &File[Pos + 22], 2);
+            Channels = C16;
+            Bits = B16;
+        }
+        else if (FMemory::Memcmp(&File[Pos], "data", 4) == 0)
+        {
+            DataAt = Pos + 8;
+            DataSize = FMath::Min(Size, File.Num() - DataAt);
+            break;
+        }
+        Pos += 8 + Size + (Size & 1);
+    }
+    if (Bits != 16 || Rate <= 0 || Channels <= 0 || DataSize <= 0)
+    {
+        return;
+    }
+    USoundWaveProcedural* Wave = NewObject<USoundWaveProcedural>(this);
+    Wave->SetSampleRate(Rate);
+    Wave->NumChannels = Channels;
+    Wave->Duration = (float)DataSize / (Rate * Channels * 2);
+    Wave->SoundGroup = SOUNDGROUP_Voice;
+    Wave->bLooping = false;
+    Wave->QueueAudio(&File[DataAt], DataSize);
+    Voice = UGameplayStatics::SpawnSound2D(this, Wave, GI->Save->Volume);
+    if (Voice)
+    {
+        Voice->StopDelayed(Wave->Duration + 0.3f);
+    }
+}
+
+void ATVAPlayerController::StopVoice()
+{
+    if (Voice)
+    {
+        Voice->Stop();
+        Voice = nullptr;
+    }
+}
+
+// ---------------------------------------------------------------- akce
+
+void ATVAPlayerController::Interact()
+{
+    if (Screen != ETVAScreen::Play || !Hero)
+    {
+        return;
+    }
+    if (IsRiding())
+    {
+        FVector Pos;
+        float Yaw;
+        int32 Dwell, Next;
+        if (RideTrip >= 0 && Transit->State(RideTrip, GameSeconds, Pos, Yaw, Dwell, Next) && Dwell < 0)
+        {
+            Toast(TEXT("Vystoupit můžeš až v zastávce."));
+            return;
+        }
+        LeaveVehicle();
+        return;
+    }
+    if (IsDriving())
+    {
+        if (Car->SpeedKmh() > 8.f)
+        {
+            Toast(TEXT("Nejdřív zastav (mezerník)."));
+            return;
+        }
+        const FVector Side = Car->GetActorRightVector() * -170.f;
+        Car->Stop();
+        SpawnPlayer(FVector2D(Car->GetActorLocation() + Side), FVector2D(Car->GetActorForwardVector()));
+        return;
+    }
+    const FVector Me = Hero->GetActorLocation();
+    if (Client && FVector::Dist2D(Me, Client->GetActorLocation()) < 380.f)
+    {
+        RunMission(NextMission());
+        return;
+    }
+    const int32 Trip = Transit->Boardable(Me);
+    if (Trip >= 0)
+    {
+        RideTrip = Trip;
+        Hero->SetActorHiddenInGame(true);
+        Hero->SetActorEnableCollision(false);
+        Hero->GetCharacterMovement()->DisableMovement();
+        Hero->Arm->TargetArmLength = 1500.f;
+        Toast(FString::Printf(TEXT("Nastoupil jsi: %s. Vystoupíš klávesou E v zastávce."), *Transit->TripLabel(Trip)), 6.f);
+        return;
+    }
+    if (Car && FVector::Dist2D(Me, Car->GetActorLocation()) < 420.f)
+    {
+        Hero->SetActorHiddenInGame(true);
+        Hero->SetActorEnableCollision(false);
+        Hero->GetCharacterMovement()->DisableMovement();
+        const float Yaw = Car->GetActorRotation().Yaw;
+        Possess(Car);
+        SetViewTarget(Car);
+        SetControlRotation(FRotator(-12.f, Yaw, 0));
+    }
+}
+
+void ATVAPlayerController::LeaveVehicle()
+{
+    FVector Pos;
+    float Yaw = 0;
+    int32 Dwell = -1, Next = 0;
+    if (RideTrip < 0 || !Transit->State(RideTrip, GameSeconds, Pos, Yaw, Dwell, Next))
+    {
+        Pos = Hero->GetActorLocation();
+    }
+    RideTrip = -1;
+    const FVector2D Dir(FMath::Cos(FMath::DegreesToRadians(Yaw)), FMath::Sin(FMath::DegreesToRadians(Yaw)));
+    SpawnPlayer(FVector2D(Pos) + FVector2D(-Dir.Y, Dir.X) * 420.0, Dir);
+}
+
+void ATVAPlayerController::SummonCar()
+{
+    if (Screen != ETVAScreen::Play || !Hero || IsDriving() || IsRiding())
+    {
+        return;
+    }
+    if (!Car)
+    {
+        FActorSpawnParameters Params;
+        Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+        Car = GetWorld()->SpawnActor<ATVACar>(Hero->GetActorLocation(), FRotator::ZeroRotator, Params);
+    }
+    const FVector Me = Hero->GetActorLocation();
+    const float Look = GetControlRotation().Yaw;
+    FCollisionQueryParams Q(SCENE_QUERY_STAT(TVACarSpot), true, Hero);
+    Q.AddIgnoredActor(Car);
+    for (int32 Try = 0; Try < 12; ++Try)
+    {
+        const float Angle = Look + 90.f + Try * 30.f;
+        const FVector At = Me + FRotator(0, Angle, 0).Vector() * (330.f + 40.f * (Try / 4));
+        FVector G;
+        GroundAt(FVector2D(At), G);
+        const bool bBlocked = GetWorld()->OverlapBlockingTestByChannel(G + FVector(0, 0, 140), FRotator(0, Look, 0).Quaternion(),
+                                                                       ECC_Pawn, FCollisionShape::MakeBox(FVector(230, 110, 60)), Q);
+        if (!bBlocked)
+        {
+            Car->Place(G, Look);
+            Toast(TEXT("Auto je přistavené. E = nastoupit."));
+            return;
+        }
+    }
+    Toast(TEXT("Tady není pro auto místo, popojdi na ulici."));
+}
+
+void ATVAPlayerController::FastTravel(const FVector2D& Pos)
+{
+    float Z;
+    if (!City->HeightAt(Pos, Z))
+    {
+        Toast(TEXT("Tam mapa nevede."));
+        return;
+    }
+    if (!Hero)
+    {
+        return;
+    }
+    RideTrip = -1;
+    if (Car)
+    {
+        Car->Destroy();
+        Car = nullptr;
+    }
+    Show(ETVAScreen::Play);
+    SpawnPlayer(Pos, FVector2D(1, 0));
+    SpawnClient();
+}
+
+FString ATVAPlayerController::ExportResults()
+{
+    const FString Dir = FString(FPlatformProcess::UserDir()) / TEXT("TechnikVAkci");
+    IFileManager::Get().MakeDirectory(*Dir, true);
+    const FString Path = Dir / FString::Printf(TEXT("vysledky_%s.csv"), *FDateTime::Now().ToString(TEXT("%Y-%m-%d_%H-%M")));
+    auto Cell = [](FString S)
+    {
+        S.ReplaceInline(TEXT("\""), TEXT("\"\""));
+        // ať Excel buňku nevykoná jako vzorec
+        if (S.StartsWith(TEXT("=")) || S.StartsWith(TEXT("+")) || S.StartsWith(TEXT("-")) || S.StartsWith(TEXT("@")))
+        {
+            S = TEXT("'") + S;
+        }
+        return TEXT("\"") + S + TEXT("\"");
+    };
+    FString Out = TEXT("Žák;Datum a čas;Kapitola;Otázka;Zadání;Odpověď;Správně\r\n");
+    for (const FTVAAnswer& A : GI->Save->Log)
+    {
+        Out += Cell(GI->Save->PlayerName) + TEXT(";") + Cell(A.Time) + TEXT(";") + Cell(A.Chapter) + TEXT(";") +
+               Cell(A.Question) + TEXT(";") + Cell(A.Text) + TEXT(";") + Cell(A.Chosen) + TEXT(";") +
+               (A.bCorrect ? TEXT("ano") : TEXT("ne")) + TEXT("\r\n");
+    }
+    if (FFileHelper::SaveStringToFile(Out, *Path, FFileHelper::EEncodingOptions::ForceUTF8))
+    {
+        return FPaths::ConvertRelativePathToFull(Path);
+    }
+    return FString();
+}
+
+void ATVAPlayerController::ApplySettings()
+{
+    if (UGameUserSettings* S = GEngine ? GEngine->GetGameUserSettings() : nullptr)
+    {
+        S->SetOverallScalabilityLevel(FMath::Clamp(GI->Save->Quality + 1, 0, 3));
+        S->ApplyNonResolutionSettings();
+        if (!GetWorld()->IsPlayInEditor() && !FParse::Param(FCommandLine::Get(), TEXT("windowed")))
+        {
+            S->SetFullscreenMode(GI->Save->bFullscreen ? EWindowMode::WindowedFullscreen : EWindowMode::Windowed);
+            if (!GI->Save->bFullscreen)
+            {
+                S->SetScreenResolution(FIntPoint(1600, 900));
+            }
+            S->ApplyResolutionSettings(false);
+        }
+    }
+}
+
+// ---------------------------------------------------------------- klávesy
+
+void ATVAPlayerController::KeyInteract()
+{
+    if (Screen == ETVAScreen::Play) { Interact(); }
+    else if (Screen == ETVAScreen::Dialog) { NextLine(); }
+}
+
+void ATVAPlayerController::KeyConfirm()
+{
+    if (Screen == ETVAScreen::Dialog) { NextLine(); }
+    else if (Screen == ETVAScreen::Quiz) { QuizContinue(); }
+    else if (Screen == ETVAScreen::Video) { SkipVideo(); }
+    else if (Screen == ETVAScreen::Play && Hero && GetPawn() == Hero && !IsRiding()) { Hero->Jump(); }
+}
+
+void ATVAPlayerController::KeyEscape()
+{
+    switch (Screen)
+    {
+    case ETVAScreen::Play: Show(ETVAScreen::Pause); break;
+    case ETVAScreen::Pause: Show(ETVAScreen::Play); break;
+    case ETVAScreen::Video: SkipVideo(); break;
+    case ETVAScreen::Chapters: Show(ETVAScreen::Menu); break;
+    case ETVAScreen::Settings:
+    case ETVAScreen::Map:
+    case ETVAScreen::Notebook:
+    case ETVAScreen::Help:
+    case ETVAScreen::Sources:
+    case ETVAScreen::Results:
+    case ETVAScreen::Shop: Back(); break;
+    default: break; // dialog a otázku nelze přeskočit
+    }
+}
+
+void ATVAPlayerController::KeyMap()
+{
+    if (Screen == ETVAScreen::Play) { Show(ETVAScreen::Map); }
+    else if (Screen == ETVAScreen::Map) { Back(); }
+}
+
+void ATVAPlayerController::KeyNotebook()
+{
+    if (Screen == ETVAScreen::Play) { Show(ETVAScreen::Notebook); }
+    else if (Screen == ETVAScreen::Notebook) { Back(); }
+}
+
+void ATVAPlayerController::KeyHelp()
+{
+    if (Screen == ETVAScreen::Play) { Show(ETVAScreen::Help); }
+    else if (Screen == ETVAScreen::Help) { Back(); }
+}
+
+void ATVAPlayerController::KeyCar()
+{
+    SummonCar();
+}
+
+// ---------------------------------------------------------------- tick
+
+void ATVAPlayerController::MenuCamera(float DeltaSeconds)
+{
+    OrbitAngle += DeltaSeconds * 0.035f;
+    const FTVADistrict* D = GI->City.FindDistrict(TEXT("Slatina"));
+    FVector2D C = D ? D->Center : FVector2D(454500, 314000);
+    float Z = 25000.f;
+    City->HeightAt(C, Z);
+    const FVector Target3(C.X, C.Y, Z);
+    const FVector At = Target3 + FVector(FMath::Cos(OrbitAngle) * 42000.f, FMath::Sin(OrbitAngle) * 42000.f, 17000.f);
+    ViewCam->SetActorLocationAndRotation(At, (Target3 - At).Rotation());
+}
+
+void ATVAPlayerController::MovePlayer(float DeltaSeconds)
+{
+    auto Axis = [this](const FKey& Plus, const FKey& Alt, const FKey& Minus, const FKey& AltMinus)
+    {
+        return (IsInputKeyDown(Plus) || IsInputKeyDown(Alt) ? 1.f : 0.f) - (IsInputKeyDown(Minus) || IsInputKeyDown(AltMinus) ? 1.f : 0.f);
+    };
+    float Fwd = Axis(EKeys::W, EKeys::Up, EKeys::S, EKeys::Down);
+    float Right = Axis(EKeys::D, EKeys::Right, EKeys::A, EKeys::Left);
+    const float LX = GetInputAnalogKeyState(EKeys::Gamepad_LeftX), LY = GetInputAnalogKeyState(EKeys::Gamepad_LeftY);
+    const float RX = GetInputAnalogKeyState(EKeys::Gamepad_RightX), RY = GetInputAnalogKeyState(EKeys::Gamepad_RightY);
+    if (FMath::Abs(LX) > 0.2f) { Right = LX; }
+    if (FMath::Abs(LY) > 0.2f) { Fwd = LY; }
+    if (FMath::Abs(RX) > 0.2f) { AddYawInput(RX * DeltaSeconds * 60.f); }
+    if (FMath::Abs(RY) > 0.2f) { AddPitchInput(-RY * DeltaSeconds * 40.f); }
+
+    if (IsDriving())
+    {
+        Car->Drive(Fwd, Right, IsInputKeyDown(EKeys::SpaceBar));
+        return;
+    }
+    if (!Hero || IsRiding())
+    {
+        return;
+    }
+    Hero->SetRunning(IsInputKeyDown(EKeys::LeftShift) || IsInputKeyDown(EKeys::RightShift) || IsInputKeyDown(EKeys::Gamepad_LeftShoulder));
+    const FRotator Yaw(0, GetControlRotation().Yaw, 0);
+    Hero->AddMovementInput(Yaw.Vector(), Fwd);
+    Hero->AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::Y), Right);
+}
+
+void ATVAPlayerController::UpdateHud(float DeltaSeconds)
+{
+    ToastLeft -= DeltaSeconds;
+    HudTimer -= DeltaSeconds;
+    if (HudTimer > 0.f)
+    {
+        return;
+    }
+    HudTimer = 0.2f;
+    const FVector Me = PlayerPos();
+    const FVector2D Me2(Me);
+    const FString Street = City->StreetAt(Me2);
+    const FTVADistrict* D = GI->City.DistrictAt(Me2);
+    Place = Street + (D ? (Street.IsEmpty() ? TEXT("") : TEXT(" · ")) + D->Name : FString());
+
+    Objective.Reset();
+    const FTVAChapter* C = Chapter();
+    const int32 M = NextMission();
+    if (C && C->Missions.IsValidIndex(M))
+    {
+        const FTVAMission& Mi = C->Missions[M];
+        const int32 Meters = Spots.IsValidIndex(M) ? (int32)(FVector::Dist2D(Me, Spots[M]) / 100.f) : 0;
+        Objective = FString::Printf(TEXT("Zakázka %d/%d: %s\n%s, %s · %d m"), M + 1, C->Missions.Num(), *Mi.Name, *Mi.Client,
+                                    *Mi.Street, Meters);
+    }
+    else if (C)
+    {
+        Objective = C->bReady ? TEXT("Kapitola dokončena. Volná jízda po městě.") : TEXT("Volná prohlídka městské části.");
+    }
+
+    Prompt.Reset();
+    DepartureText.Reset();
+    if (IsRiding())
+    {
+        FVector Pos;
+        float Yaw;
+        int32 Dwell, Next;
+        if (Transit->State(RideTrip, GameSeconds, Pos, Yaw, Dwell, Next))
+        {
+            Prompt = Dwell >= 0 ? FString::Printf(TEXT("Zastávka %s — E vystoupit"), *Transit->StopName(RideTrip, Dwell))
+                                : FString::Printf(TEXT("Příští zastávka: %s"), *Transit->StopName(RideTrip, Next));
+        }
+        return;
+    }
+    if (IsDriving())
+    {
+        Prompt = FString::Printf(TEXT("%.0f km/h — E vystoupit"), Car->SpeedKmh());
+        return;
+    }
+    if (!Hero)
+    {
+        return;
+    }
+    if (Client && FVector::Dist2D(Me, Client->GetActorLocation()) < 380.f && M >= 0)
+    {
+        Prompt = TEXT("E — promluvit se zákazníkem");
+    }
+    else if (const int32 Trip = Transit->Boardable(Me); Trip >= 0)
+    {
+        Prompt = TEXT("E — nastoupit: ") + Transit->TripLabel(Trip);
+    }
+    else if (Car && FVector::Dist2D(Me, Car->GetActorLocation()) < 420.f)
+    {
+        Prompt = TEXT("E — nastoupit do auta");
+    }
+    const int32 Stop = Transit->NearestStop(Me2, 2500.0);
+    if (Stop >= 0)
+    {
+        const FString Board = Transit->Departures(Stop, GameSeconds, 5);
+        if (!Board.IsEmpty())
+        {
+            DepartureText = Transit->GetStops()[Stop].Name + TEXT("\n") + Board;
+        }
+    }
+}
+
+void ATVAPlayerController::PlayerTick(float DeltaSeconds)
+{
+    Super::PlayerTick(DeltaSeconds);
+    if (!GI || !City)
+    {
+        return;
+    }
+    GameSeconds += DeltaSeconds;
+    if (GameSeconds >= 86400.f)
+    {
+        GameSeconds -= 86400.f;
+    }
+
+    if (!Hero)
+    {
+        MenuCamera(DeltaSeconds);
+    }
+    else if (Screen == ETVAScreen::Play)
+    {
+        MovePlayer(DeltaSeconds);
+    }
+
+    if (Hero && IsRiding())
+    {
+        FVector Pos;
+        float Yaw;
+        int32 Dwell, Next;
+        if (Transit->State(RideTrip, GameSeconds, Pos, Yaw, Dwell, Next))
+        {
+            Hero->SetActorLocation(Pos + FVector(0, 0, 250.f), false, nullptr, ETeleportType::TeleportPhysics);
+        }
+        else
+        {
+            Toast(TEXT("Konečná. Vystup prosím."));
+            LeaveVehicle();
+        }
+    }
+    else if (Hero && IsDriving())
+    {
+        Hero->SetActorLocation(Car->GetActorLocation() + FVector(0, 0, 250.f), false, nullptr, ETeleportType::TeleportPhysics);
+    }
+    // propad pod terén (dlaždice ještě neměla kolize): vrátit na povrch
+    if (Hero && GetPawn() == Hero && !IsRiding())
+    {
+        const FVector P = Hero->GetActorLocation();
+        float Z;
+        if (City->HeightAt(FVector2D(P), Z) && P.Z < Z - 250.f)
+        {
+            Hero->SetActorLocation(FVector(P.X, P.Y, Z + 150.f), false, nullptr, ETeleportType::TeleportPhysics);
+            Hero->GetCharacterMovement()->StopMovementImmediately();
+        }
+    }
+
+    Transit->Update(GameSeconds, PlayerPos());
+
+    if (Screen == ETVAScreen::Video)
+    {
+        VideoTime += DeltaSeconds;
+        if (VideoTime > 1.5f && !Media->IsPlaying() && !Media->IsPreparing())
+        {
+            SkipVideo();
+        }
+    }
+    if (Hero)
+    {
+        UpdateHud(DeltaSeconds);
+    }
+    if (bAutotest)
+    {
+        TickAutotest(DeltaSeconds);
+    }
+}
+
+// ---------------------------------------------------------------- automatický průchod
+
+void ATVAPlayerController::TickAutotest(float DeltaSeconds)
+{
+    AutoWait -= DeltaSeconds;
+    AutoFrames += 1;
+    AutoTime += DeltaSeconds;
+    if (AutoWait > 0.f)
+    {
+        return;
+    }
+    auto Shot = [this](const TCHAR* Name)
+    {
+        const FString Path = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Autotest") / Name) + TEXT(".png");
+        FScreenshotRequest::RequestScreenshot(Path, true, false);
+        UE_LOG(LogTVA, Display, TEXT("AUTOTEST shot %s fps=%.1f screen=%d pos=%s place=%s"), Name,
+               AutoTime > 0 ? AutoFrames / AutoTime : 0.f, (int32)Screen, *PlayerPos().ToCompactString(), *Place);
+        AutoFrames = 0;
+        AutoTime = 0.f;
+    };
+    auto Next = [this](float Wait)
+    {
+        ++AutoStep;
+        AutoWait = Wait;
+    };
+    const int32 Ch = AutoChapter > 0 ? GI->Chapters.IndexOfByPredicate([this](const FTVAChapter& C) { return C.Order == AutoChapter; }) : 0;
+    switch (AutoStep)
+    {
+    case 0: Next(12.f); break;
+    case 1: Shot(TEXT("01_menu")); Next(1.f); break;
+    case 2: Show(ETVAScreen::Chapters); Next(1.5f); break;
+    case 3: Shot(TEXT("02_kapitoly")); Next(1.f); break;
+    case 4: GI->Save->Coins = 7000; Show(ETVAScreen::Shop); Next(2.f); break;
+    case 5: Shot(TEXT("03_obchod")); Next(1.f); break;
+    case 6: Back(); StartChapter(Ch); Next(6.f); break;
+    case 7: Shot(TEXT("04_uvod")); Next(1.f); break;
+    case 8:
+        if (Screen == ETVAScreen::Dialog) { NextLine(); AutoWait = 0.1f; }
+        else { Next(3.f); }
+        break;
+    case 9:
+        if (Hero)
+        {
+            const FBoxSphereBounds B = Hero->GetMesh()->Bounds;
+            UE_LOG(LogTVA, Display, TEXT("AUTOTEST hero kost0=%s vyska=%.0f chodidla=%.0f (zem %.0f)"),
+                   *Hero->GetMesh()->GetBoneName(0).ToString(), B.BoxExtent.Z * 2.f, B.Origin.Z - B.BoxExtent.Z,
+                   Hero->GetActorLocation().Z - Hero->GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+        }
+        Shot(TEXT("05_hra"));
+        Next(1.f);
+        break;
+    case 10:
+        SetControlRotation(FRotator(-6.f, GetControlRotation().Yaw + 180.f, 0));
+        Next(1.5f);
+        break;
+    case 11: Shot(TEXT("06_postava_zepredu")); Next(1.f); break;
+    case 12:
+    {
+        FVector Spot;
+        if (MissionSpot(Spot))
+        {
+            const FVector2D From = FVector2D(Spot) - FVector2D(260, 0);
+            SpawnPlayer(From, FVector2D(1, 0));
+            Next(4.f);
+        }
+        else
+        {
+            AutoStep = 20;
+        }
+        break;
+    }
+    case 13: Shot(TEXT("07_zakaznik")); Next(1.f); break;
+    case 14:
+        AutoMissions = 0;
+        RunMission(NextMission());
+        Next(1.f);
+        break;
+    case 15:
+        // projde první dvě zakázky: odklikne dialogy a odpoví (poprvé schválně špatně)
+        if (Screen == ETVAScreen::Dialog)
+        {
+            if (!bShotDialog) { bShotDialog = true; Shot(TEXT("08_dialog")); AutoWait = 1.f; break; }
+            NextLine();
+            AutoWait = 0.15f;
+        }
+        else if (Screen == ETVAScreen::Quiz)
+        {
+            if (!Quiz.Answered())
+            {
+                if (!bShotQuiz) { bShotQuiz = true; Shot(TEXT("09_otazka")); AutoWait = 1.f; break; }
+                const int32 Right = Quiz.Order.IndexOfByKey(Quiz.Q.Correct);
+                Choose(bShotAnswer ? Right : (Right + 1) % Quiz.Order.Num());
+                AutoWait = 0.2f;
+            }
+            else
+            {
+                if (!bShotAnswer) { bShotAnswer = true; Shot(TEXT("10_vysvetleni")); AutoWait = 1.f; break; }
+                QuizContinue();
+                AutoWait = 0.15f;
+            }
+        }
+        else
+        {
+            if (++AutoMissions < 2 && NextMission() >= 0)
+            {
+                RunMission(NextMission());
+                AutoWait = 0.5f;
+            }
+            else
+            {
+                Next(2.f);
+            }
+        }
+        break;
+    case 16: Shot(TEXT("11_po_zakazkach")); Next(1.f); break;
+    case 17: Show(ETVAScreen::Map); Next(1.5f); break;
+    case 18: Shot(TEXT("12_mapa")); Next(1.f); break;
+    case 19: Back(); Show(ETVAScreen::Notebook); Next(1.f); break;
+    case 20: Shot(TEXT("13_zapisnik")); Next(1.f); break;
+    case 21: Back(); SummonCar(); Next(1.5f); break;
+    case 22: Shot(TEXT("14_auto")); Next(1.f); break;
+    case 23:
+        if (Car && Hero)
+        {
+            Hero->SetActorLocation(Car->GetActorLocation() + FVector(0, 0, 100) - Car->GetActorRightVector() * 200.f);
+            Interact();
+        }
+        AutoDrive = 4.f;
+        AutoStart = PlayerPos();
+        Next(0.f);
+        break;
+    case 24:
+        if (IsDriving() && AutoDrive > 0.f)
+        {
+            AutoDrive -= DeltaSeconds;
+            Car->Drive(1.f, 0.f, false);
+        }
+        else
+        {
+            UE_LOG(LogTVA, Display, TEXT("AUTOTEST auto ujelo %.0f m, ridi=%d"), FVector::Dist2D(PlayerPos(), AutoStart) / 100.f, IsDriving() ? 1 : 0);
+            Shot(TEXT("15_jizda"));
+            Next(3.f);
+        }
+        break;
+    case 25:
+    {
+        if (Car) { Car->Stop(); }
+        if (IsDriving()) { Interact(); }
+        // k nejbližší zastávce
+        const int32 Stop = Transit->NearestStop(FVector2D(PlayerPos()), 200000.0);
+        if (Stop >= 0)
+        {
+            FastTravel(Transit->GetStops()[Stop].Pos + FVector2D(350, 350));
+        }
+        UE_LOG(LogTVA, Display, TEXT("AUTOTEST zastavka=%d doprava=%d"), Stop, Transit->IsLoaded() ? 1 : 0);
+        Next(8.f);
+        break;
+    }
+    case 26:
+        Shot(TEXT("16_zastavka"));
+        AutoDrive = 240.f;
+        Next(1.f);
+        break;
+    case 27:
+    {
+        // počkat na spoj a svézt se
+        AutoDrive -= DeltaSeconds + 1.f;
+        const int32 Trip = Hero && !IsRiding() ? Transit->Boardable(Hero->GetActorLocation()) : -1;
+        if (Trip >= 0)
+        {
+            Shot(TEXT("17_spoj"));
+            Interact();
+            Next(25.f);
+        }
+        else if (AutoDrive <= 0.f || !Transit->IsLoaded())
+        {
+            UE_LOG(LogTVA, Display, TEXT("AUTOTEST nepřijel žádný spoj"));
+            AutoStep = 29;
+        }
+        else
+        {
+            AutoWait = 1.f;
+        }
+        break;
+    }
+    case 28: Shot(TEXT("18_jizda_mhd")); Next(1.f); break;
+    case 29:
+        UE_LOG(LogTVA, Display, TEXT("AUTOTEST export=%s"), *ExportResults());
+        Show(ETVAScreen::Results);
+        Next(1.5f);
+        break;
+    case 30: Shot(TEXT("19_vysledky")); Next(1.f); break;
+    case 31: Back(); Show(ETVAScreen::Sources); Next(1.f); break;
+    case 32: Shot(TEXT("20_zdroje")); Next(2.f); break;
+    default:
+        UE_LOG(LogTVA, Display, TEXT("AUTOTEST hotovo, mince=%d splneno=%d"), GI->Save->Coins,
+               Chapter() ? GI->DoneCount(*Chapter()) : 0);
+        ConsoleCommand(TEXT("quit"));
+        bAutotest = false;
+        break;
+    }
+}

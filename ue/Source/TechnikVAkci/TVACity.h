@@ -85,7 +85,7 @@ private:
     void LoadFar();
     void BuildFarSome(int32 Count);
     void SetFarVisible(const FIntPoint& Key, bool bVisible);
-    static TSharedPtr<FTVATileData> ReadTile(const FString& Dir, FIntPoint Key, double TileSize, double Margin);
+    static TSharedPtr<FTVATileData> ReadTile(const FString& Dir, FIntPoint Key, double TileSize, double Margin, bool bTexture = true);
 
     FTVACityMeta Meta;
     TSet<FIntPoint> Known;

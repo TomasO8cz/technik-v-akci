@@ -74,6 +74,7 @@ struct FTVAMission
     TArray<FTVALine> Talk;
     TArray<FString> Notes;
     TArray<FTVAStep> Steps;
+    TArray<FString> Topics;
     TArray<FTVALine> DoneLines;
     int32 Reward = 50;
 };

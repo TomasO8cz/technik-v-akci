@@ -1,0 +1,87 @@
+﻿#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/Pawn.h"
+#include "TVAData.h"
+#include "TVAPawns.generated.h"
+
+class USpringArmComponent;
+class UCameraComponent;
+class UProceduralMeshComponent;
+class UAnimSequence;
+class USkeletalMeshComponent;
+
+/** Načte skelet a animace skinu do komponenty a přehrává je podle jména. */
+struct FTVABody
+{
+    FString Prefix;
+    FString Current;
+    float Lock = 0.f;
+
+    void Apply(USkeletalMeshComponent* Mesh, const FTVASkin* Skin);
+    void Play(USkeletalMeshComponent* Mesh, const FString& Name, bool bLoop = true);
+};
+
+UCLASS()
+class ATVACharacter : public ACharacter
+{
+    GENERATED_BODY()
+public:
+    ATVACharacter();
+    virtual void Tick(float DeltaSeconds) override;
+    virtual void Landed(const FHitResult& Hit) override;
+
+    void SetSkin(const FTVASkin* Skin);
+    void SetRunning(bool bRun);
+    void Gesture(const FString& Name, float Seconds);
+
+    UPROPERTY(VisibleAnywhere) USpringArmComponent* Arm;
+    UPROPERTY(VisibleAnywhere) UCameraComponent* View;
+
+    FTVABody Body;
+
+private:
+    float LandTime = 0.f;
+    float GestureTime = 0.f;
+};
+
+/** Zákazník na místě zakázky. */
+UCLASS()
+class ATVANpc : public AActor
+{
+    GENERATED_BODY()
+public:
+    ATVANpc();
+    void SetSkin(const FTVASkin* Skin);
+    void SetTalking(bool bTalking);
+
+    UPROPERTY(VisibleAnywhere) USkeletalMeshComponent* Mesh;
+    FTVABody Body;
+};
+
+/** Přivolávací auto technika. */
+UCLASS()
+class ATVACar : public APawn
+{
+    GENERATED_BODY()
+public:
+    ATVACar();
+    virtual void Tick(float DeltaSeconds) override;
+    void Drive(float Throttle, float Steer, bool bBrake);
+    float SpeedKmh() const { return FMath::Abs(Speed) * 0.036f; }
+    void Place(const FVector& Ground, float Yaw);
+    void Stop() { Speed = 0.f; Throttle = 0.f; Steer = 0.f; }
+
+    UPROPERTY(VisibleAnywhere) class UBoxComponent* Box;
+    UPROPERTY(VisibleAnywhere) UProceduralMeshComponent* Body;
+    UPROPERTY(VisibleAnywhere) USpringArmComponent* Arm;
+    UPROPERTY(VisibleAnywhere) UCameraComponent* View;
+
+private:
+    void BuildBody();
+    float Speed = 0.f;
+    float Throttle = 0.f;
+    float Steer = 0.f;
+    bool bBrake = false;
+};

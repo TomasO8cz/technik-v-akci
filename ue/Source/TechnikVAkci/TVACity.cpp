@@ -326,7 +326,7 @@ UTexture2D* ATVACity::GetTileTexture(const FIntPoint& Key) const
     return T ? *T : nullptr;
 }
 
-TSharedPtr<FTVATileData> ATVACity::ReadTile(const FString& Dir, FIntPoint Key, double TileSize, double Margin)
+TSharedPtr<FTVATileData> ATVACity::ReadTile(const FString& Dir, FIntPoint Key, double TileSize, double Margin, bool bTexture)
 {
     TSharedPtr<FTVATileData> D = MakeShared<FTVATileData>();
     D->Key = Key;
@@ -335,7 +335,10 @@ TSharedPtr<FTVATileData> ATVACity::ReadTile(const FString& Dir, FIntPoint Key, d
     {
         return D;
     }
-    DecodeJpeg(Dir / FString::Printf(TEXT("tex/t_%d_%d.jpg"), Key.X, Key.Y), D->TexSize, D->Mips);
+    if (bTexture)
+    {
+        DecodeJpeg(Dir / FString::Printf(TEXT("tex/t_%d_%d.jpg"), Key.X, Key.Y), D->TexSize, D->Mips);
+    }
 
     FReader R(Raw);
     const float X0 = R.Get<float>() * 100.f, Y0 = R.Get<float>() * 100.f;
@@ -850,7 +853,7 @@ bool ATVACity::FindStreetPoint(const FString& Street, const FTVADistrict& Distri
                 TSharedPtr<FTVATileData> D = Info.FindRef(Key);
                 if (!D.IsValid())
                 {
-                    D = ReadTile(TVAData::Dir() / TEXT("map"), Key, Meta.TileSize, Meta.TexMargin);
+                    D = ReadTile(TVAData::Dir() / TEXT("map"), Key, Meta.TileSize, Meta.TexMargin, false);
                 }
                 for (const FTVAStreet& S : D->Streets)
                 {
