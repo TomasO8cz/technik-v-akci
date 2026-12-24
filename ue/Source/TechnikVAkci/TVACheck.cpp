@@ -1,4 +1,4 @@
-﻿// Kontrolní režimy hry (parametr -TVACheck=vozy|fps|zvuk|ovladani|texty|nad|auto|jizda|ridic). Výstupy jdou do Saved/Kontrola.
+﻿// Kontrolní režimy hry (parametr -TVACheck=vozy|fps|zvuk|most|ovladani|texty|nad|auto|jizda|ridic). Výstupy jdou do Saved/Kontrola.
 #include "ProceduralMeshComponent.h"
 #include "TVAGame.h"
 #include "TVACity.h"
@@ -434,12 +434,23 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             const float V = Transit->Driving().Speed;
             const double Off = Transit->StopDistance();
             const bool bBrakeNow = Off < V * V / (2.0 * 200.0) + 150.0;
-            Transit->Drive(bBrakeNow ? (Off > 300.0 && V < 250.f ? 0.6f : -1.f) : 1.f, 1.f, false, GameSeconds, FMath::Min(DeltaSeconds, 0.05f));
+            const float Want = bBrakeNow ? (Off > 300.0 && V < 250.f ? 1.f : -1.f) : 1.f;
+            // řídí se klávesami jako hráč (volání Drive by se sčítalo s ovládáním z klávesnice)
+            SendKey(EKeys::W, Want > 0.f);
+            SendKey(EKeys::S, Want < 0.f);
+            if ((int32)(Check.Time / 10.f) != (int32)((Check.Time - DeltaSeconds) / 10.f))
+            {
+                Check.Report += FString::Printf(TEXT("      t=%.0f V=%.0f Off=%.0f m blok=%d dvere=%d dalsi=%d minul=%d obrazovka=%d jede=%d zpozdeni=%.0f\r\n"), Check.Time, V, Off / 100.0,
+                                                Transit->Driving().bBlocked ? 1 : 0, Transit->Driving().bDoors ? 1 : 0, Transit->Driving().Next, Transit->Driving().Missed,
+                                                (int32)Screen, IsRiding() ? 1 : 0, Transit->Delay(GameSeconds));
+            }
             Check.Wait = 0.f;
             if (Check.Time > 4.f && Check.Index == 0) { Check.Index = 1; Shot(TEXT("ridic_2_jizda")); }
             if ((V < 1.f && Off < 600.0 && Check.Time > 3.f) || Check.Time > 150.f)
             {
-                Note(TEXT("dojet a zastavit v zastavce"), FMath::Abs(Off) < 1200.0, FString::Printf(TEXT("od sloupku %.1f m za %.0f s"), Off / 100.0, Check.Time));
+                SendKey(EKeys::W, false);
+                SendKey(EKeys::S, false);
+                Note(TEXT("dojet a zastavit v zastavce"), FMath::Abs(Off) < 1200.0 && V < 10.f, FString::Printf(TEXT("od sloupku %.1f m za %.0f s, V=%.0f"), Off / 100.0, Check.Time, V));
                 Next(0.5f);
             }
             break;
@@ -817,6 +828,63 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
         return;
     }
 
+    // ------------------------------------------------------------ most: projet dodávkou pod železnicí na Táborské
+    if (CheckMode == TEXT("most"))
+    {
+        const FVector2D A(201030, 119210), Under(207000, 117150);
+        const FVector2D Along = (Under - A).GetSafeNormal();
+        const FVector2D Start = A + FVector2D(-Along.Y, Along.X) * 175.0;
+        switch (Check.Step)
+        {
+        case 0: StartChapter(0); Next(1.f); break;
+        case 1: Dialog = FTVADialog(); StopVoice(); Show(ETVAScreen::Play); FastTravel(Start); Next(5.f); break;
+        case 2: Show(ETVAScreen::Play); SummonCar(); Next(2.f); break;
+        case 3:
+        {
+            FVector G;
+            if (Car && GroundAt(Start, G))
+            {
+                const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Along.Y, Along.X));
+                Car->Stop();
+                Car->Place(G, Yaw);
+                Hero->SetActorLocation(G + FVector(-Along.Y, Along.X, 0) * -220.0 + FVector(0, 0, 100), false, nullptr, ETeleportType::TeleportPhysics);
+            }
+            Next(1.f);
+            break;
+        }
+        case 4: Show(ETVAScreen::Play); Interact(); Next(3.f); break;
+        case 5: FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Kontrola/most_1.png")), true, false); Next(1.f); break;
+        case 6: Check.Index = 0; SendKey(EKeys::W, true); Next(0.1f); break;
+        case 7:
+        default:
+            if (Check.Step == 7)
+            {
+                const double Done = Car ? FVector2D::DotProduct(FVector2D(Car->GetActorLocation()) - Start, Along) : 0.0;
+                if (Check.Index == 0 && Done > 4200.0)
+                {
+                    Check.Index = 1;
+                    Check.Report += FString::Printf(TEXT("pred mostem: z %.1f m, %.0f km/h\r\n"), Car->GetActorLocation().Z / 100.f, Car->SpeedKmh());
+                    FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Kontrola/most_2.png")), true, false);
+                }
+                if (Done > 8500.0 || Check.Time > 25.f)
+                {
+                    SendKey(EKeys::W, false);
+                    Check.Report += FString::Printf(TEXT("ve voze %d, ridi %d\r\n"), IsRiding() ? 1 : 0, IsDriving() ? 1 : 0);
+                    Check.Report += FString::Printf(TEXT("%s  projeto %.0f m z %.0f m, z %.1f m\r\n"), Done > 8500.0 ? TEXT("OK   ") : TEXT("CHYBA"), Done / 100.0,
+                                                    FVector2D::Distance(Under, Start) / 100.0, Car ? Car->GetActorLocation().Z / 100.f : 0.f);
+                    Save(TEXT("most.txt"));
+                    Next(1.f);
+                }
+                Check.Wait = 0.f;
+                break;
+            }
+            Quit();
+            Check.Step = 99;
+            break;
+        }
+        return;
+    }
+
     // ------------------------------------------------------------ zvuk
     if (CheckMode == TEXT("zvuk"))
     {
@@ -848,7 +916,12 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
         case 10: Dialog.Lines.Reset(); StopVoice(); Show(ETVAScreen::Play); Next(2.f); break;
         case 11: Check.Audio.Take(); Next(3.f); break;
         case 12: Note(TEXT("ruch mesta, stojim")); SummonCar(); Next(2.f); break;
-        case 13: Show(ETVAScreen::Play); Interact(); Next(3.f); break;
+        case 13:
+            Show(ETVAScreen::Play);
+            if (Car) { Hero->SetActorLocation(Car->GetActorLocation() - Car->GetActorRightVector() * 220.f + FVector(0, 0, 100), false, nullptr, ETeleportType::TeleportPhysics); }
+            Interact();
+            Next(3.f);
+            break;
         case 14: Note(IsDriving() ? TEXT("dodavka: start a volnobeh") : TEXT("CHYBA: nenastoupil")); SendKey(EKeys::W, true); Next(5.f); break;
         case 15: Note(TEXT("dodavka: jizda")); SendKey(EKeys::W, false); Next(3.f); break;
         case 16:
