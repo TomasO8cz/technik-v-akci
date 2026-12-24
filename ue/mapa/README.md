@@ -44,9 +44,9 @@ Terén (DMT) je holá země bez mostů, takže kolej položená na terén spadne
 
 ## Jak to zapojit do `build_map.py`
 
-0. **Mosty** (nejdůležitější): výšku silnic a kolejí brát z `do_hry.Vysky` místo `terrain.at` (podle `id` cesty z OSM; když vrátí `None`, platí terén) a zrušit dosavadní výpočet `deck`. Trojúhelníky z `do_hry.mosty` přidat do dlaždic jako betonové plochy (s kolizí). Značení a troleje už výšky mostů mají.
+0. **Mosty** (nejdůležitější): výšku silnic a kolejí brát z `do_hry.Vysky` místo `terrain.at` (podle `id` cesty z OSM; když vrátí `None`, platí terén) a zrušit dosavadní výpočet `deck` (`rail_bridges`, `on_bridges`, `bridge_mesh`): výšky z modelu povrchu sedí i na dlouhých viaduktech a platí i pro silniční mosty a tunely. Trojúhelníky z `do_hry.mosty` přidat do dlaždic jako betonové plochy (s kolizí). Značení a troleje už výšky mostů mají.
 
-1. **Terén**: číst `dmt_upraveny/` místo `dmt/`. Formát i uzly jsou stejné.
+1. **Terén**: číst `dmt_upraveny/` místo `dmt/`. Formát i uzly jsou stejné. Kde je `0` (mimo data), hra to už dnes bere jako díru; lepší je vzít hodnotu z `dmt/`.
 2. **Povrch**: `povrchy/{blok}.png` použít jako mapu materiálů terénu (tráva, dlažba, asfalt…) a ortofoto jen jako barevný nádech. Pásy silnic z OSM pak nejsou potřeba.
 3. **Obrubníky, ploty, zdi**: z linií vytáhnout stěnu výšky `vyska` nad body. Obrubník 0,12 m, u přechodu snížený.
 4. **Stromy a mobiliář**: instancované meshe (HISM) s dohledem zhruba 150 m pro drobnosti a 500 m pro stromy a lampy. Kvůli snímkům za sekundu kreslit `sloup`, `hrob`, `susak`, `parkovaci_misto` jen zblízka.
