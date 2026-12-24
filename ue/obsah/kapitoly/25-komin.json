@@ -696,9 +696,9 @@
    "text": "Proč proud stejnosměrného motoru po rozběhu klesne?",
    "moznosti": [
     "Roste protinapětí indukované v kotvě",
-    "Klesá napětí v troleji",
-    "Kartáče se ohřátím odpojí",
-    "Klesá počet závitů kotvy"
+    "Klesá napětí v trolejovém vedení",
+    "Kartáče se teplem odpojují od lamel",
+    "Zmenšuje se odpor vinutí kotvy"
    ],
    "spravna": 0,
    "vysvetleni": "Otáčející se kotva pracuje zároveň jako generátor. Její napětí působí proti síti, takže na odporu zbývá menší rozdíl.",
@@ -867,7 +867,7 @@
     "4 kWh"
    ],
    "spravna": 0,
-   "vysvetleni": "Jedna kilowatthodina je 3 600 kJ. Tedy 900 / 3 600 = 0,25 kWh. Část se ztratí v motoru a měniči.",
+   "vysvetleni": "Jedna kilowatthodina je 3 600 kJ. Když 900 vydělíš 3 600, vyjde čtvrtina, tedy 0,25 kWh. Část se ztratí v motoru a měniči.",
    "obtiznost": 2,
    "cas": 90,
    "vypocet": "900 / 3600"
@@ -878,7 +878,7 @@
    "text": "Kam jde energie z brzdění, když ji nemůže přijmout trolej ani baterie?",
    "moznosti": [
     "Do brzdového odporníku, kde se změní v teplo",
-    "Do palubní sítě 24 V, kde nabije osvětlení",
+    "Do palubní sítě 24 V, která ji celou spotřebuje",
     "Zpátky do motoru, který vůz znovu rozjede",
     "Do uzemnění přes karoserii"
    ],
