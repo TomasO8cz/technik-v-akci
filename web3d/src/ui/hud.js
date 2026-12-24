@@ -73,6 +73,8 @@ export class Hud {
     if (this.t < 0.2) return;
     this.t = 0;
     this.nastav('penize', `${G.save.penize.toLocaleString('cs-CZ')} Kč`);
+    const rezim = G.hrac.rezim === 'mhd' ? (G.mhd.rizene ? 'ridim' : 'jedu') : G.hrac.rezim;
+    if (rezim !== this.rezim) $('tl-dotyk').dataset.rezim = this.rezim = rezim;
     const h = G.cas.hodina;
     this.nastav('hodiny', `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor((h % 1) * 60)).padStart(2, '0')}`);
     const u = G.mesto.ulice(G.hrac.x, G.hrac.z), c = G.mesto.ctvrt(G.hrac.x, G.hrac.z).replace('Brno-', '');

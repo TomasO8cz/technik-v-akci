@@ -126,8 +126,16 @@ a { color: var(--modra); }
 #joy, #tl-dotyk { display: none; }
 .dotyk #joy { display: flex; position: fixed; left: 20px; bottom: 20px; width: 130px; height: 130px; border-radius: 50%; background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.3); z-index: 12; align-items: center; justify-content: center; touch-action: none; }
 .dotyk #joy div { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.55); pointer-events: none; }
-.dotyk #tl-dotyk { display: grid; position: fixed; right: 14px; bottom: 70px; grid-template-columns: repeat(2, 62px); gap: 10px; z-index: 12; }
-.dotyk #tl-dotyk button { height: 62px; border-radius: 50%; padding: 0; font-size: 13px; background: rgba(20, 30, 46, .7); touch-action: none; }
+.dotyk #tl-dotyk { display: grid; position: fixed; right: 12px; bottom: 66px; grid-template-columns: repeat(2, 56px); gap: 8px; z-index: 12; }
+/* jen tlačítka, která v dané chvíli něco dělají */
+.dotyk #tl-dotyk[data-rezim="pesky"] button:not([data-r~="pesky"]), .dotyk #tl-dotyk[data-rezim="auto"] button:not([data-r~="auto"]),
+.dotyk #tl-dotyk[data-rezim="ridim"] button:not([data-r~="ridim"]), .dotyk #tl-dotyk[data-rezim="jedu"] button:not([data-r~="jedu"]) { display: none; }
+.dotyk #vyhybka { right: 146px; bottom: 90px; }
+.dotyk #ukol { max-width: 240px; font-size: 13px; }
+.dotyk #navi { font-size: 13px; }
+.dotyk #odjezdy { right: 146px; top: 62px; min-width: 0; font-size: 12px; }
+.dotyk #odjezdy > div:nth-child(n+5) { display: none; }
+.dotyk #tl-dotyk button { height: 56px; border-radius: 50%; padding: 0; font-size: 13px; background: rgba(20, 30, 46, .7); touch-action: none; }
 .dotyk #minimapa { top: 74px; bottom: auto; width: 130px; height: 130px; }
 .dotyk #akce { bottom: 170px; }
 .dotyk #zpravy { bottom: 225px; }
@@ -158,10 +166,10 @@ a { color: var(--modra); }
   <div id="zpravy"></div>
   <div id="joy"><div></div></div>
   <div id="tl-dotyk">
-    <button data-k="shift">běh</button><button data-k="space">skok / brzda</button>
-    <button data-k="e">použít</button><button data-k="h">zvonek</button>
-    <button data-k="q">◀ výh.</button><button data-k="r">výh. ▶</button>
-    <button data-k="o">dveře</button><button data-k="v">pohled</button>
+    <button data-k="shift" data-r="pesky">běh</button><button data-k="space" data-r="pesky auto ridim">skok / brzda</button>
+    <button data-k="e" data-r="pesky auto ridim jedu">použít</button><button data-k="h" data-r="auto ridim">zvonek</button>
+    <button data-k="q" data-r="ridim">◀ výh.</button><button data-k="r" data-r="ridim">výh. ▶</button>
+    <button data-k="o" data-r="ridim">dveře</button><button data-k="v" data-r="pesky auto ridim jedu">pohled</button>
   </div>
 </div>
 
