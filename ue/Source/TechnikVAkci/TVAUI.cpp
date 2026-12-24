@@ -623,7 +623,7 @@ void STVARoot::Construct(const FArguments& Args)
                     SNew(SBorder).BorderImage(TVAStyle::CardBrush()).Padding(FMargin(20, 12))
                     [
                         SNew(STextBlock).Text_Lambda([this]() { return T(PC->ToastText); })
-                            .Font(TVAStyle::Font(19, "Bold")).ColorAndOpacity(TVAStyle::Gold).WrapTextAt(820.f)
+                            .Font(TVAStyle::Font(19, "Bold")).ColorAndOpacity(TVAStyle::Gold).WrapTextAt(940.f)
                             .Justification(ETextJustify::Center)
                     ]
                 ]

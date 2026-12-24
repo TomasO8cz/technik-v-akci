@@ -130,7 +130,7 @@ bool ATVATransit::Load(ATVACity* InCity)
     FString Source, Date;
     Root->TryGetStringField(TEXT("zdroj"), Source);
     Root->TryGetStringField(TEXT("stazeno"), Date);
-    Info = Source + (Date.IsEmpty() ? TEXT("") : TEXT(", staženo ") + Date);
+    Info = Date.IsEmpty() ? FString() : TEXT("Data stažena ") + Date + TEXT(".");
 
     for (const auto& V : ArrayOf(Root, TEXT("zastavky")))
     {

@@ -160,7 +160,7 @@ namespace
         S.I.Add(C);
     }
 
-    void AddTree(FTVASection& S, const FVector& Base, float Height, float Radius, int32 Seed)
+    void AddTree(FTVASection& S, const FVector& Base, float Height, float Radius, int32 Seed, bool bFine)
     {
         const uint8 G = 78 + (Seed * 37) % 40;
         const FColor Leaf((uint8)(G * 0.62f), G, (uint8)(G * 0.45f));
@@ -189,21 +189,47 @@ namespace
             3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1};
         const float CrownH = Height - TrunkH;
         const FVector Center = Base + FVector(0, 0, TrunkH + CrownH * 0.45f);
-        const int32 B = S.V.Num();
-        for (int32 I = 0; I < 12; ++I)
+        // ve městě se stěny dvacetistěnu jednou rozdělí, koruna je pak kulatá a členitá; v lese stačí hrubá
+        TArray<FVector> Dirs;
+        TArray<int32> Idx;
+        for (int32 I = 0; I < 12; ++I) { Dirs.Add(Ico[I].GetSafeNormal()); }
+        if (bFine)
         {
-            const FVector D = Ico[I].GetSafeNormal();
-            const float Wobble = 0.82f + ((Seed * 31 + I * 17) % 37) / 100.f;
+            TMap<int32, int32> Mid;
+            auto Half = [&](int32 A, int32 C)
+            {
+                const int32 Key = FMath::Min(A, C) * 64 + FMath::Max(A, C);
+                if (const int32* Found = Mid.Find(Key)) { return *Found; }
+                const int32 New = Dirs.Add((Dirs[A] + Dirs[C]).GetSafeNormal());
+                Mid.Add(Key, New);
+                return New;
+            };
+            for (int32 I = 0; I < 60; I += 3)
+            {
+                const int32 A = Faces[I], C = Faces[I + 1], E = Faces[I + 2];
+                const int32 AC = Half(A, C), CE = Half(C, E), EA = Half(E, A);
+                Idx.Append({A, AC, EA, C, CE, AC, E, EA, CE, AC, CE, EA});
+            }
+        }
+        else
+        {
+            Idx.Append(Faces, 60);
+        }
+        const int32 B = S.V.Num();
+        for (int32 I = 0; I < Dirs.Num(); ++I)
+        {
+            const FVector D = Dirs[I];
+            const float Wobble = 0.78f + ((Seed * 31 + I * 17) % 43) / 100.f;
             S.V.Add(Center + FVector(D.X * Radius * Wobble, D.Y * Radius * Wobble, D.Z * CrownH * 0.58f * Wobble));
             S.N.Add((D + FVector(0, 0, 0.35f)).GetSafeNormal());
-            const float Shade = 0.82f + 0.3f * FMath::Max(0.f, (float)D.Z);
+            const float Shade = 0.72f + 0.32f * FMath::Max(0.f, (float)D.Z) + ((Seed * 13 + I * 29) % 29) / 100.f;
             S.C.Add(FColor((uint8)FMath::Min(255.f, Leaf.R * Shade), (uint8)FMath::Min(255.f, Leaf.G * Shade),
                            (uint8)FMath::Min(255.f, Leaf.B * Shade)));
             S.UV.Add(FVector2D::ZeroVector);
         }
-        for (int32 I = 0; I < 60; I += 3)
+        for (int32 I = 0; I < Idx.Num(); I += 3)
         {
-            Tri(S, B + Faces[I], B + Faces[I + 2], B + Faces[I + 1]);
+            Tri(S, B + Idx[I], B + Idx[I + 2], B + Idx[I + 1]);
         }
     }
 
@@ -401,7 +427,7 @@ TSharedPtr<FTVATileData> ATVACity::ReadTile(const FString& Dir, FIntPoint Key, d
         {
             const float X = R.Get<float>() * 100.f, Y = R.Get<float>() * 100.f, Z = R.Get<float>() * 100.f;
             const float H = R.Get<float>() * 100.f, Rad = R.Get<float>() * 100.f;
-            AddTree(S, FVector(X, Y, Z), H, Rad, (int32)(FMath::Abs(X * 7 + Y * 13)) % 1009);
+            AddTree(S, FVector(X, Y, Z), H, Rad, (int32)(FMath::Abs(X * 7 + Y * 13)) % 1009, NumTrees < 600);
         }
     }
 
