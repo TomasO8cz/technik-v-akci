@@ -1,6 +1,6 @@
 {
  "id": "11-malomerice-obrany",
- "poradi": 11,
+ "poradi": 7,
  "mestska_cast": "Brno-Maloměřice a Obřany",
  "nazev": "Špatně naladěno",
  "tema": "Střídavý proud, cívka, kondenzátor a rezonance",
@@ -82,7 +82,15 @@
     "typ": "klubovna",
     "ulice": "Obřanská",
     "lat": 49.22748,
-    "lon": 16.64971
+    "lon": 16.64971,
+    "mestska_cast": "Brno-Maloměřice a Obřany",
+    "zastavka": {
+     "nazev": "Obřanský most",
+     "metru": 10,
+     "linky": [
+      "4"
+     ]
+    }
    },
    "problem": "Kondenzátor pro 250 V stejnosměrných praskl hned po připojení na síť 230 V.",
    "temata": [
@@ -165,15 +173,45 @@
   {
    "id": "11-m2",
    "nazev": "Basy do basů",
-   "klient": "Klub na Selské",
+   "klient": "Klub na Štefánikově",
    "misto": {
     "popis": "hudební klub",
     "typ": "klub",
-    "ulice": "Selská",
-    "lat": 49.21697,
-    "lon": 16.64361
+    "ulice": "Štefánikova",
+    "lat": 49.20885,
+    "lon": 16.60366,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Pionýrská",
+     "metru": 150,
+     "linky": [
+      "1",
+      "6",
+      "25",
+      "26"
+     ]
+    },
+    "cesta": {
+     "minut": 27,
+     "useky": [
+      {
+       "linka": "4",
+       "typ": "tramvaj",
+       "z": "Obřanský most",
+       "do": "Tomkovo náměstí",
+       "minut": 6
+      },
+      {
+       "linka": "25",
+       "typ": "trolejbus",
+       "z": "Tomkovo náměstí",
+       "do": "Pionýrská",
+       "minut": 9
+      }
+     ]
+    }
    },
-   "problem": "Výškové reproduktory v klubu odcházejí jeden za druhým.",
+   "problem": "Pavel z radioklubu zvučí v klubu na Štefánikově. Výškové reproduktory tam odcházejí jeden za druhým.",
    "temata": [
     "Cívka a kondenzátor"
    ],
@@ -260,7 +298,34 @@
     "typ": "louka",
     "ulice": "Hády",
     "lat": 49.221,
-    "lon": 16.65518
+    "lon": 16.65518,
+    "mestska_cast": "Brno-Maloměřice a Obřany",
+    "zastavka": {
+     "nazev": "Podzimní",
+     "metru": 210,
+     "linky": [
+      "64"
+     ]
+    },
+    "cesta": {
+     "minut": 32,
+     "useky": [
+      {
+       "linka": "25",
+       "typ": "trolejbus",
+       "z": "Pionýrská",
+       "do": "Údolíček",
+       "minut": 12
+      },
+      {
+       "linka": "64",
+       "typ": "autobus",
+       "z": "Údolíček",
+       "do": "Jarní ČD",
+       "minut": 6
+      }
+     ]
+    }
    },
    "problem": "Přijímač slyší pět stanic najednou a žádnou pořádně.",
    "temata": [
@@ -354,7 +419,15 @@
     "typ": "klubovna",
     "ulice": "Obřanská",
     "lat": 49.22748,
-    "lon": 16.64971
+    "lon": 16.64971,
+    "mestska_cast": "Brno-Maloměřice a Obřany",
+    "zastavka": {
+     "nazev": "Obřanský most",
+     "metru": 10,
+     "linky": [
+      "4"
+     ]
+    }
    },
    "problem": "Klub chystá ukázku pro školu: přijímač, reproduktory a bezpečné napájení.",
    "temata": [

@@ -1,6 +1,6 @@
 {
  "id": "15-kralovo-pole",
- "poradi": 15,
+ "poradi": 11,
  "mestska_cast": "Brno-Královo Pole",
  "nazev": "Zkouška u profesora",
  "tema": "Tranzistory a operační zesilovače",
@@ -86,7 +86,16 @@
     "typ": "dílna",
     "ulice": "Kolejní",
     "lat": 49.23126,
-    "lon": 16.56971
+    "lon": 16.56971,
+    "mestska_cast": "Brno-Královo Pole",
+    "zastavka": {
+     "nazev": "Kolejní",
+     "metru": 230,
+     "linky": [
+      "65",
+      "72"
+     ]
+    }
    },
    "problem": "Relé zámku dveří řídí mikrokontrolér. Už třetímu shořel výstup.",
    "temata": [
@@ -176,7 +185,42 @@
     "typ": "studio",
     "ulice": "Božetěchova",
     "lat": 49.22929,
-    "lon": 16.5941
+    "lon": 16.5941,
+    "mestska_cast": "Brno-Královo Pole",
+    "zastavka": {
+     "nazev": "Semilasso",
+     "metru": 120,
+     "linky": [
+      "1",
+      "6",
+      "30",
+      "41",
+      "42",
+      "44",
+      "70",
+      "72",
+      "84"
+     ]
+    },
+    "cesta": {
+     "minut": 22,
+     "useky": [
+      {
+       "linka": "65",
+       "typ": "autobus",
+       "z": "Kolejní",
+       "do": "Vozovna Medlánky",
+       "minut": 5
+      },
+      {
+       "linka": "41",
+       "typ": "autobus",
+       "z": "Vozovna Medlánky",
+       "do": "Semilasso",
+       "minut": 3
+      }
+     ]
+    }
    },
    "problem": "Po výměně koncových tranzistorů zesilovač potichu chrčí a nahlas se přehřívá.",
    "temata": [
@@ -270,7 +314,28 @@
     "typ": "laboratoř",
     "ulice": "Technická",
     "lat": 49.22573,
-    "lon": 16.57497
+    "lon": 16.57497,
+    "mestska_cast": "Brno-Královo Pole",
+    "zastavka": {
+     "nazev": "Podnikatelská",
+     "metru": 220,
+     "linky": [
+      "65",
+      "72"
+     ]
+    },
+    "cesta": {
+     "minut": 19,
+     "useky": [
+      {
+       "linka": "72",
+       "typ": "autobus",
+       "z": "Semilasso",
+       "do": "Podnikatelská",
+       "minut": 9
+      }
+     ]
+    }
    },
    "problem": "Teploměr ukazuje správně jen do 35 stupňů, potom se číslo zastaví.",
    "temata": [
@@ -372,7 +437,16 @@
     "typ": "laboratoř",
     "ulice": "Technická",
     "lat": 49.22573,
-    "lon": 16.57497
+    "lon": 16.57497,
+    "mestska_cast": "Brno-Královo Pole",
+    "zastavka": {
+     "nazev": "Podnikatelská",
+     "metru": 220,
+     "linky": [
+      "65",
+      "72"
+     ]
+    }
    },
    "problem": "Úkol: hlídač teploty, který sám spustí větrák. Od snímače až po motor.",
    "temata": [

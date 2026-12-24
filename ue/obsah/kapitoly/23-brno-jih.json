@@ -81,7 +81,20 @@
     "typ": "průmysl",
     "ulice": "Svatopetrská",
     "lat": 49.1793,
-    "lon": 16.62172
+    "lon": 16.62172,
+    "mestska_cast": "Brno-jih",
+    "zastavka": {
+     "nazev": "Konopná",
+     "metru": 10,
+     "linky": [
+      "12",
+      "40",
+      "48",
+      "64",
+      "67",
+      "74"
+     ]
+    }
    },
    "problem": "Transformátor hlasitě hučí, v areálu praskají žárovky a odcházejí napájecí zdroje.",
    "temata": [
@@ -179,7 +192,20 @@
     "typ": "průmysl",
     "ulice": "Svatopetrská",
     "lat": 49.1793,
-    "lon": 16.62172
+    "lon": 16.62172,
+    "mestska_cast": "Brno-jih",
+    "zastavka": {
+     "nazev": "Konopná",
+     "metru": 10,
+     "linky": [
+      "12",
+      "40",
+      "48",
+      "64",
+      "67",
+      "74"
+     ]
+    }
    },
    "problem": "Teploměr oleje ukazuje 94 °C, zvoní výstražná signalizace a v trafostanici je horko jako v sauně.",
    "temata": [
@@ -273,7 +299,20 @@
     "typ": "průmysl",
     "ulice": "Svatopetrská",
     "lat": 49.1793,
-    "lon": 16.62172
+    "lon": 16.62172,
+    "mestska_cast": "Brno-jih",
+    "zastavka": {
+     "nazev": "Konopná",
+     "metru": 10,
+     "linky": [
+      "12",
+      "40",
+      "48",
+      "64",
+      "67",
+      "74"
+     ]
+    }
    },
    "problem": "Transformátor se musí bezpečně odstavit od sítě 22 kV.",
    "temata": [
@@ -371,7 +410,20 @@
     "typ": "průmysl",
     "ulice": "Svatopetrská",
     "lat": 49.1793,
-    "lon": 16.62172
+    "lon": 16.62172,
+    "mestska_cast": "Brno-jih",
+    "zastavka": {
+     "nazev": "Konopná",
+     "metru": 10,
+     "linky": [
+      "12",
+      "40",
+      "48",
+      "64",
+      "67",
+      "74"
+     ]
+    }
    },
    "problem": "Po čtyřech dnech se transformátor vrací do provozu. A Radka má klíče od opuštěné dílny.",
    "temata": [

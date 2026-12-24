@@ -86,7 +86,15 @@
     "typ": "nemocnice",
     "ulice": "Jihlavská",
     "lat": 49.17333,
-    "lon": 16.58157
+    "lon": 16.58157,
+    "mestska_cast": "Brno-Bohunice",
+    "zastavka": {
+     "nazev": "Uzbecká",
+     "metru": 40,
+     "linky": [
+      "69"
+     ]
+    }
    },
    "problem": "Záložní zdroj hlásí po výměně baterií podivnou závadu.",
    "temata": [
@@ -176,7 +184,15 @@
     "typ": "nemocnice",
     "ulice": "Kamenice",
     "lat": 49.17776,
-    "lon": 16.57119
+    "lon": 16.57119,
+    "mestska_cast": "Brno-Bohunice",
+    "zastavka": {
+     "nazev": "Kamenice",
+     "metru": 110,
+     "linky": [
+      "69"
+     ]
+    }
    },
    "problem": "Dieselagregát při zkoušce jen cvakne a nenastartuje.",
    "temata": [
@@ -270,7 +286,15 @@
     "typ": "nemocnice",
     "ulice": "Jihlavská",
     "lat": 49.17333,
-    "lon": 16.58157
+    "lon": 16.58157,
+    "mestska_cast": "Brno-Bohunice",
+    "zastavka": {
+     "nazev": "Uzbecká",
+     "metru": 40,
+     "linky": [
+      "69"
+     ]
+    }
    },
    "problem": "Na panelu operačního sálu svítí výstraha izolace. Přístroje běží dál.",
    "temata": [
@@ -360,7 +384,15 @@
     "typ": "nemocnice",
     "ulice": "Kamenice",
     "lat": 49.17776,
-    "lon": 16.57119
+    "lon": 16.57119,
+    "mestska_cast": "Brno-Bohunice",
+    "zastavka": {
+     "nazev": "Kamenice",
+     "metru": 110,
+     "linky": [
+      "69"
+     ]
+    }
    },
    "problem": "Čtyři hodiny ráno, neoperuje se. Je čas na zkoušku, která ukáže pravdu.",
    "temata": [

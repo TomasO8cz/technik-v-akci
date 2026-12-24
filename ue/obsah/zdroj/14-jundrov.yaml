@@ -1,4 +1,3 @@
-poradi: 14
 mestska_cast: Brno-Jundrov
 nazev: Nabíječka za padesát korun
 tema: Diody, usměrňovače a napájecí zdroje
@@ -54,8 +53,8 @@ mise:
   dokonceno: "Model svítí jako opravdové letadlo a balíček diod vydrží do Vánoc."
 - nazev: Brum v reproduktorech
   klient: Zkušebna kapely
-  misto: ["zkušebna kapely", "zkušebna", "Optátova", 49.21138, 16.55014]
-  problem: "Zesilovač od včerejška hlasitě bručí, i když nikdo nehraje."
+  misto: ["zkušebna kapely", "zkušebna", "Cejl", 49.19626, 16.61605]
+  problem: "Kapela Vaškova bratra zkouší až na Cejlu. Zesilovač od včerejška hlasitě bručí, i když nikdo nehraje."
   temata: ["Usměrnění a vyhlazení"]
   rozhovor:
   - vasek: "To je brácha a jeho kapela. Zesilovač bručí, jako by v něm seděl medvěd."

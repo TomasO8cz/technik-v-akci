@@ -1,4 +1,3 @@
-poradi: 11
 mestska_cast: Brno-Maloměřice a Obřany
 nazev: Špatně naladěno
 tema: Střídavý proud, cívka, kondenzátor a rezonance
@@ -52,9 +51,9 @@ mise:
   odmena: 3000
   dokonceno: "Nový kondenzátor drží a radioklub ví, proč ten starý bouchl."
 - nazev: Basy do basů
-  klient: Klub na Selské
-  misto: ["hudební klub", "klub", "Selská", 49.21697, 16.64361]
-  problem: "Výškové reproduktory v klubu odcházejí jeden za druhým."
+  klient: Klub na Štefánikově
+  misto: ["hudební klub", "klub", "Štefánikova", 49.20885, 16.60366]
+  problem: "Pavel z radioklubu zvučí v klubu na Štefánikově. Výškové reproduktory tam odcházejí jeden za druhým."
   temata: ["Cívka a kondenzátor"]
   rozhovor:
   - pavel: "Výškáče mi shoří každý druhý koncert. Nejsou slabé, výkon mají správný."

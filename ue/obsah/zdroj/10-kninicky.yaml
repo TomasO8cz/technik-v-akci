@@ -1,4 +1,3 @@
-poradi: 10
 mestska_cast: Brno-Kníničky
 nazev: Elektřina z přehrady
 tema: Magnetické pole a elektromagnetická indukce
@@ -54,8 +53,8 @@ mise:
   dokonceno: "Česle jsou čisté a kolo od kočárku už má nového majitele."
 - nazev: Napětí z pohybu
   klient: Školní exkurze
-  misto: ["ukázková místnost elektrárny", "výstava", "Přehradní", 49.23366, 16.52231]
-  problem: "Demonstrační stroj ukazuje žákům napětí, ale jen občas."
+  misto: ["interaktivní herna v technickém muzeu", "muzeum", "Purkyňova", 49.2278, 16.5815]
+  problem: "Exkurze z elektrárny končí v technickém muzeu v Králově Poli. Model generátoru tam ukazuje žákům napětí, ale jen občas."
   temata: ["Elektromagnetická indukce"]
   rozhovor:
   - jirka: "Tady mají studenti točit klikou a rozsvítit žárovku. Když přestanou točit, zhasne."

@@ -98,7 +98,20 @@
     "typ": "divadlo",
     "ulice": "Dvořákova",
     "lat": 49.19631,
-    "lon": 16.61254
+    "lon": 16.61254,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Malinovského náměstí",
+     "metru": 50,
+     "linky": [
+      "1",
+      "2",
+      "4",
+      "7",
+      "10",
+      "67"
+     ]
+    }
    },
    "problem": "Nové reflektory svítí slabě a červený kostým v nich vypadá hnědě.",
    "temata": [
@@ -188,7 +201,15 @@
     "typ": "divadlo",
     "ulice": "Rooseveltova",
     "lat": 49.19787,
-    "lon": 16.61062
+    "lon": 16.61062,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Janáčkovo divadlo",
+     "metru": 30,
+     "linky": [
+      "67"
+     ]
+    }
    },
    "problem": "Řídicí skříň SidiVolt stmívá sál. A s ním i to, co se stmívat nikdy nesmí.",
    "temata": [
@@ -278,7 +299,20 @@
     "typ": "divadlo",
     "ulice": "Za Divadlem",
     "lat": 49.1968,
-    "lon": 16.61358
+    "lon": 16.61358,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Malinovského náměstí",
+     "metru": 110,
+     "linky": [
+      "1",
+      "2",
+      "4",
+      "7",
+      "10",
+      "67"
+     ]
+    }
    },
    "problem": "Dana s profesorem nepustí k večernímu provozu nikoho, kdo neprokáže, že ví, co dělá.",
    "temata": [
@@ -372,7 +406,20 @@
     "typ": "divadlo",
     "ulice": "Divadelní",
     "lat": 49.19466,
-    "lon": 16.61419
+    "lon": 16.61419,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Malinovského náměstí",
+     "metru": 80,
+     "linky": [
+      "1",
+      "2",
+      "4",
+      "7",
+      "10",
+      "67"
+     ]
+    }
    },
    "problem": "Opona jde nahoru. A někdo v zákulisí zapojuje žlutou krabici zpátky.",
    "temata": [

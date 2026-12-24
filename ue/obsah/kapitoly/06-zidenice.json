@@ -1,6 +1,6 @@
 {
  "id": "06-zidenice",
- "poradi": 6,
+ "poradi": 1,
  "mestska_cast": "Brno-Židenice",
  "nazev": "Topidlo, které vyhazuje jističe",
  "tema": "Ohmův zákon, odpor a výkon",
@@ -57,7 +57,19 @@
  "uvod": [
   {
    "kdo": "marta",
-   "text": "Židenice. Konečně elektřina! Turistický oddíl nemůže zatopit, protože mu padá jistič."
+   "text": "Vítej ve firmě! Opravujeme elektřinu a sítě po celém Brně. Devětadvacet městských částí, <b>devětadvacet kapitol</b>. Začínáme v Židenicích."
+  },
+  {
+   "kdo": "marta",
+   "text": "Jezdit s tebou bude Viktor Zámek. Je u nás na zkoušku. Jak se k nám dostal, to je příběh na jindy."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Slíbil jsem, že budu hodný. Co máme na práci?"
+  },
+  {
+   "kdo": "marta",
+   "text": "Turistický oddíl nemůže zatopit, protože mu padá jistič."
   },
   {
    "kdo": "viktor",
@@ -73,7 +85,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Přesně. <b>Ohmův zákon</b> budete potřebovat do konce kariéry, tak ať vám sedí."
+   "text": "Přesně. <b>Ohmův zákon</b> budete potřebovat do konce kariéry. A dokud nemáte školení, jen <b>počítáte a měříte bez napětí</b>. Do rozvaděče sahá elektrotechnik."
   }
  ],
  "mise": [
@@ -86,7 +98,16 @@
     "typ": "klubovna",
     "ulice": "Táborská",
     "lat": 49.19375,
-    "lon": 16.63982
+    "lon": 16.63982,
+    "mestska_cast": "Brno-Židenice",
+    "zastavka": {
+     "nazev": "Buzkova",
+     "metru": 130,
+     "linky": [
+      "9",
+      "64"
+     ]
+    }
    },
    "problem": "Když se k topidlu a vařiči zapne i varná konvice, vypadne jistič 16 A.",
    "temata": [
@@ -115,7 +136,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Odporový drát. Proud určuje napětí a odpor: <b>I = U / R</b>. Topidlo má odpor 230 V / 10 A = 23 Ω."
+     "text": "Odporový drát. <b>Napětí</b> proud pohání, <b>odpor</b> ho brzdí: <b>I = U / R</b>. Topidlo má odpor 230 V / 10 A = 23 Ω."
     },
     {
      "kdo": "viktor",
@@ -179,7 +200,28 @@
     "typ": "dílna",
     "ulice": "Zábrdovická",
     "lat": 49.20246,
-    "lon": 16.62934
+    "lon": 16.62934,
+    "mestska_cast": "Brno-Židenice",
+    "zastavka": {
+     "nazev": "Vojenská nemocnice",
+     "metru": 40,
+     "linky": [
+      "2",
+      "3"
+     ]
+    },
+    "cesta": {
+     "minut": 17,
+     "useky": [
+      {
+       "linka": "64",
+       "typ": "autobus",
+       "z": "Buzkova",
+       "do": "Tomáškova",
+       "minut": 5
+      }
+     ]
+    }
    },
    "problem": "Prodlužovací kabel k pile pálí do ruky a pila nemá sílu.",
    "temata": [
@@ -212,11 +254,11 @@
     },
     {
      "kdo": "truhlar",
-     "text": "Vždyť je na něm natištěno jedna celá pět! A takový hezký žlutý blesk."
+     "text": "Vždyť je na něm natištěno jedna celá pět! A takový hezký žlutý blesk v kolečku."
     },
     {
      "kdo": "viktor",
-     "text": "SidiVolt! Ušetřili půlku mědi na každém metru."
+     "text": "Pod bleskem je napsáno <b>SidiVolt</b>. Neznám. Ale na každém metru ušetřili půlku mědi."
     },
     {
      "kdo": "ty",
@@ -266,7 +308,7 @@
     }
    ],
    "odmena": 3000,
-   "dokonceno": "Pila řeže jako nová. Kabel SidiVolt putuje do krabice s důkazy."
+   "dokonceno": "Pila řeže jako nová. Kabel SidiVolt si bereme s sebou, je to první kousek do krabice s důkazy."
   },
   {
    "id": "06-m3",
@@ -277,7 +319,39 @@
     "typ": "byt",
     "ulice": "Viniční",
     "lat": 49.19901,
-    "lon": 16.64942
+    "lon": 16.64942,
+    "mestska_cast": "Brno-Židenice",
+    "zastavka": {
+     "nazev": "Gajdošova",
+     "metru": 340,
+     "linky": [
+      "44",
+      "55",
+      "58",
+      "75",
+      "78",
+      "84"
+     ]
+    },
+    "cesta": {
+     "minut": 19,
+     "useky": [
+      {
+       "linka": "2",
+       "typ": "tramvaj",
+       "z": "Vojenská nemocnice",
+       "do": "Stará osada",
+       "minut": 3
+      },
+      {
+       "linka": "55",
+       "typ": "autobus",
+       "z": "Stará osada",
+       "do": "Gajdošova",
+       "minut": 2
+      }
+     ]
+    }
    },
    "problem": "Paní Rozálie dostala vyúčtování a neví, co v bytě tolik žere.",
    "temata": [
@@ -370,7 +444,16 @@
     "typ": "klubovna",
     "ulice": "Táborská",
     "lat": 49.19375,
-    "lon": 16.63982
+    "lon": 16.63982,
+    "mestska_cast": "Brno-Židenice",
+    "zastavka": {
+     "nazev": "Buzkova",
+     "metru": 130,
+     "linky": [
+      "9",
+      "64"
+     ]
+    }
    },
    "problem": "Oddíl dostal grant a chce klubovnu s topením, kuchyňkou a dílnou.",
    "temata": [
@@ -419,7 +502,7 @@
    "poznamky": [
     "Nejdřív <b>výkony a proudy</b>, potom rozdělení do obvodů.",
     "Velký odběr má mít <b>vlastní obvod</b>.",
-    "Stopa: kabel <b>SidiVolt</b> s polovičním průřezem proti popisu."
+    "První stopa: kabel <b>SidiVolt</b> má jen poloviční průřez proti popisu."
    ],
    "kroky": [
     {
@@ -464,7 +547,7 @@
   },
   {
    "kdo": "viktor",
-   "text": "A víme, že SidiVolt lže i na průřezu kabelu. To už není nedbalost, to je podvod."
+   "text": "A ten kabel s bleskem lže o vlastním průřezu. To už není nedbalost, to je podvod."
   },
   {
    "kdo": "ty",
@@ -472,7 +555,7 @@
   },
   {
    "kdo": "marta",
-   "text": "V Líšni se chystá tramvajový depozitář. Světla v historické tramvaji svítí všechna, nebo žádné."
+   "text": "Počítat umíte. Než vás ale pustím k živému zařízení, čeká vás <b>školení bezpečnosti</b>. Jedete do Bosonoh."
   }
  ],
  "otazky": [

@@ -1,4 +1,3 @@
-poradi: 2
 mestska_cast: Brno-Černovice
 nazev: Kabely na Terase
 tema: Kabeláž a síťové prvky
@@ -18,9 +17,8 @@ postavy:
   mistr: ["Mistr Kolář", "mistr výroby", "#facc15"]
   knihovna: ["Paní Jelínková", "knihovnice", "#f472b6"]
 uvod:
-- marta: "Dobré ráno! Naše firma ode dneška opravuje sítě a elektriku v celém Brně. Devětadvacet městských částí, devětadvacet kapitol."
-- viktor: "A já jezdím s vámi. Na zkoušku. Slíbil jsem, že už žádné sběrnice."
-- marta: "Dnes jedete do Černovic, na průmyslovou Terasu. V novém skladu zhasínají kamery, ve výrobě padá linka mezi halami a knihovna je úplně bez sítě."
+- marta: "Černovická terasa. V novém skladu zhasínají kamery, ve výrobě padá linka mezi halami a knihovna je úplně bez sítě."
+- viktor: "A na krabici od kabelu je žlutý blesk. SidiVolt prodává i sítě!"
 - ty: "Topologii už známe. Teď půjde o to, čím a přes co jsou ty hvězdy propojené."
 - marta: "Přesně. <b>Pasivní prvky</b> jsou kabely, konektory a zásuvky. <b>Aktivní prvky</b> potřebují napájení a se signálem pracují: switch, router, přístupový bod."
 - marta: "Viktore, dávej pozor. A ty dávej pozor na Viktora."
@@ -41,7 +39,7 @@ mise:
   - ty: "Takzvané <b>CCA</b>, hliník potažený mědí. Má asi o polovinu vyšší odpor než měď, víc hřeje a na konci zbude menší napětí. Norma pro síťové kabely chce <b>plnou měď</b>."
   - sklad: "Takže vzdálená kamera prostě nedostane dost?"
   - ty: "Přesně. I poctivý kabel něco ztratí: zdroj PoE podle 802.3af dodá <b>15,4 W</b>, zařízení má jistých jen <b>12,95 W</b>. S hliníkem je ztráta ještě větší."
-  - viktor: "Na krabici je nálepka: žlutý blesk v kroužku a nápis SidiVolt. Poloviční cena, plný výkon."
+  - viktor: "A na krabici známá nálepka: žlutý blesk v kolečku. SidiVolt. Poloviční cena, plný výkon. A telefonní číslo!"
   - ty: "Tu krabici si necháme. A kabely natáhneme znovu, z mědi a s konektory podle <b>T568B</b> na obou koncích."
   poznamky:
   - "<b>Kroucená dvojlinka</b>: 4 páry, zkroucení omezuje rušení a <b>přeslech</b>."
@@ -55,8 +53,8 @@ mise:
   - ["Nakrimpovat konektory podle T568B", "Bílooranžová, oranžová, bílozelená…"]
   - ["Spočítat ztrátu v kabelu", "Kolik wattů zbude na kameru?"]
   - ["Připojit kamery přes PoE", "Obraz drží. I u té nejvzdálenější."]
-  odmena: 2000
-  dokonceno: "Kamery drží obraz. Krabice s nálepkou žlutého blesku putuje k nám do dodávky."
+  odmena: 3500
+  dokonceno: "Kamery drží obraz. Krabice se žlutým bleskem a telefonním číslem putuje k důkazům."
 - nazev: Světlo mezi halami
   klient: Strojírna Kolář
   misto: ["dvě výrobní haly", "výrobní hala", "Těžební", 49.18436, 16.65719]
@@ -88,7 +86,7 @@ mise:
   - ["Položit kabel s dostatečným poloměrem ohybu", "Žádné ostré rohy, sklo by prasklo."]
   - ["Vyčistit konektory a osadit SFP", "Prach pryč, krytky dolů až těsně před zapojením."]
   - ["Změřit útlum trasy", "Sečteme vlákno, svary a konektory."]
-  odmena: 3000
+  odmena: 4000
   dokonceno: "Svářečky jedou naplno a síť mezi halami ani nemrkne."
 - nazev: Smyčka v knihovně
   klient: Místní knihovna
@@ -120,7 +118,7 @@ mise:
   - ["Zkontrolovat tabulku MAC adres", "Kdo je na kterém portu?"]
   - ["Zapnout ochranu STP", "Příště se síť ubrání sama."]
   - ["Oddělit čtenáře a účetní pomocí VLAN", "Každý ve své síti."]
-  odmena: 2500
+  odmena: 3500
   dokonceno: "Kontrolky blikají v klidu a paní Jelínková si na kabely lepí štítky."
 - nazev: Přejímka na Terase
   klient: Sklad Hrubá Logistika
@@ -134,12 +132,12 @@ mise:
   - ty: "Mezi budovami je <b>optika</b>. Vzdálenost a rušení jí nevadí a budovy nejsou vodivě spojené."
   - sklad: "A do internetu?"
   - ty: "Přes <b>router</b>. Jen on spojuje vaši síť s cizí."
-  - viktor: "Mimochodem, volal jsem na číslo z té krabice s bleskem. Ozval se nějaký <b>pan Šidlo</b>. Prý má dodávky po celém Brně."
-  - ty: "To si zapíšeme. Teď předání: poslední měření a jedeme."
+  - viktor: "Mimochodem, volal jsem na číslo z té krabice s bleskem. Ozval se nějaký <b>pan Šidlo</b>, majitel. Prý má dodávky po celém Brně."
+  - ty: "Konečně máme jméno! To si zapíšeme. Teď předání: poslední měření a jedeme."
   poznamky:
   - "Trasa: zásuvka, pevný kabel (do 90 m), patch panel, propojka, switch, optika, router."
   - "Měď do 100 m, delší trasy a trasy mezi budovami vedeme <b>optikou</b>."
-  - "Stopa: krabice s nálepkou <b>žlutého blesku</b>, prodejce <b>SidiVolt</b>, pan Šidlo."
+  - "Stopa: <b>SidiVolt</b> prodává i síťové kabely. Majitel se jmenuje <b>pan Šidlo</b>."
   kroky:
   - ["Proměřit měděné trasy", "Všechny čtyři páry v pořádku?", "Kroucená dvojlinka"]
   - ["Proměřit optiku mezi halami", "Útlum v mezích?", "Optická vlákna"]
@@ -147,8 +145,8 @@ mise:
   - ["Zkontrolovat napájení kamer", "Kolik wattů zbývá v rozpočtu PoE?", "Kroucená dvojlinka"]
   - ["Zkontrolovat označení tras", "Každý kabel má štítek na obou koncích.", "Optická vlákna"]
   - ["Předat síť zákaznici", "Podpis a kafe.", "Aktivní prvky"]
-  odmena: 5000
-  dokonceno: "Síť je předaná a kapitola splněná. A my máme první stopu."
+  odmena: 7000
+  dokonceno: "Síť je předaná a kapitola splněná. A my konečně známe jméno: pan Šidlo."
 otazky:
   "Kroucená dvojlinka":
   - o: "Proč jsou vodiče v páru síťového kabelu zkroucené?"
@@ -293,7 +291,7 @@ otazky:
     v: "Zhasnutá kontrolka znamená, že chybí spojení na fyzické vrstvě. Nejdřív se ověřuje kabel a napájení, teprve potom nastavení."
 zaver:
 - marta: "Slyšela jsem, že paní Hrubá podepsala bez jediné připomínky. Dobrá práce."
-- viktor: "A ta krabice s bleskem? Na webu mají všechno: kabely, jističe, nabíječky. Všechno za půlku."
+- viktor: "Prohlédl jsem si ten jejich e-shop. Kabely, jističe, chrániče, nabíječky. Všechno za půlku. Kdo co koupil, tam ale nepíšou."
 - marta: "Levné může být i poctivé. Ale hliník vydávaný za měď poctivý není. Mějte oči otevřené."
 - ty: "Kam teď?"
 - marta: "Do Medlánek. V technologickém parku se dva počítače hádají o jednu IP adresu."

@@ -1,4 +1,3 @@
-poradi: 5
 mestska_cast: Brno-Bosonohy
 nazev: Bezpečnost na prvním místě
 tema: Bezpečnost práce a první pomoc
@@ -20,8 +19,8 @@ postavy:
   klara: ["Klára", "studentka průmyslovky", "#14b8a6"]
 uvod:
 - marta: "Dneska žádné opravy. Jedeme do školních dílen v Bosonohách, kde vás proškolí."
-- viktor: "Školení? Vždyť jsem dospělý."
-- marta: "Elektřina se na věk neptá. Bez <b>zaškolení</b> vás k živému zařízení nepustím ani na metr."
+- viktor: "Školení? Vždyť už umím spočítat proud."
+- marta: "To elektřinu nezajímá. Bez <b>zaškolení</b> vás k živému zařízení nepustím ani na metr."
 - ty: "A Viktor bude figurína."
 - marta: "Od téhle kapitoly platí jedno: co jsme <b>nevypnuli a neověřili</b>, to je pod napětím."
 mise:
@@ -61,7 +60,7 @@ mise:
   problem: "Klára našla v dílně prodlužku s poškozenou izolací a ptá se, co by se stalo, kdyby na ni sáhla."
   temata: ["Účinky proudu"]
   rozhovor:
-  - klara: "Tahle prodlužka má prasklou izolaci. A nálepku se žlutým bleskem. Co by se stalo, kdybych na ni sáhla?"
+  - klara: "Tahle prodlužka má prasklou izolaci. A nálepku se žlutým bleskem, zase SidiVolt. Co by se stalo, kdybych na ni sáhla?"
   - ty: "Tělem by protekl <b>proud</b>. Záleží na jeho velikosti, na době, na cestě tělem a na druhu proudu."
   - viktor: "Prý zabíjí proud, ne napětí."
   - ty: "Proud určí napětí a odpor těla. Podle Ohmova zákona <b>I = U / R</b>: při 230 V a odporu těla 1 000 Ω je to 230 V / 1 000 Ω = 0,23 A."
@@ -88,8 +87,8 @@ mise:
   dokonceno: "Prodlužka od SidiVoltu má v katalogu tři hvězdičky. My jí dáváme nulu."
 - nazev: Minuty, které rozhodují
   klient: Kurz první pomoci
-  misto: ["tělocvična s figurínami", "tělocvična", "Bosonožské náměstí", 49.17544, 16.53066]
-  problem: "Nácvik: kolega leží u rozvaděče, svírá vodič a nereaguje."
+  misto: ["výcviková učebna v univerzitním kampusu", "škola", "Kamenice", 49.17776, 16.57119]
+  problem: "První pomoc se učí v kampusu v Bohunicích. Nácvik: kolega leží u rozvaděče, svírá vodič a nereaguje."
   temata: ["První pomoc a hašení"]
   rozhovor:
   - lektorka: "Kolega leží u rozvaděče a drží vodič. Co teď? Čas běží."
@@ -284,7 +283,7 @@ zaver:
 - marta: "Zápisy o zaškolení mám. Teď už vás podle pokynů elektrotechnika pustím i k silovým rozvodům."
 - viktor: "Ta prodlužka mi pořád leží v hlavě. SidiVolt neprodává jen šmejdy, ale i nebezpečné věci."
 - ty: "Tím spíš je potřeba zjistit, kdo je dodává."
-- marta: "Začnete pořádně od základů. V Židenicích topí topidlo tak, že vyhazuje jističe."
+- marta: "Zjistíme. A mezitím jedete do Líšně. V depozitáři staré městské dopravy svítí v historické tramvaji buď všechna světla, nebo žádné."
 zdroje:
 - ["ERC Guidelines 2025: Souhrn doporučení, český překlad (Anesteziologie a intenzivní medicína 1/2026)", "https://aimjournal.cz/artkey/aim-202688-0001_Doporucene-postupy-pro-resuscitaci-ERC-2025-Souhrn-doporuceni.php"]
 - ["Nařízení vlády č. 194/2022 Sb., odborná způsobilost v elektrotechnice", "https://www.zakonyprolidi.cz/cs/2022-194"]

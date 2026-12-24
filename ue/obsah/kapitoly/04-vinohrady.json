@@ -1,6 +1,6 @@
 {
  "id": "04-vinohrady",
- "poradi": 4,
+ "poradi": 17,
  "mestska_cast": "Brno-Vinohrady",
  "nazev": "Zloděj hesel na sídlišti",
  "tema": "Wi-Fi a bezpečnost sítí",
@@ -84,7 +84,16 @@
     "typ": "byt",
     "ulice": "Bzenecká",
     "lat": 49.20698,
-    "lon": 16.66351
+    "lon": 16.66351,
+    "mestska_cast": "Brno-Vinohrady",
+    "zastavka": {
+     "nazev": "Mikulovská",
+     "metru": 160,
+     "linky": [
+      "72",
+      "78"
+     ]
+    }
    },
    "problem": "Večer se internet přes Wi-Fi skoro zastaví, po kabelu jde v pořádku.",
    "temata": [
@@ -166,7 +175,7 @@
      "tema": "Rádio a kanály"
     }
    ],
-   "odmena": 2800,
+   "odmena": 4000,
    "dokonceno": "Pan Dvořák kouká večer na film a nic se neseká."
   },
   {
@@ -178,7 +187,17 @@
     "typ": "byt",
     "ulice": "Velkopavlovická",
     "lat": 49.20489,
-    "lon": 16.66157
+    "lon": 16.66157,
+    "mestska_cast": "Brno-Vinohrady",
+    "zastavka": {
+     "nazev": "Bzenecká",
+     "metru": 130,
+     "linky": [
+      "25",
+      "27",
+      "78"
+     ]
+    }
    },
    "problem": "Na domácí síti visí tři neznámá zařízení a router nikdo nikdy neaktualizoval.",
    "temata": [
@@ -256,7 +275,7 @@
      "tema": "Šifrování a hesla"
     }
    ],
-   "odmena": 2800,
+   "odmena": 4000,
    "dokonceno": "Cizí televize je pryč a heslo má pětadvacet znaků."
   },
   {
@@ -264,13 +283,41 @@
    "nazev": "Dvě stejné kavárny",
    "klient": "Kavárna U Hroznu",
    "misto": {
-    "popis": "kavárna na náměstí",
+    "popis": "kavárna na náměstí Svobody",
     "typ": "kavárna",
-    "ulice": "Pálavské náměstí",
-    "lat": 49.20604,
-    "lon": 16.65711
+    "ulice": "náměstí Svobody",
+    "lat": 49.19481,
+    "lon": 16.60845,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Náměstí Svobody",
+     "metru": 130,
+     "linky": [
+      "4",
+      "9"
+     ]
+    },
+    "cesta": {
+     "minut": 33,
+     "useky": [
+      {
+       "linka": "78",
+       "typ": "autobus",
+       "z": "Bzenecká",
+       "do": "Dělnický dům",
+       "minut": 7
+      },
+      {
+       "linka": "9",
+       "typ": "tramvaj",
+       "z": "Dělnický dům",
+       "do": "Zelný trh",
+       "minut": 12
+      }
+     ]
+    }
    },
-   "problem": "V kavárně vysílají dvě sítě se stejným názvem a jedna z nich chce heslo k e-mailu.",
+   "problem": "Obě ukradená hesla zmizela ve stejné kavárně v centru. Vysílají tam dvě sítě se stejným názvem a jedna z nich chce heslo k e-mailu.",
    "temata": [
     "Útoky a obrana"
    ],
@@ -350,7 +397,7 @@
      "tema": "Útoky a obrana"
     }
    ],
-   "odmena": 3500,
+   "odmena": 4500,
    "dokonceno": "Falešný router je v pytlíku na důkazy. Tonda má pravou síť s heslem."
   },
   {
@@ -362,7 +409,36 @@
     "typ": "knihovna",
     "ulice": "Velkopavlovická",
     "lat": 49.20489,
-    "lon": 16.66157
+    "lon": 16.66157,
+    "mestska_cast": "Brno-Vinohrady",
+    "zastavka": {
+     "nazev": "Bzenecká",
+     "metru": 130,
+     "linky": [
+      "25",
+      "27",
+      "78"
+     ]
+    },
+    "cesta": {
+     "minut": 33,
+     "useky": [
+      {
+       "linka": "9",
+       "typ": "tramvaj",
+       "z": "Náměstí Svobody",
+       "do": "Dělnický dům",
+       "minut": 13
+      },
+      {
+       "linka": "78",
+       "typ": "autobus",
+       "z": "Dělnický dům",
+       "do": "Bzenecká",
+       "minut": 8
+      }
+     ]
+    }
    },
    "problem": "Nová knihovna chce Wi-Fi pro čtenáře, pro personál i pro čtečky knih.",
    "temata": [
@@ -445,7 +521,7 @@
      "tema": "Útoky a obrana"
     }
    ],
-   "odmena": 6000,
+   "odmena": 8000,
    "dokonceno": "Knihovna má tři sítě a žádnou díru. Viktor to zkoušel dvě hodiny."
   }
  ],
@@ -464,7 +540,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Zítra Bosonohy. Nejdřív bezpečnost práce, teprve potom vás pustím k elektřině."
+   "text": "A ten router si pamatoval cestu k e-shopu SidiVoltu. Policie má seznam objednávek a hned první řádek zní: <b>šedesát chráničů, Starý Lískovec</b>. Jeďte!"
   }
  ],
  "otazky": [

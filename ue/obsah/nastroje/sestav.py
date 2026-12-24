@@ -4,7 +4,9 @@
     python3 ue/obsah/nastroje/sestav.py           # sestaví a zkontroluje
     python3 ue/obsah/nastroje/sestav.py --kontrola # jen zkontroluje, nic nezapisuje (vrátí 1, když JSON neodpovídá zdroji)
 
-Potřebuje PyYAML. Kapitola 1 (Slatina) se převádí z webové hry skriptem prevod_slatina.mjs.
+Potřebuje PyYAML. Pořadí kapitol určuje poradi.yaml, číslo v id s ním nesouvisí.
+Kapitola 01-slatina se převádí z webové hry skriptem prevod_slatina.mjs, tady se jí jen doplní pořadí a doprava.
+Městskou část, zastávku a spojení k misím počítá doprava.py do souboru doprava.json.
 Kontroluje se: úplnost polí, duplicity, délky textů, značky <b>, mluvčí, dost otázek na téma,
 správné odpovědi výpočtů (pole vyp) a každá rovnost s čísly v textech, např. „230 V / 46 Ω = 5 A“.
 """
@@ -13,6 +15,27 @@ import yaml
 
 KOREN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHYBY, VAROVANI = [], []
+PORADI = yaml.safe_load(open(os.path.join(KOREN, "poradi.yaml"), encoding="utf-8"))
+DOPRAVA = json.load(open(os.path.join(KOREN, "doprava.json"), encoding="utf-8")) if os.path.exists(os.path.join(KOREN, "doprava.json")) else {"mise": {}}
+
+
+def poradi(kid):
+    if kid not in PORADI:
+        CHYBY.append(f"{kid}: chybí v poradi.yaml")
+        return 0
+    return PORADI.index(kid) + 1
+
+
+def doplnit_dopravu(k):
+    """Přidá k místu mise městskou část, zastávku a spojení z předchozí mise. Data počítá doprava.py."""
+    for m in k["mise"]:
+        misto = {c: v for c, v in m["misto"].items() if c in ("popis", "typ", "ulice", "lat", "lon")}
+        d = DOPRAVA["mise"].get(m["id"])
+        if not d or [misto.get("lat"), misto.get("lon")] != d["bod"]:
+            VAROVANI.append(f"{m['id']}: místo se změnilo, spusť nastroje/doprava.py")
+        else:
+            misto.update({c: v for c, v in d.items() if c != "bod"})
+        m["misto"] = misto
 
 SPOLECNE = {  # postavy, které provázejí celou hru
     "ty": ("Ty (technik)", "technik", "#f97316"),
@@ -199,7 +222,7 @@ def kapitola(cesta):
         postavy[k] = tuple(v)
     pouzite = set()
     pocet_rovnic = 0
-    k = {"id": kid, "poradi": z["poradi"], "mestska_cast": z["mestska_cast"], "nazev": z["nazev"], "tema": z["tema"],
+    k = {"id": kid, "poradi": poradi(kid), "mestska_cast": z["mestska_cast"], "nazev": z["nazev"], "tema": z["tema"],
          "popis": z["popis"], "obtiznost": z.get("obtiznost", 1), "rvp": z["rvp"], "cile": z["cile"], "postavy": [], "uvod": [], "mise": [], "zaver": [], "otazky": [], "zdroje": [{"nazev": a, "url": b} for a, b in z["zdroje"]]}
     k["uvod"] = rozhovor(z["uvod"], postavy, f"{kid} úvod")
     k["zaver"] = rozhovor(z["zaver"], postavy, f"{kid} závěr")
@@ -275,6 +298,7 @@ def kapitola(cesta):
             if q.get("z"):
                 o["zdroj"] = q["z"]
             k["otazky"].append(o)
+    doplnit_dopravu(k)
     n = len(k["otazky"])
     if delsi > 0.3 * n:
         VAROVANI.append(f"{kid}: správná odpověď je nápadně nejdelší u {delsi} z {n} otázek")
@@ -290,21 +314,25 @@ def main():
     hotove = {}
     for c in sorted(glob.glob(os.path.join(KOREN, "zdroj", "*.yaml"))):
         k = kapitola(c)
-        hotove[k["poradi"]] = k
+        hotove[k["id"]] = k
     sl = os.path.join(KOREN, "kapitoly", "01-slatina.json")
     if os.path.exists(sl):
-        hotove[1] = json.load(open(sl, encoding="utf-8"))
-    for r in osnova["kapitoly"]:
-        k = hotove.get(r["poradi"])
+        hotove["01-slatina"] = json.load(open(sl, encoding="utf-8"))
+        hotove["01-slatina"]["poradi"] = poradi("01-slatina")
+        doplnit_dopravu(hotove["01-slatina"])
+    if len(set(PORADI)) != 29 or set(PORADI) != {r["id"] for r in osnova["kapitoly"]}:
+        CHYBY.append("poradi.yaml neobsahuje přesně 29 kapitol z osnovy")
+    for r in sorted(osnova["kapitoly"], key=lambda r: poradi(r["id"])):
+        k = hotove.get(r["id"])
         if k and k["mestska_cast"] != r["mestska_cast"]:
-            CHYBY.append(f"kapitola {r['poradi']}: jiná městská část než v osnově")
-        index["kapitoly"].append({"id": k["id"] if k else r["id"], "poradi": r["poradi"], "mestska_cast": r["mestska_cast"], "nazev": k["nazev"] if k else r["nazev"],
+            CHYBY.append(f"{r['id']}: jiná městská část než v osnově")
+        index["kapitoly"].append({"id": k["id"] if k else r["id"], "poradi": poradi(r["id"]), "mestska_cast": r["mestska_cast"], "nazev": k["nazev"] if k else r["nazev"],
                                   "tema": k["tema"] if k else r["tema"], "blok": r["blok"], "popis": k["popis"] if k else r["popis"],
                                   "soubor": f"kapitoly/{k['id']}.json" if k else "", "stav": "hotova" if k else "osnova",
                                   "pocet_misi": len(k["mise"]) if k else 0, "pocet_otazek": len(k["otazky"]) if k else 0})
     if len(osnova["kapitoly"]) != 29 or len({r["mestska_cast"] for r in osnova["kapitoly"]}) != 29:
         CHYBY.append("osnova nemá 29 různých městských částí")
-    vystup = {os.path.join(KOREN, "kapitoly", k["id"] + ".json"): k for p, k in hotove.items() if p != 1}
+    vystup = {os.path.join(KOREN, "kapitoly", k["id"] + ".json"): k for k in hotove.values()}
     vystup[os.path.join(KOREN, "index.json")] = index
     for cesta, data in vystup.items():
         novy = json.dumps(data, ensure_ascii=False, indent=1) + "\n"

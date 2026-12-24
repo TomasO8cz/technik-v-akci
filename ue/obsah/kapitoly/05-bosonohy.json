@@ -1,6 +1,6 @@
 {
  "id": "05-bosonohy",
- "poradi": 5,
+ "poradi": 2,
  "mestska_cast": "Brno-Bosonohy",
  "nazev": "Bezpečnost na prvním místě",
  "tema": "Bezpečnost práce a první pomoc",
@@ -63,11 +63,11 @@
   },
   {
    "kdo": "viktor",
-   "text": "Školení? Vždyť jsem dospělý."
+   "text": "Školení? Vždyť už umím spočítat proud."
   },
   {
    "kdo": "marta",
-   "text": "Elektřina se na věk neptá. Bez <b>zaškolení</b> vás k živému zařízení nepustím ani na metr."
+   "text": "To elektřinu nezajímá. Bez <b>zaškolení</b> vás k živému zařízení nepustím ani na metr."
   },
   {
    "kdo": "ty",
@@ -88,7 +88,17 @@
     "typ": "škola",
     "ulice": "Jihlavská",
     "lat": 49.17334,
-    "lon": 16.55178
+    "lon": 16.55178,
+    "mestska_cast": "Brno-Bosonohy",
+    "zastavka": {
+     "nazev": "Starý Lískovec, smyčka",
+     "metru": 210,
+     "linky": [
+      "6",
+      "7",
+      "69"
+     ]
+    }
    },
    "problem": "Před výměnou zásuvkového obvodu v dílně je potřeba zajistit pracoviště.",
    "temata": [
@@ -181,7 +191,17 @@
     "typ": "škola",
     "ulice": "Jihlavská",
     "lat": 49.17334,
-    "lon": 16.55178
+    "lon": 16.55178,
+    "mestska_cast": "Brno-Bosonohy",
+    "zastavka": {
+     "nazev": "Starý Lískovec, smyčka",
+     "metru": 210,
+     "linky": [
+      "6",
+      "7",
+      "69"
+     ]
+    }
    },
    "problem": "Klára našla v dílně prodlužku s poškozenou izolací a ptá se, co by se stalo, kdyby na ni sáhla.",
    "temata": [
@@ -190,7 +210,7 @@
    "rozhovor": [
     {
      "kdo": "klara",
-     "text": "Tahle prodlužka má prasklou izolaci. A nálepku se žlutým bleskem. Co by se stalo, kdybych na ni sáhla?"
+     "text": "Tahle prodlužka má prasklou izolaci. A nálepku se žlutým bleskem, zase SidiVolt. Co by se stalo, kdybych na ni sáhla?"
     },
     {
      "kdo": "ty",
@@ -271,13 +291,33 @@
    "nazev": "Minuty, které rozhodují",
    "klient": "Kurz první pomoci",
    "misto": {
-    "popis": "tělocvična s figurínami",
-    "typ": "tělocvična",
-    "ulice": "Bosonožské náměstí",
-    "lat": 49.17544,
-    "lon": 16.53066
+    "popis": "výcviková učebna v univerzitním kampusu",
+    "typ": "škola",
+    "ulice": "Kamenice",
+    "lat": 49.17776,
+    "lon": 16.57119,
+    "mestska_cast": "Brno-Bohunice",
+    "zastavka": {
+     "nazev": "Kamenice",
+     "metru": 110,
+     "linky": [
+      "69"
+     ]
+    },
+    "cesta": {
+     "minut": 22,
+     "useky": [
+      {
+       "linka": "37",
+       "typ": "trolejbus",
+       "z": "Oblá",
+       "do": "Univerzitní kampus",
+       "minut": 4
+      }
+     ]
+    }
    },
-   "problem": "Nácvik: kolega leží u rozvaděče, svírá vodič a nereaguje.",
+   "problem": "První pomoc se učí v kampusu v Bohunicích. Nácvik: kolega leží u rozvaděče, svírá vodič a nereaguje.",
    "temata": [
     "První pomoc a hašení"
    ],
@@ -369,7 +409,29 @@
     "typ": "škola",
     "ulice": "Jihlavská",
     "lat": 49.17334,
-    "lon": 16.55178
+    "lon": 16.55178,
+    "mestska_cast": "Brno-Bosonohy",
+    "zastavka": {
+     "nazev": "Starý Lískovec, smyčka",
+     "metru": 210,
+     "linky": [
+      "6",
+      "7",
+      "69"
+     ]
+    },
+    "cesta": {
+     "minut": 22,
+     "useky": [
+      {
+       "linka": "69",
+       "typ": "autobus",
+       "z": "Studentská",
+       "do": "Starý Lískovec, smyčka",
+       "minut": 12
+      }
+     ]
+    }
    },
    "problem": "Mistr Novotný připravil modelovou situaci a chce vidět celý postup.",
    "temata": [
@@ -475,7 +537,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Začnete pořádně od základů. V Židenicích topí topidlo tak, že vyhazuje jističe."
+   "text": "Zjistíme. A mezitím jedete do Líšně. V depozitáři staré městské dopravy svítí v historické tramvaji buď všechna světla, nebo žádné."
   }
  ],
  "otazky": [
