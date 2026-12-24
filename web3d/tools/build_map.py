@@ -458,10 +458,43 @@ def obchod_z_tagu(t):
     return None
 
 
+# parkoviště jako v UE verzi (ue/mapa/parkoviste.py): bez stání podél ulic a soukromých, od 15 míst
+PODEL_ULICE = ("street_side", "lane", "on_kerb", "layby", "half_on_kerb")
+NEVEREJNE = ("private", "no", "permit", "employees", "residents")
+
+
+def velka_parkoviste(parkoviste):
+    """Plochy v místních metrech -> [[x, z, míst, druh, název]]; dílky do 6 m od sebe se spojí."""
+    if not parkoviste:
+        return []
+    g = [geom_local(p[0]) for p in parkoviste]
+    spoj = shapely.union_all(shapely.buffer(np.array(g, dtype=object), 3.0))
+    casti = list(getattr(spoj, "geoms", [spoj]))
+    strom = STRtree(casti)
+    cleny = collections.defaultdict(list)
+    for gg, p in zip(g, parkoviste):
+        hit = strom.query(gg.representative_point(), predicate="within")
+        if len(hit):
+            cleny[int(hit[0])].append((gg, p))
+    out = []
+    for i, vlastni in cleny.items():
+        mist = sum(p[1] or int(gg.area * (3 if p[3] & 2 else 1) / 27) for gg, p in vlastni)
+        if mist < 15:
+            continue
+        druh = 0
+        for _, p in vlastni:
+            druh |= p[3]
+        nazev = next((p[2] for _, p in vlastni if p[2]), "")
+        bod = casti[i].representative_point()
+        out.append([round(bod.x), round(bod.y), int(mist), druh, nazev[:60]])
+    return out
+
+
 def nacti_osm():
     log("čtu OSM…")
     silnice, koleje, plochy, cary, body, vodni_toky = [], [], [], [], [], []
     obchody = []
+    parkoviste = []
     p = os.path.join(RAW, "brno.osm.pbf")
     wkb = osmium.geom.WKBFactory()
     fp = osmium.FileProcessor(p).with_locations().with_areas()
@@ -530,6 +563,17 @@ def nacti_osm():
                 cary.append((typ, ll))
         elif o.is_area():
             t = o.tags
+            if t.get("amenity") == "parking" and t.get("parking") not in PODEL_ULICE and t.get("access") not in NEVEREJNE:
+                try:
+                    g = shapely.from_wkb(bytes.fromhex(wkb.create_multipolygon(o)))
+                    mist = t.get("capacity", "")
+                    nazev = t.get("name") or ""
+                    pr = t.get("park_ride") not in (None, "no") or "P+R" in nazev
+                    dum = t.get("parking") in ("multi-storey", "rooftop") or t.get("building") in ("parking", "yes")
+                    parkoviste.append((g, int(mist) if mist.isdigit() else 0, nazev,
+                                       (1 if pr else 0) | (2 if dum else 0) | (4 if t.get("parking") == "underground" else 0)))
+                except Exception:
+                    pass
             typ = typ_plochy(t)
             if typ is None:
                 continue
@@ -539,7 +583,7 @@ def nacti_osm():
                 continue
             plochy.append((typ, g))
     log(f"OSM: {len(silnice)} cest, {len(koleje)} kolejí, {len(plochy)} ploch, {len(cary)} bariér, {len(body)} bodů, {len(obchody)} obchodů")
-    return silnice, koleje, plochy, cary, body, vodni_toky, obchody
+    return silnice, koleje, plochy, cary, body, vodni_toky, obchody, parkoviste
 
 
 def na_local(ll):
@@ -848,8 +892,11 @@ def main():
         domy = budovy(teren, ctvrti)
         pickle.dump(dict(domy), open(domy_cache, "wb"), protocol=4)
 
-    silnice, koleje, plochy, cary, body, toky, obchody = nacti_osm()
+    silnice, koleje, plochy, cary, body, toky, obchody, parkoviste = nacti_osm()
     vysky = mosty_a_podjezdy(silnice, koleje, teren)
+    tram = [vysky[k] for k in vysky if k[0] == "k" and koleje[k[1]][0] == "tram"]
+    np.savez_compressed(os.path.join(BUILD, "teren.npz"), g=teren.g, x0=teren.x0, z0=teren.z0,
+                        mosty=np.vstack(tram) if tram else np.zeros((0, 3)))
 
     jmena = [""]
     jmena_idx = {"": 0}
@@ -1183,8 +1230,7 @@ def main():
         mc.append({"nazev": nazev, "stred": [round(c.x), round(c.y)], "obrys": rings})
     meta = {"E0": E0, "N0": N0, "dlazdice": TILE, "teren": TS, "ctvrti": mc, "jmena": jmena,
             "zdi": PALETA_ZDI, "obchody": OBCHODY,
-            "parkoviste": [[round(p.x), round(p.y), round(g.area)] for g, p in
-                           ((g, g.representative_point()) for t, g in area if t == P_PARKING and g.area > 250)]}
+            "parkoviste": velka_parkoviste(parkoviste)}
     w = Zapis()
     mj = json.dumps(meta, ensure_ascii=False, separators=(",", ":")).encode()
     for part in (mj, graf_b, prehled_b):
