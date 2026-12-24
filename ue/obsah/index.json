@@ -308,11 +308,11 @@
    "nazev": "Motor v pivovaru",
    "tema": "Asynchronní motory, stykače a PLC",
    "blok": "Stroje a energetika",
-   "popis": "Skluz, štítek motoru, rozběh, stykačová kombinace, frekvenční měnič a PLC.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Stáčecí linka se nedá zastavit, nové čerpadlo jen vrčí a míchadlo se rozbíhá samo. Asynchronní motor, stykač, frekvenční měnič a programovatelný automat v jedné hale.",
+   "soubor": "kapitoly/24-jehnice.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "25-komin",
