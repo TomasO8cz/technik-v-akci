@@ -1,4 +1,3 @@
-poradi: 18
 mestska_cast: Brno-Starý Lískovec
 nazev: Chránič, který nechrání
 tema: Ochrana před úrazem elektrickým proudem
@@ -55,8 +54,8 @@ mise:
   dokonceno: "Šedesát falešných chráničů je v krabici s důkazy a Dana sepsala oznámení."
 - nazev: Dva dráty ve zdi
   klient: Paní Olga
-  misto: ["byt s původní instalací", "byt", "Kurská", 49.16884, 16.55487]
-  problem: "V bytě s původními hliníkovými rozvody chce technik přidat chránič, ale nejde to zapojit."
+  misto: ["byt s původní instalací", "byt", "Nováčkova", 49.20971, 16.63053]
+  problem: "Domovníkova sestra Olga bydlí v Husovicích. V bytě s původními hliníkovými rozvody chce technik přidat chránič, ale nejde to zapojit."
   temata: ["Sítě TN, TT a IT"]
   rozhovor:
   - olga: "Slíbili mi chránič do koupelny. A pak řekli, že to v mém bytě nejde. Tak jde, nebo nejde?"

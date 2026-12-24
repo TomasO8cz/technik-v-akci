@@ -1,6 +1,6 @@
 {
  "id": "10-kninicky",
- "poradi": 10,
+ "poradi": 6,
  "mestska_cast": "Brno-Kníničky",
  "nazev": "Elektřina z přehrady",
  "tema": "Magnetické pole a elektromagnetická indukce",
@@ -82,7 +82,17 @@
     "typ": "vodní dílo",
     "ulice": "Hrázní",
     "lat": 49.23637,
-    "lon": 16.51793
+    "lon": 16.51793,
+    "mestska_cast": "Brno-Kníničky",
+    "zastavka": {
+     "nazev": "Přístaviště",
+     "metru": 1220,
+     "linky": [
+      "1",
+      "3",
+      "54"
+     ]
+    }
    },
    "problem": "Magnetický zdvih na čištění česlí drží vždycky jen pár minut.",
    "temata": [
@@ -139,7 +149,8 @@
     "Elektromagnet: víc závitů a větší proud znamenají <b>silnější</b> pole.",
     "<b>Železné jádro</b> pole výrazně zesílí.",
     "Pravidlo <b>pravé ruky</b>: palec proud, prsty siločáry.",
-    "Magnetická indukce B se měří v <b>teslech (T)</b>."
+    "Magnetická indukce B se měří v <b>teslech (T)</b>.",
+    "Síla na vodič kolmý k poli: <b>F = B · I · l</b>. Na ní stojí elektromotory."
    ],
    "kroky": [
     {
@@ -171,13 +182,47 @@
    "nazev": "Napětí z pohybu",
    "klient": "Školní exkurze",
    "misto": {
-    "popis": "ukázková místnost elektrárny",
-    "typ": "výstava",
-    "ulice": "Přehradní",
-    "lat": 49.23366,
-    "lon": 16.52231
+    "popis": "interaktivní herna v technickém muzeu",
+    "typ": "muzeum",
+    "ulice": "Purkyňova",
+    "lat": 49.2278,
+    "lon": 16.5815,
+    "mestska_cast": "Brno-Královo Pole",
+    "zastavka": {
+     "nazev": "Technické muzeum",
+     "metru": 80,
+     "linky": [
+      "12"
+     ]
+    },
+    "cesta": {
+     "minut": 49,
+     "useky": [
+      {
+       "linka": "3",
+       "typ": "tramvaj",
+       "z": "Přístaviště",
+       "do": "Rosického náměstí",
+       "minut": 10
+      },
+      {
+       "linka": "67",
+       "typ": "autobus",
+       "z": "Rosického náměstí",
+       "do": "Skácelova",
+       "minut": 5
+      },
+      {
+       "linka": "12",
+       "typ": "tramvaj",
+       "z": "Skácelova",
+       "do": "Technické muzeum",
+       "minut": 2
+      }
+     ]
+    }
    },
-   "problem": "Demonstrační stroj ukazuje žákům napětí, ale jen občas.",
+   "problem": "Exkurze z elektrárny končí v technickém muzeu v Králově Poli. Model generátoru tam ukazuje žákům napětí, ale jen občas.",
    "temata": [
     "Elektromagnetická indukce"
    ],
@@ -228,7 +273,8 @@
     "Faradayův zákon: <b>U = N · ΔΦ / Δt</b>.",
     "Vodič pohybující se v poli: <b>U = B · l · v</b>.",
     "<b>Lenzův zákon</b>: indukovaný proud brání změně, která ho vyvolala.",
-    "Víc závitů = víc napětí."
+    "Víc závitů = víc napětí.",
+    "Vlastní indukce cívky: <b>U = L · ΔI / Δt</b>. Čím rychlejší vypnutí, tím vyšší napětí."
    ],
    "kroky": [
     {
@@ -264,7 +310,43 @@
     "typ": "elektrárna",
     "ulice": "Hrázní",
     "lat": 49.23637,
-    "lon": 16.51793
+    "lon": 16.51793,
+    "mestska_cast": "Brno-Kníničky",
+    "zastavka": {
+     "nazev": "Přístaviště",
+     "metru": 1220,
+     "linky": [
+      "1",
+      "3",
+      "54"
+     ]
+    },
+    "cesta": {
+     "minut": 47,
+     "useky": [
+      {
+       "linka": "12",
+       "typ": "tramvaj",
+       "z": "Technické muzeum",
+       "do": "Skácelova",
+       "minut": 2
+      },
+      {
+       "linka": "30",
+       "typ": "trolejbus",
+       "z": "Skácelova",
+       "do": "Podlesí",
+       "minut": 9
+      },
+      {
+       "linka": "1",
+       "typ": "tramvaj",
+       "z": "Podlesí",
+       "do": "Přístaviště",
+       "minut": 4
+      }
+     ]
+    }
    },
    "problem": "Generátor musí běžet přesně tak rychle, aby dával 50 Hz.",
    "temata": [
@@ -350,7 +432,17 @@
     "typ": "elektrárna",
     "ulice": "Hrázní",
     "lat": 49.23637,
-    "lon": 16.51793
+    "lon": 16.51793,
+    "mestska_cast": "Brno-Kníničky",
+    "zastavka": {
+     "nazev": "Přístaviště",
+     "metru": 1220,
+     "linky": [
+      "1",
+      "3",
+      "54"
+     ]
+    }
    },
    "problem": "Při noční údržbě je potřeba bezpečně zastavit stroj a zkontrolovat celý systém.",
    "temata": [

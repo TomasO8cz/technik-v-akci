@@ -1,4 +1,3 @@
-poradi: 3
 mestska_cast: Brno-Medlánky
 nazev: Adresy v technologickém parku
 tema: IP adresace a podsítě
@@ -53,7 +52,7 @@ mise:
   - ["Najít dvě stejné adresy", "Kdo si ji nastavil ručně?"]
   - ["Odpojit cizí DHCP server", "Dva rozdávající na jednu partii je moc."]
   - ["Obnovit adresu z DHCP", "Nová adresa, nový život."]
-  odmena: 2500
+  odmena: 3500
   dokonceno: "Grafik zase kreslí. Router s bleskem leží v dodávce vedle krabice s kabelem."
 - nazev: Síť na porce
   klient: Robotická laboratoř
@@ -83,7 +82,7 @@ mise:
   - ["Určit masku a rozsahy", "Kde podsíť začíná a kde končí?"]
   - ["Nastavit adresy robotům", "Sedmasedmdesátka patří kam?"]
   - ["Ověřit oddělení podsítí", "Host se k robotovi dostat nemá."]
-  odmena: 3500
+  odmena: 4500
   dokonceno: "Roboti jezdí, kamery natáčejí a hosté mají svou vlastní síť."
 - nazev: Internet jde, stránky ne
   klient: Kavárna U Parku
@@ -115,7 +114,7 @@ mise:
   - ["Ping na adresu v internetu", "Osm osm osm osm."]
   - ["Ověřit překlad jmen", "Číslo jde, jméno ne."]
   - ["Opravit adresu DNS serveru", "Telefonní seznam je zpátky."]
-  odmena: 2500
+  odmena: 3500
   dokonceno: "Kavárna je online a my máme oběd zdarma."
 - nazev: Stěhování serverů
   klient: Datové centrum NetCore
@@ -144,7 +143,7 @@ mise:
   - ["Zkontrolovat masky", "Jedna špatná maska a server je ztracený.", "Podsítě"]
   - ["Ověřit DHCP", "Kolik adres zbývá rozdat?", "Adresa a maska"]
   - ["Vyzkoušet přístup podle jména", "DNS odpovídá.", "Cesta do internetu"]
-  odmena: 5500
+  odmena: 7500
   dokonceno: "Pobočka běží. Petr nám dal účtenku od SidiVoltu: další důkaz."
 otazky:
   "Adresa a maska":
@@ -303,7 +302,7 @@ otazky:
 zaver:
 - marta: "Petr volal, že adresní plán je nejhezčí, jaký kdy viděl. To on neříká často."
 - viktor: "A máme účtenku od SidiVoltu! Prodávají i routery."
-- ty: "Kabely, routery. Co bude příště?"
+- ty: "Baterie, nabíječky, chrániče, kabely a teď routery. Co bude příště?"
 - marta: "Vinohrady. Lidem na sídlišti někdo krade hesla přes Wi-Fi."
 zdroje:
 - ["RFC 1918: Address Allocation for Private Internets", "https://www.rfc-editor.org/rfc/rfc1918"]

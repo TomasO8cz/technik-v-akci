@@ -86,7 +86,15 @@
     "typ": "dílna",
     "ulice": "Odlehlá",
     "lat": 49.27705,
-    "lon": 16.60927
+    "lon": 16.60927,
+    "mestska_cast": "Brno-Ořešín",
+    "zastavka": {
+     "nazev": "Ořešín",
+     "metru": 250,
+     "linky": [
+      "70"
+     ]
+    }
    },
    "problem": "Trojfázový motor pily se nerozběhne, i když je na přívodu 400 V.",
    "temata": [
@@ -176,7 +184,15 @@
     "typ": "venkovní dvůr",
     "ulice": "Odlehlá",
     "lat": 49.27705,
-    "lon": 16.60927
+    "lon": 16.60927,
+    "mestska_cast": "Brno-Ořešín",
+    "zastavka": {
+     "nazev": "Ořešín",
+     "metru": 250,
+     "linky": [
+      "70"
+     ]
+    }
    },
    "problem": "Kabel je označený 5×6 mm², ale hřeje a má velký odpor.",
    "temata": [
@@ -270,7 +286,15 @@
     "typ": "venkovní prostranství",
     "ulice": "Klimešova",
     "lat": 49.27632,
-    "lon": 16.60673
+    "lon": 16.60673,
+    "mestska_cast": "Brno-Ořešín",
+    "zastavka": {
+     "nazev": "Ořešín",
+     "metru": 20,
+     "linky": [
+      "70"
+     ]
+    }
    },
    "problem": "Nový kabel půjde do země. Přes louku ale vede cizí kabel a nad ní vysoké napětí.",
    "temata": [
@@ -368,7 +392,15 @@
     "typ": "dílna",
     "ulice": "Odlehlá",
     "lat": 49.27705,
-    "lon": 16.60927
+    "lon": 16.60927,
+    "mestska_cast": "Brno-Ořešín",
+    "zastavka": {
+     "nazev": "Ořešín",
+     "metru": 250,
+     "linky": [
+      "70"
+     ]
+    }
    },
    "problem": "Nový kabel je v zemi. Zbývá osvětlení dvora, výpočty a první rozběh.",
    "temata": [

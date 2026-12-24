@@ -13,7 +13,10 @@ Učivo připravila umělá inteligence a **před použitím ve výuce ho musí z
 | myš, kolečko | rozhlížení, přiblížení |
 | E | promluvit, nastoupit, vystoupit |
 | V | přivolat auto |
-| M | mapa Brna |
+| F | převzít řízení šaliny, trolejbusu nebo autobusu, znovu F předat |
+| G | zatancovat |
+| B | klakson (v dodávce) |
+| M | mapa Brna: kliknutím cíl (zakázka, zastávka, parkoviště), trasa se ukáže na mapě i na minimapě |
 | N | zápisník |
 | H / F1 | nápověda |
 | Esc / P | pauza |

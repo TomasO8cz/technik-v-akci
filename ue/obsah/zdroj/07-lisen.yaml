@@ -1,4 +1,3 @@
-poradi: 7
 mestska_cast: Brno-Líšeň
 nazev: Světla ve staré tramvaji
 tema: Kirchhoffovy zákony a řazení rezistorů
@@ -54,8 +53,8 @@ mise:
   dokonceno: "Stará tramvaj září a paní Růža nám dala zvonek na památku."
 - nazev: Letní kino na baterii
   klient: Letní kino Milan
-  misto: ["letní kino v parku", "park", "Trnkova", 49.19994, 16.68209]
-  problem: "Milan napojil na baterii světla, zesilovač a chladničku a jen se diví, jak rychle je prázdná."
+  misto: ["letní kino na Špilberku", "park", "Špilberk", 49.19529, 16.59793]
+  problem: "Milan dnes promítá na Špilberku. Na baterii napojil světla, zesilovač a chladničku a teď se diví, jak rychle je prázdná."
   temata: ["Paralelní řazení"]
   rozhovor:
   - milan: "Mám baterii 24 V. Připojil jsem světla, bednu a lednici. Všechno jede, ale za chvíli je po všem."

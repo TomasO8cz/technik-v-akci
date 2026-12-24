@@ -1,4 +1,3 @@
-poradi: 19
 mestska_cast: Brno-Nový Lískovec
 nazev: Nový rozvaděč v paneláku
 tema: Domovní instalace a jištění
@@ -90,8 +89,8 @@ mise:
   dokonceno: "Lustr je po zhasnutí opravdu bez napětí. Pan Horák už ví, proč na instalaci patří elektrotechnik, a ne soused."
 - nazev: Fén nad vanou
   klient: Klára a spolubydlící
-  misto: ["koupelna studentského bytu", "byt", "Svážná", 49.17499, 16.55534]
-  problem: "V koupelně je zásuvka třicet centimetrů od vany."
+  misto: ["koupelna studentského bytu", "byt", "Veveří", 49.20559, 16.59397]
+  problem: "Klára studuje a bydlí s kamarádkami v podnájmu na Veveří. V koupelně mají zásuvku třicet centimetrů od vany."
   temata: ["Koupelna a revize"]
   rozhovor:
   - klara: "Majitel nám dal zásuvku k vaně, ať máme kam s fénem. Teď se bojíme koupat."

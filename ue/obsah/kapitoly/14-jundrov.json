@@ -1,6 +1,6 @@
 {
  "id": "14-jundrov",
- "poradi": 14,
+ "poradi": 10,
  "mestska_cast": "Brno-Jundrov",
  "nazev": "Nabíječka za padesát korun",
  "tema": "Diody, usměrňovače a napájecí zdroje",
@@ -86,7 +86,16 @@
     "typ": "klubovna",
     "ulice": "Veslařská",
     "lat": 49.20349,
-    "lon": 16.56304
+    "lon": 16.56304,
+    "mestska_cast": "Brno-Jundrov",
+    "zastavka": {
+     "nazev": "Veslařská",
+     "metru": 190,
+     "linky": [
+      "44",
+      "84"
+     ]
+    }
    },
    "problem": "Vaškovi shoří každá svítivá dioda hned po připojení na baterii.",
    "temata": [
@@ -139,7 +148,8 @@
     "Křemíková dioda v propustném směru: asi <b>0,7 V</b>, Schottkyho asi 0,3 V.",
     "Předřadný rezistor LED: <b>R = (U − U_LED) / I</b>.",
     "Červená LED asi 2 V, modrá a bílá asi 3 V.",
-    "<b>Zenerova</b> dioda pracuje v závěrném směru a drží stálé napětí."
+    "<b>Zenerova</b> dioda pracuje v závěrném směru a drží stálé napětí.",
+    "Polovodič typu <b>N</b> má navíc volné elektrony, typ <b>P</b> díry. Světlo na přechodu PN uvolní náboje, tak funguje <b>fotodioda</b>."
    ],
    "kroky": [
     {
@@ -173,11 +183,43 @@
    "misto": {
     "popis": "zkušebna kapely",
     "typ": "zkušebna",
-    "ulice": "Optátova",
-    "lat": 49.21138,
-    "lon": 16.55014
+    "ulice": "Cejl",
+    "lat": 49.19626,
+    "lon": 16.61605,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Malinovského náměstí",
+     "metru": 210,
+     "linky": [
+      "1",
+      "2",
+      "4",
+      "7",
+      "10",
+      "67"
+     ]
+    },
+    "cesta": {
+     "minut": 34,
+     "useky": [
+      {
+       "linka": "44",
+       "typ": "autobus",
+       "z": "Veslařská",
+       "do": "Pisárky",
+       "minut": 3
+      },
+      {
+       "linka": "1",
+       "typ": "tramvaj",
+       "z": "Pisárky",
+       "do": "Malinovského náměstí",
+       "minut": 15
+      }
+     ]
+    }
    },
-   "problem": "Zesilovač od včerejška hlasitě bručí, i když nikdo nehraje.",
+   "problem": "Kapela Vaškova bratra zkouší až na Cejlu. Zesilovač od včerejška hlasitě bručí, i když nikdo nehraje.",
    "temata": [
     "Usměrnění a vyhlazení"
    ],
@@ -212,7 +254,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Trochu větší ano, desetkrát ne. Při zapnutí by se nabíjel obrovským proudem a <b>diody by neprežily</b>."
+     "text": "Trochu větší ano, desetkrát ne. Při zapnutí by se nabíjel obrovským proudem a <b>diody by nepřežily</b>."
     },
     {
      "kdo": "viktor",
@@ -264,7 +306,36 @@
     "typ": "byt",
     "ulice": "Nálepkova",
     "lat": 49.2094,
-    "lon": 16.556
+    "lon": 16.556,
+    "mestska_cast": "Brno-Jundrov",
+    "zastavka": {
+     "nazev": "Jundrovský most",
+     "metru": 70,
+     "linky": [
+      "44",
+      "67",
+      "84"
+     ]
+    },
+    "cesta": {
+     "minut": 34,
+     "useky": [
+      {
+       "linka": "10",
+       "typ": "tramvaj",
+       "z": "Malinovského náměstí",
+       "do": "Rosického náměstí",
+       "minut": 14
+      },
+      {
+       "linka": "67",
+       "typ": "autobus",
+       "z": "Rosického náměstí",
+       "do": "Optátova",
+       "minut": 5
+      }
+     ]
+    }
    },
    "problem": "Lenka dostala ránu, když držela nabíjený telefon a opřela se o radiátor.",
    "temata": [
@@ -354,7 +425,16 @@
     "typ": "klubovna",
     "ulice": "Veslařská",
     "lat": 49.20349,
-    "lon": 16.56304
+    "lon": 16.56304,
+    "mestska_cast": "Brno-Jundrov",
+    "zastavka": {
+     "nazev": "Veslařská",
+     "metru": 190,
+     "linky": [
+      "44",
+      "84"
+     ]
+    }
    },
    "problem": "Klub chce vlastní dílenský zdroj 5 V a 12 V, který nikoho neohrozí.",
    "temata": [

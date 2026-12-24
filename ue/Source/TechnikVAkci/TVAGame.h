@@ -6,6 +6,7 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SaveGame.h"
 #include "TVAData.h"
+#include "TVARoads.h"
 #include "TVAGame.generated.h"
 
 class ATVACity;
@@ -162,6 +163,8 @@ public:
     UTVAGameInstance* Game() const { return GI; }
     bool IsDriving() const;
     bool IsRiding() const;
+    int32 Riding() const { return RideTrip; } // spoj, ve kterém hráč sedí, jinak -1
+    int32 CrowdLimit() const;
     float Clock() const { return GameSeconds; } // sekundy od půlnoci
     FString ClockText() const;
     UObject* GetVideoMaterial() const { return VideoMaterial; }
@@ -181,6 +184,16 @@ public:
     FVector2D Target = FVector2D::ZeroVector;
     TArray<FVector> Spots; // místa zakázek aktuální kapitoly
 
+    // navigace
+    FTVARoads Roads;
+    TArray<FVector2D> NavRoute; // od hráče k cíli
+    double NavMeters = 0.0;
+    bool bNavCar = false;
+    FString TargetName;
+    bool NavGoal(FVector2D& Out) const;
+    FString NavText() const;
+    void SetTargetAt(const FVector2D& World, double Snap);
+
 private:
     void LeaveVehicle();
     int32 RideTrip = -1;
@@ -199,6 +212,12 @@ private:
     void KeyNotebook();
     void KeyHelp();
     void KeyCar();
+    void KeyTakeOver();
+    void KeyEmote();
+    UPROPERTY() class ATVACrowd* Crowd = nullptr;
+    UPROPERTY() class ATVASound* Sounds = nullptr;
+    void BoardTrip(int32 Trip);
+    float LastLook = 0.f; // kdy se naposledy hýbalo myší (kamera se pak sama nestáčí)
     void Key1() { Choose(0); }
     void Key2() { Choose(1); }
     void Key3() { Choose(2); }
@@ -209,6 +228,9 @@ private:
 
     void MovePlayer(float DeltaSeconds);
     void UpdateHud(float DeltaSeconds);
+    void UpdateRoute();
+    FVector2D NavFor = FVector2D::ZeroVector;
+    float NavRetry = 0.f;
     void MenuCamera(float DeltaSeconds);
     void SpawnPlayer(const FVector2D& At, const FVector2D& Dir);
     void BuildSpots();

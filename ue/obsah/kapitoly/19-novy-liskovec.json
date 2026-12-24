@@ -98,7 +98,17 @@
     "typ": "panelový dům",
     "ulice": "Oblá",
     "lat": 49.17631,
-    "lon": 16.55513
+    "lon": 16.55513,
+    "mestska_cast": "Brno-Nový Lískovec",
+    "zastavka": {
+     "nazev": "Oblá",
+     "metru": 290,
+     "linky": [
+      "26",
+      "37",
+      "50"
+     ]
+    }
    },
    "problem": "Jističe v nové dodávce mají podezřele nalepené štítky.",
    "temata": [
@@ -192,7 +202,18 @@
     "typ": "byt",
     "ulice": "Kamínky",
     "lat": 49.17795,
-    "lon": 16.55977
+    "lon": 16.55977,
+    "mestska_cast": "Brno-Nový Lískovec",
+    "zastavka": {
+     "nazev": "Čtvrtě",
+     "metru": 170,
+     "linky": [
+      "25",
+      "26",
+      "37",
+      "50"
+     ]
+    }
    },
    "problem": "Po výměně vypínače kope objímka lampy, i když je zhasnuto.",
    "temata": [
@@ -288,11 +309,32 @@
    "misto": {
     "popis": "koupelna studentského bytu",
     "typ": "byt",
-    "ulice": "Svážná",
-    "lat": 49.17499,
-    "lon": 16.55534
+    "ulice": "Veveří",
+    "lat": 49.20559,
+    "lon": 16.59397,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Rybkova",
+     "metru": 60,
+     "linky": [
+      "3",
+      "10"
+     ]
+    },
+    "cesta": {
+     "minut": 27,
+     "useky": [
+      {
+       "linka": "25",
+       "typ": "trolejbus",
+       "z": "Čtvrtě",
+       "do": "Čápkova",
+       "minut": 16
+      }
+     ]
+    }
    },
-   "problem": "V koupelně je zásuvka třicet centimetrů od vany.",
+   "problem": "Klára studuje a bydlí s kamarádkami v podnájmu na Veveří. V koupelně mají zásuvku třicet centimetrů od vany.",
    "temata": [
     "Koupelna a revize"
    ],
@@ -384,7 +426,29 @@
     "typ": "panelový dům",
     "ulice": "Oblá",
     "lat": 49.17631,
-    "lon": 16.55513
+    "lon": 16.55513,
+    "mestska_cast": "Brno-Nový Lískovec",
+    "zastavka": {
+     "nazev": "Oblá",
+     "metru": 290,
+     "linky": [
+      "26",
+      "37",
+      "50"
+     ]
+    },
+    "cesta": {
+     "minut": 29,
+     "useky": [
+      {
+       "linka": "26",
+       "typ": "trolejbus",
+       "z": "Konečného náměstí",
+       "do": "Koniklecová",
+       "minut": 19
+      }
+     ]
+    }
    },
    "problem": "Nový rozvaděč s pravými jističi čeká na výchozí revizi.",
    "temata": [

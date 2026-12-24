@@ -1,6 +1,6 @@
 {
  "id": "07-lisen",
- "poradi": 7,
+ "poradi": 3,
  "mestska_cast": "Brno-Líšeň",
  "nazev": "Světla ve staré tramvaji",
  "tema": "Kirchhoffovy zákony a řazení rezistorů",
@@ -82,7 +82,15 @@
     "typ": "muzeum",
     "ulice": "Holzova",
     "lat": 49.19786,
-    "lon": 16.69409
+    "lon": 16.69409,
+    "mestska_cast": "Brno-Líšeň",
+    "zastavka": {
+     "nazev": "Letecká",
+     "metru": 160,
+     "linky": [
+      "78"
+     ]
+    }
    },
    "problem": "V historické tramvaji zhaslo celé osvětlení najednou.",
    "temata": [
@@ -171,13 +179,51 @@
    "nazev": "Letní kino na baterii",
    "klient": "Letní kino Milan",
    "misto": {
-    "popis": "letní kino v parku",
+    "popis": "letní kino na Špilberku",
     "typ": "park",
-    "ulice": "Trnkova",
-    "lat": 49.19994,
-    "lon": 16.68209
+    "ulice": "Špilberk",
+    "lat": 49.19529,
+    "lon": 16.59793,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Tvrdého",
+     "metru": 370,
+     "linky": [
+      "25",
+      "26",
+      "35",
+      "38",
+      "39"
+     ]
+    },
+    "cesta": {
+     "minut": 50,
+     "useky": [
+      {
+       "linka": "78",
+       "typ": "autobus",
+       "z": "Letecká",
+       "do": "Mifkova",
+       "minut": 3
+      },
+      {
+       "linka": "8",
+       "typ": "tramvaj",
+       "z": "Mifkova",
+       "do": "Hlavní nádraží",
+       "minut": 19
+      },
+      {
+       "linka": "4",
+       "typ": "tramvaj",
+       "z": "Hlavní nádraží",
+       "do": "Komenského náměstí",
+       "minut": 6
+      }
+     ]
+    }
    },
-   "problem": "Milan napojil na baterii světla, zesilovač a chladničku a jen se diví, jak rychle je prázdná.",
+   "problem": "Milan dnes promítá na Špilberku. Na baterii napojil světla, zesilovač a chladničku a teď se diví, jak rychle je prázdná.",
    "temata": [
     "Paralelní řazení"
    ],
@@ -265,7 +311,41 @@
     "typ": "dílna",
     "ulice": "Holzova",
     "lat": 49.19786,
-    "lon": 16.69409
+    "lon": 16.69409,
+    "mestska_cast": "Brno-Líšeň",
+    "zastavka": {
+     "nazev": "Letecká",
+     "metru": 160,
+     "linky": [
+      "78"
+     ]
+    },
+    "cesta": {
+     "minut": 52,
+     "useky": [
+      {
+       "linka": "4",
+       "typ": "tramvaj",
+       "z": "Komenského náměstí",
+       "do": "Hlavní nádraží",
+       "minut": 7
+      },
+      {
+       "linka": "31",
+       "typ": "trolejbus",
+       "z": "Hlavní nádraží",
+       "do": "Křehlíkova",
+       "minut": 16
+      },
+      {
+       "linka": "78",
+       "typ": "autobus",
+       "z": "Křehlíkova",
+       "do": "Letecká",
+       "minut": 6
+      }
+     ]
+    }
    },
    "problem": "Zkušební zdroj dílny drží napětí naprázdno, ale při rozjezdu motoru spadne.",
    "temata": [
@@ -358,7 +438,15 @@
     "typ": "muzeum",
     "ulice": "Holzova",
     "lat": 49.19786,
-    "lon": 16.69409
+    "lon": 16.69409,
+    "mestska_cast": "Brno-Líšeň",
+    "zastavka": {
+     "nazev": "Letecká",
+     "metru": 160,
+     "linky": [
+      "78"
+     ]
+    }
    },
    "problem": "Muzeum chystá noc otevřených dveří a chce mít osvětlení i ozvučení vozu v pořádku.",
    "temata": [

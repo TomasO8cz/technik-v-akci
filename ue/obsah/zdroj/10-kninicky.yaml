@@ -1,4 +1,3 @@
-poradi: 10
 mestska_cast: Brno-Kníničky
 nazev: Elektřina z přehrady
 tema: Magnetické pole a elektromagnetická indukce
@@ -45,6 +44,7 @@ mise:
   - "<b>Železné jádro</b> pole výrazně zesílí."
   - "Pravidlo <b>pravé ruky</b>: palec proud, prsty siločáry."
   - "Magnetická indukce B se měří v <b>teslech (T)</b>."
+  - "Síla na vodič kolmý k poli: <b>F = B · I · l</b>. Na ní stojí elektromotory."
   kroky:
   - ["Změřit proud cívky", "Zahřátá cívka bere míň."]
   - ["Zkontrolovat jádro", "Vzduchová mezera pole zeslabí."]
@@ -54,8 +54,8 @@ mise:
   dokonceno: "Česle jsou čisté a kolo od kočárku už má nového majitele."
 - nazev: Napětí z pohybu
   klient: Školní exkurze
-  misto: ["ukázková místnost elektrárny", "výstava", "Přehradní", 49.23366, 16.52231]
-  problem: "Demonstrační stroj ukazuje žákům napětí, ale jen občas."
+  misto: ["interaktivní herna v technickém muzeu", "muzeum", "Purkyňova", 49.2278, 16.5815]
+  problem: "Exkurze z elektrárny končí v technickém muzeu v Králově Poli. Model generátoru tam ukazuje žákům napětí, ale jen občas."
   temata: ["Elektromagnetická indukce"]
   rozhovor:
   - jirka: "Tady mají studenti točit klikou a rozsvítit žárovku. Když přestanou točit, zhasne."
@@ -74,6 +74,7 @@ mise:
   - "Vodič pohybující se v poli: <b>U = B · l · v</b>."
   - "<b>Lenzův zákon</b>: indukovaný proud brání změně, která ho vyvolala."
   - "Víc závitů = víc napětí."
+  - "Vlastní indukce cívky: <b>U = L · ΔI / Δt</b>. Čím rychlejší vypnutí, tím vyšší napětí."
   kroky:
   - ["Vyzkoušet klidový magnet", "Nula. A to je správně."]
   - ["Zatočit klikou rychleji", "Rychlejší změna, větší napětí."]

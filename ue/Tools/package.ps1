@@ -1,5 +1,5 @@
 ﻿# Zabalí hru (Windows, 64 bit) a nainstaluje ji na tento počítač se zástupcem na ploše.
-param([string]$Config = 'Shipping', [string]$InstallDir = 'T:\Claude\TechnikVAkci-hra')
+param([string]$Config = 'Shipping', [string]$InstallDir = 'T:\Claude\TechnikVAkci-hra', [switch]$NoShortcut)
 $ue = Split-Path $PSScriptRoot -Parent
 $env:DOTNET_ROLL_FORWARD = 'LatestMajor'
 $out = "$ue\Build\Package"
@@ -19,6 +19,7 @@ if (Test-Path "$ue\.venv\Scripts\python.exe") {
     & "$ue\.venv\Scripts\python.exe" -I "$ue\Tools\teacher.py" (Join-Path $InstallDir 'Pro učitele.html')
 }
 $exe = Join-Path $InstallDir 'TechnikVAkci.exe'
+if ($NoShortcut) { "nainstalováno bez zástupce: $exe"; exit 0 }
 $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Technik v akci.lnk'))
 $lnk.TargetPath = $exe
 $lnk.WorkingDirectory = $InstallDir

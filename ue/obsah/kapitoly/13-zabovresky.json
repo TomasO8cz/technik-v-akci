@@ -1,6 +1,6 @@
 {
  "id": "13-zabovresky",
- "poradi": 13,
+ "poradi": 9,
  "mestska_cast": "Brno-Žabovřesky",
  "nazev": "Komu věřit",
  "tema": "Elektrická měření",
@@ -86,7 +86,16 @@
     "typ": "dílna",
     "ulice": "Minská",
     "lat": 49.21186,
-    "lon": 16.581
+    "lon": 16.581,
+    "mestska_cast": "Brno-Žabovřesky",
+    "zastavka": {
+     "nazev": "Burianovo náměstí",
+     "metru": 210,
+     "linky": [
+      "3",
+      "10"
+     ]
+    }
    },
    "problem": "Dva multimetry ukazují na stejném místě 228 V a 251 V.",
    "temata": [
@@ -176,7 +185,15 @@
     "typ": "provozovna",
     "ulice": "Hradecká",
     "lat": 49.21476,
-    "lon": 16.5874
+    "lon": 16.5874,
+    "mestska_cast": "Brno-Žabovřesky",
+    "zastavka": {
+     "nazev": "Tererova",
+     "metru": 220,
+     "linky": [
+      "12"
+     ]
+    }
    },
    "problem": "Tiskárna má večer všechno vypnuté, a přesto elektroměr běží.",
    "temata": [
@@ -266,7 +283,16 @@
     "typ": "dílna",
     "ulice": "Minská",
     "lat": 49.21186,
-    "lon": 16.581
+    "lon": 16.581,
+    "mestska_cast": "Brno-Žabovřesky",
+    "zastavka": {
+     "nazev": "Burianovo náměstí",
+     "metru": 210,
+     "linky": [
+      "3",
+      "10"
+     ]
+    }
    },
    "problem": "Regulátor otáček vysavače ukazuje na multimetru správné napětí, ale motor škube.",
    "temata": [
@@ -352,13 +378,46 @@
    "nazev": "Protokol, který obstojí",
    "klient": "Zkušebna spotřebičů",
    "misto": {
-    "popis": "zkušebna",
+    "popis": "metrologická zkušebna",
     "typ": "laboratoř",
-    "ulice": "Šumavská",
-    "lat": 49.20983,
-    "lon": 16.59007
+    "ulice": "Okružní",
+    "lat": 49.22393,
+    "lon": 16.62123,
+    "mestska_cast": "Brno-sever",
+    "zastavka": {
+     "nazev": "Halasovo náměstí",
+     "metru": 120,
+     "linky": [
+      "7",
+      "9",
+      "44",
+      "57",
+      "66",
+      "72",
+      "84"
+     ]
+    },
+    "cesta": {
+     "minut": 33,
+     "useky": [
+      {
+       "linka": "3",
+       "typ": "tramvaj",
+       "z": "Burianovo náměstí",
+       "do": "Moravské náměstí",
+       "minut": 10
+      },
+      {
+       "linka": "9",
+       "typ": "tramvaj",
+       "z": "Moravské náměstí",
+       "do": "Halasovo náměstí",
+       "minut": 10
+      }
+     ]
+    }
    },
-   "problem": "Zkušebna má ověřit výrobky z tržnice a její výsledky musí obstát před úřady.",
+   "problem": "Zkušebna v Lesné má ověřit výrobky z tržnice a její výsledky musí obstát před úřady.",
    "temata": [
     "Multimetr v praxi",
     "Přesnost a chyby",

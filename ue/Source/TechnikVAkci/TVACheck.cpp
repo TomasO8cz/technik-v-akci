@@ -1,4 +1,4 @@
-﻿// Kontrolní režimy hry (parametr -TVACheck=vozy|fps|zvuk). Výstupy jdou do Saved/Kontrola.
+﻿// Kontrolní režimy hry (parametr -TVACheck=vozy|fps|zvuk|ovladani|texty|nad|auto|jizda|ridic). Výstupy jdou do Saved/Kontrola.
 #include "ProceduralMeshComponent.h"
 #include "TVAGame.h"
 #include "TVACity.h"
@@ -8,6 +8,7 @@
 
 #include "AudioDevice.h"
 #include "ISubmixBufferListener.h"
+#include "TVASound.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Text/STextBlock.h"
@@ -366,6 +367,108 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             break;
         case 11: Shot(TEXT("jizda_3_kola")); Next(0.5f); break;
         default: Save(TEXT("jizda.txt")); Quit(); Check.Step = 99; break;
+        }
+        return;
+    }
+
+    // ------------------------------------------------------------ řízení MHD
+    if (CheckMode == TEXT("ridic"))
+    {
+        auto Note = [&](const TCHAR* What, bool bOk, const FString& Extra = FString())
+        {
+            Check.Report += FString::Printf(TEXT("%s  %s  %s\r\n"), bOk ? TEXT("OK   ") : TEXT("CHYBA"), What, *Extra);
+        };
+        switch (Check.Step)
+        {
+        case 0:
+            ApplySettings();
+            StartChapter(0);
+            Show(ETVAScreen::Play);
+            Next(8.f);
+            break;
+        case 1:
+        {
+            // nejbližší zastávka, odkud za chvíli něco jede; přednostně šalina
+            int32 Stop = -1;
+            double Best = 1e18;
+            for (int32 I = 0; I < Transit->GetStops().Num(); ++I)
+            {
+                const double D = FVector2D::Distance(Transit->GetStops()[I].Pos, FVector2D(PlayerPos()));
+                const float Wait = Transit->SecondsToDeparture(I, GameSeconds);
+                if (D < 300000.0 && D < Best && Wait > 25.f && Wait < 170.f)
+                {
+                    Best = D;
+                    Stop = I;
+                }
+            }
+            Note(TEXT("zastavka s odjezdem"), Stop >= 0, Stop >= 0 ? Transit->GetStops()[Stop].Name : FString());
+            if (Stop < 0) { Check.Step = 99; Save(TEXT("ridic.txt")); Quit(); break; }
+            FastTravel(Transit->GetStops()[Stop].Pos + FVector2D(350, 350));
+            Show(ETVAScreen::Play);
+            Check.Index = 0;
+            Next(3.f);
+            break;
+        }
+        case 2:
+            Show(ETVAScreen::Play);
+            if (Transit->Boardable(Hero->GetActorLocation()) < 0 && Check.Index++ < 200) { Check.Wait = 1.f; break; }
+            KeyTakeOver();
+            Note(TEXT("F = prevzit rizeni"), Transit->IsDriven(), Transit->DriveStatus(GameSeconds));
+            Next(1.5f);
+            break;
+        case 3:
+            Shot(TEXT("ridic_1_zastavka"));
+            Next(0.5f);
+            break;
+        case 4:
+        {
+            if (Transit->Driving().bDoors) { Interact(); }
+            Note(TEXT("zavrit dvere"), !Transit->Driving().bDoors, Transit->DriveStatus(GameSeconds));
+            Check.Index = 0;
+            Next(0.5f);
+            break;
+        }
+        case 5: // automatický řidič: rozjet, před zastávkou brzdit a zastavit
+        {
+            Show(ETVAScreen::Play);
+            const float V = Transit->Driving().Speed;
+            const double Off = Transit->StopDistance();
+            const bool bBrakeNow = Off < V * V / (2.0 * 200.0) + 150.0;
+            Transit->Drive(bBrakeNow ? (Off > 300.0 && V < 250.f ? 0.6f : -1.f) : 1.f, 1.f, false, GameSeconds, FMath::Min(DeltaSeconds, 0.05f));
+            Check.Wait = 0.f;
+            if (Check.Time > 4.f && Check.Index == 0) { Check.Index = 1; Shot(TEXT("ridic_2_jizda")); }
+            if ((V < 1.f && Off < 600.0 && Check.Time > 3.f) || Check.Time > 150.f)
+            {
+                Note(TEXT("dojet a zastavit v zastavce"), FMath::Abs(Off) < 1200.0, FString::Printf(TEXT("od sloupku %.1f m za %.0f s"), Off / 100.0, Check.Time));
+                Next(0.5f);
+            }
+            break;
+        }
+        case 6:
+        {
+            const int32 Coins = GI->Save->Coins;
+            Interact();
+            Note(TEXT("dvere v zastavce, odmena"), Transit->Driving().Served == 1 && GI->Save->Coins > Coins,
+                 FString::Printf(TEXT("+%d Kc, zpozdeni %.0f s"), GI->Save->Coins - Coins, Transit->Delay(GameSeconds)));
+            Next(1.5f);
+            break;
+        }
+        case 7: Shot(TEXT("ridic_3_dvere")); Next(0.5f); break;
+        case 8:
+        {
+            const int32 Trip = Transit->Driving().Trip;
+            FVector Before, After;
+            float Yaw;
+            int32 Dwell, NextStop;
+            Transit->State(Trip, GameSeconds, Before, Yaw, Dwell, NextStop);
+            KeyTakeOver();
+            const bool bState = Transit->State(Trip, GameSeconds, After, Yaw, Dwell, NextStop);
+            Note(TEXT("predat rizeni: vuz pokracuje z mista"), !Transit->IsDriven() && bState && FVector::Dist2D(Before, After) < 1500.0,
+                 FString::Printf(TEXT("posun %.1f m"), FVector::Dist2D(Before, After) / 100.0));
+            Next(1.f);
+            break;
+        }
+        default: Save(TEXT("ridic.txt")); Quit(); Check.Step = 99; break;
         }
         return;
     }
@@ -742,12 +845,49 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
         case 7: Note(TEXT("video alarm")); SkipVideo(); Next(1.f); break;
         case 8: Check.Audio.Take(); PlayVideo(TEXT("finale"), []() {}); Next(5.f); break;
         case 9: Note(TEXT("video finale")); SkipVideo(); Next(1.f); break;
-        case 10:
+        case 10: Dialog.Lines.Reset(); StopVoice(); Show(ETVAScreen::Play); Next(2.f); break;
+        case 11: Check.Audio.Take(); Next(3.f); break;
+        case 12: Note(TEXT("ruch mesta, stojim")); SummonCar(); Next(2.f); break;
+        case 13: Show(ETVAScreen::Play); Interact(); Next(3.f); break;
+        case 14: Note(IsDriving() ? TEXT("dodavka: start a volnobeh") : TEXT("CHYBA: nenastoupil")); SendKey(EKeys::W, true); Next(5.f); break;
+        case 15: Note(TEXT("dodavka: jizda")); SendKey(EKeys::W, false); Next(3.f); break;
+        case 16:
+        {
+            if (Car) { Car->Stop(); }
+            Interact();
+            int32 Stop = -1;
+            double Best = 1e18;
+            for (int32 I = 0; I < Transit->GetStops().Num(); ++I)
+            {
+                const double D = FVector2D::Distance(Transit->GetStops()[I].Pos, FVector2D(PlayerPos()));
+                const float Wait = Transit->SecondsToDeparture(I, GameSeconds);
+                if (D < Best && Wait > 20.f && Wait < 170.f) { Best = D; Stop = I; }
+            }
+            if (Stop >= 0) { FastTravel(Transit->GetStops()[Stop].Pos + FVector2D(350, 350)); }
+            Show(ETVAScreen::Play);
+            Check.Index = 0;
+            Next(3.f);
+            break;
+        }
+        case 17:
+        {
+            Show(ETVAScreen::Play);
+            const int32 Trip = Transit->Boardable(Hero->GetActorLocation());
+            if (Trip < 0 && Check.Index++ < 200) { Check.Wait = 1.f; break; }
+            Check.Audio.Take();
+            if (Trip >= 0) { BoardTrip(Trip); }
+            Next(6.f);
+            break;
+        }
+        case 18: Note(IsRiding() ? TEXT("ve voze: gong, linka, smer") : TEXT("CHYBA: nenastoupil do MHD")); Next(25.f); break;
+        case 19: Note(TEXT("jizda MHD a hlaseni zastavek")); Next(0.5f); break;
+        case 20:
+            Check.Report += FString::Printf(TEXT("zvuku v katalogu: %d\r\n"), Sounds ? Sounds->Known() : 0);
             Device->UnregisterSubmixBufferListener(&Check.Audio);
             Save(TEXT("zvuk.txt"));
             Next(1.f);
             break;
-        case 11: Quit(); Check.Step = 99; break;
+        case 21: Quit(); Check.Step = 99; break;
         default: break;
         }
         return;

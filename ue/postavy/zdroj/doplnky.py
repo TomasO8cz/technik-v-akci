@@ -23,8 +23,28 @@ class Kit:
         W = weights(body_all, bones); hc = np.array([v.co for v in body_all.data.vertices])
         self.head = hc[W[:, bones.index("head")] > .6]
 
+    def lic(self, bm):
+        """Otočí stěny lícem ven. Hry kreslí jen líc, obrácený díl by byl vidět zevnitř. Otevřené pásky se řídí nejbližším povrchem těla nebo oblečení."""
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.normal_update(); zb = set(bm.faces)
+        while zb:
+            q = [zb.pop()]; ost = []
+            while q:
+                f = q.pop(); ost.append(f)
+                for e in f.edges:
+                    for g in e.link_faces:
+                        if g in zb: zb.discard(g); q.append(g)
+            if not any(len(e.link_faces) == 1 for f in ost for e in f.edges):
+                m = ost[0].verts[0].co.copy(); ob = sum((f.verts[0].co - m).dot((f.verts[i].co - m).cross(f.verts[i + 1].co - m)) for f in ost for i in range(1, len(f.verts) - 1))
+                if ob < 0: bmesh.ops.reverse_faces(bm, faces=ost)                  # recalc se u dílů s velkým víkem občas splete
+                continue
+            s = 0
+            for f in ost:
+                c = f.calc_center_median(); n = min((b.find_nearest(c) for b in (self.bvh, self._skin_bvh())), key=lambda t: t[3] if t[3] is not None else 9)[1]
+                if n is not None: s += f.normal.dot(n) * f.calc_area()
+            if s < 0: bmesh.ops.reverse_faces(bm, faces=ost)
+
     def add(self, bm, color, bone=None, name="dil", uvs=None):
-        me = bpy.data.meshes.new(name); bm.normal_update(); bm.to_mesh(me); bm.free()
+        self.lic(bm); me = bpy.data.meshes.new(name); bm.normal_update(); bm.to_mesh(me); bm.free()
         o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
         uv = me.uv_layers.new(name="UVMap")
         for p in me.polygons:

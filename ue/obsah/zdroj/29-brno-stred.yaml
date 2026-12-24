@@ -1,4 +1,3 @@
-poradi: 29
 mestska_cast: Brno-střed
 nazev: Světla v divadle
 tema: Světelná technika a velké opakování
@@ -126,7 +125,7 @@ mise:
   - viktor: "Šidlo! Je v zákulisí a zapojil tu svou krabici do zásuvky!"
   - sidlo: "Ať všichni vidí, co dokáže SidiVolt!"
   - ty: "Prásk. Zkrat v krabici. A teď se dívej: vypadl <b>jen jeden jistič</b>. Ten nejbližší."
-  - viktor: "Selektivita! Z Nového Lískovce. Zbytek jeviště svítí dál a diváci tleskají, myslí si, že to patří k představení."
+  - viktor: "Selektivita! Vypnul jen jistič nejblíž poruše. Zbytek jeviště svítí dál a diváci tleskají, myslí si, že to patří k představení."
   - zuzana: "Levou stranu přebírám na záložní reflektory. Hotovo. <b>Čtyři vteřiny</b>."
   - dana: "Skříň je odpojená, zajištěná a nikdo na ni nesahá. Je to důkaz."
   - inspektorka: "A to byl ten poslední, který mi chyběl. Pane Šidlo, tady jsou vaše jističe, nabíječky, baterie, moduly i kabely. <b>Venku</b> na vás čeká policie."

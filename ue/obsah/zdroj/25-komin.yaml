@@ -1,4 +1,3 @@
-poradi: 25
 mestska_cast: Brno-Komín
 nazev: Trolejbus na zkoušku
 tema: Trakce a výkonová elektronika
@@ -86,8 +85,8 @@ mise:
   dokonceno: "Dědeček jede. Pan Beneš si otřel oči. Prý od uhlíkového prachu."
 - nazev: Brzda, která vyrábí
   klient: Vozovna Komín
-  misto: ["zkušební trať u vozovny", "ulice", "Jundrovská", 49.21524, 16.55754]
-  problem: "Při brzdění se nevrací energie a hlídač izolace hlásí závadu."
+  misto: ["točna trolejbusů v Kohoutovicích", "ulice", "Jírovcova", 49.18831, 16.53411]
+  problem: "Trolejbus při zkušební jízdě do kopce uvízl v Kohoutovicích. Hlídač izolace hlásí závadu a při brzdění se nevracela energie."
   temata: ["Trolej a rekuperace"]
   rozhovor:
   - mila: "Než kdokoli nastoupí: <b>hlídač izolace</b> svítí červeně. Vůz je připojený k troleji, takže stop, nikdo se ho nedotýká."

@@ -1,4 +1,7 @@
 ﻿#include "TVAPawns.h"
+#include "AnimationRuntime.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
 #include "TechnikVAkci.h"
 #include "Camera/CameraComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -106,12 +109,60 @@ void ATVACharacter::Gesture(const FString& Name, float Seconds)
 {
     GestureTime = Seconds;
     Body.Play(GetMesh(), Name, true);
+    SetTool(Name);
+}
+
+void ATVACharacter::SetTool(const FString& Anim)
+{
+    for (UStaticMeshComponent* T : Tools)
+    {
+        if (T) { T->DestroyComponent(); }
+    }
+    Tools.Reset();
+    ToolAnim = Anim;
+    struct FHeld { const TCHAR* Anim; const TCHAR* Model; const TCHAR* Bone; };
+    static const FHeld Held[] = {
+        {TEXT("Measure"), TEXT("SM_Hrot_R"), TEXT("hand_r")}, {TEXT("Measure"), TEXT("SM_Hrot_L"), TEXT("hand_l")},
+        {TEXT("MeterHold"), TEXT("SM_Multimetr"), TEXT("hand_l")}, {TEXT("Screw"), TEXT("SM_Sroubovak"), TEXT("hand_r")},
+        {TEXT("Wire"), TEXT("SM_Vodic_R"), TEXT("hand_r")}, {TEXT("Wire"), TEXT("SM_Vodic_L"), TEXT("hand_l")},
+        {TEXT("Crimp"), TEXT("SM_Kleste"), TEXT("hand_r")}, {TEXT("Crimp"), TEXT("SM_Vodic_L"), TEXT("hand_l")},
+        {TEXT("Drill"), TEXT("SM_Vrtacka"), TEXT("hand_r")}, {TEXT("Tablet"), TEXT("SM_Tablet"), TEXT("hand_l")},
+        {TEXT("RepairLoop"), TEXT("SM_Sroubovak"), TEXT("hand_r")}, {TEXT("Phone"), TEXT("SM_Mobil"), TEXT("hand_r")}};
+    const USkeletalMesh* Skin = GetMesh()->GetSkeletalMeshAsset();
+    if (!Skin)
+    {
+        return;
+    }
+    const FReferenceSkeleton& Bones = Skin->GetRefSkeleton();
+    for (const FHeld& H : Held)
+    {
+        if (Anim != H.Anim)
+        {
+            continue;
+        }
+        UStaticMesh* Model = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Postavy/Rekvizity/%s.%s"), H.Model, H.Model),
+                                                     nullptr, LOAD_NoWarn | LOAD_Quiet);
+        const int32 Bone = Bones.FindBoneIndex(H.Bone);
+        if (!Model || Bone == INDEX_NONE)
+        {
+            continue;
+        }
+        UStaticMeshComponent* T = NewObject<UStaticMeshComponent>(this);
+        T->SetStaticMesh(Model);
+        T->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        T->AttachToComponent(GetMesh(), FAttachmentTransformRules::KeepRelativeTransform, H.Bone);
+        // nářadí je vymodelované tam, kde by v klidové póze bylo v ruce
+        T->SetRelativeTransform(FAnimationRuntime::GetComponentSpaceTransformRefPose(Bones, Bone).Inverse());
+        T->RegisterComponent();
+        Tools.Add(T);
+    }
 }
 
 void ATVACharacter::Landed(const FHitResult& Hit)
 {
     Super::Landed(Hit);
     LandTime = 0.25f;
+    Body.Play(GetMesh(), TEXT("JumpLand"), false);
 }
 
 void ATVACharacter::Tick(float DeltaSeconds)
@@ -119,29 +170,60 @@ void ATVACharacter::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     LandTime -= DeltaSeconds;
     GestureTime -= DeltaSeconds;
+    if (Tools.Num() && Body.Current != ToolAnim)
+    {
+        SetTool(FString()); // pohyb nebo jiná animace: nářadí zmizí
+    }
     const float Speed = GetVelocity().Size2D();
     if (GetCharacterMovement()->IsFalling())
     {
-        Body.Play(GetMesh(), TEXT("JumpLoop"));
+        if (!bAir && GetVelocity().Z > 100.f)
+        {
+            Body.Play(GetMesh(), TEXT("JumpStart"), false);
+            LandTime = 0.3f;
+        }
+        else if (LandTime <= 0.f)
+        {
+            Body.Play(GetMesh(), TEXT("JumpLoop"));
+        }
+        bAir = true;
         GestureTime = 0.f;
+        StillTime = 0.f;
     }
     else if (Speed > 10.f)
     {
+        bAir = false;
         GestureTime = 0.f;
+        StillTime = 0.f;
         const bool bRun = Speed > 330.f;
-        Body.Play(GetMesh(), bRun ? TEXT("Run") : TEXT("Walk"));
-        GetMesh()->SetPlayRate(FMath::Clamp(Speed / (bRun ? 480.f : 160.f), 0.6f, 1.5f));
+        const bool bSprint = Speed > 560.f;
+        Body.Play(GetMesh(), bSprint ? TEXT("Sprint") : bRun ? TEXT("Run") : TEXT("Walk"));
+        GetMesh()->SetPlayRate(FMath::Clamp(Speed / (bSprint ? 620.f : bRun ? 480.f : 160.f), 0.6f, 1.5f));
         return;
     }
-    else if (GestureTime <= 0.f && LandTime <= 0.f)
+    else
     {
-        Body.Play(GetMesh(), TEXT("Idle"));
+        bAir = false;
+        if (GestureTime <= 0.f && LandTime <= 0.f)
+        {
+            StillTime += DeltaSeconds;
+            if (StillTime > 20.f)
+            {
+                StillTime = 0.f;
+                Gesture(TEXT("Phone"), 6.f);
+            }
+            else
+            {
+                Body.Play(GetMesh(), TEXT("Idle"));
+            }
+        }
     }
     GetMesh()->SetPlayRate(1.f);
 }
 
 ATVANpc::ATVANpc()
 {
+    PrimaryActorTick.bCanEverTick = true;
     RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
     Mesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Mesh"));
     Mesh->SetupAttachment(RootComponent);
@@ -162,7 +244,36 @@ void ATVANpc::SetSkin(const FTVASkin* Skin)
 
 void ATVANpc::SetTalking(bool bTalking)
 {
-    Body.Play(Mesh, bTalking ? TEXT("Talk") : TEXT("Wait"));
+    bTalks = bTalking;
+    Reacting = 0.f;
+    Change = 0.f;
+}
+
+void ATVANpc::React(const FString& Anim, float Seconds)
+{
+    Reacting = Seconds;
+    Body.Play(Mesh, Anim, false);
+}
+
+void ATVANpc::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    if (Reacting > 0.f)
+    {
+        Reacting -= DeltaSeconds;
+        Change = 0.f;
+        return;
+    }
+    Change -= DeltaSeconds;
+    if (Change > 0.f)
+    {
+        return;
+    }
+    // střídá postoje, ať zákazník nevypadá jako figurína
+    static const TCHAR* Talking[] = {TEXT("Talk"), TEXT("Explain"), TEXT("Talk"), TEXT("Listen")};
+    static const TCHAR* Waiting[] = {TEXT("Wait"), TEXT("HandsOnHips"), TEXT("LookAround"), TEXT("Wait"), TEXT("CheckWatch"), TEXT("Think")};
+    Body.Play(Mesh, bTalks ? Talking[FMath::RandHelper(4)] : Waiting[FMath::RandHelper(6)]);
+    Change = FMath::FRandRange(4.f, 8.f);
 }
 
 namespace

@@ -92,7 +92,20 @@
     "typ": "panelový dům",
     "ulice": "Osová",
     "lat": 49.16923,
-    "lon": 16.56706
+    "lon": 16.56706,
+    "mestska_cast": "Brno-Starý Lískovec",
+    "zastavka": {
+     "nazev": "Osová",
+     "metru": 30,
+     "linky": [
+      "6",
+      "7",
+      "8",
+      "25",
+      "50",
+      "69"
+     ]
+    }
    },
    "problem": "Chrániče v bytech nereagují na tlačítko TEST.",
    "temata": [
@@ -179,11 +192,38 @@
    "misto": {
     "popis": "byt s původní instalací",
     "typ": "byt",
-    "ulice": "Kurská",
-    "lat": 49.16884,
-    "lon": 16.55487
+    "ulice": "Nováčkova",
+    "lat": 49.20971,
+    "lon": 16.63053,
+    "mestska_cast": "Brno-sever",
+    "zastavka": {
+     "nazev": "Vozovna Husovice",
+     "metru": 180,
+     "linky": [
+      "4"
+     ]
+    },
+    "cesta": {
+     "minut": 35,
+     "useky": [
+      {
+       "linka": "7",
+       "typ": "tramvaj",
+       "z": "Osová",
+       "do": "Hlavní nádraží",
+       "minut": 13
+      },
+      {
+       "linka": "4",
+       "typ": "tramvaj",
+       "z": "Hlavní nádraží",
+       "do": "Vozovna Husovice",
+       "minut": 10
+      }
+     ]
+    }
    },
-   "problem": "V bytě s původními hliníkovými rozvody chce technik přidat chránič, ale nejde to zapojit.",
+   "problem": "Domovníkova sestra Olga bydlí v Husovicích. V bytě s původními hliníkovými rozvody chce technik přidat chránič, ale nejde to zapojit.",
    "temata": [
     "Sítě TN, TT a IT"
    ],
@@ -275,7 +315,36 @@
     "typ": "dílna",
     "ulice": "U hřiště",
     "lat": 49.16816,
-    "lon": 16.5587
+    "lon": 16.5587,
+    "mestska_cast": "Brno-Starý Lískovec",
+    "zastavka": {
+     "nazev": "Dunajská",
+     "metru": 240,
+     "linky": [
+      "6",
+      "7",
+      "69"
+     ]
+    },
+    "cesta": {
+     "minut": 39,
+     "useky": [
+      {
+       "linka": "4",
+       "typ": "tramvaj",
+       "z": "Vozovna Husovice",
+       "do": "Körnerova",
+       "minut": 6
+      },
+      {
+       "linka": "7",
+       "typ": "tramvaj",
+       "z": "Körnerova",
+       "do": "Dunajská",
+       "minut": 19
+      }
+     ]
+    }
    },
    "problem": "Matěj upravil vidlici stojanové vrtačky a od té doby ho kovový kryt kope.",
    "temata": [
@@ -365,7 +434,20 @@
     "typ": "panelový dům",
     "ulice": "Osová",
     "lat": 49.16923,
-    "lon": 16.56706
+    "lon": 16.56706,
+    "mestska_cast": "Brno-Starý Lískovec",
+    "zastavka": {
+     "nazev": "Osová",
+     "metru": 30,
+     "linky": [
+      "6",
+      "7",
+      "8",
+      "25",
+      "50",
+      "69"
+     ]
+    }
    },
    "problem": "Nové chrániče jsou na místě. Každý byt musí projít měřením, než dostane proud.",
    "temata": [
