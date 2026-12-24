@@ -45,31 +45,76 @@ def finish(mat):
     eal.save_loaded_asset(mat)
 
 
+NOISE = """
+struct FN {
+  float H(float2 q) { q = fmod(abs(q), 4096.0); float3 a = frac(float3(q.xyx) * 0.1031); a += dot(a, a.yzx + 33.33); return frac((a.x + a.y) * a.z); }
+  float N(float2 x) { float2 i = floor(x); float2 f = frac(x); f = f*f*(3-2*f);
+    return lerp(lerp(H(i), H(i+float2(1,0)), f.x), lerp(H(i+float2(0,1)), H(i+float2(1,1)), f.x), f.y); }
+};
+FN n;
+"""
+
+
 def terrain_material():
+    """Ortofoto v dálce, zblízka dlažba nebo tráva obarvená podle ortofota (fotka je tam jen rozmazaná)."""
     m = new_material("M_Terrain")
-    tex = node(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, 0, parameter_name="Ortho",
+    tex = node(m, unreal.MaterialExpressionTextureObjectParameter, -700, 0, parameter_name="Ortho",
                texture=eal.load_asset("/Engine/EngineResources/DefaultTexture"))
-    near = node(m, unreal.MaterialExpressionWorldPosition, -700, 250)
-    # jemný šum zblízka, ať ortofoto není jen rozmazaná plocha
-    c = custom(m, """
+    uv = node(m, unreal.MaterialExpressionTextureCoordinate, -700, 180)
+    pos = node(m, unreal.MaterialExpressionWorldPosition, -700, 300)
+    cam = node(m, unreal.MaterialExpressionCameraPositionWS, -700, 450)
+    c = custom(m, NOISE + """
+float3 sharp = Texture2DSample(Tex, TexSampler, UV).rgb;
+float3 avg = Texture2DSampleLevel(Tex, TexSampler, UV, 3.5).rgb;
 float2 p = P.xy / 100.0;
-float2 i = floor(p * 6.0); float2 f = frac(p * 6.0); f = f*f*(3-2*f);
-#define H(q) frac(sin(dot(q, float2(127.1, 311.7))) * 43758.5453)
-float n = lerp(lerp(H(i), H(i+float2(1,0)), f.x), lerp(H(i+float2(0,1)), H(i+float2(1,1)), f.x), f.y);
-float fade = saturate(1.0 - length(fwidth(p)) * 8.0);
-return T * (1.08 + (n - 0.5) * 0.28 * fade);
-""", {"T": (tex, "RGB"), "P": (near, "")})
+float dist = length(Cam - P) / 100.0;
+float near = 1.0 - smoothstep(18.0, 75.0, dist);
+float aa = saturate(1.0 - max(length(ddx(p)), length(ddy(p))) * 14.0);
+float lum = dot(avg, float3(0.3, 0.59, 0.11));
+float grass = smoothstep(0.98, 1.12, avg.g / max(max(avg.r, avg.b * 1.15), 0.001));
+float blades = n.N(p * 14.0) * 0.6 + n.N(p * 3.0) * 0.4;
+float3 g = avg * float3(0.85, 1.05, 0.7) * (1.0 + (blades - 0.5) * 0.9 * aa + (n.N(p * 0.35) - 0.5) * 0.35);
+float2 tile = abs(frac(p / 0.6) - 0.5);
+float joint = smoothstep(0.455, 0.49, max(tile.x, tile.y)) * aa;
+float grain = n.N(p * 22.0) * 0.5 + n.N(p * 6.0) * 0.5;
+float3 base = lerp(avg, lum * float3(1.03, 1.0, 0.95), 0.7) * 0.9 + 0.015;
+float3 pave = base * (1.0 + (grain - 0.5) * 0.35 * aa + (n.N(p * 0.25) - 0.5) * 0.22 - joint * 0.28);
+float3 detail = lerp(pave, g, grass);
+return lerp(sharp * 1.05, lerp(detail, sharp, 0.1), near);
+""", {"Tex": (tex, ""), "UV": (uv, ""), "P": (pos, ""), "Cam": (cam, "")})
     mel.connect_material_property(c, "", unreal.MaterialProperty.MP_BASE_COLOR)
     const(m, 0.95, unreal.MaterialProperty.MP_ROUGHNESS, 450)
-    const(m, 0.15, unreal.MaterialProperty.MP_SPECULAR, 550)
+    const(m, 0.12, unreal.MaterialProperty.MP_SPECULAR, 550)
     finish(m)
 
+
+def road_material():
+    """Silnice, chodníky a koleje: barva z vrcholů se zrnem asfaltu."""
+    m = new_material("M_Road")
+    vc = node(m, unreal.MaterialExpressionVertexColor, -700, 0)
+    pos = node(m, unreal.MaterialExpressionWorldPosition, -700, 250)
+    c = custom(m, NOISE + """
+float2 p = P.xy / 100.0;
+float aa = saturate(1.0 - max(length(ddx(p)), length(ddy(p))) * 14.0);
+float grain = n.N(p * 25.0) * 0.55 + n.N(p * 7.0) * 0.45;
+float patch = n.N(p * 0.45) * 0.6 + n.N(p * 0.09) * 0.4;
+return pow(abs(Col), 2.2) * 0.82 * (1.0 + (grain - 0.5) * 0.55 * aa + (patch - 0.5) * 0.3);
+""", {"Col": (vc, ""), "P": (pos, "")})
+    mel.connect_material_property(c, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    const(m, 0.88, unreal.MaterialProperty.MP_ROUGHNESS, 300)
+    const(m, 0.2, unreal.MaterialProperty.MP_SPECULAR, 400)
+    m.set_editor_property("two_sided", True)
+    finish(m)
 
 def roof_material():
     m = new_material("M_Roof")
     tex = node(m, unreal.MaterialExpressionTextureSampleParameter2D, -700, 0, parameter_name="Ortho",
                texture=eal.load_asset("/Engine/EngineResources/DefaultTexture"))
-    mel.connect_material_property(tex, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    # svislé plochy (komíny, věže) by z leteckého snímku dostaly jen šmouhy, proto dostanou beton
+    nrm = node(m, unreal.MaterialExpressionVertexNormalWS, -700, 220)
+    c = custom(m, "return lerp(float3(0.23, 0.215, 0.2), T, smoothstep(0.2, 0.4, abs(N.z)));",
+               {"T": (tex, "RGB"), "N": (nrm, "")})
+    mel.connect_material_property(c, "", unreal.MaterialProperty.MP_BASE_COLOR)
     const(m, 0.8, unreal.MaterialProperty.MP_ROUGHNESS, 300)
     const(m, 0.25, unreal.MaterialProperty.MP_SPECULAR, 400)
     m.set_editor_property("two_sided", True)
@@ -98,6 +143,11 @@ return float3(win, saturate(frame + cross), detail);
     color = custom(m, """
 float3 base = pow(abs(Col), 2.2);
 base *= lerp(0.62, 1.0, step(0.7, UV.y));
+float2 wp = fmod(abs(UV), 512.0) * 3.0;
+float2 wi = floor(wp); float2 wf = frac(wp); wf = wf*wf*(3-2*wf);
+#define WH(q) frac(sin(dot(q, float2(12.9898, 78.233))) * 43758.5453)
+float stain = lerp(lerp(WH(wi), WH(wi+float2(1,0)), wf.x), lerp(WH(wi+float2(0,1)), WH(wi+float2(1,1)), wf.x), wf.y);
+base *= 0.92 + 0.13 * stain * M.z + 0.065 * (1 - M.z);
 float2 cell = floor(float2(UV.x / 2.6, UV.y / 3.0));
 float h = frac(sin(dot(cell, float2(12.9898, 78.233))) * 43758.5453);
 float3 glass = lerp(float3(0.025, 0.04, 0.07), float3(0.11, 0.16, 0.24), h * M.z + 0.5 * (1 - M.z));
@@ -189,7 +239,7 @@ def level():
 
 def main():
     eal.make_directory(DIR)
-    for f in (terrain_material, roof_material, wall_material, tint_material, glow_material, video_material):
+    for f in (terrain_material, road_material, roof_material, wall_material, tint_material, glow_material, video_material):
         f()
     vertex_material("M_Flat", 0.9, 0.2)
     vertex_material("M_Water", 0.08, 0.5)

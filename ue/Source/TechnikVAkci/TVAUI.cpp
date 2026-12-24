@@ -180,7 +180,7 @@ namespace
     }
 
     TSharedRef<SButton> Button(const FString& Text, TFunction<void()> Click, const FButtonStyle* Style = nullptr,
-                               int32 Size = 18, bool bEnabled = true)
+                               int32 Size = 18, bool bEnabled = true, float WrapAt = 0.f)
     {
         return SNew(SButton)
             .ButtonStyle(Style ? Style : TVAStyle::Plain())
@@ -194,8 +194,9 @@ namespace
                 return FReply::Handled();
             })
             [
+                // automatické zalamování v tlačítku láme text zbytečně, zalamuje se jen na zadanou šířku
                 SNew(STextBlock).Text(T(Text)).Font(TVAStyle::Font(Size, "Bold")).ColorAndOpacity(TVAStyle::Ink)
-                    .AutoWrapText(true)
+                    .WrapTextAt(WrapAt)
             ];
     }
 
@@ -304,7 +305,7 @@ namespace
             };
             auto Dot = [&](const FVector2D& At, float R, const FLinearColor& C, int32 L)
             {
-                static const FSlateRoundedBoxBrush Round(FLinearColor::White, 100.f);
+                static const FSlateRoundedBoxBrush Round(FLinearColor::White); // bez poloměru = kruh
                 Rect(At - FVector2D(R, R), FVector2D(2 * R, 2 * R), &Round, C, L);
             };
             auto Text = [&](const FVector2D& At, const FString& S, int32 FontSize, const FLinearColor& C, int32 L)
@@ -571,7 +572,7 @@ namespace
             FVector2D P(Screen.X / VX * Size.X, Screen.Y / VY * Size.Y);
             P.X = FMath::Clamp(P.X, 40.0, Size.X - 40.0);
             P.Y = FMath::Clamp(P.Y, 160.0, Size.Y - 200.0);
-            static const FSlateRoundedBoxBrush Round(FLinearColor::White, 100.f);
+            static const FSlateRoundedBoxBrush Round(FLinearColor::White); // bez poloměru = kruh
             auto Dot = [&](float R, const FLinearColor& C, int32 L)
             {
                 FSlateDrawElement::MakeBox(Out, L, G.ToPaintGeometry(P - FVector2D(R, R), FVector2D(2 * R, 2 * R)), &Round, ESlateDrawEffect::None, C);
@@ -622,7 +623,7 @@ void STVARoot::Construct(const FArguments& Args)
                     SNew(SBorder).BorderImage(TVAStyle::CardBrush()).Padding(FMargin(20, 12))
                     [
                         SNew(STextBlock).Text_Lambda([this]() { return T(PC->ToastText); })
-                            .Font(TVAStyle::Font(19, "Bold")).ColorAndOpacity(TVAStyle::Gold).AutoWrapText(true)
+                            .Font(TVAStyle::Font(19, "Bold")).ColorAndOpacity(TVAStyle::Gold).WrapTextAt(820.f)
                             .Justification(ETextJustify::Center)
                     ]
                 ]
@@ -721,7 +722,7 @@ TSharedRef<SWidget> STVARoot::Menu()
     {
         List->AddSlot().AutoHeight().Padding(0, 5)[Button(Text, Click, Style, 21)];
     };
-    List->AddSlot().AutoHeight()[Label(TEXT("TECHNIK V AKCI"), 46, TVAStyle::Ink, "Bold")];
+    List->AddSlot().AutoHeight()[Line(TEXT("TECHNIK V AKCI"), 46, TVAStyle::Ink, "Bold")];
     List->AddSlot().AutoHeight().Padding(0, 0, 0, 22)[Label(TEXT("Elektro a počítačové sítě v ulicích Brna"), 18, TVAStyle::Gold)];
 
     // pokračovat v první rozpracované kapitole
@@ -752,7 +753,7 @@ TSharedRef<SWidget> STVARoot::Menu()
 
     return SNew(SOverlay)
         + SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(70, 0, 0, 0)
-        [SNew(SBox).WidthOverride(500)[Box(List, nullptr, FMargin(34))]];
+        [SNew(SBox).WidthOverride(560)[Box(List, nullptr, FMargin(34))]];
 }
 
 TSharedRef<SWidget> STVARoot::Chapters()
@@ -953,6 +954,11 @@ TSharedRef<SWidget> STVARoot::Results()
             [Button(TEXT("Exportovat pro učitele (CSV)"), [this]() { PC->Game()->Write(); ExportedPath = PC->ExportResults(); Refresh(); }, TVAStyle::Primary(), 16)]
             + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(14, 0)
             [Label(ExportedPath.IsEmpty() ? FString() : TEXT("Uloženo: ") + ExportedPath, 13, TVAStyle::Dim)]
+            + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+            [
+                ExportedPath.IsEmpty() ? SNullWidget::NullWidget : StaticCastSharedRef<SWidget>(Button(TEXT("Otevřít složku"),
+                    [this]() { FPlatformProcess::ExploreFolder(*ExportedPath); }, nullptr, 14))
+            ]
         ];
     return Window(TEXT("Výsledky"), V, [this]() { PC->Game()->Write(); PC->Back(); }, 900, 860);
 }
@@ -1161,7 +1167,7 @@ TSharedRef<SWidget> STVARoot::Quiz()
         }
         V->AddSlot().AutoHeight().Padding(0, 5)
         [
-            Button(FString::Printf(TEXT("%d.  %s%s"), I + 1, *Q.Q.Options[Q.Order[I]], *Mark), [this, I]() { PC->Choose(I); }, Style, 18)
+            Button(FString::Printf(TEXT("%d.  %s%s"), I + 1, *Q.Q.Options[Q.Order[I]], *Mark), [this, I]() { PC->Choose(I); }, Style, 18, true, 880.f)
         ];
     }
     if (Q.Answered())

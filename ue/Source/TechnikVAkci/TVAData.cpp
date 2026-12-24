@@ -366,7 +366,7 @@ namespace TVAData
             const FString Asset = FPaths::GetBaseFilename(Str(E, TEXT("mesh")));
             S.MeshPath = FString::Printf(TEXT("/Game/Postavy/Modely/%s.%s"), *Asset, *Asset);
             S.AnimPrefix = TEXT("/Game/Postavy/Animace/A_");
-            S.ThumbPath = FString::Printf(TEXT("/Game/Postavy/Nahledy/T_Nahled_%s.T_Nahled_%s"), *S.Id, *S.Id);
+            S.ThumbPath = FString::Printf(TEXT("/Game/Postavy/Nahledy/%s.%s"), *S.Id, *S.Id);
             const FString Rarity = Str(E, TEXT("vzacnost"));
             S.bCommon = Rarity.IsEmpty() || Rarity == TEXT("běžná");
             if (!S.Id.IsEmpty() && !Asset.IsEmpty())

@@ -57,6 +57,8 @@ public:
     /** Výška terénu v cm; vrací false mimo mapu. */
     bool HeightAt(const FVector2D& Pos, float& OutZ) const;
     FString StreetAt(const FVector2D& Pos) const;
+    /** Nejbližší bod pojmenované silnice a její směr. */
+    bool NearestRoad(const FVector2D& Pos, double MaxDist, FVector2D& Out, FVector2D& OutDir) const;
     /** Nejbližší bod ulice s daným názvem v městské části; false když se nenajde. */
     bool FindStreetPoint(const FString& Street, const FTVADistrict& District, int32 Seed, FVector2D& Out, FVector2D& OutDir);
     /** Náhodný bod na některé ulici v městské části. */
@@ -110,6 +112,8 @@ private:
     UMaterialInterface* MatWater = nullptr;
     UPROPERTY(Transient)
     UMaterialInterface* MatFar = nullptr;
+    UPROPERTY(Transient)
+    UMaterialInterface* MatRoad = nullptr;
 
     TMap<FIntPoint, TSharedPtr<FTVATileData>> Info; // výšky a ulice načtených dlaždic
     TSet<FIntPoint> Pending;

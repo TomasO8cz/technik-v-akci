@@ -222,6 +222,7 @@ private:
     void PlayVideo(const FString& Name, TFunction<void()> Done);
     void TickAutotest(float DeltaSeconds);
     bool GroundAt(const FVector2D& P, FVector& Out) const;
+    FVector FreeSpot(const FVector2D& At, float Clearance) const;
 
     UPROPERTY() UTVAGameInstance* GI = nullptr;
     UPROPERTY() ATVACity* City = nullptr;

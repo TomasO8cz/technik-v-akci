@@ -160,6 +160,7 @@ void ATVAPlayerController::BeginPlay()
         return;
     }
     bAutotest = FParse::Param(FCommandLine::Get(), TEXT("TVAAutotest"));
+    GAreScreenMessagesEnabled = false; // hlášení enginu nepatří na obrazovku hry
     FParse::Value(FCommandLine::Get(), TEXT("TVAChapter="), AutoChapter);
 
     for (TActorIterator<ATVACity> It(GetWorld()); It; ++It)
@@ -433,27 +434,37 @@ void ATVAPlayerController::BuildSpots()
     }
 }
 
-void ATVAPlayerController::SpawnPlayer(const FVector2D& At, const FVector2D& Dir)
+/** Nejbližší volné místo na zemi: ne v budově, ne pod střechou a ne nalepené na zdi. */
+FVector ATVAPlayerController::FreeSpot(const FVector2D& At, float Clearance) const
 {
-    City->LoadImmediate(FVector(At.X, At.Y, 0), 60000.f);
-    FVector Ground;
-    GroundAt(At, Ground);
-    // nad případnou budovou dopadne na střechu; hledá se proto volné místo v okolí
     FCollisionQueryParams Q(SCENE_QUERY_STAT(TVASpawn), true);
-    for (int32 Try = 0; Try < 40; ++Try)
+    if (Hero) { Q.AddIgnoredActor(Hero); }
+    if (Car) { Q.AddIgnoredActor(Car); }
+    if (Client) { Q.AddIgnoredActor(Client); }
+    FVector Result;
+    GroundAt(At, Result);
+    for (int32 Try = 0; Try < 90; ++Try)
     {
-        const float A = Try * 2.4f, R = Try * 90.f;
+        const float A = Try * 2.4f, R = Try * 45.f;
         const FVector2D P = At + FVector2D(FMath::Cos(A), FMath::Sin(A)) * R;
         FVector G;
         GroundAt(P, G);
         FHitResult Hit;
         const bool bHit = GetWorld()->LineTraceSingleByChannel(Hit, G + FVector(0, 0, 8000), G - FVector(0, 0, 500), ECC_WorldStatic, Q);
-        if (!bHit || Hit.Location.Z < G.Z + 120.f)
+        if ((!bHit || Hit.Location.Z < G.Z + 120.f) &&
+            !GetWorld()->OverlapBlockingTestByChannel(G + FVector(0, 0, Clearance + 40.f), FQuat::Identity, ECC_Pawn,
+                                                      FCollisionShape::MakeSphere(Clearance), Q))
         {
-            Ground = G;
-            break;
+            return bHit ? FVector(G.X, G.Y, FMath::Max(G.Z, Hit.Location.Z)) : G;
         }
     }
+    return Result;
+}
+
+void ATVAPlayerController::SpawnPlayer(const FVector2D& At, const FVector2D& Dir)
+{
+    City->LoadImmediate(FVector(At.X, At.Y, 0), 60000.f);
+    const FVector Ground = FreeSpot(At, 120.f);
     const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X));
     if (!Hero)
     {
@@ -493,8 +504,10 @@ void ATVAPlayerController::SpawnClient()
     {
         return;
     }
-    FVector G;
-    GroundAt(FVector2D(Spots[M]), G);
+    // souřadnice zakázky bývá uvnitř domu: zákazník vyjde před něj
+    City->LoadImmediate(Spots[M], 25000.f);
+    const FVector G = FreeSpot(FVector2D(Spots[M]), 90.f);
+    Spots[M] = G;
     ATVANpc* Npc = GetWorld()->SpawnActor<ATVANpc>(G, FRotator::ZeroRotator);
     // zákazníka hraje jiná postava než hráč, pokud je na výběr
     const FTVASkin* Skin = nullptr;
@@ -517,7 +530,6 @@ void ATVAPlayerController::SpawnClient()
     Npc->SetSkin(Skin);
     Npc->SetTalking(false);
     Client = Npc;
-    Spots[M].Z = G.Z;
 }
 
 void ATVAPlayerController::StartChapter(int32 Index)
@@ -1108,6 +1120,31 @@ void ATVAPlayerController::SummonCar()
     const float Look = GetControlRotation().Yaw;
     FCollisionQueryParams Q(SCENE_QUERY_STAT(TVACarSpot), true, Hero);
     Q.AddIgnoredActor(Car);
+    // nejdřív do pravého pruhu nejbližší silnice, ať se dá rovnou vyjet
+    FVector2D Road, Dir;
+    if (City && City->NearestRoad(FVector2D(Me), 8000.0, Road, Dir))
+    {
+        if (FVector2D::DotProduct(Dir, FVector2D(FRotator(0, Look, 0).Vector())) < 0.0)
+        {
+            Dir = -Dir;
+        }
+        const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X));
+        const FVector2D Lane = Road + FVector2D(-Dir.Y, Dir.X) * 160.0;
+        for (const double Shift : {0.0, 700.0, -700.0, 1500.0, -1500.0})
+        {
+            FVector G;
+            GroundAt(Lane + Dir * Shift, G);
+            if (!GetWorld()->OverlapBlockingTestByChannel(G + FVector(0, 0, 140), FRotator(0, Yaw, 0).Quaternion(),
+                                                          ECC_Pawn, FCollisionShape::MakeBox(FVector(230, 100, 60)), Q))
+            {
+                Car->Place(G, Yaw);
+                const int32 Meters = FMath::RoundToInt(FVector::Dist2D(Me, G) / 100.0);
+                Toast(Meters < 6 ? TEXT("Auto je přistavené. E = nastoupit.")
+                                 : *FString::Printf(TEXT("Auto čeká na silnici %d m od tebe. E u auta = nastoupit."), Meters));
+                return;
+            }
+        }
+    }
     for (int32 Try = 0; Try < 12; ++Try)
     {
         const float Angle = Look + 90.f + Try * 30.f;
@@ -1151,9 +1188,7 @@ void ATVAPlayerController::FastTravel(const FVector2D& Pos)
 
 FString ATVAPlayerController::ExportResults()
 {
-    const FString Dir = FString(FPlatformProcess::UserDir()) / TEXT("TechnikVAkci");
-    IFileManager::Get().MakeDirectory(*Dir, true);
-    const FString Path = Dir / FString::Printf(TEXT("vysledky_%s.csv"), *FDateTime::Now().ToString(TEXT("%Y-%m-%d_%H-%M")));
+    const FString File = FString::Printf(TEXT("vysledky_%s.csv"), *FDateTime::Now().ToString(TEXT("%Y-%m-%d_%H-%M")));
     auto Cell = [](FString S)
     {
         S.ReplaceInline(TEXT("\""), TEXT("\"\""));
@@ -1171,9 +1206,15 @@ FString ATVAPlayerController::ExportResults()
                Cell(A.Question) + TEXT(";") + Cell(A.Text) + TEXT(";") + Cell(A.Chosen) + TEXT(";") +
                (A.bCorrect ? TEXT("ano") : TEXT("ne")) + TEXT("\r\n");
     }
-    if (FFileHelper::SaveStringToFile(Out, *Path, FFileHelper::EEncodingOptions::ForceUTF8))
+    // Dokumenty; když je Windows chrání před zápisem (řízený přístup ke složkám), uloží se vedle uložených her
+    for (const FString& Dir : {FString(FPlatformProcess::UserDir()) / TEXT("TechnikVAkci"), FPaths::ProjectSavedDir() / TEXT("Vysledky")})
     {
-        return FPaths::ConvertRelativePathToFull(Path);
+        IFileManager::Get().MakeDirectory(*Dir, true);
+        const FString Path = Dir / File;
+        if (FFileHelper::SaveStringToFile(Out, *Path, FFileHelper::EEncodingOptions::ForceUTF8))
+        {
+            return FPaths::ConvertRelativePathToFull(Path);
+        }
     }
     return FString();
 }

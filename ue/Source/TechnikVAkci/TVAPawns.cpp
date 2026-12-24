@@ -293,6 +293,19 @@ void ATVACar::BuildBody()
     B.Quad({130, -74, 116}, {77, -68, 182}, {77, 68, 182}, {130, 74, 116}, Glass);
     B.Quad({223, -50, 44}, {223, -50, 70}, {223, 50, 70}, {223, 50, 44}, Dark);
     B.Quad({60, -30, 199}, {-20, -30, 199}, {-20, 30, 199}, {60, 30, 199}, FColor(250, 170, 0));
+    // záď: nárazník, značka, koncová světla, okna a spára dveří
+    auto Rear = [&](float X0, float Z0, float X1, float Z1, float Y0, float Y1, const FColor& Col)
+    {
+        B.Quad({X0, Y1, Z0}, {X1, Y1, Z1}, {X1, Y0, Z1}, {X0, Y0, Z0}, Col);
+    };
+    Rear(-224.f, 40.f, -224.f, 58.f, -90.f, 90.f, Dark);
+    Rear(-224.f, 68.f, -224.f, 81.f, -26.f, 26.f, FColor(235, 238, 240));
+    for (const float S : {-1.f, 1.f})
+    {
+        Rear(-224.f, 68.f, -224.f, 92.f, S < 0 ? -86.f : 66.f, S < 0 ? -66.f : 86.f, FColor(190, 20, 20));
+        Rear(-214.f, 128.f, -209.8f, 180.f, S < 0 ? -68.f : 6.f, S < 0 ? -6.f : 68.f, Glass);
+    }
+    Rear(-216.f, 112.f, -207.8f, 195.f, -1.2f, 1.2f, Dark);
     for (const float X : {140.f, -140.f})
     {
         for (const float Y : {-84.f, 84.f})

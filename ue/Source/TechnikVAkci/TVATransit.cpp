@@ -599,7 +599,7 @@ FString ATVATransit::Departures(int32 Stop, float Time, int32 Count) const
             }
             const int32 Offset = P.Times[Pat.Value];
             const int32 First = Algo::LowerBound(P.Starts, Now32 - Offset);
-            for (int32 K = First; K < FMath::Min(First + 2, P.Starts.Num()); ++K)
+            for (int32 K = First; K < FMath::Min(First + Count, P.Starts.Num()); ++K)
             {
                 Found.Add({P.Starts[K] + Offset, Lines[P.Line].Number, P.Dest});
             }
@@ -611,7 +611,9 @@ FString ATVATransit::Departures(int32 Stop, float Time, int32 Count) const
     {
         const int32 Min = FMath::Max(0, (Found[I].When - Now32) / 60);
         Out += FString::Printf(TEXT("%s%3s  %s  —  %s"), Out.IsEmpty() ? TEXT("") : TEXT("\n"), *Found[I].Line, *Found[I].Dest,
-                               Min < 1 ? TEXT("právě jede") : *FString::Printf(TEXT("za %d min"), Min));
+                               Min < 1 ? TEXT("právě jede")
+                               : Min < 60 ? *FString::Printf(TEXT("za %d min"), Min)
+                                          : *FString::Printf(TEXT("v %d:%02d"), (Found[I].When / 3600) % 24, (Found[I].When / 60) % 60));
     }
     return Out;
 }

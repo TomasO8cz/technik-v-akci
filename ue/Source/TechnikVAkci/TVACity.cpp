@@ -293,6 +293,7 @@ bool ATVACity::EnsureMeta()
     MatRoof = Mat(TEXT("M_Roof"));
     MatFlat = Mat(TEXT("M_Flat"));
     MatWater = Mat(TEXT("M_Water"));
+    MatRoad = Mat(TEXT("M_Road"));
     if (!FarTexture)
     {
         int32 Size = 0;
@@ -459,11 +460,11 @@ void ATVACity::ApplyTile(const TSharedPtr<FTVATileData>& Data, bool bSyncCollisi
         M->SetTextureParameterValue(TEXT("Ortho"), Tex);
         return M;
     };
-    UMaterialInterface* Mats[6] = {Textured(MatTerrain), MatWall, Textured(MatRoof), MatFlat, MatWater, MatFlat};
+    UMaterialInterface* Mats[6] = {Textured(MatTerrain), MatWall, Textured(MatRoof), MatRoad ? MatRoad : MatFlat, MatWater, MatFlat};
     int32 Index = 0;
     for (const FTVASection& Sec : Data->Sections)
     {
-        const bool bCollide = Sec.Mat <= 2;
+        const bool bCollide = Sec.Mat <= 3; // i silnice a chodníky, ať se po nich chodí a jezdí, ne skrz ně
         Mesh->CreateMeshSection(Index, Sec.V, Sec.I, Sec.N, Sec.UV, Sec.C, TArray<FProcMeshTangent>(), bCollide);
         if (Sec.Mat >= 0 && Sec.Mat < 6 && Mats[Sec.Mat])
         {
@@ -772,6 +773,40 @@ bool ATVACity::HeightAt(const FVector2D& Pos, float& OutZ) const
     const float H00 = (*H)[J * N + I], H10 = (*H)[J * N + I + 1], H01 = (*H)[(J + 1) * N + I], H11 = (*H)[(J + 1) * N + I + 1];
     OutZ = FY > FX ? H00 + (H11 - H01) * FX + (H01 - H00) * FY : H00 + (H10 - H00) * FX + (H11 - H10) * FY;
     return true;
+}
+
+bool ATVACity::NearestRoad(const FVector2D& Pos, double MaxDist, FVector2D& Out, FVector2D& OutDir) const
+{
+    const FIntPoint C = KeyAt(Pos);
+    double Best = MaxDist;
+    bool bFound = false;
+    for (int32 DY = -1; DY <= 1; ++DY)
+    {
+        for (int32 DX = -1; DX <= 1; ++DX)
+        {
+            const TSharedPtr<FTVATileData>* D = Info.Find(FIntPoint(C.X + DX, C.Y + DY));
+            if (!D)
+            {
+                continue;
+            }
+            for (const FTVAStreet& S : (*D)->Streets)
+            {
+                for (int32 I = 0; I + 1 < S.Pts.Num(); ++I)
+                {
+                    const FVector2D P = FMath::ClosestPointOnSegment2D(Pos, S.Pts[I], S.Pts[I + 1]);
+                    const double Dist = FVector2D::Distance(Pos, P);
+                    if (Dist < Best)
+                    {
+                        Best = Dist;
+                        Out = P;
+                        OutDir = (S.Pts[I + 1] - S.Pts[I]).GetSafeNormal();
+                        bFound = true;
+                    }
+                }
+            }
+        }
+    }
+    return bFound;
 }
 
 FString ATVACity::StreetAt(const FVector2D& Pos) const
