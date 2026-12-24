@@ -115,6 +115,61 @@ def rychlost(tags):
     return {"motorway": 80, "trunk": 70}.get(kind, 50)
 
 
+def _kmh(text):
+    return int(text) if text.isdigit() else 20 if text == "walk" else None
+
+
+def limit_z_dat(tags):
+    """Povolená rychlost (po směru, proti směru), pokud plyne ze značky; None = platí zákonný limit."""
+    v = _kmh(tags.get("maxspeed", ""))
+    if v is None and trida(tags) == "living_street":
+        v = 20                                                  # obytná zóna
+    if v is None and zona30(tags):
+        v = 30
+    return (_kmh(tags.get("maxspeed:forward", "")) or v, _kmh(tags.get("maxspeed:backward", "")) or v)
+
+
+def druh_limitu(tags):
+    """Co o zákonném limitu říkají data: v obci / mimo obec / silnice pro motorová vozidla."""
+    text = " ".join(tags.get(k, "") for k in ("maxspeed", "maxspeed:type", "source:maxspeed", "zone:maxspeed"))
+    obec = True if "urban" in text else False if any(s in text for s in ("rural", "motorway", "trunk")) else None
+    silnice = "dalnice" if trida(tags) == "motorway" else \
+        "motorova" if tags.get("motorroad") == "yes" or "CZ:trunk" in text else "bezna"
+    return silnice, obec
+
+
+def limit_zakonny(silnice, v_obci):
+    """Zákon 361/2000 Sb.: v obci 50, mimo obec 90, silnice pro motorová vozidla 80/110, dálnice 80/130."""
+    return {"dalnice": (80, 130), "motorova": (80, 110), "bezna": (50, 90)}[silnice][0 if v_obci else 1]
+
+
+class Zastavba:
+    """Odhad, co je obec: u zastavěné plochy (landuse) nebo mezi domy. Souřadnice S-JTSK v metrech."""
+
+    def __init__(self, cesta):
+        plochy, domy = [], []
+        for o in osmium.FileProcessor(cesta).with_areas():
+            if not o.is_area():
+                continue
+            druh = o.tags.get("landuse")
+            if druh in ("residential", "commercial", "retail", "industrial"):
+                plochy += [[(n.lon, n.lat) for n in r] for r in o.outer_rings()]
+            elif "building" in o.tags:
+                for r in o.outer_rings():
+                    body = [(n.lon, n.lat) for n in r][:-1]
+                    domy.append(tuple(np.mean(body, axis=0)))
+                    break
+        self.plochy = shapely.STRtree([shapely.Polygon(np.column_stack(jtsk(*zip(*r)))) for r in plochy
+                                       if len(r) > 3])
+        self.domy = shapely.STRtree(shapely.points(np.column_stack(jtsk(*zip(*domy)))))
+
+    def v_obci(self, linie):
+        body = [linie.interpolate(s) for s in np.linspace(0, linie.length, max(3, int(linie.length // 50) + 2))]
+        uvnitr = sum(bool(len(self.plochy.query(p, predicate="dwithin", distance=40)))
+                     or len(self.domy.query(p, predicate="dwithin", distance=80)) >= 4 for p in body)
+        return uvnitr >= len(body) / 2
+
+
 # ---------------------------------------------------------------- vstupy
 def nacti_osm(cesta):
     ways, xy, body, omezeni = {}, {}, {}, []
@@ -211,6 +266,10 @@ def postav_graf(ways, pos, omezeni):
                 "turn_f": tags.get("turn:lanes:forward" if not otocene else "turn:lanes:backward")
                 or (tags.get("turn:lanes") if jedno else None),
                 "turn_b": tags.get("turn:lanes:backward" if not otocene else "turn:lanes:forward")}
+        lim = limit_z_dat(tags)
+        attr["lim"] = lim[::-1] if otocene else lim
+        attr["druh_lim"] = druh_limitu(tags)
+        attr["v_tag"] = tags.get("maxspeed", "").isdigit() or tags.get("maxspeed") == "walk" or attr["zona30"]
         start = 0
         for i in range(1, len(refs)):
             if stupen[refs[i]] != 2 or refs[i] in via or i == len(refs) - 1:
@@ -231,7 +290,8 @@ def postav_graf(ways, pos, omezeni):
         if A["attr"] != B["attr"]:
             continue
         na, nb = A["n"], B["n"]
-        smerove = A["attr"]["jedno"] or A["attr"]["turn_f"] or A["attr"]["turn_b"] or A["attr"]["vpred"] != A["attr"]["vzad"]
+        smerove = A["attr"]["jedno"] or A["attr"]["turn_f"] or A["attr"]["turn_b"] or A["attr"]["vpred"] != A["attr"]["vzad"] \
+            or A["attr"]["lim"][0] != A["attr"]["lim"][1]
         if smerove:
             if na[-1] != node:
                 a, b, A, B, na, nb = b, a, B, A, nb, na
@@ -774,6 +834,7 @@ def main():
     rizeni = prednosti(sit, na_usecich)
     dal, pouzita = odboceni(sit, omezeni)
     signaly, rizeni_sem, uvnitr = semafory(sit, body, zkr, casti_hry)
+    zastavba = Zastavba(pbf(args.pbf))
     for st in uvnitr:                                            # za stopčárou už se uvnitř nezastavuje
         rizeni[st] = "volno"
     omezene = {(k, r): kind for k, r, _n, kind in pouzita}
@@ -806,6 +867,21 @@ def main():
         mc = casti_hry(sit.linie[k].interpolate(0.5, normalized=True).coords[0])
         if mc:
             z["mc"] = mc
+        silnice_druh, obec = a["druh_lim"]
+        if obec is None:                                        # dálnice vede obcí bez značky Obec
+            obec = silnice_druh != "dalnice" and (a["trida"] in ("residential", "living_street")
+                                                  or zastavba.v_obci(sit.linie[k]))
+        zakon = limit_zakonny(silnice_druh, obec)
+        vpred_l, vzad_l = (x or zakon for x in a["lim"])
+        z["limit"] = vpred_l
+        if a["vzad"] and vzad_l != vpred_l:
+            z["limit_zpet"] = vzad_l
+        if a["lim"][0]:
+            z["limit_znacka"] = True
+        if obec:
+            z["obec"] = True
+        if not a["v_tag"] and a["trida"] not in ("service", "living_street") and not a["rampa"]:
+            z["v"] = vpred_l
         v_siti = (1 if (k, 0) in hlavni else 0) + (2 if (k, 1) in hlavni else 0)
         z["sit"] = v_siti
         prechody, prahy = set(), set()

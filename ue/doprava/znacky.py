@@ -207,14 +207,19 @@ def odvod(d, z):
         stejne = [p for p in rovne if d["useky"][p[0]].get("nazev") == x.get("nazev")] or rovne
         if not stejne:
             continue
-        pv = max(d["useky"][p[0]]["v"] for p in stejne)
-        v = x["v"]
-        if v == pv or x.get("zona30") or any(d["useky"][p[0]].get("zona30") for p in stejne):
+        lim = lambda e, s: e.get("limit_zpet", e["limit"]) if s else e["limit"]
+        p = max(stejne, key=lambda q: lim(d["useky"][q[0]], q[1]))
+        predchozi = d["useky"][p[0]]
+        pv, v = lim(predchozi, p[1]), lim(x, r)
+        # bez značky v datech na obou stranách jde o hranici obce nebo mezeru v datech, ne o značku rychlosti
+        if v == pv or x.get("zona30") or any(d["useky"][p[0]].get("zona30") for p in stejne) \
+                or not (x.get("limit_znacka") or predchozi.get("limit_znacka")):
             continue
         if any(d["useky"][p[0]]["trida"] == "living_street" for p in stejne):
             continue
-        if v == 50:                                             # v obci je 50 základ: značí se jen konec omezení
-            z.pridej(u, r, 800, f"B20b_{pv}", "osm_omezeni")
+        if v == 50 or not x.get("limit_znacka"):                # zpět na zákonný limit: značí se konec omezení
+            if predchozi.get("limit_znacka"):
+                z.pridej(u, r, 800, f"B20b_{pv}", "osm_omezeni")
         else:
             z.pridej(u, r, 800, f"B20a_{v}", "osm_omezeni")
 

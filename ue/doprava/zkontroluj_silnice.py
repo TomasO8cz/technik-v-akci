@@ -152,6 +152,54 @@ for u in U:
             chyby.append("odkaz na neexistující křižovatku")
 print(f"semafory: {len(sem['krizovatky'])} míst, návěstidla {dict(n_hlav)}")
 
+# povolená rychlost
+for i, u in enumerate(U):
+    if not all(10 <= u.get(k, u.get("limit", 0)) <= 130 for k in ("limit", "limit_zpet")):
+        chyby.append(f"úsek {i}: povolená rychlost {u.get('limit')}")
+km = collections.Counter()
+for u in U:
+    km[u["limit"]] += u["delka"] / 1e5
+print("povolená rychlost, km:", {v: round(n) for v, n in sorted(km.items())},
+      f"ze značky v datech {100 * sum(u['delka'] for u in U if u.get('limit_znacka')) / sum(u['delka'] for u in U):.0f} %")
+
+# jezdí se vpravo: protisměrný pás stejné ulice musí být po levé ruce
+import numpy as np
+import shapely
+from shapely.geometry import LineString, Point
+
+L = [LineString(np.array(u["body"], float).reshape(-1, 2)) for u in U]
+jed = [i for i, u in enumerate(U) if u["vzad"] == 0 and u["trida"] in ("motorway", "trunk", "primary", "secondary", "tertiary")
+       and not u.get("rampa") and not u.get("kruhac") and L[i].length > 3000]
+strom = shapely.STRtree([L[i] for i in jed])
+
+
+def smer(i, s):
+    a = np.array(L[i].interpolate(max(0, s - 500)).coords[0])
+    v = np.array(L[i].interpolate(min(L[i].length, s + 500)).coords[0]) - a
+    return v / max(np.linalg.norm(v), 1e-9)
+
+
+dobre = spatne = 0
+for i in jed:
+    s = L[i].length / 2
+    m, h = np.array(L[i].interpolate(s).coords[0]), smer(i, s)
+    nej = None
+    for k in strom.query(Point(*m), predicate="dwithin", distance=4000):
+        j = jed[int(k)]
+        if j == i or U[j].get("nazev") != U[i].get("nazev") or U[j]["trida"] != U[i]["trida"]:
+            continue
+        sj = L[j].project(Point(*m))
+        q = np.array(L[j].interpolate(sj).coords[0])
+        if np.dot(smer(j, sj), h) < -0.9 and (nej is None or np.linalg.norm(q - m) < nej[0]):
+            nej = (np.linalg.norm(q - m), q)
+    if nej:
+        vpravo = np.dot(nej[1] - m, (-h[1], h[0])) > 0
+        spatne += vpravo
+        dobre += not vpravo
+print(f"rozdělené silnice: správná strana na {dobre} úsecích, obrácená na {spatne}")
+if spatne > 0.01 * (dobre + spatne):
+    chyby.append("na rozdělených silnicích se jezdí vlevo")
+
 for c in chyby[:20]:
     print("CHYBA", c)
 print("chyb:", len(chyby))

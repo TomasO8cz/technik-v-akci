@@ -79,13 +79,23 @@ Vodorovné značení tu není, to patří k mapě (`ue/mapa`); šířka silnice 
 | `a`, `b` | indexy uzlů; `body` je osa silnice od `a` k `b` jako `[x0, y0, …]` (surová čára z OSM jako v mapě) |
 | `sirka` | šířka vozovky v cm |
 | `vpred`, `vzad` | počet pruhů od `a` k `b` a zpět (`vzad` 0 = jednosměrka), `uzka` = oba směry v jedné stopě |
-| `trida`, `v`, `nazev`, `mc` | třída silnice, rychlost v km/h, ulice, městská část |
+| `trida`, `nazev`, `mc` | třída silnice, ulice, městská část |
+| `limit`, `limit_zpet` | povolená rychlost v km/h po směru `a`→`b`; `limit_zpet` jen když je zpět jiná. To se ukazuje řidiči |
+| `limit_znacka`, `obec` | `limit_znacka` = rychlost je v datech OSM (značka), jinak zákonný limit; `obec` = úsek bereme jako v obci |
+| `v` | rychlost, kterou jezdí provoz a počítá navigace (většinou `limit`, na účelových cestách a neoznačených nájezdech míň) |
 | `voz24`, `nakladni` | vozidel za 24 h v obou směrech a podíl nákladních v %, `voz24_odhad` = neměřeno |
 | `dal_b`, `dal_a` | kam se pokračuje z konce: `[usek, obracene, "rovne"/"vlevo"/"vpravo"/"otocit", [[z pruhu, do pruhu]]]` |
 | `rizeni_b`, `rizeni_a` | křižovatka na konci: `typ` `hlavni`, `dej`, `stop`, `zprava`, `semafor`, `volno`; `stop` = o kolik cm před koncem osy zastavit |
 | `prechody`, `prahy` | vzdálenosti v cm od `a`: přechody pro chodce a zpomalovací prahy |
 | `tunel`, `most`, `rampa`, `kruhac`, `zona30`, `jen_cil` | příznaky; `jen_cil` = vjezd jen k cíli |
 | `sit` | 1 dopředu, 2 zpět, 3 obojí: směry, které leží v hlavní souvislé síti (jen tam vypouštět auta) |
+
+**Povolená rychlost.** Kde OSM rychlost má (56 % délky sítě), platí ta. Jinde zákon: v obci 50, mimo obec 90,
+silnice pro motorová vozidla 80 / 110, dálnice 130, obytná zóna 20. Hranice obcí v datech nejsou, takže
+`obec` je odhad podle zástavby (zastavěné plochy a domy v OSM).
+
+**Jednosměrky.** `vzad` 0 = smí se jen od `a` k `b`. Na tom musí stát navigace, provoz i místo, kde se objeví
+auto hráče: pruh v `sit.json`, nikdy čára z mapy bez směru.
 
 **Pruhy.** Pruh 0 je nejvíc vpravo. Jeho osa leží od osy silnice doprava po směru jízdy o
 `sirka/2 − (i + 0,5) · sirka/(vpred + vzad)`; u `uzka` je to 0. „Doprava“ pro směr `(dx, dy)` v Unrealu je `(−dy, dx)`.
