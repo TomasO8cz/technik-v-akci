@@ -166,13 +166,13 @@ def build_armature(master, scale=1., name="Armature"):
     return rig
 
 
-def conform(objs, rd, master, girth=1.):
+def conform(objs, rd, master, girth=1., zvlast=None):
     """Převede meshe z kostry konkrétní postavy na společnou kostru (stejné klouby pro všechny)."""
     bones = [b["name"] for b in master]; T = []
     for b in master:
         c = rd[b["name"]]; Mm = np.array(b["matrix"]); Cm = c["m"]; f = b["length"] / max(c["len"], 1e-6)
         if re.match(r"root|pelvis|head|foot|ball", b["name"]):
-            R = np.eye(3); S = np.eye(3) * girth                       # hlava a chodidla: jen posun a měřítko
+            R = np.eye(3); S = np.eye(3) * girth * (zvlast or {}).get(b["name"], 1.)                       # hlava a chodidla: jen posun a měřítko
         else:                                                          # jinak natočit osu kosti (bez zkroucení) a upravit délku
             R = np.array(Vector(Cm[:3, 1]).rotation_difference(Vector(Mm[:3, 1])).to_matrix())
             F = Cm[:3, :3]; S = F @ np.diag([girth, f, girth]) @ F.T
