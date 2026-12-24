@@ -1,0 +1,116 @@
+{
+ "Idle": {
+  "soubor": "animace/A_Idle.fbx",
+  "snimky": 76,
+  "delka_s": 2.5,
+  "smycka": true
+ },
+ "Walk": {
+  "soubor": "animace/A_Walk.fbx",
+  "snimky": 41,
+  "delka_s": 1.333,
+  "smycka": true
+ },
+ "Run": {
+  "soubor": "animace/A_Run.fbx",
+  "snimky": 29,
+  "delka_s": 0.933,
+  "smycka": true
+ },
+ "Sprint": {
+  "soubor": "animace/A_Sprint.fbx",
+  "snimky": 21,
+  "delka_s": 0.667,
+  "smycka": true
+ },
+ "JumpStart": {
+  "soubor": "animace/A_JumpStart.fbx",
+  "snimky": 41,
+  "delka_s": 1.333,
+  "smycka": false
+ },
+ "JumpLoop": {
+  "soubor": "animace/A_JumpLoop.fbx",
+  "snimky": 76,
+  "delka_s": 2.5,
+  "smycka": true
+ },
+ "JumpLand": {
+  "soubor": "animace/A_JumpLand.fbx",
+  "snimky": 39,
+  "delka_s": 1.267,
+  "smycka": false
+ },
+ "Interact": {
+  "soubor": "animace/A_Interact.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": false
+ },
+ "Talk": {
+  "soubor": "animace/A_Talk.fbx",
+  "snimky": 89,
+  "delka_s": 2.933,
+  "smycka": true
+ },
+ "Drive": {
+  "soubor": "animace/A_Drive.fbx",
+  "snimky": 51,
+  "delka_s": 1.667,
+  "smycka": true
+ },
+ "Sit": {
+  "soubor": "animace/A_Sit.fbx",
+  "snimky": 51,
+  "delka_s": 1.667,
+  "smycka": true
+ },
+ "Repair": {
+  "soubor": "animace/A_Repair.fbx",
+  "snimky": 157,
+  "delka_s": 5.2,
+  "smycka": false
+ },
+ "PickUp": {
+  "soubor": "animace/A_PickUp.fbx",
+  "snimky": 26,
+  "delka_s": 0.833,
+  "smycka": false
+ },
+ "Phone": {
+  "soubor": "animace/A_Phone.fbx",
+  "snimky": 89,
+  "delka_s": 2.933,
+  "smycka": true
+ },
+ "Carry": {
+  "soubor": "animace/A_Carry.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": true
+ },
+ "Yes": {
+  "soubor": "animace/A_Yes.fbx",
+  "snimky": 76,
+  "delka_s": 2.5,
+  "smycka": false
+ },
+ "No": {
+  "soubor": "animace/A_No.fbx",
+  "snimky": 76,
+  "delka_s": 2.5,
+  "smycka": true
+ },
+ "Wait": {
+  "soubor": "animace/A_Wait.fbx",
+  "snimky": 76,
+  "delka_s": 2.5,
+  "smycka": true
+ },
+ "Dance": {
+  "soubor": "animace/A_Dance.fbx",
+  "snimky": 31,
+  "delka_s": 1.0,
+  "smycka": true
+ }
+}

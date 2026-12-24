@@ -1,0 +1,43 @@
+"""Kontrola hotových FBX zpětným importem: kostra, měřítko, váhy, podlaha, textury, animace."""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib import *
+import struct
+master = load_master(); names = [b["name"] for b in master]; chyby = []; katalog = json.load(open(os.path.join(OUT, "katalog.json")))
+
+
+def ck(ok, txt):
+    if not ok: chyby.append(txt); print("CHYBA", txt)
+
+
+def nacti(p):
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=p)
+    return next(o for o in bpy.data.objects if o.type == "ARMATURE"), [o for o in bpy.data.objects if o.type == "MESH"]
+
+
+for k in katalog:
+    rig, ms = nacti(os.path.join(OUT, k["mesh"])); me = ms[0]; dep = bpy.context.evaluated_depsgraph_get()
+    ck(len(ms) == 1, f'{k["id"]}: víc meshů'); ck([b.name for b in rig.data.bones] == names or set(b.name for b in rig.data.bones) == set(names), f'{k["id"]}: jiné kosti')
+    raw = open(os.path.join(OUT, k["mesh"]), "rb").read(); i = raw.find(b"UnitScaleFactor"); v = struct.unpack("<d", raw[raw.find(b"D", i + 40 - 20):][1:9])[0] if i > 0 else None
+    ck(raw[:18] == b"Kaydara FBX Binary", f'{k["id"]}: není binární FBX')
+    mw = rig.matrix_world; d = max((mw @ rig.data.bones[b["name"]].head_local - Vector([r[3] for r in b["matrix"][:3]])).length for b in master)
+    ck(d < 1e-3, f'{k["id"]}: klouby se liší o {d:.4f} m'); sc = mw.to_scale()
+    co = np.array([me.matrix_world @ v.co for v in me.data.vertices]); lo, hi = co.min(0), co.max(0)
+    ck(abs(lo[2]) < .012, f'{k["id"]}: chodidla {lo[2]*100:.1f} cm od země'); ck(1.6 < hi[2] < 2.0, f'{k["id"]}: výška {hi[2]:.2f} m')
+    ck(k["mesh_vyska_cm"] - hi[2] * 100 < .5, f'{k["id"]}: měřítko')
+    bad = [v.index for v in me.data.vertices if abs(sum(g.weight for g in v.groups) - 1) > .02 or len([g for g in v.groups if g.weight > 0]) > 4]
+    ck(not bad, f'{k["id"]}: špatné váhy {len(bad)}'); mats = [m.name.split(".")[0] for m in me.data.materials]
+    ck(mats == [m["slot"] for m in k["materialy"]], f'{k["id"]}: sloty {mats}'); tr = sum(len(p.vertices) - 2 for p in me.data.polygons); ck(tr < 60000, f'{k["id"]}: {tr} trojúhelníků')
+    for m in k["materialy"]:
+        for x in ("bc", "n", "orm", "e"):
+            if m.get(x): ck(os.path.exists(os.path.join(OUT, "textury", m[x])), f'{k["id"]}: chybí {m[x]}')
+    if k.get("nahled"): ck(os.path.exists(os.path.join(OUT, k["nahled"])), f'{k["id"]}: chybí náhled')
+    face = co[co[:, 2] > 1.55]; print("OK" if not bad else "??", k["id"], f"{tr} troj., výška {hi[2]*100:.1f} cm, UnitScale {v}, měřítko uzlu {tuple(round(x, 3) for x in sc)}")
+A = json.load(open(os.path.join(OUT, "animace", "animace.json"))); W = {}
+for n, a in A.items():
+    rig, _ = nacti(os.path.join(OUT, a["soubor"])); sc = bpy.context.scene; act = rig.animation_data.action if rig.animation_data else None
+    ck(act is not None, f"{n}: bez animace"); s, e = act.frame_range; ck(int(round(e - s)) + 1 == a["snimky"], f"{n}: snímky {e - s + 1}")
+    lo = 9; drift = 0; P = []
+    for f in range(int(s), int(e) + 1, 2):
+        sc.frame_set(f); M = rig.matrix_world; lo = min(lo, *[(M @ rig.pose.bones[b].head).z for b in ("ball_l", "ball_r", "foot_l", "foot_r", "hand_l", "hand_r")]); P.append(tuple(M @ rig.pose.bones["pelvis"].head)); drift = max(drift, (M @ rig.pose.bones["root"].head).length)
+    P = np.array(P); ck(lo > (-.06 if n in ("JumpStart", "JumpLoop") else -.02), f"{n}: propadá se {lo:.3f}")      # ve skoku kapsli zvedá hra; ck(drift < 1e-3, f"{n}: kořen se hýbe"); print("OK", n, a["snimky"], f"nejníž {lo*100:.1f} cm, pánev {P[:,2].min():.2f}-{P[:,2].max():.2f} m, posun {np.ptp(P[:, :2], axis=0).max():.2f} m")
+print("KONTROLA", "chyb:", len(chyby)); [print("  -", c) for c in chyby]
