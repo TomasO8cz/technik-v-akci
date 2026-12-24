@@ -1,0 +1,10 @@
+{
+ "popis": "Ruční opravy podle zdrojů, které v OSM ani datech města nejsou. Klíč je stop_id z GTFS.",
+ "stanoviste": {
+  "U1768Z2": {"pristresek": true, "pristresek_typ": "zeleny", "zdroj": "https://ekodotace.brno.cz/aktuality/vsimli-jste-si-prvni-dve-zastavky-v-brne-maji-zelenou-strechu/"},
+  "U1703Z1": {"pristresek": true, "pristresek_typ": "zeleny", "zdroj": "https://ekodotace.brno.cz/aktuality/vsimli-jste-si-prvni-dve-zastavky-v-brne-maji-zelenou-strechu/"},
+  "U1007Z3": {"pristresek": true, "pristresek_typ": "zeleny", "zdroj": "https://ekodotace.brno.cz/aktuality/vsimli-jste-si-prvni-dve-zastavky-v-brne-maji-zelenou-strechu/"},
+  "U1378Z4": {"pristresek": true, "pristresek_typ": "zeleny", "zdroj": "https://ekodotace.brno.cz/aktuality/vsimli-jste-si-prvni-dve-zastavky-v-brne-maji-zelenou-strechu/"},
+  "U1336Z1": {"pristresek": true, "pristresek_typ": "dpmb", "pristresek_otoceny": true, "zdroj": "https://zdopravy.cz/asi-ho-dali-naopak-brnane-se-pozastavuji-nad-pristreskem-mhd-u-mendelovy-univerzity-313128/"}
+ }
+}
