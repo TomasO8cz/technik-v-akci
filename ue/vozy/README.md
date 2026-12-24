@@ -18,9 +18,14 @@ Vlastní modely podle skutečných brněnských vozů. Míry délky a šířky j
 - `pocet_2025`: kolik jich DPMB mělo na konci roku 2025 (výroční zpráva), hodí se jako váha pro náhodný výběr vozu.
 
 ## Hotové a zbývající typy
-Hotové: tramvaje 45T, KT8D5R.N2, T6A5, T3; trolejbusy TNS 12, 32Tr; autobusy NS 12, NS 18.
+Hotových je 27 vozů (v závorce počet na konci roku 2025):
+- tramvaje: 13T (49), EVO2 Drak (41), T3 (41), T6A5 (34), Vario LFR.E (32), Vario LF2R.E (32), KT8D5R.N2 (22), 45T (20), 03T Anitra (13), KT8D5N (7), K3R-N (4)
+- trolejbusy: 32Tr (40), 27Tr (40), 31Tr (30), TNS 12 (12), 26Tr (10)
+- autobusy: Urbanway 12 CNG (56) a nafta (15), NS 12 (51), NBG 12 (50), Urbanway 18 (44), Urbino 18 III (35) a IV (33), ICN 9,5 (20), Crossway LE (8), Citelis CNG (5), NS 18 (nastupuje od ledna 2027)
 
-Zbývají (v závorce počet vozů na konci roku 2025): tramvaje 13T (49), EVO2 Drak (41), Vario LFR.E (32), Vario LF2R.E (32), Anitra (13); trolejbusy 27Tr (40), 31Tr (30), 26Tr (10); autobusy Urbanway 12 (71), SOR NBG 12 (50), Urbanway 18 (44), Urbino 18 III (35) a IV (33), SOR ICN 9,5 (20), Crossway LE (8), Citelis (5).
+To je 744 z 755 běžných (nehistorických) vozů. Chybí jen kusy: Crossway LE Line (4), Crossway CNG (2), Citelis nafta (2), K2 (1), Dekstra (1), Isuzu Novo (1).
+
+Délka K3R-N (28,25 m) je z Wikipedie, na webu DPMB není; měřítko sedí s rozvorem podvozku 1,9 m.
 
 ## Loga
 Logo DPMB, znak města ani značky výrobců na vozech nejsou. Zůstávají jen evidenční čísla. DPMB logo sice nabízí ke stažení, ale bez podmínek užití, takže bez jeho souhlasu do hry nepatří.
