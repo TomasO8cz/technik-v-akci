@@ -334,11 +334,11 @@
    "nazev": "Panely u letiště",
    "tema": "Fotovoltaika",
    "blok": "Stroje a energetika",
-   "popis": "Článek, řetězec, střídač, výroba v kWh a bezpečnost na stejnosměrné straně.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Solární park u letiště přichází o výkon, konektory se taví a střídač nevydržel mrazivé ráno. Články, řetězce, střídač, výroba a proud, který se ve dne nedá vypnout.",
+   "soubor": "kapitoly/26-turany.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "27-ivanovice",
