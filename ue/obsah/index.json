@@ -282,11 +282,11 @@
    "nazev": "Chytrý dům na omylu",
    "tema": "Inteligentní elektroinstalace",
    "blok": "Instalace a ochrany",
-   "popis": "Snímače, akční členy, sběrnice, scény, alarm a soukromí.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Dům nepustí majitelku dovnitř, světla se hádají se žaluziemi a kamera vysílá, kam nemá. Snímače, akční členy, sběrnice, scény a soukromí.",
+   "soubor": "kapitoly/22-zebetin.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "23-brno-jih",
