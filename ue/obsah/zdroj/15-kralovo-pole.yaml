@@ -19,7 +19,7 @@ postavy:
 uvod:
 - marta: "Královo Pole, kampus. Tři zakázky na jednom kopci a všechny mají společného jmenovatele: <b>tranzistor</b>."
 - viktor: "Tři nožičky. Co na tom může být složitého?"
-- marta: "Přesně to si vyslechne profesor Brázda. Kdo mu chce sáhnout na přístroje, musí nejdřív odpovědět."
+- marta: "Přesně na to se tě zeptá profesor Brázda. Kdo mu chce sáhnout na přístroje, musí nejdřív odpovědět."
 - viktor: "Zkouška? Dneska?"
 - ty: "Klid. Vezmeme to po pořadě: tranzistor jako <b>spínač</b>, tranzistor jako <b>zesilovač</b> a pak <b>operační zesilovač</b>."
 mise:
@@ -29,12 +29,12 @@ mise:
   problem: "Relé zámku dveří řídí mikrokontrolér. Už třetímu shořel výstup."
   temata: ["Tranzistor jako spínač"]
   rozhovor:
-  - ondra: "Cívku relé jsem připojil rovnou na výstup čipu. Třikrát. A třikrát to jednou cvaklo a konec."
-  - ty: "Relé má cívku na 12 V a bere 60 mA. Výstup čipu dá 5 V a jen pár miliampérů. Mezi ně patří <b>tranzistor</b>."
+  - ondra: "Cívku relé jsem připojil mezi plus 12 V a výstup čipu. Třikrát. A třikrát to jednou cvaklo a konec."
+  - ty: "Relé má cívku na 12 V a bere 60 mA. Výstup čipu snese jen 5 V a nanejvýš pár desítek miliampérů. Mezi ně patří <b>tranzistor</b>."
   - viktor: "Malý proud do <b>báze</b> pustí velký proud z <b>kolektoru</b> do <b>emitoru</b>. Jako když jedním prstem otevřu hydrant."
   - ty: "Zesílení tranzistoru je aspoň 100, takže do báze stačí 60 mA / 100 = 0,6 mA. Pro jisté sepnutí dáme pětkrát víc, 3 mA."
   - ondra: "A jak těch 3 mA nastavím?"
-  - ty: "Rezistorem do báze. Na přechodu zůstane 0,7 V, na rezistoru zbytek: (5 V − 0,7 V) / 3 mA = 1 433 Ω. Vezmeme nejbližší nižší z řady, 1,2 kΩ."
+  - ty: "Rezistorem do báze. Na přechodu zůstane 0,7 V, na rezistoru zbytek: (5 V − 0,7 V) / 3 mA = 1 433 Ω. Vezmeme nejbližší nižší z řady E12, 1,2 kΩ."
   - viktor: "Funguje! Ale co je ta dioda přes cívku, obráceně?"
   - ty: "Cívka se vypnutí brání a vyrobí napěťovou špičku klidně stovky voltů. <b>Dioda</b> jí dá cestu, kudy se vybije."
   - ondra: "Takže ty první tři čipy zabila ta špička?"
@@ -43,7 +43,7 @@ mise:
   - "Tranzistor NPN: malý proud do <b>báze</b> řídí velký proud z <b>kolektoru</b> do <b>emitoru</b>."
   - "Proudové zesílení: <b>I_C = β · I_B</b> (v katalogu h21E). Jako spínač dej do báze několikrát víc."
   - "Rezistor do báze: <b>R = (U − 0,7 V) / I_B</b>."
-  - "K cívce relé nebo motoru vždy <b>ochranná dioda</b> v závěrném směru."
+  - "K cívce stejnosměrného relé nebo motoru patří <b>ochranná dioda</b> v závěrném směru. Ke střídavé cívce ne, tam se dává varistor nebo člen RC."
   - "<b>MOSFET</b> se řídí napětím mezi vývody gate a source. V sepnutém stavu se chová jako malý odpor."
   - "Ztráta sepnutého MOSFETu: <b>P = R_DS(on) · I²</b>."
   kroky:
@@ -80,7 +80,7 @@ mise:
   kroky:
   - ["Prohlédnout průběh signálu", "Schod u nuly. Kde se vzal?"]
   - ["Porovnat součástky s originálem", "Váha, potisk, vývody."]
-  - ["Vyměnit tranzistory a podložky", "Tenká vrstva, ne šlehačka."]
+  - ["Vyměnit tranzistory a podložky", "Čistě, rovně a dotáhnout."]
   - ["Nastavit klidový proud", "Pomalu, po miliampérech."]
   odmena: 4000
   dokonceno: "Rádio vysílá čistě. První písnička byla věnovaná Viktorovi, prý omylem."
@@ -97,7 +97,7 @@ mise:
   - profesor: "Pěti volty. Z mikrokontroléru, je to po ruce."
   - ty: "Tady je zakopaný pes. Výstup běžného operačního zesilovače se <b>nedostane až k napájecímu napětí</b>. Zastavil se na 3,5 V a to je právě 35 stupňů."
   - viktor: "Takže zvednout napájení na 12 V?"
-  - ty: "To by šlo, ale při poruše by čip mohl dostat na vstup víc než svých 5 V. Lepší je typ, který umí výstup <b>až ke kraji</b> napájení."
+  - ty: "To by šlo, ale při poruše by mikrokontrolér mohl dostat na vstup víc než svých 5 V. Lepší je typ, který umí výstup <b>až ke kraji</b> napájení."
   - profesor: "Výborně. A proč mu vůbec dáváme ty rezistory? Vždyť sám zesiluje stotisíckrát."
   - ty: "Právě proto. Tak velké zesílení je nepřesné a nestálé. <b>Záporná zpětná vazba</b> ho zmenší na hodnotu, kterou určují jen rezistory."
   - profesor: "A co kdybychom zpětnou vazbu vynechali?"
@@ -131,7 +131,7 @@ mise:
   - viktor: "Větrák bere 2 A, to komparátor nedá. Za něj patří <b>MOSFET</b>. Má 0,05 Ω, takže ztratí jen 0,05 Ω · (2 A)² = 0,2 W."
   - profesor: "Chladič?"
   - viktor: "Není potřeba. A k motoru ochrannou diodu, protože má cívky."
-  - profesor: "Zkouška složena. Oba. A tohle vám patří: celý šuplík tranzistorů, co mi rok vracejí studenti."
+  - profesor: "Zkoušku jste složili oba. A tohle vám patří: celý šuplík tranzistorů, co mi rok vracejí studenti."
   - ty: "Žlutý blesk na každém sáčku. A razítko: expedice Chrlice."
   - viktor: "Máme adresu! Teda skoro."
   poznamky:
@@ -194,7 +194,7 @@ otazky:
     v: "Malé napětí znamená malou ztrátu. Když naměříš volty, tranzistor není plně otevřený a hřeje."
     d: 2
   - o: "Jak tranzistor plynule řídí jas LED pásku s malými ztrátami?"
-    s: "Rychle spíná a mění se poměr zapnutí a vypnutí"
+    s: "Rychle spíná a mění poměr doby zapnutí a vypnutí"
     n: ["Otevře se napůl a zbylé napětí si nechá", "Mění kmitočet síťového napětí", "Střídavě obrací polaritu pásku"]
     v: "Tomu se říká pulzně šířková modulace, PWM. Tranzistor je buď úplně sepnutý, nebo úplně vypnutý, a proto málo hřeje."
     d: 2
@@ -242,7 +242,7 @@ otazky:
     v: "Mezi povrchy zůstává vzduch, a ten teplo vede špatně. Stačí tenká vrstva, tlustá naopak odvod zhorší."
   - o: "Zesilovač při velké hlasitosti ořezává vrcholy signálu. Proč?"
     s: "Výstup narazil na napájecí napětí"
-    n: ["Vstupní signál je příliš slabý", "Reproduktor má příliš velkou impedanci", "Zesilovač má příliš velký chladič"]
+    n: ["Vstupní signál je příliš slabý", "Reproduktor má příliš velkou impedanci", "Klidový proud je nastavený moc nízko"]
     v: "Výstup nemůže překročit napájení. Ořezaný signál zní ostře a může zničit výškové reproduktory."
   - o: "Zesilovač má na reproduktoru 8 Ω efektivní napětí 16 V. Jaký výkon mu dodává?"
     s: "32 W"
@@ -272,16 +272,16 @@ otazky:
   - o: "K čemu slouží napěťový sledovač?"
     s: "Oddělí zdroj signálu od zátěže, zesílení má 1"
     n: ["Zesílí signál tisíckrát a otočí mu polaritu", "Usměrní střídavý signál bez úbytku napětí", "Porovná dvě napětí a sepne výstup"]
-    v: "Má velký vstupní a malý výstupní odpor. Hodí se za snímače a děliče, které by zátěž zkreslila."
+    v: "Má velký vstupní a malý výstupní odpor. Hodí se za snímače a děliče, jejichž napětí by zátěž změnila."
     d: 2
   - o: "Operační zesilovač je napájený ±12 V a podle výpočtu má mít na výstupu 20 V. Co naměříš?"
     s: "Méně než 12 V, výstup je v saturaci"
     n: ["Přesně 20 V, zesilovač si napětí zvýší", "Přesně 24 V, sečtou se obě větve", "0 V, zesilovač se při chybě vypne"]
     v: "Výstup nemůže být vyšší než napájení. Běžné typy skončí ještě asi o 1 až 2 V dřív."
     d: 2
-  - o: "Komparátor má na vstupu plus 2 V a na vstupu minus 3 V. Jaký bude výstup?"
-    s: "Nízká úroveň, protože minus je vyšší"
-    n: ["Vysoká úroveň, protože minus je vyšší", "Rozdíl obou napětí, tedy 1 V", "Součet obou napětí, tedy 5 V"]
+  - o: "Komparátor má na neinvertujícím vstupu (+) napětí 2 V a na invertujícím vstupu (−) napětí 3 V. Jaký bude výstup?"
+    s: "Nízká úroveň, vyšší napětí je na vstupu (−)"
+    n: ["Vysoká úroveň, vyšší napětí je na vstupu (−)", "Rozdíl obou napětí, tedy 1 V", "Součet obou napětí, tedy 5 V"]
     v: "Vysoká úroveň nastane, když je napětí na vstupu plus větší než na vstupu minus. Komparátor hodnoty jen porovnává, nepočítá."
   - o: "Proč se komparátoru přidává hystereze?"
     s: "Aby výstup nekmital, když je signál blízko prahu"
@@ -290,7 +290,7 @@ otazky:
     d: 2
   - o: "Co udělá záporná zpětná vazba se zesilovačem?"
     s: "Zmenší zesílení, ale ustálí ho a zmenší zkreslení"
-    n: ["Zvětší zesílení a obvod rozkmitá", "Obrátí polaritu napájecího napětí", "Zvětší zkreslení, ale ušetří energii"]
+    n: ["Zvětší zesílení a obvod rozkmitá", "Obrátí polaritu výstupního napětí", "Zvětší zkreslení, ale ušetří energii"]
     v: "Zesílení pak určují jen rezistory, ne vlastnosti čipu a teplota. Kladná vazba naopak vede ke kmitání nebo překlápění."
     d: 2
   - o: "K čemu se hodí rozdílový zesilovač?"
@@ -308,7 +308,7 @@ zaver:
 - marta: "Volal mi profesor. Viktora prý chce za rok na přijímačkách. Co jste mu udělali?"
 - viktor: "Odpověděl jsem dřív, než jsem si stihl vymyslet hloupost."
 - ty: "A máme razítko. SidiVolt posílá zásilky z Chrlic."
-- marta: "Výborně. Tamní železniční spolek zrovna shání někoho na cvičný přejezd. Závory se zvedají, když mají klesat."
+- marta: "Výborně. Tamní železniční spolek zrovna shání někoho na cvičný přejezd. Závory zůstávají nahoře, když mají klesnout."
 zdroje:
 - ["Encyklopedie fyziky: Zesilovač", "http://fyzika.jreichl.com/main.article/view/349-zesilovac"]
 - ["Wikipedie: Bipolární tranzistor", "https://cs.wikipedia.org/wiki/Bipol%C3%A1rn%C3%AD_tranzistor"]

@@ -2,7 +2,7 @@ poradi: 16
 mestska_cast: Brno-Chrlice
 nazev: Logika přejezdu
 tema: Číslicová technika
-popis: "Cvičný přejezd zvedá závory, když má jet vlak. Dvojková a šestnáctková soustava, hradla, klopné obvody a čítače, které nesmějí minout ani jednu nápravu."
+popis: "Cvičný přejezd nechává závory nahoře, i když jede vlak. Dvojková a šestnáctková soustava, hradla, klopné obvody a čítače, které nesmějí minout ani jednu nápravu."
 obtiznost: 2
 rvp:
 - "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: číslicová technika"
@@ -17,13 +17,13 @@ postavy:
   jarda: ["Děda Jarda", "bývalý výpravčí", "#64748b"]
   skladnik: ["Skladník Milan", "správce skladů", "#f59e0b"]
 uvod:
-- marta: "Chrlice. Železniční spolek tu má <b>cvičný přejezd</b> pro školy. Závory se zvedají, když má jet vlak."
+- marta: "Chrlice. Železniční spolek tu má <b>cvičný přejezd</b> pro školy. Závory zůstávají nahoře, i když jede vlak."
 - viktor: "Takže stačí prohodit dva dráty?"
 - marta: "Možná. A možná je špatně celá <b>logika</b>. Na skutečném přejezdu smějí pracovat jen specialisté dráhy, tady se to můžete v klidu naučit."
 - ty: "Jedničky a nuly. Buď to platí, nebo neplatí."
 - marta: "A mějte oči otevřené. Z Chrlic expeduje <b>SidiVolt</b>."
 mise:
-- nazev: Závory naopak
+- nazev: Závory, které neklesnou
   klient: Železniční spolek Chrlice
   misto: ["cvičný přejezd", "přejezd", "Nad Nádražím", 49.13153, 16.66008]
   problem: "Cvičný přejezd spouští výstrahu jen tehdy, když jsou vlaky na obou kolejích."
@@ -33,10 +33,10 @@ mise:
   - ty: "Máme dvě čidla, pro každou kolej jedno. Výstraha má běžet, když je vlak na první <b>nebo</b> na druhé koleji."
   - viktor: "A oni tam mají hradlo <b>AND</b>, to chce obě jedničky. Patří tam <b>OR</b>!"
   - ty: "Skoro. Ale co když se ke koleji přeruší drát?"
-  - viktor: "Čidlo pošle nulu, žádný vlak… a závory zůstanou nahoře. Jejda."
+  - viktor: "Na vstupu bude nula, jako když nic nejede… a závory zůstanou nahoře. Jejda."
   - jarda: "Na dráze platí, že porucha musí skončit <b>bezpečně</b>. Radši stát zbytečně než jednou nestát."
-  - ty: "Proto signál obrátíme: <b>1 znamená volno</b>. Vlak i přerušený drát dají nulu."
-  - viktor: "Takže výstraha, když aspoň jedno čidlo není v jedničce. To je… opačně k AND?"
+  - ty: "Proto signál obrátíme: <b>1 znamená volno</b>. Vstup hradla navíc rezistorem přidržíme na nule. Vlak i přerušený drát pak dají nulu."
+  - viktor: "Takže výstraha, když aspoň jedno čidlo není v jedničce. To je… opak AND?"
   - ty: "Přesně, hradlo <b>NAND</b>. Podle De Morgana je NOT (A AND B) totéž jako (NOT A) OR (NOT B)."
   - jarda: "Za nás na to byla relé. Ale logika byla stejná."
   poznamky:
@@ -60,12 +60,12 @@ mise:
   temata: ["Číselné soustavy"]
   rozhovor:
   - vlasta: "Každá výhybka má destičku s pěti přepínači. Chci přehodit šestadvacítku a hne se jedenáctka."
-  - ty: "Přepínače nastavují adresu ve <b>dvojkové soustavě</b>. Každý má dvojnásobnou váhu než ten vedle: 16, 8, 4, 2 a 1."
+  - ty: "Přepínače nastavují adresu ve <b>dvojkové soustavě</b>. Každý má dvakrát větší váhu než ten vpravo od něj: 16, 8, 4, 2 a 1."
   - viktor: "Šestadvacet je 16 + 8 + 2. Takže 1, 1, 0, 1, 0."
   - ty: "A podívej, jak je to nastavené: 0, 1, 0, 1, 1. To je 8 + 2 + 1 = 11."
   - viktor: "Někdo to četl odzadu!"
-  - vlasta: "To jsem byla já. Já začínala od jedničky zleva."
-  - ty: "Vlevo je vždycky <b>nejvyšší bit</b>. Nakreslím k přepínačům váhy, ať se to neplete."
+  - vlasta: "To jsem byla já, začínala jsem od jedničky zleva. U jedenáctky taky, takže si ty dvě výhybky prohodily čísla."
+  - ty: "V zápisu čísla je <b>nejvyšší bit</b> vždycky vlevo. Na přepínačích to může být i naopak, proto k nim nakreslím váhy."
   - jarda: "A na displeji ústředny svítí místo 26 nějaké 1A. To je taky chyba?"
   - viktor: "Ne, to je <b>šestnáctková soustava</b>! Jednička je 16 a A je 10. Dohromady 26."
   - ty: "Přesně. Jedna šestnáctková číslice nahradí <b>čtyři bity</b>. Proto ji mají technici tak rádi."
@@ -79,7 +79,7 @@ mise:
   kroky:
   - ["Přečíst nastavenou adresu", "Které váhy jsou zapnuté?"]
   - ["Převést 26 do dvojkové soustavy", "Šestnáct, osm a dva."]
-  - ["Přenastavit přepínače", "Zleva od největší váhy."]
+  - ["Přenastavit přepínače", "U 26 i u 11, zleva od největší váhy."]
   - ["Ověřit adresu na displeji", "1A. A je to."]
   odmena: 3000
   dokonceno: "Výhybka 26 cvaká na povel a Vlasta má na destičce popisky."
@@ -97,7 +97,7 @@ mise:
   - ty: "Výborně. K tomu ale potřebuješ přepínací kontakt. U obyčejného stačí člen RC a <b>Schmittův obvod</b>."
   - vlasta: "Krátký vlak funguje! Ale dlouhý nákladní zase ne. Má dvacet náprav."
   - ty: "Čítač má čtyři bity, počítá od 0 do 15. Potom přeteče a začne znovu. Dvacátá náprava mu vyjde jako 20 − 16 = 4."
-  - viktor: "Takže když první čtyři nápravy odjedou, myslí si, že je volno. A závory jdou nahoru pod vlakem!"
+  - viktor: "Takže už u šestnácté nápravy ukáže nulu, tedy volno, a po odjezdu prvních čtyř znovu. A závory jdou nahoru, i když vlak ještě jede!"
   - ty: "Dáme osmibitový čítač, ten má 256 stavů. Na cvičné vlaky to stačí s velkou rezervou."
   poznamky:
   - "<b>Kombinační</b> obvod závisí jen na vstupech, <b>sekvenční</b> si pamatuje."
@@ -249,7 +249,7 @@ otazky:
   "Klopné obvody a čítače":
   - o: "Čím se liší sekvenční obvod od kombinačního?"
     s: "Pamatuje si předchozí stav"
-    n: ["Má vždy jen jeden vstup", "Má vždy víc výstupů než vstupů", "Umí pracovat i s desetinnými čísly"]
+    n: ["Má vždy jen jeden vstup", "Reaguje jen na současné vstupy", "Skládá se jen z hradel AND a OR"]
     v: "Výstup kombinačního obvodu závisí jen na současných vstupech. Sekvenční obsahuje paměť, tedy klopné obvody."
   - o: "Co udělá krátký pulz na vstupu S klopného obvodu RS?"
     s: "Nastaví výstup na 1 a ten tam zůstane"
@@ -274,7 +274,7 @@ otazky:
     d: 2
   - o: "Tlačítko připojené přímo na čítač přičte po jednom stisku třeba tři. Proč?"
     s: "Kontakt při sepnutí několikrát odskočí"
-    n: ["Čítač počítá i dobu, po kterou tlačítko držíš", "Tlačítko má příliš velký odpor", "Čítač je nastavený na odečítání"]
+    n: ["Čítač počítá i dobu, po kterou tlačítko držíš", "Tlačítko má příliš velký odpor", "Čítač má málo bitů a hned přeteče"]
     v: "Zákmity trvají řádově milisekundy. Člověk je nepostřehne, ale rychlý obvod je bere jako samostatné pulzy."
   - o: "Jak odstraníš zákmity kontaktu?"
     s: "Členem RC a Schmittovým obvodem"
@@ -303,7 +303,7 @@ zaver:
 - marta: "Prázdný sklad, dlužný nájem a krabice, co mluví šestnáctkově. To už by si nikdo nevymyslel."
 - viktor: "Už i registrační značky čtu šestnáctkově."
 - ty: "Další zásilka šla do Řečkovic. Do nějakého skleníku."
-- marta: "Ten znám. Zahradnice tam pěstuje orchideje a od včerejška jí tam svítí i zalévá všechno najednou."
+- marta: "Ten znám. Zahradnice tam pěstuje orchideje a od včerejška se jí tam svícení i zalévání spouští najednou."
 zdroje:
 - ["Wikipedie: Logický člen", "https://cs.wikipedia.org/wiki/Logick%C3%BD_%C4%8Dlen"]
 - ["Wikipedie: Klopný obvod", "https://cs.wikipedia.org/wiki/Klopn%C3%BD_obvod"]

@@ -4,7 +4,7 @@
  "mestska_cast": "Brno-Chrlice",
  "nazev": "Logika přejezdu",
  "tema": "Číslicová technika",
- "popis": "Cvičný přejezd zvedá závory, když má jet vlak. Dvojková a šestnáctková soustava, hradla, klopné obvody a čítače, které nesmějí minout ani jednu nápravu.",
+ "popis": "Cvičný přejezd nechává závory nahoře, i když jede vlak. Dvojková a šestnáctková soustava, hradla, klopné obvody a čítače, které nesmějí minout ani jednu nápravu.",
  "obtiznost": 2,
  "rvp": [
   "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: číslicová technika",
@@ -57,7 +57,7 @@
  "uvod": [
   {
    "kdo": "marta",
-   "text": "Chrlice. Železniční spolek tu má <b>cvičný přejezd</b> pro školy. Závory se zvedají, když má jet vlak."
+   "text": "Chrlice. Železniční spolek tu má <b>cvičný přejezd</b> pro školy. Závory zůstávají nahoře, i když jede vlak."
   },
   {
    "kdo": "viktor",
@@ -79,7 +79,7 @@
  "mise": [
   {
    "id": "16-m1",
-   "nazev": "Závory naopak",
+   "nazev": "Závory, které neklesnou",
    "klient": "Železniční spolek Chrlice",
    "misto": {
     "popis": "cvičný přejezd",
@@ -111,7 +111,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Čidlo pošle nulu, žádný vlak… a závory zůstanou nahoře. Jejda."
+     "text": "Na vstupu bude nula, jako když nic nejede… a závory zůstanou nahoře. Jejda."
     },
     {
      "kdo": "jarda",
@@ -119,11 +119,11 @@
     },
     {
      "kdo": "ty",
-     "text": "Proto signál obrátíme: <b>1 znamená volno</b>. Vlak i přerušený drát dají nulu."
+     "text": "Proto signál obrátíme: <b>1 znamená volno</b>. Vstup hradla navíc rezistorem přidržíme na nule. Vlak i přerušený drát pak dají nulu."
     },
     {
      "kdo": "viktor",
-     "text": "Takže výstraha, když aspoň jedno čidlo není v jedničce. To je… opačně k AND?"
+     "text": "Takže výstraha, když aspoň jedno čidlo není v jedničce. To je… opak AND?"
     },
     {
      "kdo": "ty",
@@ -189,7 +189,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Přepínače nastavují adresu ve <b>dvojkové soustavě</b>. Každý má dvojnásobnou váhu než ten vedle: 16, 8, 4, 2 a 1."
+     "text": "Přepínače nastavují adresu ve <b>dvojkové soustavě</b>. Každý má dvakrát větší váhu než ten vpravo od něj: 16, 8, 4, 2 a 1."
     },
     {
      "kdo": "viktor",
@@ -205,11 +205,11 @@
     },
     {
      "kdo": "vlasta",
-     "text": "To jsem byla já. Já začínala od jedničky zleva."
+     "text": "To jsem byla já, začínala jsem od jedničky zleva. U jedenáctky taky, takže si ty dvě výhybky prohodily čísla."
     },
     {
      "kdo": "ty",
-     "text": "Vlevo je vždycky <b>nejvyšší bit</b>. Nakreslím k přepínačům váhy, ať se to neplete."
+     "text": "V zápisu čísla je <b>nejvyšší bit</b> vždycky vlevo. Na přepínačích to může být i naopak, proto k nim nakreslím váhy."
     },
     {
      "kdo": "jarda",
@@ -245,7 +245,7 @@
     },
     {
      "nazev": "Přenastavit přepínače",
-     "hlaska": "Zleva od největší váhy.",
+     "hlaska": "U 26 i u 11, zleva od největší váhy.",
      "tema": "Číselné soustavy"
     },
     {
@@ -307,7 +307,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Takže když první čtyři nápravy odjedou, myslí si, že je volno. A závory jdou nahoru pod vlakem!"
+     "text": "Takže už u šestnácté nápravy ukáže nulu, tedy volno, a po odjezdu prvních čtyř znovu. A závory jdou nahoru, i když vlak ještě jede!"
     },
     {
      "kdo": "ty",
@@ -461,7 +461,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Ten znám. Zahradnice tam pěstuje orchideje a od včerejška jí tam svítí i zalévá všechno najednou."
+   "text": "Ten znám. Zahradnice tam pěstuje orchideje a od včerejška se jí tam svícení i zalévání spouští najednou."
   }
  ],
  "otazky": [
@@ -781,8 +781,8 @@
    "moznosti": [
     "Pamatuje si předchozí stav",
     "Má vždy jen jeden vstup",
-    "Má vždy víc výstupů než vstupů",
-    "Umí pracovat i s desetinnými čísly"
+    "Reaguje jen na současné vstupy",
+    "Skládá se jen z hradel AND a OR"
    ],
    "spravna": 0,
    "vysvetleni": "Výstup kombinačního obvodu závisí jen na současných vstupech. Sekvenční obsahuje paměť, tedy klopné obvody.",
@@ -859,7 +859,7 @@
     "Kontakt při sepnutí několikrát odskočí",
     "Čítač počítá i dobu, po kterou tlačítko držíš",
     "Tlačítko má příliš velký odpor",
-    "Čítač je nastavený na odečítání"
+    "Čítač má málo bitů a hned přeteče"
    ],
    "spravna": 0,
    "vysvetleni": "Zákmity trvají řádově milisekundy. Člověk je nepostřehne, ale rychlý obvod je bere jako samostatné pulzy.",

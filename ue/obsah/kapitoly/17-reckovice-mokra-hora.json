@@ -4,7 +4,7 @@
  "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
  "nazev": "Skleník řízený čipem",
  "tema": "Mikrokontroléry a senzory",
- "popis": "Ve skleníku s orchidejemi svítí, topí i zalévá všechno najednou. Vstupy a výstupy čipu, A/D převodník, senzory, sběrnice a chyby v programu.",
+ "popis": "Ve skleníku s orchidejemi se svítí, topí i zalévá, všechno najednou. Vstupy a výstupy čipu, A/D převodník, senzory, sběrnice a chyby v programu.",
  "obtiznost": 3,
  "rvp": [
   "26-45-M/01 Telekomunikace, okruh Telekomunikační technika: mikroprocesorová technika",
@@ -140,7 +140,7 @@
     "<b>PWM</b>: průměrné napětí = střída · napájecí napětí.",
     "Výstup čipu dá jen několik <b>miliampérů</b>. Pro relé a motory je tranzistor.",
     "Čip na 3,3 V nemusí snést 5 V na vstupu. Pomůže dělič nebo převodník úrovní.",
-    "Vzorkuj aspoň <b>dvakrát rychleji</b>, než je nejvyšší kmitočet signálu, radši víc."
+    "Vzorkovací kmitočet musí být <b>větší než dvojnásobek</b> nejvyššího kmitočtu signálu."
    ],
    "kroky": [
     {
@@ -209,7 +209,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "A kolik procent je 2 volty?"
+     "text": "A jaká vlhkost odpovídá 2 voltům?"
     },
     {
      "kdo": "ty",
@@ -411,7 +411,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Hlavní vypínač dolů. Hned. Dokud elektrotechnik nedá pořádný chránič, <b>nikdo nezapne</b> čerpadlo ani světla."
+     "text": "Hlavní vypínač dolů. Hned. Dokud elektrotechnik nenamontuje pořádný chránič, <b>nikdo nezapne</b> čerpadlo ani světla."
     },
     {
      "kdo": "alena",
@@ -598,7 +598,7 @@
     "Motorek by se točil opačným směrem"
    ],
    "spravna": 0,
-   "vysvetleni": "Výstup zvládne jen několik miliampérů až desítky miliampérů. Motor potřebuje tranzistor nebo budič a ochrannou diodu.",
+   "vysvetleni": "Výstup zvládne jen jednotky až desítky miliampérů. Motor potřebuje tranzistor nebo budič a ochrannou diodu.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -621,7 +621,7 @@
   {
    "id": "17-a10",
    "tema": "Vstupy a výstupy",
-   "text": "Čidlo dává signál 5 V, ale vstup čipu snese jen 3,3 V. Co uděláš?",
+   "text": "Čidlo dává signál 5 V, ale čip i jeho vstupy snesou nejvýš 3,3 V. Co uděláš?",
    "moznosti": [
     "Zapojím dělič napětí nebo převodník úrovní",
     "Připojím čidlo přímo, rozdíl je malý",
@@ -728,7 +728,7 @@
   {
    "id": "17-b07",
    "tema": "Senzory",
-   "text": "Čidlo vlhkosti dává v suché půdě 2,8 V (0 %) a v mokré 1,2 V (100 %). Kolik procent je 1,6 V?",
+   "text": "Čidlo vlhkosti dává v suché půdě 2,8 V (0 %) a v mokré 1,2 V (100 %). Jaká vlhkost odpovídá napětí 1,6 V?",
    "moznosti": [
     "75 %",
     "25 %",
@@ -744,7 +744,7 @@
   {
    "id": "17-b08",
    "tema": "Senzory",
-   "text": "Teploměr ukazuje 23,47 °C a výrobce udává přesnost ±0,5 °C. Co víš jistě?",
+   "text": "Teploměr ukazuje 23,47 °C a výrobce udává přesnost ±0,5 °C. Co z toho plyne?",
    "moznosti": [
     "Skutečná teplota je mezi 22,97 a 23,97 °C",
     "Skutečná teplota je přesně 23,47 °C",
@@ -810,7 +810,7 @@
     "SDA a SCL",
     "TX a RX",
     "MOSI a MISO",
-    "L a N"
+    "VCC a GND"
    ],
    "spravna": 0,
    "vysvetleni": "SDA nese data, SCL hodiny. TX a RX patří k UART, MOSI a MISO ke sběrnici SPI.",
@@ -840,7 +840,7 @@
     "Zařízení linku jen stahují k nule, jedničku dělá rezistor",
     "Bez rezistorů by se vodiče po chvíli přehřály",
     "Rezistory určují adresy jednotlivých zařízení",
-    "Rezistory zrychlují výpočty uvnitř čipu"
+    "Rezistory snižují napětí linky na úroveň čidel"
    ],
    "spravna": 0,
    "vysvetleni": "Díky tomu se nemohou poprat dva výstupy, z nichž jeden dává jedničku a druhý nulu. Bez rezistorů by linka nikdy nešla do jedničky.",

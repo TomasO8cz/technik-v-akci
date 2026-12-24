@@ -2,7 +2,7 @@ poradi: 17
 mestska_cast: Brno-Řečkovice a Mokrá Hora
 nazev: Skleník řízený čipem
 tema: Mikrokontroléry a senzory
-popis: "Ve skleníku s orchidejemi svítí, topí i zalévá všechno najednou. Vstupy a výstupy čipu, A/D převodník, senzory, sběrnice a chyby v programu."
+popis: "Ve skleníku s orchidejemi se svítí, topí i zalévá, všechno najednou. Vstupy a výstupy čipu, A/D převodník, senzory, sběrnice a chyby v programu."
 obtiznost: 3
 rvp:
 - "26-45-M/01 Telekomunikace, okruh Telekomunikační technika: mikroprocesorová technika"
@@ -45,7 +45,7 @@ mise:
   - "<b>PWM</b>: průměrné napětí = střída · napájecí napětí."
   - "Výstup čipu dá jen několik <b>miliampérů</b>. Pro relé a motory je tranzistor."
   - "Čip na 3,3 V nemusí snést 5 V na vstupu. Pomůže dělič nebo převodník úrovní."
-  - "Vzorkuj aspoň <b>dvakrát rychleji</b>, než je nejvyšší kmitočet signálu, radši víc."
+  - "Vzorkovací kmitočet musí být <b>větší než dvojnásobek</b> nejvyššího kmitočtu signálu."
   kroky:
   - ["Změřit napětí na vstupech", "Volty si dělají, co chtějí."]
   - ["Doplnit rezistory pull-up", "Deset kiloohmů klidu."]
@@ -65,7 +65,7 @@ mise:
   - ty: "<b>Elektrolýza</b>. Čidlo bylo pořád pod stejnosměrným napětím a kov se rozpouštěl. Odpor rostl a čip si myslel, že je sucho."
   - tonda: "Co s tím? Měnit ho každý měsíc?"
   - ty: "Dáme <b>kapacitní</b> čidlo. Kov je pod lakem a nedotýká se půdy. Měří se, jak půda mění kapacitu."
-  - viktor: "A kolik procent je 2 volty?"
+  - viktor: "A jaká vlhkost odpovídá 2 voltům?"
   - ty: "To zjistíme <b>kalibrací</b>. V suché půdě dává 2,8 V, ve vodou nasycené 1,2 V. Mezi tím to vezmeme přímkou."
   - viktor: "Takže 2 V jsou přesně uprostřed, 50 procent. Čím menší napětí, tím víc vody."
   - ty: "A zalévat budeme pod 30 procent a přestaneme na 50. <b>Hysterezi</b> už znáš."
@@ -130,7 +130,7 @@ mise:
   - alena: "Tady v rozvaděči. Přidal ho ten pán, co prodal krabičku. Prý grátis."
   - ty: "Stisknu tlačítko TEST. Má okamžitě vypnout."
   - viktor: "Nic. Zkus to znovu. Pořád nic! A má na sobě žlutý blesk."
-  - ty: "Hlavní vypínač dolů. Hned. Dokud elektrotechnik nedá pořádný chránič, <b>nikdo nezapne</b> čerpadlo ani světla."
+  - ty: "Hlavní vypínač dolů. Hned. Dokud elektrotechnik nenamontuje pořádný chránič, <b>nikdo nezapne</b> čerpadlo ani světla."
   - alena: "On jich prý prodal plnou dodávku. Do paneláků ve Starém Lískovci."
   poznamky:
   - "Hodnota čidla mimo rozsah = <b>porucha</b>. Program musí přejít do bezpečného stavu."
@@ -186,14 +186,14 @@ otazky:
   - o: "Proč se motorek nepřipojuje přímo na výstup mikrokontroléru?"
     s: "Výstup dá jen malý proud a mohl by se zničit"
     n: ["Motorek by z výstupu dostal příliš velké napětí", "Výstup dává jen pulzy, motorek chce stálé napětí", "Motorek by se točil opačným směrem"]
-    v: "Výstup zvládne jen několik miliampérů až desítky miliampérů. Motor potřebuje tranzistor nebo budič a ochrannou diodu."
+    v: "Výstup zvládne jen jednotky až desítky miliampérů. Motor potřebuje tranzistor nebo budič a ochrannou diodu."
   - o: "Signál obsahuje kmitočty do 100 Hz. Jak rychle ho musíš nejméně vzorkovat?"
     s: "Víc než 200krát za sekundu"
     n: ["Víc než 50krát za sekundu", "Přesně 100krát za sekundu", "Stačí jednou za sekundu"]
     v: "Vzorkovací kmitočet musí být větší než dvojnásobek nejvyššího kmitočtu signálu: 2 · 100 Hz = 200 Hz. Jinak vznikne falešný průběh."
     vyp: "2*100"
     d: 3
-  - o: "Čidlo dává signál 5 V, ale vstup čipu snese jen 3,3 V. Co uděláš?"
+  - o: "Čidlo dává signál 5 V, ale čip i jeho vstupy snesou nejvýš 3,3 V. Co uděláš?"
     s: "Zapojím dělič napětí nebo převodník úrovní"
     n: ["Připojím čidlo přímo, rozdíl je malý", "Zvýším napájení čipu na 5 V", "Zapojím do série s čidlem kondenzátor"]
     v: "Vyšší napětí může vstup zničit hned nebo až časem. V dokumentaci čipu je největší dovolené napětí na vstupu."
@@ -231,14 +231,14 @@ otazky:
     n: ["Půda se elektřinou postupně vysuší", "Hroty se nabijí jako kondenzátor a drží napětí", "Napětí vytlačí vodu od hrotů pryč"]
     v: "Pomůže napájet ho jen krátce při měření, nebo zvolit kapacitní čidlo, které má kov pod ochrannou vrstvou."
     d: 2
-  - o: "Čidlo vlhkosti dává v suché půdě 2,8 V (0 %) a v mokré 1,2 V (100 %). Kolik procent je 1,6 V?"
+  - o: "Čidlo vlhkosti dává v suché půdě 2,8 V (0 %) a v mokré 1,2 V (100 %). Jaká vlhkost odpovídá napětí 1,6 V?"
     s: "75 %"
     n: ["25 %", "57 %", "40 %"]
     v: "Od sucha kleslo napětí o 1,2 V z celkových 1,6 V: (2,8 − 1,6) / (2,8 − 1,2) = 0,75, tedy 75 %."
     vyp: "(2.8-1.6)/(2.8-1.2)*100"
     d: 3
     cas: 120
-  - o: "Teploměr ukazuje 23,47 °C a výrobce udává přesnost ±0,5 °C. Co víš jistě?"
+  - o: "Teploměr ukazuje 23,47 °C a výrobce udává přesnost ±0,5 °C. Co z toho plyne?"
     s: "Skutečná teplota je mezi 22,97 a 23,97 °C"
     n: ["Skutečná teplota je přesně 23,47 °C", "Čidlo nepozná změnu menší než 0,5 °C", "Skutečná teplota je nejméně 23,47 °C"]
     v: "Počet desetinných míst je rozlišení, ne přesnost. Malou změnu čidlo ukáže, ale absolutní hodnota může být o půl stupně vedle."
@@ -260,7 +260,7 @@ otazky:
     v: "Co jedno zařízení vysílá, musí druhé přijímat. Obě také musí mít nastavenou stejnou rychlost."
   - o: "Které dva signálové vodiče má sběrnice I²C?"
     s: "SDA a SCL"
-    n: ["TX a RX", "MOSI a MISO", "L a N"]
+    n: ["TX a RX", "MOSI a MISO", "VCC a GND"]
     v: "SDA nese data, SCL hodiny. TX a RX patří k UART, MOSI a MISO ke sběrnici SPI."
   - o: "Dvě čidla na jedné sběrnici I²C mají stejnou adresu. Co se stane?"
     s: "Odpovídají obě najednou a data se pomíchají"
@@ -269,7 +269,7 @@ otazky:
     d: 2
   - o: "Proč potřebuje sběrnice I²C rezistory k napájení (pull-up)?"
     s: "Zařízení linku jen stahují k nule, jedničku dělá rezistor"
-    n: ["Bez rezistorů by se vodiče po chvíli přehřály", "Rezistory určují adresy jednotlivých zařízení", "Rezistory zrychlují výpočty uvnitř čipu"]
+    n: ["Bez rezistorů by se vodiče po chvíli přehřály", "Rezistory určují adresy jednotlivých zařízení", "Rezistory snižují napětí linky na úroveň čidel"]
     v: "Díky tomu se nemohou poprat dva výstupy, z nichž jeden dává jedničku a druhý nulu. Bez rezistorů by linka nikdy nešla do jedničky."
     d: 3
   - o: "K čemu slouží na sběrnici SPI vodič chip select?"

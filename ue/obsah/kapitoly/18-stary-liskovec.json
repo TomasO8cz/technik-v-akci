@@ -67,7 +67,7 @@
   },
   {
    "kdo": "viktor",
-   "text": "Takže všichni bydlí s pojistkou, která je jen namalovaná."
+   "text": "Takže všichni bydlí s ochranou, která je jen namalovaná."
   },
   {
    "kdo": "marta",
@@ -121,7 +121,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Oba pracovní vodiče procházejí <b>součtovým transformátorem</b>. Stejné proudy se vyruší. Rozdíl 30 miliampérů už sepne spoušť."
+     "text": "Oba pracovní vodiče procházejí <b>součtovým transformátorem</b>. Stejné proudy se vyruší. Nejpozději při rozdílu 30 miliampérů spoušť obvod vypne."
     },
     {
      "kdo": "viktor",
@@ -155,7 +155,7 @@
     },
     {
      "nazev": "Vypnout a zajistit obvody",
-     "hlaska": "Visačka na každý jistič.",
+     "hlaska": "Visačka na jistič, pak ověřit beznapětí.",
      "tema": "Odpojení a chránič"
     },
     {
@@ -226,7 +226,7 @@
     },
     {
      "kdo": "dana",
-     "text": "A pamatujte: kde se PEN jednou <b>rozdělí</b> na PE a N, tam už se nikdy nesmějí znovu spojit."
+     "text": "A pamatujte: od místa, kde se PEN <b>rozdělí</b> na PE a N, se tyhle dva vodiče už nikdy nesmějí spojit."
     },
     {
      "kdo": "olga",
@@ -277,7 +277,7 @@
     "lat": 49.16816,
     "lon": 16.5587
    },
-   "problem": "Matěj upravil vidlici stojanové vrtačky a teď ho kryt brní.",
+   "problem": "Matěj upravil vidlici stojanové vrtačky a od té doby ho kovový kryt kope.",
    "temata": [
     "Třídy ochrany a krytí"
    ],
@@ -296,7 +296,7 @@
     },
     {
      "kdo": "ty",
-     "text": "To je třída <b>II</b>, dvojitá izolace. I když jedna povolí, druhá drží. Proto má plochou vidlici."
+     "text": "To je třída <b>II</b>, dvojitá izolace. I když jedna povolí, druhá drží. Proto má vidlici bez ochranného kontaktu."
     },
     {
      "kdo": "mates",
@@ -308,11 +308,11 @@
     },
     {
      "kdo": "viktor",
-     "text": "To už jsme viděli v Jundrově, jak dopadne, když není."
+     "text": "Jak to dopadne, když oddělený není, jsme už viděli v Jundrově."
     },
     {
      "kdo": "ty",
-     "text": "Vrátíme ochranný vodič, zkontrolujeme jeho odpor a prodlužku vyhodíme. A tady u umyvadla je zásuvka s krytím IP20."
+     "text": "Když kryt kope, utíká do něj proud. Vrátíme ochranný vodič, změříme jeho odpor i izolaci a prodlužku vyhodíme. A tady u umyvadla je zásuvka s krytím IP20."
     },
     {
      "kdo": "mates",
@@ -320,7 +320,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Ne, stupeň <b>krytí</b>. První číslice jsou pevná tělesa a prach, druhá voda. IP20 nemá proti vodě vůbec nic. Sem patří aspoň IP44."
+     "text": "Ne, stupeň <b>krytí</b>. První číslice jsou pevná tělesa a prach, druhá voda. IP20 nemá proti vodě vůbec nic. Nová bude aspoň IP44 a dál od umyvadla."
     }
    ],
    "poznamky": [
@@ -343,13 +343,13 @@
      "tema": "Třídy ochrany a krytí"
     },
     {
-     "nazev": "Změřit odpor ke krytu",
-     "hlaska": "Zlomky ohmu, ne kiloohmy.",
+     "nazev": "Změřit ochranný vodič a izolaci",
+     "hlaska": "Vodič zlomky ohmu, izolace megaohmy.",
      "tema": "Třídy ochrany a krytí"
     },
     {
-     "nazev": "Vyměnit zásuvku u umyvadla",
-     "hlaska": "Stříkající voda už nevadí.",
+     "nazev": "Přesunout zásuvku od umyvadla",
+     "hlaska": "A rovnou s krytím IP44.",
      "tema": "Třídy ochrany a krytí"
     }
    ],
@@ -438,7 +438,7 @@
     },
     {
      "nazev": "Změřit impedanci smyčky",
-     "hlaska": "Méně než tři ohmy pro B16.",
+     "hlaska": "Pro B16 nejvýš 2,8 ohmu, a radši s rezervou.",
      "tema": "Odpojení a chránič"
     },
     {
@@ -496,7 +496,7 @@
    "text": "Co je vodič PEN?",
    "moznosti": [
     "Ochranný a střední vodič v jednom",
-    "Vodič fáze za proudovým chráničem",
+    "Fázový vodič za proudovým chráničem",
     "Vodič, který spojuje dvě fáze",
     "Ochranný vodič bleskosvodu"
    ],
@@ -648,7 +648,7 @@
     "Vypne, rozdíl je 40 mA",
     "Nevypne, rozdíl je jen 4 mA",
     "Nevypne, proud je menší než 16 A",
-    "Vypne, protože proud je větší než 30 mA"
+    "Vypne, protože fází smí téct nejvýš 30 mA"
    ],
    "spravna": 0,
    "vysvetleni": "Rozdíl je 8,45 A − 8,41 A = 0,04 A, tedy 40 mA. Velikost provozního proudu chránič nezajímá.",
@@ -740,11 +740,11 @@
    "moznosti": [
     "Do 0,4 s",
     "Do 5 s",
-    "Do 1 minuty",
+    "Do 0,2 s",
     "Do 4 s"
    ],
    "spravna": 0,
-   "vysvetleni": "Krátký čas omezí průchod proudu tělem. Doba do 5 s je dovolená jen u rozvodných obvodů, v síti TT platí 0,2 s.",
+   "vysvetleni": "Krátký čas omezí průchod proudu tělem. Do 5 s smějí v síti TN vypínat třeba rozvodné obvody. V síti TT platí pro zásuvky 0,2 s.",
    "obtiznost": 2,
    "cas": 60
   },
@@ -759,7 +759,7 @@
     "Proud tělem je v tomto případě vždy neškodný"
    ],
    "spravna": 0,
-   "vysvetleni": "Pro chránič je člověk obyčejný spotřebič. Proto je jen doplňkovou ochranou a nenahrazuje izolaci, kryty ani vypnutí.",
+   "vysvetleni": "Pro chránič je člověk obyčejný spotřebič. Proto chránič nenahrazuje izolaci, kryty ani jistič.",
    "obtiznost": 3,
    "cas": 60
   },
@@ -801,7 +801,7 @@
     "Kovový kryt je spojený s ochranným vodičem",
     "Má dvojitou izolaci a kryt není nikam připojený",
     "Napájí se napětím do 50 V",
-    "Kryt je spojený s fází přes pojistku"
+    "Kryt je ve vidlici spojený se středním vodičem"
    ],
    "spravna": 0,
    "vysvetleni": "Když se izolace prorazí, poruchový proud teče ochranným vodičem a jistič nebo chránič obvod odpojí.",
@@ -891,7 +891,7 @@
     "Vyrovná napětí mezi kovovými částmi",
     "Zvětší proud, který smí odebírat pračka",
     "Nahradí střední vodič, když se přeruší",
-    "Sníží spotřebu elektřiny v koupelně"
+    "Nahradí v koupelně proudový chránič"
    ],
    "spravna": 0,
    "vysvetleni": "Když mají potrubí, vana a kryty stejný potenciál, neteče mezi nimi přes člověka proud. Důležité je hlavně v koupelnách.",

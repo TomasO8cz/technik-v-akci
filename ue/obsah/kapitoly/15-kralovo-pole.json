@@ -65,7 +65,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Přesně to si vyslechne profesor Brázda. Kdo mu chce sáhnout na přístroje, musí nejdřív odpovědět."
+   "text": "Přesně na to se tě zeptá profesor Brázda. Kdo mu chce sáhnout na přístroje, musí nejdřív odpovědět."
   },
   {
    "kdo": "viktor",
@@ -95,11 +95,11 @@
    "rozhovor": [
     {
      "kdo": "ondra",
-     "text": "Cívku relé jsem připojil rovnou na výstup čipu. Třikrát. A třikrát to jednou cvaklo a konec."
+     "text": "Cívku relé jsem připojil mezi plus 12 V a výstup čipu. Třikrát. A třikrát to jednou cvaklo a konec."
     },
     {
      "kdo": "ty",
-     "text": "Relé má cívku na 12 V a bere 60 mA. Výstup čipu dá 5 V a jen pár miliampérů. Mezi ně patří <b>tranzistor</b>."
+     "text": "Relé má cívku na 12 V a bere 60 mA. Výstup čipu snese jen 5 V a nanejvýš pár desítek miliampérů. Mezi ně patří <b>tranzistor</b>."
     },
     {
      "kdo": "viktor",
@@ -115,7 +115,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Rezistorem do báze. Na přechodu zůstane 0,7 V, na rezistoru zbytek: (5 V − 0,7 V) / 3 mA = 1 433 Ω. Vezmeme nejbližší nižší z řady, 1,2 kΩ."
+     "text": "Rezistorem do báze. Na přechodu zůstane 0,7 V, na rezistoru zbytek: (5 V − 0,7 V) / 3 mA = 1 433 Ω. Vezmeme nejbližší nižší z řady E12, 1,2 kΩ."
     },
     {
      "kdo": "viktor",
@@ -138,7 +138,7 @@
     "Tranzistor NPN: malý proud do <b>báze</b> řídí velký proud z <b>kolektoru</b> do <b>emitoru</b>.",
     "Proudové zesílení: <b>I_C = β · I_B</b> (v katalogu h21E). Jako spínač dej do báze několikrát víc.",
     "Rezistor do báze: <b>R = (U − 0,7 V) / I_B</b>.",
-    "K cívce relé nebo motoru vždy <b>ochranná dioda</b> v závěrném směru.",
+    "K cívce stejnosměrného relé nebo motoru patří <b>ochranná dioda</b> v závěrném směru. Ke střídavé cívce ne, tam se dává varistor nebo člen RC.",
     "<b>MOSFET</b> se řídí napětím mezi vývody gate a source. V sepnutém stavu se chová jako malý odpor.",
     "Ztráta sepnutého MOSFETu: <b>P = R_DS(on) · I²</b>."
    ],
@@ -249,7 +249,7 @@
     },
     {
      "nazev": "Vyměnit tranzistory a podložky",
-     "hlaska": "Tenká vrstva, ne šlehačka.",
+     "hlaska": "Čistě, rovně a dotáhnout.",
      "tema": "Tranzistor jako zesilovač"
     },
     {
@@ -307,7 +307,7 @@
     },
     {
      "kdo": "ty",
-     "text": "To by šlo, ale při poruše by čip mohl dostat na vstup víc než svých 5 V. Lepší je typ, který umí výstup <b>až ke kraji</b> napájení."
+     "text": "To by šlo, ale při poruše by mikrokontrolér mohl dostat na vstup víc než svých 5 V. Lepší je typ, který umí výstup <b>až ke kraji</b> napájení."
     },
     {
      "kdo": "profesor",
@@ -415,7 +415,7 @@
     },
     {
      "kdo": "profesor",
-     "text": "Zkouška složena. Oba. A tohle vám patří: celý šuplík tranzistorů, co mi rok vracejí studenti."
+     "text": "Zkoušku jste složili oba. A tohle vám patří: celý šuplík tranzistorů, co mi rok vracejí studenti."
     },
     {
      "kdo": "ty",
@@ -482,7 +482,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Výborně. Tamní železniční spolek zrovna shání někoho na cvičný přejezd. Závory se zvedají, když mají klesat."
+   "text": "Výborně. Tamní železniční spolek zrovna shání někoho na cvičný přejezd. Závory zůstávají nahoře, když mají klesnout."
   }
  ],
  "otazky": [
@@ -629,7 +629,7 @@
    "tema": "Tranzistor jako spínač",
    "text": "Jak tranzistor plynule řídí jas LED pásku s malými ztrátami?",
    "moznosti": [
-    "Rychle spíná a mění se poměr zapnutí a vypnutí",
+    "Rychle spíná a mění poměr doby zapnutí a vypnutí",
     "Otevře se napůl a zbylé napětí si nechá",
     "Mění kmitočet síťového napětí",
     "Střídavě obrací polaritu pásku"
@@ -770,7 +770,7 @@
     "Výstup narazil na napájecí napětí",
     "Vstupní signál je příliš slabý",
     "Reproduktor má příliš velkou impedanci",
-    "Zesilovač má příliš velký chladič"
+    "Klidový proud je nastavený moc nízko"
    ],
    "spravna": 0,
    "vysvetleni": "Výstup nemůže překročit napájení. Ořezaný signál zní ostře a může zničit výškové reproduktory.",
@@ -851,7 +851,7 @@
     "Porovná dvě napětí a sepne výstup"
    ],
    "spravna": 0,
-   "vysvetleni": "Má velký vstupní a malý výstupní odpor. Hodí se za snímače a děliče, které by zátěž zkreslila.",
+   "vysvetleni": "Má velký vstupní a malý výstupní odpor. Hodí se za snímače a děliče, jejichž napětí by zátěž změnila.",
    "obtiznost": 2,
    "cas": 60
   },
@@ -873,10 +873,10 @@
   {
    "id": "15-c06",
    "tema": "Operační zesilovače",
-   "text": "Komparátor má na vstupu plus 2 V a na vstupu minus 3 V. Jaký bude výstup?",
+   "text": "Komparátor má na neinvertujícím vstupu (+) napětí 2 V a na invertujícím vstupu (−) napětí 3 V. Jaký bude výstup?",
    "moznosti": [
-    "Nízká úroveň, protože minus je vyšší",
-    "Vysoká úroveň, protože minus je vyšší",
+    "Nízká úroveň, vyšší napětí je na vstupu (−)",
+    "Vysoká úroveň, vyšší napětí je na vstupu (−)",
     "Rozdíl obou napětí, tedy 1 V",
     "Součet obou napětí, tedy 5 V"
    ],
@@ -907,7 +907,7 @@
    "moznosti": [
     "Zmenší zesílení, ale ustálí ho a zmenší zkreslení",
     "Zvětší zesílení a obvod rozkmitá",
-    "Obrátí polaritu napájecího napětí",
+    "Obrátí polaritu výstupního napětí",
     "Zvětší zkreslení, ale ušetří energii"
    ],
    "spravna": 0,
