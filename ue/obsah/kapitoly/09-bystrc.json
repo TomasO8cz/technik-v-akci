@@ -578,12 +578,12 @@
   {
    "id": "09-a09",
    "tema": "Články a chemie",
-   "text": "Co se v olověném akumulátoru kontroluje a doplňuje?",
+   "text": "Co se kontroluje a doplňuje v olověném akumulátoru s odšroubovatelnými zátkami?",
    "moznosti": [
     "Hladina elektrolytu, dolévá se destilovaná voda",
-    "Hladina oleje, dolévá se motorový olej",
-    "Hladina paliva, dolévá se benzin",
-    "Hladina chladicí kapaliny z auta"
+    "Hladina elektrolytu, dolévá se voda z kohoutku",
+    "Hladina elektrolytu, dolévá se koncentrovaná kyselina",
+    "Hustota olova, dosypává se prášek"
    ],
    "spravna": 0,
    "vysvetleni": "Voda se při nabíjení rozkládá, kyselina zůstává. Bezúdržbové baterie se neotvírají a voda se do nich nedolévá.",
@@ -672,7 +672,7 @@
   {
    "id": "09-b05",
    "tema": "Kapacita a energie",
-   "text": "Loďka má příkon 500 W. Na kolik hodin jí vystačí 1,5 kWh?",
+   "text": "Elektromotor loďky má příkon 500 W. Na kolik hodin jí vystačí 1,5 kWh?",
    "moznosti": [
     "3 h",
     "0,33 h",
@@ -828,10 +828,10 @@
    "tema": "Nabíjení a bezpečnost",
    "text": "Lithiová baterie začne hořet. Co uděláš?",
    "moznosti": [
-    "Odpojím nabíječku, volám 150 a držím odstup",
-    "Přikryju ji peřinou",
-    "Vezmu ji do ruky a vyhodím z okna",
-    "Zkusím ji ještě rychle dobít"
+    "Jde-li to bezpečně, vypnu nabíjení, volám 150 a držím odstup",
+    "Přikryju ji dekou a počkám, až oheň sám uhasne",
+    "Vezmu ji do ruky a vynesu ji na chodbu",
+    "Odejdu a počkám, až se baterie sama vybije"
    ],
    "spravna": 0,
    "vysvetleni": "Lithiové články při rozkladu samy uvolňují teplo i kyslík a plameny vystřelují. Hasiči je chladí velkým množstvím vody. Pryč s lidmi a volat pomoc.",

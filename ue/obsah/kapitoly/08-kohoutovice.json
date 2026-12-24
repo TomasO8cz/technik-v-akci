@@ -917,7 +917,7 @@
   {
    "id": "08-c10",
    "tema": "Nabíjení a vybíjení",
-   "text": "Kondenzátor 220 µF nabíjíš proudem omezeným na 10 mA. Za jak dlouho dosáhne napětí 5 V?",
+   "text": "Kondenzátor 220 µF nabíjíš stálým proudem 10 mA. Za jak dlouho dosáhne napětí 5 V?",
    "moznosti": [
     "Asi za 0,11 s",
     "Asi za 1,1 s",

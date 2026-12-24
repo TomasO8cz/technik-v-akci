@@ -776,9 +776,9 @@
    "text": "Kabel s nápisem 1,5 mm² má dvojnásobný odpor, než vychází z výpočtu. Co je nejpravděpodobnější?",
    "moznosti": [
     "Skutečný průřez je jen poloviční",
-    "Kabel je dvakrát kratší",
-    "Měď je příliš čistá",
-    "Izolace je příliš silná"
+    "Kabel je o polovinu kratší, než tvrdí štítek",
+    "Kabel byl při měření o 5 °C teplejší",
+    "Izolace je dvakrát silnější, než má být"
    ],
    "spravna": 0,
    "vysvetleni": "Odpor je nepřímo úměrný průřezu. Dvojnásobný odpor při stejné délce a materiálu znamená poloviční průřez.",
@@ -913,7 +913,7 @@
   {
    "id": "06-c09",
    "tema": "Výkon a práce",
-   "text": "Rezistor má na sobě napětí 5 V a prochází jím 0,1 A. Jaký nejmenší jmenovitý výkon s rezervou zvolíš?",
+   "text": "Rezistor má na sobě napětí 5 V a prochází jím 0,1 A. Jaký jmenovitý výkon zvolíš, aby byl zatížený nejvýš na polovinu?",
    "moznosti": [
     "1 W",
     "0,125 W",
@@ -921,7 +921,7 @@
     "0,5 W"
    ],
    "spravna": 0,
-   "vysvetleni": "P = U · I = 5 V · 0,1 A = 0,5 W. Součástka na hranici by se silně zahřívala, proto volíme vyšší hodnotu, tady 1 W.",
+   "vysvetleni": "P = U · I = 5 V · 0,1 A = 0,5 W. Součástka na hranici by se silně zahřívala, proto volíme dvojnásobek, tady 1 W.",
    "obtiznost": 3,
    "cas": 60
   },

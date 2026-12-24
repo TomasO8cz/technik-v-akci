@@ -154,7 +154,7 @@ otazky:
     v: "Napětí ověřujeme až po vypnutí a zajištění. Jinak by ho mohl někdo zapnout, zatímco měříš nebo pracuješ."
   - o: "Proč nestačí jen vypnout jistič?"
     s: "Někdo jiný by ho mohl zase zapnout"
-    n: ["Jistič se sám po minutě zapne", "Vypnutý jistič vede polovinu proudu", "Jistič vypíná jen světla"]
+    n: ["Jistič se po chvíli zapne sám", "Jistič přeruší jen střední vodič", "Jistič vypíná jen při zkratu"]
     v: "Proto se vypínač zamyká a označuje tabulkou, že se na zařízení pracuje. Klíč má u sebe ten, kdo pracuje."
   - o: "Proč zkoušíme zkoušečku i po měření?"
     s: "Mohla se pokazit během měření"
@@ -168,7 +168,7 @@ otazky:
     d: 2
   - o: "Co uděláš se sousedními částmi, které musí zůstat pod napětím?"
     s: "Zakryju je nebo ohradím"
-    n: ["Namažu je vazelínou", "Zapamatuju si je a dám pozor", "Přikryju je papírem"]
+    n: ["Označím je jen křídou", "Zapamatuju si je a dám pozor", "Přikryju je papírem nebo hadrem"]
     v: "Páté pravidlo: živé části v blízkosti se zakryjí izolačním krytem nebo se k nim zamezí přístup. Pozornost sama nestačí."
   - o: "Práce skončila. V jakém pořadí se bezpečnostní opatření ruší?"
     s: "V opačném pořadí, než se zaváděla"
@@ -181,7 +181,7 @@ otazky:
     v: "Zámek chrání konkrétní pracovníky. Kdyby ho odemkl někdo jiný, mohl by zapnout proud někomu do rukou."
   - o: "Žák 3. ročníku chce v dílně pracovat na elektrickém zařízení. Co k tomu potřebuje?"
     s: "Zaškolení se zápisem a vedení určené osoby"
-    n: ["Stačí ústní souhlas spolužáků", "Stačí vlastní nářadí a rukavice", "Nic, smí to až po složení maturity"]
+    n: ["Stačí ústní souhlas spolužáků", "Stačí vlastní nářadí a rukavice", "Nesmí nic, dokud nesloží maturitu"]
     v: "Podle nařízení vlády č. 194/2022 Sb. mohou žáci při výuce pracovat na zařízení po zaškolení a pod vedením osoby, která je k tomu určená."
     d: 2
   - o: "Která činnost NENÍ práce na elektrickém zařízení, ale jen obsluha?"
@@ -232,7 +232,7 @@ otazky:
     s: "Vyřadím ji z používání a označím"
     n: ["Omotám ji izolepou a používám", "Používám ji jen v suchu", "Schovám ji pro spolužáky"]
     v: "Poškozená izolace znamená přímý přístup k živé části. Lepicí páska pevnou izolaci nenahradí."
-  - o: "Jak se značí meze malého a nízkého napětí u střídavého proudu?"
+  - o: "Jaké jsou horní meze malého a nízkého střídavého napětí?"
     s: "Malé do 50 V, nízké do 1 000 V"
     n: ["Malé do 230 V, nízké do 400 V", "Malé do 12 V, nízké do 50 V", "Malé do 1 000 V, nízké do 22 000 V"]
     v: "Střídavé napětí do 50 V je malé, do 1 000 V nízké a nad ním vysoké. U stejnosměrného proudu jsou hranice 120 V a 1 500 V."
@@ -269,7 +269,7 @@ otazky:
     v: "Voda i pěna vedou proud a mohly by hasiče zabít. CO₂ navíc nezanechá zbytky, prášek elektroniku zanese."
   - o: "Kolega po ráně elektřinou vypadá v pořádku. Co mu poradíš?"
     s: "Ať se nechá prohlédnout lékařem"
-    n: ["Ať si dá kávu a pokračuje v práci", "Ať se jde domů prospat a mlčí o tom", "Ať vyzkouší, jestli to brní znovu"]
+    n: ["Ať si dá kávu a pokračuje v práci", "Ať se jde domů prospat", "Ať si změří tep, a když je v normě, nic neřeší"]
     v: "Poruchy srdečního rytmu se mohou objevit s odstupem. Úraz se také hlásí vedoucímu a zapíše do knihy úrazů."
   - o: "Na jaké číslo voláš zdravotnickou záchrannou službu v Česku?"
     s: "155"

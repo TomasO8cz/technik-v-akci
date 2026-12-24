@@ -579,7 +579,7 @@
    "tema": "Rádio a kanály",
    "text": "Proč při velkém počtu sítí nepomůže přidat routeru výkon?",
    "moznosti": [
-    "Víc by rušil sousedy a oni jeho",
+    "Víc by rušil sousedy a kanál by zůstal obsazený",
     "Router by vysílal jinou barvou",
     "Zkrátil by se kabel k modemu",
     "Zvýšilo by se napětí v zásuvce"
@@ -592,7 +592,7 @@
   {
    "id": "04-a09",
    "tema": "Rádio a kanály",
-   "text": "Jak se jmenuje název Wi-Fi sítě, který vidíš v seznamu?",
+   "text": "Jakou zkratkou se označuje název Wi-Fi sítě, který vidíš v seznamu?",
    "moznosti": [
     "SSID",
     "MAC",
@@ -896,12 +896,12 @@
    "text": "Co dělá firewall v routeru?",
    "moznosti": [
     "Propouští jen povolenou komunikaci",
-    "Chladí procesor routeru",
-    "Hlídá požár v rozvaděči",
+    "Šifruje všechny soubory v počítači",
+    "Zálohuje nastavení na internet",
     "Zvyšuje rychlost stahování"
    ],
    "spravna": 0,
-   "vysvetleni": "Firewall porovnává provoz s pravidly a nevyžádané spojení zvenčí zahodí. Přestože se tak jmenuje, s ohněm nemá nic společného.",
+   "vysvetleni": "Firewall porovnává provoz s pravidly a nevyžádané spojení zvenčí zahodí.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -911,7 +911,7 @@
    "text": "Chceš vyzkoušet, jak snadno se dá prolomit Wi-Fi. Kde to smíš?",
    "moznosti": [
     "Jen na vlastní síti nebo se souhlasem majitele",
-    "Na síti souseda, když nespí",
+    "Na sousedově síti, když nic nepoškodím",
     "Na jakékoli síti bez hesla",
     "Ve škole kdykoli o přestávce"
    ],

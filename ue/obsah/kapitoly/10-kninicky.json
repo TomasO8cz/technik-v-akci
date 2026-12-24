@@ -459,15 +459,15 @@
   {
    "id": "10-a01",
    "tema": "Magnetické pole",
-   "text": "Kde vzniká magnetické pole kolem vodiče s proudem?",
+   "text": "Jaký tvar mají siločáry magnetického pole kolem přímého vodiče s proudem?",
    "moznosti": [
-    "V kruzích kolem vodiče",
-    "Jen uvnitř vodiče",
-    "Jen na jeho koncích",
-    "Nikde, pole mají jen magnety"
+    "Kružnice kolem vodiče",
+    "Přímky rovnoběžné s vodičem",
+    "Přímky, které míří od vodiče",
+    "Spirály, které začínají na jeho konci"
    ],
    "spravna": 0,
-   "vysvetleni": "Siločáry mají tvar kruhů kolem vodiče. Směr určíš pravidlem pravé ruky: palec ukazuje proud, prsty siločáry.",
+   "vysvetleni": "Siločáry jsou soustředné kružnice. Směr určíš pravidlem pravé ruky: palec ukazuje proud, prsty siločáry.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -520,10 +520,10 @@
   {
    "id": "10-a05",
    "tema": "Magnetické pole",
-   "text": "Co se stane, když u elektromotoru obrátíš směr proudu v cívce rotoru?",
+   "text": "Stejnosměrný motor má ve statoru permanentní magnety. Co se stane, když obrátíš proud v rotoru?",
    "moznosti": [
     "Motor se začne točit na druhou stranu",
-    "Motor se zastaví navždy",
+    "Motor se zastaví a jen bzučí",
     "Motor se točí stejně, jen tišeji",
     "Motor začne vyrábět teplo místo pohybu"
    ],
@@ -584,7 +584,7 @@
    "moznosti": [
     "Omezí nasycení jádra při velkém proudu",
     "Mezera pole zesílí stokrát",
-    "Mezera chladí jádro vodou",
+    "Mezera odvádí teplo z vinutí",
     "Mezera zabraňuje korozi"
    ],
    "spravna": 0,
@@ -813,9 +813,9 @@
    "text": "Proč mají generátory pomaloběžných vodních turbín mnoho pólů?",
    "moznosti": [
     "Aby i při malých otáčkách dávaly 50 Hz",
-    "Pomalé otáčky šetří vodu v přehradě",
-    "Rychlá turbína by vyráběla studený proud",
-    "Víc pólů zlevňuje generátor na polovinu"
+    "Aby dávaly vyšší napětí bez transformátoru",
+    "Aby se rotor točil rychleji než voda",
+    "Aby nepotřebovaly budicí proud"
    ],
    "spravna": 0,
    "vysvetleni": "Kmitočet je součin pólových dvojic a otáček. Málo otáček se vyrovná větším počtem pólů.",
@@ -840,7 +840,7 @@
   {
    "id": "10-c06",
    "tema": "Generátory a stroje",
-   "text": "Zvýšíš budicí proud generátoru. Co se stane?",
+   "text": "Zvýšíš budicí proud generátoru, který pracuje samostatně. Co se stane?",
    "moznosti": [
     "Vzroste indukované napětí",
     "Klesne kmitočet",
@@ -848,7 +848,7 @@
     "Klesne napětí na polovinu"
    ],
    "spravna": 0,
-   "vysvetleni": "Silnější pole rotoru indukuje větší napětí. Kmitočet určují otáčky a počet pólů, budicí proud ho nezmění.",
+   "vysvetleni": "Silnější pole rotoru indukuje větší napětí. Kmitočet určují otáčky a počet pólů. V generátoru připojeném k velké síti se místo napětí změní hlavně jalový výkon.",
    "obtiznost": 3,
    "cas": 60
   },

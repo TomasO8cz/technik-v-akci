@@ -179,11 +179,11 @@ otazky:
     v: "Trouba ohřívá jídlo na kmitočtu asi 2,45 GHz. Malá část energie uniká a ruší Wi-Fi ve stejném pásmu. Pásmu 5 GHz nevadí."
     d: 2
   - o: "Proč při velkém počtu sítí nepomůže přidat routeru výkon?"
-    s: "Víc by rušil sousedy a oni jeho"
+    s: "Víc by rušil sousedy a kanál by zůstal obsazený"
     n: ["Router by vysílal jinou barvou", "Zkrátil by se kabel k modemu", "Zvýšilo by se napětí v zásuvce"]
     v: "Problém není ve slabém signálu, ale v obsazeném kanálu. Pomůže jiný kanál nebo pásmo. Výkon navíc omezují předpisy."
     d: 2
-  - o: "Jak se jmenuje název Wi-Fi sítě, který vidíš v seznamu?"
+  - o: "Jakou zkratkou se označuje název Wi-Fi sítě, který vidíš v seznamu?"
     s: "SSID"
     n: ["MAC", "DNS", "NAT"]
     v: "SSID je název sítě. MAC je adresa síťové karty, DNS překládá jména na adresy a NAT sdílí jednu veřejnou adresu."
@@ -274,11 +274,11 @@ otazky:
     d: 2
   - o: "Co dělá firewall v routeru?"
     s: "Propouští jen povolenou komunikaci"
-    n: ["Chladí procesor routeru", "Hlídá požár v rozvaděči", "Zvyšuje rychlost stahování"]
-    v: "Firewall porovnává provoz s pravidly a nevyžádané spojení zvenčí zahodí. Přestože se tak jmenuje, s ohněm nemá nic společného."
+    n: ["Šifruje všechny soubory v počítači", "Zálohuje nastavení na internet", "Zvyšuje rychlost stahování"]
+    v: "Firewall porovnává provoz s pravidly a nevyžádané spojení zvenčí zahodí."
   - o: "Chceš vyzkoušet, jak snadno se dá prolomit Wi-Fi. Kde to smíš?"
     s: "Jen na vlastní síti nebo se souhlasem majitele"
-    n: ["Na síti souseda, když nespí", "Na jakékoli síti bez hesla", "Ve škole kdykoli o přestávce"]
+    n: ["Na sousedově síti, když nic nepoškodím", "Na jakékoli síti bez hesla", "Ve škole kdykoli o přestávce"]
     v: "Neoprávněný přístup do cizího systému je trestný čin. Bezpečnostní testy se dělají s písemným souhlasem majitele."
     d: 2
 zaver:

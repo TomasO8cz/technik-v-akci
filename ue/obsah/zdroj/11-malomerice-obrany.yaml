@@ -1,0 +1,313 @@
+poradi: 11
+mestska_cast: Brno-Maloměřice a Obřany
+nazev: Špatně naladěno
+tema: Střídavý proud, cívka, kondenzátor a rezonance
+popis: "Pod kopcem s vysílačem ladí radioamatéři přijímač, který chytá všechno, jen ne to správné. Efektivní hodnota, reaktance a rezonance."
+obtiznost: 3
+rvp:
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Střídavý proud (obvody střídavého proudu, rezonance)"
+- "26-45-M/01 Telekomunikace, okruh Elektrotechnika: Střídavý proud"
+cile:
+- "vysvětlit maximální a efektivní hodnotu, periodu a kmitočet"
+- "spočítat reaktanci cívky a kondenzátoru a impedanci obvodu"
+- "určit fázový posun a výkon střídavého proudu"
+- "vypočítat rezonanční kmitočet a vysvětlit ladění"
+postavy:
+  zdenek: ["Zdeněk", "vedoucí radioklubu", "#65a30d"]
+  eliska: ["Eliška", "radioamatérka", "#f472b6"]
+  pavel: ["Pavel", "zvukař", "#38bdf8"]
+uvod:
+- marta: "Obřany a Maloměřice. Nahoře nad lomem stojí <b>vysílač Hády</b>, dole pod ním radioklub, který nic nenaladí."
+- viktor: "Pod vysílačem a nic nenaladí? To je jako žízeň vedle studny."
+- ty: "Právě že slyší všechno najednou. Potřebují z toho vybrat jeden jediný kmitočet."
+- marta: "Dneska to bude o <b>střídavém proudu</b>. Cívka a kondenzátor se v něm chovají úplně jinak než na baterii."
+mise:
+- nazev: Kolik je v zásuvce
+  klient: Radioklub Obřany
+  misto: ["klubovna radioklubu", "klubovna", "Obřanská", 49.22748, 16.64971]
+  problem: "Kondenzátor pro 250 V stejnosměrných praskl hned po připojení na síť 230 V."
+  temata: ["Sinusový průběh"]
+  rozhovor:
+  - zdenek: "Kondenzátor má napsáno 250 V DC, v zásuvce je 230. A stejně bouchl."
+  - ty: "V zásuvce je 230 V <b>efektivních</b>. Napětí ale pořád kmitá a jeho vrchol je √2krát vyšší."
+  - viktor: "230 V · 1,414 = 325 V. To je o hodně víc než 250!"
+  - ty: "Přesně. Kondenzátor musí snést <b>maximální</b> hodnotu a ještě rezervu. Do sítě patří jen typ, který je k tomu výslovně určený."
+  - eliska: "K čemu je teda dobrá ta efektivní hodnota?"
+  - ty: "Říká, jaké <b>stejnosměrné</b> napětí by dalo na rezistoru stejné teplo. Proto ji ukazují voltmetry a stojí na štítcích."
+  - viktor: "A těch 50 hertzů?"
+  - ty: "Padesát celých kmitů za sekundu. Jeden trvá T = 1 / 50 Hz = 0,02 s, tedy 20 milisekund. Za tu dobu napětí dvakrát projde nulou."
+  - zdenek: "Takže žárovka vlastně bliká stokrát za sekundu?"
+  - ty: "Ano, jen to nevidíš. U levných LED svítidel to ale poznáš na videu z mobilu."
+  poznamky:
+  - "Maximální hodnota: <b>Uₘ = √2 · U</b>. Pro 230 V je to asi 325 V."
+  - "<b>Efektivní</b> hodnota = stejné teplo jako u stejnosměrného proudu."
+  - "Perioda: <b>T = 1 / f</b>. Pro 50 Hz je to 20 ms."
+  - "Úhlový kmitočet: <b>ω = 2π · f</b>, pro 50 Hz asi 314 rad/s."
+  - "Součástka na síti musí snést <b>vrchol</b> napětí a mít rezervu."
+  kroky:
+  - ["Odpojit a vybít zdroj", "Kondenzátor si pamatuje, víme?"]
+  - ["Spočítat vrchol napětí", "Odmocnina ze dvou v akci."]
+  - ["Vybrat správný kondenzátor", "Jen typ určený pro síť."]
+  - ["Změřit průběh osciloskopem", "Přes oddělovací transformátor."]
+  odmena: 3000
+  dokonceno: "Nový kondenzátor drží a radioklub ví, proč ten starý bouchl."
+- nazev: Basy do basů
+  klient: Klub na Selské
+  misto: ["hudební klub", "klub", "Selská", 49.21697, 16.64361]
+  problem: "Výškové reproduktory v klubu odcházejí jeden za druhým."
+  temata: ["Cívka a kondenzátor"]
+  rozhovor:
+  - pavel: "Výškáče mi shoří každý druhý koncert. Nejsou slabé, výkon mají správný."
+  - ty: "Kde máš <b>výhybku</b>? To, co posílá basy do basového a výšky do výškového reproduktoru."
+  - pavel: "Vyndal jsem ji. Prý jen ubírá výkon."
+  - viktor: "Takže výškáč dostává i basy. A na ty není stavěný."
+  - ty: "Pomůže <b>kondenzátor v sérii</b>. Pro střídavý proud má <b>kapacitní reaktanci</b> X = 1 / (2π · f · C) a ta s rostoucím kmitočtem klesá."
+  - viktor: "Nízké kmitočty nepustí, vysoké ano. Chytré!"
+  - ty: "A <b>cívka</b> to dělá obráceně: X = 2π · f · L. Čím vyšší kmitočet, tím větší odpor. Ta patří k basovému."
+  - pavel: "A hřejí se taky?"
+  - ty: "Ideální cívka a kondenzátor výkon <b>nespotřebují</b>, jen si ho s obvodem vyměňují. Hřeje jen skutečný odpor drátu."
+  - pavel: "Slyším výšky! Čisté. A basy zůstaly dole."
+  poznamky:
+  - "Reaktance cívky: <b>X_L = 2π · f · L</b>, s kmitočtem roste."
+  - "Reaktance kondenzátoru: <b>X_C = 1 / (2π · f · C)</b>, s kmitočtem klesá."
+  - "Na cívce se proud za napětím <b>zpožďuje</b>, na kondenzátoru ho <b>předbíhá</b>."
+  - "Impedance sériového obvodu: <b>Z = √(R² + X²)</b>."
+  - "Ideální cívka a kondenzátor mají <b>nulový činný výkon</b>."
+  kroky:
+  - ["Změřit kmitočtový rozsah", "Co hraje kde?"]
+  - ["Spočítat kondenzátor výhybky", "Reaktance rovná impedanci reproduktoru."]
+  - ["Zapojit cívku k basům", "Basy projdou, výšky ne."]
+  - ["Poslech a měření", "Nic nehřeje, nic nechrastí."]
+  odmena: 3500
+  dokonceno: "Výškáče přežily celý koncert i přídavek."
+- nazev: Jeden hlas z tisíce
+  klient: Radioklub Obřany
+  misto: ["anténní stanoviště pod Hády", "louka", "Hády", 49.221, 16.65518]
+  problem: "Přijímač slyší pět stanic najednou a žádnou pořádně."
+  temata: ["Rezonance"]
+  rozhovor:
+  - eliska: "Tady na louce to hraje všechno přes sebe. Vysílač máme nad hlavou."
+  - ty: "Potřebujete <b>rezonanční obvod</b>. Cívka a kondenzátor si předávají energii a na jednom kmitočtu se jejich reaktance <b>vyrovnají</b>."
+  - viktor: "Takže se navzájem zruší?"
+  - ty: "Přesně. V sériovém obvodu pak zbude jen odpor a teče největší proud. Ostatní kmitočty projdou hůř."
+  - eliska: "Jak zjistím, na jakém kmitočtu to nastane?"
+  - ty: "<b>f₀ = 1 / (2π · √(L · C))</b>. Pro 100 µH a 253 pF vyjde asi 1 MHz, to jsou střední vlny."
+  - viktor: "A když chci jinou stanici?"
+  - ty: "Otočíš ladicím kondenzátorem. Menší kapacita, vyšší kmitočet. To je celé ladění v radiu."
+  - eliska: "Mám ji! Slyším jen jednu. Čistě."
+  - ty: "A čím menší odpor cívky, tím <b>užší</b> pásmo obvod vybírá. Říká se tomu <b>jakost obvodu Q</b>."
+  - zdenek: "Celý večer teď budu ladit. Díky!"
+  poznamky:
+  - "Rezonance nastane, když <b>X_L = X_C</b>."
+  - "Rezonanční kmitočet: <b>f₀ = 1 / (2π · √(L · C))</b>."
+  - "Sériový obvod má při rezonanci <b>nejmenší</b> impedanci a největší proud."
+  - "Paralelní obvod má při rezonanci impedanci <b>největší</b>."
+  - "Větší L nebo C = <b>nižší</b> rezonanční kmitočet."
+  - "Při rezonanci mohou být na cívce a kondenzátoru <b>vyšší napětí</b> než na zdroji."
+  kroky:
+  - ["Navinout cívku", "Počet závitů podle indukčnosti."]
+  - ["Zapojit ladicí kondenzátor", "Točíme pomalu."]
+  - ["Vyladit na hledanou stanici", "Teď! Zpátky o chlup."]
+  - ["Zmenšit odpor obvodu", "Silnější drát, ostřejší ladění."]
+  odmena: 3500
+  dokonceno: "Radioklub slyší jednu stanici, čistě, a hned taky dvě další, když chce."
+- nazev: Vysílání pro školu
+  klient: Radioklub Obřany
+  misto: ["klubovna radioklubu", "klubovna", "Obřanská", 49.22748, 16.64971]
+  problem: "Klub chystá ukázku pro školu: přijímač, reproduktory a bezpečné napájení."
+  temata: ["Sinusový průběh", "Cívka a kondenzátor", "Rezonance"]
+  rozhovor:
+  - zdenek: "Přijde třída, třicet dětí. Chceme přijímač, reproduktory a nic, co by je ohrozilo."
+  - ty: "Napájení z <b>malého napětí</b> přes oddělený zdroj. Se sítí si děti hrát nebudou."
+  - viktor: "Změřil jsem napájení. Cívka filtru má X = 40 Ω a odpor 30 Ω. Kolik to dělá dohromady?"
+  - ty: "Sčítáme <b>do pravého úhlu</b>, ne obyčejně: √(30² + 40²) = 50 Ω. Sedmdesát by bylo špatně."
+  - eliska: "A výkon? Cívka přece nic nespotřebuje."
+  - ty: "Proto se počítá <b>P = U · I · cos φ</b>. Kosinus říká, jaká část proudu opravdu pracuje. Tady je cos φ = 30 Ω / 50 Ω = 0,6."
+  - zdenek: "Já jsem si zatím koupil anténní zesilovač. Se žlutým bleskem."
+  - viktor: "A vysílá sám od sebe! Ruší celé okolí. Tohle nahlásíme Českému telekomunikačnímu úřadu."
+  - ty: "Takové rušení je protiprávní a může ohrozit i spojení záchranářů. Zesilovač vypni a dej do krabice."
+  poznamky:
+  - "Odpor a reaktance se sčítají <b>pravoúhle</b>, ne přímo."
+  - "Činný výkon: <b>P = U · I · cos φ</b>."
+  - "Stopa: anténní zesilovač <b>SidiVolt</b>, který ruší celé okolí."
+  kroky:
+  - ["Zkontrolovat napájení", "Malé napětí, oddělené.", "Sinusový průběh"]
+  - ["Spočítat impedanci filtru", "Pythagoras nám pomůže.", "Cívka a kondenzátor"]
+  - ["Zapojit výhybku", "Basy sem, výšky tam.", "Cívka a kondenzátor"]
+  - ["Vyladit přijímač", "Jedna stanice, žádný chaos.", "Rezonance"]
+  - ["Změřit průběhy osciloskopem", "Sinusovka, jak má být.", "Sinusový průběh"]
+  - ["Najít zdroj rušení", "Kdo tady vysílá navíc?", "Rezonance"]
+  odmena: 6500
+  dokonceno: "Děti si samy naladily stanici. A rušení zmizelo z celých Obřan."
+otazky:
+  "Sinusový průběh":
+  - o: "V zásuvce je efektivní napětí 230 V. Jaká je jeho maximální hodnota?"
+    s: "Asi 325 V"
+    n: ["Asi 163 V", "230 V", "Asi 460 V"]
+    v: "Uₘ = √2 · U = 1,414 · 230 V = 325 V. Součástky na síti proto musí mít větší dovolené napětí než 230 V."
+    vyp: "sqrt(2)*230"
+  - o: "Jakou periodu má střídavé napětí 50 Hz?"
+    s: "20 ms"
+    n: ["50 ms", "2 ms", "5 ms"]
+    v: "T = 1 / f = 1 / 50 Hz = 0,02 s, tedy 20 ms."
+    vyp: "1000/50"
+  - o: "Co znamená efektivní hodnota střídavého proudu?"
+    s: "Stejnosměrný proud, který dá stejné teplo na odporu"
+    n: ["Největší okamžitá hodnota proudu", "Průměr kladné a záporné půlvlny", "Proud, který protéká jen polovinu času"]
+    v: "Průměr by u sinusovky vyšel nula, přesto proud hřeje. Efektivní hodnota je pro praxi nejužitečnější, proto ji ukazují přístroje."
+    d: 2
+  - o: "Jaký kmitočet má napětí s periodou 1 ms?"
+    s: "1 000 Hz"
+    n: ["100 Hz", "1 Hz", "10 000 Hz"]
+    v: "f = 1 / T = 1 / 0,001 s = 1 000 Hz, tedy 1 kHz."
+    vyp: "1/0.001"
+  - o: "Kolikrát za sekundu projde napětí 50 Hz nulou?"
+    s: "100krát"
+    n: ["50krát", "25krát", "200krát"]
+    v: "V každé periodě projde nulou dvakrát, tedy 2 · 50 = 100krát za sekundu."
+    vyp: "2*50"
+    d: 2
+  - o: "Osciloskop ukazuje jednu periodu přes 4 dílky, jeden dílek je 5 ms. Jaký je kmitočet?"
+    s: "50 Hz"
+    n: ["20 Hz", "200 Hz", "25 Hz"]
+    v: "T = 4 · 5 ms = 20 ms a f = 1 / 0,02 s = 50 Hz."
+    vyp: "1/(4*5e-3)"
+    d: 2
+  - o: "Jaký je efektivní proud, když maximální hodnota je 14,1 A?"
+    s: "Asi 10 A"
+    n: ["Asi 20 A", "Asi 7 A", "Asi 14 A"]
+    v: "Iₘ se dělí √2: 14,1 A / 1,414 = 9,97 A, tedy asi 10 A."
+    vyp: "14.1/sqrt(2)"
+    d: 2
+  - o: "Proč má síťové napětí v Evropě sinusový průběh?"
+    s: "Vzniká otáčením vinutí v magnetickém poli generátoru"
+    n: ["Sinusovka má vždy větší výkon než stejnosměrný proud", "Obdélník by nešel přenášet po drátech", "Sinusovka nemá žádné ztráty"]
+    v: "Při rovnoměrném otáčení se indukované napětí mění podle sinu. Sinusovka se navíc dobře transformuje a nevytváří rušivé harmonické."
+    d: 2
+  - o: "Jaký úhlový kmitočet odpovídá 50 Hz?"
+    s: "Asi 314 rad/s"
+    n: ["50 rad/s", "Asi 157 rad/s", "Asi 628 rad/s"]
+    v: "ω = 2π · f = 2 · 3,14 · 50 = 314 rad/s. Hodí se do vzorců pro cívku a kondenzátor."
+    vyp: "2*pi*50"
+    d: 2
+  - o: "Dva zdroje mají stejné napětí i kmitočet, ale opačnou fázi. Co dostaneš, když je zapojíš do série?"
+    s: "Nulové napětí"
+    n: ["Dvojnásobné napětí", "Napětí o polovičním kmitočtu", "Stejnosměrné napětí"]
+    v: "Fázový posun 180° znamená, že jeden zdroj zrovna dává opačnou hodnotu, a v každém okamžiku se odečtou."
+    d: 3
+  "Cívka a kondenzátor":
+  - o: "Jakou reaktanci má cívka 0,1 H při 50 Hz?"
+    s: "Asi 31,4 Ω"
+    n: ["5 Ω", "Asi 0,03 Ω", "Asi 314 Ω"]
+    v: "X_L = 2π · f · L = 2 · 3,14 · 50 · 0,1 = 31,4 Ω. S vyšším kmitočtem by rostla."
+    vyp: "2*pi*50*0.1"
+    d: 2
+  - o: "Jakou reaktanci má kondenzátor 10 µF při 50 Hz?"
+    s: "Asi 318 Ω"
+    n: ["Asi 3,1 Ω", "500 Ω", "Asi 31 800 Ω"]
+    v: "X_C = 1 / (2π · f · C) = 1 / (2 · 3,14 · 50 · 0,00001) = 318 Ω. Při vyšším kmitočtu by klesla."
+    vyp: "1/(2*pi*50*10e-6)"
+    d: 2
+  - o: "Co se stane s reaktancí kondenzátoru, když zvýšíš kmitočet na dvojnásobek?"
+    s: "Klesne na polovinu"
+    n: ["Zdvojnásobí se", "Nezmění se", "Klesne na čtvrtinu"]
+    v: "Kmitočet je ve jmenovateli. Proto kondenzátor propouští vysoké kmitočty snáz než nízké."
+  - o: "Jakou impedanci má sériový obvod s R = 60 Ω a X = 80 Ω?"
+    s: "100 Ω"
+    n: ["140 Ω", "20 Ω", "48 Ω"]
+    v: "Z = √(R² + X²) = √(3 600 + 6 400) = 100 Ω. Odpor a reaktance se nesčítají přímo, protože jsou posunuté o čtvrt periody."
+    vyp: "sqrt(60**2+80**2)"
+    d: 2
+  - o: "Ideální kondenzátor je na střídavém napětí. Jaký činný výkon spotřebuje?"
+    s: "Nulový, jen si energii vyměňuje se zdrojem"
+    n: ["Stejný jako rezistor stejné hodnoty", "Dvojnásobek výkonu cívky", "Záporný, protože proud předbíhá napětí"]
+    v: "Čtvrt periody se nabíjí, čtvrt vybíjí. Skutečné kondenzátory se kvůli ztrátám mírně zahřívají."
+    d: 2
+  - o: "Jaký je fázový posun mezi napětím a proudem na ideální cívce?"
+    s: "Proud se zpožďuje o 90°"
+    n: ["Proud předbíhá o 90°", "Proud a napětí jsou ve fázi", "Proud se zpožďuje o 180°"]
+    v: "Indukované napětí brání změně proudu, proto se proud zpožďuje. Na kondenzátoru je to opačně, tam proud předbíhá."
+    d: 2
+  - o: "Obvod má U = 230 V, I = 2 A a cos φ = 0,5. Jaký je činný výkon?"
+    s: "230 W"
+    n: ["460 W", "115 W", "920 W"]
+    v: "P = U · I · cos φ = 230 V · 2 A · 0,5 = 230 W. Zdánlivý výkon je 460 VA."
+    vyp: "230*2*0.5"
+    d: 2
+  - o: "Proč se u basového reproduktoru používá cívka v sérii?"
+    s: "Vysoké kmitočty skoro nepropustí"
+    n: ["Zvýší celkový výkon zesilovače", "Ochladí kmitačku reproduktoru", "Změní střídavý signál na stejnosměrný"]
+    v: "Reaktance cívky roste s kmitočtem, takže do basového reproduktoru jdou hlavně nízké tóny."
+  - o: "Kondenzátor je připojený na stejnosměrné napětí. Jaká je jeho reaktance po nabití?"
+    s: "Nekonečná, proud neteče"
+    n: ["Nulová, je to zkrat", "Přesně 50 Ω", "Stejná jako při 50 Hz"]
+    v: "Kmitočet je nula, takže X_C = 1 / (2π · f · C) roste do nekonečna. Kondenzátor stejnosměrný proud odděluje."
+    d: 2
+  - o: "Co znamená fázový posun φ = 0 mezi napětím a proudem?"
+    s: "Zátěž je čistě odporová, výkon je největší"
+    n: ["Obvod je přerušený", "Zátěž je čistá cívka", "Zdroj dává stejnosměrné napětí"]
+    v: "Rezistor si energii nevyměňuje, všechen proud koná práci a cos φ = 1. Cívka i kondenzátor posun vytvářejí."
+    d: 2
+  "Rezonance":
+  - o: "Jaká podmínka platí při rezonanci sériového obvodu?"
+    s: "Reaktance cívky se rovná reaktanci kondenzátoru"
+    n: ["Reaktance cívky je dvojnásobná", "Odpor obvodu je nekonečný", "Kapacita se rovná indukčnosti"]
+    v: "Obě reaktance působí proti sobě a vyruší se. Zůstane jen činný odpor, proto teče největší proud."
+  - o: "Cívka má 1 mH a kondenzátor 100 nF. Jaký je rezonanční kmitočet?"
+    s: "Asi 15,9 kHz"
+    n: ["Asi 159 kHz", "Asi 1,59 kHz", "Asi 100 kHz"]
+    v: "f₀ = 1 / (2π · √(L · C)) = 1 / (2 · 3,14 · √(0,001 · 0,0000001)) = 15 916 Hz, tedy asi 15,9 kHz."
+    vyp: "1/(2*pi*sqrt(1e-3*100e-9))/1000"
+    d: 3
+    cas: 120
+  - o: "Zvětšíš kapacitu v ladicím obvodu na čtyřnásobek. Co udělá rezonanční kmitočet?"
+    s: "Klesne na polovinu"
+    n: ["Klesne na čtvrtinu", "Zdvojnásobí se", "Nezmění se"]
+    v: "Kmitočet závisí na odmocnině z L · C, a √4 = 2. Proto stačí na ladění poměrně malá změna."
+    d: 3
+  - o: "Proč může být na kondenzátoru v rezonančním obvodu vyšší napětí než na zdroji?"
+    s: "Energie se přelévá mezi cívkou a kondenzátorem"
+    n: ["Kondenzátor vyrábí proud z tepla", "Zdroj v rezonanci zdvojnásobí napětí", "Cívka se změní na baterii"]
+    v: "Napětí na cívce a kondenzátoru jsou opačná, takže se navenek vyruší, ale na každé součástce může být mnohonásobně vyšší. Proto pozor na dotyk."
+    d: 3
+  - o: "Jak ladíš rádiový přijímač na jinou stanici?"
+    s: "Změním kapacitu nebo indukčnost obvodu"
+    n: ["Prodloužím napájecí kabel", "Zvýším napájecí napětí", "Zesílím hlasitost na maximum"]
+    v: "Rezonanční kmitočet obvodu se posune a ostatní stanice se potlačí. Dnes to dělá varikap řízený napětím nebo číslicový obvod."
+  - o: "Paralelní LC obvod je v rezonanci. Jaká je jeho impedance?"
+    s: "Největší"
+    n: ["Nejmenší", "Nulová", "Stejná jako odpor drátu"]
+    v: "Proudy cívkou a kondenzátorem se navenek vyruší, takže zdroj dodává málo proudu. Proto se používá jako zátěž laděných zesilovačů."
+    d: 3
+  - o: "Co znamená vysoká jakost obvodu Q?"
+    s: "Obvod vybírá úzké pásmo a má malé ztráty"
+    n: ["Obvod propouští všechny kmitočty stejně", "Obvod má velkou kapacitu a malou cívku", "Obvod se rychle zahřívá"]
+    v: "Čím menší odpor cívky, tím ostřejší rezonance. Pro příjem je to výhoda, u zvuku se naopak chce plošší průběh."
+    d: 3
+  - o: "Kde rezonance škodí?"
+    s: "Při kompenzaci účiníku, když se naladí na harmonickou"
+    n: ["V olověném akumulátoru", "V obyčejné žárovce", "V přímotopu"]
+    v: "Kondenzátory kompenzace mohou s indukčností sítě vytvořit rezonanci s harmonickými a proudy je přetíží. Proto se do série zapojuje tlumivka."
+    d: 3
+  - o: "Paralelní LC obvod má C = 220 pF a L = 1 mH. Zhruba jaký je jeho rezonanční kmitočet?"
+    s: "Asi 339 kHz"
+    n: ["Asi 3,4 kHz", "Asi 3,4 MHz", "Asi 50 kHz"]
+    v: "f₀ = 1 / (2π · √(0,001 · 0,00000000022)) = 339 000 Hz, tedy asi 339 kHz."
+    vyp: "1/(2*pi*sqrt(1e-3*220e-12))/1000"
+    d: 3
+    cas: 120
+  - o: "Rezonanční kmitočet sériového obvodu je 10 kHz. Co se stane při 100 kHz?"
+    s: "Převáží reaktance cívky a proud klesne"
+    n: ["Převáží kondenzátor a proud vzroste", "Impedance klesne k nule", "Obvod přejde na stejnosměrný proud"]
+    v: "Nad rezonancí roste X_L a klesá X_C, takže se obvod chová jako cívka. Pod rezonancí je to naopak."
+    d: 3
+zaver:
+- marta: "Radioklub má jasno, co chce slyšet, a na úřad šlo hlášení o rušení."
+- viktor: "Rušit záchranáře kvůli levnému zesilovači. To už není o penězích, to je hazard."
+- ty: "A my máme další důkaz. Příště budu ladit já."
+- marta: "Na severu města jede pekárna na tři fáze a dvě z nich hřejí. Vezměte si voltmetr."
+zdroje:
+- ["Encyklopedie fyziky: Obvody střídavého proudu", "http://fyzika.jreichl.com/main.article/view/311-obvody-stridaveho-proudu"]
+- ["Encyklopedie fyziky: Obvod s kondenzátorem", "http://fyzika.jreichl.com/main.article/view/314-obvod-s-kondenzatorem"]
+- ["Encyklopedie fyziky: Výkon střídavého proudu", "http://fyzika.jreichl.com/main.article/view/319-vykon-stridaveho-proudu"]
+- ["Český telekomunikační úřad: rušení", "https://ctu.gov.cz/ruseni"]

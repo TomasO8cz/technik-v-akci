@@ -140,10 +140,10 @@ mise:
   dokonceno: "Stroj je zkontrolovaný a ráno zase jede. Kachny si ničeho nevšimly."
 otazky:
   "Magnetické pole":
-  - o: "Kde vzniká magnetické pole kolem vodiče s proudem?"
-    s: "V kruzích kolem vodiče"
-    n: ["Jen uvnitř vodiče", "Jen na jeho koncích", "Nikde, pole mají jen magnety"]
-    v: "Siločáry mají tvar kruhů kolem vodiče. Směr určíš pravidlem pravé ruky: palec ukazuje proud, prsty siločáry."
+  - o: "Jaký tvar mají siločáry magnetického pole kolem přímého vodiče s proudem?"
+    s: "Kružnice kolem vodiče"
+    n: ["Přímky rovnoběžné s vodičem", "Přímky, které míří od vodiče", "Spirály, které začínají na jeho konci"]
+    v: "Siločáry jsou soustředné kružnice. Směr určíš pravidlem pravé ruky: palec ukazuje proud, prsty siločáry."
   - o: "Čím zesílíš elektromagnet?"
     s: "Víc závitů, větší proud a železné jádro"
     n: ["Delší přívodní kabel", "Vyšší kmitočet napětí", "Plastové jádro místo železného"]
@@ -158,9 +158,9 @@ otazky:
     v: "F = B · I · l = 0,3 · 20 · 0,5 = 3 N. Na tomto principu pracují elektromotory."
     vyp: "0.3*20*0.5"
     d: 2
-  - o: "Co se stane, když u elektromotoru obrátíš směr proudu v cívce rotoru?"
+  - o: "Stejnosměrný motor má ve statoru permanentní magnety. Co se stane, když obrátíš proud v rotoru?"
     s: "Motor se začne točit na druhou stranu"
-    n: ["Motor se zastaví navždy", "Motor se točí stejně, jen tišeji", "Motor začne vyrábět teplo místo pohybu"]
+    n: ["Motor se zastaví a jen bzučí", "Motor se točí stejně, jen tišeji", "Motor začne vyrábět teplo místo pohybu"]
     v: "Směr síly závisí na směru proudu i pole. Když obrátíš jeden z nich, obrátí se i síla. Když oba, nezmění se nic."
     d: 2
   - o: "Dva rovnoběžné vodiče mají proud ve stejném směru. Co se stane?"
@@ -178,7 +178,7 @@ otazky:
     v: "Siločáry vycházejí ze severního pólu a vracejí se do jižního, na koncích jsou nejhustší. Pole sílí s hustotou siločar."
   - o: "K čemu slouží vzduchová mezera v jádru tlumivky?"
     s: "Omezí nasycení jádra při velkém proudu"
-    n: ["Mezera pole zesílí stokrát", "Mezera chladí jádro vodou", "Mezera zabraňuje korozi"]
+    n: ["Mezera pole zesílí stokrát", "Mezera odvádí teplo z vinutí", "Mezera zabraňuje korozi"]
     v: "Vzduch klade magnetickému toku větší odpor než železo. Používá se u tlumivek, aby se jádro při větším proudu nenasytilo."
     d: 3
   - o: "Ohneš drát s proudem do cívky o mnoha závitech. Co se stane s polem uvnitř?"
@@ -258,7 +258,7 @@ otazky:
     v: "Rotor vytváří pole a stator má vinutí, ve kterém se napětí indukuje. U malých strojů může být uspořádání opačné."
   - o: "Proč mají generátory pomaloběžných vodních turbín mnoho pólů?"
     s: "Aby i při malých otáčkách dávaly 50 Hz"
-    n: ["Pomalé otáčky šetří vodu v přehradě", "Rychlá turbína by vyráběla studený proud", "Víc pólů zlevňuje generátor na polovinu"]
+    n: ["Aby dávaly vyšší napětí bez transformátoru", "Aby se rotor točil rychleji než voda", "Aby nepotřebovaly budicí proud"]
     v: "Kmitočet je součin pólových dvojic a otáček. Málo otáček se vyrovná větším počtem pólů."
     d: 2
   - o: "Co musí souhlasit, než se generátor připojí k síti?"
@@ -266,10 +266,10 @@ otazky:
     n: ["Jen teplota ložisek", "Výkon a počet závitů", "Napětí a barva vodičů"]
     v: "Tomu se říká fázování. Při špatném úhlu by vznikl velký ráz proudu, který poškodí stroj i vedení."
     d: 2
-  - o: "Zvýšíš budicí proud generátoru. Co se stane?"
+  - o: "Zvýšíš budicí proud generátoru, který pracuje samostatně. Co se stane?"
     s: "Vzroste indukované napětí"
     n: ["Klesne kmitočet", "Zpomalí se turbína na nulu", "Klesne napětí na polovinu"]
-    v: "Silnější pole rotoru indukuje větší napětí. Kmitočet určují otáčky a počet pólů, budicí proud ho nezmění."
+    v: "Silnější pole rotoru indukuje větší napětí. Kmitočet určují otáčky a počet pólů. V generátoru připojeném k velké síti se místo napětí změní hlavně jalový výkon."
     d: 3
   - o: "Proč se do generátoru přivádí stejnosměrný budicí proud?"
     s: "Vytváří magnetické pole rotoru"

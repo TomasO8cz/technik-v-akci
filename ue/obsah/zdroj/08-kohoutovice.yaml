@@ -290,7 +290,7 @@ otazky:
     vyp: "5*470*1000e-6"
     d: 3
     cas: 120
-  - o: "Kondenzátor 220 µF nabíjíš proudem omezeným na 10 mA. Za jak dlouho dosáhne napětí 5 V?"
+  - o: "Kondenzátor 220 µF nabíjíš stálým proudem 10 mA. Za jak dlouho dosáhne napětí 5 V?"
     s: "Asi za 0,11 s"
     n: ["Asi za 1,1 s", "Asi za 11 s", "Asi za 0,011 s"]
     v: "Při stálém proudu platí U = I · t / C, takže t = C · U / I = 0,00022 · 5 / 0,01 = 0,11 s."

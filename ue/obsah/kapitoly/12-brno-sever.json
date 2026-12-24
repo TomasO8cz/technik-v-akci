@@ -1,0 +1,923 @@
+{
+ "id": "12-brno-sever",
+ "poradi": 12,
+ "mestska_cast": "Brno-sever",
+ "nazev": "Pekárna na tři fáze",
+ "tema": "Trojfázová soustava",
+ "popis": "V pekárně hřeje jedna fáze víc a v domě vedle shořely televize. Hvězda, trojúhelník, účiník a proč se nesmí přerušit střední vodič.",
+ "obtiznost": 2,
+ "rvp": [
+  "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Trojfázová soustava",
+  "26-51-H/01 Elektrikář, okruh Elektrotechnika: třífázová soustava"
+ ],
+ "cile": [
+  "vysvětlit vznik třífázového napětí a vztah sdruženého a fázového napětí",
+  "rozlišit zapojení do hvězdy a do trojúhelníku",
+  "spočítat výkon třífázového spotřebiče a účiník",
+  "vysvětlit, co udělá přerušení středního vodiče"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "pekar",
+   "jmeno": "Pekař Vojta",
+   "role": "majitel pekárny",
+   "barva": "#f59e0b"
+  },
+  {
+   "klic": "sousedka",
+   "jmeno": "Paní Kučerová",
+   "role": "sousedka",
+   "barva": "#ec4899"
+  },
+  {
+   "klic": "distribuce",
+   "jmeno": "Technik distribuce",
+   "role": "pohotovost distribuční soustavy",
+   "barva": "#0ea5e9"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Brno-sever. Pekárna má třífázovou pec a jedna fáze je horká. A v domě vedle odešly tři televize najednou."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Tři fáze? To je jako tři zásuvky?"
+  },
+  {
+   "kdo": "ty",
+   "text": "Tři napětí posunutá o třetinu periody. Dohromady dávají plynulý výkon a víc proudu za méně mědi."
+  },
+  {
+   "kdo": "marta",
+   "text": "A pozor, tady už budete mezi živými částmi. Vypínat, ověřovat, zajišťovat. Jako v Bosonohách."
+  }
+ ],
+ "mise": [
+  {
+   "id": "12-m1",
+   "nazev": "Televize, které shořely",
+   "klient": "Bytový dům",
+   "misto": {
+    "popis": "činžovní dům",
+    "typ": "dům",
+    "ulice": "Merhautova",
+    "lat": 49.21366,
+    "lon": 16.62574
+   },
+   "problem": "V jednom okamžiku v domě shořely spotřebiče ve třech bytech a v dalších se světla sotva svítí.",
+   "temata": [
+    "Napětí a zapojení"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "sousedka",
+     "text": "Bouchlo to, Novákům shořela televize a u nás se lednice sotva točí. Co to je?"
+    },
+    {
+     "kdo": "ty",
+     "text": "U Nováků měřím 370 V a u vás 90 V. Hned vypneme hlavní jistič."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Tři sta sedmdesát? To přece v bytě být nemá."
+    },
+    {
+     "kdo": "ty",
+     "text": "Někde se přerušil <b>střední vodič</b>. Tři fáze jsou proti sobě <b>posunuté</b> a mezi nimi je <b>sdružené napětí 400 V</b>."
+    },
+    {
+     "kdo": "ty",
+     "text": "S připojeným středním vodičem má každý byt <b>230 V</b>. Bez něj se byty zapojí mezi fáze a napětí se rozdělí podle spotřeby."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Takže kdo má zapnutý vařič, má málo voltů, a kdo má jen nabíječku, má skoro 400?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Přesně. Proto shořely přístroje s malým odběrem."
+    },
+    {
+     "kdo": "distribuce",
+     "text": "Porucha je ve skříni před domem. Svorka středního vodiče shořela. Vyměníme ji a změříme."
+    },
+    {
+     "kdo": "sousedka",
+     "text": "A televize?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Nahlaste škodu provozovateli distribuční soustavy a schovejte si účtenky. Porucha byla v jeho části sítě."
+    }
+   ],
+   "poznamky": [
+    "Fáze jsou navzájem posunuté o <b>120°</b>.",
+    "Sdružené napětí: <b>U = √3 · U_f</b>. V síti nn 400 V a 230 V.",
+    "Střední vodič (N) drží na všech spotřebičích <b>230 V</b>.",
+    "Přerušený střední vodič = někde skoro <b>400 V</b>, jinde málo.",
+    "Rozložte jednofázové spotřebiče <b>na všechny tři fáze</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Vypnout přívod a oznámit poruchu",
+     "hlaska": "Nejdřív vypnout, pak volat.",
+     "tema": "Napětí a zapojení"
+    },
+    {
+     "nazev": "Změřit napětí fází proti střednímu",
+     "hlaska": "230 tam má být, a není.",
+     "tema": "Napětí a zapojení"
+    },
+    {
+     "nazev": "Najít přerušený vodič",
+     "hlaska": "Spálená svorka před domem.",
+     "tema": "Napětí a zapojení"
+    },
+    {
+     "nazev": "Zkontrolovat rozdělení spotřebičů",
+     "hlaska": "Ať každá fáze táhne stejně.",
+     "tema": "Napětí a zapojení"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "V bytech je zase 230 V a pan Novák čeká na novou televizi."
+  },
+  {
+   "id": "12-m2",
+   "nazev": "Pec s jedním horkým drátem",
+   "klient": "Pekárna U Kaštanu",
+   "misto": {
+    "popis": "pekárna",
+    "typ": "provozovna",
+    "ulice": "Provazníkova",
+    "lat": 49.21435,
+    "lon": 16.63347
+   },
+   "problem": "Pec peče nerovnoměrně a v rozvaděči pálí střední vodič, který má být studený.",
+   "temata": [
+    "Hvězda a trojúhelník"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "pekar",
+     "text": "Chleba je vpravo hotový a vlevo syrový. A ten modrý drát v rozvaděči pálí."
+    },
+    {
+     "kdo": "ty",
+     "text": "Pec má tři topná tělesa, na každé fázi jedno. Když topí všechna, proudy se ve <b>středním vodiči</b> vyruší a neteče jím skoro nic."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Změřil jsem to: jedno těleso má nekonečný odpor. Je mrtvé."
+    },
+    {
+     "kdo": "ty",
+     "text": "Tak proto. Proudy zbylých dvou se nevyruší, středním vodičem teče celý proud jedné fáze a uvolněná svorka se pálí. Tělesa jsou ve <b>hvězdě</b>, na každém je 230 V."
+    },
+    {
+     "kdo": "pekar",
+     "text": "Slyšel jsem o trojúhelníku. Bylo by tepleji?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Bylo, <b>třikrát</b>. V <b>trojúhelníku</b> je na každém tělese 400 V místo 230 V. Tělesa by to nevydržela a shořela."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Proto je na štítku napsané zapojení. Není to dekorace."
+    },
+    {
+     "kdo": "ty",
+     "text": "Vyměníme těleso za stejný typ, dotáhneme svorku a změříme všechny tři proudy. Mají být stejné."
+    },
+    {
+     "kdo": "pekar",
+     "text": "Voní to tu zase jako v pekárně a ne jako v tavírně."
+    }
+   ],
+   "poznamky": [
+    "<b>Hvězda</b>: na spotřebiči fázové napětí 230 V, proud vodičem = proud spotřebičem.",
+    "<b>Trojúhelník</b>: na spotřebiči sdružené napětí 400 V, proud vodičem √3krát větší.",
+    "Přepojení tělesa z hvězdy do trojúhelníku = <b>trojnásobný</b> výkon.",
+    "Štítek <b>400 V Y</b> nebo <b>230 V D</b> určuje správné zapojení.",
+    "Souměrná zátěž: všechny tři proudy stejné a středním vodičem neteče nic."
+   ],
+   "kroky": [
+    {
+     "nazev": "Vypnout a zajistit pec",
+     "hlaska": "Zámek na jističi, klíč v kapse.",
+     "tema": "Hvězda a trojúhelník"
+    },
+    {
+     "nazev": "Změřit odpory těles",
+     "hlaska": "Dvě stejná, jedno mrtvé.",
+     "tema": "Hvězda a trojúhelník"
+    },
+    {
+     "nazev": "Osadit náhradní těleso",
+     "hlaska": "Zapojení zůstává do hvězdy.",
+     "tema": "Hvězda a trojúhelník"
+    },
+    {
+     "nazev": "Změřit proudy ve fázích",
+     "hlaska": "Tři stejná čísla, prosím.",
+     "tema": "Hvězda a trojúhelník"
+    }
+   ],
+   "odmena": 4000,
+   "dokonceno": "Chleba je konečně celý zlatý, vpravo i vlevo."
+  },
+  {
+   "id": "12-m3",
+   "nazev": "Účet za nic",
+   "klient": "Truhlářství Sever",
+   "misto": {
+    "popis": "dílna",
+    "typ": "dílna",
+    "ulice": "Vranovská",
+    "lat": 49.20599,
+    "lon": 16.62648
+   },
+   "problem": "Velká truhlárna s vlastní trafostanicí platí za jalovou energii.",
+   "temata": [
+    "Výkon a účiník"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "pekar",
+     "text": "Truhlárna vedle má vlastní trafostanici a přišel jí účet za jalovou energii. Teta tomu vůbec nerozumí."
+    },
+    {
+     "kdo": "ty",
+     "text": "Motory potřebují <b>jalový výkon</b> pro magnetické pole. Koná práci jen <b>činný</b>, ale po vedení teče celý <b>zdánlivý</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Takže platíme za proud, který jen běhá sem a tam?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Skoro. Poměr činného a zdánlivého je <b>účiník cos φ</b>. Tady ho máme 0,6 a distributor chce aspoň 0,95."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A oprava?"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Kompenzační kondenzátor</b>. Jalový proud si motor vymění s ním, ne s celou sítí. Přívod se odlehčí."
+    },
+    {
+     "kdo": "ty",
+     "text": "Podívej: při 10 kW a cos φ = 0,6 je zdánlivý výkon 10 kW / 0,6 = 16,7 kVA. Se cos φ = 0,95 jen 10,5 kVA."
+    },
+    {
+     "kdo": "pekar",
+     "text": "To je přesně to, čemu jsem nerozuměl v účtu."
+    },
+    {
+     "kdo": "ty",
+     "text": "Kompenzaci navrhne odborník. Kondenzátory drží náboj i po vypnutí."
+    }
+   ],
+   "poznamky": [
+    "Činný výkon <b>P</b> ve wattech, jalový <b>Q</b> ve varech, zdánlivý <b>S</b> ve voltampérech.",
+    "Účiník: <b>cos φ = P / S</b>.",
+    "Třífázový výkon: <b>P = √3 · U · I · cos φ</b>.",
+    "Jalový výkon motorů kompenzují <b>kondenzátory</b>.",
+    "Kondenzátory kompenzace drží napětí i <b>po vypnutí</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Změřit účiník",
+     "hlaska": "Šest desetin. Ajaj.",
+     "tema": "Výkon a účiník"
+    },
+    {
+     "nazev": "Spočítat zdánlivý výkon",
+     "hlaska": "Kilowatty nejsou voltampéry.",
+     "tema": "Výkon a účiník"
+    },
+    {
+     "nazev": "Navrhnout kompenzaci",
+     "hlaska": "Kondenzátor vedle motoru.",
+     "tema": "Výkon a účiník"
+    },
+    {
+     "nazev": "Ověřit účiník po úpravě",
+     "hlaska": "Skoro jedna, to je ono.",
+     "tema": "Výkon a účiník"
+    }
+   ],
+   "odmena": 4000,
+   "dokonceno": "Dílna platí jen za práci, kterou stroje opravdu udělají."
+  },
+  {
+   "id": "12-m4",
+   "nazev": "Ranní směna",
+   "klient": "Pekárna U Kaštanu",
+   "misto": {
+    "popis": "pekárna",
+    "typ": "provozovna",
+    "ulice": "Provazníkova",
+    "lat": 49.21435,
+    "lon": 16.63347
+   },
+   "problem": "Pekárna přidává druhou pec, mísič a chladírnu a chce mít rovnoměrné zatížení.",
+   "temata": [
+    "Napětí a zapojení",
+    "Hvězda a trojúhelník",
+    "Výkon a účiník"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "pekar",
+     "text": "Přibude nová pec 12 kW, mísič a chladírna. Snese to stávající přívod?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Nejdřív proud pece: I = P / (√3 · U) = 12 000 W / (1,732 · 400 V) = 17,3 A na fázi."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Mísič má na štítku cos φ 0,8. S tím se počítá."
+    },
+    {
+     "kdo": "ty",
+     "text": "Přesně. A chladírna běží pořád, tu dáme na fázi, kde je nejmenší odběr."
+    },
+    {
+     "kdo": "pekar",
+     "text": "A co ten nový rozvaděč? Byl ve výprodeji."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Žlutý blesk v kolečku. Přívodní vodiče má z hliníku a svorky jen z plechu. To je požár na odložený start."
+    },
+    {
+     "kdo": "ty",
+     "text": "Hlavní přívod a rozvaděč ať navrhne elektrotechnik s projektem, přijde revize a distributor musí souhlasit s navýšením příkonu."
+    },
+    {
+     "kdo": "pekar",
+     "text": "Budu péct hned od pondělí."
+    },
+    {
+     "kdo": "ty",
+     "text": "Až po revizi, prosím."
+    }
+   ],
+   "poznamky": [
+    "Proud třífázového spotřebiče: <b>I = P / (√3 · U · cos φ)</b>.",
+    "Jednofázové spotřebiče rozděl mezi fáze <b>rovnoměrně</b>.",
+    "Stopa: rozvaděč <b>SidiVolt</b> s plechovými svorkami."
+   ],
+   "kroky": [
+    {
+     "nazev": "Spočítat proudy na fáze",
+     "hlaska": "Dvanáct kilowattů děleno odmocninou.",
+     "tema": "Výkon a účiník"
+    },
+    {
+     "nazev": "Zapojit pec podle štítku",
+     "hlaska": "Y nebo D? Čti štítek.",
+     "tema": "Hvězda a trojúhelník"
+    },
+    {
+     "nazev": "Rozdělit jednofázové spotřebiče",
+     "hlaska": "Každá fáze stejně.",
+     "tema": "Napětí a zapojení"
+    },
+    {
+     "nazev": "Zkontrolovat pořadí fází",
+     "hlaska": "Mísič se musí točit správně.",
+     "tema": "Hvězda a trojúhelník"
+    },
+    {
+     "nazev": "Změřit napětí všech fází",
+     "hlaska": "Třikrát 400, třikrát 230.",
+     "tema": "Napětí a zapojení"
+    },
+    {
+     "nazev": "Předat podklady pro revizi",
+     "hlaska": "Papíry jsou taky práce.",
+     "tema": "Výkon a účiník"
+    }
+   ],
+   "odmena": 6500,
+   "dokonceno": "Druhá pec jede a v pekárně voní rohlíky i klid."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "marta",
+   "text": "Pekárna jede, dům má zase 230 voltů a paní Kučerová přinesla rohlíky."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Tři fáze teď vidím všude. I v rohlíku."
+  },
+  {
+   "kdo": "ty",
+   "text": "A rozvaděč od SidiVoltu jde rovnou do sbírky. To už je třetí nebezpečná věc za týden."
+  },
+  {
+   "kdo": "marta",
+   "text": "Žabovřesky. Dílna tam ukazuje samé nesmyslné hodnoty a nikdo neví, komu věřit."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "12-a01",
+   "tema": "Napětí a zapojení",
+   "text": "Jaké je fázové napětí v síti 400/230 V?",
+   "moznosti": [
+    "230 V",
+    "400 V",
+    "173 V",
+    "115 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Mezi fází a středním vodičem je 230 V, mezi dvěma fázemi 400 V. Platí 400 V / √3 = 231 V, zaokrouhleně 230 V.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "12-a02",
+   "tema": "Napětí a zapojení",
+   "text": "O kolik stupňů jsou navzájem posunuté fáze?",
+   "moznosti": [
+    "O 120°",
+    "O 90°",
+    "O 180°",
+    "O 60°"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Tři stejně velká napětí s posunem 120° dávají v každém okamžiku součet nula. Proto při souměrné zátěži středním vodičem nic neteče.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "12-a03",
+   "tema": "Napětí a zapojení",
+   "text": "Co se stane po přerušení středního vodiče v domě s nerovnoměrnou zátěží?",
+   "moznosti": [
+    "Napětí na spotřebičích se rozdělí nerovnoměrně, někde až k 400 V",
+    "Všechny spotřebiče zhasnou a nic se nestane",
+    "Napětí na všech spotřebičích klesne na nulu",
+    "Napětí se zvýší na 690 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Spotřebiče zůstanou zapojené mezi fázemi. Kdo má malý odběr, dostane skoro celé sdružené napětí.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "12-a04",
+   "tema": "Napětí a zapojení",
+   "text": "Kde se fázové napětí měří?",
+   "moznosti": [
+    "Mezi fází a středním vodičem",
+    "Mezi dvěma fázemi",
+    "Mezi středním vodičem a zemí",
+    "Mezi dvěma středními vodiči"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Sdružené napětí je mezi dvěma fázemi a je √3krát větší.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "12-a05",
+   "tema": "Napětí a zapojení",
+   "text": "Naměříš sdružené napětí 410 V. Jaké je fázové napětí v souměrné síti?",
+   "moznosti": [
+    "Asi 237 V",
+    "Asi 290 V",
+    "Asi 205 V",
+    "Asi 710 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Fázové napětí je √3krát menší: 410 V / 1,732 = 237 V. Hodnota 710 V vyjde, když odmocninou násobíš.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "410/sqrt(3)"
+  },
+  {
+   "id": "12-a06",
+   "tema": "Napětí a zapojení",
+   "text": "Proč se byty v domě rozdělují na tři fáze?",
+   "moznosti": [
+    "Aby se zatížení fází vyrovnalo",
+    "Aby měl každý byt jiné napětí",
+    "Aby se ušetřil elektroměr",
+    "Aby v bytech nebyla zásuvka"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nerovnoměrné zatížení znamená velký proud středním vodičem a rozdílná napětí na konci vedení.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "12-a07",
+   "tema": "Napětí a zapojení",
+   "text": "Kolik vodičů potřebuje třífázový spotřebič bez středního vodiče?",
+   "moznosti": [
+    "Tři fázové a ochranný",
+    "Jen dva fázové",
+    "Šest fázových",
+    "Tři fázové, dva střední a ochranný"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Souměrný motor střední vodič nepotřebuje, proudy se v součtu vyruší. Ochranný vodič je vždy.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "12-a08",
+   "tema": "Napětí a zapojení",
+   "text": "K čemu slouží pořadí fází L1, L2, L3?",
+   "moznosti": [
+    "Určuje směr točení motorů",
+    "Určuje barvu světla v místnosti",
+    "Udává, která fáze má víc voltů",
+    "Rozhoduje o velikosti napětí v síti"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Prohozením dvou fází se změní směr točivého pole a motor se roztočí obráceně. U čerpadel nebo výtahů to může být nebezpečné.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "12-a09",
+   "tema": "Napětí a zapojení",
+   "text": "Kde se s třífázovou soustavou běžně setkáš?",
+   "moznosti": [
+    "U sporáku, tepelného čerpadla a motorů",
+    "Jen v elektrárnách a rozvodnách",
+    "Jen v dálkovém ovládání televize",
+    "Jen u baterií a akumulátorů"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Třífázově se rozvádí elektřina od elektrárny až do domu a použije se všude, kde je potřeba velký výkon nebo točivé pole.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "12-a10",
+   "tema": "Napětí a zapojení",
+   "text": "Naměříš v síti sdružené napětí 390 V, ale fázové kolísá od 180 V do 260 V. Co hledáš?",
+   "moznosti": [
+    "Poruchu středního vodiče",
+    "Vybitou baterii ve voltmetru",
+    "Přetížený kondenzátor v lampě",
+    "Vysoký odpor zemniče"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Rozdílná fázová napětí při normálním sdruženém znamenají posunutý střed, nejčastěji uvolněnou nebo přerušenou svorku.",
+   "obtiznost": 3,
+   "cas": 60
+  },
+  {
+   "id": "12-b01",
+   "tema": "Hvězda a trojúhelník",
+   "text": "Jaké napětí je na topném tělese zapojeném do hvězdy v síti 400/230 V?",
+   "moznosti": [
+    "230 V",
+    "400 V",
+    "173 V",
+    "690 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Ve hvězdě je každý spotřebič mezi fází a společným středem, tedy na fázovém napětí.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "12-b02",
+   "tema": "Hvězda a trojúhelník",
+   "text": "Topné těleso přepojíš z hvězdy do trojúhelníku ve stejné síti. Jak se změní jeho výkon?",
+   "moznosti": [
+    "Ztrojnásobí se",
+    "Zdvojnásobí se",
+    "Nezmění se",
+    "Klesne na třetinu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Napětí stoupne √3krát a P = U² / R, takže výkon vzroste (√3)² = 3krát. Těleso to většinou nevydrží.",
+   "obtiznost": 3,
+   "cas": 60
+  },
+  {
+   "id": "12-b03",
+   "tema": "Hvězda a trojúhelník",
+   "text": "Kterými vodiči teče proud při souměrné zátěži zapojené do hvězdy?",
+   "moznosti": [
+    "Fázovými, středním vodičem prakticky nic",
+    "Jen středním vodičem",
+    "Fázovými i středním stejně",
+    "Jen ochranným vodičem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Tři stejné proudy posunuté o 120° se ve středu sečtou na nulu. Proto se u motorů střední vodič nepřipojuje.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "12-b04",
+   "tema": "Hvězda a trojúhelník",
+   "text": "Proč se silné motory rozbíhají přepínačem hvězda-trojúhelník?",
+   "moznosti": [
+    "Záběrový proud je ve hvězdě třetinový",
+    "Motor má ve hvězdě dvojnásobné otáčky",
+    "Hvězda chladí vinutí vzduchem",
+    "Trojúhelník nejde připojit k síti přímo"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V rozběhu je na vinutí jen fázové napětí, takže proud i moment klesnou na třetinu. Po rozběhu se motor přepne do trojúhelníku.",
+   "obtiznost": 3,
+   "cas": 60
+  },
+  {
+   "id": "12-b05",
+   "tema": "Hvězda a trojúhelník",
+   "text": "Štítek motoru říká 400 V Y / 230 V D. Jak ho zapojíš v běžné síti 400 V?",
+   "moznosti": [
+    "Do hvězdy",
+    "Do trojúhelníku",
+    "Do série",
+    "Jen na jednu fázi"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vinutí je stavěné na 230 V. Ve hvězdě na něj při 400 V v síti připadne právě fázových 230 V.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "12-b06",
+   "tema": "Hvězda a trojúhelník",
+   "text": "Tři stejná tělesa po 46 Ω jsou ve hvězdě na 400/230 V. Jaký proud teče fázovým vodičem?",
+   "moznosti": [
+    "5 A",
+    "8,7 A",
+    "15 A",
+    "2,9 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Na tělese je 230 V, takže I = 230 V / 46 Ω = 5 A. Ve hvězdě je to současně proud fázového vodiče.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "230/46"
+  },
+  {
+   "id": "12-b07",
+   "tema": "Hvězda a trojúhelník",
+   "text": "Tři stejná tělesa po 80 Ω jsou v trojúhelníku na 400 V. Jaký proud teče jedním tělesem?",
+   "moznosti": [
+    "5 A",
+    "2,9 A",
+    "8,7 A",
+    "1,7 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V trojúhelníku je na každém tělese sdružené napětí: I = 400 V / 80 Ω = 5 A. Fázový vodič vede √3krát víc, tedy 8,7 A.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vypocet": "400/80"
+  },
+  {
+   "id": "12-b08",
+   "tema": "Hvězda a trojúhelník",
+   "text": "Tři tělesa pece jsou ve hvězdě se středním vodičem a jedno se přeruší. Co se stane?",
+   "moznosti": [
+    "Zbylá dvě topí dál a středním vodičem začne téct proud",
+    "Zbylá dvě okamžitě přestanou topit",
+    "Zbylá dvě dostanou napětí 400 V a shoří",
+    "Nic, proudy ve fázích zůstanou stejné"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Na zbylých tělesech je pořád 230 V. Jejich proudy se ale už nevyruší a středním vodičem teče stejně velký proud jako jednou fází.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "12-b09",
+   "tema": "Hvězda a trojúhelník",
+   "text": "Co se stane, když u motoru prohodíš dvě fáze?",
+   "moznosti": [
+    "Bude se točit opačně",
+    "Bude se točit dvakrát rychleji",
+    "Zastaví se napořád",
+    "Spotřebuje polovinu proudu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Točivé pole změní směr. Před připojením stroje je dobré pořadí fází ověřit měřičem.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "12-b10",
+   "tema": "Hvězda a trojúhelník",
+   "text": "Kdy se u souměrného motoru zapojuje střední vodič?",
+   "moznosti": [
+    "Nezapojuje se, stačí tři fáze a ochranný",
+    "Vždy, jinak motor nepoběží",
+    "Jen v létě při vyšším napětí",
+    "Jen u motorů pod 1 kW"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Součet proudů je nula, střední vodič by nic nevedl. Ochranný vodič ale zůstává vždy.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "12-c01",
+   "tema": "Výkon a účiník",
+   "text": "Třífázový spotřebič má U = 400 V, I = 10 A a cos φ = 1. Jaký je jeho výkon?",
+   "moznosti": [
+    "Asi 6,9 kW",
+    "Asi 4 kW",
+    "Asi 12 kW",
+    "Asi 2,3 kW"
+   ],
+   "spravna": 0,
+   "vysvetleni": "P = √3 · U · I · cos φ = 1,732 · 400 V · 10 A · 1 = 6 928 W, tedy asi 6,9 kW.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "sqrt(3)*400*10/1000"
+  },
+  {
+   "id": "12-c02",
+   "tema": "Výkon a účiník",
+   "text": "Motor má na štítku P₂ = 5,5 kW, η = 88 %, cos φ = 0,82, U = 400 V. Jaký proud odebírá?",
+   "moznosti": [
+    "Asi 11 A",
+    "Asi 19 A",
+    "Asi 5,5 A",
+    "Asi 6,3 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Příkon je P₁ = 5 500 W / 0,88 = 6 250 W a I = P₁ / (√3 · U · cos φ) = 6 250 / (1,732 · 400 · 0,82) = 11 A.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "5500/0.88/(sqrt(3)*400*0.82)"
+  },
+  {
+   "id": "12-c03",
+   "tema": "Výkon a účiník",
+   "text": "Jaký je účiník, když činný výkon je 8 kW a zdánlivý 10 kVA?",
+   "moznosti": [
+    "0,8",
+    "1,25",
+    "0,6",
+    "0,2"
+   ],
+   "spravna": 0,
+   "vysvetleni": "cos φ = P / S = 8 kW / 10 kVA = 0,8. Účiník nemůže být větší než 1.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "8/10"
+  },
+  {
+   "id": "12-c04",
+   "tema": "Výkon a účiník",
+   "text": "V jaké jednotce se udává jalový výkon?",
+   "moznosti": [
+    "Ve voltampérech reaktančních (var)",
+    "Ve wattech (W)",
+    "V joulech (J)",
+    "V hertzích (Hz)"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Činný výkon je ve wattech, zdánlivý ve voltampérech a jalový ve varech. Dohromady tvoří pravoúhlý trojúhelník výkonů.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "12-c05",
+   "tema": "Výkon a účiník",
+   "text": "Proč distributorovi vadí nízký účiník odběratele?",
+   "moznosti": [
+    "Vedením teče větší proud a rostou ztráty",
+    "Elektroměr se točí pomaleji",
+    "Klesá kmitočet v celé síti",
+    "Zvyšuje se napětí elektrárny"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Pro stejný činný výkon je potřeba větší proud a ztráty rostou s druhou mocninou proudu. Proto se jalová energie účtuje firmám zvlášť.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "12-c06",
+   "tema": "Výkon a účiník",
+   "text": "Čím se zlepší účiník dílny s mnoha motory?",
+   "moznosti": [
+    "Připojením kompenzačních kondenzátorů",
+    "Připojením dalších motorů",
+    "Zvýšením napětí o 10 %",
+    "Výměnou jističů za silnější"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kondenzátor dodá motoru jalový výkon, který by jinak musel přijít ze sítě.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "12-c07",
+   "tema": "Výkon a účiník",
+   "text": "Činný výkon je 6 kW a jalový 8 kvar. Jaký je zdánlivý výkon?",
+   "moznosti": [
+    "10 kVA",
+    "14 kVA",
+    "2 kVA",
+    "7 kVA"
+   ],
+   "spravna": 0,
+   "vysvetleni": "S = √(P² + Q²), tedy √(6² + 8²) = 10 a výsledek je 10 kVA. Výkony se nesčítají přímo, ale podle Pythagorovy věty.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vypocet": "sqrt(6**2+8**2)"
+  },
+  {
+   "id": "12-c08",
+   "tema": "Výkon a účiník",
+   "text": "Která zátěž má účiník blízký jedné?",
+   "moznosti": [
+    "Topné těleso",
+    "Nezatížený elektromotor",
+    "Zářivka se starou tlumivkou",
+    "Transformátor naprázdno"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Rezistor nevytváří magnetické pole, které by se přesouvalo tam a zpět. Motory naprázdno mají naopak účiník velmi nízký.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "12-c09",
+   "tema": "Výkon a účiník",
+   "text": "Třífázový spotřebič 12 kW s cos φ = 1 je na 400 V. Jaký proud teče jednou fází?",
+   "moznosti": [
+    "Asi 17,3 A",
+    "Asi 30 A",
+    "Asi 10 A",
+    "Asi 52 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "I = P / (√3 · U) = 12 000 W / (1,732 · 400 V) = 17,3 A.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "12000/(sqrt(3)*400)"
+  },
+  {
+   "id": "12-c10",
+   "tema": "Výkon a účiník",
+   "text": "Proč se kompenzační kondenzátory po vypnutí samy vybíjejí přes rezistory?",
+   "moznosti": [
+    "Aby na nich nezůstalo nebezpečné napětí",
+    "Aby se zlepšil účiník i ve vypnutém stavu",
+    "Aby se kondenzátor ohřál a vyschl",
+    "Aby se zdvojnásobila jeho kapacita"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kondenzátory drží náboj po dlouhou dobu. Vybíjecí rezistory sníží napětí během desítek sekund a pracovník ho potom ještě ověří.",
+   "obtiznost": 2,
+   "cas": 60
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "Encyklopedie fyziky: Trojfázová soustava",
+   "url": "http://fyzika.jreichl.com/main.article/view/325-trojfazova-soustava-stridaveho-napeti"
+  },
+  {
+   "nazev": "Encyklopedie fyziky: Výkon střídavého proudu",
+   "url": "http://fyzika.jreichl.com/main.article/view/319-vykon-stridaveho-proudu"
+  },
+  {
+   "nazev": "EG.D: distribuce elektřiny, poruchy",
+   "url": "https://www.egd.cz/"
+  }
+ ]
+}

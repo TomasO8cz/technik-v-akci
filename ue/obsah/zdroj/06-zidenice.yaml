@@ -242,7 +242,7 @@ otazky:
     v: "Ohmmetr si vyrábí vlastní malé napětí. Připojení k síti by ho zničilo a výsledek by byl nesmysl."
   - o: "Kabel s nápisem 1,5 mm² má dvojnásobný odpor, než vychází z výpočtu. Co je nejpravděpodobnější?"
     s: "Skutečný průřez je jen poloviční"
-    n: ["Kabel je dvakrát kratší", "Měď je příliš čistá", "Izolace je příliš silná"]
+    n: ["Kabel je o polovinu kratší, než tvrdí štítek", "Kabel byl při měření o 5 °C teplejší", "Izolace je dvakrát silnější, než má být"]
     v: "Odpor je nepřímo úměrný průřezu. Dvojnásobný odpor při stejné délce a materiálu znamená poloviční průřez."
     d: 2
   "Výkon a práce":
@@ -287,10 +287,10 @@ otazky:
     n: ["Konvice 2 200 W zapnutá 10 minut", "Televize 100 W zapnutá 8 hodin", "Router 10 W zapnutý celý den"]
     v: "Topidlo: 2 kW · 5 h = 10 kWh. Televize 0,8 kWh, konvice asi 0,37 kWh a router 0,24 kWh."
     d: 2
-  - o: "Rezistor má na sobě napětí 5 V a prochází jím 0,1 A. Jaký nejmenší jmenovitý výkon s rezervou zvolíš?"
+  - o: "Rezistor má na sobě napětí 5 V a prochází jím 0,1 A. Jaký jmenovitý výkon zvolíš, aby byl zatížený nejvýš na polovinu?"
     s: "1 W"
     n: ["0,125 W", "0,25 W", "0,5 W"]
-    v: "P = U · I = 5 V · 0,1 A = 0,5 W. Součástka na hranici by se silně zahřívala, proto volíme vyšší hodnotu, tady 1 W."
+    v: "P = U · I = 5 V · 0,1 A = 0,5 W. Součástka na hranici by se silně zahřívala, proto volíme dvojnásobek, tady 1 W."
     d: 3
   - o: "Jednotka výkonu watt odpovídá čemu?"
     s: "Jednomu joulu za sekundu"

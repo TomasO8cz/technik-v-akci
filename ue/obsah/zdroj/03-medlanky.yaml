@@ -271,7 +271,7 @@ otazky:
     d: 2
   - o: "Co umožňuje NAT v domácím routeru?"
     s: "Více zařízení sdílí jednu veřejnou IP adresu"
-    n: ["Jedno zařízení má více MAC adres", "Router nepotřebuje napájení", "Wi-Fi pokryje větší dům"]
+    n: ["Jedno zařízení má více MAC adres", "Každé zařízení dostane vlastní veřejnou adresu", "Wi-Fi pokryje větší dům"]
     v: "NAT přepisuje soukromé adresy na veřejnou a podle čísel portů pozná, kterému zařízení patří odpověď."
   - o: "V jakém pořadí je rozumné hledat závadu připojení?"
     s: "Kabel, vlastní adresa, brána, adresa v internetu, jméno"
@@ -297,7 +297,7 @@ otazky:
     d: 2
   - o: "Podle čeho router vybírá, kam paket pošle?"
     s: "Podle cílové IP adresy a směrovací tabulky"
-    n: ["Podle barvy kabelu", "Podle zdrojové MAC adresy", "Podle velikosti monitoru"]
+    n: ["Podle MAC adresy cílového počítače", "Podle zdrojové IP adresy odesílatele", "Podle názvu souboru, který se přenáší"]
     v: "Router najde ve směrovací tabulce nejpřesněji odpovídající síť. Když žádná neodpovídá, použije výchozí cestu."
     d: 2
 zaver:

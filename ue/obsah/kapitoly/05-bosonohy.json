@@ -500,9 +500,9 @@
    "text": "Proč nestačí jen vypnout jistič?",
    "moznosti": [
     "Někdo jiný by ho mohl zase zapnout",
-    "Jistič se sám po minutě zapne",
-    "Vypnutý jistič vede polovinu proudu",
-    "Jistič vypíná jen světla"
+    "Jistič se po chvíli zapne sám",
+    "Jistič přeruší jen střední vodič",
+    "Jistič vypíná jen při zkratu"
    ],
    "spravna": 0,
    "vysvetleni": "Proto se vypínač zamyká a označuje tabulkou, že se na zařízení pracuje. Klíč má u sebe ten, kdo pracuje.",
@@ -545,9 +545,9 @@
    "text": "Co uděláš se sousedními částmi, které musí zůstat pod napětím?",
    "moznosti": [
     "Zakryju je nebo ohradím",
-    "Namažu je vazelínou",
+    "Označím je jen křídou",
     "Zapamatuju si je a dám pozor",
-    "Přikryju je papírem"
+    "Přikryju je papírem nebo hadrem"
    ],
    "spravna": 0,
    "vysvetleni": "Páté pravidlo: živé části v blízkosti se zakryjí izolačním krytem nebo se k nim zamezí přístup. Pozornost sama nestačí.",
@@ -592,7 +592,7 @@
     "Zaškolení se zápisem a vedení určené osoby",
     "Stačí ústní souhlas spolužáků",
     "Stačí vlastní nářadí a rukavice",
-    "Nic, smí to až po složení maturity"
+    "Nesmí nic, dokud nesloží maturitu"
    ],
    "spravna": 0,
    "vysvetleni": "Podle nařízení vlády č. 194/2022 Sb. mohou žáci při výuce pracovat na zařízení po zaškolení a pod vedením osoby, která je k tomu určená.",
@@ -768,7 +768,7 @@
   {
    "id": "05-b10",
    "tema": "Účinky proudu",
-   "text": "Jak se značí meze malého a nízkého napětí u střídavého proudu?",
+   "text": "Jaké jsou horní meze malého a nízkého střídavého napětí?",
    "moznosti": [
     "Malé do 50 V, nízké do 1 000 V",
     "Malé do 230 V, nízké do 400 V",
@@ -892,8 +892,8 @@
    "moznosti": [
     "Ať se nechá prohlédnout lékařem",
     "Ať si dá kávu a pokračuje v práci",
-    "Ať se jde domů prospat a mlčí o tom",
-    "Ať vyzkouší, jestli to brní znovu"
+    "Ať se jde domů prospat",
+    "Ať si změří tep, a když je v normě, nic neřeší"
    ],
    "spravna": 0,
    "vysvetleni": "Poruchy srdečního rytmu se mohou objevit s odstupem. Úraz se také hlásí vedoucímu a zapíše do knihy úrazů.",

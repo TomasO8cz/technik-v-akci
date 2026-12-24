@@ -843,7 +843,7 @@
    "moznosti": [
     "Více zařízení sdílí jednu veřejnou IP adresu",
     "Jedno zařízení má více MAC adres",
-    "Router nepotřebuje napájení",
+    "Každé zařízení dostane vlastní veřejnou adresu",
     "Wi-Fi pokryje větší dům"
    ],
    "spravna": 0,
@@ -932,9 +932,9 @@
    "text": "Podle čeho router vybírá, kam paket pošle?",
    "moznosti": [
     "Podle cílové IP adresy a směrovací tabulky",
-    "Podle barvy kabelu",
-    "Podle zdrojové MAC adresy",
-    "Podle velikosti monitoru"
+    "Podle MAC adresy cílového počítače",
+    "Podle zdrojové IP adresy odesílatele",
+    "Podle názvu souboru, který se přenáší"
    ],
    "spravna": 0,
    "vysvetleni": "Router najde ve směrovací tabulce nejpřesněji odpovídající síť. Když žádná neodpovídá, použije výchozí cestu.",

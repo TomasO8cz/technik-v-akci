@@ -530,7 +530,7 @@
   {
    "id": "07-a05",
    "tema": "Sériové řazení",
-   "text": "Kolik žárovek na 24 V zapojíš do série na zdroj 230 V, aby měla každá své napětí?",
+   "text": "Kolik žárovek na 24 V zapojíš do série na 230 V, aby na každou připadlo přibližně její jmenovité napětí?",
    "moznosti": [
     "Asi 10",
     "1",
@@ -765,7 +765,7 @@
   {
    "id": "07-b10",
    "tema": "Paralelní řazení",
-   "text": "Obvod má odpor 5 Ω a je na 10 V. Kolik proudu bude po připojení další větve s odporem 5 Ω?",
+   "text": "Obvod má odpor 5 Ω a je na 10 V. Jaký proud bude zdroj dodávat, když paralelně přidáš větev s odporem 5 Ω?",
    "moznosti": [
     "4 A",
     "2 A",

@@ -573,7 +573,7 @@
   {
    "id": "02-a06",
    "tema": "Kroucená dvojlinka",
-   "text": "V kabelu je přerušený modrý pár (piny 4 a 5). Jak se to projeví?",
+   "text": "V kabelu je přerušený modrý pár (piny 4 a 5). Jak se to na gigabitové síti nejčastěji projeví?",
    "moznosti": [
     "Spojení poběží jen rychlostí 100 Mb/s místo gigabitu",
     "Kabel nebude fungovat vůbec",
@@ -743,7 +743,7 @@
    "text": "Proč se nikdy nesmíš dívat do konce zapojeného vlákna?",
    "moznosti": [
     "Neviditelné infračervené záření může poškodit zrak",
-    "Oko by odrazilo světlo zpět a zničilo switch",
+    "Světlo je jen velmi jasné a oslní tě na několik minut",
     "Vlákno by se pohledem znečistilo",
     "Hrozí úraz elektrickým proudem z vlákna"
    ],
@@ -820,7 +820,7 @@
    "moznosti": [
     "Pošle je všemi ostatními porty",
     "Pošle je jen správnému příjemci",
-    "Uloží je a pošle v noci",
+    "Pošle je zpět jen portem, kterým přišla",
     "Zašifruje je a pošle do internetu"
    ],
    "spravna": 0,

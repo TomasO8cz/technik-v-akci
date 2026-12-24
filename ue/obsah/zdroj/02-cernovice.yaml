@@ -172,7 +172,7 @@ otazky:
     s: "Bílooranžová"
     n: ["Bílozelená", "Modrá", "Hnědá"]
     v: "T568B začíná: bílooranžová, oranžová, bílozelená, modrá, bílomodrá, zelená, bílohnědá, hnědá. T568A začíná bílozelenou."
-  - o: "V kabelu je přerušený modrý pár (piny 4 a 5). Jak se to projeví?"
+  - o: "V kabelu je přerušený modrý pár (piny 4 a 5). Jak se to na gigabitové síti nejčastěji projeví?"
     s: "Spojení poběží jen rychlostí 100 Mb/s místo gigabitu"
     n: ["Kabel nebude fungovat vůbec", "Rychlost se nezmění, modrý pár je rezervní", "Data půjdou jen jedním směrem"]
     v: "Gigabit potřebuje všechny čtyři páry, 100 Mb/s stačí páry na pinech 1-2 a 3-6. Rychlost 100 Mb/s na gigabitovém portu proto často prozradí vadný kabel."
@@ -228,7 +228,7 @@ otazky:
     d: 3
   - o: "Proč se nikdy nesmíš dívat do konce zapojeného vlákna?"
     s: "Neviditelné infračervené záření může poškodit zrak"
-    n: ["Oko by odrazilo světlo zpět a zničilo switch", "Vlákno by se pohledem znečistilo", "Hrozí úraz elektrickým proudem z vlákna"]
+    n: ["Světlo je jen velmi jasné a oslní tě na několik minut", "Vlákno by se pohledem znečistilo", "Hrozí úraz elektrickým proudem z vlákna"]
     v: "Síťové lasery pracují obvykle na 850, 1310 nebo 1550 nm. To oko nevidí, takže nevaruje ani mrkací reflex. Světlo ve vlákně se zjišťuje měřičem."
   - o: "Trasa má 2 km vlákna s útlumem 0,4 dB/km a dva konektory po 0,5 dB. Jaký je celkový útlum?"
     s: "1,8 dB"
@@ -253,7 +253,7 @@ otazky:
     v: "Switch pracuje na linkové (druhé) vrstvě a drží tabulku MAC adres s čísly portů. Podle IP adresy rozhoduje router."
   - o: "Co udělá hub s daty, která přijdou jedním portem?"
     s: "Pošle je všemi ostatními porty"
-    n: ["Pošle je jen správnému příjemci", "Uloží je a pošle v noci", "Zašifruje je a pošle do internetu"]
+    n: ["Pošle je jen správnému příjemci", "Pošle je zpět jen portem, kterým přišla", "Zašifruje je a pošle do internetu"]
     v: "Hub signál jen zesílí a pošle všude. Všichni sdílejí jednu kolizní doménu. Switch proti tomu posílá data jen tam, kam patří."
   - o: "Které zařízení spojuje domácí síť s internetem?"
     s: "Router"

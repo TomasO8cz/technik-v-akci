@@ -178,9 +178,9 @@ otazky:
     n: ["3,6 V", "1,2 V", "7,2 V"]
     v: "V sérii se napětí sčítají: 3 · 3,6 V = 10,8 V. Takové baterie najdeš v noteboocích."
     vyp: "3*3.6"
-  - o: "Co se v olověném akumulátoru kontroluje a doplňuje?"
+  - o: "Co se kontroluje a doplňuje v olověném akumulátoru s odšroubovatelnými zátkami?"
     s: "Hladina elektrolytu, dolévá se destilovaná voda"
-    n: ["Hladina oleje, dolévá se motorový olej", "Hladina paliva, dolévá se benzin", "Hladina chladicí kapaliny z auta"]
+    n: ["Hladina elektrolytu, dolévá se voda z kohoutku", "Hladina elektrolytu, dolévá se koncentrovaná kyselina", "Hustota olova, dosypává se prášek"]
     v: "Voda se při nabíjení rozkládá, kyselina zůstává. Bezúdržbové baterie se neotvírají a voda se do nich nedolévá."
   - o: "Kde v akumulátoru probíhá chemická reakce?"
     s: "Mezi elektrodami a elektrolytem"
@@ -208,7 +208,7 @@ otazky:
     v: "Q = W / U = 60 Wh / 15 V = 4 Ah, tedy 4 000 mAh."
     vyp: "60/15"
     d: 2
-  - o: "Loďka má příkon 500 W. Na kolik hodin jí vystačí 1,5 kWh?"
+  - o: "Elektromotor loďky má příkon 500 W. Na kolik hodin jí vystačí 1,5 kWh?"
     s: "3 h"
     n: ["0,33 h", "7,5 h", "33 h"]
     v: "t = W / P = 1,5 kWh / 0,5 kW = 3 h."
@@ -259,8 +259,8 @@ otazky:
     n: ["Zatlačím ji zpátky a nabiju ji", "Schovám ji do zásuvky do rána", "Propíchnu ji, ať vyfoukne"]
     v: "Vyboulení je plyn z rozkladu elektrolytu. Každé další nabití může spustit požár. Manipuluj s ní opatrně a mimo hořlavé věci."
   - o: "Lithiová baterie začne hořet. Co uděláš?"
-    s: "Odpojím nabíječku, volám 150 a držím odstup"
-    n: ["Přikryju ji peřinou", "Vezmu ji do ruky a vyhodím z okna", "Zkusím ji ještě rychle dobít"]
+    s: "Jde-li to bezpečně, vypnu nabíjení, volám 150 a držím odstup"
+    n: ["Přikryju ji dekou a počkám, až oheň sám uhasne", "Vezmu ji do ruky a vynesu ji na chodbu", "Odejdu a počkám, až se baterie sama vybije"]
     v: "Lithiové články při rozkladu samy uvolňují teplo i kyslík a plameny vystřelují. Hasiči je chladí velkým množstvím vody. Pryč s lidmi a volat pomoc."
   - o: "Proč nestačí na lithiovou baterii nabíječka na olovo?"
     s: "Má jiné napětí i průběh nabíjení a baterii přebije"

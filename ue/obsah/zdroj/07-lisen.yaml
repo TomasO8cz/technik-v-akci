@@ -163,7 +163,7 @@ otazky:
     s: "Přerušený obvod nemá kudy vést proud"
     n: ["Ostatní žárovky se zahřejí a prasknou", "Napětí zdroje klesne na nulu", "Praskla i pojistka"]
     v: "V sérii je jediná cesta pro proud. Vánoční řetězy s náhradními můstky tento problém řeší tak, že můstek vadnou žárovku obejde."
-  - o: "Kolik žárovek na 24 V zapojíš do série na zdroj 230 V, aby měla každá své napětí?"
+  - o: "Kolik žárovek na 24 V zapojíš do série na 230 V, aby na každou připadlo přibližně její jmenovité napětí?"
     s: "Asi 10"
     n: ["1", "Asi 24", "Asi 230"]
     v: "Napětí se rozdělí: 230 V / 10 = 23 V na každou. Řetěz o deseti kusech je proto obvyklá volba."
@@ -242,7 +242,7 @@ otazky:
     vyp: "6+12*6/18"
     d: 3
     cas: 120
-  - o: "Obvod má odpor 5 Ω a je na 10 V. Kolik proudu bude po připojení další větve s odporem 5 Ω?"
+  - o: "Obvod má odpor 5 Ω a je na 10 V. Jaký proud bude zdroj dodávat, když paralelně přidáš větev s odporem 5 Ω?"
     s: "4 A"
     n: ["2 A", "1 A", "8 A"]
     v: "Dvě větve po 5 Ω dají paralelně 2,5 Ω a I = 10 V / 2,5 Ω = 4 A. Původně to byly 2 A."

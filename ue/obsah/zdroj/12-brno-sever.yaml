@@ -1,0 +1,300 @@
+poradi: 12
+mestska_cast: Brno-sever
+nazev: Pekárna na tři fáze
+tema: Trojfázová soustava
+popis: "V pekárně hřeje jedna fáze víc a v domě vedle shořely televize. Hvězda, trojúhelník, účiník a proč se nesmí přerušit střední vodič."
+obtiznost: 2
+rvp:
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Trojfázová soustava"
+- "26-51-H/01 Elektrikář, okruh Elektrotechnika: třífázová soustava"
+cile:
+- "vysvětlit vznik třífázového napětí a vztah sdruženého a fázového napětí"
+- "rozlišit zapojení do hvězdy a do trojúhelníku"
+- "spočítat výkon třífázového spotřebiče a účiník"
+- "vysvětlit, co udělá přerušení středního vodiče"
+postavy:
+  pekar: ["Pekař Vojta", "majitel pekárny", "#f59e0b"]
+  sousedka: ["Paní Kučerová", "sousedka", "#ec4899"]
+  distribuce: ["Technik distribuce", "pohotovost distribuční soustavy", "#0ea5e9"]
+uvod:
+- marta: "Brno-sever. Pekárna má třífázovou pec a jedna fáze je horká. A v domě vedle odešly tři televize najednou."
+- viktor: "Tři fáze? To je jako tři zásuvky?"
+- ty: "Tři napětí posunutá o třetinu periody. Dohromady dávají plynulý výkon a víc proudu za méně mědi."
+- marta: "A pozor, tady už budete mezi živými částmi. Vypínat, ověřovat, zajišťovat. Jako v Bosonohách."
+mise:
+- nazev: Televize, které shořely
+  klient: Bytový dům
+  misto: ["činžovní dům", "dům", "Merhautova", 49.21366, 16.62574]
+  problem: "V jednom okamžiku v domě shořely spotřebiče ve třech bytech a v dalších se světla sotva svítí."
+  temata: ["Napětí a zapojení"]
+  rozhovor:
+  - sousedka: "Bouchlo to, Novákům shořela televize a u nás se lednice sotva točí. Co to je?"
+  - ty: "U Nováků měřím 370 V a u vás 90 V. Hned vypneme hlavní jistič."
+  - viktor: "Tři sta sedmdesát? To přece v bytě být nemá."
+  - ty: "Někde se přerušil <b>střední vodič</b>. Tři fáze jsou proti sobě <b>posunuté</b> a mezi nimi je <b>sdružené napětí 400 V</b>."
+  - ty: "S připojeným středním vodičem má každý byt <b>230 V</b>. Bez něj se byty zapojí mezi fáze a napětí se rozdělí podle spotřeby."
+  - viktor: "Takže kdo má zapnutý vařič, má málo voltů, a kdo má jen nabíječku, má skoro 400?"
+  - ty: "Přesně. Proto shořely přístroje s malým odběrem."
+  - distribuce: "Porucha je ve skříni před domem. Svorka středního vodiče shořela. Vyměníme ji a změříme."
+  - sousedka: "A televize?"
+  - ty: "Nahlaste škodu provozovateli distribuční soustavy a schovejte si účtenky. Porucha byla v jeho části sítě."
+  poznamky:
+  - "Fáze jsou navzájem posunuté o <b>120°</b>."
+  - "Sdružené napětí: <b>U = √3 · U_f</b>. V síti nn 400 V a 230 V."
+  - "Střední vodič (N) drží na všech spotřebičích <b>230 V</b>."
+  - "Přerušený střední vodič = někde skoro <b>400 V</b>, jinde málo."
+  - "Rozložte jednofázové spotřebiče <b>na všechny tři fáze</b>."
+  kroky:
+  - ["Vypnout přívod a oznámit poruchu", "Nejdřív vypnout, pak volat."]
+  - ["Změřit napětí fází proti střednímu", "230 tam má být, a není."]
+  - ["Najít přerušený vodič", "Spálená svorka před domem."]
+  - ["Zkontrolovat rozdělení spotřebičů", "Ať každá fáze táhne stejně."]
+  odmena: 3500
+  dokonceno: "V bytech je zase 230 V a pan Novák čeká na novou televizi."
+- nazev: Pec s jedním horkým drátem
+  klient: Pekárna U Kaštanu
+  misto: ["pekárna", "provozovna", "Provazníkova", 49.21435, 16.63347]
+  problem: "Pec peče nerovnoměrně a v rozvaděči pálí střední vodič, který má být studený."
+  temata: ["Hvězda a trojúhelník"]
+  rozhovor:
+  - pekar: "Chleba je vpravo hotový a vlevo syrový. A ten modrý drát v rozvaděči pálí."
+  - ty: "Pec má tři topná tělesa, na každé fázi jedno. Když topí všechna, proudy se ve <b>středním vodiči</b> vyruší a neteče jím skoro nic."
+  - viktor: "Změřil jsem to: jedno těleso má nekonečný odpor. Je mrtvé."
+  - ty: "Tak proto. Proudy zbylých dvou se nevyruší, středním vodičem teče celý proud jedné fáze a uvolněná svorka se pálí. Tělesa jsou ve <b>hvězdě</b>, na každém je 230 V."
+  - pekar: "Slyšel jsem o trojúhelníku. Bylo by tepleji?"
+  - ty: "Bylo, <b>třikrát</b>. V <b>trojúhelníku</b> je na každém tělese 400 V místo 230 V. Tělesa by to nevydržela a shořela."
+  - viktor: "Proto je na štítku napsané zapojení. Není to dekorace."
+  - ty: "Vyměníme těleso za stejný typ, dotáhneme svorku a změříme všechny tři proudy. Mají být stejné."
+  - pekar: "Voní to tu zase jako v pekárně a ne jako v tavírně."
+  poznamky:
+  - "<b>Hvězda</b>: na spotřebiči fázové napětí 230 V, proud vodičem = proud spotřebičem."
+  - "<b>Trojúhelník</b>: na spotřebiči sdružené napětí 400 V, proud vodičem √3krát větší."
+  - "Přepojení tělesa z hvězdy do trojúhelníku = <b>trojnásobný</b> výkon."
+  - "Štítek <b>400 V Y</b> nebo <b>230 V D</b> určuje správné zapojení."
+  - "Souměrná zátěž: všechny tři proudy stejné a středním vodičem neteče nic."
+  kroky:
+  - ["Vypnout a zajistit pec", "Zámek na jističi, klíč v kapse."]
+  - ["Změřit odpory těles", "Dvě stejná, jedno mrtvé."]
+  - ["Osadit náhradní těleso", "Zapojení zůstává do hvězdy."]
+  - ["Změřit proudy ve fázích", "Tři stejná čísla, prosím."]
+  odmena: 4000
+  dokonceno: "Chleba je konečně celý zlatý, vpravo i vlevo."
+- nazev: Účet za nic
+  klient: Truhlářství Sever
+  misto: ["dílna", "dílna", "Vranovská", 49.20599, 16.62648]
+  problem: "Velká truhlárna s vlastní trafostanicí platí za jalovou energii."
+  temata: ["Výkon a účiník"]
+  rozhovor:
+  - pekar: "Truhlárna vedle má vlastní trafostanici a přišel jí účet za jalovou energii. Teta tomu vůbec nerozumí."
+  - ty: "Motory potřebují <b>jalový výkon</b> pro magnetické pole. Koná práci jen <b>činný</b>, ale po vedení teče celý <b>zdánlivý</b>."
+  - viktor: "Takže platíme za proud, který jen běhá sem a tam?"
+  - ty: "Skoro. Poměr činného a zdánlivého je <b>účiník cos φ</b>. Tady ho máme 0,6 a distributor chce aspoň 0,95."
+  - viktor: "A oprava?"
+  - ty: "<b>Kompenzační kondenzátor</b>. Jalový proud si motor vymění s ním, ne s celou sítí. Přívod se odlehčí."
+  - ty: "Podívej: při 10 kW a cos φ = 0,6 je zdánlivý výkon 10 kW / 0,6 = 16,7 kVA. Se cos φ = 0,95 jen 10,5 kVA."
+  - pekar: "To je přesně to, čemu jsem nerozuměl v účtu."
+  - ty: "Kompenzaci navrhne odborník. Kondenzátory drží náboj i po vypnutí."
+  poznamky:
+  - "Činný výkon <b>P</b> ve wattech, jalový <b>Q</b> ve varech, zdánlivý <b>S</b> ve voltampérech."
+  - "Účiník: <b>cos φ = P / S</b>."
+  - "Třífázový výkon: <b>P = √3 · U · I · cos φ</b>."
+  - "Jalový výkon motorů kompenzují <b>kondenzátory</b>."
+  - "Kondenzátory kompenzace drží napětí i <b>po vypnutí</b>."
+  kroky:
+  - ["Změřit účiník", "Šest desetin. Ajaj."]
+  - ["Spočítat zdánlivý výkon", "Kilowatty nejsou voltampéry."]
+  - ["Navrhnout kompenzaci", "Kondenzátor vedle motoru."]
+  - ["Ověřit účiník po úpravě", "Skoro jedna, to je ono."]
+  odmena: 4000
+  dokonceno: "Dílna platí jen za práci, kterou stroje opravdu udělají."
+- nazev: Ranní směna
+  klient: Pekárna U Kaštanu
+  misto: ["pekárna", "provozovna", "Provazníkova", 49.21435, 16.63347]
+  problem: "Pekárna přidává druhou pec, mísič a chladírnu a chce mít rovnoměrné zatížení."
+  temata: ["Napětí a zapojení", "Hvězda a trojúhelník", "Výkon a účiník"]
+  rozhovor:
+  - pekar: "Přibude nová pec 12 kW, mísič a chladírna. Snese to stávající přívod?"
+  - ty: "Nejdřív proud pece: I = P / (√3 · U) = 12 000 W / (1,732 · 400 V) = 17,3 A na fázi."
+  - viktor: "Mísič má na štítku cos φ 0,8. S tím se počítá."
+  - ty: "Přesně. A chladírna běží pořád, tu dáme na fázi, kde je nejmenší odběr."
+  - pekar: "A co ten nový rozvaděč? Byl ve výprodeji."
+  - viktor: "Žlutý blesk v kolečku. Přívodní vodiče má z hliníku a svorky jen z plechu. To je požár na odložený start."
+  - ty: "Hlavní přívod a rozvaděč ať navrhne elektrotechnik s projektem, přijde revize a distributor musí souhlasit s navýšením příkonu."
+  - pekar: "Budu péct hned od pondělí."
+  - ty: "Až po revizi, prosím."
+  poznamky:
+  - "Proud třífázového spotřebiče: <b>I = P / (√3 · U · cos φ)</b>."
+  - "Jednofázové spotřebiče rozděl mezi fáze <b>rovnoměrně</b>."
+  - "Stopa: rozvaděč <b>SidiVolt</b> s plechovými svorkami."
+  kroky:
+  - ["Spočítat proudy na fáze", "Dvanáct kilowattů děleno odmocninou.", "Výkon a účiník"]
+  - ["Zapojit pec podle štítku", "Y nebo D? Čti štítek.", "Hvězda a trojúhelník"]
+  - ["Rozdělit jednofázové spotřebiče", "Každá fáze stejně.", "Napětí a zapojení"]
+  - ["Zkontrolovat pořadí fází", "Mísič se musí točit správně.", "Hvězda a trojúhelník"]
+  - ["Změřit napětí všech fází", "Třikrát 400, třikrát 230.", "Napětí a zapojení"]
+  - ["Předat podklady pro revizi", "Papíry jsou taky práce.", "Výkon a účiník"]
+  odmena: 6500
+  dokonceno: "Druhá pec jede a v pekárně voní rohlíky i klid."
+otazky:
+  "Napětí a zapojení":
+  - o: "Jaké je fázové napětí v síti 400/230 V?"
+    s: "230 V"
+    n: ["400 V", "173 V", "115 V"]
+    v: "Mezi fází a středním vodičem je 230 V, mezi dvěma fázemi 400 V. Platí 400 V / √3 = 231 V, zaokrouhleně 230 V."
+  - o: "O kolik stupňů jsou navzájem posunuté fáze?"
+    s: "O 120°"
+    n: ["O 90°", "O 180°", "O 60°"]
+    v: "Tři stejně velká napětí s posunem 120° dávají v každém okamžiku součet nula. Proto při souměrné zátěži středním vodičem nic neteče."
+  - o: "Co se stane po přerušení středního vodiče v domě s nerovnoměrnou zátěží?"
+    s: "Napětí na spotřebičích se rozdělí nerovnoměrně, někde až k 400 V"
+    n: ["Všechny spotřebiče zhasnou a nic se nestane", "Napětí na všech spotřebičích klesne na nulu", "Napětí se zvýší na 690 V"]
+    v: "Spotřebiče zůstanou zapojené mezi fázemi. Kdo má malý odběr, dostane skoro celé sdružené napětí."
+    d: 2
+  - o: "Kde se fázové napětí měří?"
+    s: "Mezi fází a středním vodičem"
+    n: ["Mezi dvěma fázemi", "Mezi středním vodičem a zemí", "Mezi dvěma středními vodiči"]
+    v: "Sdružené napětí je mezi dvěma fázemi a je √3krát větší."
+  - o: "Naměříš sdružené napětí 410 V. Jaké je fázové napětí v souměrné síti?"
+    s: "Asi 237 V"
+    n: ["Asi 290 V", "Asi 205 V", "Asi 710 V"]
+    v: "Fázové napětí je √3krát menší: 410 V / 1,732 = 237 V. Hodnota 710 V vyjde, když odmocninou násobíš."
+    vyp: "410/sqrt(3)"
+    d: 2
+  - o: "Proč se byty v domě rozdělují na tři fáze?"
+    s: "Aby se zatížení fází vyrovnalo"
+    n: ["Aby měl každý byt jiné napětí", "Aby se ušetřil elektroměr", "Aby v bytech nebyla zásuvka"]
+    v: "Nerovnoměrné zatížení znamená velký proud středním vodičem a rozdílná napětí na konci vedení."
+  - o: "Kolik vodičů potřebuje třífázový spotřebič bez středního vodiče?"
+    s: "Tři fázové a ochranný"
+    n: ["Jen dva fázové", "Šest fázových", "Tři fázové, dva střední a ochranný"]
+    v: "Souměrný motor střední vodič nepotřebuje, proudy se v součtu vyruší. Ochranný vodič je vždy."
+    d: 2
+  - o: "K čemu slouží pořadí fází L1, L2, L3?"
+    s: "Určuje směr točení motorů"
+    n: ["Určuje barvu světla v místnosti", "Udává, která fáze má víc voltů", "Rozhoduje o velikosti napětí v síti"]
+    v: "Prohozením dvou fází se změní směr točivého pole a motor se roztočí obráceně. U čerpadel nebo výtahů to může být nebezpečné."
+    d: 2
+  - o: "Kde se s třífázovou soustavou běžně setkáš?"
+    s: "U sporáku, tepelného čerpadla a motorů"
+    n: ["Jen v elektrárnách a rozvodnách", "Jen v dálkovém ovládání televize", "Jen u baterií a akumulátorů"]
+    v: "Třífázově se rozvádí elektřina od elektrárny až do domu a použije se všude, kde je potřeba velký výkon nebo točivé pole."
+  - o: "Naměříš v síti sdružené napětí 390 V, ale fázové kolísá od 180 V do 260 V. Co hledáš?"
+    s: "Poruchu středního vodiče"
+    n: ["Vybitou baterii ve voltmetru", "Přetížený kondenzátor v lampě", "Vysoký odpor zemniče"]
+    v: "Rozdílná fázová napětí při normálním sdruženém znamenají posunutý střed, nejčastěji uvolněnou nebo přerušenou svorku."
+    d: 3
+  "Hvězda a trojúhelník":
+  - o: "Jaké napětí je na topném tělese zapojeném do hvězdy v síti 400/230 V?"
+    s: "230 V"
+    n: ["400 V", "173 V", "690 V"]
+    v: "Ve hvězdě je každý spotřebič mezi fází a společným středem, tedy na fázovém napětí."
+  - o: "Topné těleso přepojíš z hvězdy do trojúhelníku ve stejné síti. Jak se změní jeho výkon?"
+    s: "Ztrojnásobí se"
+    n: ["Zdvojnásobí se", "Nezmění se", "Klesne na třetinu"]
+    v: "Napětí stoupne √3krát a P = U² / R, takže výkon vzroste (√3)² = 3krát. Těleso to většinou nevydrží."
+    d: 3
+  - o: "Kterými vodiči teče proud při souměrné zátěži zapojené do hvězdy?"
+    s: "Fázovými, středním vodičem prakticky nic"
+    n: ["Jen středním vodičem", "Fázovými i středním stejně", "Jen ochranným vodičem"]
+    v: "Tři stejné proudy posunuté o 120° se ve středu sečtou na nulu. Proto se u motorů střední vodič nepřipojuje."
+    d: 2
+  - o: "Proč se silné motory rozbíhají přepínačem hvězda-trojúhelník?"
+    s: "Záběrový proud je ve hvězdě třetinový"
+    n: ["Motor má ve hvězdě dvojnásobné otáčky", "Hvězda chladí vinutí vzduchem", "Trojúhelník nejde připojit k síti přímo"]
+    v: "V rozběhu je na vinutí jen fázové napětí, takže proud i moment klesnou na třetinu. Po rozběhu se motor přepne do trojúhelníku."
+    d: 3
+  - o: "Štítek motoru říká 400 V Y / 230 V D. Jak ho zapojíš v běžné síti 400 V?"
+    s: "Do hvězdy"
+    n: ["Do trojúhelníku", "Do série", "Jen na jednu fázi"]
+    v: "Vinutí je stavěné na 230 V. Ve hvězdě na něj při 400 V v síti připadne právě fázových 230 V."
+    d: 2
+  - o: "Tři stejná tělesa po 46 Ω jsou ve hvězdě na 400/230 V. Jaký proud teče fázovým vodičem?"
+    s: "5 A"
+    n: ["8,7 A", "15 A", "2,9 A"]
+    v: "Na tělese je 230 V, takže I = 230 V / 46 Ω = 5 A. Ve hvězdě je to současně proud fázového vodiče."
+    vyp: "230/46"
+    d: 2
+  - o: "Tři stejná tělesa po 80 Ω jsou v trojúhelníku na 400 V. Jaký proud teče jedním tělesem?"
+    s: "5 A"
+    n: ["2,9 A", "8,7 A", "1,7 A"]
+    v: "V trojúhelníku je na každém tělese sdružené napětí: I = 400 V / 80 Ω = 5 A. Fázový vodič vede √3krát víc, tedy 8,7 A."
+    vyp: "400/80"
+    d: 3
+  - o: "Tři tělesa pece jsou ve hvězdě se středním vodičem a jedno se přeruší. Co se stane?"
+    s: "Zbylá dvě topí dál a středním vodičem začne téct proud"
+    n: ["Zbylá dvě okamžitě přestanou topit", "Zbylá dvě dostanou napětí 400 V a shoří", "Nic, proudy ve fázích zůstanou stejné"]
+    v: "Na zbylých tělesech je pořád 230 V. Jejich proudy se ale už nevyruší a středním vodičem teče stejně velký proud jako jednou fází."
+    d: 2
+  - o: "Co se stane, když u motoru prohodíš dvě fáze?"
+    s: "Bude se točit opačně"
+    n: ["Bude se točit dvakrát rychleji", "Zastaví se napořád", "Spotřebuje polovinu proudu"]
+    v: "Točivé pole změní směr. Před připojením stroje je dobré pořadí fází ověřit měřičem."
+  - o: "Kdy se u souměrného motoru zapojuje střední vodič?"
+    s: "Nezapojuje se, stačí tři fáze a ochranný"
+    n: ["Vždy, jinak motor nepoběží", "Jen v létě při vyšším napětí", "Jen u motorů pod 1 kW"]
+    v: "Součet proudů je nula, střední vodič by nic nevedl. Ochranný vodič ale zůstává vždy."
+    d: 2
+  "Výkon a účiník":
+  - o: "Třífázový spotřebič má U = 400 V, I = 10 A a cos φ = 1. Jaký je jeho výkon?"
+    s: "Asi 6,9 kW"
+    n: ["Asi 4 kW", "Asi 12 kW", "Asi 2,3 kW"]
+    v: "P = √3 · U · I · cos φ = 1,732 · 400 V · 10 A · 1 = 6 928 W, tedy asi 6,9 kW."
+    vyp: "sqrt(3)*400*10/1000"
+    d: 2
+  - o: "Motor má na štítku P₂ = 5,5 kW, η = 88 %, cos φ = 0,82, U = 400 V. Jaký proud odebírá?"
+    s: "Asi 11 A"
+    n: ["Asi 19 A", "Asi 5,5 A", "Asi 6,3 A"]
+    v: "Příkon je P₁ = 5 500 W / 0,88 = 6 250 W a I = P₁ / (√3 · U · cos φ) = 6 250 / (1,732 · 400 · 0,82) = 11 A."
+    vyp: "5500/0.88/(sqrt(3)*400*0.82)"
+    d: 3
+    cas: 120
+  - o: "Jaký je účiník, když činný výkon je 8 kW a zdánlivý 10 kVA?"
+    s: "0,8"
+    n: ["1,25", "0,6", "0,2"]
+    v: "cos φ = P / S = 8 kW / 10 kVA = 0,8. Účiník nemůže být větší než 1."
+    vyp: "8/10"
+    d: 2
+  - o: "V jaké jednotce se udává jalový výkon?"
+    s: "Ve voltampérech reaktančních (var)"
+    n: ["Ve wattech (W)", "V joulech (J)", "V hertzích (Hz)"]
+    v: "Činný výkon je ve wattech, zdánlivý ve voltampérech a jalový ve varech. Dohromady tvoří pravoúhlý trojúhelník výkonů."
+  - o: "Proč distributorovi vadí nízký účiník odběratele?"
+    s: "Vedením teče větší proud a rostou ztráty"
+    n: ["Elektroměr se točí pomaleji", "Klesá kmitočet v celé síti", "Zvyšuje se napětí elektrárny"]
+    v: "Pro stejný činný výkon je potřeba větší proud a ztráty rostou s druhou mocninou proudu. Proto se jalová energie účtuje firmám zvlášť."
+    d: 2
+  - o: "Čím se zlepší účiník dílny s mnoha motory?"
+    s: "Připojením kompenzačních kondenzátorů"
+    n: ["Připojením dalších motorů", "Zvýšením napětí o 10 %", "Výměnou jističů za silnější"]
+    v: "Kondenzátor dodá motoru jalový výkon, který by jinak musel přijít ze sítě."
+  - o: "Činný výkon je 6 kW a jalový 8 kvar. Jaký je zdánlivý výkon?"
+    s: "10 kVA"
+    n: ["14 kVA", "2 kVA", "7 kVA"]
+    v: "S = √(P² + Q²), tedy √(6² + 8²) = 10 a výsledek je 10 kVA. Výkony se nesčítají přímo, ale podle Pythagorovy věty."
+    vyp: "sqrt(6**2+8**2)"
+    d: 3
+  - o: "Která zátěž má účiník blízký jedné?"
+    s: "Topné těleso"
+    n: ["Nezatížený elektromotor", "Zářivka se starou tlumivkou", "Transformátor naprázdno"]
+    v: "Rezistor nevytváří magnetické pole, které by se přesouvalo tam a zpět. Motory naprázdno mají naopak účiník velmi nízký."
+    d: 2
+  - o: "Třífázový spotřebič 12 kW s cos φ = 1 je na 400 V. Jaký proud teče jednou fází?"
+    s: "Asi 17,3 A"
+    n: ["Asi 30 A", "Asi 10 A", "Asi 52 A"]
+    v: "I = P / (√3 · U) = 12 000 W / (1,732 · 400 V) = 17,3 A."
+    vyp: "12000/(sqrt(3)*400)"
+    d: 2
+  - o: "Proč se kompenzační kondenzátory po vypnutí samy vybíjejí přes rezistory?"
+    s: "Aby na nich nezůstalo nebezpečné napětí"
+    n: ["Aby se zlepšil účiník i ve vypnutém stavu", "Aby se kondenzátor ohřál a vyschl", "Aby se zdvojnásobila jeho kapacita"]
+    v: "Kondenzátory drží náboj po dlouhou dobu. Vybíjecí rezistory sníží napětí během desítek sekund a pracovník ho potom ještě ověří."
+    d: 2
+zaver:
+- marta: "Pekárna jede, dům má zase 230 voltů a paní Kučerová přinesla rohlíky."
+- viktor: "Tři fáze teď vidím všude. I v rohlíku."
+- ty: "A rozvaděč od SidiVoltu jde rovnou do sbírky. To už je třetí nebezpečná věc za týden."
+- marta: "Žabovřesky. Dílna tam ukazuje samé nesmyslné hodnoty a nikdo neví, komu věřit."
+zdroje:
+- ["Encyklopedie fyziky: Trojfázová soustava", "http://fyzika.jreichl.com/main.article/view/325-trojfazova-soustava-stridaveho-napeti"]
+- ["Encyklopedie fyziky: Výkon střídavého proudu", "http://fyzika.jreichl.com/main.article/view/319-vykon-stridaveho-proudu"]
+- ["EG.D: distribuce elektřiny, poruchy", "https://www.egd.cz/"]
