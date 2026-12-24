@@ -321,11 +321,11 @@
    "nazev": "Trolejbus na zkoušku",
    "tema": "Trakce a výkonová elektronika",
    "blok": "Stroje a energetika",
-   "popis": "Stejnosměrný motor, tyristor, IGBT, střídač, rekuperace a trolejové vedení.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Ve vozovně v Komíně stojí trolejbus s podezřele lehkými moduly IGBT a historický vůz, kterému jiskří motor. Stejnosměrný motor, tyristor, střídač, rekuperace a trolej.",
+   "soubor": "kapitoly/25-komin.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "26-turany",
