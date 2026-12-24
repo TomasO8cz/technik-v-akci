@@ -1,0 +1,42 @@
+{
+ "id": "uw18",
+ "typ": "bus",
+ "nazev": "Iveco Urbanway 18 CNG",
+ "delka_cm": 1791,
+ "clanky": [
+  {
+   "fbx": "uw18_a.fbx",
+   "delka_cm": 928,
+   "mezera_cm": 158,
+   "napravy_x_cm": [
+    -342,
+    193
+   ],
+   "trojuhelniku": 31634
+  },
+  {
+   "fbx": "uw18_b.fbx",
+   "delka_cm": 705,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    -32
+   ],
+   "trojuhelniku": 23138
+  }
+ ],
+ "displej_celo": {
+  "x": 451,
+  "y": 0,
+  "z": 254,
+  "sirka": 172,
+  "vyska": 27
+ },
+ "displej_bok": {
+  "x": 188,
+  "y": 124,
+  "z": 231,
+  "sirka": 120,
+  "vyska": 25
+ },
+ "pocet_2025": 44
+}
