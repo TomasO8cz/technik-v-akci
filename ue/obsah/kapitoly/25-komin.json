@@ -215,7 +215,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Jak se motor roztočí, sám <b>indukuje napětí</b> proti síti. Při 570 voltech na něj zbývá jen 30 a proud klesne na 150 ampérů."
+     "text": "Jak se motor roztočí, sám <b>indukuje napětí</b> proti síti. Při 570 voltech zbývá na odpor vinutí jen 30 a proud klesne na 150 ampérů."
     },
     {
      "kdo": "mila",
@@ -331,7 +331,7 @@
    "kroky": [
     {
      "nazev": "Stáhnout a zajistit sběrače",
-     "hlaska": "Dvě lana, dva háky, žádné napětí.",
+     "hlaska": "Dvě lana, dva háky. Pak počkat a změřit.",
      "tema": "Trolej a rekuperace"
     },
     {
@@ -405,7 +405,7 @@
     },
     {
      "kdo": "benes",
-     "text": "Dodávka se žlutým bleskem? Včera večer. Ptal se na cestu <b>k letišti</b>. Vezl balíky konektorů pro nějakou elektrárnu na slunce."
+     "text": "Dodávka se žlutým bleskem? Včera večer. Řidič se ptal na cestu <b>k letišti</b>. Vezl balíky konektorů pro nějakou elektrárnu na slunce."
     },
     {
      "kdo": "marta",
@@ -440,7 +440,7 @@
     },
     {
      "nazev": "Omezit rozjezdový proud",
-     "hlaska": "Dědeček se rozjíždí bez cuknutí.",
+     "hlaska": "Dědeček cuká už jen maličko.",
      "tema": "Stejnosměrný motor"
     },
     {
@@ -512,9 +512,9 @@
    "text": "Proč je pro pulzní měnič trolejbusu IGBT vhodnější než běžný tyristor?",
    "moznosti": [
     "Dá se kdykoli vypnout hradlem",
-    "Nemá vůbec žádné ztráty",
-    "Vydrží libovolně vysoké napětí",
-    "Nepotřebuje žádné řízení"
+    "Má v sepnutém stavu nulový úbytek",
+    "Snese vyšší napětí než tyristor",
+    "Po zapnutí vede i bez napětí na hradle"
    ],
    "spravna": 0,
    "vysvetleni": "Tyristor ve stejnosměrném obvodu potřebuje k vypnutí pomocné obvody. IGBT se vypíná hradlem a zvládne vyšší kmitočet.",
@@ -758,7 +758,7 @@
     "Při rozjezdu se neprotápí tolik energie",
     "Motor dosáhne vyšších otáček",
     "V troleji může být střídavý proud",
-    "Motor má při rozjezdu nulový moment"
+    "Motor má hned při rozjezdu plné protinapětí"
    ],
    "spravna": 0,
    "vysvetleni": "Odpor sráží napětí a mění ho v teplo. Měnič napětí spíná v pulzech, takže ztráty jsou mnohem menší a rozjezd plynulejší.",

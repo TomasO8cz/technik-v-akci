@@ -2,7 +2,7 @@ poradi: 26
 mestska_cast: Brno-Tuřany
 nazev: Panely u letiště
 tema: Fotovoltaika
-popis: "Solární park u letiště přichází o výkon, konektory se taví a střídač nevydržel mrazivé ráno. Články, řetězce, střídač, výroba a proud, který se ve dne nedá vypnout."
+popis: "Solární park u letiště přichází o výkon, konektory se taví a střídač nevydržel mrazivé ráno. Články, řetězce, střídač, výroba a napětí, které se ve dne nedá vypnout."
 obtiznost: 3
 rvp:
 - "26-41-L/01 Mechanik elektrotechnik, okruh Elektrické zdroje: fotovoltaické články a zdroje energie"
@@ -30,7 +30,7 @@ mise:
   temata: ["Bezpečnost fotovoltaiky"]
   rozhovor:
   - lojza: "Tady. Ovce to obešly obloukem a já šel za nimi. Když ony nechtějí, něco se děje."
-  - tereza: "Termokamera: <b>140 stupňů</b> na jednom konektoru. Minulý týden jsme půlku řady prodlužovali. Dodavatel SidiVolt."
+  - tereza: "Termokamera: <b>140 stupňů</b> na jednom konektoru. Minulý týden jsme na půlce řady prodlužovali kabely. Dodavatel SidiVolt."
   - viktor: "Rozpojím ho, ať se to dál netaví."
   - ty: "Stůj! Teče jím proud. Když konektor rozpojíš <b>pod zátěží</b>, zapálí se stejnosměrný oblouk. A ten sám nezhasne."
   - viktor: "Proč ne? Na střídavém taky blikne a je tma."
@@ -41,8 +41,8 @@ mise:
   - ty: "Ale kontakty nesedí a dotýkají se jen kouskem. Odpor vyrostl na 0,2 ohmu a při 10 ampérech je to <b>20 wattů</b> v kousku plastu."
   poznamky:
   - "Panel má napětí, <b>kdykoli na něj svítí</b>. Vypnutý střídač ho nevypne."
-  - "Pořadí: <b>střídač, stejnosměrný odpojovač, ověřit nulový proud, konektor</b>."
-  - "<b>Stejnosměrný oblouk</b> neprochází nulou, a proto sám snadno nezhasne."
+  - "Pořadí: střídač, DC odpojovač, ověřit nulový proud, konektor. DC odpojovač u panelů smí vypnout i proud, odpojovač v rozvodně vysokého napětí ne."
+  - "Stejnosměrný proud neprochází nulou, a proto <b>oblouk</b> sám snadno nezhasne."
   - "Spojují se jen konektory <b>stejného typu a výrobce</b>, správně nalisované."
   - "Teplo ve spoji: <b>P = R · I²</b>. Špatný kontakt najdeš termokamerou."
   - "Na střeše navíc: nejdřív <b>ochrana proti pádu</b>, pak teprve nářadí."
@@ -80,10 +80,10 @@ mise:
   kroky:
   - ["Přečíst štítek panelu a střídače", "49 V a nejvýš 1 000 V."]
   - ["Spočítat napětí v mrazu", "20 · 54 V = 1 080 V."]
-  - ["Zkrátit řetězec na 18 panelů", "V mrazu 972 V. S rezervou."]
-  - ["Osadit nový střídač", "Dva panely míří na jiný řetězec."]
+  - ["Zkrátit řetězec na 18 panelů", "Při −10 °C 972 V, při −20 °C asi 995 V."]
+  - ["Osadit nový střídač", "Dva panely zůstanou jako náhradní."]
   odmena: 5000
-  dokonceno: "Střídač přežije i nejstudenější ráno. Dva panely navíc našly nový domov."
+  dokonceno: "Střídač přežije i nejstudenější ráno. Dva panely navíc leží ve skladu jako náhradní."
 - nazev: Kde se ztrácí slunce
   klient: Solární park v Tuřanech
   misto: ["velín solárního parku", "kancelář", "Tuřanka", 49.16691, 16.67662]
@@ -98,7 +98,7 @@ mise:
   - viktor: "Sledování bodu maximálního výkonu, na displeji svítí MPPT. Ale jeden střídač ho má vypnuté!"
   - tereza: "To nastavoval ten jejich technik. Prý se tím střídač šetří."
   - ty: "Zapnout. Dál: spodní řady jsou zaprášené a kamera ukazuje stín od vysoké trávy."
-  - lojza: "Tam moje holky nemohly. Technik z SidiVoltu jim tam dal <b>plot</b>."
+  - lojza: "Tam moje holky nemohly. Technik ze SidiVoltu jim tam postavil plot."
   - viktor: "Plot pryč, ovce dovnitř. A co když vypadne síť, pojede park dál a zásobí Tuřany?"
   - ty: "Ne. Běžný síťový střídač se při výpadku <b>sám odpojí</b>. Jinak by posílal proud do vedení, na kterém právě někdo pracuje."
   poznamky:
@@ -118,7 +118,7 @@ mise:
 - nazev: Slunce pod kontrolou
   klient: Solární park v Tuřanech
   misto: ["solární park u letiště", "průmysl", "Tuřanka", 49.16691, 16.67662]
-  problem: "Park čeká revize a cvičení s hasiči. A Terezino auto se odmítá nabíjet."
+  problem: "Park čeká revize a cvičení s hasiči. A Tereze při nabíjení auta pálí zástrčka."
   temata: ["Panely a řetězce", "Střídač a výroba", "Bezpečnost fotovoltaiky"]
   rozhovor:
   - tereza: "Za hodinu přijedou hasiči na cvičení. Co jim má park říct jako první?"
@@ -127,7 +127,7 @@ mise:
   - ty: "Každý řetězec ano. Vypnutí rozdělí park na části, ale osvětlený panel zůstává <b>zdrojem</b>. Hasiči s tím počítají a drží odstup."
   - tereza: "Měření řetězců: 18 panelů, dnes 928 voltů, všechny stejné. Zkratový proud taky."
   - viktor: "Zkratový proud? Vy ty panely schválně <b>zkratujete</b>?"
-  - ty: "Měřicím přístrojem, který to umí. Zkratový proud panelu je jen o málo větší než pracovní. Proto na zkrat na straně panelů <b>obyčejná pojistka nestačí</b> zareagovat."
+  - ty: "Měřicím přístrojem, který to umí. Zkratový proud panelu je jen o málo větší než pracovní. Proto pojistka zkrat na straně panelů vůbec nemusí poznat."
   - tereza: "Protokol hotov. A teď prosba. Včera jsem si v Ivanovicích koupila <b>nabíjecí kabel</b> k autu. Nabíjí hodinu a zástrčka pálí."
   - viktor: "Žlutý blesk v kolečku. A štítek 32 ampérů na kabelu, který je tenký jako k lampě."
   - marta: "Obchodní centrum v Ivanovicích. Dnes tam mají <b>den elektromobility</b> a ten kabel tam prodávají po desítkách. Rychle."
@@ -140,7 +140,7 @@ mise:
   - ["Projít spoje termokamerou", "Žádná teplá místa.", "Bezpečnost fotovoltaiky"]
   - ["Zkontrolovat sledování výkonu", "Zapnuté na všech střídačích.", "Střídač a výroba"]
   - ["Vyzkoušet odpojení při výpadku sítě", "Střídače se odpojily samy.", "Střídač a výroba"]
-  - ["Porovnat proudy řetězců", "Žádný stín, žádný rozdíl.", "Panely a řetězce"]
+  - ["Porovnat proudy řetězců", "Jen řada u stožáru má méně.", "Panely a řetězce"]
   - ["Vyvěsit schéma pro hasiče", "U vjezdu, čitelné i v noci.", "Bezpečnost fotovoltaiky"]
   odmena: 7200
   dokonceno: "Hasiči pochválili schéma i ovce. Park svítí na mapě výroby zeleně."
@@ -202,12 +202,12 @@ otazky:
   "Střídač a výroba":
   - o: "Co je hlavní úkol střídače ve fotovoltaické elektrárně?"
     s: "Udělat ze stejnosměrného proudu střídavý"
-    n: ["Zvýšit množství slunečního světla", "Natáčet panely za sluncem", "Měřit spotřebu pro obchodníka"]
+    n: ["Uložit přebytečnou energii na noc", "Natáčet panely po celý den za sluncem", "Měřit spotřebu pro obchodníka"]
     v: "Panely dávají stejnosměrné napětí. Střídač z něj udělá střídavé se stejným kmitočtem a napětím, jaké má síť."
     d: 1
   - o: "Co dělá ve střídači funkce MPPT?"
     s: "Hledá napětí, při kterém dají panely největší výkon"
-    n: ["Drží napětí panelů co nejvyšší za všech okolností", "Vypíná panely, když je slunce příliš silné", "Počítá peníze za prodanou elektřinu"]
+    n: ["Drží napětí panelů co nejvyšší za všech okolností", "Vypíná panely, když je slunce příliš silné", "Přepíná přebytky z panelů do baterie"]
     v: "Výkon je součin napětí a proudu. Naprázdno neteče proud a nakrátko není napětí, nejvíc výkonu je někde mezi tím."
     d: 2
   - o: "Co znamená údaj 450 Wp na štítku panelu?"
@@ -288,7 +288,7 @@ otazky:
   - o: "Proč pojistka nemusí vypnout zkrat na kabelu od jednoho řetězce panelů?"
     s: "Zkratový proud je jen o málo větší než pracovní"
     n: ["Pojistky na stejnosměrný proud vůbec nereagují", "Zkratovaný panel přestane okamžitě vyrábět", "Panely mají při zkratu záporné napětí"]
-    v: "Proud panelu omezuje slunce. Při zkratu dá třeba 11 A místo 10 A, takže se závada musí hledat měřením izolace a oblouku."
+    v: "Proud panelu omezuje slunce. Při zkratu dá třeba 11 A místo 10 A, takže se závada musí hledat hlídáním izolace a detekcí oblouku."
     d: 3
   - o: "Čím bez rozpojení obvodu změříš stejnosměrný proud v kabelu od panelů?"
     s: "Kleštěmi, které umějí stejnosměrný proud"
@@ -303,7 +303,7 @@ otazky:
   - o: "Začínáš montovat panely na šikmou střechu. Co musí být připravené jako první?"
     s: "Ochrana proti pádu"
     n: ["Spojené konektory", "Zapnutý střídač", "Rozvinuté kabely k panelům"]
-    v: "Přednost má zábradlí, lešení nebo síť. Když nestačí, použije se postroj s určeným kotvicím bodem a s vyškolenou osobou."
+    v: "Přednost má zábradlí, lešení nebo síť. Když nestačí, použije se postroj s určeným kotvicím bodem a jen po zaškolení."
     d: 1
 zaver:
 - tereza: "Děkuji. Do dneška jsem si myslela, že na slunci není co zkazit."

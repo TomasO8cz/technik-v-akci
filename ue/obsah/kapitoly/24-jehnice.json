@@ -243,7 +243,7 @@
     },
     {
      "nazev": "Přepojit svorkovnici do hvězdy",
-     "hlaska": "Tři můstky, jeden velký rozdíl.",
+     "hlaska": "Jinak dané můstky, velký rozdíl.",
      "tema": "Asynchronní motor"
     },
     {
@@ -356,7 +356,7 @@
     }
    ],
    "odmena": 4700,
-   "dokonceno": "Míchadlo míchá, jen když má. Ota dostal zámek na vypínač a klíč nosí na krku."
+   "dokonceno": "Míchadlo míchá, jen když má. Ota dostal zámek na vypínač a klíč nosí v zapnuté kapse."
   },
   {
    "id": "24-m4",
@@ -402,7 +402,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Ve hvězdě bere ze sítě <b>třetinu proudu</b>, takže světla nepoklesnou. Má ale i třetinový moment, proto se rozbíhá odlehčený."
+     "text": "Ve hvězdě bere ze sítě <b>třetinu proudu</b>, takže světla nepohasnou. Má ale i třetinový moment, proto se rozbíhá odlehčený."
     },
     {
      "kdo": "viktor",
@@ -414,7 +414,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Adresa: vozovna Komín. Uvnitř výkonové moduly <b>IGBT</b>, 1 200 voltů. A jsou nějak lehké."
+     "text": "Adresa: vozovna Komín. Uvnitř <b>výkonový modul IGBT</b>, 1 200 voltů. A je nějak lehký."
     },
     {
      "kdo": "marta",
@@ -686,7 +686,7 @@
   {
    "id": "24-b04",
    "tema": "Stykače a rozběh",
-   "text": "Podle čeho vybereš stykač pro motor s kotvou nakrátko?",
+   "text": "Podle čeho poznáš, že stykač výkonově stačí pro motor s kotvou nakrátko?",
    "moznosti": [
     "Podle proudu v kategorii AC-3",
     "Podle proudu v kategorii AC-1",
@@ -785,7 +785,7 @@
     "Cívky by se navzájem odmagnetovaly"
    ],
    "spravna": 0,
-   "vysvetleni": "Reverzační stykač prohazuje dvě fáze. Kdyby sepnuly oba, spojí se tyto fáze nakrátko. Blokuje se kontakty i mechanicky.",
+   "vysvetleni": "Reverzační stykač prohazuje dvě fáze. Kdyby sepnuly oba, spojily by se tyto fáze nakrátko. Blokuje se kontakty i mechanicky.",
    "obtiznost": 2,
    "cas": 60
   },

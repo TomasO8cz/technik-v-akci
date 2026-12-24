@@ -80,7 +80,7 @@ mise:
   - "Než vyměníš pojistku, zjisti, <b>proč shořela</b>."
   kroky:
   - ["Vypnout a najít přepálenou pojistku", "Dvě fáze ze tří. Proto to vrčení."]
-  - ["Přepojit svorkovnici do hvězdy", "Tři můstky, jeden velký rozdíl."]
+  - ["Přepojit svorkovnici do hvězdy", "Jinak dané můstky, velký rozdíl."]
   - ["Opravit smysl otáčení", "Dvě fáze prohozené, voda teče."]
   - ["Změřit otáčky", "1 440. Štítek lže o polovinu."]
   odmena: 4400
@@ -116,7 +116,7 @@ mise:
   - ["Přepojit STOP na rozpínací kontakt", "Utržený drát už stroj zastaví."]
   - ["Doplnit bezpečnostní relé", "Hřib má vlastní cestu."]
   odmena: 4700
-  dokonceno: "Míchadlo míchá, jen když má. Ota dostal zámek na vypínač a klíč nosí na krku."
+  dokonceno: "Míchadlo míchá, jen když má. Ota dostal zámek na vypínač a klíč nosí v zapnuté kapse."
 - nazev: Přejímka linky a balík navíc
   klient: Pivovar v Jehnicích
   misto: ["stáčírna pivovaru", "průmysl", "Havláskova", 49.27045, 16.59980]
@@ -129,10 +129,10 @@ mise:
   - ty: "Správně. Rozběhnout se smí až na <b>START</b>. A teď vypneme přívod, jako by vypadl proud."
   - ota: "Zapnuto. Linka stojí a čeká. Krása."
   - viktor: "Velký kompresor vedle startuje <b>hvězda–trojúhelník</b>. Proč ne rovnou?"
-  - ty: "Ve hvězdě bere ze sítě <b>třetinu proudu</b>, takže světla nepoklesnou. Má ale i třetinový moment, proto se rozbíhá odlehčený."
+  - ty: "Ve hvězdě bere ze sítě <b>třetinu proudu</b>, takže světla nepohasnou. Má ale i třetinový moment, proto se rozbíhá odlehčený."
   - viktor: "A pasterizační čerpadlo jsme měničem stáhli na 80 procent otáček. Příkon klesl na polovinu!"
   - zdena: "To mi budete muset vysvětlit u kávy. Teď ještě jedno: řidič SidiVoltu tu <b>nechal cizí balík</b>."
-  - viktor: "Adresa: vozovna Komín. Uvnitř výkonové moduly <b>IGBT</b>, 1 200 voltů. A jsou nějak lehké."
+  - viktor: "Adresa: vozovna Komín. Uvnitř <b>výkonový modul IGBT</b>, 1 200 voltů. A je nějak lehký."
   - marta: "Jestli tohle dali do trolejbusu, potřebuji vás ve vozovně dřív, než s ním někdo vyjede."
   poznamky:
   - "Přejímka stroje začíná <b>zkouškou zastavení</b>: STOP, nouzové zastavení, výpadek napájení."
@@ -218,7 +218,7 @@ otazky:
     n: ["Vypadla pojistka v každé fázi", "Tepelné relé čeká na vychladnutí", "Motor ztratil svůj magnetismus"]
     v: "Bez napětí se rozpojil i samodržný kontakt. Je to záměr: nečekaný rozběh by mohl někoho zranit."
     d: 2
-  - o: "Podle čeho vybereš stykač pro motor s kotvou nakrátko?"
+  - o: "Podle čeho poznáš, že stykač výkonově stačí pro motor s kotvou nakrátko?"
     s: "Podle proudu v kategorii AC-3"
     n: ["Podle proudu v kategorii AC-1", "Podle největšího proudu na krytu", "Podle napětí ovládací cívky a rozměrů"]
     v: "Kategorie AC-3 počítá se záběrovým proudem motoru. Údaj AC-1 platí pro topení a bývá u stejného stykače vyšší."
@@ -252,7 +252,7 @@ otazky:
   - o: "Proč se stykače pro chod vpřed a vzad navzájem blokují?"
     s: "Současné sepnutí by zkratovalo dvě fáze"
     n: ["Motor by se točil oběma směry napůl", "Motor by běžel dvojnásobnou rychlostí", "Cívky by se navzájem odmagnetovaly"]
-    v: "Reverzační stykač prohazuje dvě fáze. Kdyby sepnuly oba, spojí se tyto fáze nakrátko. Blokuje se kontakty i mechanicky."
+    v: "Reverzační stykač prohazuje dvě fáze. Kdyby sepnuly oba, spojily by se tyto fáze nakrátko. Blokuje se kontakty i mechanicky."
     d: 2
   "Měniče a PLC":
   - o: "Čím řídí frekvenční měnič otáčky asynchronního motoru?"

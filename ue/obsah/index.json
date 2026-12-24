@@ -334,7 +334,7 @@
    "nazev": "Panely u letiště",
    "tema": "Fotovoltaika",
    "blok": "Stroje a energetika",
-   "popis": "Solární park u letiště přichází o výkon, konektory se taví a střídač nevydržel mrazivé ráno. Články, řetězce, střídač, výroba a proud, který se ve dne nedá vypnout.",
+   "popis": "Solární park u letiště přichází o výkon, konektory se taví a střídač nevydržel mrazivé ráno. Články, řetězce, střídač, výroba a napětí, které se ve dne nedá vypnout.",
    "soubor": "kapitoly/26-turany.json",
    "stav": "hotova",
    "pocet_misi": 4,

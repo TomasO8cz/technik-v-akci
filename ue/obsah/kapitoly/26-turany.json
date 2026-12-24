@@ -4,7 +4,7 @@
  "mestska_cast": "Brno-Tuřany",
  "nazev": "Panely u letiště",
  "tema": "Fotovoltaika",
- "popis": "Solární park u letiště přichází o výkon, konektory se taví a střídač nevydržel mrazivé ráno. Články, řetězce, střídač, výroba a proud, který se ve dne nedá vypnout.",
+ "popis": "Solární park u letiště přichází o výkon, konektory se taví a střídač nevydržel mrazivé ráno. Články, řetězce, střídač, výroba a napětí, které se ve dne nedá vypnout.",
  "obtiznost": 3,
  "rvp": [
   "26-41-L/01 Mechanik elektrotechnik, okruh Elektrické zdroje: fotovoltaické články a zdroje energie",
@@ -94,7 +94,7 @@
     },
     {
      "kdo": "tereza",
-     "text": "Termokamera: <b>140 stupňů</b> na jednom konektoru. Minulý týden jsme půlku řady prodlužovali. Dodavatel SidiVolt."
+     "text": "Termokamera: <b>140 stupňů</b> na jednom konektoru. Minulý týden jsme na půlce řady prodlužovali kabely. Dodavatel SidiVolt."
     },
     {
      "kdo": "viktor",
@@ -131,8 +131,8 @@
    ],
    "poznamky": [
     "Panel má napětí, <b>kdykoli na něj svítí</b>. Vypnutý střídač ho nevypne.",
-    "Pořadí: <b>střídač, stejnosměrný odpojovač, ověřit nulový proud, konektor</b>.",
-    "<b>Stejnosměrný oblouk</b> neprochází nulou, a proto sám snadno nezhasne.",
+    "Pořadí: střídač, DC odpojovač, ověřit nulový proud, konektor. DC odpojovač u panelů smí vypnout i proud, odpojovač v rozvodně vysokého napětí ne.",
+    "Stejnosměrný proud neprochází nulou, a proto <b>oblouk</b> sám snadno nezhasne.",
     "Spojují se jen konektory <b>stejného typu a výrobce</b>, správně nalisované.",
     "Teplo ve spoji: <b>P = R · I²</b>. Špatný kontakt najdeš termokamerou.",
     "Na střeše navíc: nejdřív <b>ochrana proti pádu</b>, pak teprve nářadí."
@@ -244,17 +244,17 @@
     },
     {
      "nazev": "Zkrátit řetězec na 18 panelů",
-     "hlaska": "V mrazu 972 V. S rezervou.",
+     "hlaska": "Při −10 °C 972 V, při −20 °C asi 995 V.",
      "tema": "Panely a řetězce"
     },
     {
      "nazev": "Osadit nový střídač",
-     "hlaska": "Dva panely míří na jiný řetězec.",
+     "hlaska": "Dva panely zůstanou jako náhradní.",
      "tema": "Panely a řetězce"
     }
    ],
    "odmena": 5000,
-   "dokonceno": "Střídač přežije i nejstudenější ráno. Dva panely navíc našly nový domov."
+   "dokonceno": "Střídač přežije i nejstudenější ráno. Dva panely navíc leží ve skladu jako náhradní."
   },
   {
    "id": "26-m3",
@@ -306,7 +306,7 @@
     },
     {
      "kdo": "lojza",
-     "text": "Tam moje holky nemohly. Technik z SidiVoltu jim tam dal <b>plot</b>."
+     "text": "Tam moje holky nemohly. Technik ze SidiVoltu jim tam postavil plot."
     },
     {
      "kdo": "viktor",
@@ -361,7 +361,7 @@
     "lat": 49.16691,
     "lon": 16.67662
    },
-   "problem": "Park čeká revize a cvičení s hasiči. A Terezino auto se odmítá nabíjet.",
+   "problem": "Park čeká revize a cvičení s hasiči. A Tereze při nabíjení auta pálí zástrčka.",
    "temata": [
     "Panely a řetězce",
     "Střídač a výroba",
@@ -394,7 +394,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Měřicím přístrojem, který to umí. Zkratový proud panelu je jen o málo větší než pracovní. Proto na zkrat na straně panelů <b>obyčejná pojistka nestačí</b> zareagovat."
+     "text": "Měřicím přístrojem, který to umí. Zkratový proud panelu je jen o málo větší než pracovní. Proto pojistka zkrat na straně panelů vůbec nemusí poznat."
     },
     {
      "kdo": "tereza",
@@ -437,7 +437,7 @@
     },
     {
      "nazev": "Porovnat proudy řetězců",
-     "hlaska": "Žádný stín, žádný rozdíl.",
+     "hlaska": "Jen řada u stožáru má méně.",
      "tema": "Panely a řetězce"
     },
     {
@@ -631,8 +631,8 @@
    "text": "Co je hlavní úkol střídače ve fotovoltaické elektrárně?",
    "moznosti": [
     "Udělat ze stejnosměrného proudu střídavý",
-    "Zvýšit množství slunečního světla",
-    "Natáčet panely za sluncem",
+    "Uložit přebytečnou energii na noc",
+    "Natáčet panely po celý den za sluncem",
     "Měřit spotřebu pro obchodníka"
    ],
    "spravna": 0,
@@ -648,7 +648,7 @@
     "Hledá napětí, při kterém dají panely největší výkon",
     "Drží napětí panelů co nejvyšší za všech okolností",
     "Vypíná panely, když je slunce příliš silné",
-    "Počítá peníze za prodanou elektřinu"
+    "Přepíná přebytky z panelů do baterie"
    ],
    "spravna": 0,
    "vysvetleni": "Výkon je součin napětí a proudu. Naprázdno neteče proud a nakrátko není napětí, nejvíc výkonu je někde mezi tím.",
@@ -880,7 +880,7 @@
     "Panely mají při zkratu záporné napětí"
    ],
    "spravna": 0,
-   "vysvetleni": "Proud panelu omezuje slunce. Při zkratu dá třeba 11 A místo 10 A, takže se závada musí hledat měřením izolace a oblouku.",
+   "vysvetleni": "Proud panelu omezuje slunce. Při zkratu dá třeba 11 A místo 10 A, takže se závada musí hledat hlídáním izolace a detekcí oblouku.",
    "obtiznost": 3,
    "cas": 60
   },
@@ -925,7 +925,7 @@
     "Rozvinuté kabely k panelům"
    ],
    "spravna": 0,
-   "vysvetleni": "Přednost má zábradlí, lešení nebo síť. Když nestačí, použije se postroj s určeným kotvicím bodem a s vyškolenou osobou.",
+   "vysvetleni": "Přednost má zábradlí, lešení nebo síť. Když nestačí, použije se postroj s určeným kotvicím bodem a jen po zaškolení.",
    "obtiznost": 1,
    "cas": 60
   }

@@ -106,7 +106,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Převod je <b>22 000 : 400 = 55</b>. Na 55 závitů strany vysokého napětí připadá jeden závit strany nízkého."
+     "text": "Převod je <b>22 000 : 400 = 55</b>. Kolikrát je na druhé straně menší napětí, tolikrát větší proud tam může téct."
     },
     {
      "kdo": "viktor",
@@ -130,15 +130,15 @@
     },
     {
      "kdo": "radka",
-     "text": "Ruce pryč! Přepíná se <b>jen bez napětí</b>. Pod proudem by v přepínači vznikl oblouk a olej by mohl vybuchnout."
+     "text": "Ruce pryč! Přepíná se <b>jen bez napětí</b>. Pod napětím by v přepínači vznikl <b>oblouk</b> a olej by mohl vybuchnout."
     },
     {
      "kdo": "ty",
-     "text": "A už víme i to hučení. Vyšší napětí znamená větší magnetický tok a jádro se rozkmitá víc."
+     "text": "A už víme i to hučení. Stejných 22 kilovoltů je teď na méně závitech, proto je v jádře větší <b>magnetický tok</b> a víc se chvěje."
     }
    ],
    "poznamky": [
-    "Převod: <b>p = U₁ : U₂ = N₁ : N₂</b>. Proudy jsou v opačném poměru.",
+    "Převod: <b>p = U₁ : U₂</b>, proudy jsou v opačném poměru. U jednofázového transformátoru je to i poměr závitů N₁ : N₂.",
     "Transformátor výkon nepřidá. Pracuje jen se <b>střídavým</b> proudem.",
     "Jádro je z tenkých <b>izolovaných plechů</b>, aby v něm netekly velké vířivé proudy.",
     "Výkon na štítku je <b>zdánlivý</b>, v kVA. Proud: I = S : (√3 · U).",
@@ -220,11 +220,11 @@
     },
     {
      "kdo": "radka",
-     "text": "To nikdy! To relé hlásí <b>plyn v oleji</b>. Buď se uvnitř něco přehřívá, nebo se tam dostal vzduch. A oni nám nedávno dolévali levný regenerovaný olej."
+     "text": "To nikdy! To relé hlásí <b>plyn v oleji</b>. Buď se uvnitř něco přehřívá, nebo se tam dostal vzduch. A oni nám nedávno dolévali olej. Prý nový, ale podezřele levný."
     },
     {
      "kdo": "ty",
-     "text": "Dokud nevíme, co je to za plyn a jaký je to olej, transformátor nesmí jet dál. Vzorky do laboratoře a <b>odstavit</b>."
+     "text": "Dokud nevíme, co je to za plyn a jaký je to olej, transformátor nesmí jet dál. Nejdřív <b>odstavit</b>, teprve potom odebrat vzorky."
     },
     {
      "kdo": "radka",
@@ -256,8 +256,8 @@
      "tema": "Provoz a chlazení"
     },
     {
-     "nazev": "Odebrat vzorek oleje a plynu",
-     "hlaska": "Laboratoř ví víc než zvonek.",
+     "nazev": "Naplánovat odstavení a odběr vzorků",
+     "hlaska": "K relé se smí až bez napětí.",
      "tema": "Provoz a chlazení"
     }
    ],
@@ -318,7 +318,7 @@
     },
     {
      "kdo": "jitka",
-     "text": "Ne. Zkoušečkou na vysoké napětí <b>ověřím, že tu napětí není</b>. Pak uzemním a zkratuji obě strany. Zem se připojuje první."
+     "text": "Ne. Na obou stranách <b>ověřím</b>, že tam napětí není, na 22 kilovoltech zkoušečkou na vysoké napětí. Pak obě strany <b>uzemním a zkratuji</b>. Zem se připojuje první."
     },
     {
      "kdo": "ty",
@@ -326,7 +326,7 @@
     },
     {
      "kdo": "jitka",
-     "text": "Zakrýt sousední kobku, která zůstala pod napětím, a předat pracoviště. Teď teprve smí Radka na přepínač."
+     "text": "Zakrýt sousední kobku, která zůstala pod napětím, a předat pracoviště. Teď teprve smí Radka na přepínač a laborant pro vzorky."
     }
    ],
    "poznamky": [
@@ -446,12 +446,12 @@
      "tema": "Provoz a chlazení"
     },
     {
-     "nazev": "Zapnout ve správném pořadí",
-     "hlaska": "Odpojovač, vypínač, pak 400 V.",
+     "nazev": "Zapnout stranu 22 kV",
+     "hlaska": "Odpojovač, pak vypínač.",
      "tema": "Rozvod elektřiny"
     },
     {
-     "nazev": "Změřit napětí naprázdno",
+     "nazev": "Změřit naprázdno a připojit 400 V",
      "hlaska": "237 V. Žárovky mohou zůstat.",
      "tema": "Transformátor"
     },
@@ -519,7 +519,7 @@
     "550"
    ],
    "spravna": 0,
-   "vysvetleni": "p = 22 000 V / 400 V = 55. Na 55 závitů strany 22 kV připadá jeden závit strany 400 V.",
+   "vysvetleni": "p = 22 000 V / 400 V = 55. Na straně 400 V je napětí 55krát menší.",
    "obtiznost": 1,
    "cas": 90,
    "vypocet": "22000 / 400"
@@ -928,7 +928,7 @@
     "Napětí odtud by se změnilo zpět na 22 kV",
     "Strana 400 V by jinak ohřívala olej",
     "Elektroměr by jinak počítal pozpátku",
-    "Strana 400 V má větší napětí než 22 kV"
+    "Ve vinutí 400 V by zůstal uložený náboj"
    ],
    "spravna": 0,
    "vysvetleni": "Transformátor pracuje oběma směry. Stačil by zapnutý záložní zdroj v areálu a na straně 22 kV by se objevilo vysoké napětí.",

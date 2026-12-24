@@ -67,7 +67,7 @@ mise:
   - viktor: "Vozidlo je odpojené. Odpor vinutí měřím jen 0,2 ohmu! To je skoro zkrat. Po připojení na 600 voltů…"
   - ty: "Poteče na okamžik <b>3 000 ampérů</b>. Stojící motor nemá žádné protinapětí. Proto se rozjezd omezuje."
   - benes: "To znám! Rozjezdové odpory. Když jsem moc dupnul, topily víc než topení."
-  - ty: "Jak se motor roztočí, sám <b>indukuje napětí</b> proti síti. Při 570 voltech na něj zbývá jen 30 a proud klesne na 150 ampérů."
+  - ty: "Jak se motor roztočí, sám <b>indukuje napětí</b> proti síti. Při 570 voltech zbývá na odpor vinutí jen 30 a proud klesne na 150 ampérů."
   - mila: "Pozdější vozy měly místo odporů <b>tyristory</b>. Napětí se sekalo na pulzy a teplo zůstalo doma."
   - benes: "A ty dnešní nemají komutátor vůbec. Asynchronní motor a hotovo. Ale nevoní."
   poznamky:
@@ -109,7 +109,7 @@ mise:
   - "Když energii nikdo neodebere, změní se v teplo v <b>brzdovém odporníku</b>."
   - "Spadlý trolejový drát: zůstaň daleko, nikoho k němu nepouštěj a volej <b>112</b>."
   kroky:
-  - ["Stáhnout a zajistit sběrače", "Dvě lana, dva háky, žádné napětí."]
+  - ["Stáhnout a zajistit sběrače", "Dvě lana, dva háky. Pak počkat a změřit."]
   - ["Najít poruchu izolace", "Prodřený kabel k odporníku."]
   - ["Opravit a změřit izolační odpor", "Hlídač svítí zeleně a právem."]
   - ["Vyzkoušet rekuperaci", "Vedlejší vůz se rozjel na naši brzdu."]
@@ -129,7 +129,7 @@ mise:
   - mila: "Proud 200 ampérů při 600 voltech, to je <b>120 kilowattů</b>. A na konci trati jen 570 voltů. Úbytek na vedení, v normě."
   - benes: "Školáci už čekají u vrat. Pojedeme oba, já s dědečkem napřed."
   - ty: "Pane Beneši, neviděl jste tu to auto, které přivezlo moduly?"
-  - benes: "Dodávka se žlutým bleskem? Včera večer. Ptal se na cestu <b>k letišti</b>. Vezl balíky konektorů pro nějakou elektrárnu na slunce."
+  - benes: "Dodávka se žlutým bleskem? Včera večer. Řidič se ptal na cestu <b>k letišti</b>. Vezl balíky konektorů pro nějakou elektrárnu na slunce."
   - marta: "Tuřany. Solární park u letiště. A předpověď hlásí na zítřek <b>jasno</b>, takže tam bude plný výkon."
   poznamky:
   - "Příkon stejnosměrného pohonu: <b>P = U · I</b>. 600 V · 200 A = 120 kW."
@@ -140,7 +140,7 @@ mise:
   - ["Zkontrolovat chlazení měniče", "Pasta, dotažení, ventilátor.", "Výkonová elektronika"]
   - ["Změřit proud při rozjezdu", "200 A, přesně podle nastavení.", "Výkonová elektronika"]
   - ["Zkontrolovat kartáče historického vozu", "Dosedají celou plochou.", "Stejnosměrný motor"]
-  - ["Omezit rozjezdový proud", "Dědeček se rozjíždí bez cuknutí.", "Stejnosměrný motor"]
+  - ["Omezit rozjezdový proud", "Dědeček cuká už jen maličko.", "Stejnosměrný motor"]
   - ["Vyzkoušet brzdění i s plnou baterií", "Odporník hřeje, brzda drží.", "Trolej a rekuperace"]
   odmena: 7200
   dokonceno: "Oba trolejbusy vyjely na čas. Školáci mávali a pan Beneš zvonil, i když nemusel."
@@ -158,7 +158,7 @@ otazky:
     d: 2
   - o: "Proč je pro pulzní měnič trolejbusu IGBT vhodnější než běžný tyristor?"
     s: "Dá se kdykoli vypnout hradlem"
-    n: ["Nemá vůbec žádné ztráty", "Vydrží libovolně vysoké napětí", "Nepotřebuje žádné řízení"]
+    n: ["Má v sepnutém stavu nulový úbytek", "Snese vyšší napětí než tyristor", "Po zapnutí vede i bez napětí na hradle"]
     v: "Tyristor ve stejnosměrném obvodu potřebuje k vypnutí pomocné obvody. IGBT se vypíná hradlem a zvládne vyšší kmitočet."
     d: 2
   - o: "Kolik spínačů má základní třífázový střídač?"
@@ -244,7 +244,7 @@ otazky:
     d: 1
   - o: "Rozjezdové odpory nahradil pulzní měnič. Co se tím hlavně zlepšilo?"
     s: "Při rozjezdu se neprotápí tolik energie"
-    n: ["Motor dosáhne vyšších otáček", "V troleji může být střídavý proud", "Motor má při rozjezdu nulový moment"]
+    n: ["Motor dosáhne vyšších otáček", "V troleji může být střídavý proud", "Motor má hned při rozjezdu plné protinapětí"]
     v: "Odpor sráží napětí a mění ho v teplo. Měnič napětí spíná v pulzech, takže ztráty jsou mnohem menší a rozjezd plynulejší."
     d: 2
   - o: "Proč mají dnešní trolejbusy většinou asynchronní motory?"
