@@ -748,7 +748,7 @@
    "moznosti": [
     "Nekonečná, proud neteče",
     "Nulová, je to zkrat",
-    "Přesně 50 Ω",
+    "Rovná odporu přívodů",
     "Stejná jako při 50 Hz"
    ],
    "spravna": 0,
@@ -777,7 +777,7 @@
    "text": "Jaká podmínka platí při rezonanci sériového obvodu?",
    "moznosti": [
     "Reaktance cívky se rovná reaktanci kondenzátoru",
-    "Reaktance cívky je dvojnásobná",
+    "Reaktance cívky je dvakrát větší než kondenzátoru",
     "Odpor obvodu je nekonečný",
     "Kapacita se rovná indukčnosti"
    ],
@@ -820,12 +820,12 @@
   {
    "id": "11-c04",
    "tema": "Rezonance",
-   "text": "Proč může být na kondenzátoru v rezonančním obvodu vyšší napětí než na zdroji?",
+   "text": "Proč může být na kondenzátoru v sériovém rezonančním obvodu vyšší napětí než na zdroji?",
    "moznosti": [
-    "Energie se přelévá mezi cívkou a kondenzátorem",
-    "Kondenzátor vyrábí proud z tepla",
+    "V rezonanci teče velký proud a U = X_C · I",
+    "Kondenzátor sečte napětí zdroje a cívky",
     "Zdroj v rezonanci zdvojnásobí napětí",
-    "Cívka se změní na baterii"
+    "Kondenzátor má v rezonanci větší odpor než cívka"
    ],
    "spravna": 0,
    "vysvetleni": "Napětí na cívce a kondenzátoru jsou opačná, takže se navenek vyruší, ale na každé součástce může být mnohonásobně vyšší. Proto pozor na dotyk.",
@@ -882,10 +882,10 @@
    "tema": "Rezonance",
    "text": "Kde rezonance škodí?",
    "moznosti": [
-    "Při kompenzaci účiníku, když se naladí na harmonickou",
-    "V olověném akumulátoru",
-    "V obyčejné žárovce",
-    "V přímotopu"
+    "Při kompenzaci účiníku, když se obvod naladí na harmonickou",
+    "Při ladění rádia na stanici",
+    "V oscilátoru s obvodem LC",
+    "Ve výhybce reproduktorů"
    ],
    "spravna": 0,
    "vysvetleni": "Kondenzátory kompenzace mohou s indukčností sítě vytvořit rezonanci s harmonickými a proudy je přetíží. Proto se do série zapojuje tlumivka.",
@@ -916,7 +916,7 @@
     "Převáží reaktance cívky a proud klesne",
     "Převáží kondenzátor a proud vzroste",
     "Impedance klesne k nule",
-    "Obvod přejde na stejnosměrný proud"
+    "Reaktance se vyruší a proud se nezmění"
    ],
    "spravna": 0,
    "vysvetleni": "Nad rezonancí roste X_L a klesá X_C, takže se obvod chová jako cívka. Pod rezonancí je to naopak.",

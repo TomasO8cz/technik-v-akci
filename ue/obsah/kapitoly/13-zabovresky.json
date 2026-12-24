@@ -482,7 +482,7 @@
    "tema": "Multimetr v praxi",
    "text": "Proč musí mít voltmetr velký vnitřní odpor?",
    "moznosti": [
-    "Aby neodebíral proud a neovlivnil měřený obvod",
+    "Aby téměř neodebíral proud a neovlivnil měřený obvod",
     "Aby se při měření nezahřál displej",
     "Aby šel zapojit do série se spotřebičem",
     "Aby zvýšil měřené napětí na čitelnou hodnotu"
@@ -500,7 +500,7 @@
     "Vznikne zkrat a přetaví se pojistka přístroje",
     "Přístroj ukáže správné napětí v ampérech",
     "Přístroj ukáže nulu a nic se nestane",
-    "Vypne se jen podsvícení displeje"
+    "Přístroj ukáže jen poloviční napětí"
    ],
    "spravna": 0,
    "vysvetleni": "Ampérmetr má skoro nulový odpor. Kvalitní přístroj zachrání pojistka, levný bez ní může explodovat.",
@@ -601,7 +601,7 @@
   {
    "id": "13-a10",
    "tema": "Multimetr v praxi",
-   "text": "Multimetr na střídavém rozsahu ukazuje 230 V. Kterou hodnotu to je?",
+   "text": "Multimetr na střídavém rozsahu ukazuje 230 V. Která hodnota to je?",
    "moznosti": [
     "Efektivní",
     "Maximální",
@@ -637,7 +637,7 @@
     "Relativní chyba je tam nejmenší",
     "Ručička se tam pohybuje nejrychleji",
     "Přístroj tam má nejmenší odpor",
-    "Stupnice tam má větší písmena"
+    "Stupnice je tam hustší"
    ],
    "spravna": 0,
    "vysvetleni": "Absolutní chyba je pro celý rozsah stejná. Čím větší měřená hodnota, tím menší část z ní chyba tvoří.",
@@ -730,10 +730,10 @@
     "Porovnání s přesnějším přístrojem a zápis odchylky",
     "Výměna baterie a vyčištění displeje",
     "Vynulování paměti přístroje",
-    "Nastavení jazyka a data"
+    "Seřízení přístroje, aby ukazoval přesně"
    ],
    "spravna": 0,
-   "vysvetleni": "Kalibrační list říká, jak se přístroj odchyluje. Bez něj výsledek před úřadem nebo zákazníkem neobstojí.",
+   "vysvetleni": "Kalibrační list říká, jak se přístroj odchyluje. Samotné seřízení je justování. Bez něj výsledek před úřadem nebo zákazníkem neobstojí.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -897,7 +897,7 @@
    "moznosti": [
     "Použitý přístroj, datum, místo, hodnoty a kdo měřil",
     "Jen výsledná hodnota a cena práce",
-    "Značka automobilu a počet kilometrů",
+    "Jen naměřené hodnoty a typ přístroje",
     "Jen podpis zákazníka a razítko"
    ],
    "spravna": 0,
@@ -912,8 +912,8 @@
    "moznosti": [
     "Neporušenou izolaci a kryté hroty",
     "Že mají stejnou délku",
-    "Že jsou obě černé",
-    "Že jsou namotané na přístroji"
+    "Že spojené hroty ukazují nekonečný odpor",
+    "Že je na přístroji nastavený nejmenší rozsah"
    ],
    "spravna": 0,
    "vysvetleni": "Prasklá izolace nebo dlouhý holý hrot znamenají úraz či zkrat v rozvaděči. Poškozené šňůry se vyřazují, nelepí se páskou.",

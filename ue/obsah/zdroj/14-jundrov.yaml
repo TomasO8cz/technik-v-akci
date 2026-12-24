@@ -157,7 +157,7 @@ otazky:
     d: 2
   - o: "Proč LED potřebuje předřadný rezistor?"
     s: "Malé zvýšení napětí by prudce zvýšilo její proud"
-    n: ["Bez rezistoru by svítila jinou barvou", "Rezistor v ní vyrábí světlo", "Rezistor mění střídavý proud na stejnosměrný"]
+    n: ["Bez rezistoru by svítila jinou barvou", "Rezistor zvyšuje napětí, aby se rozsvítila", "Rezistor mění střídavý proud na stejnosměrný"]
     v: "V propustném směru proud s napětím roste velmi strmě. Rezistor ho udrží v bezpečných mezích."
   - o: "Co dělá Zenerova dioda?"
     s: "V závěrném směru udržuje skoro stálé napětí"
@@ -235,7 +235,7 @@ otazky:
     v: "Kondenzátor se dobíjí jen padesátkrát za sekundu, takže mezi vrcholy stihne víc poklesnout. Hodí se jen pro malé odběry."
   - o: "Proč nesmíš kapacitu za usměrňovačem zvětšit bez rozmyslu?"
     s: "Nabíjecí proud při zapnutí může zničit diody"
-    n: ["Výstupní napětí by kleslo na polovinu", "Kondenzátor by začal vyrábět střídavý proud", "Zvlnění by se zvětšilo"]
+    n: ["Výstupní napětí by kleslo na polovinu", "Diody by přestaly usměrňovat", "Zvlnění by se zvětšilo"]
     v: "Vybitý kondenzátor je pro diody v první chvíli skoro zkrat. Velké zdroje proto mají omezovač nárazového proudu."
     d: 3
   - o: "V můstku je jedna dioda přerušená. Jak se zdroj chová?"
@@ -245,7 +245,7 @@ otazky:
     d: 3
   "Zdroje a bezpečnost":
   - o: "Co znamená galvanické oddělení nabíječky?"
-    s: "Mezi sítí a výstupem nevede žádný vodič"
+    s: "Mezi sítí a výstupem není žádné vodivé spojení"
     n: ["Nabíječka má odnímatelný kabel", "Nabíječka je v plastovém krytu", "Na výstupu je stejnosměrné napětí"]
     v: "Energie přechází magnetickým polem transformátoru a informace světlem optočlenu. Bez oddělení by na telefonu mohlo být síťové napětí."
   - o: "Která součástka přenáší ve zdroji zpětnou vazbu bez vodivého spojení?"
@@ -271,12 +271,12 @@ otazky:
     v: "Síťové napětí se usměrní a rozseká na desítky až stovky kilohertzů. Při vyšším kmitočtu stačí menší jádro."
     d: 2
   - o: "Podle čeho poznáš podezřelou nabíječku?"
-    s: "Chybí výrobce, údaje i návod a je nápadně levná a lehká"
+    s: "Bez výrobce a návodu, nápadně levná a lehká"
     n: ["Má černý kryt a krátký kabel", "Má na štítku uvedené vstupní i výstupní napětí", "Má dva výstupy USB místo jednoho"]
     v: "Poctivý prodejce uvádí výrobce nebo dovozce a technické údaje. Lehká nabíječka nemá pořádný transformátor ani filtr."
   - o: "Stačí značka CE na obalu jako důkaz bezpečnosti?"
     s: "Ne, je to jen prohlášení výrobce a dá se zfalšovat"
-    n: ["Ano, uděluje ji stát po zkouškách každého kusu", "Ano, pokud je vytištěná barevně", "Ne, CE se týká jen potravin"]
+    n: ["Ano, uděluje ji stát po zkouškách každého kusu", "Ano, pokud je vytištěná barevně", "Ano, pokud je u ní číslo zkušebny"]
     v: "Značkou CE výrobce prohlašuje, že výrobek splňuje předpisy EU. Kdo podvádí, natiskne ji také. Důležitý je i výrobce, dovozce a dokumentace."
     d: 2
   - o: "Kam nahlásíš výrobek, který dal člověku ránu?"

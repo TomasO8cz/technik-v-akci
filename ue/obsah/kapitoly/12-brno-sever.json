@@ -483,7 +483,7 @@
    "text": "Co se stane po přerušení středního vodiče v domě s nerovnoměrnou zátěží?",
    "moznosti": [
     "Napětí na spotřebičích se rozdělí nerovnoměrně, někde až k 400 V",
-    "Všechny spotřebiče zhasnou a nic se nestane",
+    "Jističe hned vypnou všechny obvody v domě",
     "Napětí na všech spotřebičích klesne na nulu",
     "Napětí se zvýší na 690 V"
    ],
@@ -531,7 +531,7 @@
     "Aby se zatížení fází vyrovnalo",
     "Aby měl každý byt jiné napětí",
     "Aby se ušetřil elektroměr",
-    "Aby v bytech nebyla zásuvka"
+    "Aby měl každý byt k dispozici 400 V"
    ],
    "spravna": 0,
    "vysvetleni": "Nerovnoměrné zatížení znamená velký proud středním vodičem a rozdílná napětí na konci vedení.",
@@ -546,7 +546,7 @@
     "Tři fázové a ochranný",
     "Jen dva fázové",
     "Šest fázových",
-    "Tři fázové, dva střední a ochranný"
+    "Tři fázové a dva ochranné"
    ],
    "spravna": 0,
    "vysvetleni": "Souměrný motor střední vodič nepotřebuje, proudy se v součtu vyruší. Ochranný vodič je vždy.",
@@ -559,7 +559,7 @@
    "text": "K čemu slouží pořadí fází L1, L2, L3?",
    "moznosti": [
     "Určuje směr točení motorů",
-    "Určuje barvu světla v místnosti",
+    "Určuje, která fáze je nejvíc zatížená",
     "Udává, která fáze má víc voltů",
     "Rozhoduje o velikosti napětí v síti"
    ],
@@ -575,7 +575,7 @@
    "moznosti": [
     "U sporáku, tepelného čerpadla a motorů",
     "Jen v elektrárnách a rozvodnách",
-    "Jen v dálkovém ovládání televize",
+    "Jen u zásuvek a svítidel v bytě",
     "Jen u baterií a akumulátorů"
    ],
    "spravna": 0,
@@ -589,7 +589,7 @@
    "text": "Naměříš v síti sdružené napětí 390 V, ale fázové kolísá od 180 V do 260 V. Co hledáš?",
    "moznosti": [
     "Poruchu středního vodiče",
-    "Vybitou baterii ve voltmetru",
+    "Nízký účiník spotřebičů",
     "Přetížený kondenzátor v lampě",
     "Vysoký odpor zemniče"
    ],
@@ -648,7 +648,7 @@
    "tema": "Hvězda a trojúhelník",
    "text": "Proč se silné motory rozbíhají přepínačem hvězda-trojúhelník?",
    "moznosti": [
-    "Záběrový proud je ve hvězdě třetinový",
+    "Záběrový proud je ve hvězdě třikrát menší než v trojúhelníku",
     "Motor má ve hvězdě dvojnásobné otáčky",
     "Hvězda chladí vinutí vzduchem",
     "Trojúhelník nejde připojit k síti přímo"
@@ -727,7 +727,7 @@
    "moznosti": [
     "Bude se točit opačně",
     "Bude se točit dvakrát rychleji",
-    "Zastaví se napořád",
+    "Bude se točit pomaleji",
     "Spotřebuje polovinu proudu"
    ],
    "spravna": 0,
@@ -742,7 +742,7 @@
    "moznosti": [
     "Nezapojuje se, stačí tři fáze a ochranný",
     "Vždy, jinak motor nepoběží",
-    "Jen v létě při vyšším napětí",
+    "Jen při zapojení do trojúhelníku",
     "Jen u motorů pod 1 kW"
    ],
    "spravna": 0,
@@ -897,8 +897,8 @@
    "moznosti": [
     "Aby na nich nezůstalo nebezpečné napětí",
     "Aby se zlepšil účiník i ve vypnutém stavu",
-    "Aby se kondenzátor ohřál a vyschl",
-    "Aby se zdvojnásobila jeho kapacita"
+    "Aby se do sítě vrátila uložená energie",
+    "Aby se zvýšila jejich kapacita"
    ],
    "spravna": 0,
    "vysvetleni": "Kondenzátory drží náboj po dlouhou dobu. Vybíjecí rezistory sníží napětí během desítek sekund a pracovník ho potom ještě ověří.",

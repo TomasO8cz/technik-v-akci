@@ -147,7 +147,7 @@ otazky:
     v: "Tři stejně velká napětí s posunem 120° dávají v každém okamžiku součet nula. Proto při souměrné zátěži středním vodičem nic neteče."
   - o: "Co se stane po přerušení středního vodiče v domě s nerovnoměrnou zátěží?"
     s: "Napětí na spotřebičích se rozdělí nerovnoměrně, někde až k 400 V"
-    n: ["Všechny spotřebiče zhasnou a nic se nestane", "Napětí na všech spotřebičích klesne na nulu", "Napětí se zvýší na 690 V"]
+    n: ["Jističe hned vypnou všechny obvody v domě", "Napětí na všech spotřebičích klesne na nulu", "Napětí se zvýší na 690 V"]
     v: "Spotřebiče zůstanou zapojené mezi fázemi. Kdo má malý odběr, dostane skoro celé sdružené napětí."
     d: 2
   - o: "Kde se fázové napětí měří?"
@@ -162,25 +162,25 @@ otazky:
     d: 2
   - o: "Proč se byty v domě rozdělují na tři fáze?"
     s: "Aby se zatížení fází vyrovnalo"
-    n: ["Aby měl každý byt jiné napětí", "Aby se ušetřil elektroměr", "Aby v bytech nebyla zásuvka"]
+    n: ["Aby měl každý byt jiné napětí", "Aby se ušetřil elektroměr", "Aby měl každý byt k dispozici 400 V"]
     v: "Nerovnoměrné zatížení znamená velký proud středním vodičem a rozdílná napětí na konci vedení."
   - o: "Kolik vodičů potřebuje třífázový spotřebič bez středního vodiče?"
     s: "Tři fázové a ochranný"
-    n: ["Jen dva fázové", "Šest fázových", "Tři fázové, dva střední a ochranný"]
+    n: ["Jen dva fázové", "Šest fázových", "Tři fázové a dva ochranné"]
     v: "Souměrný motor střední vodič nepotřebuje, proudy se v součtu vyruší. Ochranný vodič je vždy."
     d: 2
   - o: "K čemu slouží pořadí fází L1, L2, L3?"
     s: "Určuje směr točení motorů"
-    n: ["Určuje barvu světla v místnosti", "Udává, která fáze má víc voltů", "Rozhoduje o velikosti napětí v síti"]
+    n: ["Určuje, která fáze je nejvíc zatížená", "Udává, která fáze má víc voltů", "Rozhoduje o velikosti napětí v síti"]
     v: "Prohozením dvou fází se změní směr točivého pole a motor se roztočí obráceně. U čerpadel nebo výtahů to může být nebezpečné."
     d: 2
   - o: "Kde se s třífázovou soustavou běžně setkáš?"
     s: "U sporáku, tepelného čerpadla a motorů"
-    n: ["Jen v elektrárnách a rozvodnách", "Jen v dálkovém ovládání televize", "Jen u baterií a akumulátorů"]
+    n: ["Jen v elektrárnách a rozvodnách", "Jen u zásuvek a svítidel v bytě", "Jen u baterií a akumulátorů"]
     v: "Třífázově se rozvádí elektřina od elektrárny až do domu a použije se všude, kde je potřeba velký výkon nebo točivé pole."
   - o: "Naměříš v síti sdružené napětí 390 V, ale fázové kolísá od 180 V do 260 V. Co hledáš?"
     s: "Poruchu středního vodiče"
-    n: ["Vybitou baterii ve voltmetru", "Přetížený kondenzátor v lampě", "Vysoký odpor zemniče"]
+    n: ["Nízký účiník spotřebičů", "Přetížený kondenzátor v lampě", "Vysoký odpor zemniče"]
     v: "Rozdílná fázová napětí při normálním sdruženém znamenají posunutý střed, nejčastěji uvolněnou nebo přerušenou svorku."
     d: 3
   "Hvězda a trojúhelník":
@@ -199,7 +199,7 @@ otazky:
     v: "Tři stejné proudy posunuté o 120° se ve středu sečtou na nulu. Proto se u motorů střední vodič nepřipojuje."
     d: 2
   - o: "Proč se silné motory rozbíhají přepínačem hvězda-trojúhelník?"
-    s: "Záběrový proud je ve hvězdě třetinový"
+    s: "Záběrový proud je ve hvězdě třikrát menší než v trojúhelníku"
     n: ["Motor má ve hvězdě dvojnásobné otáčky", "Hvězda chladí vinutí vzduchem", "Trojúhelník nejde připojit k síti přímo"]
     v: "V rozběhu je na vinutí jen fázové napětí, takže proud i moment klesnou na třetinu. Po rozběhu se motor přepne do trojúhelníku."
     d: 3
@@ -227,11 +227,11 @@ otazky:
     d: 2
   - o: "Co se stane, když u motoru prohodíš dvě fáze?"
     s: "Bude se točit opačně"
-    n: ["Bude se točit dvakrát rychleji", "Zastaví se napořád", "Spotřebuje polovinu proudu"]
+    n: ["Bude se točit dvakrát rychleji", "Bude se točit pomaleji", "Spotřebuje polovinu proudu"]
     v: "Točivé pole změní směr. Před připojením stroje je dobré pořadí fází ověřit měřičem."
   - o: "Kdy se u souměrného motoru zapojuje střední vodič?"
     s: "Nezapojuje se, stačí tři fáze a ochranný"
-    n: ["Vždy, jinak motor nepoběží", "Jen v létě při vyšším napětí", "Jen u motorů pod 1 kW"]
+    n: ["Vždy, jinak motor nepoběží", "Jen při zapojení do trojúhelníku", "Jen u motorů pod 1 kW"]
     v: "Součet proudů je nula, střední vodič by nic nevedl. Ochranný vodič ale zůstává vždy."
     d: 2
   "Výkon a účiník":
@@ -286,7 +286,7 @@ otazky:
     d: 2
   - o: "Proč se kompenzační kondenzátory po vypnutí samy vybíjejí přes rezistory?"
     s: "Aby na nich nezůstalo nebezpečné napětí"
-    n: ["Aby se zlepšil účiník i ve vypnutém stavu", "Aby se kondenzátor ohřál a vyschl", "Aby se zdvojnásobila jeho kapacita"]
+    n: ["Aby se zlepšil účiník i ve vypnutém stavu", "Aby se do sítě vrátila uložená energie", "Aby se zvýšila jejich kapacita"]
     v: "Kondenzátory drží náboj po dlouhou dobu. Vybíjecí rezistory sníží napětí během desítek sekund a pracovník ho potom ještě ověří."
     d: 2
 zaver:

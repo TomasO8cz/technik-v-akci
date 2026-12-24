@@ -240,7 +240,7 @@ otazky:
     v: "Reaktance cívky roste s kmitočtem, takže do basového reproduktoru jdou hlavně nízké tóny."
   - o: "Kondenzátor je připojený na stejnosměrné napětí. Jaká je jeho reaktance po nabití?"
     s: "Nekonečná, proud neteče"
-    n: ["Nulová, je to zkrat", "Přesně 50 Ω", "Stejná jako při 50 Hz"]
+    n: ["Nulová, je to zkrat", "Rovná odporu přívodů", "Stejná jako při 50 Hz"]
     v: "Kmitočet je nula, takže X_C = 1 / (2π · f · C) roste do nekonečna. Kondenzátor stejnosměrný proud odděluje."
     d: 2
   - o: "Co znamená fázový posun φ = 0 mezi napětím a proudem?"
@@ -251,7 +251,7 @@ otazky:
   "Rezonance":
   - o: "Jaká podmínka platí při rezonanci sériového obvodu?"
     s: "Reaktance cívky se rovná reaktanci kondenzátoru"
-    n: ["Reaktance cívky je dvojnásobná", "Odpor obvodu je nekonečný", "Kapacita se rovná indukčnosti"]
+    n: ["Reaktance cívky je dvakrát větší než kondenzátoru", "Odpor obvodu je nekonečný", "Kapacita se rovná indukčnosti"]
     v: "Obě reaktance působí proti sobě a vyruší se. Zůstane jen činný odpor, proto teče největší proud."
   - o: "Cívka má 1 mH a kondenzátor 100 nF. Jaký je rezonanční kmitočet?"
     s: "Asi 15,9 kHz"
@@ -265,9 +265,9 @@ otazky:
     n: ["Klesne na čtvrtinu", "Zdvojnásobí se", "Nezmění se"]
     v: "Kmitočet závisí na odmocnině z L · C, a √4 = 2. Proto stačí na ladění poměrně malá změna."
     d: 3
-  - o: "Proč může být na kondenzátoru v rezonančním obvodu vyšší napětí než na zdroji?"
-    s: "Energie se přelévá mezi cívkou a kondenzátorem"
-    n: ["Kondenzátor vyrábí proud z tepla", "Zdroj v rezonanci zdvojnásobí napětí", "Cívka se změní na baterii"]
+  - o: "Proč může být na kondenzátoru v sériovém rezonančním obvodu vyšší napětí než na zdroji?"
+    s: "V rezonanci teče velký proud a U = X_C · I"
+    n: ["Kondenzátor sečte napětí zdroje a cívky", "Zdroj v rezonanci zdvojnásobí napětí", "Kondenzátor má v rezonanci větší odpor než cívka"]
     v: "Napětí na cívce a kondenzátoru jsou opačná, takže se navenek vyruší, ale na každé součástce může být mnohonásobně vyšší. Proto pozor na dotyk."
     d: 3
   - o: "Jak ladíš rádiový přijímač na jinou stanici?"
@@ -285,8 +285,8 @@ otazky:
     v: "Čím menší odpor cívky, tím ostřejší rezonance. Pro příjem je to výhoda, u zvuku se naopak chce plošší průběh."
     d: 3
   - o: "Kde rezonance škodí?"
-    s: "Při kompenzaci účiníku, když se naladí na harmonickou"
-    n: ["V olověném akumulátoru", "V obyčejné žárovce", "V přímotopu"]
+    s: "Při kompenzaci účiníku, když se obvod naladí na harmonickou"
+    n: ["Při ladění rádia na stanici", "V oscilátoru s obvodem LC", "Ve výhybce reproduktorů"]
     v: "Kondenzátory kompenzace mohou s indukčností sítě vytvořit rezonanci s harmonickými a proudy je přetíží. Proto se do série zapojuje tlumivka."
     d: 3
   - o: "Paralelní LC obvod má C = 220 pF a L = 1 mH. Zhruba jaký je jeho rezonanční kmitočet?"
@@ -298,7 +298,7 @@ otazky:
     cas: 120
   - o: "Rezonanční kmitočet sériového obvodu je 10 kHz. Co se stane při 100 kHz?"
     s: "Převáží reaktance cívky a proud klesne"
-    n: ["Převáží kondenzátor a proud vzroste", "Impedance klesne k nule", "Obvod přejde na stejnosměrný proud"]
+    n: ["Převáží kondenzátor a proud vzroste", "Impedance klesne k nule", "Reaktance se vyruší a proud se nezmění"]
     v: "Nad rezonancí roste X_L a klesá X_C, takže se obvod chová jako cívka. Pod rezonancí je to naopak."
     d: 3
 zaver:

@@ -513,7 +513,7 @@
    "moznosti": [
     "Malé zvýšení napětí by prudce zvýšilo její proud",
     "Bez rezistoru by svítila jinou barvou",
-    "Rezistor v ní vyrábí světlo",
+    "Rezistor zvyšuje napětí, aby se rozsvítila",
     "Rezistor mění střídavý proud na stejnosměrný"
    ],
    "spravna": 0,
@@ -742,7 +742,7 @@
    "moznosti": [
     "Nabíjecí proud při zapnutí může zničit diody",
     "Výstupní napětí by kleslo na polovinu",
-    "Kondenzátor by začal vyrábět střídavý proud",
+    "Diody by přestaly usměrňovat",
     "Zvlnění by se zvětšilo"
    ],
    "spravna": 0,
@@ -770,7 +770,7 @@
    "tema": "Zdroje a bezpečnost",
    "text": "Co znamená galvanické oddělení nabíječky?",
    "moznosti": [
-    "Mezi sítí a výstupem nevede žádný vodič",
+    "Mezi sítí a výstupem není žádné vodivé spojení",
     "Nabíječka má odnímatelný kabel",
     "Nabíječka je v plastovém krytu",
     "Na výstupu je stejnosměrné napětí"
@@ -847,7 +847,7 @@
    "tema": "Zdroje a bezpečnost",
    "text": "Podle čeho poznáš podezřelou nabíječku?",
    "moznosti": [
-    "Chybí výrobce, údaje i návod a je nápadně levná a lehká",
+    "Bez výrobce a návodu, nápadně levná a lehká",
     "Má černý kryt a krátký kabel",
     "Má na štítku uvedené vstupní i výstupní napětí",
     "Má dva výstupy USB místo jednoho"
@@ -865,7 +865,7 @@
     "Ne, je to jen prohlášení výrobce a dá se zfalšovat",
     "Ano, uděluje ji stát po zkouškách každého kusu",
     "Ano, pokud je vytištěná barevně",
-    "Ne, CE se týká jen potravin"
+    "Ano, pokud je u ní číslo zkušebny"
    ],
    "spravna": 0,
    "vysvetleni": "Značkou CE výrobce prohlašuje, že výrobek splňuje předpisy EU. Kdo podvádí, natiskne ji také. Důležitý je i výrobce, dovozce a dokumentace.",

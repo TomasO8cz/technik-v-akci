@@ -148,13 +148,13 @@ otazky:
     n: ["Paralelně ke spotřebiči", "Přímo ke svorkám zdroje", "Mezi ochranný vodič a zem"]
     v: "Měřený proud musí ampérmetrem projít. Paralelně připojený ampérmetr by kvůli malému odporu způsobil zkrat."
   - o: "Proč musí mít voltmetr velký vnitřní odpor?"
-    s: "Aby neodebíral proud a neovlivnil měřený obvod"
+    s: "Aby téměř neodebíral proud a neovlivnil měřený obvod"
     n: ["Aby se při měření nezahřál displej", "Aby šel zapojit do série se spotřebičem", "Aby zvýšil měřené napětí na čitelnou hodnotu"]
     v: "Voltmetr je paralelní větev. Čím větší má odpor, tím méně proudu si bere. Digitální multimetry mívají asi 10 MΩ."
     d: 2
   - o: "Co se stane, když ampérmetrem změříš „napětí“ v zásuvce?"
     s: "Vznikne zkrat a přetaví se pojistka přístroje"
-    n: ["Přístroj ukáže správné napětí v ampérech", "Přístroj ukáže nulu a nic se nestane", "Vypne se jen podsvícení displeje"]
+    n: ["Přístroj ukáže správné napětí v ampérech", "Přístroj ukáže nulu a nic se nestane", "Přístroj ukáže jen poloviční napětí"]
     v: "Ampérmetr má skoro nulový odpor. Kvalitní přístroj zachrání pojistka, levný bez ní může explodovat."
   - o: "Kdy smíš měřit odpor součástky ohmmetrem?"
     s: "Když je obvod bez napětí a jeden vývod odpojený"
@@ -184,7 +184,7 @@ otazky:
     vyp: "12*10/11"
     d: 3
     cas: 120
-  - o: "Multimetr na střídavém rozsahu ukazuje 230 V. Kterou hodnotu to je?"
+  - o: "Multimetr na střídavém rozsahu ukazuje 230 V. Která hodnota to je?"
     s: "Efektivní"
     n: ["Maximální", "Střední", "Mezivrcholovou"]
     v: "Přístroje udávají efektivní hodnotu. Vrchol sinusovky je √2krát vyšší, tedy asi 325 V."
@@ -197,7 +197,7 @@ otazky:
     d: 2
   - o: "Proč se na analogovém přístroji měří v poslední třetině stupnice?"
     s: "Relativní chyba je tam nejmenší"
-    n: ["Ručička se tam pohybuje nejrychleji", "Přístroj tam má nejmenší odpor", "Stupnice tam má větší písmena"]
+    n: ["Ručička se tam pohybuje nejrychleji", "Přístroj tam má nejmenší odpor", "Stupnice je tam hustší"]
     v: "Absolutní chyba je pro celý rozsah stejná. Čím větší měřená hodnota, tím menší část z ní chyba tvoří."
     d: 2
   - o: "Digitální multimetr má chybu ±(0,5 % + 2 digity) a ukazuje 100,0 V. Jaká je chyba?"
@@ -229,8 +229,8 @@ otazky:
     d: 2
   - o: "Co je kalibrace přístroje?"
     s: "Porovnání s přesnějším přístrojem a zápis odchylky"
-    n: ["Výměna baterie a vyčištění displeje", "Vynulování paměti přístroje", "Nastavení jazyka a data"]
-    v: "Kalibrační list říká, jak se přístroj odchyluje. Bez něj výsledek před úřadem nebo zákazníkem neobstojí."
+    n: ["Výměna baterie a vyčištění displeje", "Vynulování paměti přístroje", "Seřízení přístroje, aby ukazoval přesně"]
+    v: "Kalibrační list říká, jak se přístroj odchyluje. Samotné seřízení je justování. Bez něj výsledek před úřadem nebo zákazníkem neobstojí."
   - o: "Kterou metodou změříš velmi malý odpor, třeba 5 mΩ?"
     s: "Čtyřvodičovou, odděleně proud a napětí"
     n: ["Obyčejným ohmmetrem s dlouhými šňůrami", "Měřičem izolačního odporu 500 V", "Zkoušečkou s doutnavkou"]
@@ -286,11 +286,11 @@ otazky:
     d: 2
   - o: "Které údaje nesmí v protokolu o měření chybět?"
     s: "Použitý přístroj, datum, místo, hodnoty a kdo měřil"
-    n: ["Jen výsledná hodnota a cena práce", "Značka automobilu a počet kilometrů", "Jen podpis zákazníka a razítko"]
+    n: ["Jen výsledná hodnota a cena práce", "Jen naměřené hodnoty a typ přístroje", "Jen podpis zákazníka a razítko"]
     v: "Měření musí jít zopakovat a ověřit. Bez údaje o přístroji a jeho kalibraci nemá číslo žádnou váhu."
   - o: "Co zkontroluješ na měřicích šňůrách před každým měřením?"
     s: "Neporušenou izolaci a kryté hroty"
-    n: ["Že mají stejnou délku", "Že jsou obě černé", "Že jsou namotané na přístroji"]
+    n: ["Že mají stejnou délku", "Že spojené hroty ukazují nekonečný odpor", "Že je na přístroji nastavený nejmenší rozsah"]
     v: "Prasklá izolace nebo dlouhý holý hrot znamenají úraz či zkrat v rozvaděči. Poškozené šňůry se vyřazují, nelepí se páskou."
 zaver:
 - marta: "Inspekce dostala první úřední protokol. Teď už to nejsou jen naše řeči."
