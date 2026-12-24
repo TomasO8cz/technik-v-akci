@@ -1,0 +1,546 @@
+{
+ "vozidla/auto/motor_0820": {
+  "soubor": "vozidla/auto/motor_0820.wav",
+  "smycka": true,
+  "delka": 3.9512,
+  "hlasitost": 0.7,
+  "popis": "motor na volnoběh, 820 ot/min",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/auto/motor_1500": {
+  "soubor": "vozidla/auto/motor_1500.wav",
+  "smycka": true,
+  "delka": 4.0,
+  "hlasitost": 0.75,
+  "popis": "motor 1500 ot/min",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/auto/motor_2300": {
+  "soubor": "vozidla/auto/motor_2300.wav",
+  "smycka": true,
+  "delka": 4.0174,
+  "hlasitost": 0.75,
+  "popis": "motor 2300 ot/min",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/auto/motor_3200": {
+  "soubor": "vozidla/auto/motor_3200.wav",
+  "smycka": true,
+  "delka": 4.0125,
+  "hlasitost": 0.75,
+  "popis": "motor 3200 ot/min",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/auto/start": {
+  "soubor": "vozidla/auto/start.wav",
+  "smycka": false,
+  "delka": 2.7972,
+  "hlasitost": 0.8,
+  "popis": "nastartování, končí ve volnoběhu",
+  "zdroj": "OpenGameArt generic_car_startengine (CC0) + syntéza"
+ },
+ "vozidla/auto/vypnuti": {
+  "soubor": "vozidla/auto/vypnuti.wav",
+  "smycka": false,
+  "delka": 1.1,
+  "hlasitost": 0.7,
+  "popis": "vypnutí motoru",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/auto/valeni": {
+  "soubor": "vozidla/auto/valeni.wav",
+  "smycka": true,
+  "delka": 4.0,
+  "hlasitost": 0.8,
+  "popis": "pneumatiky a vítr; hlasitost a výšku řídit rychlostí",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/auto/brzdy_pisk": {
+  "soubor": "vozidla/auto/brzdy_pisk.wav",
+  "smycka": false,
+  "delka": 1.3,
+  "hlasitost": 0.5,
+  "popis": "pískot brzd při prudkém brzdění",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/auto/smyk": {
+  "soubor": "vozidla/auto/smyk.wav",
+  "smycka": false,
+  "delka": 1.4,
+  "hlasitost": 0.7,
+  "popis": "smyk pneumatik",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/auto/klakson_smycka": {
+  "soubor": "vozidla/auto/klakson_smycka.wav",
+  "smycka": true,
+  "delka": 1.0,
+  "hlasitost": 0.8,
+  "popis": "držený klakson",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/auto/klakson": {
+  "soubor": "vozidla/auto/klakson.wav",
+  "smycka": false,
+  "delka": 0.45,
+  "hlasitost": 0.8,
+  "popis": "krátké zatroubení",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/auto/couvani": {
+  "soubor": "vozidla/auto/couvani.wav",
+  "smycka": true,
+  "delka": 1.0,
+  "hlasitost": 0.5,
+  "popis": "pípání při couvání",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/auto/blinkr": {
+  "soubor": "vozidla/auto/blinkr.wav",
+  "smycka": true,
+  "delka": 0.72,
+  "hlasitost": 0.6,
+  "popis": "blinkr",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/auto/dvere_otevrit": {
+  "soubor": "vozidla/auto/dvere_otevrit.wav",
+  "smycka": false,
+  "delka": 0.7,
+  "hlasitost": 0.8,
+  "popis": "otevření dveří auta",
+  "zdroj": "USC Optical Sound Effects Library, archive.org (CC0)"
+ },
+ "vozidla/auto/dvere_zavrit": {
+  "soubor": "vozidla/auto/dvere_zavrit.wav",
+  "smycka": false,
+  "delka": 0.75,
+  "hlasitost": 0.9,
+  "popis": "zabouchnutí dveří auta",
+  "zdroj": "USC Optical Sound Effects Library, archive.org (CC0)"
+ },
+ "vozidla/auto/naraz_lehky": {
+  "soubor": "vozidla/auto/naraz_lehky.wav",
+  "smycka": false,
+  "delka": 0.8,
+  "hlasitost": 0.8,
+  "popis": "ťuknutí do překážky",
+  "zdroj": "OpenGameArt 100 CC0 SFX (CC0) + syntéza"
+ },
+ "vozidla/auto/naraz_stredni": {
+  "soubor": "vozidla/auto/naraz_stredni.wav",
+  "smycka": false,
+  "delka": 1.9,
+  "hlasitost": 0.9,
+  "popis": "náraz",
+  "zdroj": "USC Optical Sound Effects Library, archive.org (CC0)"
+ },
+ "vozidla/auto/naraz_tezky": {
+  "soubor": "vozidla/auto/naraz_tezky.wav",
+  "smycka": false,
+  "delka": 4.0,
+  "hlasitost": 1.0,
+  "popis": "těžká havárie",
+  "zdroj": "USC Optical Sound Effects Library, archive.org (CC0)"
+ },
+ "vozidla/tramvaj/pohon": {
+  "soubor": "vozidla/tramvaj/pohon.wav",
+  "smycka": true,
+  "delka": 4.0,
+  "hlasitost": 0.6,
+  "popis": "hvízdání motorů; výšku řídit rychlostí (1.0 = 30 km/h)",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/tramvaj/valeni": {
+  "soubor": "vozidla/tramvaj/valeni.wav",
+  "smycka": true,
+  "delka": 6.0,
+  "hlasitost": 0.8,
+  "popis": "kola na kolejích se spárami; hlasitost podle rychlosti",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/tramvaj/stani": {
+  "soubor": "vozidla/tramvaj/stani.wav",
+  "smycka": true,
+  "delka": 4.0,
+  "hlasitost": 0.6,
+  "popis": "stojící tramvaj",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/tramvaj/oblouk": {
+  "soubor": "vozidla/tramvaj/oblouk.wav",
+  "smycka": true,
+  "delka": 4.0,
+  "hlasitost": 0.35,
+  "popis": "kvílení v oblouku; hlasitost podle zakřivení a rychlosti",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/tramvaj/zvonek": {
+  "soubor": "vozidla/tramvaj/zvonek.wav",
+  "smycka": false,
+  "delka": 2.0,
+  "hlasitost": 0.8,
+  "popis": "výstražný zvonek",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/tramvaj/jizda_nahravka": {
+  "soubor": "vozidla/tramvaj/jizda_nahravka.wav",
+  "smycka": true,
+  "delka": 14.5,
+  "hlasitost": 0.8,
+  "popis": "skutečná jízda tramvají (hodí se uvnitř vozu)",
+  "zdroj": "radio aporee, maciej janasik: tramvaj 16 v Poznani (public domain)"
+ },
+ "vozidla/tramvaj/rozjezd": {
+  "soubor": "vozidla/tramvaj/rozjezd.wav",
+  "smycka": false,
+  "delka": 14.0,
+  "hlasitost": 0.9,
+  "popis": "rozjezd ze zastávky (nahrávka)",
+  "zdroj": "radio aporee, maciej janasik: tramvaj 16 v Poznani (public domain)"
+ },
+ "vozidla/tramvaj/brzdeni": {
+  "soubor": "vozidla/tramvaj/brzdeni.wav",
+  "smycka": false,
+  "delka": 14.0,
+  "hlasitost": 0.9,
+  "popis": "příjezd a zastavení (nahrávka)",
+  "zdroj": "radio aporee, maciej janasik: tramvaj 16 v Poznani (public domain)"
+ },
+ "vozidla/mhd/dvere_signal": {
+  "soubor": "vozidla/mhd/dvere_signal.wav",
+  "smycka": false,
+  "delka": 1.5,
+  "hlasitost": 0.6,
+  "popis": "výstražné pípání před zavřením dveří",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/mhd/dvere_otevrit": {
+  "soubor": "vozidla/mhd/dvere_otevrit.wav",
+  "smycka": false,
+  "delka": 2.0,
+  "hlasitost": 0.8,
+  "popis": "otevření dveří",
+  "zdroj": "OpenGameArt 100 CC0 SFX 1 a 2 (CC0) + syntéza"
+ },
+ "vozidla/mhd/dvere_zavrit": {
+  "soubor": "vozidla/mhd/dvere_zavrit.wav",
+  "smycka": false,
+  "delka": 2.0,
+  "hlasitost": 0.8,
+  "popis": "zavření dveří",
+  "zdroj": "OpenGameArt 100 CC0 SFX 1 a 2 (CC0) + syntéza"
+ },
+ "vozidla/trolejbus/pohon": {
+  "soubor": "vozidla/trolejbus/pohon.wav",
+  "smycka": true,
+  "delka": 4.0,
+  "hlasitost": 0.65,
+  "popis": "hvízdání motoru; výšku řídit rychlostí (1.0 = 30 km/h)",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/trolejbus/valeni": {
+  "soubor": "vozidla/trolejbus/valeni.wav",
+  "smycka": true,
+  "delka": 4.0,
+  "hlasitost": 0.7,
+  "popis": "pneumatiky",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/trolejbus/stani": {
+  "soubor": "vozidla/trolejbus/stani.wav",
+  "smycka": true,
+  "delka": 4.0,
+  "hlasitost": 0.6,
+  "popis": "stojící trolejbus",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/trolejbus/rozjezd": {
+  "soubor": "vozidla/trolejbus/rozjezd.wav",
+  "smycka": false,
+  "delka": 9.0,
+  "hlasitost": 0.85,
+  "popis": "rozjezd trolejbusu",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/trolejbus/brzdeni": {
+  "soubor": "vozidla/trolejbus/brzdeni.wav",
+  "smycka": false,
+  "delka": 8.0,
+  "hlasitost": 0.85,
+  "popis": "zastavení trolejbusu se vzduchovou brzdou",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/trolejbus/jiskreni": {
+  "soubor": "vozidla/trolejbus/jiskreni.wav",
+  "smycka": false,
+  "delka": 0.7,
+  "hlasitost": 0.4,
+  "popis": "občasné jiskření sběračů na troleji",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/autobus/motor_0650": {
+  "soubor": "vozidla/autobus/motor_0650.wav",
+  "smycka": true,
+  "delka": 4.0615,
+  "hlasitost": 0.75,
+  "popis": "vznětový motor na volnoběh (pro řízení)",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/autobus/motor_1200": {
+  "soubor": "vozidla/autobus/motor_1200.wav",
+  "smycka": true,
+  "delka": 4.0,
+  "hlasitost": 0.8,
+  "popis": "motor 1200 ot/min",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/autobus/motor_1800": {
+  "soubor": "vozidla/autobus/motor_1800.wav",
+  "smycka": true,
+  "delka": 4.0,
+  "hlasitost": 0.8,
+  "popis": "motor 1800 ot/min",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/autobus/valeni": {
+  "soubor": "vozidla/autobus/valeni.wav",
+  "smycka": true,
+  "delka": 4.0,
+  "hlasitost": 0.7,
+  "popis": "pneumatiky",
+  "zdroj": "syntéza (CC0)"
+ },
+ "vozidla/autobus/stani_nahravka": {
+  "soubor": "vozidla/autobus/stani_nahravka.wav",
+  "smycka": true,
+  "delka": 11.5,
+  "hlasitost": 0.8,
+  "popis": "stojící autobus (nahrávka)",
+  "zdroj": "radio aporee, maciej janasik: jízda autobusem v Poznani (public domain)"
+ },
+ "vozidla/autobus/jizda_nahravka": {
+  "soubor": "vozidla/autobus/jizda_nahravka.wav",
+  "smycka": true,
+  "delka": 13.5,
+  "hlasitost": 0.8,
+  "popis": "skutečná jízda autobusem (hodí se uvnitř vozu)",
+  "zdroj": "radio aporee, maciej janasik: jízda autobusem v Poznani (public domain)"
+ },
+ "vozidla/autobus/rozjezd": {
+  "soubor": "vozidla/autobus/rozjezd.wav",
+  "smycka": false,
+  "delka": 13.0,
+  "hlasitost": 0.9,
+  "popis": "rozjezd (nahrávka)",
+  "zdroj": "radio aporee, maciej janasik: jízda autobusem v Poznani (public domain)"
+ },
+ "vozidla/autobus/brzdeni": {
+  "soubor": "vozidla/autobus/brzdeni.wav",
+  "smycka": false,
+  "delka": 14.0,
+  "hlasitost": 0.9,
+  "popis": "zpomalení a zastavení (nahrávka)",
+  "zdroj": "radio aporee, maciej janasik: jízda autobusem v Poznani (public domain)"
+ },
+ "vozidla/autobus/vzduch_brzda": {
+  "soubor": "vozidla/autobus/vzduch_brzda.wav",
+  "smycka": false,
+  "delka": 2.6376,
+  "hlasitost": 0.6,
+  "popis": "vypuštění vzduchu z brzd",
+  "zdroj": "OpenGameArt 100 CC0 SFX 2 (CC0)"
+ },
+ "mesto/ulice": {
+  "soubor": "mesto/ulice.wav",
+  "smycka": true,
+  "delka": 54.0,
+  "hlasitost": 0.6,
+  "popis": "ruch rušné ulice s projíždějícími auty",
+  "zdroj": "OpenGameArt High traffic road sounds (CC0)"
+ },
+ "mesto/mesto_vzdalene": {
+  "soubor": "mesto/mesto_vzdalene.wav",
+  "smycka": true,
+  "delka": 20.0,
+  "hlasitost": 0.6,
+  "popis": "vzdálený hukot města (parky, vedlejší ulice)",
+  "zdroj": "syntéza (CC0)"
+ },
+ "mesto/ptaci": {
+  "soubor": "mesto/ptaci.wav",
+  "smycka": true,
+  "delka": 40.0,
+  "hlasitost": 0.6,
+  "popis": "ptáci v parku",
+  "zdroj": "OpenGameArt Park ambiences (CC0)"
+ },
+ "mesto/dest": {
+  "soubor": "mesto/dest.wav",
+  "smycka": true,
+  "delka": 29.9744,
+  "hlasitost": 0.7,
+  "popis": "déšť",
+  "zdroj": "OpenGameArt AMB Rain Loop 1 (CC0)"
+ },
+ "mesto/hrom": {
+  "soubor": "mesto/hrom.wav",
+  "smycka": false,
+  "delka": 5.2648,
+  "hlasitost": 0.8,
+  "popis": "zahřmění",
+  "zdroj": "OpenGameArt 100 CC0 SFX 2 (CC0)"
+ },
+ "mesto/prujezd_1": {
+  "soubor": "mesto/prujezd_1.wav",
+  "smycka": false,
+  "delka": 4.4,
+  "hlasitost": 0.7,
+  "popis": "projíždějící auto",
+  "zdroj": "OpenGameArt High traffic road sounds / 100 CC0 SFX 2 (CC0)"
+ },
+ "mesto/prujezd_2": {
+  "soubor": "mesto/prujezd_2.wav",
+  "smycka": false,
+  "delka": 4.4,
+  "hlasitost": 0.7,
+  "popis": "projíždějící auto",
+  "zdroj": "OpenGameArt High traffic road sounds / 100 CC0 SFX 2 (CC0)"
+ },
+ "mesto/prujezd_3": {
+  "soubor": "mesto/prujezd_3.wav",
+  "smycka": false,
+  "delka": 4.4,
+  "hlasitost": 0.7,
+  "popis": "projíždějící auto",
+  "zdroj": "OpenGameArt High traffic road sounds / 100 CC0 SFX 2 (CC0)"
+ },
+ "mesto/prujezd_4": {
+  "soubor": "mesto/prujezd_4.wav",
+  "smycka": false,
+  "delka": 4.4,
+  "hlasitost": 0.7,
+  "popis": "projíždějící auto",
+  "zdroj": "OpenGameArt High traffic road sounds / 100 CC0 SFX 2 (CC0)"
+ },
+ "mesto/semafor_stuj": {
+  "soubor": "mesto/semafor_stuj.wav",
+  "smycka": true,
+  "delka": 2.0,
+  "hlasitost": 0.5,
+  "popis": "signál pro nevidomé: stůj (pomalé klepání)",
+  "zdroj": "syntéza (CC0)"
+ },
+ "mesto/semafor_volno": {
+  "soubor": "mesto/semafor_volno.wav",
+  "smycka": true,
+  "delka": 1.0,
+  "hlasitost": 0.5,
+  "popis": "signál pro nevidomé: volno (rychlé klepání)",
+  "zdroj": "syntéza (CC0)"
+ },
+ "mesto/krok_dlazba_1": {
+  "soubor": "mesto/krok_dlazba_1.wav",
+  "smycka": false,
+  "delka": 0.3729,
+  "hlasitost": 0.5,
+  "popis": "krok po dlažbě",
+  "zdroj": "Fantozzi's Footsteps, OpenGameArt (CC0)"
+ },
+ "mesto/krok_dlazba_2": {
+  "soubor": "mesto/krok_dlazba_2.wav",
+  "smycka": false,
+  "delka": 0.3567,
+  "hlasitost": 0.5,
+  "popis": "krok po dlažbě",
+  "zdroj": "Fantozzi's Footsteps, OpenGameArt (CC0)"
+ },
+ "mesto/krok_dlazba_3": {
+  "soubor": "mesto/krok_dlazba_3.wav",
+  "smycka": false,
+  "delka": 0.3317,
+  "hlasitost": 0.5,
+  "popis": "krok po dlažbě",
+  "zdroj": "Fantozzi's Footsteps, OpenGameArt (CC0)"
+ },
+ "mesto/krok_dlazba_4": {
+  "soubor": "mesto/krok_dlazba_4.wav",
+  "smycka": false,
+  "delka": 0.3197,
+  "hlasitost": 0.5,
+  "popis": "krok po dlažbě",
+  "zdroj": "Fantozzi's Footsteps, OpenGameArt (CC0)"
+ },
+ "mesto/krok_dlazba_5": {
+  "soubor": "mesto/krok_dlazba_5.wav",
+  "smycka": false,
+  "delka": 0.328,
+  "hlasitost": 0.5,
+  "popis": "krok po dlažbě",
+  "zdroj": "Fantozzi's Footsteps, OpenGameArt (CC0)"
+ },
+ "mesto/krok_dlazba_6": {
+  "soubor": "mesto/krok_dlazba_6.wav",
+  "smycka": false,
+  "delka": 0.3392,
+  "hlasitost": 0.5,
+  "popis": "krok po dlažbě",
+  "zdroj": "Fantozzi's Footsteps, OpenGameArt (CC0)"
+ },
+ "mesto/krok_sterk_1": {
+  "soubor": "mesto/krok_sterk_1.wav",
+  "smycka": false,
+  "delka": 0.4426,
+  "hlasitost": 0.5,
+  "popis": "krok po štěrku a trávě",
+  "zdroj": "Fantozzi's Footsteps, OpenGameArt (CC0)"
+ },
+ "mesto/krok_sterk_2": {
+  "soubor": "mesto/krok_sterk_2.wav",
+  "smycka": false,
+  "delka": 0.4058,
+  "hlasitost": 0.5,
+  "popis": "krok po štěrku a trávě",
+  "zdroj": "Fantozzi's Footsteps, OpenGameArt (CC0)"
+ },
+ "mesto/krok_sterk_3": {
+  "soubor": "mesto/krok_sterk_3.wav",
+  "smycka": false,
+  "delka": 0.3196,
+  "hlasitost": 0.5,
+  "popis": "krok po štěrku a trávě",
+  "zdroj": "Fantozzi's Footsteps, OpenGameArt (CC0)"
+ },
+ "mesto/krok_sterk_4": {
+  "soubor": "mesto/krok_sterk_4.wav",
+  "smycka": false,
+  "delka": 0.3402,
+  "hlasitost": 0.5,
+  "popis": "krok po štěrku a trávě",
+  "zdroj": "Fantozzi's Footsteps, OpenGameArt (CC0)"
+ },
+ "mesto/krok_sterk_5": {
+  "soubor": "mesto/krok_sterk_5.wav",
+  "smycka": false,
+  "delka": 0.3019,
+  "hlasitost": 0.5,
+  "popis": "krok po štěrku a trávě",
+  "zdroj": "Fantozzi's Footsteps, OpenGameArt (CC0)"
+ },
+ "mesto/krok_sterk_6": {
+  "soubor": "mesto/krok_sterk_6.wav",
+  "smycka": false,
+  "delka": 0.3295,
+  "hlasitost": 0.5,
+  "popis": "krok po štěrku a trávě",
+  "zdroj": "Fantozzi's Footsteps, OpenGameArt (CC0)"
+ },
+ "hlaseni/gong": {
+  "soubor": "hlaseni/gong.wav",
+  "smycka": false,
+  "delka": 1.3,
+  "hlasitost": 0.7,
+  "popis": "znělka před hlášením",
+  "zdroj": "syntéza (CC0)"
+ }
+}
