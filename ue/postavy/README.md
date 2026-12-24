@@ -212,6 +212,8 @@ if (m.alphaTest) { m.alphaToCoverage = true; m.onBeforeCompile = s => s.fragment
 Zimní i lehké oblečení, batohy, tašky, čepice, šály, brýle. Hra každému vylosuje barvu vlasů, vršku, spodku a doplňku, takže z nich složí přes 300 000 podob.
 Skiny z obchodu do davu nepoužívat, hráč by potkával sám sebe.
 
+<img src="nahledy/dav.jpg" width="720">
+
 **Jeden materiál a jedna textura pro všechny.** Oblečení a vlasy jsou v `T_Lide_BC.jpg` šedé a obarví se až ve hře. Co se smí obarvit, říká barva vrcholů:
 
 | kanál | oblast | parametr v `M_Lide` |

@@ -162,7 +162,7 @@ export class Lide {
     const m = new THREE.InstancedMesh(g, this.materialy[d.uroven], kap);
     if (stary) { m.instanceMatrix.array.set(stary.instanceMatrix.array); stary.removeFromParent(); stary.geometry.attributes.aAnim = null; delete stary.geometry.attributes.aAnim; stary.dispose(); }
     m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; m.visible = false; m.name = 'lide';
-    if (this.hloubka) { m.customDepthMaterial = this.hloubka; m.castShadow = d.uroven > 0; }
+    if (this.hloubka) { m.customDepthMaterial = this.hloubka; m.castShadow = true; }
     d.mesh = m; d.kap = kap; this.scena.add(m);
   }
 
