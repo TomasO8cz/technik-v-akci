@@ -1,0 +1,304 @@
+poradi: 10
+mestska_cast: Brno-Kníničky
+nazev: Elektřina z přehrady
+tema: Magnetické pole a elektromagnetická indukce
+popis: "Vodní elektrárna pod hrází vyrábí elektřinu z vody. Zjisti, proč se napětí objeví jen při pohybu, jak funguje generátor a co dělá magnet kolem vodiče."
+obtiznost: 2
+rvp:
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Magnetické pole, Elektromagnetická indukce"
+- "26-51-H/01 Elektrikář, okruh Elektrotechnika: elektromagnetismus"
+cile:
+- "popsat magnetické pole vodiče a cívky"
+- "spočítat indukované napětí a sílu na vodič"
+- "vysvětlit princip generátoru a určit jeho otáčky"
+- "vysvětlit vlastní indukci a její nebezpečí při vypínání"
+postavy:
+  vodak: ["Vodohospodář Ota", "obsluha hráze", "#0284c7"]
+  elektrarnik: ["Ing. Hana", "vedoucí elektrárny", "#7c3aed"]
+  jirka: ["Jirka", "praktikant", "#22c55e"]
+uvod:
+- marta: "Přehrada v Kníničkách. V hrázi je vodní elektrárna, která tu vyrábí elektřinu od roku <b>1941</b>."
+- viktor: "Voda teče a vzniká proud. To mi vždycky připadalo jako kouzlo."
+- ty: "Je to indukce. Magnet se točí u cívky a v ní se objeví napětí."
+- marta: "Přesně to dnes uvidíte zblízka. A pozor na předpisy, je to vyhrazené zařízení."
+mise:
+- nazev: Mrtvý jeřáb na hrázi
+  klient: Správa přehrady
+  misto: ["hráz přehrady", "vodní dílo", "Hrázní", 49.23637, 16.51793]
+  problem: "Magnetický zdvih na čištění česlí drží vždycky jen pár minut."
+  temata: ["Magnetické pole"]
+  rozhovor:
+  - vodak: "Tenhle elektromagnet má vytahovat šrot z česlí. Chvíli drží a pak upustí."
+  - ty: "Elektromagnet je <b>cívka s jádrem</b>. Čím víc závitů a větší proud, tím silnější pole."
+  - viktor: "Bez jádra by držel?"
+  - ty: "Mnohem míň. <b>Železo</b> pole zesílí třeba stokrát i víc, protože se samo zmagnetizuje."
+  - vodak: "A proč upustí?"
+  - ty: "Vinutí se zahřívá, odpor roste a proud klesá. A někdo tu ušetřil na chlazení a na průřezu drátu."
+  - viktor: "Zapojíme další závity paralelně?"
+  - ty: "To by zdvojnásobilo odběr i teplo. Lepší je vinutí ze silnějšího drátu a přestávky na vychladnutí."
+  - vodak: "A tahle šipka na krytu?"
+  - ty: "Směr pole podle <b>pravidla pravé ruky</b>: palec ve směru proudu, prsty ukazují směr siločar kolem vodiče."
+  - viktor: "Drží! A nepouští. Vytáhli jsme kolo od kočárku."
+  poznamky:
+  - "Vodič s proudem má kolem sebe <b>magnetické pole</b>."
+  - "Elektromagnet: víc závitů a větší proud znamenají <b>silnější</b> pole."
+  - "<b>Železné jádro</b> pole výrazně zesílí."
+  - "Pravidlo <b>pravé ruky</b>: palec proud, prsty siločáry."
+  - "Magnetická indukce B se měří v <b>teslech (T)</b>."
+  kroky:
+  - ["Změřit proud cívky", "Zahřátá cívka bere míň."]
+  - ["Zkontrolovat jádro", "Vzduchová mezera pole zeslabí."]
+  - ["Vyměnit vinutí za silnější drát", "Víc mědi, víc síly."]
+  - ["Vyzkoušet zdvih se zátěží", "Drží i po deseti minutách?"]
+  odmena: 3500
+  dokonceno: "Česle jsou čisté a kolo od kočárku už má nového majitele."
+- nazev: Napětí z pohybu
+  klient: Školní exkurze
+  misto: ["ukázková místnost elektrárny", "výstava", "Přehradní", 49.23366, 16.52231]
+  problem: "Demonstrační stroj ukazuje žákům napětí, ale jen občas."
+  temata: ["Elektromagnetická indukce"]
+  rozhovor:
+  - jirka: "Tady mají studenti točit klikou a rozsvítit žárovku. Když přestanou točit, zhasne."
+  - viktor: "A když nechám magnet uvnitř cívky ležet?"
+  - ty: "Nestane se nic. Napětí vzniká jen při <b>změně</b> magnetického pole. Klid znamená nulu."
+  - ty: "Čím rychleji se pole mění a čím víc závitů cívka má, tím víc napětí. To je <b>Faradayův zákon</b>."
+  - jirka: "Proč nejde klikou točit snadno, když svítí žárovka?"
+  - ty: "Kvůli <b>Lenzovu zákonu</b>. Indukovaný proud vytváří pole, které brání pohybu, jaký ho vyvolal. Energii nedostaneš zadarmo."
+  - viktor: "Takže když žárovku odpojím, půjde to lehčí?"
+  - ty: "Přesně. Napětí tam zůstane, ale proud neteče a nic nebrání. Zkus to."
+  - jirka: "Teď konečně vím, co na exkurzi říkat."
+  - viktor: "Zatočím a rozsvítím. Tahle věta by mi dřív přišla směšná."
+  poznamky:
+  - "Napětí se indukuje jen při <b>změně</b> magnetického toku."
+  - "Faradayův zákon: <b>U = N · ΔΦ / Δt</b>."
+  - "Vodič pohybující se v poli: <b>U = B · l · v</b>."
+  - "<b>Lenzův zákon</b>: indukovaný proud brání změně, která ho vyvolala."
+  - "Víc závitů = víc napětí."
+  kroky:
+  - ["Vyzkoušet klidový magnet", "Nula. A to je správně."]
+  - ["Zatočit klikou rychleji", "Rychlejší změna, větší napětí."]
+  - ["Odpojit zátěž", "Najednou to jde lehce."]
+  - ["Změřit napětí naprázdno", "Kolik dá bez žárovky?"]
+  odmena: 3000
+  dokonceno: "Exkurze ví, proč se elektřina netočí zadarmo."
+- nazev: Čtyři póly a otáčky
+  klient: Vodní elektrárna
+  misto: ["strojovna elektrárny", "elektrárna", "Hrázní", 49.23637, 16.51793]
+  problem: "Generátor musí běžet přesně tak rychle, aby dával 50 Hz."
+  temata: ["Generátory a stroje"]
+  rozhovor:
+  - elektrarnik: "Turbína se točí, generátor taky. Kdyby ale běžel o chlup rychleji, síť si toho všimne."
+  - ty: "Kmitočet závisí na <b>otáčkách a počtu pólů</b>: f = p · n / 60. Pro 50 Hz a dva póly je to 3 000 ot/min."
+  - viktor: "Vodní turbíny se ale točí mnohem pomaleji. Jak to, že dávají taky 50 Hz?"
+  - ty: "Víc pólů, míň otáček. Třeba stroj na 300 ot/min potřebuje 20 pólů, tedy p = 10. Pak je 10 · 300 / 60 = 50 Hz."
+  - elektrarnik: "A budič?"
+  - ty: "Rotor je elektromagnet napájený <b>stejnosměrným proudem</b>. Ten vytváří budicí pole, které se točí. Ve statoru se indukuje <b>střídavé napětí</b>."
+  - viktor: "A jak se to připojí do sítě?"
+  - ty: "Až když sedí <b>napětí, kmitočet i fáze</b>. Tomu se říká fázování. Jinak by to dalo ránu."
+  - elektrarnik: "Špatné fázování by otřáslo celou strojovnou. Proto to hlídá automatika i člověk."
+  poznamky:
+  - "Kmitočet generátoru: <b>f = p · n / 60</b>, kde p je počet pólových dvojic."
+  - "Pro 50 Hz: 2 póly = 3 000 ot/min, 4 póly = 1 500, 20 pólů = 300."
+  - "Ve statoru se indukuje <b>střídavé</b> napětí."
+  - "Rotor budí <b>stejnosměrný</b> proud."
+  - "Před připojením k síti musí sedět napětí, kmitočet i fáze."
+  - "V Kníničkách je jedno svislé soustrojí s <b>Kaplanovou turbínou</b>."
+  kroky:
+  - ["Změřit otáčky turbíny", "Sedí otáčky s počtem pólů?"]
+  - ["Spočítat kmitočet", "p krát n děleno šedesáti."]
+  - ["Zkontrolovat budicí proud", "Bez budiče není pole."]
+  - ["Sledovat fázování", "Jen na povel vedoucí, prosím."]
+  odmena: 4000
+  dokonceno: "Generátor běží s kmitočtem 50,00 Hz a Hana kývla."
+- nazev: Noc na hrázi
+  klient: Vodní elektrárna
+  misto: ["strojovna elektrárny", "elektrárna", "Hrázní", 49.23637, 16.51793]
+  problem: "Při noční údržbě je potřeba bezpečně zastavit stroj a zkontrolovat celý systém."
+  temata: ["Magnetické pole", "Elektromagnetická indukce", "Generátory a stroje"]
+  rozhovor:
+  - elektrarnik: "Dneska v noci odstavujeme. Chci, abyste u toho byli, ale poslouchejte povely."
+  - ty: "Nejdřív <b>odlehčit a vypnout</b>, potom <b>odbudit</b>. Kdybychom jen přerušili budicí proud, naindukuje se obrovské napětí."
+  - viktor: "Proč?"
+  - ty: "Cívka brání změně proudu. Čím rychleji proud vypneme, tím větší <b>indukované napětí</b>. Klidně tisíce voltů. Proto je tu <b>zhášecí rezistor</b>."
+  - viktor: "Chápu. To je ta rána, když vypnu motor a jiskří to ve spínači."
+  - elektrarnik: "Přesně. Teď zkontrolujte ložiska a budič. A pak zase naběhneme."
+  - ty: "Rotor stojí, nikdo se ho nedotýká, dokud není <b>zajištěno proti otočení</b>. Voda totiž umí tlačit i na stojící turbínu."
+  - viktor: "Cítím se jako v ponorce."
+  - elektrarnik: "Vítej v elektrárně, která tu slouží od roku 1941."
+  poznamky:
+  - "Přerušení proudu cívkou vyvolá vysoké <b>indukované napětí</b>."
+  - "Zhášecí rezistor nebo dioda ochrání spínač."
+  - "Stroj se před prací zajistí i proti <b>otočení vodou</b>."
+  kroky:
+  - ["Snížit výkon a vypnout", "Podle povelů, ne podle nálady.", "Generátory a stroje"]
+  - ["Odbudit rotor", "Zhášecí rezistor v akci.", "Magnetické pole"]
+  - ["Zajistit rotor proti otočení", "Voda je silnější než my.", "Generátory a stroje"]
+  - ["Zkontrolovat cívky", "Vinutí drží, izolace drží.", "Magnetické pole"]
+  - ["Změřit indukované napětí při zkoušce", "Malé otáčky, malé napětí.", "Elektromagnetická indukce"]
+  - ["Připravit nový start", "Fázování čeká na ráno.", "Elektromagnetická indukce"]
+  odmena: 6500
+  dokonceno: "Stroj je zkontrolovaný a ráno zase jede. Kachny si ničeho nevšimly."
+otazky:
+  "Magnetické pole":
+  - o: "Kde vzniká magnetické pole kolem vodiče s proudem?"
+    s: "V kruzích kolem vodiče"
+    n: ["Jen uvnitř vodiče", "Jen na jeho koncích", "Nikde, pole mají jen magnety"]
+    v: "Siločáry mají tvar kruhů kolem vodiče. Směr určíš pravidlem pravé ruky: palec ukazuje proud, prsty siločáry."
+  - o: "Čím zesílíš elektromagnet?"
+    s: "Víc závitů, větší proud a železné jádro"
+    n: ["Delší přívodní kabel", "Vyšší kmitočet napětí", "Plastové jádro místo železného"]
+    v: "Pole cívky roste s počtem závitů a s proudem. Železo se zmagnetizuje a pole mnohonásobně zesílí."
+  - o: "V jakých jednotkách se měří magnetická indukce B?"
+    s: "V teslech (T)"
+    n: ["V henry (H)", "V siemensech (S)", "V coulombech (C)"]
+    v: "Tesla udává, jak silné pole je. Henry patří indukčnosti cívky, siemens vodivosti a coulomb náboji."
+  - o: "Vodič délky 0,5 m teče proudem 20 A v poli 0,3 T kolmém k vodiči. Jaká je síla?"
+    s: "3 N"
+    n: ["0,03 N", "30 N", "10 N"]
+    v: "F = B · I · l = 0,3 · 20 · 0,5 = 3 N. Na tomto principu pracují elektromotory."
+    vyp: "0.3*20*0.5"
+    d: 2
+  - o: "Co se stane, když u elektromotoru obrátíš směr proudu v cívce rotoru?"
+    s: "Motor se začne točit na druhou stranu"
+    n: ["Motor se zastaví navždy", "Motor se točí stejně, jen tišeji", "Motor začne vyrábět teplo místo pohybu"]
+    v: "Směr síly závisí na směru proudu i pole. Když obrátíš jeden z nich, obrátí se i síla. Když oba, nezmění se nic."
+    d: 2
+  - o: "Dva rovnoběžné vodiče mají proud ve stejném směru. Co se stane?"
+    s: "Přitahují se"
+    n: ["Odpuzují se", "Nijak na sebe nepůsobí", "Vznikne mezi nimi oblouk"]
+    v: "Souhlasné proudy se přitahují, opačné odpuzují. Při zkratu jsou síly obrovské, proto se přípojnice pevně uchycují."
+    d: 3
+  - o: "Proč se elektromagnet přehřívá při trvalém provozu?"
+    s: "Proud v odporu vinutí mění energii v teplo"
+    n: ["Magnetické pole postupně taví železo", "Jádro se při provozu tře o vinutí", "Zdroj zvyšuje napětí, aby magnet udržel"]
+    v: "Ztráty jsou P = R · I². Vyšší teplota navíc zvýší odpor, takže proud i síla klesnou."
+  - o: "Kde je magnetické pole tyčového magnetu nejsilnější?"
+    s: "Na jeho pólech"
+    n: ["Uprostřed", "Všude stejné", "Pět centimetrů nad ním"]
+    v: "Siločáry vycházejí ze severního pólu a vracejí se do jižního, na koncích jsou nejhustší. Pole sílí s hustotou siločar."
+  - o: "K čemu slouží vzduchová mezera v jádru tlumivky?"
+    s: "Omezí nasycení jádra při velkém proudu"
+    n: ["Mezera pole zesílí stokrát", "Mezera chladí jádro vodou", "Mezera zabraňuje korozi"]
+    v: "Vzduch klade magnetickému toku větší odpor než železo. Používá se u tlumivek, aby se jádro při větším proudu nenasytilo."
+    d: 3
+  - o: "Ohneš drát s proudem do cívky o mnoha závitech. Co se stane s polem uvnitř?"
+    s: "Zesílí, pole závitů se sčítají"
+    n: ["Zanikne, pole se vyruší", "Zůstane jako u rovného drátu", "Změní se v elektrické pole"]
+    v: "Uvnitř cívky míří pole všech závitů stejným směrem. Proto má dlouhá cívka uvnitř skoro stejnorodé pole."
+    d: 2
+  "Elektromagnetická indukce":
+  - o: "Kdy se v cívce indukuje napětí?"
+    s: "Když se mění magnetický tok cívkou"
+    n: ["Když v ní magnet klidně leží", "Když je cívka studená", "Když je cívka připojená na baterii"]
+    v: "Rozhoduje změna, ne samotná přítomnost pole. Buď se pohybuje magnet, cívka, nebo se mění proud, který pole vytváří."
+  - o: "Cívka má 200 závitů a tok se změní o 0,01 Wb za 0,5 s. Jaké se indukuje napětí?"
+    s: "4 V"
+    n: ["0,04 V", "2 V", "400 V"]
+    v: "U = N · ΔΦ / Δt = 200 · 0,01 / 0,5 = 4 V. Bez závitů bys dostal jen 0,02 V."
+    vyp: "200*0.01/0.5"
+    d: 2
+  - o: "Vodič délky 0,4 m se pohybuje rychlostí 10 m/s kolmo v poli 0,5 T. Jaké napětí se indukuje?"
+    s: "2 V"
+    n: ["0,2 V", "20 V", "5 V"]
+    v: "U = B · l · v = 0,5 · 0,4 · 10 = 2 V."
+    vyp: "0.5*0.4*10"
+    d: 2
+  - o: "Zdvojnásobíš rychlost otáčení magnetu v cívce. Co se stane s napětím?"
+    s: "Zdvojnásobí se"
+    n: ["Klesne na polovinu", "Nezmění se", "Zčtyřnásobí se"]
+    v: "Napětí je úměrné rychlosti změny toku. Rychleji se mění pole, větší napětí. Zdvojnásobí se i kmitočet."
+    d: 2
+  - o: "Proč jde klikou generátoru točit hůř, když je připojená žárovka?"
+    s: "Indukovaný proud vytváří pole proti pohybu"
+    n: ["Žárovka zvyšuje tření v ložiskách", "Magnet je při svícení těžší", "Žárovka odebírá magnetu jeho sílu natrvalo"]
+    v: "To je Lenzův zákon. Energie na svícení musí odněkud přijít, a dodává ji ten, kdo točí klikou."
+  - o: "Co se stane při rychlém vypnutí proudu velkou cívkou?"
+    s: "Vznikne vysoké napětí a oblouk na kontaktu"
+    n: ["Proud se vrátí do zdroje a nic se nestane", "Cívka se ochladí na bod mrazu", "Napětí okamžitě klesne pod nulu a zůstane tam"]
+    v: "Cívka brání změně proudu a snaží se ho udržet. Proto se používá dioda, zhášecí rezistor nebo varistor."
+    d: 2
+  - o: "V jakých jednotkách se měří magnetický tok?"
+    s: "Ve weberech (Wb)"
+    n: ["V teslech (T)", "V henry (H)", "Ve voltampérech (VA)"]
+    v: "Tok je součin indukce a plochy, 1 Wb = 1 T · 1 m². Tesla je hustota toku, tedy tok na čtvereční metr."
+    d: 2
+  - o: "Cívka má indukčnost 0,5 H a proud v ní klesne z 2 A na nulu za 0,01 s. Jaké napětí se indukuje?"
+    s: "100 V"
+    n: ["1 V", "25 V", "0,01 V"]
+    v: "U = L · ΔI / Δt = 0,5 · 2 / 0,01 = 100 V. Při rychlejším vypnutí by napětí bylo ještě vyšší."
+    vyp: "0.5*2/0.01"
+    d: 3
+    cas: 120
+  - o: "K čemu slouží dioda paralelně k cívce relé?"
+    s: "Odvede proud při vypnutí a zabrání napěťové špičce"
+    n: ["Zrychlí sepnutí relé", "Změní stejnosměrný proud na střídavý", "Zvýší napětí cívky na dvojnásobek"]
+    v: "Energie cívky se vybije přes diodu a spínací tranzistor nedostane vysoké napětí. Zapojuje se v závěrném směru vůči napájení."
+    d: 3
+  - o: "Kde se elektromagnetická indukce v praxi využívá?"
+    s: "V transformátoru a v indukční varné desce"
+    n: ["V klasické žárovce s vláknem", "V olověném akumulátoru", "V rezistoru topidla"]
+    v: "V obou se mění magnetické pole a tím se indukuje napětí nebo proud. V indukční desce ohřívá proud dno hrnce."
+  "Generátory a stroje":
+  - o: "Kolik otáček za minutu musí mít dvoupólový generátor pro 50 Hz?"
+    s: "3 000"
+    n: ["1 500", "50", "300"]
+    v: "Dvoupólový stroj má p = 1, takže n = 60 · f / p = 60 · 50 / 1 = 3 000 ot/min."
+    vyp: "60*50/1"
+    d: 2
+  - o: "Generátor běží na 500 ot/min a má 6 pólových dvojic. Jaký kmitočet dává?"
+    s: "50 Hz"
+    n: ["25 Hz", "100 Hz", "12 Hz"]
+    v: "f = p · n / 60, tedy 6 · 500 / 60 = 50 Hz. Pomalé stroje mají proto hodně pólů."
+    vyp: "6*500/60"
+    d: 3
+    cas: 120
+  - o: "Kde se v generátoru indukuje střídavé napětí?"
+    s: "Ve vinutí, kolem kterého se točí magnetické pole"
+    n: ["V ložiskách", "V turbíně", "V regulátoru vody"]
+    v: "Rotor vytváří pole a stator má vinutí, ve kterém se napětí indukuje. U malých strojů může být uspořádání opačné."
+  - o: "Proč mají generátory pomaloběžných vodních turbín mnoho pólů?"
+    s: "Aby i při malých otáčkách dávaly 50 Hz"
+    n: ["Pomalé otáčky šetří vodu v přehradě", "Rychlá turbína by vyráběla studený proud", "Víc pólů zlevňuje generátor na polovinu"]
+    v: "Kmitočet je součin pólových dvojic a otáček. Málo otáček se vyrovná větším počtem pólů."
+    d: 2
+  - o: "Co musí souhlasit, než se generátor připojí k síti?"
+    s: "Napětí, kmitočet a fáze"
+    n: ["Jen teplota ložisek", "Výkon a počet závitů", "Napětí a barva vodičů"]
+    v: "Tomu se říká fázování. Při špatném úhlu by vznikl velký ráz proudu, který poškodí stroj i vedení."
+    d: 2
+  - o: "Zvýšíš budicí proud generátoru. Co se stane?"
+    s: "Vzroste indukované napětí"
+    n: ["Klesne kmitočet", "Zpomalí se turbína na nulu", "Klesne napětí na polovinu"]
+    v: "Silnější pole rotoru indukuje větší napětí. Kmitočet určují otáčky a počet pólů, budicí proud ho nezmění."
+    d: 3
+  - o: "Proč se do generátoru přivádí stejnosměrný budicí proud?"
+    s: "Vytváří magnetické pole rotoru"
+    n: ["Pohání turbínu", "Chladí vinutí statoru", "Mění střídavé napětí na stejnosměrné"]
+    v: "Rotor je elektromagnet. Díky nastavitelnému budicímu proudu se dá udržovat napětí v povolených mezích."
+  - o: "Přečerpávací elektrárna v noci čerpá vodu nahoru. Kde se ukládá energie?"
+    s: "Ve zvýšené poloze vody"
+    n: ["V magnetickém poli generátoru", "V akumulátoru vedle turbíny", "V elektrickém poli vedení"]
+    v: "Energie se uloží jako potenciální. Když je potřeba, voda teče dolů a stroj běží jako generátor."
+    d: 2
+  - o: "Generátor dodává 500 kW a celé soustrojí má účinnost 80 %. Jaký výkon musí dodat voda?"
+    s: "625 kW"
+    n: ["400 kW", "580 kW", "500 kW"]
+    v: "P₁ = P₂ / η = 500 kW / 0,8 = 625 kW. Zbytek se ztratí třením, teplem a prouděním."
+    vyp: "500/0.8"
+    d: 3
+    cas: 120
+  - o: "Co znamená výkon elektrárny 3,5 MW?"
+    s: "Dokáže dodávat 3 500 kW"
+    n: ["Vyrobí za rok 3,5 kWh", "Má napětí 3,5 milionu voltů", "Spotřebuje 3,5 tuny vody"]
+    v: "Megawatt je milion wattů, tedy 3,5 MW = 3 500 kW. Kolik energie vyrobí, závisí na době provozu a průtoku vody."
+    d: 2
+zaver:
+- marta: "Elektrárna běží, exkurze ví, proč se elektřina netočí zadarmo. Ota pozdravuje."
+- viktor: "Nejvíc mě dostalo, že cívka umí vyrobit tisíce voltů při obyčejném vypnutí."
+- ty: "A to si na to dáme pozor i jinde, třeba u motorů."
+- marta: "Nahoře nad Obřany stojí vysílač. Něco tam ladí na špatnou frekvenci."
+zdroje:
+- ["ČEZ: Malá vodní elektrárna Brno Kníničky", "https://www.cez.cz/cs/o-cez/vyrobni-zdroje/obnovitelne-zdroje/voda/vodni-elektrarny/ceska-republika/brno-kninicky-58169"]
+- ["Encyklopedie fyziky: Elektromagnetická indukce", "http://fyzika.jreichl.com/main.article/view/302-elektromagneticka-indukce"]
+- ["Encyklopedie fyziky: Generátor střídavého proudu", "http://fyzika.jreichl.com/main.article/view/324-generator-stridaveho-proudu"]
+- ["Encyklopedie fyziky: Vlastní indukce", "http://fyzika.jreichl.com/main.article/view/307-vlastni-indukce"]

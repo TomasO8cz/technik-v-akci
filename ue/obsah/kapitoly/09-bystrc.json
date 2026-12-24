@@ -1,0 +1,940 @@
+{
+ "id": "09-bystrc",
+ "poradi": 9,
+ "mestska_cast": "Brno-Bystrc",
+ "nazev": "Loď na baterky",
+ "tema": "Akumulátory a nabíjení",
+ "popis": "Na přehradě se jezdí na elektřinu už desítky let. Zjisti, proč loďka z půjčovny nedojede, spočítej kapacitu a nauč se zacházet s lithiem i olovem.",
+ "obtiznost": 2,
+ "rvp": [
+  "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Základy elektrochemie",
+  "26-41-L/01 Mechanik elektrotechnik, okruh Elektrotechnický základ: Elektrochemie"
+ ],
+ "cile": [
+  "rozlišit primární a sekundární články",
+  "spočítat kapacitu, energii a dobu provozu akumulátoru",
+  "porovnat olověný a lithiový akumulátor",
+  "bezpečně nabíjet a poznat poškozenou baterii"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "kapitan",
+   "jmeno": "Kapitánka Dana",
+   "role": "kapitánka lodi",
+   "barva": "#0ea5e9"
+  },
+  {
+   "klic": "pujcovna",
+   "jmeno": "Radek",
+   "role": "majitel půjčovny loděk",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "hasic",
+   "jmeno": "Hasič Marek",
+   "role": "velitel zásahu",
+   "barva": "#dc2626"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Přístaviště v Bystrci. Dopravní podnik tu jezdí na elektřinu od roku <b>1946</b>."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Loď na baterky? A to jsem si myslel, že elektromobily jsou novinka."
+  },
+  {
+   "kdo": "marta",
+   "text": "Půjčovna loděk nám píše, že jejich nová baterie vydrží půlku toho, co slibuje štítek."
+  },
+  {
+   "kdo": "ty",
+   "text": "Kdo ji dodal?"
+  },
+  {
+   "kdo": "marta",
+   "text": "Hádej. Žlutý blesk v kolečku."
+  }
+ ],
+ "mise": [
+  {
+   "id": "09-m1",
+   "nazev": "Co je v baterii",
+   "klient": "Lodní doprava",
+   "misto": {
+    "popis": "přístaviště lodí",
+    "typ": "přístaviště",
+    "ulice": "Přístaviště",
+    "lat": 49.22834,
+    "lon": 16.52204
+   },
+   "problem": "Před sezonou je potřeba zkontrolovat akumulátory na lodi a vysvětlit posádce, co hlídat.",
+   "temata": [
+    "Články a chemie"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "kapitan",
+     "text": "Pod palubou máme pohon na akumulátory. Žádný dým, žádný hluk. Turisti slyší kachny."
+    },
+    {
+     "kdo": "ty",
+     "text": "Akumulátor je z <b>článků</b>. V každém probíhá <b>chemická reakce</b>, která tlačí elektrony z jedné elektrody na druhou."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Olověný článek dává asi <b>2 volty</b>. Autobaterie má tedy šest článků v sérii: 6 · 2 V = 12 V."
+    },
+    {
+     "kdo": "kapitan",
+     "text": "A proč ho jde nabíjet a tužkovku z rádia ne?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Obyčejná tužková baterie je <b>primární</b> článek, reakce v ní probíhá jen jedním směrem. Akumulátor je <b>sekundární</b>, proudem ji otočíme zpátky."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Klasický olověný při nabíjení bublá. Co to je?"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Vodík a kyslík</b> z vody v elektrolytu. Proto se tu <b>větrá</b>, nekouří a nejiskří. Vodík se vzduchem vybuchuje."
+    },
+    {
+     "kdo": "kapitan",
+     "text": "Kyselinu tu máme v kanystru. Jak s ní zacházet?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Brýle a rukavice. A když se ředí: <b>kyselina do vody</b>, nikdy obráceně. Voda nalitá do kyseliny se vaří a prská."
+    },
+    {
+     "kdo": "kapitan",
+     "text": "Tak vyplouváme. A kachny zůstanou v klidu."
+    }
+   ],
+   "poznamky": [
+    "<b>Primární</b> článek se nabíjet nesmí, <b>sekundární</b> (akumulátor) ano.",
+    "Olověný článek má jmenovitě <b>2 V</b>, šest v sérii dá 12 V.",
+    "Li-ion článek má <b>3,6 až 3,7 V</b>, LFP článek <b>3,2 V</b>, NiMH <b>1,2 V</b>.",
+    "Při nabíjení olova vzniká <b>vodík</b>: větrat, nekouřit, nejiskřit.",
+    "Ředění: <b>kyselina do vody</b>, nikdy naopak."
+   ],
+   "kroky": [
+    {
+     "nazev": "Zkontrolovat větrání prostoru",
+     "hlaska": "Vodík nemá rád zavřená okna.",
+     "tema": "Články a chemie"
+    },
+    {
+     "nazev": "Změřit napětí článků",
+     "hlaska": "Který z nich zaostává?",
+     "tema": "Články a chemie"
+    },
+    {
+     "nazev": "Zkontrolovat hladinu elektrolytu",
+     "hlaska": "Dolévá se destilovaná voda.",
+     "tema": "Články a chemie"
+    },
+    {
+     "nazev": "Dotáhnout svorky izolovaným klíčem",
+     "hlaska": "Klíč přes obě svorky je zkrat.",
+     "tema": "Články a chemie"
+    }
+   ],
+   "odmena": 3000,
+   "dokonceno": "Loď vyplula a pod palubou to voní čistotou, ne vodíkem."
+  },
+  {
+   "id": "09-m2",
+   "nazev": "Loďka, která nedojede",
+   "klient": "Půjčovna loděk Radek",
+   "misto": {
+    "popis": "půjčovna loděk",
+    "typ": "půjčovna",
+    "ulice": "Přístavní",
+    "lat": 49.22852,
+    "lon": 16.52296
+   },
+   "problem": "Loďka má jezdit čtyři hodiny, ale zákazníky vrací po hodině a půl vesly.",
+   "temata": [
+    "Kapacita a energie"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "pujcovna",
+     "text": "Podle štítku má baterie 100 ampérhodin. Motor bere 25 ampérů. Měla by vydržet čtyři hodiny."
+    },
+    {
+     "kdo": "ty",
+     "text": "To máš správně. <b>Doba = kapacita / proud</b>: 100 Ah / 25 A = 4 h. Teoreticky."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Zapojíme zátěž a měříme. Zkusíme zkušební vybití."
+    },
+    {
+     "kdo": "ty",
+     "text": "Vydržela hodinu a půl. Skutečná kapacita je 25 A · 1,5 h = 37,5 Ah. Ani polovina slíbené."
+    },
+    {
+     "kdo": "pujcovna",
+     "text": "Takže mě někdo okradl?"
+    },
+    {
+     "kdo": "viktor",
+     "text": "Koukni na články uvnitř: nápis 9 900 mAh. Válečky téhle velikosti s takovou kapacitou nikdo nevyrábí. SidiVolt!"
+    },
+    {
+     "kdo": "ty",
+     "text": "A počítej i s <b>energií</b>: W = U · Q. Tahle baterie má 12,8 V · 100 Ah = 1 280 Wh, podle štítku. Ve skutečnosti jen asi 480 Wh."
+    },
+    {
+     "kdo": "pujcovna",
+     "text": "A když pojedu pomaleji?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Dojedeš dál. Poloviční výkon znamená poloviční proud a dvojnásobnou dobu. A v <b>chladu</b> vydrží každá baterie míň."
+    },
+    {
+     "kdo": "pujcovna",
+     "text": "Dobře. Loďky dostanou pořádné baterie a zákazníci si vesla nechají jen pro radost."
+    }
+   ],
+   "poznamky": [
+    "Kapacita: <b>Q = I · t</b>, jednotka ampérhodina (Ah).",
+    "Doba provozu: <b>t = Q / I</b>. Počítej s rezervou.",
+    "Energie: <b>W = U · Q</b>, jednotka watthodina (Wh).",
+    "Sériově zapojené články: součet napětí. Paralelní: součet kapacit.",
+    "Kapacita klesá s chladem, stářím a velkým proudem.",
+    "Podezřele velká kapacita za málo peněz = padělek."
+   ],
+   "kroky": [
+    {
+     "nazev": "Změřit kapacitu vybíjením",
+     "hlaska": "Zátěž běží, stopky taky.",
+     "tema": "Kapacita a energie"
+    },
+    {
+     "nazev": "Spočítat skutečnou kapacitu",
+     "hlaska": "Ampéry krát hodiny.",
+     "tema": "Kapacita a energie"
+    },
+    {
+     "nazev": "Porovnat s údajem výrobce",
+     "hlaska": "Papír versus skutečnost.",
+     "tema": "Kapacita a energie"
+    },
+    {
+     "nazev": "Navrhnout baterii s rezervou",
+     "hlaska": "Aby nikdo nevesloval domů.",
+     "tema": "Kapacita a energie"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Loďky jezdí čtyři hodiny. Falešné články jsou v krabici s důkazy."
+  },
+  {
+   "id": "09-m3",
+   "nazev": "Kouř na břehu",
+   "klient": "Kemp u přehrady",
+   "misto": {
+    "popis": "kemp u přehrady",
+    "typ": "kemp",
+    "ulice": "Rakovecká",
+    "lat": 49.24679,
+    "lon": 16.49021
+   },
+   "problem": "Ve stanu hoří nabíjená baterie elektrokoloběžky a lidé ji zkouší uhasit ručníkem.",
+   "temata": [
+    "Nabíjení a bezpečnost"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "hasic",
+     "text": "Zásah skončil. Hořela baterie koloběžky, nabíjela se na spacáku a nikdo u ní nebyl."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Lithium zase? Vždyť je to jen koloběžka."
+    },
+    {
+     "kdo": "hasic",
+     "text": "Lithiový článek, když se poškodí nebo přebije, se začne sám ohřívat. Teplo spustí další články. Jmenuje se to <b>tepelný únik</b>."
+    },
+    {
+     "kdo": "ty",
+     "text": "Proto má baterie <b>BMS</b>. Hlídá napětí každého článku, proud i teplotu a při potížích ji odpojí."
+    },
+    {
+     "kdo": "hasic",
+     "text": "V téhle žádná nebyla. A nabíječka taky ne ta správná. Ta druhá prý byla levnější."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Lithiový článek se nabíjí nejvýš na <b>4,2 V</b>. Nabíječka na olovo ho klidně přebije."
+    },
+    {
+     "kdo": "hasic",
+     "text": "A když už hoří: <b>odpojit nabíječku</b>, pryč od lidí a zavolat <b>150</b>. Články chladíme velkým množstvím vody, protože se samy znovu zahřívají."
+    },
+    {
+     "kdo": "ty",
+     "text": "Takže nabíjet na nehořlavém podkladu, ne přes noc, ne na únikové cestě a vždycky tou správnou nabíječkou."
+    },
+    {
+     "kdo": "hasic",
+     "text": "A nafouklou, horkou nebo promáčknutou baterii už nikdy nenabíjet. Odevzdat do sběru."
+    }
+   ],
+   "poznamky": [
+    "Li-ion článek se nabíjí nejvýš na <b>4,2 V</b>, LFP na <b>3,65 V</b>.",
+    "<b>BMS</b> hlídá napětí článků, proud a teplotu.",
+    "Nabíjej <b>pod dohledem</b>, na nehořlavém podkladu, ne na chodbě.",
+    "Nafouklou, horkou nebo mechanicky poškozenou baterii <b>nenabíjej</b>.",
+    "Požár baterie: odpojit nabíječku, volat <b>150</b>, chladit velkým množstvím vody.",
+    "Vysloužilé baterie patří do <b>sběru</b>, ne do koše."
+   ],
+   "kroky": [
+    {
+     "nazev": "Zkontrolovat nabíječku",
+     "hlaska": "Napětí i konektor musí sedět.",
+     "tema": "Nabíjení a bezpečnost"
+    },
+    {
+     "nazev": "Zkontrolovat baterie v kempu",
+     "hlaska": "Nafouklé hned vyřadit.",
+     "tema": "Nabíjení a bezpečnost"
+    },
+    {
+     "nazev": "Zřídit nabíjecí místo",
+     "hlaska": "Beton, větrání, dohled.",
+     "tema": "Nabíjení a bezpečnost"
+    },
+    {
+     "nazev": "Vysvětlit pravidla kempu",
+     "hlaska": "Spacák není nabíjecí stanice.",
+     "tema": "Nabíjení a bezpečnost"
+    }
+   ],
+   "odmena": 3000,
+   "dokonceno": "Kemp má nabíjecí místo s dohledem. Od té doby tam nic nehořelo."
+  },
+  {
+   "id": "09-m4",
+   "nazev": "Parník bez páry",
+   "klient": "Lodní doprava",
+   "misto": {
+    "popis": "přístaviště lodí",
+    "typ": "přístaviště",
+    "ulice": "Přístaviště",
+    "lat": 49.22834,
+    "lon": 16.52204
+   },
+   "problem": "Dana chce připravit náhradní zdroj a nabíjecí místo pro celou sezonu.",
+   "temata": [
+    "Články a chemie",
+    "Kapacita a energie",
+    "Nabíjení a bezpečnost"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "kapitan",
+     "text": "Potřebujeme zálohu pro osvětlení a vysílačku. A místo, kde se budou baterie nabíjet."
+    },
+    {
+     "kdo": "ty",
+     "text": "Vysílačka a osvětlení berou 120 W po osm hodin. To je 0,12 kW · 8 h = 0,96 kWh."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Na 24 voltech: 960 Wh / 24 V = 40 Ah. S rezervou vezmu dvojnásobek."
+    },
+    {
+     "kdo": "ty",
+     "text": "A baterii nikdy nevybíjet do dna. Olovu škodí hluboké vybití, lithiu zase úplné vybití a dlouhé skladování plně nabité."
+    },
+    {
+     "kdo": "kapitan",
+     "text": "Kam tu nabíječku?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Do odděleného větraného prostoru, na nehořlavý podklad, s hlásičem kouře. A jen nabíječka pro <b>stejnou chemii</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A na štítek napíšeme, co je to za typ. Aby někdo nenabíjel lithium jako olovo."
+    },
+    {
+     "kdo": "kapitan",
+     "text": "Připlouváme. Loď Dallas zdraví."
+    }
+   ],
+   "poznamky": [
+    "Energie zálohy: <b>výkon krát doba</b>, kapacita pak <b>Q = W / U</b>.",
+    "Nabíječka musí odpovídat <b>typu</b> baterie i napětí.",
+    "Stopa: články <b>SidiVolt</b> s nápisem 9 900 mAh."
+   ],
+   "kroky": [
+    {
+     "nazev": "Spočítat energii zálohy",
+     "hlaska": "Watty krát hodiny.",
+     "tema": "Kapacita a energie"
+    },
+    {
+     "nazev": "Navrhnout kapacitu",
+     "hlaska": "S rezervou, vždycky.",
+     "tema": "Kapacita a energie"
+    },
+    {
+     "nazev": "Zkontrolovat chemii článků",
+     "hlaska": "Olovo není lithium.",
+     "tema": "Články a chemie"
+    },
+    {
+     "nazev": "Změřit napětí na článcích",
+     "hlaska": "Kdo je slabší?",
+     "tema": "Články a chemie"
+    },
+    {
+     "nazev": "Zařídit nabíjecí prostor",
+     "hlaska": "Vzduch, beton, hlásič.",
+     "tema": "Nabíjení a bezpečnost"
+    },
+    {
+     "nazev": "Nastavit správnou nabíječku",
+     "hlaska": "Špatná nabíječka je zápalka.",
+     "tema": "Nabíjení a bezpečnost"
+    }
+   ],
+   "odmena": 6000,
+   "dokonceno": "Záloha drží celý večer a loď je připravená na sezonu."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "marta",
+   "text": "Lodě plují, kemp nabíjí bezpečně a my máme další falešné baterie."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Kdyby někdo jel na tomhle padělku přes přehradu, uvízl by uprostřed. To už není legrace."
+  },
+  {
+   "kdo": "ty",
+   "text": "Proto na SidiVolt musí někdo přijít. Zatím pořád jen sbíráme důkazy."
+  },
+  {
+   "kdo": "marta",
+   "text": "Hned nad námi je hráz a v ní elektrárna. Kníničky. Tam se elektřina rodí z vody."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "09-a01",
+   "tema": "Články a chemie",
+   "text": "Jaké jmenovité napětí má olověný článek?",
+   "moznosti": [
+    "Asi 2 V",
+    "1,2 V",
+    "3,7 V",
+    "12 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Olověný článek má asi 2 V, proto se do autobaterie zapojuje šest článků do série.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "09-a02",
+   "tema": "Články a chemie",
+   "text": "Kolik článků má olověný akumulátor 12 V?",
+   "moznosti": [
+    "6",
+    "3",
+    "12",
+    "10"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Každý článek má jmenovitě 2 V, takže 12 V / 2 V = 6 článků zapojených do série.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vypocet": "12/2"
+  },
+  {
+   "id": "09-a03",
+   "tema": "Články a chemie",
+   "text": "Čím se liší primární článek od akumulátoru?",
+   "moznosti": [
+    "Primární se nesmí nabíjet, akumulátor ano",
+    "Primární má vždy vyšší napětí",
+    "Akumulátor nemá elektrolyt",
+    "Primární dává střídavý proud"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V primárním článku je reakce nevratná. Pokus o jeho nabíjení může způsobit vytečení nebo výbuch.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "09-a04",
+   "tema": "Články a chemie",
+   "text": "Který plyn vzniká při nabíjení olověného akumulátoru a hrozí výbuchem?",
+   "moznosti": [
+    "Vodík",
+    "Dusík",
+    "Oxid uhličitý",
+    "Helium"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Přebytečný proud rozkládá vodu na vodík a kyslík. Vodík se vzduchem vybuchuje, proto se nabíjí ve větraném prostoru.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "09-a05",
+   "tema": "Články a chemie",
+   "text": "Jak správně ředíš kyselinu sírovou?",
+   "moznosti": [
+    "Kyselinu liju do vody, pomalu a za míchání",
+    "Vodu liju do kyseliny, co nejrychleji",
+    "Obojí smíchám naráz v uzavřené láhvi",
+    "Kyselinu ředím lihem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při ředění vzniká hodně tepla. Voda nalitá do kyseliny se začne vařit a kyselina vystříkne. Patří k tomu brýle a rukavice.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "09-a06",
+   "tema": "Články a chemie",
+   "text": "Proč se klemy autobaterie odpojují nejdřív od záporného pólu?",
+   "moznosti": [
+    "Aby klíč při dotyku karoserie nezkratoval baterii",
+    "Aby se baterie mezitím nabila",
+    "Aby kyselina stekla na jednu stranu",
+    "Aby se nevybil alternátor"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Karoserie je spojená se záporným pólem. Když klíč na kladném pólu dotkneš karoserie, vznikne zkrat. Po odpojení mínusu už ne.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "09-a07",
+   "tema": "Články a chemie",
+   "text": "Která baterie má v běžném provedení nejvyšší napětí na jeden článek?",
+   "moznosti": [
+    "Lithium-iontová",
+    "Olověná",
+    "Niklmetalhydridová",
+    "Niklkadmiová"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Li-ion má 3,6 až 3,7 V, olovo 2 V a NiMH i NiCd 1,2 V. Proto je lithium lehčí na stejnou energii.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "09-a08",
+   "tema": "Články a chemie",
+   "text": "Tři články Li-ion 3,6 V zapojíš do série. Jaké dostaneš napětí?",
+   "moznosti": [
+    "10,8 V",
+    "3,6 V",
+    "1,2 V",
+    "7,2 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V sérii se napětí sčítají: 3 · 3,6 V = 10,8 V. Takové baterie najdeš v noteboocích.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "3*3.6"
+  },
+  {
+   "id": "09-a09",
+   "tema": "Články a chemie",
+   "text": "Co se v olověném akumulátoru kontroluje a doplňuje?",
+   "moznosti": [
+    "Hladina elektrolytu, dolévá se destilovaná voda",
+    "Hladina oleje, dolévá se motorový olej",
+    "Hladina paliva, dolévá se benzin",
+    "Hladina chladicí kapaliny z auta"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Voda se při nabíjení rozkládá, kyselina zůstává. Bezúdržbové baterie se neotvírají a voda se do nich nedolévá.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "09-a10",
+   "tema": "Články a chemie",
+   "text": "Kde v akumulátoru probíhá chemická reakce?",
+   "moznosti": [
+    "Mezi elektrodami a elektrolytem",
+    "Jen v kabelu mezi svorkami",
+    "V plastovém obalu",
+    "Ve vzduchu nad článkem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Elektrody jsou z různých materiálů a elektrolyt mezi nimi přenáší ionty. Elektrony mezitím projdou spotřebičem.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "09-b01",
+   "tema": "Kapacita a energie",
+   "text": "Akumulátor 60 Ah napájí spotřebič proudem 5 A. Jak dlouho vydrží?",
+   "moznosti": [
+    "12 h",
+    "300 h",
+    "0,08 h",
+    "55 h"
+   ],
+   "spravna": 0,
+   "vysvetleni": "t = Q / I = 60 Ah / 5 A = 12 h. V praxi méně, protože kapacita s proudem a stářím klesá.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "60/5"
+  },
+  {
+   "id": "09-b02",
+   "tema": "Kapacita a energie",
+   "text": "Baterie dodávala 8 A po dobu 3 hodin, než se vybila. Jaká je její kapacita?",
+   "moznosti": [
+    "24 Ah",
+    "2,7 Ah",
+    "11 Ah",
+    "240 Ah"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Q = I · t = 8 A · 3 h = 24 Ah.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "8*3"
+  },
+  {
+   "id": "09-b03",
+   "tema": "Kapacita a energie",
+   "text": "Baterie má 48 V a 20 Ah. Kolik energie obsahuje?",
+   "moznosti": [
+    "960 Wh",
+    "2,4 Wh",
+    "68 Wh",
+    "9 600 Wh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "W = U · Q = 48 V · 20 Ah = 960 Wh, tedy skoro jedna kilowatthodina.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "48*20"
+  },
+  {
+   "id": "09-b04",
+   "tema": "Kapacita a energie",
+   "text": "Notebook má baterii 15 V a 60 Wh. Jaká je její kapacita?",
+   "moznosti": [
+    "4 Ah",
+    "900 Ah",
+    "0,25 Ah",
+    "45 Ah"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Q = W / U = 60 Wh / 15 V = 4 Ah, tedy 4 000 mAh.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "60/15"
+  },
+  {
+   "id": "09-b05",
+   "tema": "Kapacita a energie",
+   "text": "Loďka má příkon 500 W. Na kolik hodin jí vystačí 1,5 kWh?",
+   "moznosti": [
+    "3 h",
+    "0,33 h",
+    "7,5 h",
+    "33 h"
+   ],
+   "spravna": 0,
+   "vysvetleni": "t = W / P = 1,5 kWh / 0,5 kW = 3 h.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "1.5/0.5"
+  },
+  {
+   "id": "09-b06",
+   "tema": "Kapacita a energie",
+   "text": "Článek o velikosti tužkové baterie má prý kapacitu 9 900 mAh. Co si o tom myslíš?",
+   "moznosti": [
+    "Údaj je nesmyslný, takový článek neexistuje",
+    "Je to běžná hodnota pro lithium",
+    "Článek bude mít dvojnásobné napětí",
+    "Článek vydrží dvakrát tolik nabití"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kapacita souvisí s objemem. I větší článek 18650 má v dobrém provedení zhruba třetinu téhle hodnoty. Přehnaný údaj je znak padělku.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "09-b07",
+   "tema": "Kapacita a energie",
+   "text": "Co se stane s kapacitou akumulátoru v mrazu?",
+   "moznosti": [
+    "Klesne, reakce běží pomaleji",
+    "Vzroste, protože je sucho",
+    "Zůstane úplně stejná",
+    "Změní se na střídavou"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Proto zimou špatně startují auta a kratší dojezd mají i elektromobily. Li-ion se navíc pod nulou obvykle nesmí nabíjet.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "09-b08",
+   "tema": "Kapacita a energie",
+   "text": "Dva akumulátory 12 V a 100 Ah zapojíš do série. Kolik energie mají dohromady?",
+   "moznosti": [
+    "2 400 Wh",
+    "1 200 Wh",
+    "24 Wh",
+    "4 800 Wh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V sérii je 24 V a stále 100 Ah: 24 V · 100 Ah = 2 400 Wh. Energie je součet obou, ať je zapojíš jakkoli.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vypocet": "2*12*100"
+  },
+  {
+   "id": "09-b09",
+   "tema": "Kapacita a energie",
+   "text": "Spotřebič bere 30 W z baterie 12 V. Jaký proud teče?",
+   "moznosti": [
+    "2,5 A",
+    "0,4 A",
+    "360 A",
+    "42 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "I = P / U = 30 W / 12 V = 2,5 A.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "30/12"
+  },
+  {
+   "id": "09-b10",
+   "tema": "Kapacita a energie",
+   "text": "Zařízení o příkonu 24 W má pracovat 10 h z baterie 24 V. Jakou kapacitu zvolíš s rezervou 50 %?",
+   "moznosti": [
+    "15 Ah",
+    "10 Ah",
+    "240 Ah",
+    "5 Ah"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Potřeba je 24 W · 10 h = 240 Wh a 240 Wh / 24 V = 10 Ah. S padesátiprocentní rezervou 10 Ah · 1,5 = 15 Ah.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "24*10/24*1.5"
+  },
+  {
+   "id": "09-c01",
+   "tema": "Nabíjení a bezpečnost",
+   "text": "Na jaké nejvyšší napětí se nabíjí běžný Li-ion článek?",
+   "moznosti": [
+    "4,2 V",
+    "3,2 V",
+    "5 V",
+    "12 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Přebití nad 4,2 V vede k zahřívání a požáru. Články LFP se nabíjejí na 3,65 V.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "09-c02",
+   "tema": "Nabíjení a bezpečnost",
+   "text": "Co dělá BMS v lithiové baterii?",
+   "moznosti": [
+    "Hlídá články a odpojí baterii při nebezpečí",
+    "Mění baterii na střídavou",
+    "Zvyšuje kapacitu na dvojnásobek",
+    "Ohřívá baterii v zimě přes síť"
+   ],
+   "spravna": 0,
+   "vysvetleni": "BMS měří napětí každého článku, proud a teplotu. Chrání proti přebití, vybití, zkratu a vyrovnává články.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "09-c03",
+   "tema": "Nabíjení a bezpečnost",
+   "text": "Proč baterii elektrokoloběžky nenabíjíš přes noc na chodbě?",
+   "moznosti": [
+    "Hoří prudce a chodba je úniková cesta",
+    "V noci je nižší napětí v zásuvce",
+    "Baterie potřebuje denní světlo",
+    "Na chodbě je chladno"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Hasiči doporučují nabíjet pod dohledem, na nehořlavém podkladu a mimo únikové cesty. Požár lithiové baterie zesílí během desítek sekund.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "09-c04",
+   "tema": "Nabíjení a bezpečnost",
+   "text": "Baterie je po pádu vyboulená a horká. Co uděláš?",
+   "moznosti": [
+    "Odnesu ji na nehořlavé místo a do sběru, nenabíjím",
+    "Zatlačím ji zpátky a nabiju ji",
+    "Schovám ji do zásuvky do rána",
+    "Propíchnu ji, ať vyfoukne"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vyboulení je plyn z rozkladu elektrolytu. Každé další nabití může spustit požár. Manipuluj s ní opatrně a mimo hořlavé věci.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "09-c05",
+   "tema": "Nabíjení a bezpečnost",
+   "text": "Lithiová baterie začne hořet. Co uděláš?",
+   "moznosti": [
+    "Odpojím nabíječku, volám 150 a držím odstup",
+    "Přikryju ji peřinou",
+    "Vezmu ji do ruky a vyhodím z okna",
+    "Zkusím ji ještě rychle dobít"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Lithiové články při rozkladu samy uvolňují teplo i kyslík a plameny vystřelují. Hasiči je chladí velkým množstvím vody. Pryč s lidmi a volat pomoc.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "09-c06",
+   "tema": "Nabíjení a bezpečnost",
+   "text": "Proč nestačí na lithiovou baterii nabíječka na olovo?",
+   "moznosti": [
+    "Má jiné napětí i průběh nabíjení a baterii přebije",
+    "Má příliš krátký kabel",
+    "Nabíjí jen v noci",
+    "Má konektor jiné barvy"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Lithium se nabíjí stálým proudem a pak stálým napětím a na konci se vypne. Nabíječka na olovo ho drží na příliš vysokém napětí.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "09-c07",
+   "tema": "Nabíjení a bezpečnost",
+   "text": "Proč článkům Li-ion škodí úplné vybití pod dovolenou mez?",
+   "moznosti": [
+    "Měď z elektrody se rozpustí a článek může zkratovat",
+    "Článek zvýší napětí nad 5 V",
+    "Elektrolyt změní barvu a zhoustne",
+    "Kapacita se zdvojnásobí a přetíží vodiče"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Pod minimálním napětím se rozpouští měděný proudový sběrač. Při dalším nabíjení může vzniknout vnitřní zkrat. Proto BMS vybíjení včas zastaví.",
+   "obtiznost": 3,
+   "cas": 60
+  },
+  {
+   "id": "09-c08",
+   "tema": "Nabíjení a bezpečnost",
+   "text": "Kam patří vysloužilý akumulátor?",
+   "moznosti": [
+    "Do sběru baterií",
+    "Do směsného odpadu",
+    "Do kovového šrotu za domem",
+    "Do kontejneru na plasty"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Obsahuje olovo, lithium, nikl nebo kobalt. Tyto látky znečišťují vodu a dají se recyklovat. Sběr je povinný a bezplatný.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "09-c09",
+   "tema": "Nabíjení a bezpečnost",
+   "text": "Baterie 100 Ah se nabíjí proudem 20 A. Jak dlouho trvá nabíjení, když je úplně prázdná? (ztráty zanedbej)",
+   "moznosti": [
+    "5 h",
+    "0,2 h",
+    "2 h",
+    "20 h"
+   ],
+   "spravna": 0,
+   "vysvetleni": "t = Q / I = 100 Ah / 20 A = 5 h. Ve skutečnosti déle, protože se na konci proud snižuje a část energie se ztratí.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "100/20"
+  },
+  {
+   "id": "09-c10",
+   "tema": "Nabíjení a bezpečnost",
+   "text": "Které místo je nejbezpečnější pro nabíjení více baterií najednou?",
+   "moznosti": [
+    "Nehořlavý podklad s větráním a dohledem",
+    "Dřevěná police nad postelí",
+    "Kartonová krabice pod schody",
+    "Zavřená skříň na chodbě"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Beton nebo dlažba nechytí a větrání odvede teplo i plyny. Nabíječky nesmí být přikryté a místo má mít hlásič kouře.",
+   "obtiznost": 2,
+   "cas": 60
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "Encyklopedie fyziky: Olověný akumulátor",
+   "url": "http://fyzika.jreichl.com/main.article/view/1707-oloveny-akumulator"
+  },
+  {
+   "nazev": "Encyklopedie fyziky: Lithiové akumulátory",
+   "url": "http://fyzika.jreichl.com/main.article/view/1708-lithiove-akumulatory"
+  },
+  {
+   "nazev": "Battery University: Charging Lithium-ion",
+   "url": "https://batteryuniversity.com/article/bu-409-charging-lithium-ion"
+  },
+  {
+   "nazev": "DPMB: Lodní doprava",
+   "url": "https://www.dpmb.cz/"
+  },
+  {
+   "nazev": "HZS ČR: Lithiové akumulátory (bojový řád, metodický list)",
+   "url": "https://hzscr.gov.cz/soubor/2-09-pdf.aspx"
+  }
+ ]
+}
