@@ -1,0 +1,42 @@
+{
+ "id": "evo2",
+ "typ": "tram",
+ "nazev": "EVO2 Drak",
+ "delka_cm": 2340,
+ "clanky": [
+  {
+   "fbx": "evo2_a.fbx",
+   "delka_cm": 1218,
+   "mezera_cm": 86,
+   "podvozky_x_cm": [
+    -448,
+    175
+   ],
+   "trojuhelniku": 36701
+  },
+  {
+   "fbx": "evo2_b.fbx",
+   "delka_cm": 1036,
+   "mezera_cm": 0,
+   "podvozky_x_cm": [
+    -96
+   ],
+   "trojuhelniku": 32694
+  }
+ ],
+ "displej_celo": {
+  "x": 581,
+  "y": 0,
+  "z": 280,
+  "sirka": 144,
+  "vyska": 28
+ },
+ "displej_bok": {
+  "x": 202,
+  "y": 127,
+  "z": 266,
+  "sirka": 123,
+  "vyska": 35
+ },
+ "pocet_2025": 41
+}

@@ -1,0 +1,62 @@
+{
+ "id": "13t",
+ "typ": "tram",
+ "nazev": "Škoda 13T",
+ "delka_cm": 3105,
+ "clanky": [
+  {
+   "fbx": "13t_a.fbx",
+   "delka_cm": 643,
+   "mezera_cm": 88,
+   "podvozky_x_cm": [
+    -144
+   ],
+   "trojuhelniku": 28576
+  },
+  {
+   "fbx": "13t_b.fbx",
+   "delka_cm": 557,
+   "mezera_cm": 89,
+   "trojuhelniku": 5900
+  },
+  {
+   "fbx": "13t_c.fbx",
+   "delka_cm": 348,
+   "mezera_cm": 90,
+   "podvozky_x_cm": [
+    -4
+   ],
+   "trojuhelniku": 6114
+  },
+  {
+   "fbx": "13t_d.fbx",
+   "delka_cm": 556,
+   "mezera_cm": 91,
+   "trojuhelniku": 5940
+  },
+  {
+   "fbx": "13t_e.fbx",
+   "delka_cm": 643,
+   "mezera_cm": 0,
+   "podvozky_x_cm": [
+    144
+   ],
+   "trojuhelniku": 27064
+  }
+ ],
+ "displej_celo": {
+  "x": 250,
+  "y": 0,
+  "z": 293,
+  "sirka": 136,
+  "vyska": 26
+ },
+ "displej_bok": {
+  "x": -215,
+  "y": 121,
+  "z": 258,
+  "sirka": 121,
+  "vyska": 23
+ },
+ "pocet_2025": 49
+}
