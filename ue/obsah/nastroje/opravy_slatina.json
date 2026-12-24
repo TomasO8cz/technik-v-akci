@@ -1,0 +1,306 @@
+{
+ "01-a01": [
+  [
+   "Kolik stojí síťové prvky",
+   "Jaké IP adresy zařízení používají"
+  ]
+ ],
+ "01-a02": [
+  [
+   "Kdo je správce sítě",
+   "Jaké protokoly síť používá"
+  ]
+ ],
+ "01-a03": [
+  [
+   "Barvy kabelů",
+   "Rychlost jednotlivých linek"
+  ]
+ ],
+ "01-a04": [
+  [
+   "Token Ring přes hub",
+   "Token Ring přes rozbočovač MAU"
+  ]
+ ],
+ "01-c03": [
+  [
+   "Které zařízení na sběrnici data přijme?",
+   "Data dorazí po sběrnici ke všem zařízením. Které je zpracuje?"
+  ],
+  [
+   "Všechna zařízení je zpracují",
+   "Všechna zařízení na kabelu"
+  ],
+  [
+   "Každé zařízení na sběrnici přijímá pouze data určená jemu.",
+   "Signál dorazí ke všem, ale zařízení zpracuje jen data se svou adresou. Ostatní zahodí."
+  ]
+ ],
+ "01-c04": [
+  [
+   "protože všichni sdílejí jeden kabel.",
+   "protože všichni sdílejí jeden kabel. Přerušený konec navíc nemá zakončení a signál se od něj odráží."
+  ]
+ ],
+ "01-c07": [
+  [
+   "Dnes se nepoužívá.",
+   "Dnes už se s nimi skoro nesetkáš."
+  ]
+ ],
+ "01-c08": [
+  [
+   "Jak je to se sběrnicovou topologií dnes?",
+   "Jak je to dnes se sběrnicovou topologií v běžných počítačových sítích?"
+  ],
+  [
+   "Sběrnicová topologie se dnes již téměř nepoužívá.",
+   "V počítačových sítích ji nahradila hvězda. Princip sběrnice ale žije dál v autech (CAN) a v chytrých instalacích."
+  ]
+ ],
+ "01-d02": [
+  [
+   "procházejí postupně všemi uzly, dokud nedorazí k cíli",
+   "procházejí postupně všemi uzly. Cíl si je zkopíruje a odesílatel je po oběhu odstraní"
+  ]
+ ],
+ "01-d08": [
+  [
+   "Jak se kruhová topologie používá dnes?",
+   "Jak se kruhová topologie používá dnes v běžných sítích LAN?"
+  ],
+  [
+   "Jako páteř internetu",
+   "V každé síti se switchem"
+  ],
+  [
+   "Kruhová topologie je dnes okrajová.",
+   "V sítích LAN je kruh okrajový. Operátoři ale kruhy z optických vláken používají dál, kvůli záložní cestě."
+  ]
+ ],
+ "01-e01": [
+  [
+   "Strom je kombinace hvězdicové a sběrnicové topologie, tedy hierarchické propojení.",
+   "Klasicky jsou to hvězdy na společné páteři. V dnešních sítích páteř nahrazuje kořenový switch."
+  ]
+ ],
+ "01-e04": [
+  [
+   "Jen v muzeích",
+   "V malé kanceláři s jedním switchem"
+  ]
+ ],
+ "01-f02": [
+  [
+   "Polovina sítě je vypnutá",
+   "Všechna zařízení sdílejí jeden switch"
+  ]
+ ],
+ "01-f03": [
+  [
+   "n·n",
+   "n·(n−1)"
+  ]
+ ],
+ "01-f07": [
+  [
+   "Mesh je extrémně drahý",
+   "Mesh je extrémně drahá"
+  ]
+ ],
+ "01-f08": [
+  [
+   "Muzeum počítačů",
+   "Učebna s jedním switchem"
+  ]
+ ],
+ "01-f09": [
+  [
+   "Každý uzel může být opakovačem (např. WiFi Mesh, Zigbee)",
+   "Uzly si přeposílají data dál jako opakovače (např. Wi-Fi mesh, Zigbee)"
+  ],
+  [
+   "a každý uzel může být opakovačem (WiFi Mesh, Zigbee)",
+   "a fungují jako opakovače. U Zigbee přeposílají jen trvale napájené prvky, čidla na baterku ne"
+  ]
+ ],
+ "01-f11": [
+  [
+   "Kruh (např. Token Ring přes hub)",
+   "Kruh (např. Token Ring přes rozbočovač MAU)"
+  ],
+  [
+   "jako kruh (Token Ring přes hub)",
+   "jako kruh (Token Ring přes rozbočovač MAU)"
+  ]
+ ],
+ "01-g03": [
+  [
+   "Čím může být v bezdrátové mesh síti KAŽDÝ uzel?",
+   "Čím bývá v síti Zigbee trvale napájený prvek, třeba chytrá zásuvka?"
+  ],
+  [
+   "V bezdrátové mesh může každý uzel fungovat jako opakovač a přeposílat signál dál.",
+   "Trvale napájené prvky přeposílají signál dál. Čidla na baterku šetří energií a nepřeposílají."
+  ]
+ ],
+ "01-g07": [
+  [
+   "Token Ring přes hub)?",
+   "Token Ring přes MAU)?"
+  ],
+  [
+   "jako kruh – Token Ring přes hub.",
+   "jako kruh. Kabely vedou do rozbočovače MAU, data obíhají dokola."
+  ]
+ ],
+ "01-g08": [
+  [
+   "Každý uzel může přeposílat signál dál jako opakovač",
+   "Jednotlivé stanice si signál přeposílají jako opakovače"
+  ],
+  [
+   "Má token, který obíhá dům",
+   "Vysílá s vyšším výkonem než běžný router"
+  ],
+  [
+   "V bezdrátové mesh je každý uzel potenciální opakovač, takže signál „doskáče“ všude.",
+   "Stanice rozmístěné po domě si data předávají mezi sebou, takže signál „doskáče“ i daleko od routeru."
+  ]
+ ],
+ "01-h01": [
+  [
+   "Jakou SPOLEHLIVOST má sběrnicová topologie?",
+   "Jakou SPOLEHLIVOST má sběrnicová topologie podle srovnání v zápisníku?"
+  ]
+ ],
+ "01-h03": [
+  [
+   "Jakou CENU má kruhová topologie?",
+   "Jakou CENU má kruhová topologie podle srovnání v zápisníku?"
+  ]
+ ],
+ "01-h04": [
+  [
+   "Jakou NÁROČNOST SPRÁVY má hvězdicová topologie?",
+   "Jakou NÁROČNOST SPRÁVY má hvězdicová topologie podle srovnání v zápisníku?"
+  ],
+  [
+   "snadno – náročnost",
+   "snadno, náročnost"
+  ]
+ ],
+ "01-h05": [
+  [
+   "Jen v chytrých žárovkách",
+   "V malých domácích sítích"
+  ],
+  [
+   "Jen ve sbírkách muzeí",
+   "Jen v historických sítích"
+  ],
+  [
+   "střední správa – podnikové sítě, campus",
+   "středně náročná správa. Hodí se pro podnikové sítě a kampusy"
+  ]
+ ],
+ "01-h06": [
+  [
+   "Jak se dnes používá sběrnicová topologie?",
+   "Jak se dnes používá sběrnicová topologie v běžných sítích LAN?"
+  ],
+  [
+   "téměř nepoužívá – je převážně historická",
+   "v sítích LAN téměř nepoužívá, je převážně historická"
+  ]
+ ],
+ "01-h07": [
+  [
+   "Která topologie má VYSOKOU náročnost správy?",
+   "Která topologie má podle srovnání v zápisníku VYSOKOU náročnost správy?"
+  ]
+ ],
+ "01-h08": [
+  [
+   "Jakou SPOLEHLIVOST má kruhová topologie?",
+   "Jakou SPOLEHLIVOST má kruhová topologie podle srovnání v zápisníku?"
+  ]
+ ],
+ "01-h09": [
+  [
+   "Které topologie jsou dnes převážně HISTORICKÉ?",
+   "Které topologie jsou dnes v běžných sítích LAN převážně HISTORICKÉ?"
+  ]
+ ],
+ "01-h10": [
+  [
+   "Jakou CENU má stromová topologie?",
+   "Jakou CENU má stromová topologie podle srovnání v zápisníku?"
+  ],
+  [
+   "\"Vyšší\"",
+   "\"Vyšší než hvězda, nižší než mesh\""
+  ],
+  [
+   "\"Nízkou\"",
+   "\"Stejnou jako hvězda\""
+  ],
+  [
+   "\"Nulovou\"",
+   "\"Nejvyšší ze všech\""
+  ]
+ ],
+ "01-m2": [
+  [
+   "dnes se <b>nepoužívá</b>",
+   "dnes se v sítích LAN <b>téměř nepoužívá</b>"
+  ]
+ ],
+ "01-m3": [
+  [
+   "<b>FDDI</b>, dnes <b>okrajové</b>.",
+   "<b>FDDI</b>, dnes <b>okrajové</b>. Kabely Token Ringu vedly do rozbočovače <b>MAU</b>, dokola obíhala data."
+  ]
+ ],
+ "01-m4": [
+  [
+   "→ je to příklad <b>hybridní</b> topologie.",
+   "→ je to příklad <b>hybridní</b> topologie. Páteř dnes nahrazuje kořenový switch."
+  ]
+ ],
+ "01-m5": [
+  [
+   "Mesh: <b>extrémně drahý</b>",
+   "Mesh: <b>extrémně drahá</b>"
+  ],
+  [
+   "<b>Bezdrátová mesh</b>: každý uzel může být opakovačem (<b>WiFi Mesh, Zigbee</b>).",
+   "<b>Bezdrátová mesh</b>: uzly slouží jako opakovače (<b>Wi-Fi mesh</b>, u <b>Zigbee</b> jen trvale napájené prvky)."
+  ],
+  [
+   "(Token Ring přes hub).",
+   "(Token Ring přes MAU)."
+  ]
+ ],
+ "01-m6": [
+  [
+   "bezdrátově, <b>každý uzel může být opakovačem</b>.",
+   "bezdrátově a <b>přeposílají data dál</b> jako opakovače."
+  ],
+  [
+   "→ logicky <b>kruh</b> (Token Ring přes hub).",
+   "→ logicky <b>kruh</b> (Token Ring přes MAU)."
+  ]
+ ],
+ "01-m8": [
+  [
+   "Nahodit napájení tabulí",
+   "Zkontrolovat napájení tabulí"
+  ],
+  [
+   "Nejdřív proud, jinak se nic nerozsvítí.",
+   "Nejdřív najdu příčinu výpadku, pak teprve zapnu."
+  ]
+ ]
+}

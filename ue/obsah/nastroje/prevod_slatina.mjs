@@ -1,4 +1,5 @@
-// Převede kapitolu 1 (Slatina, topologie sítí) z webové hry v2/hra do formátu ue/obsah. Texty nemění.
+// Převede kapitolu 1 (Slatina, topologie sítí) z webové hry v2/hra do formátu ue/obsah.
+// Webovou hru nemění. Odborné opravy otázek, poznámek a kroků jsou v opravy_slatina.json (namluvené repliky zůstávají, aby seděl dabing).
 //   node ue/obsah/nastroje/prevod_slatina.mjs
 import fs from "node:fs";
 import path from "node:path";
@@ -42,5 +43,19 @@ const kap = {
     if (vypocty[q.q]) o.vypocet = vypocty[q.q]; return o; }),
   zdroje: [{ nazev: "Učební text „Topologie počítačových sítí“ použitý ve webové hře (v2/hra)", url: "" }],
 };
+const opravy = JSON.parse(fs.readFileSync(path.join(T, "opravy_slatina.json"), "utf8"));
+for (const [id, zmeny] of Object.entries(opravy)) {
+  const seznam = id.includes("-m") ? kap.mise : kap.otazky, i = seznam.findIndex((x) => x.id === id);
+  if (i < 0) throw new Error("opravy_slatina.json: neznámé id " + id);
+  const { rozhovor, ...zbytek } = seznam[i];
+  let t = JSON.stringify(zbytek);
+  for (const [z, na] of zmeny) {
+    const hledat = z.startsWith('"') ? z : JSON.stringify(z).slice(1, -1), nove = z.startsWith('"') ? na : JSON.stringify(na).slice(1, -1);
+    if (!t.includes(hledat)) throw new Error(`opravy_slatina.json ${id}: nenalezeno „${z}“`);
+    t = t.replace(hledat, () => nove);
+  }
+  const nova = JSON.parse(t);
+  seznam[i] = rozhovor ? Object.fromEntries(Object.keys(seznam[i]).map((k) => [k, k === "rozhovor" ? rozhovor : nova[k]])) : nova;
+}
 fs.writeFileSync(path.join(T, "../kapitoly/01-slatina.json"), JSON.stringify(kap, null, 1) + "\n");
 console.log(`01-slatina: ${kap.mise.length} misí, ${kap.otazky.length} otázek`, kap.mise.map((m) => `${m.misto.ulice} ${m.misto.lat},${m.misto.lon}`));

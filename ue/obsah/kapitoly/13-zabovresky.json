@@ -213,7 +213,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Pomůže trik: vodič <b>desetkrát namotat</b> kolem čelisti. Přístroj uvidí desetkrát víc a výsledek dělíme deseti."
+     "text": "Pomůže trik: vypneme přívod a volnou smyčku vodiče <b>desetkrát provlečeme</b> čelistmi. Po zapnutí přístroj uvidí desetkrát víc a výsledek dělíme deseti."
     },
     {
      "kdo": "viktor",
@@ -221,7 +221,7 @@
     },
     {
      "kdo": "metrolozka",
-     "text": "To je zapomenutý kompresor za skladem. Děkuju, hledali jsme ho měsíc."
+     "text": "To je zapomenutá lednice za skladem. Děkuju, hledali jsme ji měsíc."
     }
    ],
    "poznamky": [
@@ -229,7 +229,7 @@
     "Analogový přístroj: chyba = <b>třída přesnosti · rozsah / 100</b>.",
     "Digitální: chyba = <b>% z hodnoty + počet digitů</b>.",
     "Na analogovém přístroji měř v <b>poslední třetině</b> stupnice.",
-    "Relativní chyba: <b>δ = Δ / X · 100 %</b>.",
+    "Relativní chyba: <b>δ = Δ / X · 100 %</b>, X je skutečná hodnota.",
     "Víc závitů v kleštích = větší údaj, výsledek pak <b>vyděl</b>."
    ],
    "kroky": [
@@ -255,7 +255,7 @@
     }
    ],
    "odmena": 3500,
-   "dokonceno": "Zapomenutý kompresor je vypnutý a tiskárna ušetří každou noc."
+   "dokonceno": "Zapomenutá lednice je vypnutá a tiskárna ušetří každou noc."
   },
   {
    "id": "13-m3",
@@ -295,7 +295,7 @@
     },
     {
      "kdo": "tom",
-     "text": "Na obrazovce jsou ustřižené sinusovky. A každá třetí chybí!"
+     "text": "Na obrazovce jsou ustřižené sinusovky. A občas nějaká chybí!"
     },
     {
      "kdo": "ty",
@@ -317,14 +317,14 @@
    "poznamky": [
     "Osciloskop: svislá osa <b>napětí</b>, vodorovná <b>čas</b>.",
     "Perioda = počet dílků · čas na dílek, kmitočet <b>f = 1 / T</b>.",
-    "Zem sondy je spojená s <b>ochranným vodičem</b>. Na síť jen přes oddělení.",
+    "Zem sondy je spojená s <b>ochranným vodičem</b>. Přes oddělovací transformátor napájej měřený spotřebič, nikdy osciloskop.",
     "Sonda <b>10 : 1</b> zmenší napětí desetkrát a méně zatíží obvod.",
     "<b>True RMS</b> měří správně i nesinusové průběhy.",
     "Měřicí kategorie: zásuvka <b>CAT II</b>, rozvaděč <b>CAT III</b>, přípojka <b>CAT IV</b>."
    ],
    "kroky": [
     {
-     "nazev": "Oddělit přístroj od sítě",
+     "nazev": "Oddělit vysavač od sítě",
      "hlaska": "Oddělovací transformátor zapojen.",
      "tema": "Osciloskop a bezpečnost"
     },
@@ -335,7 +335,7 @@
     },
     {
      "nazev": "Změřit průběh regulátoru",
-     "hlaska": "Každá třetí vlna chybí.",
+     "hlaska": "Občas vlna chybí.",
      "tema": "Osciloskop a bezpečnost"
     },
     {
@@ -415,7 +415,7 @@
     },
     {
      "nazev": "Změřit odpor ochranného vodiče",
-     "hlaska": "Od kolíku ke krytu.",
+     "hlaska": "Od ochranného kontaktu vidlice ke krytu.",
      "tema": "Multimetr v praxi"
     },
     {
@@ -483,7 +483,7 @@
    "text": "Proč musí mít voltmetr velký vnitřní odpor?",
    "moznosti": [
     "Aby téměř neodebíral proud a neovlivnil měřený obvod",
-    "Aby se při měření nezahřál displej",
+    "Aby jím tekl velký proud a údaj byl přesnější",
     "Aby šel zapojit do série se spotřebičem",
     "Aby zvýšil měřené napětí na čitelnou hodnotu"
    ],
@@ -525,7 +525,7 @@
   {
    "id": "13-a05",
    "tema": "Multimetr v praxi",
-   "text": "Neznáš velikost měřeného napětí. Jaký rozsah zvolíš na ručním přístroji?",
+   "text": "Neznáš velikost měřeného napětí. Jaký rozsah zvolíš na přístroji s ručním přepínáním?",
    "moznosti": [
     "Největší a pak postupně snižuji",
     "Nejmenší a pak postupně zvyšuji",
@@ -668,7 +668,7 @@
     "2 %",
     "4 %",
     "0,2 %",
-    "1,96 %"
+    "20 %"
    ],
    "spravna": 0,
    "vysvetleni": "Absolutní chyba je 4 V a 4 V / 200 V = 0,02, tedy 2 %. Vztahuje se ke skutečné hodnotě.",
@@ -733,7 +733,7 @@
     "Seřízení přístroje, aby ukazoval přesně"
    ],
    "spravna": 0,
-   "vysvetleni": "Kalibrační list říká, jak se přístroj odchyluje. Samotné seřízení je justování. Bez něj výsledek před úřadem nebo zákazníkem neobstojí.",
+   "vysvetleni": "Kalibrační list říká, jak se přístroj odchyluje. Samotné seřízení je justování. Bez kalibračního listu výsledek před úřadem nebo zákazníkem neobstojí.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -821,12 +821,12 @@
    "text": "Proč nesmíš připojit zem sondy osciloskopu na fázový vodič?",
    "moznosti": [
     "Je spojená s ochranným vodičem a vznikne zkrat",
-    "Obraz by se otočil vzhůru nohama",
+    "Osciloskop by ukázal dvojnásobné napětí",
     "Sonda by zvýšila kmitočet sítě",
     "Osciloskop by měřil jen stejnosměrné napětí"
    ],
    "spravna": 0,
-   "vysvetleni": "Zemnicí svorka je uvnitř přístroje spojená s kostrou a s kolíkem zásuvky. Na síti se měří přes oddělovací transformátor nebo diferenciální sondou.",
+   "vysvetleni": "Zemnicí svorka je uvnitř přístroje spojená s kostrou a s kolíkem zásuvky. Přes oddělovací transformátor se napájí měřený spotřebič, ne osciloskop. Jinak se použije diferenciální sonda.",
    "obtiznost": 2,
    "cas": 60
   },

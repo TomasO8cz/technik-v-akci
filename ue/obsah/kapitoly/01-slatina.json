@@ -327,7 +327,7 @@
     "Sběrnice: data jdou <b>oběma směry</b>, zařízení přijme jen data <b>určená jemu</b>.",
     "Sběrnice: výhody <b>jednoduchá, levná, málo kabelu</b>.",
     "Sběrnice: <b>porucha kabelu = padá celá síť</b>, obtížné hledání závad, <b>kolize → CSMA/CD</b>.",
-    "Sběrnice: historicky <b>10Base2 (tenký Ethernet)</b>, dnes se <b>nepoužívá</b>; spolehlivost <b>nízká</b>."
+    "Sběrnice: historicky <b>10Base2 (tenký Ethernet)</b>, dnes se v sítích LAN <b>téměř nepoužívá</b>; spolehlivost <b>nízká</b>."
    ],
    "kroky": [
     {
@@ -436,7 +436,7 @@
     "Kruh: data jdou <b>jedním směrem</b> postupně přes všechny uzly.",
     "Kruh: <b>token passing</b> → <b>žádné kolize</b>, rovnoměrné zatížení.",
     "Kruh: porucha 1 zařízení/kabelu může shodit <b>celou síť</b> (jednoduchý kruh); odolnější je <b>dvojitý kruh</b>.",
-    "Kruh: <b>Token Ring (IBM)</b>, <b>FDDI</b>, dnes <b>okrajové</b>."
+    "Kruh: <b>Token Ring (IBM)</b>, <b>FDDI</b>, dnes <b>okrajové</b>. Kabely Token Ringu vedly do rozbočovače <b>MAU</b>, dokola obíhala data."
    ],
    "kroky": [
     {
@@ -542,7 +542,7 @@
    ],
    "poznamky": [
     "<b>Strom (tree)</b>: <b>hierarchické</b> propojení, kořenový uzel → switche → zařízení.",
-    "Strom = <b>kombinace hvězdy a sběrnice</b> → je to příklad <b>hybridní</b> topologie.",
+    "Strom = <b>kombinace hvězdy a sběrnice</b> → je to příklad <b>hybridní</b> topologie. Páteř dnes nahrazuje kořenový switch.",
     "<b>Hybridní topologie</b> = kombinace <b>dvou nebo více</b> základních topologií.",
     "Strom: výhody <b>snadné rozšiřování, dobrá správa, velké sítě</b>.",
     "Strom: <b>kořenový switch = kritický bod</b>, vyšší nároky na hardware a vyšší cena.",
@@ -664,10 +664,10 @@
     "<b>Full mesh</b> = každý s každým; <b>partial mesh</b> = jen s některými.",
     "Mesh: <b>maximální spolehlivost a redundance</b>, při výpadku linky je <b>alternativní cesta</b>.",
     "Full mesh: <b>n·(n−1)/2</b> spojů (4 → 6, 5 → 10, 6 → 15).",
-    "Mesh: <b>extrémně drahý</b>, hodně kabelů, složitá konfigurace; použití: <b>páteř, WAN, kritická infrastruktura</b>.",
-    "<b>Bezdrátová mesh</b>: každý uzel může být opakovačem (<b>WiFi Mesh, Zigbee</b>).",
+    "Mesh: <b>extrémně drahá</b>, hodně kabelů, složitá konfigurace; použití: <b>páteř, WAN, kritická infrastruktura</b>.",
+    "<b>Bezdrátová mesh</b>: uzly slouží jako opakovače (<b>Wi-Fi mesh</b>, u <b>Zigbee</b> jen trvale napájené prvky).",
     "Srovnání spolehlivosti: sběrnice <b>nízká</b> · kruh <b>střední</b> · hvězda a strom <b>vysoká</b> · mesh <b>maximální</b>.",
-    "Logická ≠ fyzická: fyzická hvězda může logicky fungovat jako <b>kruh</b> (Token Ring přes hub)."
+    "Logická ≠ fyzická: fyzická hvězda může logicky fungovat jako <b>kruh</b> (Token Ring přes MAU)."
    ],
    "kroky": [
     {
@@ -804,9 +804,9 @@
    "poznamky": [
     "<b>Hybridní topologie</b> = kombinace <b>dvou nebo více</b> základních topologií.",
     "<b>Stromová</b> topologie je hybrid <b>hvězdy a sběrnice</b>.",
-    "<b>Bezdrátová mesh</b>: zařízení se propojují bezdrátově, <b>každý uzel může být opakovačem</b>.",
+    "<b>Bezdrátová mesh</b>: zařízení se propojují bezdrátově a <b>přeposílají data dál</b> jako opakovače.",
     "Příklady bezdrátové mesh: <b>WiFi Mesh</b>, <b>Zigbee</b>.",
-    "Logická topologie se <b>nemusí shodovat</b> s fyzickou: fyzická hvězda → logicky <b>kruh</b> (Token Ring přes hub)."
+    "Logická topologie se <b>nemusí shodovat</b> s fyzickou: fyzická hvězda → logicky <b>kruh</b> (Token Ring přes MAU)."
    ],
    "kroky": [
     {
@@ -1071,8 +1071,8 @@
    ],
    "kroky": [
     {
-     "nazev": "Nahodit napájení tabulí",
-     "hlaska": "Nejdřív proud, jinak se nic nerozsvítí.",
+     "nazev": "Zkontrolovat napájení tabulí",
+     "hlaska": "Nejdřív najdu příčinu výpadku, pak teprve zapnu.",
      "tema": "",
      "soucastka": "zdroj"
     },
@@ -1134,7 +1134,7 @@
    "moznosti": [
     "Jak jsou zařízení (uzly) propojena a jak spolu komunikují",
     "Jakou rychlostí běží internet",
-    "Kolik stojí síťové prvky",
+    "Jaké IP adresy zařízení používají",
     "Jaký operační systém mají počítače"
    ],
    "spravna": 0,
@@ -1149,7 +1149,7 @@
    "moznosti": [
     "Jak jsou vedeny kabely",
     "Jak data skutečně putují",
-    "Kdo je správce sítě",
+    "Jaké protokoly síť používá",
     "Jaké jsou IP adresy"
    ],
    "spravna": 0,
@@ -1164,7 +1164,7 @@
    "moznosti": [
     "Jak data skutečně putují",
     "Jak jsou vedeny kabely",
-    "Barvy kabelů",
+    "Rychlost jednotlivých linek",
     "Umístění serverovny"
    ],
    "spravna": 0,
@@ -1183,7 +1183,7 @@
     "Logická topologie neexistuje"
    ],
    "spravna": 0,
-   "vysvetleni": "Logická topologie se nemusí shodovat s fyzickou. Např. fyzicky hvězdicová síť může logicky fungovat jako kruh (Token Ring přes hub).",
+   "vysvetleni": "Logická topologie se nemusí shodovat s fyzickou. Např. fyzicky hvězdicová síť může logicky fungovat jako kruh (Token Ring přes rozbočovač MAU).",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1355,15 +1355,15 @@
   {
    "id": "01-c03",
    "tema": "Sběrnice",
-   "text": "Které zařízení na sběrnici data přijme?",
+   "text": "Data dorazí po sběrnici ke všem zařízením. Které je zpracuje?",
    "moznosti": [
     "Pouze to, kterému jsou určena",
-    "Všechna zařízení je zpracují",
+    "Všechna zařízení na kabelu",
     "Jen první zařízení na kabelu",
     "Jen to, které má token"
    ],
    "spravna": 0,
-   "vysvetleni": "Každé zařízení na sběrnici přijímá pouze data určená jemu.",
+   "vysvetleni": "Signál dorazí ke všem, ale zařízení zpracuje jen data se svou adresou. Ostatní zahodí.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1378,7 +1378,7 @@
     "Nic, síť se sama opraví"
    ],
    "spravna": 0,
-   "vysvetleni": "Při poruše kabelu sběrnice padá celá síť, protože všichni sdílejí jeden kabel.",
+   "vysvetleni": "Při poruše kabelu sběrnice padá celá síť, protože všichni sdílejí jeden kabel. Přerušený konec navíc nemá zakončení a signál se od něj odráží.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1423,14 +1423,14 @@
     "FDDI"
    ],
    "spravna": 0,
-   "vysvetleni": "Sběrnice se používala v sítích 10Base2 (tenký Ethernet). Dnes se nepoužívá.",
+   "vysvetleni": "Sběrnice se používala v sítích 10Base2 (tenký Ethernet). Dnes už se s nimi skoro nesetkáš.",
    "obtiznost": 1,
    "cas": 60
   },
   {
    "id": "01-c08",
    "tema": "Sběrnice",
-   "text": "Jak je to se sběrnicovou topologií dnes?",
+   "text": "Jak je to dnes se sběrnicovou topologií v běžných počítačových sítích?",
    "moznosti": [
     "Téměř se nepoužívá, je historická",
     "Je nejběžnější v LAN",
@@ -1438,7 +1438,7 @@
     "Je standardem v datacentrech"
    ],
    "spravna": 0,
-   "vysvetleni": "Sběrnicová topologie se dnes již téměř nepoužívá.",
+   "vysvetleni": "V počítačových sítích ji nahradila hvězda. Princip sběrnice ale žije dál v autech (CAN) a v chytrých instalacích.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1483,7 +1483,7 @@
     "Přímo k cíli bez mezikroků"
    ],
    "spravna": 0,
-   "vysvetleni": "Data putují jedním směrem a procházejí postupně všemi uzly, dokud nedorazí k cíli.",
+   "vysvetleni": "Data putují jedním směrem a procházejí postupně všemi uzly. Cíl si je zkopíruje a odesílatel je po oběhu odstraní.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1565,15 +1565,15 @@
   {
    "id": "01-d08",
    "tema": "Kruh",
-   "text": "Jak se kruhová topologie používá dnes?",
+   "text": "Jak se kruhová topologie používá dnes v běžných sítích LAN?",
    "moznosti": [
     "Okrajově",
     "Je nejrozšířenější v LAN",
     "Ve všech domácnostech",
-    "Jako páteř internetu"
+    "V každé síti se switchem"
    ],
    "spravna": 0,
-   "vysvetleni": "Kruhová topologie je dnes okrajová.",
+   "vysvetleni": "V sítích LAN je kruh okrajový. Operátoři ale kruhy z optických vláken používají dál, kvůli záložní cestě.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1588,7 +1588,7 @@
     "Bezdrátová síť bez kabelů"
    ],
    "spravna": 0,
-   "vysvetleni": "Strom je kombinace hvězdicové a sběrnicové topologie, tedy hierarchické propojení.",
+   "vysvetleni": "Klasicky jsou to hvězdy na společné páteři. V dnešních sítích páteř nahrazuje kořenový switch.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1629,7 +1629,7 @@
    "moznosti": [
     "V podnikových a campus sítích a datacentrech",
     "Jen v historických sítích 10Base2",
-    "Jen v muzeích",
+    "V malé kanceláři s jedním switchem",
     "Jen mezi dvěma počítači"
    ],
    "spravna": 0,
@@ -1705,7 +1705,7 @@
     "Zařízení jsou propojena jen s některými",
     "Každé s každým",
     "Jen dvě zařízení v síti",
-    "Polovina sítě je vypnutá"
+    "Všechna zařízení sdílejí jeden switch"
    ],
    "spravna": 0,
    "vysvetleni": "Partial mesh = částečné propojení: zařízení jsou propojena jen s některými dalšími.",
@@ -1720,7 +1720,7 @@
     "n·(n−1)/2",
     "n",
     "2·n",
-    "n·n"
+    "n·(n−1)"
    ],
    "spravna": 0,
    "vysvetleni": "Full mesh vyžaduje n·(n−1)/2 spojení.",
@@ -1785,7 +1785,7 @@
     "Data jdou jen jedním směrem"
    ],
    "spravna": 0,
-   "vysvetleni": "Mesh je extrémně drahý, spotřebuje mnoho kabelů a má složitou konfiguraci.",
+   "vysvetleni": "Mesh je extrémně drahá, spotřebuje mnoho kabelů a má složitou konfiguraci.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1797,7 +1797,7 @@
     "Páteřní sítě, WAN, kritická infrastruktura",
     "Historické sítě 10Base2",
     "Jen v jedné kanceláři",
-    "Muzeum počítačů"
+    "Učebna s jedním switchem"
    ],
    "spravna": 0,
    "vysvetleni": "Mesh: páteřní sítě, WAN, kritická infrastruktura a bezdrátové mesh sítě.",
@@ -1809,13 +1809,13 @@
    "tema": "Mesh",
    "text": "Co platí o bezdrátové mesh síti?",
    "moznosti": [
-    "Každý uzel může být opakovačem (např. WiFi Mesh, Zigbee)",
+    "Uzly si přeposílají data dál jako opakovače (např. Wi-Fi mesh, Zigbee)",
     "Používá koaxiální kabel",
     "Funguje jen s tokenem",
     "Má jediný centrální switch"
    ],
    "spravna": 0,
-   "vysvetleni": "Bezdrátová mesh: zařízení se propojují bezdrátově a každý uzel může být opakovačem (WiFi Mesh, Zigbee).",
+   "vysvetleni": "Bezdrátová mesh: zařízení se propojují bezdrátově a fungují jako opakovače. U Zigbee přeposílají jen trvale napájené prvky, čidla na baterku ne.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1839,13 +1839,13 @@
    "tema": "Mesh",
    "text": "Fyzicky hvězdicová síť může LOGICKY fungovat jako…",
    "moznosti": [
-    "Kruh (např. Token Ring přes hub)",
+    "Kruh (např. Token Ring přes rozbočovač MAU)",
     "Full mesh",
     "Strom bez kořene",
     "Bezdrátová mesh"
    ],
    "spravna": 0,
-   "vysvetleni": "Logická topologie se nemusí shodovat s fyzickou: fyzická hvězda může logicky fungovat jako kruh (Token Ring přes hub).",
+   "vysvetleni": "Logická topologie se nemusí shodovat s fyzickou: fyzická hvězda může logicky fungovat jako kruh (Token Ring přes rozbočovač MAU).",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1897,7 +1897,7 @@
   {
    "id": "01-g03",
    "tema": "Další",
-   "text": "Čím může být v bezdrátové mesh síti KAŽDÝ uzel?",
+   "text": "Čím bývá v síti Zigbee trvale napájený prvek, třeba chytrá zásuvka?",
    "moznosti": [
     "Opakovačem",
     "Terminátorem",
@@ -1905,7 +1905,7 @@
     "Pouze koncovým zařízením"
    ],
    "spravna": 0,
-   "vysvetleni": "V bezdrátové mesh může každý uzel fungovat jako opakovač a přeposílat signál dál.",
+   "vysvetleni": "Trvale napájené prvky přeposílají signál dál. Čidla na baterku šetří energií a nepřeposílají.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1957,7 +1957,7 @@
   {
    "id": "01-g07",
    "tema": "Další",
-   "text": "Jak může LOGICKY fungovat fyzicky hvězdicová síť (Token Ring přes hub)?",
+   "text": "Jak může LOGICKY fungovat fyzicky hvězdicová síť (Token Ring přes MAU)?",
    "moznosti": [
     "Jako kruh",
     "Jako full mesh",
@@ -1965,7 +1965,7 @@
     "Nijak, logika = fyzika"
    ],
    "spravna": 0,
-   "vysvetleni": "Fyzicky hvězdicová síť může logicky fungovat jako kruh – Token Ring přes hub.",
+   "vysvetleni": "Fyzicky hvězdicová síť může logicky fungovat jako kruh. Kabely vedou do rozbočovače MAU, data obíhají dokola.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1974,20 +1974,20 @@
    "tema": "Další",
    "text": "Proč WiFi Mesh pokryje signálem celý dům?",
    "moznosti": [
-    "Každý uzel může přeposílat signál dál jako opakovač",
+    "Jednotlivé stanice si signál přeposílají jako opakovače",
     "Používá jeden dlouhý koaxiální kabel",
-    "Má token, který obíhá dům",
+    "Vysílá s vyšším výkonem než běžný router",
     "Všechno jde jen přes jeden router"
    ],
    "spravna": 0,
-   "vysvetleni": "V bezdrátové mesh je každý uzel potenciální opakovač, takže signál „doskáče“ všude.",
+   "vysvetleni": "Stanice rozmístěné po domě si data předávají mezi sebou, takže signál „doskáče“ i daleko od routeru.",
    "obtiznost": 1,
    "cas": 60
   },
   {
    "id": "01-h01",
    "tema": "Srovnání",
-   "text": "Jakou SPOLEHLIVOST má sběrnicová topologie?",
+   "text": "Jakou SPOLEHLIVOST má sběrnicová topologie podle srovnání v zápisníku?",
    "moznosti": [
     "Nízkou",
     "Vysokou",
@@ -2017,7 +2017,7 @@
   {
    "id": "01-h03",
    "tema": "Srovnání",
-   "text": "Jakou CENU má kruhová topologie?",
+   "text": "Jakou CENU má kruhová topologie podle srovnání v zápisníku?",
    "moznosti": [
     "Střední",
     "Nízkou",
@@ -2032,7 +2032,7 @@
   {
    "id": "01-h04",
    "tema": "Srovnání",
-   "text": "Jakou NÁROČNOST SPRÁVY má hvězdicová topologie?",
+   "text": "Jakou NÁROČNOST SPRÁVY má hvězdicová topologie podle srovnání v zápisníku?",
    "moznosti": [
     "Nízkou",
     "Vysokou",
@@ -2040,7 +2040,7 @@
     "Extrémní"
    ],
    "spravna": 0,
-   "vysvetleni": "Hvězda se spravuje snadno – náročnost správy je nízká.",
+   "vysvetleni": "Hvězda se spravuje snadno, náročnost správy je nízká.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -2051,18 +2051,18 @@
    "moznosti": [
     "V podnikových sítích a kampusech",
     "Téměř nikde",
-    "Jen v chytrých žárovkách",
-    "Jen ve sbírkách muzeí"
+    "V malých domácích sítích",
+    "Jen v historických sítích"
    ],
    "spravna": 0,
-   "vysvetleni": "Strom: vysoká spolehlivost, vyšší cena, střední správa – podnikové sítě, campus.",
+   "vysvetleni": "Strom: vysoká spolehlivost, vyšší cena, středně náročná správa. Hodí se pro podnikové sítě a kampusy.",
    "obtiznost": 1,
    "cas": 60
   },
   {
    "id": "01-h06",
    "tema": "Srovnání",
-   "text": "Jak se dnes používá sběrnicová topologie?",
+   "text": "Jak se dnes používá sběrnicová topologie v běžných sítích LAN?",
    "moznosti": [
     "Téměř vůbec",
     "Je nejrozšířenější v LAN",
@@ -2070,14 +2070,14 @@
     "V datových centrech"
    ],
    "spravna": 0,
-   "vysvetleni": "Sběrnice se dnes téměř nepoužívá – je převážně historická.",
+   "vysvetleni": "Sběrnice se dnes v sítích LAN téměř nepoužívá, je převážně historická.",
    "obtiznost": 1,
    "cas": 60
   },
   {
    "id": "01-h07",
    "tema": "Srovnání",
-   "text": "Která topologie má VYSOKOU náročnost správy?",
+   "text": "Která topologie má podle srovnání v zápisníku VYSOKOU náročnost správy?",
    "moznosti": [
     "Mesh",
     "Hvězdicová",
@@ -2092,7 +2092,7 @@
   {
    "id": "01-h08",
    "tema": "Srovnání",
-   "text": "Jakou SPOLEHLIVOST má kruhová topologie?",
+   "text": "Jakou SPOLEHLIVOST má kruhová topologie podle srovnání v zápisníku?",
    "moznosti": [
     "Střední",
     "Maximální",
@@ -2107,7 +2107,7 @@
   {
    "id": "01-h09",
    "tema": "Srovnání",
-   "text": "Které topologie jsou dnes převážně HISTORICKÉ?",
+   "text": "Které topologie jsou dnes v běžných sítích LAN převážně HISTORICKÉ?",
    "moznosti": [
     "Sběrnicová a kruhová",
     "Hvězdicová a stromová",
@@ -2122,11 +2122,11 @@
   {
    "id": "01-h10",
    "tema": "Srovnání",
-   "text": "Jakou CENU má stromová topologie?",
+   "text": "Jakou CENU má stromová topologie podle srovnání v zápisníku?",
    "moznosti": [
-    "Vyšší",
-    "Nízkou",
-    "Nulovou",
+    "Vyšší než hvězda, nižší než mesh",
+    "Stejnou jako hvězda",
+    "Nejvyšší ze všech",
     "Nejnižší ze všech"
    ],
    "spravna": 0,

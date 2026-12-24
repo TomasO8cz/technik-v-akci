@@ -1,0 +1,315 @@
+poradi: 17
+mestska_cast: Brno-Řečkovice a Mokrá Hora
+nazev: Skleník řízený čipem
+tema: Mikrokontroléry a senzory
+popis: "Ve skleníku s orchidejemi svítí, topí i zalévá všechno najednou. Vstupy a výstupy čipu, A/D převodník, senzory, sběrnice a chyby v programu."
+obtiznost: 3
+rvp:
+- "26-45-M/01 Telekomunikace, okruh Telekomunikační technika: mikroprocesorová technika"
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnická měření: měření neelektrických veličin"
+cile:
+- "ošetřit vstupy a výstupy mikrokontroléru"
+- "přepočítat údaj A/D převodníku na napětí a fyzikální veličinu"
+- "vybrat a zkalibrovat senzor"
+- "vysvětlit sběrnice UART, I²C a SPI a najít typické chyby programu"
+postavy:
+  alena: ["Alena", "zahradnice", "#16a34a"]
+  tonda: ["Tonda", "správce komunitní zahrady", "#a16207"]
+  mia: ["Mia", "programátorka", "#8b5cf6"]
+uvod:
+- marta: "Řečkovice. Alena pěstuje orchideje a od včerejška jí skleník dělá, co chce. Světla, topení, voda, všechno najednou."
+- viktor: "Orchideje mají diskotéku."
+- marta: "A Alena účet. Řídí to krabička s <b>mikrokontrolérem</b>. Hádejte odkud."
+- ty: "Z prázdného skladu v Chrlicích."
+- marta: "Podívejte se na <b>vstupy, senzory i program</b>. A pozor, voda a elektřina pod jednou střechou."
+mise:
+- nazev: Všechno najednou
+  klient: Skleník Orchidea
+  misto: ["skleník s orchidejemi", "skleník", "Pod zahradami", 49.25727, 16.59239]
+  problem: "Relé v řídicí krabičce spínají náhodně, i když se nikdo ničeho nedotýká."
+  temata: ["Vstupy a výstupy"]
+  rozhovor:
+  - alena: "Stačí projít kolem a zapne se voda. Přísahám, že jsem se tlačítek ani nedotkla."
+  - ty: "Tlačítka spojují vstup čipu se zemí. Ale když jsou puštěná, vstup není připojený <b>nikam</b>. Visí ve vzduchu a chytá rušení jako anténa."
+  - viktor: "Takže čip vidí náhodně nuly a jedničky."
+  - ty: "Ano. Patří tam <b>pull-up</b>, rezistor třeba 10 kΩ k napájení. V klidu drží jedničku, stisk ji stáhne na nulu."
+  - alena: "Tak jednoduché? A proč ten jas světel nejde nastavit?"
+  - ty: "Otočný knoflík dává napětí a čip ho měří <b>A/D převodníkem</b>. Má deset bitů, takže rozliší 1 024 hodnot."
+  - viktor: "Teď ukazuje 614. To je 614 / 1024 · 5 V = 3 V. To přece funguje!"
+  - ty: "Měření ano. Výstup ale umí jen zapnuto a vypnuto. Jas se řídí pomocí <b>PWM</b>: rychle zapínáš a vypínáš a měníš poměr."
+  - viktor: "Při 12 V a střídě 40 procent je průměr 0,4 · 12 V = 4,8 V."
+  - alena: "Orchideje děkují. Diskotéka skončila."
+  poznamky:
+  - "Nezapojený vstup má <b>neurčitý stav</b>. Pomůže rezistor pull-up nebo pull-down."
+  - "<b>A/D převodník</b>: n bitů = 2ⁿ hodnot. Napětí = údaj / 2ⁿ · referenční napětí."
+  - "<b>PWM</b>: průměrné napětí = střída · napájecí napětí."
+  - "Výstup čipu dá jen několik <b>miliampérů</b>. Pro relé a motory je tranzistor."
+  - "Čip na 3,3 V nemusí snést 5 V na vstupu. Pomůže dělič nebo převodník úrovní."
+  - "Vzorkuj aspoň <b>dvakrát rychleji</b>, než je nejvyšší kmitočet signálu, radši víc."
+  kroky:
+  - ["Změřit napětí na vstupech", "Volty si dělají, co chtějí."]
+  - ["Doplnit rezistory pull-up", "Deset kiloohmů klidu."]
+  - ["Zkontrolovat A/D převodník", "Otoč knoflíkem a sleduj číslo."]
+  - ["Nastavit PWM pro světla", "Čtyřicet procent stačí."]
+  odmena: 3500
+  dokonceno: "Tlačítka poslouchají a světla svítí tak, jak si Alena přeje."
+- nazev: Půda, která lže
+  klient: Komunitní zahrada
+  misto: ["komunitní zahrada", "zahrada", "Duhová", 49.24762, 16.57263]
+  problem: "Závlaha běží i v dešti, protože čidlo pořád hlásí suchou půdu."
+  temata: ["Senzory"]
+  rozhovor:
+  - tonda: "Rajčata plavou. Čidlo hlásí sucho a čerpadlo jede. Přitom stojím po kotníky v bahně."
+  - ty: "Čidlo měří <b>odpor</b> půdy mezi dvěma hroty. Mokrá vede líp, suchá hůř. Vytáhnu ho."
+  - viktor: "Jeden hrot je skoro pryč! Jako by ho něco sežralo."
+  - ty: "<b>Elektrolýza</b>. Čidlo bylo pořád pod stejnosměrným napětím a kov se rozpouštěl. Odpor rostl a čip si myslel, že je sucho."
+  - tonda: "Co s tím? Měnit ho každý měsíc?"
+  - ty: "Dáme <b>kapacitní</b> čidlo. Kov je pod lakem a nedotýká se půdy. Měří se, jak půda mění kapacitu."
+  - viktor: "A kolik procent je 2 volty?"
+  - ty: "To zjistíme <b>kalibrací</b>. V suché půdě dává 2,8 V, ve vodou nasycené 1,2 V. Mezi tím to vezmeme přímkou."
+  - viktor: "Takže 2 V jsou přesně uprostřed, 50 procent. Čím menší napětí, tím víc vody."
+  - ty: "A zalévat budeme pod 30 procent a přestaneme na 50. <b>Hysterezi</b> už znáš."
+  - tonda: "Rajčata si oddechla. A já si jdu koupit holínky."
+  poznamky:
+  - "<b>NTC termistor</b>: s teplotou odpor klesá. <b>Pt100</b>: odpor roste, při 0 °C má 100 Ω."
+  - "<b>Fotorezistor</b>: na světle odpor klesne."
+  - "Odporové čidlo vlhkosti pod stejnosměrným napětím <b>koroduje</b>, kapacitní vydrží déle."
+  - "<b>Kalibrace</b>: změř dva známé body a mezi nimi veď přímku."
+  - "Smyčka <b>4 až 20 mA</b>: 4 mA je začátek rozsahu, 0 mA znamená přerušený vodič."
+  - "<b>Rozlišení</b> není přesnost. Dvě desetinná místa mohou být klidně špatně."
+  kroky:
+  - ["Vytáhnout a prohlédnout čidlo", "Kam zmizel hrot?"]
+  - ["Osadit kapacitní čidlo", "Kov pod lakem, klid v půdě."]
+  - ["Zkalibrovat sucho a mokro", "Dva body, jedna přímka."]
+  - ["Nastavit meze zalévání", "Třicet zapnout, padesát vypnout."]
+  odmena: 3500
+  dokonceno: "Závlaha za deště mlčí a rajčata přestala plavat."
+- nazev: Dva na jedné adrese
+  klient: Skleník Orchidea
+  misto: ["skleník s orchidejemi", "skleník", "Pod zahradami", 49.25727, 16.59239]
+  problem: "Jedno čidlo ukazuje 22 stupňů, druhé 25 a připojená obě najednou 16."
+  temata: ["Program a sběrnice"]
+  rozhovor:
+  - mia: "Program jsem prošla třikrát. Samostatně každé čidlo funguje, spolu ukazují nesmysl. Šestnáct stupňů tu nikdy nebylo."
+  - ty: "Obě visí na stejných dvou vodičích <b>SDA a SCL</b>, to je sběrnice <b>I²C</b>. Každé zařízení tu má mít vlastní <b>adresu</b>."
+  - viktor: "A tahle dvě mají stejnou. Takže mluví přes sebe!"
+  - ty: "Linka je v klidu v jedničce, zařízení ji jen stahují k nule. Kdo pošle nulu, vyhraje. Je to jako hradlo AND."
+  - viktor: "22 je 10110, 25 je 11001. Společné jedničky… 10000. To je 16! Hádanka vyřešená."
+  - mia: "Tak na tohle bych nepřišla. Na destičce je propojka A0, přepnu adresu."
+  - ty: "A ještě něco. Mačkám STOP a minutu se nic neděje."
+  - mia: "Program po každém měření čeká minutu. Aha. A během té minuty <b>neslyší nic</b>."
+  - ty: "Nech ho běžet dokola a jen se dívej na hodiny, jestli už uplynula minuta. Tlačítko pak stihne vždycky."
+  - viktor: "A když se program zasekne úplně?"
+  - mia: "Na to je <b>watchdog</b>. Hlídač, který čip restartuje, když se mu program přestane hlásit."
+  poznamky:
+  - "<b>UART</b>: TX jednoho zařízení na RX druhého, společná zem, stejná rychlost."
+  - "<b>I²C</b>: dva vodiče SDA a SCL, každé zařízení má <b>adresu</b>, linky drží rezistory pull-up."
+  - "<b>SPI</b>: rychlejší, zařízení se vybírá vodičem <b>chip select</b>."
+  - "Dlouhé čekání v programu <b>zastaví všechno</b> ostatní. Lepší je hlídat čas."
+  - "<b>Watchdog</b> restartuje zaseknutý program."
+  - "Po zapnutí nejdřív nastav výstupy do <b>bezpečného stavu</b>."
+  kroky:
+  - ["Vypsat adresy na sběrnici", "Dvě čidla, jedna adresa."]
+  - ["Přepnout propojku A0", "A hned se nehádají."]
+  - ["Odstranit čekání z programu", "STOP musí být slyšet hned."]
+  - ["Zapnout watchdog", "Hlídač nikdy nespí."]
+  odmena: 4000
+  dokonceno: "Čidla ukazují 22 a 25 stupňů a tlačítko STOP reaguje okamžitě."
+- nazev: Voda a proud
+  klient: Skleník Orchidea
+  misto: ["skleník s orchidejemi", "skleník", "Pod zahradami", 49.25727, 16.59239]
+  problem: "Celý systém se má spustit naostro. Před tím je potřeba prověřit úplně všechno."
+  temata: ["Vstupy a výstupy", "Senzory", "Program a sběrnice"]
+  rozhovor:
+  - alena: "Zítra mi přijde sto nových orchidejí. Bude to připravené?"
+  - ty: "Projdeme to po pořadě: senzory, vstupy, program a výstupy. A co se stane, když vypadne proud."
+  - mia: "Po startu program nejdřív všechno vypne a teprve potom čte čidla. Přesně podle vás."
+  - viktor: "A když se přeruší kabel k teploměru?"
+  - mia: "Hodnota mimo rozsah znamená poruchu. Topení se vypne a Aleně pípne telefon."
+  - ty: "Výborně. Zbývá strana 230 V. Čerpadlo stojí u vody, takže před ním musí být <b>proudový chránič</b>. Alenko, kde je?"
+  - alena: "Tady v rozvaděči. Přidal ho ten pán, co prodal krabičku. Prý grátis."
+  - ty: "Stisknu tlačítko TEST. Má okamžitě vypnout."
+  - viktor: "Nic. Zkus to znovu. Pořád nic! A má na sobě žlutý blesk."
+  - ty: "Hlavní vypínač dolů. Hned. Dokud elektrotechnik nedá pořádný chránič, <b>nikdo nezapne</b> čerpadlo ani světla."
+  - alena: "On jich prý prodal plnou dodávku. Do paneláků ve Starém Lískovci."
+  poznamky:
+  - "Hodnota čidla mimo rozsah = <b>porucha</b>. Program musí přejít do bezpečného stavu."
+  - "Spotřebiče u vody potřebují <b>proudový chránič</b>. Tlačítko TEST musí vypnout hned."
+  - "Stopa: chránič <b>SidiVolt</b>, který nevypíná. Další míří do <b>Starého Lískovce</b>."
+  kroky:
+  - ["Porovnat čidla s teploměrem", "Sedí na půl stupně?", "Senzory"]
+  - ["Prověřit všechny vstupy", "Nic nevisí ve vzduchu.", "Vstupy a výstupy"]
+  - ["Zkusit výpadek napájení", "Po startu má být klid.", "Program a sběrnice"]
+  - ["Odpojit čidlo za provozu", "Pozná to program?", "Program a sběrnice"]
+  - ["Zkontrolovat spínání výstupů", "Tranzistor, dioda, relé.", "Vstupy a výstupy"]
+  - ["Zkalibrovat vlhkoměr", "Dva body, zase ta přímka.", "Senzory"]
+  odmena: 8000
+  dokonceno: "Elektrotechnik vyměnil chránič, nový vypnul na první stisk. Sto orchidejí může přijet."
+otazky:
+  "Vstupy a výstupy":
+  - o: "Co dělá A/D převodník?"
+    s: "Převádí napětí na číslo"
+    n: ["Převádí číslo na napětí", "Převádí střídavý proud na stejnosměrný", "Převádí bity na sériovou linku"]
+    v: "Čip umí počítat jen s čísly. Opačný převod, z čísla na napětí, dělá převodník D/A."
+  - o: "Kolik různých hodnot rozliší desetibitový A/D převodník?"
+    s: "1 024"
+    n: ["1 000", "100", "512"]
+    v: "Je to 2¹⁰ = 1 024, tedy čísla od 0 do 1 023."
+    vyp: "2**10"
+  - o: "Desetibitový převodník s referencí 5 V ukazuje 512. Jaké napětí měří?"
+    s: "2,5 V"
+    n: ["5,12 V", "0,512 V", "1,25 V"]
+    v: "512 / 1024 · 5 V = 2,5 V. Údaj je přesně v polovině rozsahu."
+    vyp: "512/1024*5"
+    d: 2
+  - o: "Dvanáctibitový převodník má referenci 3,3 V. Jak velký je nejmenší krok?"
+    s: "Asi 0,8 mV"
+    n: ["Asi 3,2 mV", "Asi 8 mV", "Asi 0,3 V"]
+    v: "Hodnot je 2¹² = 4 096 a 3,3 V / 4096 = 0,000806 V, tedy asi 0,8 mV. Krok 3,2 mV by měl převodník desetibitový."
+    vyp: "3.3/4096*1000"
+    d: 3
+    cas: 120
+  - o: "Vstup čipu není nikam připojený. Jaký stav program přečte?"
+    s: "Neurčitý, může se náhodně měnit"
+    n: ["Vždy nulu, protože tam není napětí", "Vždy jedničku, protože je to vstup", "Hodnotu, která tam byla naposledy"]
+    v: "Vstup má obrovský odpor a chytá rušení z okolí. Definovaný stav mu dá rezistor pull-up nebo pull-down."
+  - o: "K čemu je rezistor pull-up u tlačítka, které spojuje vstup se zemí?"
+    s: "Drží vstup v jedničce, když tlačítko nikdo netiskne"
+    n: ["Omezuje proud, který teče do tlačítka z čipu", "Drží vstup v nule, když tlačítko nikdo netiskne", "Zesiluje signál z tlačítka na 5 V"]
+    v: "Po stisku se vstup spojí se zemí a přečte se nula. Mnoho čipů má pull-up uvnitř, stačí ho zapnout v programu."
+    d: 2
+  - o: "PWM se střídou 25 % spíná napětí 12 V. Jaké je průměrné napětí na zátěži?"
+    s: "3 V"
+    n: ["12 V", "9 V", "0,25 V"]
+    v: "Průměr je 0,25 · 12 V = 3 V. Ve skutečnosti je na zátěži vždy buď 12 V, nebo nula."
+    vyp: "0.25*12"
+  - o: "Proč se motorek nepřipojuje přímo na výstup mikrokontroléru?"
+    s: "Výstup dá jen malý proud a mohl by se zničit"
+    n: ["Motorek potřebuje digitální signál se dvěma bity", "Výstup umí dodávat jen střídavý proud", "Motorek by se točil opačným směrem"]
+    v: "Výstup zvládne jen několik miliampérů až desítky miliampérů. Motor potřebuje tranzistor nebo budič a ochrannou diodu."
+  - o: "Signál obsahuje kmitočty do 100 Hz. Jak rychle ho musíš nejméně vzorkovat?"
+    s: "Víc než 200krát za sekundu"
+    n: ["Víc než 50krát za sekundu", "Přesně 100krát za sekundu", "Stačí jednou za sekundu"]
+    v: "Vzorkovací kmitočet musí být větší než dvojnásobek nejvyššího kmitočtu signálu: 2 · 100 Hz = 200 Hz. Jinak vznikne falešný průběh."
+    vyp: "2*100"
+    d: 3
+  - o: "Čidlo dává signál 5 V, ale vstup čipu snese jen 3,3 V. Co uděláš?"
+    s: "Zapojím dělič napětí nebo převodník úrovní"
+    n: ["Připojím čidlo přímo, rozdíl je malý", "Zvýším napájení čipu na 5 V", "Zapojím do série další čidlo"]
+    v: "Vyšší napětí může vstup zničit hned nebo až časem. V dokumentaci čipu je největší dovolené napětí na vstupu."
+    d: 2
+  "Senzory":
+  - o: "Jak se chová termistor NTC, když se zahřívá?"
+    s: "Jeho odpor klesá"
+    n: ["Jeho odpor roste", "Jeho odpor se nemění", "Začne vyrábět napětí"]
+    v: "NTC znamená záporný teplotní součinitel. U typu PTC odpor naopak roste, napětí vyrábí termočlánek."
+  - o: "Jaký odpor má platinové čidlo Pt100 při 0 °C?"
+    s: "100 Ω"
+    n: ["0 Ω", "1 000 Ω", "138,5 Ω"]
+    v: "Odtud má své jméno. S teplotou odpor roste, při 100 °C je to asi 138,5 Ω."
+    d: 2
+  - o: "Termistor 10 kΩ (při 25 °C) je v děliči s rezistorem 10 kΩ na 5 V. Jaké napětí je při 25 °C ve středu?"
+    s: "2,5 V"
+    n: ["5 V", "0,5 V", "3,3 V"]
+    v: "Oba odpory jsou stejné, takže se napětí rozdělí napůl: 5 V · 10 / 20 = 2,5 V."
+    vyp: "5*10/(10+10)"
+    d: 2
+  - o: "Čidlo s výstupem 4 až 20 mA měří 0 až 100 °C. Naměříš 12 mA. Jaká je teplota?"
+    s: "50 °C"
+    n: ["60 °C", "75 °C", "12 °C"]
+    v: "Rozpětí je 16 mA a jsi 8 mA nad začátkem, tedy v polovině: (12 − 4) / 16 · 100 = 50 °C. Hodnota 60 vyjde, když zapomeneš na počáteční 4 mA."
+    vyp: "(12-4)/(20-4)*100"
+    d: 3
+    cas: 120
+  - o: "Proč proudová smyčka začíná na 4 mA, a ne na nule?"
+    s: "Nulový proud pak prozradí přerušený vodič"
+    n: ["Proud pod 4 mA nejde ničím změřit", "Čidlo by jinak ukazovalo záporné hodnoty", "Šetří se tím energie napájecího zdroje"]
+    v: "Při 0 mA systém ví, že jde o poruchu, a ne o nejnižší hodnotu. Těmi 4 mA se navíc může čidlo napájet."
+    d: 2
+  - o: "Proč odporové čidlo vlhkosti půdy trvale pod stejnosměrným napětím brzy měří špatně?"
+    s: "Elektrolýza rozpouští jeho kovové hroty"
+    n: ["Půda se elektřinou postupně vysuší", "Čidlo se v půdě přehřeje a roztaví", "Napětí vytlačí vodu od hrotů pryč"]
+    v: "Pomůže napájet ho jen krátce při měření, nebo zvolit kapacitní čidlo, které má kov pod ochrannou vrstvou."
+    d: 2
+  - o: "Čidlo vlhkosti dává v suché půdě 2,8 V (0 %) a v mokré 1,2 V (100 %). Kolik procent je 1,6 V?"
+    s: "75 %"
+    n: ["25 %", "57 %", "40 %"]
+    v: "Od sucha kleslo napětí o 1,2 V z celkových 1,6 V: (2,8 − 1,6) / (2,8 − 1,2) = 0,75, tedy 75 %."
+    vyp: "(2.8-1.6)/(2.8-1.2)*100"
+    d: 3
+    cas: 120
+  - o: "Teploměr ukazuje 23,47 °C a výrobce udává přesnost ±0,5 °C. Co víš jistě?"
+    s: "Skutečná teplota je asi mezi 23 a 24 °C"
+    n: ["Skutečná teplota je přesně 23,47 °C", "Čidlo nepozná změnu menší než 0,5 °C", "Skutečná teplota je nejméně 23,47 °C"]
+    v: "Počet desetinných míst je rozlišení, ne přesnost. Malou změnu čidlo ukáže, ale absolutní hodnota může být o půl stupně vedle."
+    d: 2
+  - o: "Co se stane s odporem fotorezistoru, když na něj posvítíš?"
+    s: "Klesne"
+    n: ["Vzroste", "Nezmění se", "Klesne jen při červeném světle"]
+    v: "Světlo uvolní v polovodiči další nosiče náboje. Ve tmě má třeba megaohm, na světle jen stovky ohmů až kiloohmy."
+  - o: "Ultrazvukovému čidlu se ozvěna vrátí za 5 ms. Zvuk letí 343 m/s. Jak daleko je překážka?"
+    s: "Asi 0,86 m"
+    n: ["Asi 1,7 m", "Asi 0,17 m", "Asi 3,4 m"]
+    v: "Zvuk letí tam i zpátky, proto se dráha dělí dvěma: 343 · 0,005 / 2 = 0,86 m."
+    vyp: "343*0.005/2"
+    d: 2
+  "Program a sběrnice":
+  - o: "Jak propojíš dvě zařízení přes UART?"
+    s: "TX jednoho na RX druhého a spojit země"
+    n: ["TX na TX, RX na RX a spojit země", "TX jednoho na RX druhého, zem není potřeba", "Všechny vodiče spojit do jednoho bodu"]
+    v: "Co jedno zařízení vysílá, musí druhé přijímat. Obě také musí mít nastavenou stejnou rychlost."
+  - o: "Které dva signálové vodiče má sběrnice I²C?"
+    s: "SDA a SCL"
+    n: ["TX a RX", "MOSI a MISO", "L a N"]
+    v: "SDA nese data, SCL hodiny. TX a RX patří k UART, MOSI a MISO ke sběrnici SPI."
+  - o: "Dvě čidla na jedné sběrnici I²C mají stejnou adresu. Co se stane?"
+    s: "Odpovídají obě najednou a data se pomíchají"
+    n: ["Odpoví jen to, které je blíž k čipu", "Čip jim sám přidělí nové adresy", "Čidla se při odpovídání pravidelně střídají"]
+    v: "Čip nepozná, že mluví dvě. Pomůže propojka pro změnu adresy, druhá sběrnice nebo přepínač sběrnice."
+    d: 2
+  - o: "Proč potřebuje sběrnice I²C rezistory k napájení (pull-up)?"
+    s: "Zařízení linku jen stahují k nule, jedničku dělá rezistor"
+    n: ["Bez rezistorů by se vodiče po chvíli přehřály", "Rezistory určují adresy jednotlivých zařízení", "Rezistory zrychlují výpočty uvnitř čipu"]
+    v: "Díky tomu se nemohou poprat dva výstupy, z nichž jeden dává jedničku a druhý nulu. Bez rezistorů by linka nikdy nešla do jedničky."
+    d: 3
+  - o: "K čemu slouží na sběrnici SPI vodič chip select?"
+    s: "Vybírá zařízení, které má komunikovat"
+    n: ["Určuje rychlost hodinového signálu", "Napájí všechna připojená zařízení", "Přenáší data směrem k čipu"]
+    v: "Každé zařízení má svůj vlastní. Ostatní, která vybraná nejsou, provoz na lince ignorují."
+    d: 2
+  - o: "UART běží rychlostí 9 600 b/s a na jeden znak potřebuje 10 bitů. Kolik znaků přenese za sekundu?"
+    s: "960"
+    n: ["9 600", "1 200", "96 000"]
+    v: "9 600 / 10 = 960 znaků. K osmi datovým bitům se přidává start bit a stop bit."
+    vyp: "9600/10"
+    d: 2
+  - o: "Co dělá watchdog v mikrokontroléru?"
+    s: "Restartuje čip, když se program zasekne"
+    n: ["Hlídá, aby do čipu nikdo nenahrál jiný program", "Měří teplotu čipu a vypne ho při přehřátí", "Zálohuje program do druhé paměti"]
+    v: "Program se mu musí pravidelně hlásit. Když to nestihne, watchdog ho pokládá za zaseknutý a čip restartuje."
+  - o: "Program po každém měření čeká minutu ve smyčce. Proč tlačítko STOP nereaguje?"
+    s: "Během čekání program nic jiného nedělá"
+    n: ["Tlačítko má příliš velký odpor", "Čekání vypne napájení všech vstupů", "Čip si stisk zapamatuje a provede ho dvakrát"]
+    v: "Lepší je nechat program běžet dokola a jen kontrolovat, jestli už uplynul čas. Nouzové vypnutí se navíc nikdy nemá spoléhat jen na program."
+    d: 2
+  - o: "Co má řídicí program udělat hned po zapnutí?"
+    s: "Nastavit výstupy do bezpečného stavu"
+    n: ["Zapnout všechny výstupy, aby se vyzkoušely", "Počkat, až uživatel stiskne tlačítko", "Obnovit výstupy tak, jak byly před výpadkem"]
+    v: "Po výpadku proudu nikdo neví, co se mezitím změnilo. Nejdřív všechno vypnout, potom přečíst čidla a teprve pak řídit."
+    d: 2
+  - o: "Program počítá sekundy v proměnné, která pojme nejvýš 32 767. Za jak dlouho přeteče?"
+    s: "Asi za 9 hodin"
+    n: ["Asi za 9 minut", "Asi za 9 dní", "Asi za 32 hodin"]
+    v: "32 767 / 3 600 = 9,1 hodiny. Taková chyba se při krátkém zkoušení neukáže a skleník zastaví až večer."
+    vyp: "32767/3600"
+    d: 3
+zaver:
+- marta: "Chránič, který nechrání. To už není levný šmejd, to může někoho zabít."
+- ty: "Alena měla štěstí, že jsme zkusili tlačítko TEST."
+- viktor: "Ve Starém Lískovci je jich plná dodávka. A nikdo o tom neví."
+- marta: "Volám inspekci a domovníky. Vy jeďte rovnou tam."
+zdroje:
+- ["Wikipedie: I²C", "https://cs.wikipedia.org/wiki/I%C2%B2C"]
+- ["Wikipedie: Pulzně šířková modulace", "https://cs.wikipedia.org/wiki/Pulzn%C4%9B_%C5%A1%C3%AD%C5%99kov%C3%A1_modulace"]
+- ["Encyklopedie fyziky: Termistor", "http://fyzika.jreichl.com/main.article/view/269-termistor"]
+- ["Encyklopedie fyziky: Fotorezistor", "http://fyzika.jreichl.com/main.article/view/270-fotorezistor"]

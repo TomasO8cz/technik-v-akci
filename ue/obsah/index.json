@@ -152,7 +152,7 @@
    "nazev": "Pekárna na tři fáze",
    "tema": "Trojfázová soustava",
    "blok": "Základy elektrotechniky",
-   "popis": "V pekárně hřeje jedna fáze víc a v domě vedle shořely televize. Hvězda, trojúhelník, účiník a proč se nesmí přerušit střední vodič.",
+   "popis": "V pekárně pálí střední vodič a v domě vedle shořely televize. Hvězda, trojúhelník, účiník a proč se nesmí přerušit střední vodič.",
    "soubor": "kapitoly/12-brno-sever.json",
    "stav": "hotova",
    "pocet_misi": 4,
@@ -217,11 +217,11 @@
    "nazev": "Skleník řízený čipem",
    "tema": "Mikrokontroléry a senzory",
    "blok": "Elektronika a řízení",
-   "popis": "A/D převodník, PWM, sběrnice, snímače a chyby programu.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Ve skleníku s orchidejemi svítí, topí i zalévá všechno najednou. Vstupy a výstupy čipu, A/D převodník, senzory, sběrnice a chyby v programu.",
+   "soubor": "kapitoly/17-reckovice-mokra-hora.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "18-stary-liskovec",
