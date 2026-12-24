@@ -32,7 +32,7 @@ Souřadnice jsou S-JTSK (EPSG:5514) v metrech, výšky Bpv. Bloky 2 × 2 km maj�
 | `parkoviste/parkoviste.geojson`, `P.png` | parkoviště celého Brna pro mapu ve hře: střed, `vjezd`, `nazev`, `druh` (`povrchove`, `parkovaci_dum`, `podzemni`, `p_r`), `mist` (s `mist_odhad`), `pristup`; bez stání u ulic a bez soukromých |
 | `obchody/{blok}.geojson`, `obchody.csv` | obchody, restaurace, služby: `typ`, `nazev`, `elektro` (druh prodejny), `otevreno`, `budova` (RUIAN_IBO), bod na fasádě, `uhel` ven do ulice, `sirka` výlohy, `misto` (`fasada`, `uvnitr`, `volne`), `v_centru` |
 | `obchody/styly.json`, `textury/` | vlastní návrh výloh a vývěsních štítů podle typu (bez cizích log), název dokreslí hra |
-| `vysky/{blok}.geojson` | osy všech kolejí a cest u mostů a tunelů s výškou v každém bodě (`osm_id`, `druh`, `most`, `tunel`) |
+| `vysky/{blok}.geojson` | osy všech kolejí a cest u mostů, tunelů a zahloubených podjezdů s výškou v každém bodě (`osm_id`, `druh`, `most`, `tunel`) |
 | `mosty/{blok}.geojson` | mostovky a opěry jako trojúhelníky, linie zábradlí, `volna_vyska` a co vede `pod` mostem |
 | `mosty/prehled.csv`, `kontrola.csv` | seznam mostů; místa, kde se silnice a železnice kříží ve stejné výšce a nejsou to přejezdy |
 | `mosty3d/{blok}.geojson` | 3D model mostů města (trojúhelníky `[E, N, výška]`) |
@@ -40,7 +40,7 @@ Souřadnice jsou S-JTSK (EPSG:5514) v metrech, výšky Bpv. Bloky 2 × 2 km maj�
 
 ## Mosty a podjezdy
 
-Terén (DMT) je holá země bez mostů, takže kolej položená na terén spadne na mostě do ulice. `mosty.py` (běží i samostatně: `-I mapa\mosty.py --casti Brno-Židenice`, potřebuje `pip install scipy`) spočítá výšky z OSM (`bridge`, `tunnel`), terénu a modelu povrchu a postaví mostovky s opěrami. Kontrolní 3D obrázek udělá `pohled.py`, s `--puvodni` ukáže stav bez mostů.
+Terén (DMT) je holá země bez mostů, takže kolej položená na terén spadne na mostě do ulice. `mosty.py` (běží i samostatně: `-I mapa\mosty.py --casti Brno-Židenice`, potřebuje `pip install scipy`) spočítá výšky z OSM (`bridge`, `tunnel`), terénu a modelu povrchu a postaví mostovky s opěrami. Kde výškový model pod mostem nechal násep, ulici zahloubí. Kontrolní 3D obrázek udělá `pohled.py`, s `--puvodni` ukáže stav bez mostů.
 
 ## Jak to zapojit do `build_map.py`
 

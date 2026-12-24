@@ -407,13 +407,14 @@ def find_bridges(net, z):
     return out
 
 
-def under_bridges(net, z, bridges):
+def under_bridges(net, z, bridges, ground):
     """Najde, co vede pod kterým mostem, a příliš nízké podjezdy zahloubí."""
     lines = np.array([LineString(net.xy[w.verts]) if len(w.verts) > 1 else Point(net.xy[w.verts[0]])
                       for w in net.ways], dtype=object)
     tree = shapely.STRtree(lines)
     lowered = {}
     for b in bridges:
+        own = {v for i in b.ways for v in net.ways[i].verts}
         for wi in tree.query(b.footprint, predicate="intersects"):
             wi = int(wi)
             w = net.ways[wi]
@@ -425,12 +426,24 @@ def under_bridges(net, z, bridges):
             p = inside.interpolate(0.5, normalized=True) if inside.geom_type == "LineString" \
                 else inside.representative_point()
             h = z_at(net, z, wi, p)
+            if w.tunnel and ground([(p.x, p.y)])[0] - h > 2.0:  # skutečný tunel v zemi, ne podjezd
+                continue
             top = float(b.deck([(p.x, p.y)])[0])
             clearance = top - b.thick - h
-            if top - h < 1.5:                                  # ve stejné úrovni: na most jen navazuje
+            # prochází napříč pod mostem (nenavazuje na něj uzlem): místo pod mostem tam být musí
+            across = not own & set(w.verts) and any(lines[wi].crosses(lines[i]) for i in b.ways)
+            if top - h < 1.5 and not across:                  # ve stejné úrovni: na most jen navazuje
                 continue
-            if w.kind in NEED and not w.tunnel and clearance < NEED[w.kind]:
-                lowered[wi] = (p, min(lowered.get(wi, (p, np.inf))[1], top - b.thick - NEED[w.kind]))
+            if w.kind in NEED and clearance < NEED[w.kind]:
+                target = top - b.thick - NEED[w.kind]
+                # DMT někde násep pod mostem nechává: úroveň ulice vzít z obou stran mostu
+                s0, s1 = sorted((lines[wi].project(Point(inside.bounds[:2])),
+                                 lines[wi].project(Point(inside.bounds[2:]))))
+                ends = [max(s0 - 8, 0.0), min(s1 + 8, lines[wi].length)]
+                level = ground([lines[wi].interpolate(t).coords[0] for t in ends])
+                if np.isfinite(level).all():
+                    target = min(target, float(np.interp(lines[wi].project(p), ends, level)))
+                lowered[wi] = (p, min(lowered.get(wi, (p, np.inf))[1], target))
                 h = lowered[wi][1]
             b.under.append((wi, p, h))
     for wi, (p, target) in lowered.items():
@@ -574,7 +587,9 @@ class Result:
         self.outside = ~np.isfinite(self.dmt(self.net.xy))     # body sítě bez výškových dat
         self.z, self.edited = heights(self.net, self.dmt, self.dmp)
         self.bridges = find_bridges(self.net, self.z)
-        under_bridges(self.net, self.z, self.bridges)
+        before = self.z.copy()
+        under_bridges(self.net, self.z, self.bridges, self.dmt)
+        self.edited |= set(np.flatnonzero(np.abs(self.z - before) > 0.02).tolist())  # zahloubené podjezdy
         self.by_id = {}
         for w in self.net.ways:
             self.by_id[(w.id, w.net)] = w

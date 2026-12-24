@@ -48,7 +48,7 @@ def corrected(block, dmt, heights):
     di, dj = np.meshgrid(offs, offs, indexing="ij")
     di, dj = di.ravel(), dj.ravel()
     for xy, h, w in corridors:
-        reach = min(w + 2.9, span * STEP)                 # 2,9 m = úhlopříčka buňky / 2
+        reach = min(w + 5.7, span * STEP)                 # 5,7 m = úhlopříčka buňky
         c = np.rint((xy[:, 0] - x0) / STEP).astype(int)
         r = np.rint((y1 - xy[:, 1]) / STEP).astype(int)
         rr = (r[:, None] + di[None, :]).ravel()
@@ -59,7 +59,8 @@ def corrected(block, dmt, heights):
         ok = (rr >= 0) & (rr < N) & (cc >= 0) & (cc < N)
         rr, cc, px, py, ph = rr[ok], cc[ok], px[ok], py[ok], ph[ok]
         d = np.hypot(xs[cc] - px, ys[rr] - py)
-        ok = d <= reach
+        # dál od osy než půl buňky jen v hlubokém zářezu, jinak by svah zasahoval do vozovky
+        ok = (d <= w + 2.9) | ((d <= reach) & (z[rr, cc] - ph > 2.0))
         rr, cc, d, ph = rr[ok], cc[ok], d[ok], ph[ok]
         if not len(d):
             continue
