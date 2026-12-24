@@ -265,6 +265,34 @@ def budoucnost(c, k):
     k.headset("robot_bila", "svit_tyrkys", mic=True); spolecne(c, kuze("young_african_female"), "brownlight", vlasy("rehmanpolanski_hair_bun_brown"), (36, 26, 22), rasy="eyelashes02")
 
 
+def pruh(c, key, soubor, X, Z, barva):
+    """Vodorovný barevný pruh na hrudi, namalovaný přímo do textury látky (x a z v klidové póze)."""
+    me = c["fr"][key].data; a = T.load(ukaz(c, soubor)); H, W = a.shape[:2]; m = np.zeros((H, W), np.float32); uv = me.uv_layers.active.data; me.calc_loop_triangles()
+    for t in me.loop_triangles:
+        P = np.array([me.vertices[v].co for v in t.vertices])
+        if t.normal.y > -.2 or P[:, 2].max() < Z[0] or P[:, 2].min() > Z[1] or P[:, 0].max() < X[0] or P[:, 0].min() > X[1]: continue
+        U = np.array([uv[l].uv for l in t.loops]) * (W, -H) + (0, H); u0, v0 = np.floor(U.min(0)).astype(int) - 1; u1, v1 = np.ceil(U.max(0)).astype(int) + 2
+        xx, yy = np.meshgrid(np.arange(max(u0, 0), min(u1, W)), np.arange(max(v0, 0), min(v1, H))); M = np.linalg.inv(np.c_[U, np.ones(3)].T); b = np.stack([xx + .5, yy + .5, np.ones_like(xx)], -1) @ M.T; q = b @ P
+        m[yy, xx] = np.maximum(m[yy, xx], (b.min(-1) > -.03) & (q[..., 0] > X[0]) & (q[..., 0] < X[1]) & (q[..., 2] > Z[0]) & (q[..., 2] < Z[1]))
+    T.save(T.tint(a, T.blur(m, 1), barva, .9), ukaz(c, soubor))
+
+
+def marta(c, k):
+    """Šéfová Marta: fialový svetr a zrzavé vlasy jako ve webové hře."""
+    latka(c, "svetr", "M_Svetr", "clothes/toigo_fisherman_sweater/shirt-knit.png", (104, 60, 176), normala(c, "clothes/toigo_fisherman_sweater/shirt-knit-NORM.png", "Svetr"), .92)
+    latka(c, "kalhoty", "M_Kalhoty", "clothes/toigo_wool_pants/Pants_wool.png", (44, 50, 66), None, .9, 1024); boty(c, "boty", "shoes02", (70, 48, 34))
+    delka_vlasu(c, 1.40); k.lanyard("zluta", 1.19)
+    spolecne(c, kuze("middleage_caucasian_female"), "green", vlasy("long01"), (112, 56, 34), rasy="eyelashes02")
+
+
+def viktor(c, k):
+    """Viktor Zámek: tmavý svetr s červeným pruhem jako ve webové hře."""
+    latka(c, "svetr", "M_Svetr", "clothes/toigo_fisherman_sweater/shirt-knit.png", (44, 50, 62), normala(c, "clothes/toigo_fisherman_sweater/shirt-knit-NORM.png", "Svetr"), .92)
+    latka(c, "kalhoty", "M_Kalhoty", "clothes/cortu_cargo_pants/cargo_pants_diff.png", (34, 36, 44), normala(c, "clothes/cortu_cargo_pants/cargo_pants_norm.png", "Kapsace"), .85, detail=.7); boty(c, "boty", "shoes06", (196, 200, 206), .5, .8)
+    pruh(c, "svetr", "T_Viktor_Svetr_BC.jpg", (-.11, .11), (1.297, 1.322), (214, 58, 44))
+    spolecne(c, kuze("young_caucasian_male"), "brown", vlasy("culturalibre_hair_05"), (40, 32, 30), oboci="eyebrow001")
+
+
 USMEV = [("expression/units/caucasian/mouth-corner-puller", .35)]
 M = dict(gender=1., age=.5, muscle=.6, weight=.5, height=.5); F = dict(gender=0., age=.5, muscle=.5, weight=.48, height=.55)
 
@@ -296,4 +324,9 @@ POSTAVY = {
     "budoucnost": dict(asset="Budoucnost", nazev="Technička 2099", cena=80000, popis="Kombinéza s pancířem a svítícími linkami. Diagnostiku má přímo v obleku.", vzacnost="epická", telo=dict(F, race="african", muscle=.6), tvar=USMEV,
                        dily=dily(("oblek", "matcreator_mc-bodysuit-2021"), ("boty", "shoes06"), vlasy="rehmanpolanski_hair_bun_brown", rasy="eyelashes02"), povrch=["oblek"], oblec=budoucnost),
     "robot": dict(asset="Robot", nazev="Robot VOLT-3", cena=120000, popis="Robotický kolega na 230 V. Nikdy nespí, jen se nabíjí.", vzacnost="legendární", robot=True),
+    # postavy příběhu, v obchodě nejsou (npc.json)
+    "marta": dict(asset="Marta", nazev="Šéfová Marta", npc=True, popis="Vedoucí firmy.", telo=dict(F, age=.68, weight=.52, height=.5), tvar=USMEV,
+                  dily=dily(("svetr", "toigo_fisherman_sweater"), ("kalhoty", "toigo_wool_pants"), ("boty", "shoes02"), vlasy="long01", rasy="eyelashes02"), povrch=["svetr", "kalhoty"], pred=svetr_pres_kalhoty, oblec=marta),
+    "viktor": dict(asset="Viktor", nazev="Viktor Zámek", npc=True, popis="Kolega na zkoušku.", telo=dict(M, age=.54, muscle=.5, weight=.5, height=.54), tvar=USMEV + [("head/head-oval", .5)],
+                   dily=dily(("svetr", "toigo_fisherman_sweater"), ("kalhoty", "cortu_cargo_pants"), ("boty", "shoes06"), vlasy="culturalibre_hair_05", oboci="eyebrow001"), povrch=["svetr", "kalhoty"], pred=svetr_pres_kalhoty, oblec=viktor),
 }
