@@ -1,6 +1,6 @@
 {
  "id": "17-reckovice-mokra-hora",
- "poradi": 17,
+ "poradi": 13,
  "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
  "nazev": "Skleník řízený čipem",
  "tema": "Mikrokontroléry a senzory",
@@ -86,7 +86,15 @@
     "typ": "skleník",
     "ulice": "Pod zahradami",
     "lat": 49.25727,
-    "lon": 16.59239
+    "lon": 16.59239,
+    "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
+    "zastavka": {
+     "nazev": "Mokrá Hora",
+     "metru": 160,
+     "linky": [
+      "70"
+     ]
+    }
    },
    "problem": "Relé v řídicí krabičce spínají náhodně, i když se nikdo ničeho nedotýká.",
    "temata": [
@@ -172,13 +180,41 @@
    "nazev": "Půda, která lže",
    "klient": "Komunitní zahrada",
    "misto": {
-    "popis": "komunitní zahrada",
+    "popis": "komunitní zahrada u arboreta",
     "typ": "zahrada",
-    "ulice": "Duhová",
-    "lat": 49.24762,
-    "lon": 16.57263
+    "ulice": "třída Generála Píky",
+    "lat": 49.22027,
+    "lon": 16.61951,
+    "mestska_cast": "Brno-sever",
+    "zastavka": {
+     "nazev": "Fügnerova",
+     "metru": 60,
+     "linky": [
+      "7",
+      "9"
+     ]
+    },
+    "cesta": {
+     "minut": 33,
+     "useky": [
+      {
+       "linka": "70",
+       "typ": "autobus",
+       "z": "Mokrá Hora",
+       "do": "Královo Pole, nádraží",
+       "minut": 11
+      },
+      {
+       "linka": "72",
+       "typ": "autobus",
+       "z": "Královo Pole, nádraží",
+       "do": "U tunýlku",
+       "minut": 5
+      }
+     ]
+    }
    },
-   "problem": "Závlaha běží i v dešti, protože čidlo pořád hlásí suchou půdu.",
+   "problem": "Alenin známý Tonda má zahradu až u arboreta v Černých Polích. Závlaha tam běží i v dešti, protože čidlo pořád hlásí suchou půdu.",
    "temata": [
     "Senzory"
    ],
@@ -270,7 +306,34 @@
     "typ": "skleník",
     "ulice": "Pod zahradami",
     "lat": 49.25727,
-    "lon": 16.59239
+    "lon": 16.59239,
+    "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
+    "zastavka": {
+     "nazev": "Mokrá Hora",
+     "metru": 160,
+     "linky": [
+      "70"
+     ]
+    },
+    "cesta": {
+     "minut": 35,
+     "useky": [
+      {
+       "linka": "44",
+       "typ": "autobus",
+       "z": "U tunýlku",
+       "do": "Semilasso",
+       "minut": 7
+      },
+      {
+       "linka": "70",
+       "typ": "autobus",
+       "z": "Semilasso",
+       "do": "Mokrá Hora",
+       "minut": 11
+      }
+     ]
+    }
    },
    "problem": "Jedno čidlo ukazuje 22 stupňů, druhé 25 a připojená obě najednou 16.",
    "temata": [
@@ -364,9 +427,17 @@
     "typ": "skleník",
     "ulice": "Pod zahradami",
     "lat": 49.25727,
-    "lon": 16.59239
+    "lon": 16.59239,
+    "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
+    "zastavka": {
+     "nazev": "Mokrá Hora",
+     "metru": 160,
+     "linky": [
+      "70"
+     ]
+    }
    },
-   "problem": "Celý systém se má spustit naostro. Před tím je potřeba prověřit úplně všechno.",
+   "problem": "Celý systém se má spustit naostro. Předtím je potřeba prověřit úplně všechno.",
    "temata": [
     "Vstupy a výstupy",
     "Senzory",
@@ -415,13 +486,13 @@
     },
     {
      "kdo": "alena",
-     "text": "On jich prý prodal plnou dodávku. Do paneláků ve Starém Lískovci."
+     "text": "On jich prý prodal plnou dodávku. Kam, to neřekl. Že prý je všechno na jejich e-shopu."
     }
    ],
    "poznamky": [
     "Hodnota čidla mimo rozsah = <b>porucha</b>. Program musí přejít do bezpečného stavu.",
     "Spotřebiče u vody potřebují <b>proudový chránič</b>. Tlačítko TEST musí vypnout hned.",
-    "Stopa: chránič <b>SidiVolt</b>, který nevypíná. Další míří do <b>Starého Lískovce</b>."
+    "Stopa: chránič <b>SidiVolt</b>, který nevypíná. Kam jely další, ví jen jejich <b>e-shop</b>."
    ],
    "kroky": [
     {
@@ -466,15 +537,19 @@
   },
   {
    "kdo": "ty",
-   "text": "Alena měla štěstí, že jsme zkusili tlačítko TEST."
+   "text": "Alena měla štěstí, že jsme zkusili tlačítko TEST. Ale kdo má ty ostatní?"
   },
   {
    "kdo": "viktor",
-   "text": "Ve Starém Lískovci je jich plná dodávka. A nikdo o tom neví."
+   "text": "To ví jen jejich e-shop. A ten běží někde v síti…"
   },
   {
    "kdo": "marta",
-   "text": "Volám inspekci a domovníky. Vy jeďte rovnou tam."
+   "text": "Inspekce už varuje domovníky po celém Brně. My půjdeme po síti. A na sítě máme, jak víte, odborníka. Viď, Viktore?"
+  },
+  {
+   "kdo": "viktor",
+   "text": "Budu toho litovat, že?"
   }
  ],
  "otazky": [

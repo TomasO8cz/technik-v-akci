@@ -394,6 +394,77 @@ namespace
             {
                 return Layer + 6;
             }
+            const FBox2D Seen(Center - Size * 0.5 / Scale, Center + Size * 0.5 / Scale);
+            auto Line = [&](const TArray<FVector2D>& Pts, const FLinearColor& C, float Width, int32 L)
+            {
+                FSlateDrawElement::MakeLines(Out, L, G.ToPaintGeometry(), Pts, ESlateDrawEffect::None, C, true, Width);
+            };
+            // cesty: čím širší pohled, tím jen hlavnější
+            if (PC->Roads.Loaded())
+            {
+                const double Span = Size.X / Scale / 100.0; // šířka pohledu v metrech
+                const int32 MinClass = bMini ? 1 : Span > 7000 ? 3 : Span > 2500 ? 2 : 1;
+                TArray<int32> Ways;
+                PC->Roads.Query(Seen, MinClass, Ways);
+                TArray<FVector2D> Pts;
+                for (int32 Pass = 0; Pass < 2; ++Pass)
+                {
+                    for (int32 I : Ways)
+                    {
+                        const FTVARoads::FWay& W = PC->Roads.GetWays()[I];
+                        Pts.Reset();
+                        for (int32 N : W.Nodes)
+                        {
+                            const FVector2D P = Px(PC->Roads.Node(N));
+                            if (!Pts.Num() || FVector2D::DistSquared(P, Pts.Last()) > 4.0)
+                            {
+                                Pts.Add(P);
+                            }
+                        }
+                        if (Pts.Num() < 2)
+                        {
+                            continue;
+                        }
+                        const float Width = W.Class >= 3 ? 4.5f : W.Class == 2 ? 3.f : 1.8f;
+                        if (Pass == 0)
+                        {
+                            Line(Pts, FLinearColor(0.f, 0.f, 0.f, 0.85f), Width + 2.f, Layer + 3);
+                        }
+                        else
+                        {
+                            Line(Pts, W.Class >= 3 ? FLinearColor(1.f, 0.62f, 0.12f) : W.Class == 2 ? FLinearColor(0.85f, 0.85f, 0.8f)
+                                                                                                     : FLinearColor(0.5f, 0.5f, 0.48f),
+                                 Width, Layer + 4);
+                        }
+                    }
+                }
+            }
+            // trasa k cíli
+            if (PC->NavRoute.Num() > 1)
+            {
+                TArray<FVector2D> Pts;
+                for (const FVector2D& P : PC->NavRoute)
+                {
+                    Pts.Add(Px(P));
+                }
+                Line(Pts, FLinearColor(0.f, 0.02f, 0.08f), bMini ? 9.f : 10.f, Layer + 5);
+                Line(Pts, FLinearColor(0.02f, 0.55f, 1.f), bMini ? 5.f : 6.f, Layer + 6);
+            }
+            // parkoviště: bílé P v modrém čtverečku
+            if (PC->Roads.Loaded() && (bMini || PC->MapZoom >= 5.f))
+            {
+                for (const FVector2D& Lot : PC->Roads.GetParking())
+                {
+                    if (!Seen.IsInside(Lot))
+                    {
+                        continue;
+                    }
+                    const FVector2D P = Px(Lot);
+                    Rect(P - FVector2D(9, 9), FVector2D(18, 18), TVAStyle::WhiteBrush(), FLinearColor::White, Layer + 7);
+                    Rect(P - FVector2D(8, 8), FVector2D(16, 16), TVAStyle::WhiteBrush(), FLinearColor(0.f, 0.09f, 0.55f), Layer + 8);
+                    Text(P, TEXT("P"), 10, FLinearColor::White, Layer + 9);
+                }
+            }
             // zastávky
             if (ATVATransit* Tr = PC->GetTransit())
             {
@@ -404,8 +475,9 @@ namespace
                         const FVector2D P = Px(S.Pos);
                         if (P.X > 0 && P.Y > 0 && P.X < Size.X && P.Y < Size.Y)
                         {
-                            Dot(P, 4.f, FLinearColor(0.1f, 0.35f, 0.9f), Layer + 6);
-                            if (!bMini && PC->MapZoom >= 16.f) { Text(P + FVector2D(0, 12), S.Name, 9, TVAStyle::Ink, Layer + 6); }
+                            Dot(P, 6.f, FLinearColor::White, Layer + 7);
+                            Dot(P, 4.f, FLinearColor(0.1f, 0.35f, 0.9f), Layer + 8);
+                            if (!bMini && PC->MapZoom >= 16.f) { Text(P + FVector2D(0, 14), S.Name, 9, TVAStyle::Ink, Layer + 8); }
                         }
                     }
                 }
@@ -422,10 +494,15 @@ namespace
                 Dot(P, 8.5f, TVAStyle::Accent, Layer + 9);
                 Text(P, TEXT("!"), 11, FLinearColor::White, Layer + 10);
             }
-            if (!bMini && PC->bHasTarget)
+            if (PC->bHasTarget)
             {
-                Dot(Px(PC->Target), 10.f, FLinearColor::White, Layer + 9);
-                Dot(Px(PC->Target), 7.f, TVAStyle::Good, Layer + 10);
+                FVector2D P = Px(PC->Target);
+                if (bMini)
+                {
+                    P = FVector2D(FMath::Clamp(P.X, 12.0, Size.X - 12.0), FMath::Clamp(P.Y, 12.0, Size.Y - 12.0));
+                }
+                Dot(P, 10.f, FLinearColor::White, Layer + 9);
+                Dot(P, 7.f, TVAStyle::Good, Layer + 10);
             }
             // hráč
             const FVector2D Me = Px(FVector2D(PC->PlayerPos()));
@@ -514,8 +591,10 @@ namespace
                 }
                 else
                 {
-                    PC->Target = W;
-                    PC->bHasTarget = true;
+                    FVector2D Center;
+                    double Scale;
+                    View(G.GetLocalSize(), Center, Scale);
+                    PC->SetTargetAt(W, 16.0 / Scale);
                 }
             }
             return Reply;
@@ -699,6 +778,12 @@ TSharedRef<SWidget> STVARoot::Hud()
                 SNew(SBorder).BorderImage(TVAStyle::PanelBrush()).Padding(5)
                 [SNew(SBox).WidthOverride(290).HeightOverride(290)[SNew(STVAMap).Owner(PC).Mini(true)]]
             ]
+            + SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)
+            [Dyn([this]()
+            {
+                const FString Way = PC->NavText();
+                return (Way.IsEmpty() ? FString() : TEXT("➤ ") + Way + TEXT("   ·   ")) + TEXT("M mapa");
+            }, 15, TVAStyle::Gold, "Bold")]
         ]
         + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 40)
         [
@@ -1000,8 +1085,9 @@ TSharedRef<SWidget> STVARoot::Help()
 {
     static const TCHAR* Rows[][2] = {
         {TEXT("W A S D"), TEXT("chůze a řízení")}, {TEXT("myš"), TEXT("rozhlížení")}, {TEXT("Shift"), TEXT("běh")},
-        {TEXT("mezerník"), TEXT("skok, brzda, další replika")}, {TEXT("E"), TEXT("promluvit, nastoupit, vystoupit")},
-        {TEXT("V"), TEXT("přivolat auto")}, {TEXT("M"), TEXT("mapa a rychlý přesun")}, {TEXT("N"), TEXT("zápisník")},
+        {TEXT("mezerník"), TEXT("skok, brzda, další replika")}, {TEXT("E"), TEXT("promluvit, nastoupit, vystoupit, dveře vozu")},
+        {TEXT("F"), TEXT("převzít řízení šaliny, trolejbusu nebo autobusu")},
+        {TEXT("V"), TEXT("přivolat auto")}, {TEXT("G"), TEXT("zatancovat")}, {TEXT("B"), TEXT("klakson")}, {TEXT("M"), TEXT("mapa a rychlý přesun")}, {TEXT("N"), TEXT("zápisník")},
         {TEXT("1 – 4"), TEXT("odpověď na otázku")}, {TEXT("Esc / P"), TEXT("pauza")}, {TEXT("H"), TEXT("tato nápověda")}};
     TSharedRef<SVerticalBox> V = SNew(SVerticalBox);
     for (const auto& R : Rows)
@@ -1051,15 +1137,35 @@ TSharedRef<SWidget> STVARoot::Map()
         [
             SNew(SHorizontalBox)
             + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
-            [Label(TEXT("Tažením posouváš, kolečkem přibližuješ, kliknutím vybereš cíl.  Červeně zakázka, modře zastávky."), 14, TVAStyle::Dim)]
+            [
+                    SNew(STextBlock).Font(TVAStyle::Font(14, "Regular")).ColorAndOpacity(TVAStyle::Ink).AutoWrapText(true)
+                    .Text_Lambda([this]()
+                    {
+                        FString S = TEXT("Tažením posouváš, kolečkem přibližuješ, kliknutím vybereš cíl (zakázku, zastávku, místo).");
+                        if (PC->bHasTarget)
+                        {
+                            S = TEXT("Cíl: ") + PC->TargetName + (PC->NavText().IsEmpty() ? FString() : TEXT("   ·   ") + PC->NavText());
+                        }
+                        else if (!PC->NavText().IsEmpty())
+                        {
+                            S = TEXT("K zakázce: ") + PC->NavText() + TEXT("   ·   kliknutím vybereš jiný cíl");
+                        }
+                        const FTVAChapter* C = PC->Chapter();
+                        const int32 M = PC->NextMission();
+                        if (C && C->Missions.IsValidIndex(M) && !C->Missions[M].Connection.IsEmpty())
+                        {
+                            S += TEXT("\nMHD k zakázce: ") + C->Missions[M].Connection.Replace(TEXT("\n"), TEXT(",  potom "));
+                        }
+                        return T(S);
+                    })
+                ]
             + SHorizontalBox::Slot().AutoWidth().Padding(8, 0)
             [Button(TEXT("Na zakázku"), [this]()
             {
                 FVector Spot;
                 if (PC->MissionSpot(Spot))
                 {
-                    PC->Target = FVector2D(Spot) - FVector2D(500, 300);
-                    PC->bHasTarget = true;
+                    PC->SetTargetAt(FVector2D(Spot), 100.0);
                     PC->MapCenter = FVector2D(Spot);
                 }
             }, nullptr, 15)]

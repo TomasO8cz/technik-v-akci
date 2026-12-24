@@ -81,7 +81,16 @@
     "typ": "průmysl",
     "ulice": "Tuřanka",
     "lat": 49.16691,
-    "lon": 16.67662
+    "lon": 16.67662,
+    "mestska_cast": "Brno-Tuřany",
+    "zastavka": {
+     "nazev": "Černovická terasa II",
+     "metru": 60,
+     "linky": [
+      "72",
+      "77"
+     ]
+    }
    },
    "problem": "Spoj mezi kabely pod panely se taví a termokamera na něm ukazuje 140 °C.",
    "temata": [
@@ -171,7 +180,16 @@
     "typ": "průmysl",
     "ulice": "Tuřanka",
     "lat": 49.16691,
-    "lon": 16.67662
+    "lon": 16.67662,
+    "mestska_cast": "Brno-Tuřany",
+    "zastavka": {
+     "nazev": "Černovická terasa II",
+     "metru": 60,
+     "linky": [
+      "72",
+      "77"
+     ]
+    }
    },
    "problem": "Střídač za jasného mrazivého rána vypověděl službu. V létě přitom fungoval.",
    "temata": [
@@ -265,7 +283,16 @@
     "typ": "kancelář",
     "ulice": "Tuřanka",
     "lat": 49.16691,
-    "lon": 16.67662
+    "lon": 16.67662,
+    "mestska_cast": "Brno-Tuřany",
+    "zastavka": {
+     "nazev": "Černovická terasa II",
+     "metru": 60,
+     "linky": [
+      "72",
+      "77"
+     ]
+    }
    },
    "problem": "Park vyrábí o pětinu méně, než by měl, a slib od SidiVoltu byl ještě mnohem vyšší.",
    "temata": [
@@ -359,7 +386,16 @@
     "typ": "průmysl",
     "ulice": "Tuřanka",
     "lat": 49.16691,
-    "lon": 16.67662
+    "lon": 16.67662,
+    "mestska_cast": "Brno-Tuřany",
+    "zastavka": {
+     "nazev": "Černovická terasa II",
+     "metru": 60,
+     "linky": [
+      "72",
+      "77"
+     ]
+    }
    },
    "problem": "Park čeká revize a cvičení s hasiči. A Tereze při nabíjení auta pálí zástrčka.",
    "temata": [

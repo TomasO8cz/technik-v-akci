@@ -1,13 +1,15 @@
 """Import postav do Unreal Engine 5.1 (spustit v editoru: py "…/ue/postavy/import_ue.py", nebo UnrealEditor-Cmd -run=pythonscript -script=…).
 
 Vytvoří /Game/Postavy: jednu společnou kostru, Skeletal Mesh pro každou postavu z katalog.json, animace, textury,
-3 základní materiály a instance pro jednotlivé sloty. Dá se pouštět opakovaně (přepíše existující).
+3 základní materiály a instance pro jednotlivé sloty, nářadí do rukou (Rekvizity). Dá se pouštět opakovaně (přepíše existující).
+Jen animace a nářadí, když už postavy v projektu jsou: py "…/import_ue.py" animace
 """
-import json, os
+import json, os, sys
 import unreal
 
 SRC = os.path.dirname(os.path.abspath(__file__)); DST = "/Game/Postavy"
-K = json.load(open(os.path.join(SRC, "katalog.json"), encoding="utf-8")); AN = json.load(open(os.path.join(SRC, "animace", "animace.json"), encoding="utf-8"))
+K = json.load(open(os.path.join(SRC, "katalog.json"), encoding="utf-8")); AN = json.load(open(os.path.join(SRC, "animace", "animace.json"), encoding="utf-8")); RK = json.load(open(os.path.join(SRC, "rekvizity", "rekvizity.json"), encoding="utf-8"))
+JEN_ANIMACE = "animace" in sys.argv[1:] or os.environ.get("POSTAVY_JEN") == "animace"
 tools = unreal.AssetToolsHelpers.get_asset_tools(); lib = unreal.EditorAssetLibrary; mel = unreal.MaterialEditingLibrary
 
 
@@ -84,7 +86,8 @@ def ui(kind, skel=None):
 
 M_BASE, M_MASK, M_ORM = master("M_Postava"), master("M_Postava_Vlasy", masked=True), master("M_Postava_Doplnky", orm=True)
 skel_path = f"{DST}/SKEL_Postava"; skel = lib.load_asset(skel_path) if lib.does_asset_exist(skel_path) else None
-for k in K:
+if JEN_ANIMACE and skel is None: unreal.log_warning("Postavy: kostra v projektu není, importují se i postavy"); JEN_ANIMACE = False
+for k in ([] if JEN_ANIMACE else K):
     asset = os.path.splitext(os.path.basename(k["mesh"]))[0]; sm = task(os.path.join(SRC, k["mesh"]), f"{DST}/Modely", asset, ui("mesh", skel))
     if not sm: unreal.log_error(f"Postavy: {asset} se nenaimportoval"); continue
     if skel is None:
@@ -101,7 +104,31 @@ for k in K:
     lib.save_loaded_asset(sm); b = sm.get_bounds().box_extent; unreal.log(f"Postavy: {asset} OK, výška cca {b.z*2:.0f} cm")
 for n, a in AN.items():
     s = task(os.path.join(SRC, a["soubor"]), f"{DST}/Animace", "A_" + n, ui("anim", skel)); unreal.log(f"Postavy: A_{n} {'OK' if s else 'CHYBA'}")
-for k in K:                                                                      # náhledy do obchodu
+# nářadí do rukou: jeden materiál s barvou, drsností a kovem, instance podle rekvizity.json
+def mat_rekvizity():
+    p = f"{DST}/Rekvizity/M_Rekvizita"
+    if lib.does_asset_exist(p): return lib.load_asset(p)
+    m = tools.create_asset("M_Rekvizita", f"{DST}/Rekvizity", unreal.Material, unreal.MaterialFactoryNew()); P = unreal.MaterialProperty
+    c = mel.create_material_expression(m, unreal.MaterialExpressionVectorParameter, -400, -200); sp(c, parameter_name="Barva", default_value=unreal.LinearColor(.5, .5, .5, 1)); mel.connect_material_property(c, "", P.MP_BASE_COLOR)
+    for par, y, pr, v in (("Drsnost", 50, P.MP_ROUGHNESS, .5), ("Kov", 150, P.MP_METALLIC, 0.)):
+        s = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -400, y); sp(s, parameter_name=par, default_value=v); mel.connect_material_property(s, "", pr)
+    mel.recompile_material(m); lib.save_loaded_asset(m); return m
+
+
+M_REK = mat_rekvizity(); MR = {}
+for n, d in RK["materialy"].items():
+    i = "MI_Rek_" + n[2:]; p = f"{DST}/Rekvizity/{i}"; mi = lib.load_asset(p) if lib.does_asset_exist(p) else tools.create_asset(i, f"{DST}/Rekvizity", unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    mel.set_material_instance_parent(mi, M_REK); mel.set_material_instance_vector_parameter_value(mi, "Barva", unreal.LinearColor(*d["barva"], 1)); mel.set_material_instance_scalar_parameter_value(mi, "Drsnost", d["drsnost"]); mel.set_material_instance_scalar_parameter_value(mi, "Kov", float(d["kov"]))
+    mel.update_material_instance(mi); lib.save_loaded_asset(mi); MR[n] = mi
+for n, d in RK["modely"].items():
+    u = unreal.FbxImportUI(); sp(u, automated_import_should_detect_type=False, import_materials=False, import_textures=False, import_as_skeletal=False, import_mesh=True, mesh_type_to_import=unreal.FBXImportType.FBXIT_STATIC_MESH, original_import_type=unreal.FBXImportType.FBXIT_STATIC_MESH)
+    sp(u.get_editor_property("static_mesh_import_data"), combine_meshes=True, auto_generate_collision=False, generate_lightmap_u_vs=False, convert_scene=True, convert_scene_unit=False, force_front_x_axis=False, import_uniform_scale=1.0, normal_import_method=unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
+    m = task(os.path.join(SRC, d["soubor"]), f"{DST}/Rekvizity", n, u)
+    if not m: unreal.log_error(f"Postavy: {n} se nenaimportoval"); continue
+    for i, x in enumerate(m.get_editor_property("static_materials")):
+        sl = str(x.get_editor_property("imported_material_slot_name") or x.get_editor_property("material_slot_name")); m.set_material(i, MR.get(sl, M_REK))
+    lib.save_loaded_asset(m); unreal.log(f"Postavy: {n} OK")
+for k in ([] if JEN_ANIMACE else K):                                             # náhledy do obchodu
     if k.get("nahled"):
         t = task(os.path.join(SRC, k["nahled"]), f"{DST}/Nahledy", "T_Nahled_" + k["id"]); sp(t, compression_settings=unreal.TextureCompressionSettings.TC_EDITOR_ICON, mip_gen_settings=unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS, lod_group=unreal.TextureGroup.TEXTUREGROUP_UI); lib.save_loaded_asset(t)
-unreal.log(f"Postavy: hotovo, {len(K)} postav, {len(AN)} animací")
+unreal.log(f"Postavy: hotovo, {len(K)} postav, {len(AN)} animací, {len(RK['modely'])} věcí do ruky")

@@ -86,7 +86,15 @@
     "typ": "parkoviště",
     "ulice": "Hatě",
     "lat": 49.26836,
-    "lon": 16.56664
+    "lon": 16.56664,
+    "mestska_cast": "Brno-Ivanovice",
+    "zastavka": {
+     "nazev": "Mácova",
+     "metru": 430,
+     "linky": [
+      "41"
+     ]
+    }
    },
    "problem": "Nabíjecí kabel ze stánku je po půl hodině horký a jeho plášť měkne.",
    "temata": [
@@ -176,13 +184,41 @@
    "nazev": "Proč to trvá tak dlouho",
    "klient": "Kurýr Honza",
    "misto": {
-    "popis": "nabíjecí stání u centra",
+    "popis": "nabíjecí stání u výstaviště",
     "typ": "parkoviště",
-    "ulice": "Příjezdová",
-    "lat": 49.26292,
-    "lon": 16.56773
+    "ulice": "Křížkovského",
+    "lat": 49.18442,
+    "lon": 16.58193,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Výstaviště - 4. brána",
+     "metru": 50,
+     "linky": [
+      "44",
+      "84"
+     ]
+    },
+    "cesta": {
+     "minut": 53,
+     "useky": [
+      {
+       "linka": "41",
+       "typ": "autobus",
+       "z": "Mácova",
+       "do": "Semilasso",
+       "minut": 14
+      },
+      {
+       "linka": "44",
+       "typ": "autobus",
+       "z": "Semilasso",
+       "do": "Výstaviště - 4. brána",
+       "minut": 23
+      }
+     ]
+    }
    },
-   "problem": "Dodávka stojí na nabíječce 22 kW, ale nabíjí se polovičním výkonem.",
+   "problem": "Kurýr Honza volá od výstaviště. Jeho dodávka stojí na nabíječce 22 kW, ale nabíjí se polovičním výkonem.",
    "temata": [
     "Výkon a čas nabíjení"
    ],
@@ -274,7 +310,34 @@
     "typ": "průmysl",
     "ulice": "Hatě",
     "lat": 49.26836,
-    "lon": 16.56664
+    "lon": 16.56664,
+    "mestska_cast": "Brno-Ivanovice",
+    "zastavka": {
+     "nazev": "Mácova",
+     "metru": 430,
+     "linky": [
+      "41"
+     ]
+    },
+    "cesta": {
+     "minut": 54,
+     "useky": [
+      {
+       "linka": "84",
+       "typ": "autobus",
+       "z": "Výstaviště - 4. brána",
+       "do": "Semilasso",
+       "minut": 25
+      },
+      {
+       "linka": "41",
+       "typ": "autobus",
+       "z": "Semilasso",
+       "do": "Mácova",
+       "minut": 14
+      }
+     ]
+    }
    },
    "problem": "Když se zapojí čtvrté auto, za chvíli zhasne celé parkoviště i kavárna.",
    "temata": [
@@ -368,7 +431,15 @@
     "typ": "parkoviště",
     "ulice": "Hatě",
     "lat": 49.26836,
-    "lon": 16.56664
+    "lon": 16.56664,
+    "mestska_cast": "Brno-Ivanovice",
+    "zastavka": {
+     "nazev": "Mácova",
+     "metru": 430,
+     "linky": [
+      "41"
+     ]
+    }
    },
    "problem": "Stanice čekají na revizi před odpoledním programem. A Filip si na něco vzpomněl.",
    "temata": [

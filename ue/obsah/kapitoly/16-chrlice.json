@@ -1,6 +1,6 @@
 {
  "id": "16-chrlice",
- "poradi": 16,
+ "poradi": 12,
  "mestska_cast": "Brno-Chrlice",
  "nazev": "Logika přejezdu",
  "tema": "Číslicová technika",
@@ -86,7 +86,15 @@
     "typ": "přejezd",
     "ulice": "Nad Nádražím",
     "lat": 49.13153,
-    "lon": 16.66008
+    "lon": 16.66008,
+    "mestska_cast": "Brno-Chrlice",
+    "zastavka": {
+     "nazev": "Chrlice, nádraží",
+     "metru": 330,
+     "linky": [
+      "64"
+     ]
+    }
    },
    "problem": "Cvičný přejezd spouští výstrahu jen tehdy, když jsou vlaky na obou kolejích.",
    "temata": [
@@ -176,7 +184,15 @@
     "typ": "klubovna",
     "ulice": "Zámecká",
     "lat": 49.13472,
-    "lon": 16.6525
+    "lon": 16.6525,
+    "mestska_cast": "Brno-Chrlice",
+    "zastavka": {
+     "nazev": "Šromova",
+     "metru": 150,
+     "linky": [
+      "78"
+     ]
+    }
    },
    "problem": "Výhybka číslo 26 na kolejišti neposlouchá, místo ní cvaká výhybka číslo 11.",
    "temata": [
@@ -266,7 +282,15 @@
     "typ": "přejezd",
     "ulice": "Nad Nádražím",
     "lat": 49.13153,
-    "lon": 16.66008
+    "lon": 16.66008,
+    "mestska_cast": "Brno-Chrlice",
+    "zastavka": {
+     "nazev": "Chrlice, nádraží",
+     "metru": 330,
+     "linky": [
+      "64"
+     ]
+    }
    },
    "problem": "Po průjezdu vlaku zůstanou závory dole, jako by na koleji stál vagon.",
    "temata": [
@@ -355,7 +379,15 @@
     "typ": "sklad",
     "ulice": "Tovární",
     "lat": 49.13346,
-    "lon": 16.67335
+    "lon": 16.67335,
+    "mestska_cast": "Brno-Chrlice",
+    "zastavka": {
+     "nazev": "Tovární",
+     "metru": 20,
+     "linky": [
+      "40"
+     ]
+    }
    },
    "problem": "V pronajatém boxu zůstaly krabice s podivnými kódy a čtečka, která je nepřečte.",
    "temata": [

@@ -86,7 +86,15 @@
     "typ": "dům",
     "ulice": "Bartolomějská",
     "lat": 49.2036,
-    "lon": 16.48943
+    "lon": 16.48943,
+    "mestska_cast": "Brno-Žebětín",
+    "zastavka": {
+     "nazev": "Bartolomějská",
+     "metru": 10,
+     "linky": [
+      "52"
+     ]
+    }
    },
    "problem": "Elektronický zámek odmítá odemknout, i když kód je správný.",
    "temata": [
@@ -176,7 +184,15 @@
     "typ": "dům",
     "ulice": "Bartolomějská",
     "lat": 49.2036,
-    "lon": 16.48943
+    "lon": 16.48943,
+    "mestska_cast": "Brno-Žebětín",
+    "zastavka": {
+     "nazev": "Bartolomějská",
+     "metru": 10,
+     "linky": [
+      "52"
+     ]
+    }
    },
    "problem": "Povely se opakují, tlačítka ovládají cizí světla a některá nic.",
    "temata": [
@@ -266,7 +282,15 @@
     "typ": "dům",
     "ulice": "Bartolomějská",
     "lat": 49.2036,
-    "lon": 16.48943
+    "lon": 16.48943,
+    "mestska_cast": "Brno-Žebětín",
+    "zastavka": {
+     "nazev": "Bartolomějská",
+     "metru": 10,
+     "linky": [
+      "52"
+     ]
+    }
    },
    "problem": "Kamera v obýváku svítí, i když ji nikdo nezapnul, a řada funkcí nejde bez internetu.",
    "temata": [
@@ -356,7 +380,15 @@
     "typ": "dům",
     "ulice": "Bartolomějská",
     "lat": 49.2036,
-    "lon": 16.48943
+    "lon": 16.48943,
+    "mestska_cast": "Brno-Žebětín",
+    "zastavka": {
+     "nazev": "Bartolomějská",
+     "metru": 10,
+     "linky": [
+      "52"
+     ]
+    }
    },
    "problem": "Všechno běží. Zbývá ověřit, co dům udělá, když se něco pokazí.",
    "temata": [

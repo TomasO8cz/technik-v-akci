@@ -1,4 +1,3 @@
-poradi: 6
 mestska_cast: Brno-Židenice
 nazev: Topidlo, které vyhazuje jističe
 tema: Ohmův zákon, odpor a výkon
@@ -17,11 +16,14 @@ postavy:
   truhlar: ["Pan Benda", "truhlář", "#f59e0b"]
   babicka: ["Paní Rozálie", "důchodkyně", "#f472b6"]
 uvod:
-- marta: "Židenice. Konečně elektřina! Turistický oddíl nemůže zatopit, protože mu padá jistič."
+- marta: "Vítej ve firmě! Opravujeme elektřinu a sítě po celém Brně. Devětadvacet městských částí, <b>devětadvacet kapitol</b>. Začínáme v Židenicích."
+- marta: "Jezdit s tebou bude Viktor Zámek. Je u nás na zkoušku. Jak se k nám dostal, to je příběh na jindy."
+- viktor: "Slíbil jsem, že budu hodný. Co máme na práci?"
+- marta: "Turistický oddíl nemůže zatopit, protože mu padá jistič."
 - viktor: "Tak jim dáme silnější jistič."
 - marta: "A pak shoří dráty ve zdi. Jistič nechrání topidlo, chrání <b>vedení</b>."
 - ty: "Nejdřív spočítáme proud. Stačí nám napětí a výkon."
-- marta: "Přesně. <b>Ohmův zákon</b> budete potřebovat do konce kariéry, tak ať vám sedí."
+- marta: "Přesně. <b>Ohmův zákon</b> budete potřebovat do konce kariéry. A dokud nemáte školení, jen <b>počítáte a měříte bez napětí</b>. Do rozvaděče sahá elektrotechnik."
 mise:
 - nazev: Klubovna v zimě
   klient: Turistický oddíl Rysi
@@ -34,7 +36,7 @@ mise:
   - viktor: "Proud spočítám. <b>I = P / U</b>: topidlo bere 2 300 W / 230 V = 10 A."
   - ty: "Konvice 2 000 W / 230 V = 8,7 A a vařič taky. Dohromady 27,4 A. Jistič dělá přesně to, co má."
   - vedouci: "A co je v tom topidle, že tolik bere?"
-  - ty: "Odporový drát. Proud určuje napětí a odpor: <b>I = U / R</b>. Topidlo má odpor 230 V / 10 A = 23 Ω."
+  - ty: "Odporový drát. <b>Napětí</b> proud pohání, <b>odpor</b> ho brzdí: <b>I = U / R</b>. Topidlo má odpor 230 V / 10 A = 23 Ω."
   - viktor: "Takže <b>menší odpor znamená větší proud</b>. A já si myslel, že topidlo má odpor obrovský."
   - ty: "Častý omyl. Čím menší odpor při stejném napětí, tím větší proud i výkon."
   - vedouci: "A pomůže silnější jistič?"
@@ -65,8 +67,8 @@ mise:
   - ty: "Přesně. A počítáme <b>tam i zpátky</b>, takže u 50 metrů kabelu je to 100 metrů mědi."
   - viktor: "Pro měď je ρ = 0,0178 Ω·mm²/m. Na kabelu je napsáno 1,5 mm², takže 0,0178 · 100 / 1,5 = 1,19 Ω."
   - ty: "A teď ho změříme. 2,37 Ω? To odpovídá průřezu jen <b>0,75 mm²</b>. Popis lže."
-  - truhlar: "Vždyť je na něm natištěno jedna celá pět! A takový hezký žlutý blesk."
-  - viktor: "SidiVolt! Ušetřili půlku mědi na každém metru."
+  - truhlar: "Vždyť je na něm natištěno jedna celá pět! A takový hezký žlutý blesk v kolečku."
+  - viktor: "Pod bleskem je napsáno <b>SidiVolt</b>. Neznám. Ale na každém metru ušetřili půlku mědi."
   - ty: "Při proudu 10 A se na tom kabelu ztratí napětí U = 2,37 Ω · 10 A = 23,7 V. Pile zbude jen asi 206 V."
   - ty: "A všechno, co se ztratí, se změní v <b>teplo</b>: 23,7 V · 10 A = 237 W. Proto ten přímotop."
   - truhlar: "Tak ho vyhodím a koupím pořádný."
@@ -84,7 +86,7 @@ mise:
   - ["Spočítat úbytek napětí", "Kolik zbude na pilu?"]
   - ["Vybrat správný průřez", "Větší průřez, menší odpor."]
   odmena: 3000
-  dokonceno: "Pila řeže jako nová. Kabel SidiVolt putuje do krabice s důkazy."
+  dokonceno: "Pila řeže jako nová. Kabel SidiVolt si bereme s sebou, je to první kousek do krabice s důkazy."
 - nazev: Účet za elektřinu
   klient: Paní Rozálie
   misto: ["byt v činžovním domě", "byt", "Viniční", 49.19901, 16.64942]
@@ -133,7 +135,7 @@ mise:
   poznamky:
   - "Nejdřív <b>výkony a proudy</b>, potom rozdělení do obvodů."
   - "Velký odběr má mít <b>vlastní obvod</b>."
-  - "Stopa: kabel <b>SidiVolt</b> s polovičním průřezem proti popisu."
+  - "První stopa: kabel <b>SidiVolt</b> má jen poloviční průřez proti popisu."
   kroky:
   - ["Sepsat výkony spotřebičů", "Tabulka je základ.", "Výkon a práce"]
   - ["Spočítat proudy", "Napětí známe, výkon známe.", "Ohmův zákon"]
@@ -298,9 +300,9 @@ otazky:
     v: "Výkon říká, jak rychle se koná práce: 1 W = 1 J/s. V elektrickém obvodu je to také 1 V · 1 A."
 zaver:
 - marta: "Rysi mají kde vařit čaj a paní Rozálie ušetřila na topení."
-- viktor: "A víme, že SidiVolt lže i na průřezu kabelu. To už není nedbalost, to je podvod."
+- viktor: "A ten kabel s bleskem lže o vlastním průřezu. To už není nedbalost, to je podvod."
 - ty: "Změřili jsme ho, takže máme čísla a ne dojmy."
-- marta: "V Líšni se chystá tramvajový depozitář. Světla v historické tramvaji svítí všechna, nebo žádné."
+- marta: "Počítat umíte. Než vás ale pustím k živému zařízení, čeká vás <b>školení bezpečnosti</b>. Jedete do Bosonoh."
 zdroje:
 - ["RVP 26-41-M/01 Elektrotechnika", "https://edu.gov.cz/rvp-ramcove-vzdelavaci-programy/"]
 - ["Encyklopedie fyziky: Elektrický odpor vodiče, Ohmův zákon", "http://fyzika.jreichl.com/main.article/view/241-elektricky-odpor-vodice-ohmuv-zakon-pro-cast-obvodu"]

@@ -1,4 +1,3 @@
-poradi: 15
 mestska_cast: Brno-Královo Pole
 nazev: Zkouška u profesora
 tema: Tranzistory a operační zesilovače
@@ -46,6 +45,7 @@ mise:
   - "K cívce stejnosměrného relé nebo motoru patří <b>ochranná dioda</b> v závěrném směru. Ke střídavé cívce ne, tam se dává varistor nebo člen RC."
   - "<b>MOSFET</b> se řídí napětím mezi vývody gate a source. V sepnutém stavu se chová jako malý odpor."
   - "Ztráta sepnutého MOSFETu: <b>P = R_DS(on) · I²</b>."
+  - "<b>PWM</b>: tranzistor rychle spíná a vypíná. Jas nebo otáčky určuje poměr doby zapnutí a vypnutí."
   kroky:
   - ["Zjistit proud cívky relé", "Napětí děleno odporem cívky."]
   - ["Spočítat rezistor do báze", "Nezapomeň na těch 0,7 V."]

@@ -429,6 +429,104 @@ def orient_up(v, idx):
     return t.reshape(-1)
 
 
+def rail_bridges(rails, t, terrain, cars):
+    """Železniční mosty: trať drží výšku náspu a silnice vede pod ní (jinak by koleje ležely přes vozovku)."""
+    from shapely.geometry import LineString, MultiLineString, Point
+    from shapely.ops import linemerge
+    from shapely.strtree import STRtree
+    lines = [way_xy(w, t) for w in rails if "geometry" in w and len(w["geometry"]) > 1
+             and w.get("tags", {}).get("railway") == "rail" and w["tags"].get("bridge") not in (None, "no")]
+    if not lines:
+        return []
+    merged = linemerge(MultiLineString(lines))
+    tree = STRtree(cars)
+    out = []
+    for line in getattr(merged, "geoms", [merged]):
+        pts = densify(np.array(line.coords), 3.0)
+        if len(pts) < 2 or line.length < 6:
+            continue
+        ends, anchors, inner = [], [], []
+        for end, before in ((pts[0], pts[min(3, len(pts) - 1)]), (pts[-1], pts[-min(4, len(pts))])):
+            d = (end - before) / max(1e-6, float(np.linalg.norm(end - before)))
+            here = float(terrain.at(*end))
+            ends.append(end + d * 14.0)
+            anchors.append(min(max(float(terrain.at(*(end + d * 12.0))), here), here + 8.0))
+        path = np.vstack([ends[0], pts, ends[1]])
+        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(path, axis=0).T))])
+        z = np.interp(s, [0, s[-1]], anchors)
+        # podjezdná výška: když by most visel moc nízko nad silnicí, zůstane všechno po staru
+        low = False
+        for i in tree.query(line):
+            hit = cars[int(i)].intersection(line)
+            if hit.is_empty:
+                continue
+            p = hit.representative_point()
+            deck = float(np.interp(line.project(p) + s[1], s, z))
+            low |= deck - 0.7 - float(terrain.at(p.x, p.y)) < 3.0
+        if not low:
+            # opěra jen tam, kde u konce mostu nevede silnice
+            abut = [not any(cars[int(i)].distance(Point(p)) < 7 for i in tree.query(Point(p).buffer(7))) for p in (pts[0], pts[-1])]
+            out.append({"path": path, "s": s, "z": z, "line": LineString(path), "abut": abut})
+    return out
+
+
+def on_bridges(pts, spans):
+    """Výška mostovky pod body kolejí (NaN mimo mosty)."""
+    import shapely
+    out = np.full(len(pts), np.nan)
+    lo, hi = pts.min(axis=0) - 3, pts.max(axis=0) + 3
+    for sp in spans:
+        a, b = sp["path"].min(axis=0), sp["path"].max(axis=0)
+        if (a > hi).any() or (b < lo).any():
+            continue
+        points = shapely.points(pts)
+        near = shapely.distance(sp["line"], points) < 1.5
+        if near.any():
+            along = shapely.line_locate_point(sp["line"], points[near])
+            out[near] = np.fmax(out[near], np.interp(along, sp["s"], sp["z"]))
+    return out
+
+
+def bridge_mesh(sp, terrain):
+    """Mostovka (vršek, spodek, boky) a opěry na koncích."""
+    pts = sp["path"][1:-1]
+    z = sp["z"][1:-1]
+    half, thick, color = 2.9, 0.8, (132, 128, 120)
+    d = np.gradient(pts, axis=0)
+    d /= np.maximum(np.linalg.norm(d, axis=1), 1e-6)[:, None]
+    nr = np.column_stack([-d[:, 1], d[:, 0]])
+    left, right = pts - nr * half, pts + nr * half
+
+    def quad(corners, normal):
+        v = verts(4)
+        v["p"][:] = corners
+        v["n"][:, :3] = normal
+        v["c"] = (*color, 255)
+        v["uv"][:] = [[0, 0], [1, 0], [0, 1], [1, 1]]
+        key = (int(corners[:, 0].mean() // TILE), int(corners[:, 1].mean() // TILE))
+        v["p"][:, 0] -= key[0] * TILE
+        v["p"][:, 1] -= key[1] * TILE
+        # obě strany, ať je stěna vidět zvenku i zpod mostu
+        return key, v, np.array([0, 1, 2, 2, 1, 3, 0, 2, 1, 2, 3, 1], dtype=np.uint32)
+
+    def p3(p, h):
+        return [p[0], p[1], h]
+
+    for i in range(len(pts) - 1):
+        for edge in (left, right):
+            yield quad(np.array([p3(edge[i], z[i] + 0.22), p3(edge[i + 1], z[i + 1] + 0.22),
+                                 p3(edge[i], z[i] - thick), p3(edge[i + 1], z[i + 1] - thick)]), (0, 0, 127))
+        for h in (0.2, -thick):
+            yield quad(np.array([p3(left[i], z[i] + h), p3(left[i + 1], z[i + 1] + h),
+                                 p3(right[i], z[i] + h), p3(right[i + 1], z[i + 1] + h)]), (0, 0, 127 if h > 0 else -127))
+    base = float(min(terrain.at(pts[:, 0], pts[:, 1])))
+    for end, i in enumerate((0, len(pts) - 1)):
+        if not sp["abut"][end]:
+            continue
+        yield quad(np.array([p3(left[i], z[i] - thick), p3(right[i], z[i] - thick), p3(left[i], base), p3(right[i], base)]),
+                   (int(127 * d[i][0]), int(127 * d[i][1]), 0))
+
+
 def load_osm(terrain):
     from pyproj import Transformer
     from shapely.geometry import LineString, Polygon
@@ -489,13 +587,24 @@ def load_osm(terrain):
                 for key, a, b in split_by_tile(d):
                     streets[key].append((tags["name"], d[a:b]))
 
-    for w in load_json(RAW / "osm" / "rails.json")["elements"]:
+    rails = load_json(RAW / "osm" / "rails.json")["elements"]
+    cars = [LineString(way_xy(w, t)) for w in load_json(RAW / "osm" / "roads.json")["elements"]
+            if w["type"] == "way" and "geometry" in w and len(w["geometry"]) > 1
+            and w.get("tags", {}).get("highway", "") not in ("footway", "path", "steps", "cycleway", "track", "")
+            and w.get("tags", {}).get("bridge") in (None, "no") and w.get("tags", {}).get("tunnel") in (None, "no")]
+    spans = rail_bridges(rails, t, terrain, cars)
+    for span in spans:
+        for key, v, idx in bridge_mesh(span, terrain):
+            flat[key].append((v, idx))
+    print(f"  železničních mostů: {len(spans)}", flush=True)
+    for w in rails:
         tags = w.get("tags", {})
         if "geometry" not in w or tags.get("tunnel") == "yes":
             continue
         pts = densify(way_xy(w, t), 3.0)
         if len(pts) < 2:
             continue
+        deck = on_bridges(pts, spans) if tags.get("railway") == "rail" else np.full(len(pts), np.nan)
         for key, a, b in split_by_tile(pts):
             seg = pts[a:b]
             if len(seg) < 2:
@@ -504,7 +613,7 @@ def load_osm(terrain):
                                             (0.72, .16, (176, 176, 182), .29)):
                 if off == 0 and tags.get("railway") == "tram":
                     continue
-                z = lambda side, _i, lift=lift: terrain.at(side[:, 0], side[:, 1]) + lift
+                z = lambda side, _i, lift=lift, d=deck[a:b]: np.fmax(d, terrain.at(side[:, 0], side[:, 1])) + lift
                 v, idx = ribbon(seg, z, width, color, off)
                 v["p"][:, 0] -= key[0] * TILE
                 v["p"][:, 1] -= key[1] * TILE

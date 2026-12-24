@@ -1,4 +1,3 @@
-poradi: 27
 mestska_cast: Brno-Ivanovice
 nazev: Nabíječka u obchoďáku
 tema: Elektromobilita a nabíjení
@@ -56,8 +55,8 @@ mise:
   dokonceno: "Stánek je zavřený a kabely čekají na inspekci. Filip chce raději na brigádu k nám."
 - nazev: Proč to trvá tak dlouho
   klient: Kurýr Honza
-  misto: ["nabíjecí stání u centra", "parkoviště", "Příjezdová", 49.26292, 16.56773]
-  problem: "Dodávka stojí na nabíječce 22 kW, ale nabíjí se polovičním výkonem."
+  misto: ["nabíjecí stání u výstaviště", "parkoviště", "Křížkovského", 49.18442, 16.58193]
+  problem: "Kurýr Honza volá od výstaviště. Jeho dodávka stojí na nabíječce 22 kW, ale nabíjí se polovičním výkonem."
   temata: ["Výkon a čas nabíjení"]
   rozhovor:
   - honza: "Mám v autě čtyřicet balíků a stanice, co má mít 22 kilowattů, mi dává jen <b>11</b>. Ta věc mě šidí!"

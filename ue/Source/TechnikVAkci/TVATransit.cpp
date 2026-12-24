@@ -1,5 +1,6 @@
 ﻿#include "TVATransit.h"
 #include "TVACity.h"
+#include "TVARoads.h"
 #include "TVAData.h"
 #include "TechnikVAkci.h"
 #include "Components/BoxComponent.h"
@@ -467,7 +468,7 @@ void ATVATransit::Place(int32 Trip, double S)
     Arrange(Live[Trip], Routes[Patterns[Trips[Trip].Pattern].Route], S);
 }
 
-void ATVATransit::Arrange(FTVAVehicleActor& V, const FTVARoute& R, double S)
+void ATVATransit::Arrange(FTVAVehicleActor& V, const FTVARoute& R, double S, float Lateral, float Rear)
 {
     const FTVAModel& M = Models[V.Model];
     double Front = S + M.Parts[0].Length * 0.5; // zastávka je zhruba u prvního článku
@@ -476,8 +477,10 @@ void ATVATransit::Arrange(FTVAVehicleActor& V, const FTVARoute& R, double S)
         const FTVAPart& Part = M.Parts[I];
         const double Mid = Front - Part.Length * 0.5;
         FVector2D D1, D2;
-        const FVector2D A = R.At(Mid + Part.Base * 0.5, D1);
-        const FVector2D B = R.At(Mid - Part.Base * 0.5, D2);
+        FVector2D A = R.At(Mid + Part.Base * 0.5, D1);
+        FVector2D B = R.At(Mid - Part.Base * 0.5, D2);
+        A += FVector2D(-D1.Y, D1.X) * (I == 0 ? Lateral : Rear);
+        B += FVector2D(-D2.Y, D2.X) * Rear;
         const FVector2D C = (A + B) * 0.5;
         const FVector2D Dir = (A - B).IsNearlyZero(1.0) ? D1 : (A - B).GetSafeNormal();
         float ZA = 0, ZB = 0;
@@ -488,7 +491,7 @@ void ATVATransit::Arrange(FTVAVehicleActor& V, const FTVARoute& R, double S)
         }
         // trasa je osa ulice nebo trati: vůz patří doprava po směru jízdy
         const FVector2D Side(-Dir.Y, Dir.X);
-        const FVector2D Pos = C + Side * (M.Type == TEXT("tram") ? 160.0 : 175.0);
+        const FVector2D Pos = C + Side * (M.Type == TEXT("tram") ? (R.bOnRail ? 0.0 : 160.0) : 175.0);
         const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X));
         const float Pitch = FMath::RadiansToDegrees(FMath::Atan2(ZA - ZB, FMath::Max(100.f, Part.Base)));
         V.Parts[I]->SetWorldLocationAndRotation(FVector(Pos.X, Pos.Y, (ZA + ZB) * 0.5f + 8.f), FRotator(Pitch, Yaw, 0));
@@ -515,8 +518,16 @@ void ATVATransit::Update(float Time, const FVector& Focus)
     {
         ScanTimer = 1.f;
         Candidates.Reset();
+        if (Driver.Trip >= 0)
+        {
+            Candidates.Add(Driver.Trip);
+        }
         for (int32 I = 0; I < Trips.Num(); ++I)
         {
+            if (I == Driver.Trip)
+            {
+                continue;
+            }
             double S;
             int32 Dwell, Next;
             if (Locate(Trips[I], Time, S, Dwell, Next))
@@ -543,6 +554,16 @@ void ATVATransit::Update(float Time, const FVector& Focus)
     {
         double S;
         int32 Dwell, Next;
+        if (I == Driver.Trip)
+        {
+            FTVAVehicleActor& V = Live[I];
+            Arrange(V, Routes[Patterns[Trips[I].Pattern].Route], Driver.S, Driver.Lateral, Driver.Rear);
+            for (UBoxComponent* B : V.Boxes)
+            {
+                B->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+            }
+            continue;
+        }
         if (!Locate(Trips[I], Time, S, Dwell, Next))
         {
             Remove(I);
@@ -578,7 +599,7 @@ int32 ATVATransit::Boardable(const FVector& Pos) const
     {
         double S;
         int32 Dwell, Next;
-        if (!Locate(Trips[Pair.Key], Now, S, Dwell, Next) || Dwell < 0)
+        if (Pair.Key == Driver.Trip || !Locate(Trips[Pair.Key], Now, S, Dwell, Next) || Dwell < 0)
         {
             continue;
         }
@@ -602,13 +623,21 @@ int32 ATVATransit::Boardable(const FVector& Pos) const
 bool ATVATransit::State(int32 Trip, float Time, FVector& Pos, float& Yaw, int32& DwellStop, int32& NextStop) const
 {
     double S;
-    if (!Trips.IsValidIndex(Trip) || !Locate(Trips[Trip], Time, S, DwellStop, NextStop))
+    if (Trips.IsValidIndex(Trip) && Trip == Driver.Trip)
+    {
+        const int32 Last = Patterns[Trips[Trip].Pattern].Stops.Num() - 1;
+        S = Driver.S;
+        DwellStop = Driver.bDoors ? FMath::Min(Driver.Next, Last) : -1;
+        NextStop = FMath::Min(Driver.Next, Last);
+    }
+    else if (!Trips.IsValidIndex(Trip) || !Locate(Trips[Trip], Time, S, DwellStop, NextStop))
     {
         return false;
     }
     FVector2D Dir;
     FVector2D P = Routes[Patterns[Trips[Trip].Pattern].Route].At(S, Dir);
-    P += FVector2D(-Dir.Y, Dir.X) * (Lines[Patterns[Trips[Trip].Pattern].Line].Type == TEXT("tram") ? 160.0 : 175.0);
+    P += FVector2D(-Dir.Y, Dir.X) * ((Lines[Patterns[Trips[Trip].Pattern].Line].Type == TEXT("tram") ? (Routes[Patterns[Trips[Trip].Pattern].Route].bOnRail ? 0.0 : 160.0) : 175.0) +
+                                     (Trip == Driver.Trip ? Driver.Lateral : 0.f));
     float Z = 0;
     if (City)
     {
@@ -655,6 +684,251 @@ int32 ATVATransit::NearestStop(const FVector2D& Pos, double MaxDist) const
         }
     }
     return Best;
+}
+
+bool ATVATransit::DoorAt(const FVector& Pos, FVector2D& Door) const
+{
+    const int32 Trip = Driver.Trip >= 0 && Driver.bDoors ? Driver.Trip : Boardable(Pos);
+    FVector At;
+    float Yaw;
+    int32 Dwell, Next;
+    if (Trip < 0 || !State(Trip, Now, At, Yaw, Dwell, Next) || FVector::Dist2D(At, Pos) > 2000.0)
+    {
+        return false;
+    }
+    const FVector2D Dir(FMath::Cos(FMath::DegreesToRadians(Yaw)), FMath::Sin(FMath::DegreesToRadians(Yaw)));
+    Door = FVector2D(At) + FVector2D(-Dir.Y, Dir.X) * 150.0;
+    return true;
+}
+
+double ATVATransit::TotalLength(int32 Model) const
+{
+    double Out = 0.0;
+    for (const FTVAPart& P : Models[Model].Parts)
+    {
+        Out += P.Length + P.Gap;
+    }
+    return Out;
+}
+
+bool ATVATransit::TakeOver(int32 Trip, float Time)
+{
+    double S, Later;
+    int32 Dwell, Next, D2, N2;
+    if (!Live.Contains(Trip) || !Locate(Trips[Trip], Time, S, Dwell, Next))
+    {
+        return false;
+    }
+    Release(Time);
+    Driver = FTVADriveState();
+    Driver.Trip = Trip;
+    Driver.S = S;
+    Driver.Next = Dwell >= 0 ? Dwell : Next;
+    Driver.bDoors = Driver.bServed = Dwell >= 0; // vůz, který stojí v zastávce, má otevřeno
+    if (Dwell < 0 && Locate(Trips[Trip], Time + 0.5f, Later, D2, N2))
+    {
+        Driver.Speed = FMath::Clamp(static_cast<float>((Later - S) * 2.0), 0.f, 1200.f);
+    }
+    return true;
+}
+
+void ATVATransit::Release(float Time)
+{
+    if (Driver.Trip < 0)
+    {
+        return;
+    }
+    // posunout začátek spoje tak, aby podle řádu byl právě tam, kde ho hráč nechal
+    const FTVAPattern& P = Patterns[Trips[Driver.Trip].Pattern];
+    const int32 N = P.Stops.Num();
+    float Tau = P.Times[0];
+    if (Driver.bServed && P.Times.IsValidIndex(Driver.Next))
+    {
+        Tau = Driver.Next > 0 ? P.Times[Driver.Next] - 3.f : P.Times[0];
+    }
+    else
+    {
+        for (int32 I = 0; I + 1 < N; ++I)
+        {
+            if (Driver.S >= P.Dist[I] && Driver.S <= P.Dist[I + 1])
+            {
+                const float Span = FMath::Max(1, P.Times[I + 1] - P.Times[I]);
+                const float Stand = I + 2 < N ? FMath::Min(18.f, Span * 0.35f) : 0.f;
+                const float Frac = (Driver.S - P.Dist[I]) / FMath::Max(1.0, P.Dist[I + 1] - P.Dist[I]);
+                Tau = P.Times[I] + Frac * (Span - Stand);
+                break;
+            }
+            Tau = P.Times[I + 1];
+        }
+    }
+    Trips[Driver.Trip].Start = FMath::RoundToInt(Time - Tau);
+    Driver.Trip = -1;
+    ScanTimer = 0.f;
+}
+
+double ATVATransit::StopDistance() const
+{
+    if (Driver.Trip < 0)
+    {
+        return 0.0;
+    }
+    const FTVAPattern& P = Patterns[Trips[Driver.Trip].Pattern];
+    return P.Dist.IsValidIndex(Driver.Next) ? P.Dist[Driver.Next] - Driver.S : 0.0;
+}
+
+float ATVATransit::Delay(float Time) const
+{
+    if (Driver.Trip < 0)
+    {
+        return 0.f;
+    }
+    const FTVAPattern& P = Patterns[Trips[Driver.Trip].Pattern];
+    return P.Times.IsValidIndex(Driver.Next) ? Time - (Trips[Driver.Trip].Start + P.Times[Driver.Next]) : 0.f;
+}
+
+bool ATVATransit::Finished() const
+{
+    return Driver.Trip >= 0 && Driver.Next >= Patterns[Trips[Driver.Trip].Pattern].Stops.Num();
+}
+
+void ATVATransit::Drive(float Throttle, float Steer, bool bBrake, float Time, float DT)
+{
+    if (Driver.Trip < 0 || !Live.Contains(Driver.Trip))
+    {
+        return;
+    }
+    const FTVAPattern& P = Patterns[Trips[Driver.Trip].Pattern];
+    const FString& Type = Lines[P.Line].Type;
+    const bool bTram = Type == TEXT("tram");
+    const float Max = bTram ? 1667.f : 1389.f; // 60 a 50 km/h
+    if (Driver.bDoors)
+    {
+        if (Throttle > 0.1f)
+        {
+            Driver.Notice = TEXT("Nejdřív zavři dveře (E).");
+        }
+        Throttle = 0.f;
+        bBrake = true;
+    }
+    float& V = Driver.Speed;
+    if (bBrake)
+    {
+        V = FMath::FInterpConstantTo(V, 0.f, DT, 350.f);
+    }
+    else if (Throttle > 0.f)
+    {
+        V += 130.f * Throttle * (1.f - FMath::Square(V / (Max * 1.15f))) * DT;
+    }
+    else if (Throttle < 0.f)
+    {
+        V = FMath::FInterpConstantTo(V, 0.f, DT, -220.f * Throttle);
+    }
+    else
+    {
+        V = FMath::FInterpConstantTo(V, 0.f, DT, 20.f);
+    }
+    V = FMath::Clamp(V, 0.f, Max);
+
+    // šalina drží kolej, trolejbus má na troleji pár metrů vůli, autobus o něco víc
+    const float Limit = bTram ? 0.f : Type == TEXT("trolejbus") ? 250.f : 400.f;
+    Driver.Lateral = FMath::Clamp(Driver.Lateral + Steer * 260.f * FMath::Clamp(V / 500.f, 0.f, 1.f) * DT, -Limit, Limit);
+    Driver.Rear = FMath::FInterpTo(Driver.Rear, Driver.Lateral, DT, V / 500.f);
+
+    // vůz před námi na stejné trase
+    const double Front = Driver.S + Models[Live[Driver.Trip].Model].Parts[0].Length * 0.5;
+    Driver.bBlocked = false;
+    for (const auto& Pair : Live)
+    {
+        if (Pair.Key == Driver.Trip || Patterns[Trips[Pair.Key].Pattern].Route != P.Route)
+        {
+            continue;
+        }
+        double S;
+        int32 Dwell, Next;
+        if (!Locate(Trips[Pair.Key], Time, S, Dwell, Next))
+        {
+            continue;
+        }
+        const double Back = S + Models[Pair.Value.Model].Parts[0].Length * 0.5 - TotalLength(Pair.Value.Model);
+        const double Gap = Back - Front;
+        if (Gap > -300.0 && Gap < 150.0 + V * V / 500.0)
+        {
+            Driver.bBlocked = true;
+        }
+    }
+    if (Driver.bBlocked)
+    {
+        V = 0.f;
+    }
+    Driver.S = FMath::Min(Driver.S + V * DT, P.Dist.Last() + 600.0);
+
+    if (!Driver.bServed && P.Dist.IsValidIndex(Driver.Next) && Driver.S > P.Dist[Driver.Next] + 2000.0)
+    {
+        Driver.Notice = FString::Printf(TEXT("Projel jsi zastávku %s."), *StopName(Driver.Trip, Driver.Next));
+        ++Driver.Missed;
+        ++Driver.Next;
+    }
+}
+
+FString ATVATransit::ToggleDoors(float Time, int32& Reward)
+{
+    Reward = 0;
+    if (Driver.Trip < 0)
+    {
+        return FString();
+    }
+    if (Driver.Speed > 10.f)
+    {
+        return TEXT("Dveře otevřeš až po zastavení.");
+    }
+    const int32 N = Patterns[Trips[Driver.Trip].Pattern].Stops.Num();
+    if (Driver.bDoors)
+    {
+        Driver.bDoors = false;
+        if (Driver.bServed)
+        {
+            ++Driver.Next;
+            Driver.bServed = false;
+        }
+        return Driver.Next < N ? FString::Printf(TEXT("Dveře zavřené. Další zastávka: %s"), *StopName(Driver.Trip, Driver.Next))
+                               : FString(TEXT("Konec trasy."));
+    }
+    Driver.bDoors = true;
+    const double Off = StopDistance();
+    if (!Driver.bServed && Driver.Next < N && FMath::Abs(Off) < 1200.0)
+    {
+        Driver.bServed = true;
+        ++Driver.Served;
+        Reward = 50;
+        const bool bOnTime = FMath::Abs(Delay(Time)) < 60.f;
+        if (bOnTime)
+        {
+            Reward += 30;
+            ++Driver.OnTime;
+        }
+        return FString::Printf(TEXT("%s: cestující nastupují%s. +%d Kč"), *StopName(Driver.Trip, Driver.Next),
+                               bOnTime ? TEXT(", jedeš na čas") : TEXT(""), Reward);
+    }
+    return Off > 0 ? FString::Printf(TEXT("Tady není zastávka, do další zbývá %.0f m."), Off / 100.0)
+                   : FString(TEXT("Tady není zastávka."));
+}
+
+FString ATVATransit::DriveStatus(float Time) const
+{
+    if (Driver.Trip < 0)
+    {
+        return FString();
+    }
+    const int32 Late = FMath::RoundToInt(Delay(Time));
+    const FString Timing = FMath::Abs(Late) < 60 ? FString(TEXT("na čas"))
+                           : FString::Printf(TEXT("%s %d:%02d"), Late > 0 ? TEXT("zpoždění") : TEXT("náskok"), FMath::Abs(Late) / 60, FMath::Abs(Late) % 60);
+    const double Off = StopDistance();
+    const FString Stop = StopName(Driver.Trip, Driver.Next);
+    const FString Where = Driver.bDoors ? FString::Printf(TEXT("stojíš: %s (dveře otevřené)"), *Stop)
+                          : FMath::Abs(Off) < 1200.0 && !Driver.bServed ? FString::Printf(TEXT("zastávka %s – zastav a otevři dveře"), *Stop)
+                          : FString::Printf(TEXT("%s za %.0f m"), *Stop, FMath::Max(0.0, Off) / 100.0);
+    return FString::Printf(TEXT("%s · %.0f km/h · %s%s\n%s · E dveře · F předat řízení"), *TripLabel(Driver.Trip),
+                           Driver.Speed * 0.036f, *Timing, Driver.bBlocked ? TEXT(" · před tebou stojí vůz") : TEXT(""), *Where);
 }
 
 float ATVATransit::SecondsToDeparture(int32 Stop, float Time) const
@@ -754,4 +1028,150 @@ FString ATVATransit::Departures(int32 Stop, float Time, int32 Count) const
                                           : *FString::Printf(TEXT("v %d:%02d"), (Found[I].When / 3600) % 24, (Found[I].When / 60) % 60));
     }
     return Out;
+}
+
+bool ATVATransit::DrivenPath(TArray<FVector2D>& Out) const
+{
+    Out.Reset();
+    if (!IsDriven())
+    {
+        return false;
+    }
+    const FTVARoute& R = Routes[Patterns[Trips[Driver.Trip].Pattern].Route];
+    FVector2D Dir;
+    Out.Add(R.At(Driver.S, Dir));
+    for (int32 I = 0; I < R.Pts.Num(); ++I)
+    {
+        if (R.Len[I] > Driver.S)
+        {
+            Out.Add(R.Pts[I]);
+        }
+    }
+    return Out.Num() > 1;
+}
+
+void ATVATransit::Nearby(const FVector& At, double Radius, float Time, int32 Own, int32 Max, TArray<FTVAHeard>& Out) const
+{
+    Out.Reset();
+    for (const auto& Pair : Live)
+    {
+        FTVAHeard H;
+        float Yaw;
+        int32 Dwell = -1, Next = -1;
+        if (!State(Pair.Key, Time, H.Pos, Yaw, Dwell, Next))
+        {
+            continue;
+        }
+        H.Trip = Pair.Key;
+        H.Dist = Pair.Key == Own ? 0.0 : FVector::Dist2D(H.Pos, At);
+        if (H.Dist > Radius)
+        {
+            continue;
+        }
+        H.Type = Lines[Patterns[Trips[Pair.Key].Pattern].Line].Type;
+        H.bDwell = Dwell >= 0;
+        Out.Add(H);
+    }
+    Out.Sort([](const FTVAHeard& A, const FTVAHeard& B) { return A.Dist < B.Dist; });
+    if (Out.Num() > Max)
+    {
+        Out.SetNum(Max);
+    }
+}
+
+void ATVATransit::TripInfo(int32 Trip, FString& Line, FString& Dest) const
+{
+    if (Trips.IsValidIndex(Trip))
+    {
+        const FTVAPattern& P = Patterns[Trips[Trip].Pattern];
+        Line = Lines[P.Line].Number;
+        Dest = P.Dest;
+    }
+}
+
+void ATVATransit::SnapTrams(const FTVARoads& Roads)
+{
+    struct FSeg { FVector2D A, B; };
+    constexpr double Cell = 2000.0, Reach = 500.0, Step = 300.0;
+    TMap<FIntPoint, TArray<FSeg>> Grid;
+    for (const FTVARoads::FWay& W : Roads.GetWays())
+    {
+        if (!(W.Flags & 8))
+        {
+            continue;
+        }
+        for (int32 I = 0; I + 1 < W.Nodes.Num(); ++I)
+        {
+            const FSeg G{Roads.Node(W.Nodes[I]), Roads.Node(W.Nodes[I + 1])};
+            for (int32 X = FMath::FloorToInt((FMath::Min(G.A.X, G.B.X) - Reach) / Cell); X <= FMath::FloorToInt((FMath::Max(G.A.X, G.B.X) + Reach) / Cell); ++X)
+            {
+                for (int32 Y = FMath::FloorToInt((FMath::Min(G.A.Y, G.B.Y) - Reach) / Cell); Y <= FMath::FloorToInt((FMath::Max(G.A.Y, G.B.Y) + Reach) / Cell); ++Y)
+                {
+                    Grid.FindOrAdd(FIntPoint(X, Y)).Add(G);
+                }
+            }
+        }
+    }
+    if (!Grid.Num())
+    {
+        return;
+    }
+    for (const FTVAPattern& Pattern : Patterns)
+    {
+        FTVARoute& R = Routes[Pattern.Route];
+        if (R.bOnRail || R.Pts.Num() < 2 || Lines[Pattern.Line].Type != TEXT("tram"))
+        {
+            continue;
+        }
+        TArray<FVector2D> Pts;
+        TArray<double> Len;
+        const double Total = R.Len.Last();
+        for (double S = 0.0;; S += Step)
+        {
+            const double At = FMath::Min(S, Total);
+            FVector2D Dir;
+            const FVector2D P = R.At(At, Dir);
+            // kde by vůz jel dosud: vpravo od osy trasy; odtud nejbližší kolej ve stejném směru
+            const FVector2D Target = P + FVector2D(-Dir.Y, Dir.X) * 160.0;
+            FVector2D Best = Target;
+            double BestD = Reach * Reach;
+            if (const TArray<FSeg>* Near = Grid.Find(FIntPoint(FMath::FloorToInt(Target.X / Cell), FMath::FloorToInt(Target.Y / Cell))))
+            {
+                for (const FSeg& G : *Near)
+                {
+                    if (FMath::Abs(FVector2D::DotProduct((G.B - G.A).GetSafeNormal(), Dir)) < 0.85)
+                    {
+                        continue;
+                    }
+                    const FVector2D C = FMath::ClosestPointOnSegment2D(Target, G.A, G.B);
+                    const double D = FVector2D::DistSquared(C, Target);
+                    if (D < BestD)
+                    {
+                        BestD = D;
+                        Best = C;
+                    }
+                }
+            }
+            Pts.Add(Best);
+            Len.Add(At);
+            if (At >= Total)
+            {
+                break;
+            }
+        }
+        // přechod mezi kolejemi (výhybka) rozložit na pár metrů
+        for (int32 Pass = 0; Pass < 2; ++Pass)
+        {
+            FVector2D Prev = Pts[0];
+            for (int32 I = 1; I + 1 < Pts.Num(); ++I)
+            {
+                const FVector2D Here = Pts[I];
+                Pts[I] = (Prev + Here * 2.0 + Pts[I + 1]) * 0.25;
+                Prev = Here;
+            }
+        }
+        R.Pts = MoveTemp(Pts);
+        R.Len = MoveTemp(Len);
+        R.bOnRail = true;
+    }
 }

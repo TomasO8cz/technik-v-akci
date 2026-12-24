@@ -68,6 +68,7 @@ struct FTVAMission
     FString PlaceDesc;
     FString PlaceType;
     FString Street;
+    FString Connection; // spojení MHD z předchozí mise, pro navigaci
     FString Problem;
     double Lat = 0.0;
     double Lon = 0.0;

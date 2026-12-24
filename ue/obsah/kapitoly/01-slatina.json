@@ -1,6 +1,6 @@
 {
  "id": "01-slatina",
- "poradi": 1,
+ "poradi": 14,
  "mestska_cast": "Brno-Slatina",
  "nazev": "Síť ve Slatině",
  "tema": "Topologie počítačových sítí",
@@ -93,6 +93,18 @@
  ],
  "uvod": [
   {
+   "kdo": "marta",
+   "text": "K e-shopu SidiVoltu vede jediná cesta, přes <b>počítačové sítě</b>. Začneme jejich <b>topologií</b>, a to na případu, který oba znáte."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Ale ne. Slatinu ne. Tehdy jsem ještě stál na té druhé straně."
+  },
+  {
+   "kdo": "marta",
+   "text": "Právě proto. Připomeňte si, jak jsme Viktora potkali. Bylo ráno, telefon nepřestával zvonit a já volala do dílny…"
+  },
+  {
    "kdo": "sefova",
    "text": "Dobré ráno! Dneska je toho hodně, máš v diáři pět zakázek po celém městě.",
    "hlas": "intro-0"
@@ -148,7 +160,15 @@
     "typ": "residential",
     "ulice": "Přemyslovo náměstí",
     "lat": 49.177428,
-    "lon": 16.685271
+    "lon": 16.685271,
+    "mestska_cast": "Brno-Slatina",
+    "zastavka": {
+     "nazev": "Mikulčická",
+     "metru": 120,
+     "linky": [
+      "33"
+     ]
+    }
    },
    "problem": "Ráno mi nejde internet, kolegům ano.",
    "temata": [
@@ -264,7 +284,15 @@
     "typ": "civic",
     "ulice": "Bučovická",
     "lat": 49.179604,
-    "lon": 16.684653
+    "lon": 16.684653,
+    "mestska_cast": "Brno-Slatina",
+    "zastavka": {
+     "nazev": "Mikulčická",
+     "metru": 190,
+     "linky": [
+      "33"
+     ]
+    }
    },
    "problem": "Po bouřce nejede celá učebna!",
    "temata": [
@@ -366,9 +394,36 @@
    "misto": {
     "popis": "Muzeum počítačů",
     "typ": "civic",
-    "ulice": "Přemyslovo náměstí",
-    "lat": 49.177342,
-    "lon": 16.685643
+    "ulice": "Purkyňova",
+    "lat": 49.2278,
+    "lon": 16.5815,
+    "mestska_cast": "Brno-Královo Pole",
+    "zastavka": {
+     "nazev": "Technické muzeum",
+     "metru": 80,
+     "linky": [
+      "12"
+     ]
+    },
+    "cesta": {
+     "minut": 51,
+     "useky": [
+      {
+       "linka": "33",
+       "typ": "trolejbus",
+       "z": "Mikulčická",
+       "do": "Hlavní nádraží",
+       "minut": 17
+      },
+      {
+       "linka": "12",
+       "typ": "tramvaj",
+       "z": "Hlavní nádraží",
+       "do": "Technické muzeum",
+       "minut": 19
+      }
+     ]
+    }
    },
    "problem": "Historická síť Token Ring přestala fungovat.",
    "temata": [
@@ -477,7 +532,34 @@
     "typ": "civic",
     "ulice": "Kroměřížská",
     "lat": 49.178963,
-    "lon": 16.686284
+    "lon": 16.686284,
+    "mestska_cast": "Brno-Slatina",
+    "zastavka": {
+     "nazev": "Mikulčická",
+     "metru": 170,
+     "linky": [
+      "33"
+     ]
+    },
+    "cesta": {
+     "minut": 48,
+     "useky": [
+      {
+       "linka": "12",
+       "typ": "tramvaj",
+       "z": "Technické muzeum",
+       "do": "Hlavní nádraží",
+       "minut": 19
+      },
+      {
+       "linka": "33",
+       "typ": "trolejbus",
+       "z": "Hlavní nádraží",
+       "do": "Mikulčická",
+       "minut": 15
+      }
+     ]
+    }
    },
    "problem": "Celé druhé patro je offline.",
    "temata": [
@@ -587,7 +669,15 @@
     "typ": "warehouse",
     "ulice": "Langrova",
     "lat": 49.17782,
-    "lon": 16.680257
+    "lon": 16.680257,
+    "mestska_cast": "Brno-Slatina",
+    "zastavka": {
+     "nazev": "Langrova",
+     "metru": 300,
+     "linky": [
+      "33"
+     ]
+    }
    },
    "problem": "Potřebujeme redundantní síť, nic nesmí vypadnout.",
    "temata": [
@@ -706,9 +796,38 @@
    "misto": {
     "popis": "Univerzita – katedra fyziky",
     "typ": "civic",
-    "ulice": "Řípská",
-    "lat": 49.174973,
-    "lon": 16.681054
+    "ulice": "Kotlářská",
+    "lat": 49.2046,
+    "lon": 16.5977,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Sušilova",
+     "metru": 90,
+     "linky": [
+      "32",
+      "34",
+      "36"
+     ]
+    },
+    "cesta": {
+     "minut": 39,
+     "useky": [
+      {
+       "linka": "33",
+       "typ": "trolejbus",
+       "z": "Langrova",
+       "do": "Masná",
+       "minut": 12
+      },
+      {
+       "linka": "10",
+       "typ": "tramvaj",
+       "z": "Masná",
+       "do": "Konečného náměstí",
+       "minut": 12
+      }
+     ]
+    }
    },
    "problem": "Moje laboratorní síť je hybrid, a teď se hybridně rozbila!",
    "temata": [
@@ -845,9 +964,34 @@
    "misto": {
     "popis": "Taxi Rychlík – dispečink",
     "typ": "warehouse",
-    "ulice": "Mikulčická",
-    "lat": 49.178313,
-    "lon": 16.683308
+    "ulice": "Zvonařka",
+    "lat": 49.18735,
+    "lon": 16.61985,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Autobusové nádraží",
+     "metru": 150,
+     "linky": [
+      "12",
+      "40",
+      "44",
+      "48",
+      "77",
+      "84"
+     ]
+    },
+    "cesta": {
+     "minut": 23,
+     "useky": [
+      {
+       "linka": "12",
+       "typ": "tramvaj",
+       "z": "Konečného náměstí",
+       "do": "Autobusové nádraží",
+       "minut": 13
+      }
+     ]
+    }
    },
    "problem": "Dispečink nevidí auta a já tu troubím už hodinu!",
    "temata": [
@@ -980,9 +1124,30 @@
    "misto": {
     "popis": "Hlavní nádraží – tabule",
     "typ": "civic",
-    "ulice": "Přemyslovo náměstí",
-    "lat": 49.177063,
-    "lon": 16.68649
+    "ulice": "Nádražní",
+    "lat": 49.1909,
+    "lon": 16.6127,
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Hlavní nádraží",
+     "metru": 50,
+     "linky": [
+      "1",
+      "2",
+      "4",
+      "7",
+      "8",
+      "9",
+      "10",
+      "12",
+      "21",
+      "31",
+      "33",
+      "47",
+      "49",
+      "67"
+     ]
+    }
    },
    "problem": "Zhasly všechny odjezdové tabule. Pan Plecháček to viděl jako první.",
    "temata": [
@@ -1115,15 +1280,15 @@
  "zaver": [
   {
    "kdo": "marta",
-   "text": "Síť města je zase v pořádku. Viktor pochopil, že stačí <b>jeden bod selhání</b> a všechno padne."
+   "text": "Tak takhle to tehdy bylo. Viktor pochopil, že stačí <b>jeden bod selhání</b> a všechno padne."
   },
   {
    "kdo": "viktor",
-   "text": "Nastupuju u vás na zkoušku. Pod dohledem a bez sběrnic, slibuju."
+   "text": "A nastoupil jsem na zkoušku. Pod dohledem a bez sběrnic. To pořád platí!"
   },
   {
    "kdo": "marta",
-   "text": "Dobře. Brno má ale devětadvacet městských částí a telefon mi nepřestává zvonit. Příště jedete do Černovic."
+   "text": "Platí. A teď zpátky do dneška: na Černovické terase zhasínají kamery a na krabici od kabelu je žlutý blesk. Jeďte tam."
   }
  ],
  "otazky": [

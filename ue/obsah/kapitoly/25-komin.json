@@ -80,7 +80,20 @@
     "typ": "vozovna",
     "ulice": "Vozovna Komín",
     "lat": 49.21322,
-    "lon": 16.55953
+    "lon": 16.55953,
+    "mestska_cast": "Brno-Komín",
+    "zastavka": {
+     "nazev": "Vozovna Komín",
+     "metru": 10,
+     "linky": [
+      "1",
+      "3",
+      "10",
+      "44",
+      "67",
+      "84"
+     ]
+    }
    },
    "problem": "Trolejbus při zkoušce ztratil tah a v měniči je cítit spálenina.",
    "temata": [
@@ -174,7 +187,20 @@
     "typ": "vozovna",
     "ulice": "Vozovna Komín",
     "lat": 49.21322,
-    "lon": 16.55953
+    "lon": 16.55953,
+    "mestska_cast": "Brno-Komín",
+    "zastavka": {
+     "nazev": "Vozovna Komín",
+     "metru": 10,
+     "linky": [
+      "1",
+      "3",
+      "10",
+      "44",
+      "67",
+      "84"
+     ]
+    }
    },
    "problem": "Historickému trolejbusu před slavnostní jízdou silně jiskří motor.",
    "temata": [
@@ -264,13 +290,41 @@
    "nazev": "Brzda, která vyrábí",
    "klient": "Vozovna Komín",
    "misto": {
-    "popis": "zkušební trať u vozovny",
+    "popis": "točna trolejbusů v Kohoutovicích",
     "typ": "ulice",
-    "ulice": "Jundrovská",
-    "lat": 49.21524,
-    "lon": 16.55754
+    "ulice": "Jírovcova",
+    "lat": 49.18831,
+    "lon": 16.53411,
+    "mestska_cast": "Brno-Kohoutovice",
+    "zastavka": {
+     "nazev": "Jírovcova",
+     "metru": 0,
+     "linky": [
+      "37",
+      "50"
+     ]
+    },
+    "cesta": {
+     "minut": 29,
+     "useky": [
+      {
+       "linka": "44",
+       "typ": "autobus",
+       "z": "Vozovna Komín",
+       "do": "Anthropos",
+       "minut": 6
+      },
+      {
+       "linka": "37",
+       "typ": "trolejbus",
+       "z": "Anthropos",
+       "do": "Jírovcova",
+       "minut": 13
+      }
+     ]
+    }
    },
-   "problem": "Při brzdění se nevrací energie a hlídač izolace hlásí závadu.",
+   "problem": "Trolejbus při zkušební jízdě do kopce uvízl v Kohoutovicích. Hlídač izolace hlásí závadu a při brzdění se nevracela energie.",
    "temata": [
     "Trolej a rekuperace"
    ],
@@ -362,7 +416,39 @@
     "typ": "vozovna",
     "ulice": "Vozovna Komín",
     "lat": 49.21322,
-    "lon": 16.55953
+    "lon": 16.55953,
+    "mestska_cast": "Brno-Komín",
+    "zastavka": {
+     "nazev": "Vozovna Komín",
+     "metru": 10,
+     "linky": [
+      "1",
+      "3",
+      "10",
+      "44",
+      "67",
+      "84"
+     ]
+    },
+    "cesta": {
+     "minut": 26,
+     "useky": [
+      {
+       "linka": "37",
+       "typ": "trolejbus",
+       "z": "Jírovcova",
+       "do": "Pisárky",
+       "minut": 10
+      },
+      {
+       "linka": "1",
+       "typ": "tramvaj",
+       "z": "Pisárky",
+       "do": "Vozovna Komín",
+       "minut": 5
+      }
+     ]
+    }
    },
    "problem": "Do výjezdu zbývá hodina. Zbývá zkušební jízda, předání vozu a jedna otázka.",
    "temata": [

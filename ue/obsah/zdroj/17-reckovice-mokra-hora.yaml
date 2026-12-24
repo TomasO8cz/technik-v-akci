@@ -1,4 +1,3 @@
-poradi: 17
 mestska_cast: Brno-Řečkovice a Mokrá Hora
 nazev: Skleník řízený čipem
 tema: Mikrokontroléry a senzory
@@ -55,8 +54,8 @@ mise:
   dokonceno: "Tlačítka poslouchají a světla svítí tak, jak si Alena přeje."
 - nazev: Půda, která lže
   klient: Komunitní zahrada
-  misto: ["komunitní zahrada", "zahrada", "Duhová", 49.24762, 16.57263]
-  problem: "Závlaha běží i v dešti, protože čidlo pořád hlásí suchou půdu."
+  misto: ["komunitní zahrada u arboreta", "zahrada", "třída Generála Píky", 49.22027, 16.61951]
+  problem: "Alenin známý Tonda má zahradu až u arboreta v Černých Polích. Závlaha tam běží i v dešti, protože čidlo pořád hlásí suchou půdu."
   temata: ["Senzory"]
   rozhovor:
   - tonda: "Rajčata plavou. Čidlo hlásí sucho a čerpadlo jede. Přitom stojím po kotníky v bahně."
@@ -118,7 +117,7 @@ mise:
 - nazev: Voda a proud
   klient: Skleník Orchidea
   misto: ["skleník s orchidejemi", "skleník", "Pod zahradami", 49.25727, 16.59239]
-  problem: "Celý systém se má spustit naostro. Před tím je potřeba prověřit úplně všechno."
+  problem: "Celý systém se má spustit naostro. Předtím je potřeba prověřit úplně všechno."
   temata: ["Vstupy a výstupy", "Senzory", "Program a sběrnice"]
   rozhovor:
   - alena: "Zítra mi přijde sto nových orchidejí. Bude to připravené?"
@@ -131,11 +130,11 @@ mise:
   - ty: "Stisknu tlačítko TEST. Má okamžitě vypnout."
   - viktor: "Nic. Zkus to znovu. Pořád nic! A má na sobě žlutý blesk."
   - ty: "Hlavní vypínač dolů. Hned. Dokud elektrotechnik nenamontuje pořádný chránič, <b>nikdo nezapne</b> čerpadlo ani světla."
-  - alena: "On jich prý prodal plnou dodávku. Do paneláků ve Starém Lískovci."
+  - alena: "On jich prý prodal plnou dodávku. Kam, to neřekl. Že prý je všechno na jejich e-shopu."
   poznamky:
   - "Hodnota čidla mimo rozsah = <b>porucha</b>. Program musí přejít do bezpečného stavu."
   - "Spotřebiče u vody potřebují <b>proudový chránič</b>. Tlačítko TEST musí vypnout hned."
-  - "Stopa: chránič <b>SidiVolt</b>, který nevypíná. Další míří do <b>Starého Lískovce</b>."
+  - "Stopa: chránič <b>SidiVolt</b>, který nevypíná. Kam jely další, ví jen jejich <b>e-shop</b>."
   kroky:
   - ["Porovnat čidla s teploměrem", "Sedí na půl stupně?", "Senzory"]
   - ["Prověřit všechny vstupy", "Nic nevisí ve vzduchu.", "Vstupy a výstupy"]
@@ -305,9 +304,10 @@ otazky:
     d: 3
 zaver:
 - marta: "Chránič, který nechrání. To už není levný šmejd, to může někoho zabít."
-- ty: "Alena měla štěstí, že jsme zkusili tlačítko TEST."
-- viktor: "Ve Starém Lískovci je jich plná dodávka. A nikdo o tom neví."
-- marta: "Volám inspekci a domovníky. Vy jeďte rovnou tam."
+- ty: "Alena měla štěstí, že jsme zkusili tlačítko TEST. Ale kdo má ty ostatní?"
+- viktor: "To ví jen jejich e-shop. A ten běží někde v síti…"
+- marta: "Inspekce už varuje domovníky po celém Brně. My půjdeme po síti. A na sítě máme, jak víte, odborníka. Viď, Viktore?"
+- viktor: "Budu toho litovat, že?"
 zdroje:
 - ["Wikipedie: I²C", "https://cs.wikipedia.org/wiki/I%C2%B2C"]
 - ["Wikipedie: Pulzně šířková modulace", "https://cs.wikipedia.org/wiki/Pulzn%C4%9B_%C5%A1%C3%AD%C5%99kov%C3%A1_modulace"]

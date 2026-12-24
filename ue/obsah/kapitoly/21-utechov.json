@@ -86,7 +86,15 @@
     "typ": "penzion",
     "ulice": "Adamovská",
     "lat": 49.28835,
-    "lon": 16.63079
+    "lon": 16.63079,
+    "mestska_cast": "Brno-Útěchov",
+    "zastavka": {
+     "nazev": "Útěchov",
+     "metru": 20,
+     "linky": [
+      "57"
+     ]
+    }
    },
    "problem": "Po opravě fasády chybí kus svodu hromosvodu.",
    "temata": [
@@ -176,7 +184,15 @@
     "typ": "les",
     "ulice": "Včelařská",
     "lat": 49.28983,
-    "lon": 16.63229
+    "lon": 16.63229,
+    "mestska_cast": "Brno-Útěchov",
+    "zastavka": {
+     "nazev": "Útěchov",
+     "metru": 180,
+     "linky": [
+      "57"
+     ]
+    }
    },
    "problem": "Dva turisté volají o radu. Bouřka je chytila na louce u lesa.",
    "temata": [
@@ -270,7 +286,15 @@
     "typ": "penzion",
     "ulice": "Adamovská",
     "lat": 49.28835,
-    "lon": 16.63079
+    "lon": 16.63079,
+    "mestska_cast": "Brno-Útěchov",
+    "zastavka": {
+     "nazev": "Útěchov",
+     "metru": 20,
+     "linky": [
+      "57"
+     ]
+    }
    },
    "problem": "Blesk uhodil do smrku opodál a v penzionu shořel router, televize i řízení kotle.",
    "temata": [
@@ -360,7 +384,15 @@
     "typ": "penzion",
     "ulice": "Adamovská",
     "lat": 49.28835,
-    "lon": 16.63079
+    "lon": 16.63079,
+    "mestska_cast": "Brno-Útěchov",
+    "zastavka": {
+     "nazev": "Útěchov",
+     "metru": 20,
+     "linky": [
+      "57"
+     ]
+    }
    },
    "problem": "Obloha je čistá. Zbývá spojit svod, změřit uzemnění a získat revizi.",
    "temata": [

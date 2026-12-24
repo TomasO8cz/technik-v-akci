@@ -1,6 +1,6 @@
 {
  "id": "12-brno-sever",
- "poradi": 12,
+ "poradi": 8,
  "mestska_cast": "Brno-sever",
  "nazev": "Pekárna na tři fáze",
  "tema": "Trojfázová soustava",
@@ -82,7 +82,15 @@
     "typ": "dům",
     "ulice": "Merhautova",
     "lat": 49.21366,
-    "lon": 16.62574
+    "lon": 16.62574,
+    "mestska_cast": "Brno-sever",
+    "zastavka": {
+     "nazev": "Venhudova",
+     "metru": 170,
+     "linky": [
+      "5"
+     ]
+    }
    },
    "problem": "V jednom okamžiku v domě shořely spotřebiče ve třech bytech a v dalších světla sotva svítí.",
    "temata": [
@@ -171,7 +179,21 @@
     "typ": "provozovna",
     "ulice": "Provazníkova",
     "lat": 49.21435,
-    "lon": 16.63347
+    "lon": 16.63347,
+    "mestska_cast": "Brno-sever",
+    "zastavka": {
+     "nazev": "Tomkovo náměstí",
+     "metru": 110,
+     "linky": [
+      "4",
+      "25",
+      "44",
+      "57",
+      "72",
+      "75",
+      "84"
+     ]
+    }
    },
    "problem": "Pec peče nerovnoměrně a v rozvaděči pálí střední vodič, který má být studený.",
    "temata": [
@@ -256,7 +278,27 @@
     "typ": "dílna",
     "ulice": "Vranovská",
     "lat": 49.20599,
-    "lon": 16.62648
+    "lon": 16.62648,
+    "mestska_cast": "Brno-sever",
+    "zastavka": {
+     "nazev": "Mostecká",
+     "metru": 130,
+     "linky": [
+      "4"
+     ]
+    },
+    "cesta": {
+     "minut": 13,
+     "useky": [
+      {
+       "linka": "4",
+       "typ": "tramvaj",
+       "z": "Tomkovo náměstí",
+       "do": "Mostecká",
+       "minut": 4
+      }
+     ]
+    }
    },
    "problem": "Velká truhlárna s vlastní trafostanicí platí za jalovou energii.",
    "temata": [
@@ -265,7 +307,7 @@
    "rozhovor": [
     {
      "kdo": "pekar",
-     "text": "Truhlárna vedle má vlastní trafostanici a přišel jí účet za jalovou energii. Teta tomu vůbec nerozumí."
+     "text": "Tuhle truhlárnu vede moje teta. Má vlastní trafostanici a přišel jí účet za jalovou energii. Vůbec tomu nerozumíme."
     },
     {
      "kdo": "ty",
@@ -341,7 +383,33 @@
     "typ": "provozovna",
     "ulice": "Provazníkova",
     "lat": 49.21435,
-    "lon": 16.63347
+    "lon": 16.63347,
+    "mestska_cast": "Brno-sever",
+    "zastavka": {
+     "nazev": "Tomkovo náměstí",
+     "metru": 110,
+     "linky": [
+      "4",
+      "25",
+      "44",
+      "57",
+      "72",
+      "75",
+      "84"
+     ]
+    },
+    "cesta": {
+     "minut": 15,
+     "useky": [
+      {
+       "linka": "4",
+       "typ": "tramvaj",
+       "z": "Mostecká",
+       "do": "Tomkovo náměstí",
+       "minut": 4
+      }
+     ]
+    }
    },
    "problem": "Pekárna přidává druhou pec, mísič a chladírnu a chce mít rovnoměrné zatížení.",
    "temata": [
