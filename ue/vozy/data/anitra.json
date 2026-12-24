@@ -1,0 +1,47 @@
+{
+ "id": "anitra",
+ "typ": "tram",
+ "nazev": "Škoda 03T Anitra",
+ "delka_cm": 2009,
+ "clanky": [
+  {
+   "fbx": "anitra_a.fbx",
+   "delka_cm": 577,
+   "mezera_cm": 87,
+   "podvozky_x_cm": [
+    -118
+   ],
+   "trojuhelniku": 22820
+  },
+  {
+   "fbx": "anitra_b.fbx",
+   "delka_cm": 677,
+   "mezera_cm": 85,
+   "trojuhelniku": 5870
+  },
+  {
+   "fbx": "anitra_c.fbx",
+   "delka_cm": 583,
+   "mezera_cm": 0,
+   "podvozky_x_cm": [
+    120
+   ],
+   "trojuhelniku": 20364
+  }
+ ],
+ "displej_celo": {
+  "x": 242,
+  "y": 0,
+  "z": 263,
+  "sirka": 140,
+  "vyska": 26
+ },
+ "displej_bok": {
+  "x": -191,
+  "y": 121,
+  "z": 249,
+  "sirka": 120,
+  "vyska": 22
+ },
+ "pocet_2025": 13
+}

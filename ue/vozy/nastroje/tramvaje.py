@@ -376,4 +376,149 @@ def evo2():
                displej_celo=(L - .28, 0, 2.80, 1.44, .28), displej_bok=(19.33, 1.27, 2.665, 1.23, .35), pocet_2025=41)
 
 
-VOZY = {"45t": t45, "evo2": evo2, "13t": t13}
+# ---------------- Škoda 03T Anitra ----------------
+def anitra():
+    L, W, ze = 20.09, 1.23, 2.74
+    bok = simp(sm([(.03, .32), (0, .48), (0, 1.2), (.010, 2.0), (.035, 2.74), (.055, 2.89), (.10, 2.98), (.20, 3.035), (.40, 3.05)]), .002)
+    nos = dict(plan=simp(sm([(0, 0), (.025, .30), (.09, .60), (.19, .84), (.31, .98), (.42, 1.035), (.75, 1.085), (1.2, 1.155), (1.66, 1.215), (1.95, 1.23)], 4), .001),
+               prof=simp(sm([(.13, .32), (.075, .60), (.07, .85), (.085, 1.10), (.15, 1.5), (.29, 1.98), (.43, 2.45), (.505, 2.74), (.535, 2.88), (.60, 2.955), (.80, 2.985), (1.66, 3.05)]), .002), D=2.3)
+    kl = [(5.83, 6.68), (13.45, 14.32)]
+
+    def okn(S, a, b, z0, z1, zv, on, displej=False):
+        okno(S, a, b, z0, z1, on, vent=zv, split=not displej, ram=.03, r=.02, t=.014)
+        if displej:
+            S.side(rect(a + .04, b - .04, zv + .02, z1), "displej", .002, on)
+
+    def dv(S, a, b, n, z1=2.60):
+        dvere(S, a, b, .36, z1, "R", n, ram="svetleseda", okraj=.115, sg0=.70, sg1=2.42, r=.015)
+        S.side(rect(a, b, .30, .355), "podvozek", .010, "R")
+
+    def spodek(M, x):
+        tram_bogie(M, x, 1.9, .31, cover=True)
+        for s in (1, -1):
+            M.slab(poly((x - .70, .06), (x + .70, .06), (x + .76, .12), (x + .67, .30), (x - .67, .30), (x - .76, .12)), *sorted((s * 1.02, s * 1.12)), "seda", .015)
+        return box(x - 1.32, -3, x + 1.32, 3)
+
+    def kraj(pred):
+        M = Mesh()
+        X = (lambda t: L - t) if pred else (lambda t: t)
+        w = "f" if pred else "r"
+        U = L - kl[1][1] if pred else kl[0][0]
+        k = 1.66 if pred else 1.74
+        a, b = sorted((X(0.0), X(U)))
+        S = Shell(a, b, W, bok, ze, **{"front" if pred else "rear": nos})
+        P = lambda *p: poly(*[(X(t), z) for t, z in p])
+        # pásy: červená střecha, okna, červený a bílý pruh, bílá sukně
+        S.side(P((.76, 2.89), (k, 3.06), (k, 4), (U + 1, 4), (U + 1, 2.89)), "cervena")
+        S.side(P((k, 1.45), (U + 1, 1.45), (U + 1, 2.745), (k, 2.745)), "cerna")
+        S.side(P((k, .64), (U + 1, .64), (U + 1, 1.25), (k, 1.25)), "cervena")
+        S.side(P((.45, .85), (k, 1.08), (k, .64), (.45, .64)), "cervena")
+        if pred:
+            S.side(P((.51, .99), (k, 1.24), (k, 2.745), (.89, 2.69)), "cerna")
+            S.side(rnd(P((.665, 1.27), (k - .12, 1.27), (k - .12, 2.57), (.965, 2.57)), .03), "sklo", -.004)
+            S.side(P((.82, 2.04), (k - .12, 2.04), (k - .12, 2.07), (.81, 2.07)), "cerna", .003); S.side(P((1.23, 2.05), (1.26, 2.05), (1.26, 2.58), (1.23, 2.58)), "cerna", .003)
+            S.side(P((1.22, .90), (1.34, .90), (1.34, 1.11), (1.22, 1.11)), "podvozek", .015)
+        else:
+            S.side(P((.68, 1.45), (k, 1.45), (k, 2.745), (.93, 2.69)), "cerna")
+            S.side(rnd(P((.76, 1.54), (1.60, 1.54), (1.60, 2.62), (.965, 2.62)), .03), "sklo", -.004)
+        # obvodový nárazník
+        for q in (1, -1):
+            S.layers.append((q, box(-.01, S._v_side(.645), 1.72, S._v_side(.855)) if pred else box(S.U - 1.72, S._v_side(.645), S.U + .01, S._v_side(.855)), "cervena", .035))
+        # čelo: velké sklo, černé panely světel, bílý střed
+        dol = 1.20 if pred else 1.55
+        S.end(rnd(poly((-1.0, dol - .06), (1.0, dol - .06), (.985, 2.0), (.945, 2.885), (-.945, 2.885), (-.985, 2.0)), .05), "cerna", .003, w, mirror=False)
+        S.end(rnd(poly((-.95, dol), (.95, dol), (.94, 2.0), (.90, 2.83), (-.90, 2.83), (-.94, 2.0)), .04), "sklo", -.004, w, mirror=False)
+        S.end(rect(-.70, .70, 2.50, 2.76, .02) if pred else rect(-.30, .30, 2.50, 2.74, .02), "displej", 0, w, mirror=False)
+        S.end(rnd(poly((.50, .92), (.985, .92), (.985, 1.12), (.50, 1.12)), .015), "podvozek", .005, w)
+        for y, m in (((.62, "svetla_predni"), (.80, "oranzova")) if pred else ((.60, "svetla_zadni"), (.74, "oranzova"), (.88, "svetla_zadni"))):
+            S.end(rect(y - .062, y + .062, .955, 1.085, .012), "kov", .008, w); S.end(rect(y - .05, y + .05, .967, 1.073, .01), m, .012, w)
+        S.end(ell(.74, .50, .085, .055), "kov", .010, w); S.end(ell(.74, .50, .06, .038), "svetla_predni" if pred else "svetla_zadni", .014, w)
+        t = text("1809", .13, .26, .955)
+        S.end(t if pred else affinity.scale(t, -1, 1, origin=(0, 0)), "cervena", .003, w, mirror=False)
+        S.end(rect(-1.0, 1.0, .885, .893), "podvozek", -.003, w, mirror=False)
+        if pred:
+            S.end(line([(.10, 1.10), (.62, 1.72)], .03), "podvozek", .012, mirror=False); S.end(line([(.45, 1.42), (.75, 1.95)], .018), "podvozek", .010, mirror=False)
+        # dveře a okna
+        if pred:
+            dv(S, 17.53, 18.38, 1, 2.62)
+            okn(S, 14.65, 15.93, 1.55, 2.61, 2.35, "R", True); okn(S, 16.09, 17.38, 1.55, 2.61, 2.35, "R")
+            for u, v in ((14.65, 15.93), (16.09, 17.38)):
+                okn(S, u, v, 1.55, 2.61, 2.35, "L")
+            okn(S, 17.55, 18.30, 1.55, 2.61, None, "L")
+            blinkry(S, [14.82, 16.82], .82); blinkry(S, [18.52], 1.16)
+            for u in (14.65, 16.01):
+                spara(S, u, .32, 1.45)
+            S.side(rect(17.16, 17.38, 1.03, 1.23), "podvozek", -.003, "R"); S.side(rect(17.168, 17.372, 1.038, 1.222), "cervena", 0, "R")
+            cislo_vozu(S, "1809", .11, 15.4, 1.30, "cervena")
+        else:
+            dv(S, 1.76, 2.62, 1, 2.62)
+            okn(S, 2.79, 4.09, 1.55, 2.61, 2.35, "R"); okn(S, 4.23, 5.53, 1.55, 2.61, 2.35, "R", True)
+            okn(S, 1.86, 2.62, 1.55, 2.61, None, "L")
+            for u, v in ((2.79, 4.09), (4.23, 5.53)):
+                okn(S, u, v, 1.55, 2.61, 2.35, "L")
+            blinkry(S, [2.83, 5.36], .82); blinkry(S, [5.42], 1.21)
+            for u in (4.16, 5.55):
+                spara(S, u, .32, 1.45)
+            cislo_vozu(S, "1809", .11, 4.8, 1.30, "cervena")
+        spara(S, X(k), .32, 3.05, t=.018)
+        wells = [spodek(M, 16.02 if pred else 4.12)]
+        S.build(M, "bila")
+        S.roof(M, "cervena", [(box(*((X(k), -2, X(-1), 2) if pred else (X(-1), -2, X(k), 2))), "bila")])
+        S.floor(M, wells)
+        S.cap(M, X(U), -1 if pred else 1)
+        # střecha
+        if pred:
+            M.slab(poly((18.43, 2.96), (18.45, 3.10), (18.53, 3.33), (19.25, 3.28), (19.42, 3.06), (19.40, 2.94)), -.88, .88, "seda", .07)
+            for i in range(9):
+                M.box(18.98 + i * .035, 18.995 + i * .035, -.62, .62, 3.27, 3.312, "podvozek")
+            for q in (1, -1):
+                for i in range(6):
+                    M.box(18.70 + i * .07, 18.735 + i * .07, *sorted((q * .86, q * .885)), 3.08, 3.22, "podvozek")
+            strecha_box(M, 14.73, 15.54, .55, 3.03, 3.19, "tmavoseda", .03, .02)
+            pantograph(M, 16.22, 1, 3.05, 5.5)
+            for q in (1, -1):
+                M.tube([(19.10, q * 1.02, 2.72), (19.14, q * 1.22, 2.80), (19.05, q * 1.33, 2.76), (19.02, q * 1.34, 2.60)], .02, "cerna", 7)
+                _krabice(M, 19.02, q * 1.34)
+        else:
+            strecha_box(M, 3.18, 4.10, .7, 3.03, 3.38, "tmavoseda", .03, .03); strecha_box(M, 4.46, 5.43, .7, 3.03, 3.30, "tmavoseda", .03, .03)
+            mrizka(M, 3.3, 4.0, .5, 3.38, n=5); mrizka(M, 4.6, 5.3, .5, 3.30, n=5)
+        return M
+
+    def _krabice(M, x, y):
+        M.box(x - .05, x + .07, y - .09, y + .09, 2.20, 2.62, "cerna", .03)
+
+    def stred():
+        M = Mesh(); a, b = kl[0][1], kl[1][0]
+        S = Shell(a, b, W, bok, ze)
+        p, q = a + .33, b - .33                       # za zešikmením u kloubů
+        S.side(poly((a, 2.96), (p, 2.735), (q, 2.735), (b, 2.96), (b, 4), (a, 4)), "cervena")
+        S.side(poly((a, 1.45), (p, 1.19), (q, 1.19), (b, 1.45), (b, 2.79), (q, 2.585), (p, 2.585), (a, 2.79)), "cerna")
+        S.side(poly((a, .64), (b, .64), (b, 1.25), (q, 1.01), (p, 1.01), (a, 1.25)), "cervena")
+        dv(S, 7.03, 8.59, 2, 2.58); dv(S, 11.58, 13.12, 2, 2.58)
+        for u, v in ((8.69, 10.01), (10.13, 11.45)):
+            okn(S, u, v, 1.33, 2.42, 2.14, "LR")
+        for u, v in ((7.10, 8.52), (11.64, 13.05)):
+            okn(S, u, v, 1.33, 2.42, 2.14, "L")
+        blinkry(S, [9.33, 10.83], .82)
+        spara(S, 10.07, .32, 1.19); spara(S, 8.62, .32, 1.19, "L"); spara(S, 11.55, .32, 1.19, "L")
+        S.build(M, "bila"); S.roof(M, "cervena"); S.floor(M); S.cap(M, a, -1); S.cap(M, b, 1)
+        for u, v, z in ((7.28, 8.47, 3.23), (8.93, 10.0, 3.14), (12.08, 13.05, 3.20)):
+            strecha_box(M, u, v, .7, 3.03, z, "tmavoseda", .03, .02)
+        mrizka(M, 7.4, 8.35, .5, 3.23, n=6); mrizka(M, 12.2, 12.95, .5, 3.20, n=5)
+        return M
+
+    A, B, C = kraj(True), stred(), kraj(False)
+    for (u, v), z, p in ((kl[0], C, B), (kl[1], B, A)):
+        m = (u + v) / 2
+        bellows(z, u, m, W - .05, .34, 3.0, .20, 6, .05, "mech", drum=False)
+        bellows(p, v, m, W - .05, .34, 3.0, .20, 6, .05, "mech", drum=True)
+        for y in (-.42, .42):                        # nosníky kloubů na střeše
+            z.slab(poly((u - .29, 3.04), (u - .13, 3.32), (u, 3.33), (u, 3.04)), y - .05, y + .05, "seda", .01)
+            p.slab(poly((v + .29, 3.04), (v + .13, 3.32), (v, 3.33), (v, 3.04)), y - .05, y + .05, "seda", .01)
+        z.tube([(u - .02, 0, 3.24), (m, 0, 3.24)], .045, "seda", 8); p.tube([(v + .02, 0, 3.24), (m, 0, 3.24)], .045, "seda", 8)
+        z.box(u - .06, u, -.45, .45, 3.19, 3.29, "seda", .01); p.box(v, v + .06, -.45, .45, 3.19, 3.29, "seda", .01)
+    return Vuz("anitra", "tram", "Škoda 03T Anitra", [Clanek(A, kl[1][1], L, podvozky=[16.02]), Clanek(B, kl[0][1], kl[1][0]), Clanek(C, 0, kl[0][0], podvozky=[4.12])],
+               displej_celo=(L - .47, 0, 2.63, 1.40, .26), displej_bok=(15.29, 1.21, 2.49, 1.20, .22), pocet_2025=13)
+
+
+VOZY = {"45t": t45, "evo2": evo2, "13t": t13, "anitra": anitra}
