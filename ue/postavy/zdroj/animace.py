@@ -20,6 +20,7 @@ ANIM = {
 POSTOJ = {"Idle": (9, 11, .5), "Talk": (9, 11, .5), "Phone": (9, 9, .5), "Wait": (9, 9, .5), "Yes": (9, 10, .5), "No": (9, 14, .5), "Dance": (5, 6, 1), "Interact": (6, 6, .8),
           "Walk": (11, 12, .85), "Carry": (6, 6, .85), "Run": (18, 15, 1), "Sprint": (14, 12, 1), "JumpStart": (6, 6, 1), "JumpLoop": (6, 8, 1), "JumpLand": (4, 4, 1),
           "WalkFormal": (8, 8, .85)}
+NAVAZ = {"SitDown": ("Idle", "Sit"), "StandUp": ("Sit", "Idle"), "OpenToolbox": ("Idle", "Idle")}      # začátek a konec plynule navázat na tyto klipy
 DIR = os.path.join(HERE, "animace_data"); FB = os.path.join(OUT, "animace"); os.makedirs(DIR, exist_ok=True); os.makedirs(FB, exist_ok=True)
 
 
@@ -117,6 +118,13 @@ def preved(rig, R, master, postoj=(0, 0, 1)):
     return names, Q, Lp
 
 
+def navaz(Q, L, zac, kon, n=12):
+    F = len(Q); u = np.arange(F)
+    for jm, w in ((zac, 1 - u / n), (kon, 1 - (F - 1 - u) / n)):
+        d = np.load(anim_data.path(jm)); w = np.clip(w, 0, 1); w = (w * w * (3 - 2 * w))[:, None, None]; q = np.where((Q * d["rot"][0]).sum(-1, keepdims=True) < 0, -1, 1) * d["rot"][0]; Q = Q * (1 - w) + q * w; Q /= np.linalg.norm(Q, axis=-1, keepdims=True); L = L * (1 - w) + d["loc"][0] * w
+    return Q, L
+
+
 if __name__ == "__main__":
     master = load_master(); chce = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(ANIM); D = {}
     for lib in (1, 2):
@@ -125,6 +133,7 @@ if __name__ == "__main__":
         rig, acts = zdroj(lib)
         for n in sel:
             names, Q, L = preved(rig, sample(rig, acts[ANIM[n][1]]), master, POSTOJ.get(n, (0, 0, 1)))
+            if n in NAVAZ: Q, L = navaz(Q, L, *NAVAZ[n])
             if ANIM[n][3]:                                               # smyčka: poslední snímek = první
                 d = abs((Q[0] * Q[-1]).sum(-1)).min(); print("SMYCKA", n, "shoda", round(float(d), 4))
             np.savez_compressed(anim_data.path(n), bones=np.array(names), rot=Q.astype(np.float32), loc=L.astype(np.float32)); D[n] = len(Q)

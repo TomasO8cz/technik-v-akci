@@ -75,9 +75,20 @@ PRSTY = {  # (ukazovák, prostředník, prsteník, malík) × (kořen, střed, �
     "pest": ((62, 78, 40), (64, 80, 42), (66, 80, 42), (66, 76, 40), (42, 40)), "drzi": ((40, 52, 26), (44, 54, 28), (47, 55, 28), (50, 55, 28), (34, 22)),
     "tyc": ((52, 62, 32), (55, 64, 34), (57, 64, 34), (58, 62, 34), (42, 30)), "spetka": ((48, 34, 12), (54, 40, 16), (60, 48, 20), (62, 50, 20), (38, 6)),
     "ukaz": ((-6, -6, -4), (62, 80, 42), (66, 80, 42), (66, 76, 40), (40, 40)), "palec": ((62, 80, 44), (64, 82, 44), (66, 82, 44), (66, 78, 42), (-28, -12)),
-    "telefon": ((22, 30, 20), (28, 34, 22), (30, 36, 22), (34, 38, 22), (22, 12)), "deska": ((8, 18, 12), (8, 18, 12), (8, 18, 12), (8, 18, 12), (24, 10)),
+    "telefon": ((22, 30, 20), (28, 34, 22), (30, 36, 22), (34, 38, 22), (22, 12)), "deska": ((0, 5, 4), (0, 5, 4), (0, 5, 4), (0, 5, 4), (34, 18)), "hrnek": ((30, 42, 24), (32, 42, 24), (34, 42, 24), (36, 42, 24), (30, 16)),
     "psani": ((24, 30, 14), (26, 32, 16), (26, 32, 16), (26, 30, 14), (12, 8)), "roztazene": ((-12, -10, -6), (-12, -12, -8), (-12, -12, -8), (-12, -10, -6), (-30, -10)),
 }
+
+# Držené věci v souřadnicích ruky (podél prstů, do dlaně, k ukazováku): bod úchopu, hlavní osa, vedlejší osa, prsty. Tvary dělá pomucky.py.
+OSA_HROT = (.56, .80, -.20); OSA_SROUB = (.88, .22, .42); OSA_BATERKA = (.62, .05, .78)
+VECI = {
+    "hrot": dict(bod=(.092, .080, .035), osa=OSA_HROT, ref=(1, 0, 0), prsty="spetka"), "sroubovak": dict(bod=(.070, .038, .010), osa=OSA_SROUB, ref=(0, 1, 0), prsty="drzi"),
+    "multimetr": dict(bod=(.078, .034, 0), osa=(0, 1, 0), ref=(0, 0, 1), prsty="telefon"), "mobil": dict(bod=(.078, .026, .01), osa=(0, 1, 0), ref=(0, 0, 1), prsty="telefon"), "tablet": dict(bod=(.165, .034, 0), osa=(0, 1, 0), ref=(0, 0, 1), prsty="deska"),
+    "vrtacka": dict(bod=(.068, .030, -.01), osa=(1, 0, 0), ref=(0, 1, 0), prsty="pest"), "kleste": dict(bod=(.070, .034, 0), osa=(0, 0, 1), ref=(1, 0, 0), prsty="tyc"), "baterka": dict(bod=(.072, .034, 0), osa=OSA_BATERKA, ref=(0, 1, 0), prsty="tyc"),
+    "hrnek": dict(bod=(.082, .048, .01), osa=(0, 0, 1), ref=(1, 0, 0), prsty="hrnek"), "hulka": dict(bod=(.070, .034, 0), osa=(0, 0, 1), ref=(1, 0, 0), prsty="tyc"), "kufrik": dict(bod=(.070, .034, 0), osa=(1, 0, 0), ref=(0, 1, 0), prsty="tyc"),
+    "prst": dict(bod=(.182, .023, .035), osa=(.95, .3, 0), ref=(0, 1, 0), prsty="ukaz"),
+}
+def lok(s, v): d, p, q = RUKA[s]; return d * v[0] + p * v[1] + q * v[2]
 
 
 class Klip:
@@ -141,9 +152,9 @@ class Klip:
         if D is not None: self.D[:, k[2]] = D; self.D[:, k[3]] = D
         self.fk(); return self
 
-    def ruka(self, s, cil, smer, dlan, prsty="volne", loket=None, w=1., uchop=True, prsty_w=None, zapesti=None):
+    def ruka(self, s, cil, smer, dlan, prsty="volne", loket=None, w=1., uchop=True, prsty_w=None, zapesti=None, H=None):
         """Ruku dostane na cíl (střed drženého předmětu, nebo zápěstí při uchop=False). smer = kam míří prsty, dlan = kam se dívá dlaň."""
-        z = 1. if s == "_l" else -1.; F = self.F; ar = lambda v: np.broadcast_to(np.asarray(v, float), (F, 3)); d0, p0, s0 = RUKA[s]; H = ram(ar(smer), ar(dlan)) @ ram(d0, p0).T
+        z = 1. if s == "_l" else -1.; F = self.F; ar = lambda v: np.broadcast_to(np.asarray(v, float), (F, 3)); d0, p0, s0 = RUKA[s]; H = ram(ar(smer), ar(dlan)) @ ram(d0, p0).T if H is None else np.broadcast_to(H, (F, 3, 3))
         if zapesti is not None: H = zapesti @ H
         c = ar(cil) - (np.einsum("fij,j->fi", H, d0 * UCHOP[0] + p0 * UCHOP[1]) if uchop else 0); lo = ar(loket if loket is not None else (.75 * z, .35, -1.))
         a, b = self._dva("upperarm" + s, "lowerarm" + s, "hand" + s, c, lo); l0 = j(P0[IX["hand" + s]] - P0[IX["lowerarm" + s]]); q = mat2q(T(b) @ H); tw = 2 * np.degrees(np.arctan2(q[:, 1:] @ l0, q[:, 0])); tw = (tw + 180) % 360 - 180; b = b @ rotv(l0, np.unwrap(np.radians(tw)) * 180 / math.pi * .5)
@@ -152,6 +163,15 @@ class Klip:
         for q, N in zip((IX[k + s] for k in ("upperarm", "lowerarm", "hand")), (a, b, H)): self.D[:, q] = smes(st[q], N, w)
         for q in fin: self.D[:, q] = self.D[:, IX["hand" + s]] @ rel[q]
         self.fk(); self.prsty(s, prsty, pw); return self
+
+    def nastroj(self, s, vec, cil, kam, ref=None, prsty=None, kroutit=0, w=1., loket=None, posun=0., prsty_w=None):
+        """Ruka s věcí z VECI: bod věci přijde na cil, její osa míří kam (ref = kam míří vedlejší osa), kroutit = otočení kolem osy ve °, posun = cil leží o tolik dál na ose."""
+        v = VECI[vec]; F = self.F; ar = lambda q: np.broadcast_to(np.asarray(q, float), (F, 3)); kam = j(ar(kam)); H = ram(kam, ar(ref)) @ ram(lok(s, v["osa"]), lok(s, v["ref"])).T; H = rotv(kam, np.broadcast_to(np.asarray(kroutit, float), (F,))) @ H
+        return self.ruka(s, ar(cil) - kam * posun - np.einsum("fij,j->fi", H, lok(s, v["bod"])), None, None, prsty or v["prsty"], loket, w, uchop=False, prsty_w=prsty_w, H=H)
+
+    def bod(self, s, v):
+        """Bod zadaný v ruce (podél prstů, do dlaně, k ukazováku) ve světě."""
+        return self.P[:, IX["hand" + s]] + np.einsum("fij,j->fi", self.D[:, IX["hand" + s]], lok(s, v))
 
     def prsty(self, s, poza, w=1.):
         """poza = jméno z PRSTY, nebo seznam (jméno, váha po snímcích)."""

@@ -5,7 +5,7 @@ Souřadnice pomůcek (stěna, tyč, volant, žebřík) jsou v POMUCKY a jdou i d
 import sys
 from klip import *
 D_ = -1.                                                                       # dopředu = -Y
-STENA = -.60; TYC = (-.27, -.33); PRICKA = .28; ZEBRIK = -.40                    # stěna před postavou, svislá tyč v MHD, rozteč a vzdálenost příček
+STENA = -.60; TYC = (-.27, -.33); PRICKA = .28; ZEBRIK = -.37                    # stěna před postavou, svislá tyč v MHD, rozteč a vzdálenost příček
 VOLANT = dict(stred=(0, -.17, .93), r=.185, sklon=28); BUS = dict(stred=(0, -.17, .885), r=.225, sklon=62)
 S = {}                                                                         # jméno: (funkce, smyčka, k čemu)
 
@@ -25,21 +25,39 @@ def dech(K, a=1.2, n=1): return K.trup(K.cas.s(n, 0, a), hlava=.8)
 # ================================================================ práce elektrikáře
 @kl("Measure", 4, True, "měření multimetrem: oba hroty na svorkách v rozvaděči, pohled na displej a zpět")
 def _(c):
+    K = stoj(c).trup(9, otoceni=c.s(1, 0, 2)); po = c.k((0, 0), (1.7, 0), (2.1, 1), (3.2, 1), (3.7, 0)); K.hlava(4 + 18 * po, otoceni=14 * po, uklon=3 * po)
+    dx = c.k((0, 0), (.5, 0), (.75, .06), (1.6, .06), (3.3, .06), (3.7, 0)); dy = c.k((0, 0), (.5, 0), (.62, .05), (.75, 0), (3.35, 0), (3.52, .05), (3.7, 0)); m = c.sum(.002, 3)
+    K.nastroj("_r", "hrot", c.v(-.05 + dx * .7, STENA + dy, 1.30 - dx * .5 + m), (.22, -1, -.12), (.35, -.1, 1), posun=.085); return K.nastroj("_l", "hrot", c.v(.05 + m, STENA, 1.27), (-.22, -1, -.12), (-.35, -.1, 1), posun=.085)
+
+def _(c):
     K = stoj(c).trup(9, otoceni=c.s(1, 0, 2)); po = c.k((0, 0), (1.7, 0), (2.1, 1), (3.2, 1), (3.7, 0)); K.hlava(4 + 16 * po, otoceni=16 * po, uklon=3 * po)
     dx = c.k((0, 0), (.5, 0), (.75, .06), (1.6, .06), (3.3, .06), (3.7, 0)); dy = c.k((0, 0), (.5, 0), (.62, .05), (.75, 0), (3.35, 0), (3.52, .05), (3.7, 0)); m = c.sum(.003, 3)
     K.ruka("_r", c.v(-.07 + dx * .8, -.47 + dy, 1.27 - dx * .5 + m), (.28, -1, .18), (.55, .2, -.8), "spetka"); return K.ruka("_l", c.v(.09 + m, -.47, 1.25), (-.28, -1, .18), (-.55, .2, -.8), "spetka")
 
 @kl("MeterHold", 4, True, "drží multimetr, otáčí voličem a čte hodnotu")
 def _(c):
+    K = dech(stoj(c)); K.hlava(20 + c.s(1, 1, 2), otoceni=6); a = c.k((0, 0), (.6, 0), (.9, 35), (1.3, 35), (1.6, 70), (3, 70), (3.6, 0)); od = c.k((0, 0), (2, 0), (2.5, 1), (3.1, 1), (3.6, 0)); n = j(np.array([-.12, .70, .66]))
+    K.nastroj("_l", "multimetr", c.v(.05, -.34, 1.15), n, (.05, -.65, .75)); return K.nastroj("_r", "hrot", K.bod("_l", (.078, .050, -.005)) + c.v(-.13 * od, .05 * od, -.05 * od), -n + np.array([.25, 0, 0]), (.75, -.45, .25), kroutit=a - 35)
+
+def _(c):
     K = dech(stoj(c)); K.hlava(20 + c.s(1, 1, 2), otoceni=6); a = c.k((0, 0), (.6, 0), (.9, 35), (1.3, 35), (1.6, 70), (3, 70), (3.6, 0)); od = c.k((0, 0), (2, 0), (2.5, 1), (3.1, 1), (3.6, 0))
     K.ruka("_l", c.v(.07, -.30, 1.13), (-.55, -.75, .30), (-.35, .30, .90), "telefon"); R = rotv([0, -.4, 1], a - 35); return K.ruka("_r", c.v(-.02 - .10 * od, -.28 + .03 * od, 1.205 - .06 * od), (.65, -.55, -.35), (.3, .2, -1), "spetka", zapesti=R)
 
 @kl("Screw", 2.4, True, "šroubování šroubovákem do svorky nebo krabice před sebou")
 def _(c):
+    K = stoj(c).trup(10, otoceni=6 + c.s(3, 0, 1.2)); K.hlava(8, uklon=5); a = c.k(*[(i * .8 + t, v) for i in range(3) for t, v in ((0, -30), (.42, 60), (.52, 60), (.74, -30))]); zp = c.k(*[(i * .8 + t, v) for i in range(3) for t, v in ((0, 0), (.44, 0), (.6, .012), (.74, 0))])
+    K.nastroj("_r", "sroubovak", c.v(.0, STENA + zp, 1.27), (.10, -1, .02), (.8, 0, -.6), kroutit=a, posun=.205, loket=(-.8, .35, -.75)); return K.nastroj("_l", "hrot", c.v(.05, STENA + .02, 1.25), (-.35, -1, -.1), (-.45, -.2, 1), posun=.02)
+
+def _(c):
     K = stoj(c).trup(10, otoceni=6 + c.s(3, 0, 1.2)); K.hlava(8, uklon=5); a = c.k(*[(i * .8 + t, v) for i in range(3) for t, v in ((0, -25), (.42, 65), (.52, 65), (.74, -25))]); zp = c.k(*[(i * .8 + t, v) for i in range(3) for t, v in ((0, 0), (.44, 0), (.6, .012), (.74, 0))]); r = np.radians(a)
     K.ruka("_r", c.v(-.03, -.42 + zp, 1.22), (.12, -1, .05), c.v(np.cos(r), 0, -np.sin(r)), "drzi", (-.8, .35, -.75)); return K.ruka("_l", c.v(.09, -.46, 1.20), (-.45, -1, .25), (-.8, 0, -.45), "spetka")
 
 @kl("Wire", 4, True, "zapojování: rovná vodiče, zastrkává je do svorek a zatáhne za ně")
+def _(c):
+    K = stoj(c).trup(9, otoceni=c.k((0, -3), (1, 3), (2, 4), (3, -3))); K.hlava(9, otoceni=c.k((0, 5), (1, -5), (2, -5), (3, 5)), uklon=c.s(1, 0, 3))
+    x = c.k((0, -.11), (.5, -.03), (1.5, -.03), (2.1, -.11), (3.5, -.11)); y = c.k((0, .16), (.6, .02), (.8, .05), (1, 0), (1.35, .05), (1.55, 0), (2.1, .16)); z = c.k((0, 1.16), (.6, 1.30), (1.5, 1.30), (2.1, 1.16))
+    K.nastroj("_r", "hrot", c.v(x, STENA + y, z), (.25, -1, -.08), (.4, -.1, 1), posun=.04); x = c.k((0, .05), (1.8, .10), (2.4, .03), (3.3, .03), (3.9, .05)); y = c.k((0, .14), (1.8, .14), (2.4, .03), (2.6, .06), (2.8, 0), (3.2, .03), (3.7, .14)); z = c.k((0, 1.17), (1.8, 1.19), (2.4, 1.38), (3.2, 1.38), (3.8, 1.17)); return K.nastroj("_l", "hrot", c.v(x, STENA + y, z), (-.25, -1, -.08), (-.4, -.1, 1), posun=.04)
+
 def _(c):
     K = stoj(c).trup(9, otoceni=c.k((0, -3), (1, 3), (2, 4), (3, -3))); K.hlava(9, otoceni=c.k((0, 5), (1, -5), (2, -5), (3, 5)), uklon=c.s(1, 0, 3))
     x = c.k((0, -.13), (.5, -.04), (1.5, -.04), (2.1, -.13), (3.5, -.13)); y = c.k((0, -.36), (.6, -.49), (.8, -.46), (1, -.50), (1.35, -.46), (1.55, -.50), (2.1, -.36)); z = c.k((0, 1.12), (.6, 1.28), (1.5, 1.28), (2.1, 1.12))
@@ -48,9 +66,17 @@ def _(c):
 @kl("Crimp", 2.4, True, "krimpování a stříhání kabelu kleštěmi před sebou")
 def _(c):
     K = dech(stoj(c)); K.trup(5); K.hlava(17, uklon=-4); w = c.k((0, 0), (.35, 1), (.75, 1), (1.05, 0), (1.35, 1), (1.7, 1), (2.05, 0)); K.trup(2.5 * w)
+    K.nastroj("_r", "kleste", c.v(-.075, -.29 - .004 * w, 1.09), (.62, -.45, .64), (.3, -.75, -.6), [("tyc", .55 + .45 * w), ("hrnek", .45 * (1 - w))]); return K.nastroj("_l", "hrot", K.bod("_r", (.07, .034, .150)) + c.v(.03, 0, .012), (-.9, -.1, -.35), (-.35, -.8, .5))
+
+def _(c):
+    K = dech(stoj(c)); K.trup(5); K.hlava(17, uklon=-4); w = c.k((0, 0), (.35, 1), (.75, 1), (1.05, 0), (1.35, 1), (1.7, 1), (2.05, 0)); K.trup(2.5 * w)
     K.ruka("_r", c.v(-.055 - .006 * w, -.32, 1.12), (.55, -.62, .45), (.75, .35, -.3), [("tyc", .45 + .55 * w), ("volne", .55 * (1 - w))]); return K.ruka("_l", c.v(.085, -.33 + .01 * w, 1.155), (-.75, -.6, .1), (-.35, .35, -.85), "spetka")
 
 @kl("Drill", 1.6, True, "vrtání vrtačkou do zdi oběma rukama")
+def _(c):
+    K = stoj(c, klid=.95); t = c.s(24, 0, .0016) + c.s(17, 1, .0012); tl = c.k((0, 0), (.8, 1)); K.panev((0, -.035, -.03)); K.trup(13 + 2 * tl, otoceni=10); K.hlava(4, otoceni=-6, uklon=-5)
+    K.nastroj("_r", "vrtacka", c.v(-.07 + t, -.34 - .025 * tl, 1.22 + t), (.03, -1, 0), (1, 0, 0), loket=(-1, .5, -.45)); return K.ruka("_l", K.bod("_r", (.095, .012, .028)), (-.75, -.65, .15), (-.1, -.1, 1), "hrnek", (.9, .1, -.9))
+
 def _(c):
     K = stoj(c, klid=.95); t = c.s(24, 0, .0016) + c.s(17, 1, .0012); tl = c.k((0, 0), (.8, 1)); K.panev((0, -.035, -.03)); K.trup(13 + 2 * tl, otoceni=10); K.hlava(-2, otoceni=-6)
     K.ruka("_r", c.v(-.06 + t, -.33 - .025 * tl, 1.27 + t), (.05, -1, .12), (1, .05, 0), "pest", (-1, .5, -.35)); return K.ruka("_l", c.v(.03 + t, -.47 - .025 * tl, 1.21 - t), (-.35, -.5, 1), (-.7, -.4, -.1), "drzi", (1, .1, -.8))
@@ -67,6 +93,10 @@ def _(c):
 
 @kl("Tablet", 4, True, "kontrola schématu na tabletu, občas ťukne")
 def _(c):
+    K = dech(stoj(c)); K.hlava(21 + c.s(1, 0, 2), otoceni=c.k((0, 4), (2, -3))); n = j(np.array([0, .66, .75])); K.nastroj("_l", "tablet", c.v(-.005, -.36, 1.13), n, (0, -.75, .66)); y = c.k((0, 1), (.5, 1), (.7, 0), (.85, 1), (1.3, 1), (1.45, 0), (1.6, 1), (2.4, 1), (2.6, 0), (3.1, 0), (3.3, 1)); p = c.k((0, 0), (2.6, -.02), (3.1, .05), (3.5, 0)); x = c.k((0, 0), (1, .03), (1.45, .05), (2.6, -.02))
+    return K.nastroj("_r", "prst", K.bod("_l", (.185, .045, 0)) + np.c_[x, 0 * x, 0 * x] + n * (.006 + .035 * y)[:, None] + np.array([0, -.75, .66]) * p[:, None], (.35, -.75, -.62), (.3, .55, -.6))
+
+def _(c):
     K = dech(stoj(c)); K.hlava(21 + c.s(1, 0, 2), otoceni=c.k((0, 4), (2, -3))); K.ruka("_l", c.v(.13, -.30, 1.10), (-.75, -.65, .1), (-.2, .25, 1), "deska"); y = c.k((0, 0), (.5, 0), (.7, 1), (.85, 0), (1.3, 0), (1.45, 1), (1.6, 0), (2.4, 0), (2.6, 1), (3.1, 1), (3.3, 0)); p = c.k((0, 0), (2.6, 0), (3.1, .07), (3.5, 0)); x = c.k((0, 0), (1, .03), (1.45, .05), (2.6, -.02)); return K.ruka("_r", c.v(-.05 + x, -.285 - p, 1.235 - .03 * y), (.45, -.75, -.42), (.3, .2, -1), "ukaz")
 
 def klek(c, a=.0):
@@ -76,7 +106,7 @@ def klek(c, a=.0):
 @kl("RepairLoop", 4, True, "oprava zásuvky nebo krabice u podlahy vkleče, dokola")
 def _(c):
     K = klek(c); K.trup(20, otoceni=c.s(1, 0, 3)); K.hlava(12, uklon=c.s(1, 1, 3)); a = c.k(*[(i * 1. + t, v) for i in range(4) for t, v in ((0, -20), (.5, 60), (.6, 60), (.9, -20))]); r = np.radians(a)
-    K.ruka("_r", c.v(-.04, -.50, .62), (.1, -1, -.45), c.v(np.cos(r), 0, -np.sin(r)), "drzi"); return K.ruka("_l", c.v(.08 + c.s(1, 0, .01), -.52, .60), (-.4, -1, -.3), (-.8, .1, -.5), "spetka")
+    K.nastroj("_r", "sroubovak", c.v(0, -.70, .52), (.08, -1, -.25), (.8, 0, -.6), kroutit=a, posun=.205); return K.nastroj("_l", "hrot", c.v(.05, -.68, .50), (-.35, -1, -.3), (-.45, -.4, 1), posun=.02)
 
 @kl("LadderUp", 1.2, True, "lezení po žebříku nahoru, na místě; za jednu smyčku o 56 cm výš")
 def _(c): return zebrik(c, 1)
@@ -85,19 +115,19 @@ def _(c): return zebrik(c, -1)
 
 def zebrik(c, sm):
     """Příčky po PRICKA; střídá pravá ruka + levá noha a naopak. Držená příčka klesá stejnou rychlostí, jakou hra zvedá postavu."""
-    K = stoj(c, klid=1); K.panev((.008, -.07, -.03), drz_nohy=False); u = c.t / c.d; F = c.F; K.panev(c.v(c.s(1, 0, .018), 0, c.s(2, 0, .006)), drz_nohy=False); K.trup(5, uklon=c.s(1, 0, 3), otoceni=c.s(1, 0, 4)); K.hlava(-14 if sm > 0 else 12, otoceni=0 if sm > 0 else 14)
+    K = stoj(c, klid=1); K.panev((.008, -.02, -.03), drz_nohy=False); u = c.t / c.d; F = c.F; K.panev(c.v(c.s(1, 0, .018), 0, c.s(2, 0, .006)), drz_nohy=False); K.trup(5, uklon=c.s(1, 0, 3), otoceni=c.s(1, 0, 4)); K.hlava(-14 if sm > 0 else 12, otoceni=0 if sm > 0 else 14)
     def krok(faze):
         """Výška 0…2 příčky: drží (klesá) 62 % času, zbytek přehmat nahoru; zvednuti = odtažení od žebříku."""
         x = np.mod(u * sm + faze, 1); q = np.clip((x - .62) / .38, 0, 1); e = q ** 3 * (10 - 15 * q + 6 * q * q); return np.where(x < .62, 0, 2 * e) - 2 * x, np.where(x < .62, 0, np.sin(np.pi * q))
     for z, s, f in ((1., "_l", 0.), (-1., "_r", .5)):
-        h, o = krok(f); K.ruka(s, c.v(z * .17, ZEBRIK + .05 * o, 1.62 + PRICKA * (h + .75) + .02 * o), (.0, -.55, 1), (0, -1, -.35), [("tyc", 1 - o * .7), ("rovne", o * .7)], (z * .9, .3, -.8)); h, o = krok(f + .5); K.noha(s, c.v(z * .115, ZEBRIK + .185 + .06 * o, .40 + PRICKA * (h + .55) + .03 * o), euler(np.full(F, 4.) - 14 * o), (z * .45, -1, .1))
+        h, o = krok(f); K.ruka(s, c.v(z * .17, ZEBRIK + .05 * o, 1.62 + PRICKA * (h + .75) + .02 * o), (.0, -.55, 1), (0, -1, -.35), [("tyc", 1 - o * .7), ("rovne", o * .7)], (z * .9, .3, -.8)); h, o = krok(f + .5); K.noha(s, c.v(z * .115, ZEBRIK + .115 + .07 * o, .388 + PRICKA * (h + .55) + .03 * o), euler(np.full(F, 4.) - 14 * o), (z * .45, -1, .1))
     return K
 
 @kl("LadderWork", 4, True, "práce na žebříku: levá drží, pravá šroubuje nad hlavou")
 def _(c):
-    K = stoj(c, klid=.95); K.panev((0, -.05, -.01), drz_nohy=False); K.trup(-2, otoceni=5 + c.s(1, 0, 2)); K.hlava(-22, otoceni=-6)
-    oba(lambda z, s: K.noha(s, c.v(z * .12, ZEBRIK + .185, .102 + (PRICKA if z > 0 else 0)), np.repeat(np.eye(3)[None], c.F, 0), (z * .4, -1, .1))); r = np.radians(c.k(*[(i * 1. + t, v) for i in range(4) for t, v in ((0, -20), (.5, 65), (.6, 65), (.9, -20))]))
-    K.ruka("_l", c.v(.17, ZEBRIK, 1.43), (-.1, -.55, 1), (0, -1, -.35), "tyc", (.9, .2, -.9)); return K.ruka("_r", c.v(-.10, -.36, 1.74), (.08, -.75, .75), c.v(np.cos(r), -.7 * np.sin(r), -.7 * np.sin(r)), "drzi", (-1, -.1, -.6))
+    K = stoj(c, klid=.95); K.panev((0, -.01, .145), drz_nohy=False); K.trup(-2, otoceni=5 + c.s(1, 0, 2)); K.hlava(-22, otoceni=-6)
+    oba(lambda z, s: K.noha(s, c.v(z * .12, ZEBRIK + .115, .262 + (PRICKA if z > 0 else 0)), np.repeat(np.eye(3)[None], c.F, 0), (z * .4, -1, .1))); r = np.radians(c.k(*[(i * 1. + t, v) for i in range(4) for t, v in ((0, -20), (.5, 65), (.6, 65), (.9, -20))]))
+    K.ruka("_l", c.v(.17, ZEBRIK, 1.55), (-.1, -.55, 1), (0, -1, -.35), "tyc", (.9, .2, -.9)); return K.nastroj("_r", "sroubovak", c.v(-.10, -.42, 2.10), (.03, -.45, .89), (.85, -.3, -.3), kroutit=np.degrees(r), posun=.205, loket=(-1, -.1, -.6))
 
 @kl("CablePull", 2, True, "tahání kabelu ručkováním")
 def _(c):
@@ -114,10 +144,17 @@ def _(c):
 
 @kl("Flashlight", 5, True, "svítí baterkou a rozhlíží se po tmavé místnosti")
 def _(c):
-    K = dech(stoj(c)); o = c.k((0, -22), (1.6, 24), (2.6, 10), (3.6, -18), (4.4, -26)); v = c.k((0, 0), (1.6, .10), (2.6, -.14), (3.6, .04)); K.trup(4, otoceni=o * .4); K.hlava(4 - 40 * v, otoceni=o * .55); r = np.radians(o * 1.15); s = c.v(np.sin(r), -np.cos(r), v * 1.4); return K.ruka("_r", c.v(-.16 + .10 * np.sin(r), -.34, 1.28 + v * .5), s, j(np.cross(s, [0, 0, 1.])) * -1, "tyc", (-.8, .3, -.9))
-@kl("Drink", 3.2, False, "napije se z hrnku nebo lahve")
+    K = dech(stoj(c)); o = c.k((0, -22), (1.6, 24), (2.6, 10), (3.6, -18), (4.4, -26)); v = c.k((0, 0), (1.6, .10), (2.6, -.14), (3.6, .04)); K.trup(4, otoceni=o * .4); K.hlava(4 - 40 * v, otoceni=o * .55); r = np.radians(o * 1.15); return K.nastroj("_r", "baterka", c.v(-.16 + .10 * np.sin(r), -.34, 1.26 + v * .4), c.v(np.sin(r), -np.cos(r), v * 1.4 - .06), (.75, .1, -.7), loket=(-.8, .3, -.9))
+
 def _(c):
-    K = stoj(c); w = c.k((0, 0), (.6, 1), (2.6, 1), (3.2, 0)); n = c.k((0, 0), (.6, 0), (1.1, 1), (2, 1), (2.45, 0)); K.hlava(-15 * n); q = K.P[:, IX["head"]] + np.einsum("fij,j->fi", K.D[:, IX["head"]], np.array([-.035, -.165, -.01])); return K.ruka("_r", q * n[:, None] + c.v(-.12, -.32, 1.18) * (1 - n[:, None]), c.v(.75, -.55 + .3 * n, .1 + .25 * n), c.v(.45, .8, -.1), "tyc", (-.9, -.1, -.8), w=w)
+    K = dech(stoj(c)); o = c.k((0, -22), (1.6, 24), (2.6, 10), (3.6, -18), (4.4, -26)); v = c.k((0, 0), (1.6, .10), (2.6, -.14), (3.6, .04)); K.trup(4, otoceni=o * .4); K.hlava(4 - 40 * v, otoceni=o * .55); r = np.radians(o * 1.15); s = c.v(np.sin(r), -np.cos(r), v * 1.4); return K.ruka("_r", c.v(-.16 + .10 * np.sin(r), -.34, 1.28 + v * .5), s, j(np.cross(s, [0, 0, 1.])) * -1, "tyc", (-.8, .3, -.9))
+@kl("Drink", 3.2, False, "napije se z hrnku")
+def _(c):
+    K = stoj(c); w = c.k((0, 0), (.6, 1), (2.6, 1), (3.2, 0)); n = c.k((0, 0), (.6, 0), (1.1, 1), (2, 1), (2.45, 0)); K.hlava(-13 * n); q = K.P[:, IX["head"]] + np.einsum("fij,j->fi", K.D[:, IX["head"]], np.array([0, -.150, -.022])); o = j(c.v(0, .75 * n, 1 - .25 * n)); m = q - o * .045 + c.v(0, -.034, 0)
+    return K.nastroj("_r", "hrnek", m * n[:, None] + c.v(-.13, -.33, 1.17) * (1 - n[:, None]), o, (.9, -.45, 0), loket=(-.9, .1, -.9), w=w)
+
+def _(c):
+    K = stoj(c); w = c.k((0, 0), (.6, 1), (2.6, 1), (3.2, 0)); n = c.k((0, 0), (.6, 0), (1.1, 1), (2, 1), (2.45, 0)); K.hlava(-15 * n); q = K.P[:, IX["head"]] + np.einsum("fij,j->fi", K.D[:, IX["head"]], np.array([-.035, -.17, -.065])); return K.ruka("_r", q * n[:, None] + c.v(-.12, -.32, 1.18) * (1 - n[:, None]), c.v(.75, -.55 + .3 * n, .1 + .25 * n), c.v(.45, .8, -.1), "tyc", (-.9, -.1, -.8), w=w)
 
 
 # ================================================================ jízda a MHD
@@ -149,6 +186,9 @@ def _(c):
     K = sed(c, .7, "Sit"); K.trup(c.sum(1.3, 1, (3, 5, 7)), uklon=c.sum(2.4, 2, (2, 3, 5)), otoceni=2, hlava=.5); K.hlava(otoceni=c.k((0, 38), (2.4, 38), (3, 8), (4, 8), (4.6, 38)), predklon=c.k((0, 0), (2.4, 0), (3, 6), (4, 6), (4.6, 0))); return K
 @kl("SitPhone", 5, True, "sezení v MHD s mobilem v ruce")
 def _(c):
+    K = sed(c, .8, "Sit"); K.trup(6 + c.sum(1.2, 3, (3, 5, 7)), uklon=c.sum(2, 4, (2, 3, 5)), hlava=.6); K.hlava(24); n = hr(K, (.08, .62, .78), 1); K.nastroj("_r", "mobil", hr(K, (-.03, -.30, 1.17)), n, hr(K, (-.05, -.78, .62), 1)); p = c.k((0, 1), (.6, 1), (1, 0), (1.5, 1), (2.4, 1), (2.8, 0), (3.3, 1)); u = c.k((0, -.02), (1, -.02), (1.5, .03), (2.8, .03), (3.3, -.02)); return K.nastroj("_l", "prst", K.bod("_r", (.078, .032, .01)) + n * (.004 + .03 * p)[:, None] + hr(K, (0, -.78, .62), 1) * u[:, None], (-.45, -.55, -.7), (-.4, .5, -.6))
+
+def _(c):
     K = sed(c, .8, "Sit"); K.trup(6 + c.sum(1.2, 3, (3, 5, 7)), uklon=c.sum(2, 4, (2, 3, 5)), hlava=.6); K.hlava(26); K.ruka("_r", hr(K, (-.06, -.27, 1.18)), (.35, -.65, .75), (.15, .75, .55), "telefon"); p = c.k((0, 0), (.6, 0), (1, 1), (1.5, 0), (2.4, 0), (2.8, 1), (3.3, 0)); return K.ruka("_l", hr(K, c.v(.045, -.275, 1.155 + .035 * p)), (-.5, -.6, .55), (-.3, -.75, -.3), "ukaz")
 
 def tyc_drzi(K, c, vyska=1.42, w=1.): return K.ruka("_r", c.v(TYC[0], TYC[1], vyska), (.55, -.75, .22), (.72, .55, -.1), "tyc", (-.9, .1, -.9), w=w)
@@ -163,6 +203,9 @@ def _(c):
     K = stoj(c, klid=.9); b = c.k((0, 0), (.32, 1), (.8, .55), (1.1, -.3), (1.6, 0)); k = c.k((0, 0), (.15, 0), (.42, 1), (1.05, 1), (1.4, 0)); zd = c.k((0, 0), (.15, 0), (.28, 1), (.42, 0), (1.05, 0), (1.22, 1), (1.4, 0)); K.panev(c.v(0, -.10 * b, -.012 - .035 * np.abs(b))); K.trup(15 * b, otoceni=-6 - 8 * b, hlava=.5)
     p = K.P[:, IX["foot_l"]].copy(); K.noha("_l", p + c.v(0, -.22 * k, .06 * zd), K.D[:, IX["foot_l"]].copy()); K.ruka("_l", c.v(.32, -.25, 1.18), (.2, -1, .3), (-.2, -.5, -.9), "roztazene", w=np.clip(b, 0, 1)); return tyc_drzi(K, c)
 @kl("Validate", 2.2, False, "pípnutí karty na označovači ve voze nebo na zastávce")
+def _(c):
+    K = stoj(c); w = c.k((0, 0), (.6, 1), (1.4, 1), (2.2, 0)); K.trup(5 * w, otoceni=7 * w); K.hlava(9 * w); y = c.k((0, -.40), (.6, -.44), (.8, -.52), (1.1, -.52), (1.4, -.42)); return K.nastroj("_r", "hrot", c.v(-.12, y, 1.22), (.1, -1, -.1), (.4, 0, 1), w=w, posun=.045)
+
 def _(c):
     K = stoj(c); w = c.k((0, 0), (.6, 1), (1.4, 1), (2.2, 0)); K.trup(5 * w, otoceni=7 * w); K.hlava(9 * w); y = c.k((0, -.34), (.6, -.38), (.8, -.46), (1.1, -.46), (1.4, -.36)); return K.ruka("_r", c.v(-.12, y, 1.17), (.3, -.55, .8), (.1, -1, -.3), "spetka", w=w)
 @kl("Hail", 2.4, False, "mávnutí na přijíždějící spoj")
@@ -259,19 +302,22 @@ def _(c):
 def chuze(c, cykly=1, zaklad="Walk"): return Klip(zaklad, c, cykly)
 @kl("WalkPhone", 1.2, True, "chůze s očima v mobilu")
 def _(c):
+    K = chuze(c); K.trup(4); K.hlava(22); K.nastroj("_r", "mobil", hr(K, (-.05, -.31, 1.22)), hr(K, (.10, .75, .62), 1), hr(K, (-.05, -.62, .78), 1)); return K
+
+def _(c):
     K = chuze(c); K.trup(4); K.hlava(24); K.ruka("_r", hr(K, (-.07, -.29, 1.20)), hr(K, (.35, -.65, .75), 1), hr(K, (.15, .75, .55), 1), "telefon"); return K
 @kl("WalkOld", 1.7, True, "pomalá chůze staršího člověka s hůlkou v pravé ruce")
 def _(c):
     K = chuze(c); m = K.P.mean(0)
     n = {s: (K.P[:, IX["foot" + s]].copy(), K.D[:, IX["foot" + s]].copy()) for s in ("_l", "_r")}; K.panev((0, .02, -.035), euler(6), drz_nohy=False)
     for s, (p, D) in n.items(): zz = P0[IX["foot" + s]][2]; p = np.c_[p[:, 0] * 1.25, p[:, 1] * .55, zz + np.maximum(p[:, 2] - zz, 0) * .45]; K.noha(s, p, smes(np.repeat(np.eye(3)[None], c.F, 0), D, .55))
-    K.trup(20, uklon=c.s(1, 0, 2.5), hlava=.75); f = np.argmin(n["_l"][0][:, 1]) / (c.F - 1); x = np.cos((c.t / c.d - f) * 2 * math.pi); K.ruka("_r", c.v(-.27, -.20 - .13 * x, .90 + .03 * np.maximum(np.sin((c.t / c.d - f) * 2 * math.pi) * -1, 0)), (.05, -1, -.35), (.2, .1, -1), "tyc", (-.8, .6, -.6)); return K
+    K.trup(20, uklon=c.s(1, 0, 2.5), hlava=.75); f = np.argmin(n["_l"][0][:, 1]) / (c.F - 1); x = np.cos((c.t / c.d - f) * 2 * math.pi); K.nastroj("_r", "hulka", c.v(-.27, -.20 - .13 * x, .90 + .03 * np.maximum(np.sin((c.t / c.d - f) * 2 * math.pi) * -1, 0)), c.v(.02, .10 + .16 * x, 1), (.3, -1, .1), loket=(-.8, .6, -.6)); return K
 @kl("WalkHurry", .87, True, "spěchá na spoj: rychlá chůze, předklon, kouká na hodinky")
 def _(c):
     K = chuze(c); K.trup(8, hlava=.8); K.ruka("_l", hr(K, c.v(.16, -.27, 1.14 + c.s(2, 0, .01))), hr(K, (-1, -.35, .1), 1), hr(K, (-.05, -.35, -1), 1), "pest", (.9, .2, -.7), uchop=False); return K
 @kl("WalkBag", 1.2, True, "chůze s taškou nebo kufříkem s nářadím v pravé ruce")
 def _(c):
-    K = chuze(c); K.trup(uklon=5, hlava=.7); K.rameno("_r", -4); K.ruka("_r", hr(K, c.v(-.285, -.03 + c.s(1, 0, .025), .865)), hr(K, (-.02, -.08, -1), 1), hr(K, (1, 0, 0), 1), "tyc", (-.6, 1, -.2)); return K
+    K = chuze(c); K.trup(uklon=5, hlava=.7); K.rameno("_r", -4); K.nastroj("_r", "kufrik", hr(K, c.v(-.285, -.03 + c.s(1, 0, .025), .865)), c.v(0, c.s(1, 1.5, .06), -1), (1, 0, 0), loket=(-.6, 1, -.2)); return K
 @kl("WalkHappy", 1.2, True, "veselá pružná chůze po splněné misi")
 def _(c):
     K = chuze(c); K.panev(c.v(0, 0, .0 + c.s(2, 0, .008)), drz_nohy=True); K.trup(-4 + c.s(2, 0, 2), otoceni=c.s(1, 0, 6), uklon=c.s(1, 1.5, 4), hlava=.4); K.hlava(-4, uklon=c.s(1, 0, 7)); return K
@@ -279,9 +325,13 @@ def _(c):
 def _(c):
     K = chuze(c); K.trup(14, uklon=c.s(1, 0, 4), hlava=.1); K.hlava(12, uklon=c.s(1, .6, 3)); oba(lambda z, s: K.rameno(s, -7, 9)); return K
 
-POMUCKY = {  # rozměry v cm v souřadnicích UE (postava čelem k +Y, +X je její levá ruka), počátek mezi chodidly
-    "Measure": dict(stena_y=52), "Screw": dict(stena_y=60), "Wire": dict(stena_y=55), "Drill": dict(stena_y=75), "Breaker": dict(jistic=[-8, 55, 144]), "RepairLoop": dict(stena_y=62, vyska=60),
-    **{n: dict(zebrik_y=-ZEBRIK * 100, roztec_pricek=PRICKA * 100, posun_za_smycku=PRICKA * 200 * (1 if n == "LadderUp" else -1 if n == "LadderDown" else 0)) for n in ("LadderUp", "LadderDown", "LadderWork")},
+VEC = {  # co má postava v ruce: jméno: ((pomůcka, ruka), …); tvary dělá pomucky.py
+    "Measure": (("Hrot_R", "r"), ("Hrot_L", "l")), "MeterHold": (("Multimetr", "l"),), "Screw": (("Sroubovak", "r"),), "RepairLoop": (("Sroubovak", "r"),), "LadderWork": (("Sroubovak", "r"),), "Wire": (("Vodic_R", "r"), ("Vodic_L", "l")), "Crimp": (("Kleste", "r"), ("Vodic_L", "l")),
+    "Drill": (("Vrtacka", "r"),), "Tablet": (("Tablet", "l"),), "Flashlight": (("Baterka", "r"),), "Drink": (("Hrnek", "r"),), "SitPhone": (("Mobil", "r"),), "WalkPhone": (("Mobil", "r"),), "Validate": (("Karta", "r"),), "WalkOld": (("Hulka", "r"),), "WalkBag": (("Kufrik", "r"),),
+}
+MISTO = {  # kde v okolí má něco stát; cm v souřadnicích UE (postava čelem k +Y, +X je její levá ruka), počátek mezi chodidly
+    **{n: dict(stena_y=-STENA * 100) for n in ("Measure", "Screw", "Wire")}, "Drill": dict(stena_y=68), "Breaker": dict(jistic=[-8, 55, 144]), "RepairLoop": dict(krabice=[0, 70, 52]),
+    **{n: dict(zebrik_y=-ZEBRIK * 100, prvni_pricka_z=15, roztec_pricek=PRICKA * 100, posun_za_smycku=PRICKA * 200 * (1 if n == "LadderUp" else -1 if n == "LadderDown" else 0)) for n in ("LadderUp", "LadderDown", "LadderWork")},
     "HoldPole": dict(tyc=[TYC[0] * 100, -TYC[1] * 100]), "HoldBrake": dict(tyc=[TYC[0] * 100, -TYC[1] * 100]), "HoldBar": dict(madlo=[-20, 20, 184]), "Validate": dict(oznacovac=[-12, 52, 122]),
     **{n: dict(volant_stred=[V["stred"][0] * 100, -V["stred"][1] * 100, V["stred"][2] * 100], volant_polomer=V["r"] * 100, sklon_od_svisle=V["sklon"]) for n, V in (("DriveLeft", VOLANT), ("DriveRight", VOLANT), ("DriveBus", BUS))}, "DriveTram": dict(paka=[27, 13, 88]),
 }
