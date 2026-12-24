@@ -53,7 +53,7 @@ mise:
   odmena: 3000
   dokonceno: "Igor vrátil do oběhu osm dobrých ledniček a jeden měřák je v důkazech."
 - nazev: Skrytý proud
-  klient: Tiskárna na Hradecké
+  klient: Tiskárna na Voroněžské
   misto: ["tiskárna", "provozovna"]
   problem: "Tiskárna má večer všechno vypnuté, a přesto elektroměr běží."
   temata: ["Přesnost a chyby"]
