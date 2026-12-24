@@ -659,7 +659,7 @@
    "moznosti": [
     "0",
     "1",
-    "2",
+    "Zůstane předchozí stav",
     "Stav se nedá určit"
    ],
    "spravna": 0,
@@ -781,7 +781,7 @@
    "moznosti": [
     "Pamatuje si předchozí stav",
     "Má vždy jen jeden vstup",
-    "Pracuje bez napájecího napětí",
+    "Má vždy víc výstupů než vstupů",
     "Umí pracovat i s desetinnými čísly"
    ],
    "spravna": 0,
@@ -873,7 +873,7 @@
    "moznosti": [
     "Členem RC a Schmittovým obvodem",
     "Zvýšením napájecího napětí čítače",
-    "Delšími vodiči k tlačítku",
+    "Rezistorem pull-down u tlačítka",
     "Přidáním dalšího bitu do čítače"
    ],
    "spravna": 0,

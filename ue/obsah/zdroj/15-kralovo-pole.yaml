@@ -293,9 +293,9 @@ otazky:
     n: ["Zvětší zesílení a obvod rozkmitá", "Obrátí polaritu napájecího napětí", "Zvětší zkreslení, ale ušetří energii"]
     v: "Zesílení pak určují jen rezistory, ne vlastnosti čipu a teplota. Kladná vazba naopak vede ke kmitání nebo překlápění."
     d: 2
-  - o: "Kde se hodí rozdílový zesilovač?"
-    s: "Zesílí malý rozdíl napětí a potlačí společné rušení"
-    n: ["Sečte signály z několika mikrofonů", "Sníží síťové napětí na bezpečnou hodnotu", "Oddělí obvod od sítě kvůli bezpečnosti"]
+  - o: "K čemu se hodí rozdílový zesilovač?"
+    s: "Zesílit malý rozdíl napětí a potlačit rušení"
+    n: ["Sečíst signály z několika mikrofonů", "Snížit síťové napětí na bezpečnou hodnotu", "Oddělit obvod od sítě kvůli bezpečnosti"]
     v: "Rušení se naindukuje do obou vodičů stejně, takže se odečte. Používá se u tenzometrů nebo při snímání EKG."
     d: 3
   - o: "Součtový invertující zesilovač má všechny rezistory stejné. Na vstupech je 1 V a 2,5 V. Co je na výstupu?"

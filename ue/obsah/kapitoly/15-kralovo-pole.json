@@ -918,12 +918,12 @@
   {
    "id": "15-c09",
    "tema": "Operační zesilovače",
-   "text": "Kde se hodí rozdílový zesilovač?",
+   "text": "K čemu se hodí rozdílový zesilovač?",
    "moznosti": [
-    "Zesílí malý rozdíl napětí a potlačí společné rušení",
-    "Sečte signály z několika mikrofonů",
-    "Sníží síťové napětí na bezpečnou hodnotu",
-    "Oddělí obvod od sítě kvůli bezpečnosti"
+    "Zesílit malý rozdíl napětí a potlačit rušení",
+    "Sečíst signály z několika mikrofonů",
+    "Snížit síťové napětí na bezpečnou hodnotu",
+    "Oddělit obvod od sítě kvůli bezpečnosti"
    ],
    "spravna": 0,
    "vysvetleni": "Rušení se naindukuje do obou vodičů stejně, takže se odečte. Používá se u tenzometrů nebo při snímání EKG.",

@@ -593,8 +593,8 @@
    "text": "Proč se motorek nepřipojuje přímo na výstup mikrokontroléru?",
    "moznosti": [
     "Výstup dá jen malý proud a mohl by se zničit",
-    "Motorek potřebuje digitální signál se dvěma bity",
-    "Výstup umí dodávat jen střídavý proud",
+    "Motorek by z výstupu dostal příliš velké napětí",
+    "Výstup dává jen pulzy, motorek chce stálé napětí",
     "Motorek by se točil opačným směrem"
    ],
    "spravna": 0,
@@ -626,7 +626,7 @@
     "Zapojím dělič napětí nebo převodník úrovní",
     "Připojím čidlo přímo, rozdíl je malý",
     "Zvýším napájení čipu na 5 V",
-    "Zapojím do série další čidlo"
+    "Zapojím do série s čidlem kondenzátor"
    ],
    "spravna": 0,
    "vysvetleni": "Vyšší napětí může vstup zničit hned nebo až časem. V dokumentaci čipu je největší dovolené napětí na vstupu.",
@@ -717,7 +717,7 @@
    "moznosti": [
     "Elektrolýza rozpouští jeho kovové hroty",
     "Půda se elektřinou postupně vysuší",
-    "Čidlo se v půdě přehřeje a roztaví",
+    "Hroty se nabijí jako kondenzátor a drží napětí",
     "Napětí vytlačí vodu od hrotů pryč"
    ],
    "spravna": 0,
@@ -746,7 +746,7 @@
    "tema": "Senzory",
    "text": "Teploměr ukazuje 23,47 °C a výrobce udává přesnost ±0,5 °C. Co víš jistě?",
    "moznosti": [
-    "Skutečná teplota je asi mezi 23 a 24 °C",
+    "Skutečná teplota je mezi 22,97 a 23,97 °C",
     "Skutečná teplota je přesně 23,47 °C",
     "Čidlo nepozná změnu menší než 0,5 °C",
     "Skutečná teplota je nejméně 23,47 °C"

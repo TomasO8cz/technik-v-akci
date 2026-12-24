@@ -208,7 +208,7 @@ otazky:
     v: "OR dá jedničku při aspoň jedné jedničce. XOR by při obou stisknutých tlačítkách zhasl."
   - o: "Hradlo XOR má na obou vstupech jedničku. Co je na výstupu?"
     s: "0"
-    n: ["1", "2", "Stav se nedá určit"]
+    n: ["1", "Zůstane předchozí stav", "Stav se nedá určit"]
     v: "XOR dá jedničku jen tehdy, když se vstupy liší. Proto se hodí na porovnávání a kontrolu parity."
     vyp: "1-1"
   - o: "Kdy má hradlo NAND na výstupu nulu?"
@@ -249,7 +249,7 @@ otazky:
   "Klopné obvody a čítače":
   - o: "Čím se liší sekvenční obvod od kombinačního?"
     s: "Pamatuje si předchozí stav"
-    n: ["Má vždy jen jeden vstup", "Pracuje bez napájecího napětí", "Umí pracovat i s desetinnými čísly"]
+    n: ["Má vždy jen jeden vstup", "Má vždy víc výstupů než vstupů", "Umí pracovat i s desetinnými čísly"]
     v: "Výstup kombinačního obvodu závisí jen na současných vstupech. Sekvenční obsahuje paměť, tedy klopné obvody."
   - o: "Co udělá krátký pulz na vstupu S klopného obvodu RS?"
     s: "Nastaví výstup na 1 a ten tam zůstane"
@@ -278,7 +278,7 @@ otazky:
     v: "Zákmity trvají řádově milisekundy. Člověk je nepostřehne, ale rychlý obvod je bere jako samostatné pulzy."
   - o: "Jak odstraníš zákmity kontaktu?"
     s: "Členem RC a Schmittovým obvodem"
-    n: ["Zvýšením napájecího napětí čítače", "Delšími vodiči k tlačítku", "Přidáním dalšího bitu do čítače"]
+    n: ["Zvýšením napájecího napětí čítače", "Rezistorem pull-down u tlačítka", "Přidáním dalšího bitu do čítače"]
     v: "Kondenzátor krátké pulzy vyhladí a Schmittův obvod z pomalého průběhu udělá jednu čistou hranu. V programu poslouží krátká prodleva."
     d: 2
   - o: "Klopný obvod se při každé náběžné hraně hodin překlopí. Hodiny mají 1 kHz. Jaký kmitočet má výstup?"

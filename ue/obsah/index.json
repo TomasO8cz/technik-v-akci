@@ -243,11 +243,11 @@
    "nazev": "Nový rozvaděč v paneláku",
    "tema": "Domovní instalace a jištění",
    "blok": "Instalace a ochrany",
-   "popis": "Vodiče a barvy, jističe, zásuvkové obvody, koupelna a revize.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Dodávka je ještě na parkovišti a jističe v ní mají přelepené štítky. Vodiče a barvy, jističe, zásuvkové obvody, koupelna a revize.",
+   "soubor": "kapitoly/19-novy-liskovec.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "20-oresin",

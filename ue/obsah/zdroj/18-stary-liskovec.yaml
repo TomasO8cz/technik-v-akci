@@ -175,7 +175,7 @@ otazky:
     d: 2
   - o: "Proč nejde chránit proudovým chráničem obvod v síti TN-C?"
     s: "Poruchový proud se vrací vodičem PEN přes chránič"
-    n: ["Hliníkové vodiče mají příliš velký odpor", "V síti TN-C je příliš vysoké napětí", "Chránič potřebuje aspoň tři fáze"]
+    n: ["Chránič potřebuje, aby kryty měly vlastní zemnič", "V síti TN-C je příliš vysoké napětí", "Chránič potřebuje aspoň tři fáze"]
     v: "Chránič pak vidí stejný proud tam i zpátky a rozdíl nevznikne. Nejdřív se musí PEN rozdělit na PE a N."
     d: 3
   - o: "V bytě se sítí TN-C se přeruší vodič PEN. Co hrozí?"
@@ -223,7 +223,7 @@ otazky:
     d: 2
   - o: "Stiskneš TEST na chrániči pod napětím a nic se nestane. Co uděláš?"
     s: "Obvod přestanu používat a zavolám elektrotechnika"
-    n: ["Zkusím to znovu za měsíc", "Chránič přemostím, aby nepřekážel", "Přepnu jistič a chránič nechám být"]
+    n: ["Zkusím TEST znovu za měsíc podle návodu výrobce", "Chránič přemostím, aby nepřekážel", "Přepnu jistič a chránič nechám být"]
     v: "Chránič, který nevypne na TEST, nevypne ani při úrazu. Výměnu dělá elektrotechnik a potom se přeměří."
   - o: "Může proudový chránič bez nadproudové spouště nahradit jistič?"
     s: "Ne, na přetížení ani na zkrat L a N nereaguje"
@@ -242,7 +242,7 @@ otazky:
     d: 3
   - o: "Hlavní chránič má 300 mA se zpožděním (typ S), za ním jsou chrániče 30 mA. K čemu je to dobré?"
     s: "Při poruše vypne jen chránič v postiženém obvodu"
-    n: ["Oba chrániče sečtou svou citlivost", "Hlavní chránič může být levnější", "Při poruše vypnou všechny najednou"]
+    n: ["Oba chrániče společně vypnou už při 15 mA", "Hlavní chránič díky tomu nahradí i jističe", "Při poruše vypnou všechny najednou"]
     v: "Tomu se říká selektivita. Zpožděný hlavní chránič nechá čas tomu menšímu a zbytek domu zůstane pod napětím."
     d: 3
   "Třídy ochrany a krytí":
@@ -260,7 +260,7 @@ otazky:
     v: "Zdroj musí být od sítě bezpečně oddělený, třeba ochranným transformátorem. Obyčejný levný adaptér to zaručit nemusí."
   - o: "Co říkají číslice v označení IP44?"
     s: "Ochrana před tělesy od 1 mm a stříkající vodou"
-    n: ["Ochrana před prachem a ponořením do vody", "Nejvyšší teplota 44 °C a jedna fáze", "Odolnost 44 A při zkratu"]
+    n: ["Ochrana před prachem a ponořením do vody", "Ochrana před dotykem prstem a kapající vodou", "Ochrana před tělesy od 4 mm a ponořením do 4 cm"]
     v: "První číslice platí pro pevná tělesa a prach, druhá pro vodu. Čím vyšší číslo, tím lepší ochrana."
     d: 2
   - o: "Které krytí zvolíš pro svítidlo na venkovní zdi bez stříšky?"
@@ -273,9 +273,9 @@ otazky:
     n: ["Automatické odpojení od zdroje", "Ochranné pospojování", "Uzemnění krytu spotřebiče"]
     v: "Základní ochrana brání dotyku toho, co je pod napětím běžně. Odpojení, pospojování a uzemnění chrání až při poruše."
     d: 2
-  - o: "Ve spotřebiči třídy I je přerušený ochranný vodič. Kdy se to projeví nejhůř?"
+  - o: "Ve spotřebiči třídy I je přerušený ochranný vodič. Kdy je to nejnebezpečnější?"
     s: "Když se prorazí izolace, kryt zůstane pod napětím"
-    n: ["Hned, spotřebič se nezapne", "Hned, vypne se jistič", "Nikdy, ochranný vodič je jen rezerva"]
+    n: ["Při zapnutí, protože se spotřebič nerozběhne", "Při velkém odběru, protože se ohřeje přívod", "Nikdy, ochranný vodič je jen záloha vodiče N"]
     v: "Spotřebič funguje normálně, a proto si toho nikdo nevšimne. Odhalí to jen měření odporu ochranného vodiče."
     d: 2
   - o: "K čemu je ochranné pospojování?"
@@ -285,7 +285,7 @@ otazky:
     d: 2
   - o: "Co musí platit pro zdroj napětí SELV?"
     s: "Je od sítě bezpečně oddělený a jeho obvod není uzemněný"
-    n: ["Je spojený s ochranným vodičem a dává 230 V", "Je oddělený od sítě jen vypínačem", "Dává stejnosměrné napětí, na velikosti nezáleží"]
+    n: ["Je od sítě bezpečně oddělený a obvod je uzemněný", "Je oddělený od sítě jen vypínačem", "Dává stejnosměrné napětí, na velikosti nezáleží"]
     v: "Podobný systém PELV uzemněný být smí. Oba používají malé napětí a stejně kvalitní oddělení od sítě."
     d: 3
   - o: "Spotřebič má proraženou izolaci a dotykové napětí 230 V. Jaký proud poteče tělem s odporem 1 500 Ω?"

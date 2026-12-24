@@ -571,7 +571,7 @@
    "text": "Proč nejde chránit proudovým chráničem obvod v síti TN-C?",
    "moznosti": [
     "Poruchový proud se vrací vodičem PEN přes chránič",
-    "Hliníkové vodiče mají příliš velký odpor",
+    "Chránič potřebuje, aby kryty měly vlastní zemnič",
     "V síti TN-C je příliš vysoké napětí",
     "Chránič potřebuje aspoň tři fáze"
    ],
@@ -709,7 +709,7 @@
    "text": "Stiskneš TEST na chrániči pod napětím a nic se nestane. Co uděláš?",
    "moznosti": [
     "Obvod přestanu používat a zavolám elektrotechnika",
-    "Zkusím to znovu za měsíc",
+    "Zkusím TEST znovu za měsíc podle návodu výrobce",
     "Chránič přemostím, aby nepřekážel",
     "Přepnu jistič a chránič nechám být"
    ],
@@ -769,8 +769,8 @@
    "text": "Hlavní chránič má 300 mA se zpožděním (typ S), za ním jsou chrániče 30 mA. K čemu je to dobré?",
    "moznosti": [
     "Při poruše vypne jen chránič v postiženém obvodu",
-    "Oba chrániče sečtou svou citlivost",
-    "Hlavní chránič může být levnější",
+    "Oba chrániče společně vypnou už při 15 mA",
+    "Hlavní chránič díky tomu nahradí i jističe",
     "Při poruše vypnou všechny najednou"
    ],
    "spravna": 0,
@@ -830,8 +830,8 @@
    "moznosti": [
     "Ochrana před tělesy od 1 mm a stříkající vodou",
     "Ochrana před prachem a ponořením do vody",
-    "Nejvyšší teplota 44 °C a jedna fáze",
-    "Odolnost 44 A při zkratu"
+    "Ochrana před dotykem prstem a kapající vodou",
+    "Ochrana před tělesy od 4 mm a ponořením do 4 cm"
    ],
    "spravna": 0,
    "vysvetleni": "První číslice platí pro pevná tělesa a prach, druhá pro vodu. Čím vyšší číslo, tím lepší ochrana.",
@@ -871,12 +871,12 @@
   {
    "id": "18-c07",
    "tema": "Třídy ochrany a krytí",
-   "text": "Ve spotřebiči třídy I je přerušený ochranný vodič. Kdy se to projeví nejhůř?",
+   "text": "Ve spotřebiči třídy I je přerušený ochranný vodič. Kdy je to nejnebezpečnější?",
    "moznosti": [
     "Když se prorazí izolace, kryt zůstane pod napětím",
-    "Hned, spotřebič se nezapne",
-    "Hned, vypne se jistič",
-    "Nikdy, ochranný vodič je jen rezerva"
+    "Při zapnutí, protože se spotřebič nerozběhne",
+    "Při velkém odběru, protože se ohřeje přívod",
+    "Nikdy, ochranný vodič je jen záloha vodiče N"
    ],
    "spravna": 0,
    "vysvetleni": "Spotřebič funguje normálně, a proto si toho nikdo nevšimne. Odhalí to jen měření odporu ochranného vodiče.",
@@ -904,7 +904,7 @@
    "text": "Co musí platit pro zdroj napětí SELV?",
    "moznosti": [
     "Je od sítě bezpečně oddělený a jeho obvod není uzemněný",
-    "Je spojený s ochranným vodičem a dává 230 V",
+    "Je od sítě bezpečně oddělený a obvod je uzemněný",
     "Je oddělený od sítě jen vypínačem",
     "Dává stejnosměrné napětí, na velikosti nezáleží"
    ],

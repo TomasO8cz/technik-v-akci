@@ -185,7 +185,7 @@ otazky:
     vyp: "0.25*12"
   - o: "Proč se motorek nepřipojuje přímo na výstup mikrokontroléru?"
     s: "Výstup dá jen malý proud a mohl by se zničit"
-    n: ["Motorek potřebuje digitální signál se dvěma bity", "Výstup umí dodávat jen střídavý proud", "Motorek by se točil opačným směrem"]
+    n: ["Motorek by z výstupu dostal příliš velké napětí", "Výstup dává jen pulzy, motorek chce stálé napětí", "Motorek by se točil opačným směrem"]
     v: "Výstup zvládne jen několik miliampérů až desítky miliampérů. Motor potřebuje tranzistor nebo budič a ochrannou diodu."
   - o: "Signál obsahuje kmitočty do 100 Hz. Jak rychle ho musíš nejméně vzorkovat?"
     s: "Víc než 200krát za sekundu"
@@ -195,7 +195,7 @@ otazky:
     d: 3
   - o: "Čidlo dává signál 5 V, ale vstup čipu snese jen 3,3 V. Co uděláš?"
     s: "Zapojím dělič napětí nebo převodník úrovní"
-    n: ["Připojím čidlo přímo, rozdíl je malý", "Zvýším napájení čipu na 5 V", "Zapojím do série další čidlo"]
+    n: ["Připojím čidlo přímo, rozdíl je malý", "Zvýším napájení čipu na 5 V", "Zapojím do série s čidlem kondenzátor"]
     v: "Vyšší napětí může vstup zničit hned nebo až časem. V dokumentaci čipu je největší dovolené napětí na vstupu."
     d: 2
   "Senzory":
@@ -228,7 +228,7 @@ otazky:
     d: 2
   - o: "Proč odporové čidlo vlhkosti půdy trvale pod stejnosměrným napětím brzy měří špatně?"
     s: "Elektrolýza rozpouští jeho kovové hroty"
-    n: ["Půda se elektřinou postupně vysuší", "Čidlo se v půdě přehřeje a roztaví", "Napětí vytlačí vodu od hrotů pryč"]
+    n: ["Půda se elektřinou postupně vysuší", "Hroty se nabijí jako kondenzátor a drží napětí", "Napětí vytlačí vodu od hrotů pryč"]
     v: "Pomůže napájet ho jen krátce při měření, nebo zvolit kapacitní čidlo, které má kov pod ochrannou vrstvou."
     d: 2
   - o: "Čidlo vlhkosti dává v suché půdě 2,8 V (0 %) a v mokré 1,2 V (100 %). Kolik procent je 1,6 V?"
@@ -239,7 +239,7 @@ otazky:
     d: 3
     cas: 120
   - o: "Teploměr ukazuje 23,47 °C a výrobce udává přesnost ±0,5 °C. Co víš jistě?"
-    s: "Skutečná teplota je asi mezi 23 a 24 °C"
+    s: "Skutečná teplota je mezi 22,97 a 23,97 °C"
     n: ["Skutečná teplota je přesně 23,47 °C", "Čidlo nepozná změnu menší než 0,5 °C", "Skutečná teplota je nejméně 23,47 °C"]
     v: "Počet desetinných míst je rozlišení, ne přesnost. Malou změnu čidlo ukáže, ale absolutní hodnota může být o půl stupně vedle."
     d: 2
