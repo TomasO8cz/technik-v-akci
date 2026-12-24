@@ -19,6 +19,7 @@ import { Navigace } from './game/navigace.js';
 import { Hud, $ } from './ui/hud.js';
 import { Menu } from './ui/menu.js';
 import { Mise } from './game/mise.js';
+import { Lide } from './entities/lide.js';
 
 const G = {
   save, input,
@@ -89,17 +90,29 @@ G.venku = (m) => {
   return { ...m, x: u.x + nej.nx * nej.d, z: u.z + nej.nz * nej.d, yaw: Math.atan2(-nej.nz, -nej.nx), ulice: { ...u, strana: nej.s } };
 };
 
-G.presun = (x, z, nazev) => {
-  const m = G.naChodniku(x, z);
+// postaví hráče pár kroků před daný bod (klienta), čelem k němu; bod sám se neposouvá
+G.postavPred = (x, z) => {
+  const y = (G.world.teren(x, z) ?? 250) + 1.1;
+  const n = G.mesto.nejblizsi(x, z, () => true, 300);
+  const zakl = n && n.d > 0.3 ? Math.atan2(n.z - z, n.x - x) : 0;
+  for (const d of [5, 3]) for (const o of [0, 0.8, -0.8, 1.6, -1.6, 2.4, -2.4, Math.PI]) {
+    const a = zakl + o, sx = x + Math.cos(a) * d, sz = z + Math.sin(a) * d;
+    if (G.world.paprsek(x, z, y, sx, sz, y) >= 1) { G.hrac.postav(sx, sz, a + Math.PI); return; }
+  }
+  G.hrac.postav(x, z, zakl);
+};
+
+G.presun = (x, z, nazev, presne = false) => {
+  const m = presne ? { x, z, yaw: 0 } : G.naChodniku(x, z);
   if (G.hrac.rezim !== 'pesky') {
     if (G.hrac.rezim === 'auto') { G.hrac.vozidlo.fyz.v = 0; G.hrac.vystupAuto(); }
     else G.mhd?.opustit();
   }
   G.nav.zrus();
   G.cekejNaSvet(m.x, m.z, () => {
-    const b = G.venku(m);
-    G.hrac.postav(b.x, b.z, b.yaw);
-    G.dodavkaK(b.x, b.z);
+    if (presne) G.postavPred(x, z);
+    else { const b = G.venku(m); G.hrac.postav(b.x, b.z, b.yaw); }
+    G.dodavkaK(G.hrac.x, G.hrac.z);
     if (nazev) G.hud.zprava(nazev, 3);
   });
 };
@@ -186,6 +199,7 @@ async function start() {
 
   G.menu = new Menu(G);
   G.mise = new Mise(G);
+  G.lide = new Lide(G);
   initInput(platno, document.body);
   G.hud.akce.addEventListener('pointerdown', (e) => e.stopPropagation());
 
@@ -196,19 +210,10 @@ async function start() {
   G.spustHru = (nova) => {
     const m = G.data.obsah.kapitoly[0].mise[0].misto;
     const [x, z, yaw] = !nova && save.poloha ? save.poloha : [m.x, m.z, 0];
-    const c = G.naChodniku(x, z);
-    G.cekejNaSvet(c.x, c.z, () => {
-      if (!nova && save.poloha) G.hrac.postav(x, z, yaw);
-      else {
-        // kousek od klienta první mise, čelem k němu
-        const q = G.venku(c), u = q.ulice;
-        let sx = q.x, sz = q.z;
-        if (u) for (const k of [-7, 7, -4, 4]) {
-          const yy = G.world.povrch(q.x, q.z) + 1;
-          if (G.world.paprsek(q.x, q.z, yy, q.x + u.dx * k, q.z + u.dz * k, yy) >= 1) { sx = q.x + u.dx * k; sz = q.z + u.dz * k; break; }
-        }
-        G.hrac.postav(sx, sz, sx === q.x && sz === q.z ? q.yaw : Math.atan2(q.z - sz, q.x - sx));
-      }
+    const ulozena = !nova && save.poloha;
+    G.cekejNaSvet(x, z, () => {
+      if (ulozena) G.hrac.postav(x, z, yaw);
+      else G.postavPred(x, z);
       G.dodavkaK(G.hrac.x, G.hrac.z);
       G.hud.zprava(input.dotyk ? 'Joystickem chodíš, tažením se rozhlížíš.' : 'WASD chodíš, myší táhni pro rozhlížení, M mapa, Esc nabídka.', 7);
       G.mise?.zacni(nova);
@@ -216,8 +221,8 @@ async function start() {
   };
   // kamera na pozadí úvodní obrazovky
   const m0 = G.data.obsah.kapitoly[0].mise[0].misto;
-  const c0 = G.naChodniku(...(save.poloha ? save.poloha.slice(0, 2) : [m0.x, m0.z]));
-  G.hrac.x = c0.x; G.hrac.z = c0.z; G.hrac.yaw = c0.yaw; G.kamera.yaw = c0.yaw;
+  const c0 = save.poloha ? { x: save.poloha[0], z: save.poloha[1] } : m0;
+  G.hrac.x = c0.x; G.hrac.z = c0.z;
   G.world.update(c0.x, c0.z);
 
   $('nacitani').hidden = true;
@@ -310,6 +315,9 @@ function krok(dt) {
     h.update(dt);
     interakce();
     for (const s of G.systemy) s.update(dt);
+    G.lide.update(dt);
+    G.mhd?.update(dt);
+    G.lide.hotovo();
     G.nav.update(dt);
   }
   const oci = h.oci();
@@ -342,7 +350,7 @@ function krok(dt) {
   if (soucet > 4) {
     const fps = snimky / soucet;
     G.fps = fps;
-    if (fps < 24 && !pomalu && !G.bezSnizovani) { pomalu = 1; velikost(); }
+    if (fps < 24 && !pomalu && !G.bezSnizovani) { pomalu = 1; G.pomalu = true; velikost(); }
     snimky = 0; soucet = 0;
   }
 }

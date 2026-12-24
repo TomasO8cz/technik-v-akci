@@ -42,7 +42,7 @@ async function zmensi(data, cil, textura) {
 const katalog = JSON.parse(git('katalog.json'));
 const animace = JSON.parse(git('animace/animace.json'));
 const postavy = [];
-const dav = ['technik', 'technicka', 'ucitel', 'makerka', 'sitar', 'vanocni'];
+const dav = ['technik', 'technicka', 'ucitel', 'makerka', 'sitar', 'vanocni', 'elektrikar', 'revizni', 'solar', 'ridicka', 'energetik', 'volt', 'budoucnost', 'robot'];
 for (const s of katalog) {
   const jm = 'SK_' + path.basename(s.mesh, '.fbx').replace(/^SK_/, '');
   const glb = await zmensi(git(`gltf/${jm}.glb`), 14000, 512);

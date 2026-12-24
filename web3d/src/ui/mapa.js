@@ -254,7 +254,7 @@ export class Mapa {
     const tl = (t, f) => { const bt = document.createElement('button'); bt.textContent = t; bt.onclick = f; r.append(bt); };
     tl('Nastavit cíl', () => { this.G.nav.nastav({ x, z, nazev }); this.info.hidden = true; this.kresli(); });
     if (nej?.kapitola) tl('Vybrat kapitolu', () => { this.G.save.kapitola = nej.kapitola.id; this.G.mise.ukol(); this.info.hidden = true; this.kresli(); });
-    tl('Přesunout se tam', () => { this.zavri(); this.G.presun(x, z, nazev); });
+    tl('Přesunout se tam', () => { this.G.zavriMapu(); this.G.presun(x, z, nazev, !!nej?.mise); });
     if (this.G.nav?.cil) tl('Zrušit cíl', () => { this.G.nav.zrus(); this.info.hidden = true; this.kresli(); });
     tl('Zavřít', () => { this.info.hidden = true; });
     this.info.append(h, p, r);

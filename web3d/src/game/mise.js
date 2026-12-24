@@ -46,9 +46,13 @@ export class Mise {
   }
   dalsiMise(k = this.aktualni()) { return k.mise.find((m) => !save.hotovo[m.id]); }
 
-  // bod mise na chodníku (spočítá se jednou)
+  // bod mise: vlákno učiva ho dává přímo na chodník, neposouvá se; klient kouká k ulici
   misto(m) {
-    if (!m._m) m._m = this.G.naChodniku(m.misto.x, m.misto.z);
+    if (!m._m) {
+      const { x, z } = m.misto;
+      const n = this.G.mesto.nejblizsi(x, z, () => true, 200);
+      m._m = { x, z, yaw: n && n.d > 0.3 ? Math.atan2(n.z - z, n.x - x) : 0 };
+    }
     return m._m;
   }
 
@@ -234,7 +238,7 @@ export class Mise {
           html('p', k.popis || k.tema),
           el('div', { class: 'tlacitka vlevo' },
             el('button', { class: 'hlavni', onclick: () => { save.kapitola = k.id; uloz(); o.zavri(); const m = this.dalsiMise(k) || k.mise[0]; this.naviguj(m); this.ukol(); if (!this.stav(k).uvod) this.zacni(); } }, 'Vybrat a navigovat'),
-            el('button', { onclick: () => { o.zavri(); const m = this.dalsiMise(k) || k.mise[0], p = this.misto(m); save.kapitola = k.id; G.presun(p.x, p.z, m.nazev); this.ukol(); } }, 'Přesunout se tam'),
+            el('button', { onclick: () => { o.zavri(); const m = this.dalsiMise(k) || k.mise[0], p = this.misto(m); save.kapitola = k.id; G.presun(p.x, p.z, m.nazev, true); this.ukol(); } }, 'Přesunout se tam'),
             el('button', { onclick: () => { o.zavri(); zkouska(G, k, { nazev: `Procvičování: ${k.nazev}`, rezim: 'procvičování' }).then(() => uloz(true)); } }, 'Procvičit otázky'),
             el('button', { onclick: () => { o.zavri(); this.zkousej(k); } }, 'Zkouška')),
           el('b', {}, 'Cíle'), el('ul', {}, (k.cile || []).map((c) => html('li', c))),
@@ -271,10 +275,11 @@ export class Mise {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.vykricnik, depthTest: true }));
     s.scale.set(0.38, 0.38, 1);
     zaznam.postava = p; zaznam.sprite = s;
-    const q = m._m = this.G.venku(this.misto(m));
-    zaznam.x = q.x; zaznam.z = q.z;
-    p.root.position.set(q.x, this.G.world.povrch(q.x, q.z), q.z);
-    p.yaw = q.yaw + Math.PI;
+    const q = this.misto(m);
+    zaznam.x = q.x; zaznam.z = q.z; zaznam.yaw = q.yaw;
+    const W = this.G.world;
+    p.root.position.set(q.x, W.povrch(q.x, q.z, (W.teren(q.x, q.z) ?? 250) + 2.5), q.z);
+    p.yaw = q.yaw;
     s.position.set(0, 2.25, 0);
     p.root.add(s);
     this.G.scene.add(p.root);
@@ -309,7 +314,7 @@ export class Mise {
       if (!this.probiha) {
         if (d < 12 && d > 4) p.hraj('Wave');
         else if (d <= 4) { p.hraj('Idle'); p.yaw = Math.atan2(h.z - z.z, h.x - z.x); }
-        else p.hraj('Idle');
+        else { p.hraj('Idle'); p.yaw = z.yaw; }
       }
       if (h.rezim === 'pesky' && d < 3.5 && !this.probiha) {
         const [q, m] = this.najdi(id);
