@@ -91,7 +91,7 @@
    "rozhovor": [
     {
      "kdo": "ruza",
-     "text": "V tomhle voze je původní osvětlení. Včera svítil, dneska je v něm tma jako v pytli."
+     "text": "V tomhle voze je původní osvětlení. Včera svítilo, dneska je ve voze tma jako v pytli."
     },
     {
      "kdo": "bohous",
@@ -159,7 +159,7 @@
     },
     {
      "nazev": "Změřit napětí na žárovkách",
-     "hlaska": "Stodvacet na každé?",
+     "hlaska": "Sto dvacet na každé? Proti zemi až šest set, měří jen osoba znalá.",
      "tema": "Sériové řazení"
     }
    ],
@@ -298,7 +298,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Na takový proud ano. Je to dlouhý přívod a stará spojka. Vyčistíme kontakty a dáme silnější kabel."
+     "text": "Na takový proud ano. Přičítá se k němu dlouhý přívod a stará spojka. Vyčistíme kontakty a dáme silnější kabel."
     },
     {
      "kdo": "viktor",
@@ -306,7 +306,7 @@
     },
     {
      "kdo": "ty",
-     "text": "<b>Dělič napětí</b>. Voltmetr měří jen do 30 V a trolej má stovky. Dva rezistory v sérii napětí rozdělí v poměru svých odporů."
+     "text": "<b>Dělič napětí</b>. Voltmetr měří jen do 100 V a trolej má stovky. Dva rezistory v sérii napětí rozdělí v poměru svých odporů."
     },
     {
      "kdo": "viktor",
@@ -373,11 +373,11 @@
     },
     {
      "kdo": "ty",
-     "text": "Původní žárovky necháme v sérii, jsou historické. Reproduktory a LED osvětlení dáme <b>paralelně</b> na 24 V."
+     "text": "Původní žárovky necháme v sérii, jsou historické. Zesilovač s reproduktory a LED osvětlení dáme <b>paralelně</b> na 24 V."
     },
     {
      "kdo": "viktor",
-     "text": "Tohle je lepší než můj první návrh. Já chtěl dát reproduktory do série s žárovkami."
+     "text": "Tohle je lepší než můj první návrh. Já chtěl dát zesilovač do série se žárovkami."
     },
     {
      "kdo": "ty",
@@ -417,7 +417,7 @@
     },
     {
      "nazev": "Zapojit ozvučení paralelně",
-     "hlaska": "Každý reproduktor má své volty.",
+     "hlaska": "Zesilovač i světla mají plných 24 voltů.",
      "tema": "Paralelní řazení"
     },
     {
@@ -517,7 +517,7 @@
    "tema": "Sériové řazení",
    "text": "Proč zhasnou všechny žárovky v sérii, když jedna praskne?",
    "moznosti": [
-    "Přerušený obvod nemá kudy vést proud",
+    "V přerušeném obvodu nemá proud kudy téct",
     "Ostatní žárovky se zahřejí a prasknou",
     "Napětí zdroje klesne na nulu",
     "Praskla i pojistka"
@@ -733,7 +733,7 @@
   {
    "id": "07-b08",
    "tema": "Paralelní řazení",
-   "text": "Na jeden bod v plošném spoji přitéká 4 A a odtéká 1 A a 2,5 A. Kolik teče posledním vodičem?",
+   "text": "Do jednoho uzlu v plošném spoji přitéká 4 A a odtéká z něj 1 A a 2,5 A. Kolik teče posledním vodičem?",
    "moznosti": [
     "Odtéká 0,5 A",
     "Přitéká 0,5 A",
@@ -860,22 +860,22 @@
   {
    "id": "07-c06",
    "tema": "Zdroje a děliče",
-   "text": "Co se stane při zkratu svorek zdroje?",
+   "text": "Co se stane při zkratu svorek olověného akumulátoru?",
    "moznosti": [
     "Teče obrovský proud omezený jen vnitřním odporem",
     "Napětí na svorkách se zdvojnásobí",
-    "Zdroj se okamžitě vypne sám",
+    "Akumulátor se okamžitě vypne sám",
     "Proud klesne na nulu"
    ],
    "spravna": 0,
-   "vysvetleni": "Při zkratu je vnější odpor skoro nulový, svorkové napětí klesne k nule a proud může mít tisíce ampér. Následuje teplo, oblouk a výbuch.",
+   "vysvetleni": "Při zkratu je vnější odpor skoro nulový, svorkové napětí klesne k nule a proud může mít tisíce ampér. Hrozí popálení, oblouk i výbuch.",
    "obtiznost": 1,
    "cas": 60
   },
   {
    "id": "07-c07",
    "tema": "Zdroje a děliče",
-   "text": "Voltmetr připojíš do obvodu jak?",
+   "text": "Jak připojíš voltmetr do obvodu?",
    "moznosti": [
     "Paralelně k místu, kde měříš napětí",
     "Do série s měřeným místem",

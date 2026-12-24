@@ -1,8 +1,8 @@
 poradi: 6
 mestska_cast: Brno-Židenice
-nazev: Topidlo, které vybíjí
+nazev: Topidlo, které vyhazuje jističe
 tema: Ohmův zákon, odpor a výkon
-popis: "Klubovna topí tak, že padají jističe, a prodlužka se pálí. Spočítej proud, odpor vedení, výkon i cenu za elektřinu."
+popis: "Klubovna topí tak, že padají jističe, a prodlužka pálí do ruky. Spočítej proud, odpor vedení, výkon i cenu za elektřinu."
 obtiznost: 1
 rvp:
 - "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Základní pojmy, Stejnosměrný proud"
@@ -26,25 +26,25 @@ mise:
 - nazev: Klubovna v zimě
   klient: Turistický oddíl Rysi
   misto: ["klubovna v přízemí", "klubovna", "Táborská", 49.19375, 16.63982]
-  problem: "Když se k topidlu zapne varná konvice, vypadne jistič 16 A."
+  problem: "Když se k topidlu a vařiči zapne i varná konvice, vypadne jistič 16 A."
   temata: ["Ohmův zákon"]
   rozhovor:
-  - vedouci: "Topidlo jede, my chceme čaj, zapneme konvici a je tma. Pokaždé."
-  - ty: "Topidlo má 2 300 W a konvice 2 000 W. Zásuvky visí na <b>jednom jističi 16 A</b>."
+  - vedouci: "Topidlo jede, na vařiči je guláš, zapneme konvici na čaj a za chvíli je tma. Pokaždé."
+  - ty: "Topidlo má 2 300 W, konvice i vařič po 2 000 W. Zásuvky visí na <b>jednom jističi 16 A</b>."
   - viktor: "Proud spočítám. <b>I = P / U</b>: topidlo bere 2 300 W / 230 V = 10 A."
-  - ty: "A konvice 2 000 W / 230 V = 8,7 A. Dohromady 18,7 A. Jistič dělá přesně to, co má."
+  - ty: "Konvice 2 000 W / 230 V = 8,7 A a vařič taky. Dohromady 27,4 A. Jistič dělá přesně to, co má."
   - vedouci: "A co je v tom topidle, že tolik bere?"
   - ty: "Odporový drát. Proud určuje napětí a odpor: <b>I = U / R</b>. Topidlo má odpor 230 V / 10 A = 23 Ω."
   - viktor: "Takže <b>menší odpor znamená větší proud</b>. A já si myslel, že topidlo má odpor obrovský."
   - ty: "Častý omyl. Čím menší odpor při stejném napětí, tím větší proud i výkon."
   - vedouci: "A pomůže silnější jistič?"
   - ty: "Ne. Vodiče ve zdi mají průřez na 16 A. Se silnějším jističem by se přehřály a mohly způsobit požár."
-  - ty: "Řešení je <b>vlastní obvod</b> pro topidlo. A do té doby nejdřív čaj, potom topení."
+  - ty: "Řešení je <b>vlastní obvod</b> pro topidlo. A do té doby zapínejte vždycky jen jeden velký spotřebič."
   poznamky:
   - "<b>Ohmův zákon</b>: I = U / R, U = R · I, R = U / I."
   - "Menší odpor při stejném napětí znamená <b>větší</b> proud."
   - "Proud spotřebiče: <b>I = P / U</b>. Pro 2 300 W na 230 V je to 10 A."
-  - "Jistič chrání <b>vedení</b>. Nikdy ho nenahrazuj silnějším bez výpočtu."
+  - "Jistič chrání <b>vedení</b>. Za silnější ho smí vyměnit jen elektrotechnik, a jen když to dovolí průřez vodičů."
   - "Proud se měří v <b>ampérech</b>, napětí ve <b>voltech</b>, odpor v <b>ohmech</b>."
   kroky:
   - ["Přečíst výkony ze štítků", "Štítek prozradí všechno."]
@@ -52,7 +52,7 @@ mise:
   - ["Změřit odpor topidla bez napětí", "Vytažené ze zásuvky, jasné?"]
   - ["Navrhnout vlastní obvod", "Topidlo si zaslouží svůj jistič."]
   odmena: 2500
-  dokonceno: "Čaj i teplo zároveň. Rysi nám za to zazpívali."
+  dokonceno: "Čaj i teplo, zatím hezky po sobě. Rysi nám za to zazpívali."
 - nazev: Horká prodlužka
   klient: Truhlářství Benda
   misto: ["truhlářská dílna", "dílna", "Zábrdovická", 49.20246, 16.62934]
@@ -99,9 +99,9 @@ mise:
   - ty: "Kdyby jedna kilowatthodina stála 6 korun, vyjde topení na 20 kWh · 6 Kč/kWh = 120 Kč denně. Televize jen na 3,60 Kč."
   - viktor: "Takže <b>velký výkon a dlouhá doba</b>. Žárovka v předsíni je proti tomu nic."
   - babicka: "A co když topidlo přepnu na polovinu?"
-  - ty: "Poloviční výkon, poloviční spotřeba za stejnou dobu. Kdybys ho ale pustila na poloviční <b>napětí</b>, klesl by výkon na <b>čtvrtinu</b>."
+  - ty: "Poloviční výkon, poloviční spotřeba za stejnou dobu. Kdybyste ho ale pustila na poloviční <b>napětí</b>, klesl by výkon na <b>čtvrtinu</b>."
   - viktor: "Protože P = U² / R. Napětí je tam na druhou."
-  - ty: "Nejlepší bude utěsnit dveře. Nejlevnější kilowatthodina je ta, kterou nespotřebuješ."
+  - ty: "Nejlepší bude utěsnit dveře. Nejlevnější kilowatthodina je ta, kterou nespotřebujete."
   poznamky:
   - "Výkon: <b>P = U · I</b> = R · I² = U² / R, jednotka watt."
   - "Práce: <b>W = P · t</b>. Elektroměr ji počítá v <b>kWh</b>."
@@ -123,11 +123,11 @@ mise:
   rozhovor:
   - vedouci: "Máme peníze na nové rozvody. Topení, sporák, konvice, pár strojků. Kolik obvodů?"
   - ty: "Nejdřív tabulka: spotřebič, výkon, proud. Pak obvody podle proudu a délky trasy."
-  - viktor: "Topidlo 10 A dostane vlastní. Konvice a mikrovlnka se rozdělí na dva zásuvkové okruhy."
+  - viktor: "Topidlo i sporák dostanou každý vlastní obvod. Konvice a mikrovlnka se rozdělí na dva zásuvkové okruhy."
   - ty: "A do dílny je to 40 metrů. Spočítáme odpor vedení, aby strojkům zůstalo dost napětí."
   - vedouci: "Kolik nás ta zima bude stát?"
   - viktor: "Topidlo 2,3 kW, tři hodiny třikrát týdně. To je 2,3 kW · 9 h = 20,7 kWh týdně."
-  - ty: "Rozvody navrhne a zapojí elektrotechnik, zásahy do instalace nejsou pro oddíl. My máme podklady."
+  - ty: "Rozvody navrhne vedoucí elektrotechnik, zapojí je elektrotechnik a před spuštěním je prověří revizní technik. My máme podklady."
   - vedouci: "Heslo klubovny bude I rovná se U lomeno R."
   - viktor: "A já ho budu zkoušet u vchodu."
   poznamky:
@@ -178,7 +178,7 @@ otazky:
     n: ["0,1 A", "16 A", "23 A"]
     v: "I = P / U = 2 300 W / 230 V = 10 A."
     vyp: "2300/230"
-  - o: "Proč nestačí vyměnit padající jistič 16 A za 25 A?"
+  - o: "Proč se nesmí vyměnit vypadávající jistič 16 A za 25 A?"
     s: "Vodiče by se proudem přehřály dřív, než vypne"
     n: ["Jistič 25 A se do rozvaděče nevejde", "Topidlo by pak hřálo dvakrát tolik", "Jistič 25 A vypíná až po hodině provozu"]
     v: "Jistič musí odpovídat průřezu a uložení vodičů. Jeho výměna za silnější znamená riziko požáru."
@@ -238,7 +238,7 @@ otazky:
     cas: 120
   - o: "Měříš odpor kabelu ohmmetrem. Co musí platit?"
     s: "Kabel je odpojený od napětí i od spotřebiče"
-    n: ["Kabel je pod napětím 230 V", "Kabel je připojený k zapnutému motoru", "Kabel je ponořený ve vodě"]
+    n: ["Kabel je pod napětím 230 V", "Kabel je v zásuvce, ale jistič je vypnutý", "Kabel je odpojený ze zásuvky, ale pila v něm zůstává"]
     v: "Ohmmetr si vyrábí vlastní malé napětí. Připojení k síti by ho zničilo a výsledek by byl nesmysl."
   - o: "Kabel s nápisem 1,5 mm² má dvojnásobný odpor, než vychází z výpočtu. Co je nejpravděpodobnější?"
     s: "Skutečný průřez je jen poloviční"

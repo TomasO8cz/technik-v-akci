@@ -97,7 +97,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Analyzátor ukazuje dvacet sítí v pásmu <b>2,4 GHz</b> a polovina vysílá na <b>stejném kanálu</b>. Všichni se střídají o jeden vzduch."
+     "text": "Analyzátor ukazuje dvacet sítí v pásmu <b>2,4 GHz</b> a polovina vysílá na <b>stejném kanálu</b>. Všechny se dělí o jeden vzduch."
     },
     {
      "kdo": "viktor",
@@ -479,7 +479,7 @@
     "1, 4 a 8"
    ],
    "spravna": 0,
-   "vysvetleni": "Kanál je široký asi 20 MHz, ale jejich středy jsou od sebe jen 5 MHz. Proto se bez překryvu vejdou jen tři, nejčastěji 1, 6 a 11.",
+   "vysvetleni": "Kanál je široký asi 20 MHz, ale středy sousedních kanálů jsou od sebe jen 5 MHz. Proto se bez překryvu vejdou jen tři, nejčastěji 1, 6 a 11.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -580,9 +580,9 @@
    "text": "Proč při velkém počtu sítí nepomůže přidat routeru výkon?",
    "moznosti": [
     "Víc by rušil sousedy a kanál by zůstal obsazený",
-    "Router by vysílal jinou barvou",
-    "Zkrátil by se kabel k modemu",
-    "Zvýšilo by se napětí v zásuvce"
+    "Router by se sám přepnul na jiný kanál",
+    "Vyšší výkon zkracuje dosah sítě",
+    "Telefony silný signál neumějí přijmout"
    ],
    "spravna": 0,
    "vysvetleni": "Problém není ve slabém signálu, ale v obsazeném kanálu. Pomůže jiný kanál nebo pásmo. Výkon navíc omezují předpisy.",
@@ -639,7 +639,7 @@
    "tema": "Šifrování a hesla",
    "text": "Které heslo je pro útočníka nejtěžší?",
    "moznosti": [
-    "modry-tramvaj-kouzli-42-okurka",
+    "modra-tramvaj-kouzli-42-okurka",
     "Heslo123",
     "12345678",
     "Brno!"
@@ -718,7 +718,7 @@
     "Host má internet, ale nevidí domácí zařízení",
     "Host získá rychlejší internet než domácí",
     "Host může měnit nastavení routeru",
-    "Host se připojí bez elektřiny"
+    "Host se dostane i k domácí tiskárně"
    ],
    "spravna": 0,
    "vysvetleni": "Cizí nebo zavirovaný telefon zůstane oddělený od tvých počítačů, tiskárny a úložiště.",
@@ -781,7 +781,7 @@
     "Způsob zálohování dat"
    ],
    "spravna": 0,
-   "vysvetleni": "Útočník se vydává za banku, školu nebo kavárnu a čeká, že údaje zadáš sám. Vždy ověř adresu stránky a odesílatele.",
+   "vysvetleni": "Útočník se vydává za banku, školu nebo kavárnu a čeká, že údaje zadáš dobrovolně. Vždy ověř adresu stránky a odesílatele.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -850,7 +850,7 @@
    "tema": "Útoky a obrana",
    "text": "Právě teď odešlo tvoje heslo na podvodnou stránku. Co uděláš jako první?",
    "moznosti": [
-    "Změním heslo tam i všude, kde bylo stejné",
+    "Změním heslo na pravé stránce služby i všude, kde bylo stejné",
     "Počkám, jestli si toho někdo všimne",
     "Vypnu na hodinu telefon",
     "Smažu ikonu prohlížeče"

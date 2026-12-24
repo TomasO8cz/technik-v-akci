@@ -119,7 +119,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Přesně tak. Proto <b>náramek</b>, podložka a obuv spojené se zemí. V náramku je odpor asi 1 MΩ, aby tě neohrozil, kdybys sáhl na živou část."
+     "text": "Přesně tak. Proto <b>náramek</b>, podložka a obuv spojené se zemí. V náramku je odpor asi 1 MΩ, aby tě chránil při dotyku živé části."
     },
     {
      "kdo": "viktor",
@@ -209,7 +209,7 @@
     },
     {
      "kdo": "ty",
-     "text": "<b>Vybíjecím rezistorem</b>, nikdy šroubovákem. A pak <b>změřit</b>, že je napětí nulové. Zkrat vybije i oblouk, ale spálí kontakty."
+     "text": "<b>Vybíjecím rezistorem</b>, nikdy šroubovákem. A pak <b>změřit</b>, že je napětí nulové. Zkrat šroubovákem ho vybije taky, ale obloukem: spálí vývody a může popálit i tebe."
     },
     {
      "kdo": "viktor",
@@ -283,7 +283,7 @@
    "rozhovor": [
     {
      "kdo": "dedek",
-     "text": "Chci maják do modelu. Má blikat pomalu, a já mám jen rezistory, kondenzátory a tranzistor."
+     "text": "Chci maják do modelu. Má blikat pomalu, a já mám jen rezistory, kondenzátory a dva tranzistory."
     },
     {
      "kdo": "ty",
@@ -291,7 +291,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Zkusíme 100 kΩ a 10 µF. To je 100 000 Ω · 0,00001 F = 1 s."
+     "text": "Zkusíme 100 kΩ a 22 µF. To je 100 000 Ω · 0,000022 F = 2,2 s."
     },
     {
      "kdo": "ty",
@@ -299,11 +299,11 @@
     },
     {
      "kdo": "dedek",
-     "text": "Takže za pět sekund?"
+     "text": "Takže za jedenáct sekund?"
     },
     {
      "kdo": "ty",
-     "text": "Přesně. Při vybíjení je to obdobné: za τ zbude asi 37 procent."
+     "text": "Přesně. Blikač se dvěma tranzistory se ale překlopí dřív, celá perioda je asi 1,4 · τ, tedy zhruba 3 s. A při vybíjení za τ zbude asi 37 procent."
     },
     {
      "kdo": "viktor",
@@ -351,13 +351,13 @@
      "tema": "Nabíjení a vybíjení"
     },
     {
-     "nazev": "Změřit délku bliknutí",
+     "nazev": "Změřit dobu mezi bliknutími",
      "hlaska": "Tři sekundy? Tři sekundy.",
      "tema": "Nabíjení a vybíjení"
     }
    ],
    "odmena": 2500,
-   "dokonceno": "Maják bliká a pan Vávra má kolem krku náramek proti statice."
+   "dokonceno": "Maják bliká a pan Vávra má na zápěstí náramek proti statice."
   },
   {
    "id": "08-m4",
@@ -395,7 +395,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Vzduch vydrží asi <b>3 kV na milimetr</b>, takže na 30 kV potřebujeme aspoň centimetr vzduchu, prakticky mnohem víc. Vysoké napětí smí jen lidé s odbornou způsobilostí."
+     "text": "Vzduch vydrží asi <b>3 kV na milimetr</b>, takže na 30 kV potřebujeme aspoň centimetr vzduchu, prakticky mnohem víc. Na vysokém napětí smějí pracovat jen lidé s odbornou způsobilostí."
     },
     {
      "kdo": "ty",
@@ -403,7 +403,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "S τ aspoň desetkrát kratší, než kdo stihne sáhnout dovnitř."
+     "text": "A časová konstanta bude aspoň desetkrát kratší než doba, za kterou někdo stihne sáhnout dovnitř."
     },
     {
      "kdo": "sona",
@@ -438,12 +438,12 @@
     },
     {
      "nazev": "Spočítat dobu vybití",
-     "hlaska": "Pět konstant a dost.",
+     "hlaska": "Po pěti konstantách tu zbývá ještě 200 voltů.",
      "tema": "Nabíjení a vybíjení"
     },
     {
      "nazev": "Zkontrolovat zbytkové napětí",
-     "hlaska": "Voltmetr rozhodne.",
+     "hlaska": "Měřit vysokonapěťovou sondou, pak uzemnit a zkratovat.",
      "tema": "Nabíjení a vybíjení"
     }
    ],
@@ -709,7 +709,7 @@
     "Zahřeju desky na 50 °C"
    ],
    "spravna": 0,
-   "vysvetleni": "C = ε₀ · εᵣ · S / d. Kapacita roste s plochou desek a s materiálem mezi nimi a klesá se vzdáleností desek.",
+   "vysvetleni": "C = ε₀ · εᵣ · S / d. Kapacita roste s plochou desek a s permitivitou materiálu mezi nimi a klesá se vzdáleností desek.",
    "obtiznost": 2,
    "cas": 60
   },
@@ -849,7 +849,7 @@
     "Zdvojnásobí ho"
    ],
    "spravna": 0,
-   "vysvetleni": "Proud teče jen při nabíjení nebo vybíjení. Střídavý proud naopak kondenzátorem prochází, protože se pořád přebíjí.",
+   "vysvetleni": "Proud teče jen při nabíjení nebo vybíjení. Střídavý proud naopak kondenzátorem prochází, protože se kondenzátor pořád střídavě nabíjí a vybíjí.",
    "obtiznost": 1,
    "cas": 60
   },

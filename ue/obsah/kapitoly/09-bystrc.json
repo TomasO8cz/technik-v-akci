@@ -192,7 +192,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Zapojíme zátěž a měříme. Zkusíme zkušební vybití."
+     "text": "Zapojíme zátěž a měříme. Uděláme zkušební vybití."
     },
     {
      "kdo": "ty",
@@ -298,7 +298,7 @@
     },
     {
      "kdo": "hasic",
-     "text": "A když už hoří: <b>odpojit nabíječku</b>, pryč od lidí a zavolat <b>150</b>. Články chladíme velkým množstvím vody, protože se samy znovu zahřívají."
+     "text": "A když už hoří: <b>lidi pryč</b> a zavolat <b>150</b>. Nabíječku ze zásuvky jen tehdy, když je to bezpečné. Chlazení velkým množstvím vody nechte na nás, články se samy znovu zahřívají."
     },
     {
      "kdo": "ty",
@@ -314,7 +314,7 @@
     "<b>BMS</b> hlídá napětí článků, proud a teplotu.",
     "Nabíjej <b>pod dohledem</b>, na nehořlavém podkladu, ne na chodbě.",
     "Nafouklou, horkou nebo mechanicky poškozenou baterii <b>nenabíjej</b>.",
-    "Požár baterie: odpojit nabíječku, volat <b>150</b>, chladit velkým množstvím vody.",
+    "Požár baterie: lidi pryč, volat <b>150</b>, nabíječku odpojit jen když je to bezpečné. Hašení nech na hasičích.",
     "Vysloužilé baterie patří do <b>sběru</b>, ne do koše."
    ],
    "kroky": [
@@ -374,7 +374,7 @@
     },
     {
      "kdo": "ty",
-     "text": "A baterii nikdy nevybíjet do dna. Olovu škodí hluboké vybití, lithiu zase úplné vybití a dlouhé skladování plně nabité."
+     "text": "A baterii nikdy nevybíjet do dna. Olovu škodí hluboké vybití, lithiu zase úplné vybití a dlouhé skladování v plně nabitém stavu."
     },
     {
      "kdo": "kapitan",
@@ -449,7 +449,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Hned nad námi je hráz a v ní elektrárna. Kníničky. Tam se elektřina rodí z vody."
+   "text": "Kousek od nás je hráz a v ní elektrárna. Kníničky. Tam se elektřina rodí z vody."
   }
  ],
  "otazky": [
@@ -540,7 +540,7 @@
     "Aby se nevybil alternátor"
    ],
    "spravna": 0,
-   "vysvetleni": "Karoserie je spojená se záporným pólem. Když klíč na kladném pólu dotkneš karoserie, vznikne zkrat. Po odpojení mínusu už ne.",
+   "vysvetleni": "Karoserie je spojená se záporným pólem. Když se klíčem na kladném pólu dotkneš karoserie, vznikne zkrat. Po odpojení mínusu už ne.",
    "obtiznost": 2,
    "cas": 60
   },
@@ -811,15 +811,15 @@
   {
    "id": "09-c04",
    "tema": "Nabíjení a bezpečnost",
-   "text": "Baterie je po pádu vyboulená a horká. Co uděláš?",
+   "text": "Baterie je po pádu vyboulená, ale studená. Co uděláš?",
    "moznosti": [
-    "Odnesu ji na nehořlavé místo a do sběru, nenabíjím",
+    "Nenabíjím ji, dám ji na nehořlavé místo a odevzdám do sběru",
     "Zatlačím ji zpátky a nabiju ji",
     "Schovám ji do zásuvky do rána",
     "Propíchnu ji, ať vyfoukne"
    ],
    "spravna": 0,
-   "vysvetleni": "Vyboulení je plyn z rozkladu elektrolytu. Každé další nabití může spustit požár. Manipuluj s ní opatrně a mimo hořlavé věci.",
+   "vysvetleni": "Vyboulení je plyn z rozkladu elektrolytu. Každé další nabití může spustit požár. Když hřeje, syčí nebo kouří, nesahej na ni, jdi pryč a volej 150.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -841,12 +841,12 @@
   {
    "id": "09-c06",
    "tema": "Nabíjení a bezpečnost",
-   "text": "Proč nestačí na lithiovou baterii nabíječka na olovo?",
+   "text": "Proč se na lithiovou baterii nehodí nabíječka na olovo?",
    "moznosti": [
     "Má jiné napětí i průběh nabíjení a baterii přebije",
-    "Má příliš krátký kabel",
-    "Nabíjí jen v noci",
-    "Má konektor jiné barvy"
+    "Dává střídavé napětí",
+    "Nabíjí vždy příliš malým proudem",
+    "Má vždy obrácenou polaritu"
    ],
    "spravna": 0,
    "vysvetleni": "Lithium se nabíjí stálým proudem a pak stálým napětím a na konci se vypne. Nabíječka na olovo ho drží na příliš vysokém napětí.",

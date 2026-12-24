@@ -1,0 +1,938 @@
+{
+ "id": "13-zabovresky",
+ "poradi": 13,
+ "mestska_cast": "Brno-Žabovřesky",
+ "nazev": "Komu věřit",
+ "tema": "Elektrická měření",
+ "popis": "Dva multimetry ukazují dvě různá čísla a dílna neví, kterému věřit. Rozsahy, chyby měření, klešťový ampérmetr, osciloskop a měřicí kategorie.",
+ "obtiznost": 2,
+ "rvp": [
+  "26-41-M/01 Elektrotechnika, okruh Elektrotechnická měření: Elektrotechnická měření",
+  "26-51-H/01 Elektrikář, okruh Elektrotechnická měření"
+ ],
+ "cile": [
+  "správně zapojit voltmetr, ampérmetr a ohmmetr",
+  "spočítat chybu měření analogového a digitálního přístroje",
+  "přečíst z osciloskopu napětí, periodu a kmitočet",
+  "zvolit přístroj podle měřicí kategorie a bezpečně měřit"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "igor",
+   "jmeno": "Igor",
+   "role": "opravář spotřebičů",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "metrolozka",
+   "jmeno": "Ing. Věra",
+   "role": "metroložka",
+   "barva": "#0891b2"
+  },
+  {
+   "klic": "tom",
+   "jmeno": "Kryštof",
+   "role": "učeň",
+   "barva": "#a3e635"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Žabovřesky. Igor má dva multimetry a každý ukazuje něco jiného. Vrací kvůli tomu dobré spotřebiče jako vadné."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Tak se to zprůměruje."
+  },
+  {
+   "kdo": "marta",
+   "text": "Průměr ze dvou nesmyslů je pořád nesmysl. <b>Měřit znamená vědět, jak moc se mýlíš</b>."
+  },
+  {
+   "kdo": "ty",
+   "text": "Vezmu náš ověřený přístroj a porovnáme je."
+  },
+  {
+   "kdo": "marta",
+   "text": "A dívejte se, co je na přístroji napsané. Některá čísla tam jsou proto, aby vás nezabil."
+  }
+ ],
+ "mise": [
+  {
+   "id": "13-m1",
+   "nazev": "Dva multimetry",
+   "klient": "Opravna Igor",
+   "misto": {
+    "popis": "opravna spotřebičů",
+    "typ": "dílna",
+    "ulice": "Minská",
+    "lat": 49.21186,
+    "lon": 16.581
+   },
+   "problem": "Dva multimetry ukazují na stejném místě 228 V a 251 V.",
+   "temata": [
+    "Multimetr v praxi"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "igor",
+     "text": "Tenhle starý ukazuje 228, ten nový 251. Který lže?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Přidám náš, ten má čerstvou <b>kalibraci</b>. Ukazuje 229 V. Lže ten nový."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Nálepka: žlutý blesk. SidiVolt už dělá i měřáky?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Podívej se dovnitř: žádná pojistka, jen drátek. Kdybys omylem měřil napětí na <b>proudovém rozsahu</b>, vybuchl by ti v ruce."
+    },
+    {
+     "kdo": "tom",
+     "text": "Já to jednou udělal. Jen to prsklo a už neměřil proud."
+    },
+    {
+     "kdo": "ty",
+     "text": "Protože tvůj přístroj měl pojistku. Ampérmetr má skoro <b>nulový odpor</b>. Připojit ho k zásuvce je zkrat."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Voltmetr tedy <b>vedle</b> spotřebiče a ampérmetr <b>do cesty</b> proudu."
+    },
+    {
+     "kdo": "ty",
+     "text": "Přesně tak. A ohmmetrem měříme jen <b>bez napětí</b> a s jedním vývodem odpojeným."
+    },
+    {
+     "kdo": "igor",
+     "text": "Takže všechny ty dobré ledničky…"
+    },
+    {
+     "kdo": "ty",
+     "text": "Byly dobré. Zavolej zákazníkům a měřák s bleskem nám nech."
+    }
+   ],
+   "poznamky": [
+    "Voltmetr: <b>paralelně</b>, velký vnitřní odpor.",
+    "Ampérmetr: <b>do série</b>, velmi malý odpor. Nikdy ne přímo ke zdroji.",
+    "Ohmmetr: jen na obvodu <b>bez napětí</b>.",
+    "Neznámou hodnotu měř od <b>největšího</b> rozsahu.",
+    "Po měření proudu vrať šňůru zpátky do zdířky pro <b>napětí</b>.",
+    "Přístroj se pravidelně ověřuje <b>kalibrací</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Zkontrolovat přístroj a šňůry",
+     "hlaska": "Prasklá izolace? Do koše.",
+     "tema": "Multimetr v praxi"
+    },
+    {
+     "nazev": "Vybrat funkci a rozsah",
+     "hlaska": "Volty střídavé, ne ampéry.",
+     "tema": "Multimetr v praxi"
+    },
+    {
+     "nazev": "Porovnat s ověřeným přístrojem",
+     "hlaska": "Tři měření, jedna pravda.",
+     "tema": "Multimetr v praxi"
+    },
+    {
+     "nazev": "Vyřadit nebezpečný multimetr",
+     "hlaska": "Drátek není pojistka.",
+     "tema": "Multimetr v praxi"
+    }
+   ],
+   "odmena": 3000,
+   "dokonceno": "Igor vrátil do oběhu osm dobrých ledniček a jeden měřák je v důkazech."
+  },
+  {
+   "id": "13-m2",
+   "nazev": "Skrytý proud",
+   "klient": "Tiskárna na Hradecké",
+   "misto": {
+    "popis": "tiskárna",
+    "typ": "provozovna",
+    "ulice": "Hradecká",
+    "lat": 49.21476,
+    "lon": 16.5874
+   },
+   "problem": "Tiskárna má večer všechno vypnuté, a přesto elektroměr běží.",
+   "temata": [
+    "Přesnost a chyby"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "metrolozka",
+     "text": "Potřebujeme změřit malý proud bez rozpojení obvodu. A chci vědět, s jakou chybou."
+    },
+    {
+     "kdo": "ty",
+     "text": "Vezmu <b>klešťový ampérmetr</b>. Měří magnetické pole kolem vodiče. Obejmu ale vždy jen <b>jeden vodič</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Proč ne celý kabel?"
+    },
+    {
+     "kdo": "ty",
+     "text": "V kabelu jde proud tam i zpátky a pole se <b>vyruší</b>. Kleště by ukázaly nulu. Teda pokud proud neutíká jinudy."
+    },
+    {
+     "kdo": "ty",
+     "text": "Ukazují 0,30 A. Kleště mají chybu 2 % z hodnoty a 5 digitů. Rozsah má krok 0,01 A."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Dvě procenta z 0,30 jsou 0,006 A, pět digitů je 0,05 A. Dohromady skoro 0,06 A!"
+    },
+    {
+     "kdo": "metrolozka",
+     "text": "To je skoro pětina. Na malé proudy tedy kleště moc nejsou."
+    },
+    {
+     "kdo": "ty",
+     "text": "Pomůže trik: vodič <b>desetkrát namotat</b> kolem čelisti. Přístroj uvidí desetkrát víc a výsledek dělíme deseti."
+    },
+    {
+     "kdo": "viktor",
+     "text": "3,12 A děleno deseti je 0,312 A. A chyba klesla asi na pětinu."
+    },
+    {
+     "kdo": "metrolozka",
+     "text": "To je zapomenutý kompresor za skladem. Děkuju, hledali jsme ho měsíc."
+    }
+   ],
+   "poznamky": [
+    "Kleště obejmi kolem <b>jednoho</b> vodiče, ne kolem celého kabelu.",
+    "Analogový přístroj: chyba = <b>třída přesnosti · rozsah / 100</b>.",
+    "Digitální: chyba = <b>% z hodnoty + počet digitů</b>.",
+    "Na analogovém přístroji měř v <b>poslední třetině</b> stupnice.",
+    "Relativní chyba: <b>δ = Δ / X · 100 %</b>.",
+    "Víc závitů v kleštích = větší údaj, výsledek pak <b>vyděl</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Obejmout správný vodič",
+     "hlaska": "Jeden, ne celý kabel.",
+     "tema": "Přesnost a chyby"
+    },
+    {
+     "nazev": "Spočítat chybu měření",
+     "hlaska": "Procenta plus digity.",
+     "tema": "Přesnost a chyby"
+    },
+    {
+     "nazev": "Namotat deset závitů",
+     "hlaska": "Desetkrát víc na displeji.",
+     "tema": "Přesnost a chyby"
+    },
+    {
+     "nazev": "Najít zapomenutý spotřebič",
+     "hlaska": "Kde to pořád hučí?",
+     "tema": "Přesnost a chyby"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Zapomenutý kompresor je vypnutý a tiskárna ušetří každou noc."
+  },
+  {
+   "id": "13-m3",
+   "nazev": "Co je vidět na obrazovce",
+   "klient": "Opravna Igor",
+   "misto": {
+    "popis": "opravna spotřebičů",
+    "typ": "dílna",
+    "ulice": "Minská",
+    "lat": 49.21186,
+    "lon": 16.581
+   },
+   "problem": "Regulátor otáček vysavače ukazuje na multimetru správné napětí, ale motor škube.",
+   "temata": [
+    "Osciloskop a bezpečnost"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "igor",
+     "text": "Multimetr ukazuje, co má, a stejně to škube. Už jsem vyměnil i uhlíky."
+    },
+    {
+     "kdo": "ty",
+     "text": "Multimetr ukáže jedno číslo. <b>Osciloskop</b> ukáže celý <b>průběh</b> v čase."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A můžu sondu připojit rovnou do vysavače?"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Ne!</b> Zem sondy je spojená s ochranným vodičem. Připojíš ji na fázi a uděláš zkrat přes osciloskop."
+    },
+    {
+     "kdo": "ty",
+     "text": "Použijeme <b>oddělovací transformátor</b> pro vysavač nebo <b>diferenciální sondu</b>. Teď to můžu ukázat."
+    },
+    {
+     "kdo": "tom",
+     "text": "Na obrazovce jsou ustřižené sinusovky. A každá třetí chybí!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Triak v regulátoru občas nesepne. Vidíš? Perioda jsou čtyři dílky po 5 ms, tedy 20 ms. To je 50 Hz."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A výšku čteme taky z dílků. Kolik voltů na dílek krát počet dílků."
+    },
+    {
+     "kdo": "ty",
+     "text": "A u takhle rozsekaného průběhu potřebuješ multimetr <b>True RMS</b>. Obyčejný počítá jen s čistou sinusovkou."
+    },
+    {
+     "kdo": "igor",
+     "text": "Vyměním triak. A na tu sondu si napíšu cedulku."
+    }
+   ],
+   "poznamky": [
+    "Osciloskop: svislá osa <b>napětí</b>, vodorovná <b>čas</b>.",
+    "Perioda = počet dílků · čas na dílek, kmitočet <b>f = 1 / T</b>.",
+    "Zem sondy je spojená s <b>ochranným vodičem</b>. Na síť jen přes oddělení.",
+    "Sonda <b>10 : 1</b> zmenší napětí desetkrát a méně zatíží obvod.",
+    "<b>True RMS</b> měří správně i nesinusové průběhy.",
+    "Měřicí kategorie: zásuvka <b>CAT II</b>, rozvaděč <b>CAT III</b>, přípojka <b>CAT IV</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Oddělit přístroj od sítě",
+     "hlaska": "Oddělovací transformátor zapojen.",
+     "tema": "Osciloskop a bezpečnost"
+    },
+    {
+     "nazev": "Nastavit osciloskop",
+     "hlaska": "Volty na dílek, čas na dílek.",
+     "tema": "Osciloskop a bezpečnost"
+    },
+    {
+     "nazev": "Změřit průběh regulátoru",
+     "hlaska": "Každá třetí vlna chybí.",
+     "tema": "Osciloskop a bezpečnost"
+    },
+    {
+     "nazev": "Vyměnit vadný triak",
+     "hlaska": "Bez napětí, samozřejmě.",
+     "tema": "Osciloskop a bezpečnost"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Vysavač jede hladce a na sondě visí cedulka: POZOR, ZEM."
+  },
+  {
+   "id": "13-m4",
+   "nazev": "Protokol, který obstojí",
+   "klient": "Zkušebna spotřebičů",
+   "misto": {
+    "popis": "zkušebna",
+    "typ": "laboratoř",
+    "ulice": "Šumavská",
+    "lat": 49.20983,
+    "lon": 16.59007
+   },
+   "problem": "Zkušebna má ověřit výrobky z tržnice a její výsledky musí obstát před úřady.",
+   "temata": [
+    "Multimetr v praxi",
+    "Přesnost a chyby",
+    "Osciloskop a bezpečnost"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "metrolozka",
+     "text": "Tohle je deset výrobků z tržnice. Budou z toho protokoly pro inspekci, takže přesně a čitelně."
+    },
+    {
+     "kdo": "ty",
+     "text": "V protokolu musí být <b>čím, kde, kdy a kdo</b> měřil. Přístroj, jeho výrobní číslo a datum kalibrace."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A výsledek s chybou. Ne 230 voltů, ale 230 V ± 2 V."
+    },
+    {
+     "kdo": "ty",
+     "text": "Začneme <b>izolačním odporem</b>. Měříme ho zkušebním napětím 500 V stejnosměrných. Obyčejný ohmmetr na to nestačí."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Prvních devět v pořádku. Desátý má izolaci jen 0,2 megaohmu."
+    },
+    {
+     "kdo": "metrolozka",
+     "text": "Lampa s kovovým krytem? To je nebezpečné. Kdo ji prodává?"
+    },
+    {
+     "kdo": "viktor",
+     "text": "Hádejte. Žlutý blesk v kolečku."
+    },
+    {
+     "kdo": "ty",
+     "text": "Výborně. Tedy špatně, ale výborně. Tohle je první důkaz s <b>úředním protokolem</b>."
+    },
+    {
+     "kdo": "metrolozka",
+     "text": "Předám ho inspekci. A vy sbírejte dál, jeden výrobek nestačí."
+    }
+   ],
+   "poznamky": [
+    "Protokol: přístroj, datum, místo, podmínky, hodnoty, <b>chyba</b> a podpis.",
+    "Izolační odpor se měří <b>měřičem izolace</b>, na 230 V obvodech napětím 500 V DC.",
+    "Stopa: multimetr bez pojistky a lampa se špatnou izolací, obojí <b>SidiVolt</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Zkontrolovat kalibraci přístrojů",
+     "hlaska": "Štítek s datem platí?",
+     "tema": "Přesnost a chyby"
+    },
+    {
+     "nazev": "Změřit odpor ochranného vodiče",
+     "hlaska": "Od kolíku ke krytu.",
+     "tema": "Multimetr v praxi"
+    },
+    {
+     "nazev": "Změřit izolační odpor",
+     "hlaska": "Pět set voltů, prsty pryč.",
+     "tema": "Osciloskop a bezpečnost"
+    },
+    {
+     "nazev": "Změřit odebíraný proud",
+     "hlaska": "Štítek proti skutečnosti.",
+     "tema": "Multimetr v praxi"
+    },
+    {
+     "nazev": "Spočítat chyby",
+     "hlaska": "Každé číslo má svůj ocásek.",
+     "tema": "Přesnost a chyby"
+    },
+    {
+     "nazev": "Podepsat protokol",
+     "hlaska": "Teď to platí.",
+     "tema": "Osciloskop a bezpečnost"
+    }
+   ],
+   "odmena": 7000,
+   "dokonceno": "Deset protokolů, jeden průšvih. Inspekce má první papír na SidiVolt."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "marta",
+   "text": "Inspekce dostala první úřední protokol. Teď už to nejsou jen naše řeči."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Naučil jsem se, že číslo bez chyby je jen názor."
+  },
+  {
+   "kdo": "ty",
+   "text": "Hezky řečeno. Dej si to na ponožky."
+  },
+  {
+   "kdo": "marta",
+   "text": "V Jundrově někdo dostal ránu od nabíječky telefonu. Tam to začíná být opravdu vážné."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "13-a01",
+   "tema": "Multimetr v praxi",
+   "text": "Jak připojíš ampérmetr, abys změřil proud spotřebičem?",
+   "moznosti": [
+    "Do série se spotřebičem",
+    "Paralelně ke spotřebiči",
+    "Přímo ke svorkám zdroje",
+    "Mezi ochranný vodič a zem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Měřený proud musí ampérmetrem projít. Paralelně připojený ampérmetr by kvůli malému odporu způsobil zkrat.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "13-a02",
+   "tema": "Multimetr v praxi",
+   "text": "Proč musí mít voltmetr velký vnitřní odpor?",
+   "moznosti": [
+    "Aby neodebíral proud a neovlivnil měřený obvod",
+    "Aby se při měření nezahřál displej",
+    "Aby šel zapojit do série se spotřebičem",
+    "Aby zvýšil měřené napětí na čitelnou hodnotu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Voltmetr je paralelní větev. Čím větší má odpor, tím méně proudu si bere. Digitální multimetry mívají asi 10 MΩ.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "13-a03",
+   "tema": "Multimetr v praxi",
+   "text": "Co se stane, když ampérmetrem změříš „napětí“ v zásuvce?",
+   "moznosti": [
+    "Vznikne zkrat a přetaví se pojistka přístroje",
+    "Přístroj ukáže správné napětí v ampérech",
+    "Přístroj ukáže nulu a nic se nestane",
+    "Vypne se jen podsvícení displeje"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Ampérmetr má skoro nulový odpor. Kvalitní přístroj zachrání pojistka, levný bez ní může explodovat.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "13-a04",
+   "tema": "Multimetr v praxi",
+   "text": "Kdy smíš měřit odpor součástky ohmmetrem?",
+   "moznosti": [
+    "Když je obvod bez napětí a jeden vývod odpojený",
+    "Když je obvod pod plným napětím",
+    "Když součástkou teče jmenovitý proud",
+    "Kdykoli, ohmmetr je proti napětí odolný"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Ohmmetr si vyrábí vlastní zkušební proud. Cizí napětí by ho poškodilo a paralelní součástky by zkreslily výsledek.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "13-a05",
+   "tema": "Multimetr v praxi",
+   "text": "Neznáš velikost měřeného napětí. Jaký rozsah zvolíš na ručním přístroji?",
+   "moznosti": [
+    "Největší a pak postupně snižuji",
+    "Nejmenší a pak postupně zvyšuji",
+    "Prostřední a při něm zůstanu",
+    "Rozsah pro odpor"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Na příliš malém rozsahu bys přístroj přetížil. Od největšího rozsahu se přibližuješ bezpečně.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "13-a06",
+   "tema": "Multimetr v praxi",
+   "text": "Digitální multimetr ukáže při měření odporu „OL“. Co to znamená?",
+   "moznosti": [
+    "Odpor je větší než rozsah nebo je obvod přerušený",
+    "Baterie přístroje je slabá",
+    "Odpor je přesně nulový",
+    "Měřená součástka je pod napětím"
+   ],
+   "spravna": 0,
+   "vysvetleni": "OL je zkratka pro přetečení rozsahu. U pojistky nebo vlákna žárovky to znamená přerušení.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "13-a07",
+   "tema": "Multimetr v praxi",
+   "text": "Měříš pojistku ohmmetrem a ukáže 0,2 Ω. Co to znamená?",
+   "moznosti": [
+    "Pojistka je v pořádku",
+    "Pojistka je přetavená",
+    "Pojistka má malou izolaci",
+    "Měření se nepovedlo, pojistka má mít megaohmy"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Celá pojistka má odpor skoro nulový. Přetavená by ukázala OL, tedy přerušení.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "13-a08",
+   "tema": "Multimetr v praxi",
+   "text": "Po měření proudu chceš měřit napětí. Co musíš udělat?",
+   "moznosti": [
+    "Přepojit šňůru do zdířky V a přepnout funkci",
+    "Jen přepnout rozsah, šňůry nechat být",
+    "Vyměnit baterii v přístroji",
+    "Prohodit červenou a černou šňůru"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Šňůra zapomenutá ve zdířce A znamená, že při měření napětí uděláš zkrat. Je to jedna z nejčastějších chyb.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "13-a09",
+   "tema": "Multimetr v praxi",
+   "text": "Zdroj 12 V má vysoký vnitřní odpor 1 MΩ. Voltmetr s odporem 10 MΩ ukáže kolik?",
+   "moznosti": [
+    "Asi 10,9 V",
+    "12 V",
+    "Asi 1,1 V",
+    "Asi 6 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vznikne dělič: 12 V · 10 / 11 = 10,9 V. Proto voltmetr zkresluje měření v obvodech s velkými odpory.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "12*10/11"
+  },
+  {
+   "id": "13-a10",
+   "tema": "Multimetr v praxi",
+   "text": "Multimetr na střídavém rozsahu ukazuje 230 V. Kterou hodnotu to je?",
+   "moznosti": [
+    "Efektivní",
+    "Maximální",
+    "Střední",
+    "Mezivrcholovou"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Přístroje udávají efektivní hodnotu. Vrchol sinusovky je √2krát vyšší, tedy asi 325 V.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "13-b01",
+   "tema": "Přesnost a chyby",
+   "text": "Voltmetr s třídou přesnosti 1,5 má rozsah 300 V. Jaká je jeho největší absolutní chyba?",
+   "moznosti": [
+    "4,5 V",
+    "1,5 V",
+    "0,5 V",
+    "45 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Δ = 1,5 · 300 V / 100 = 4,5 V. U analogových přístrojů se chyba počítá z rozsahu, ne z výchylky.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "1.5*300/100"
+  },
+  {
+   "id": "13-b02",
+   "tema": "Přesnost a chyby",
+   "text": "Proč se na analogovém přístroji měří v poslední třetině stupnice?",
+   "moznosti": [
+    "Relativní chyba je tam nejmenší",
+    "Ručička se tam pohybuje nejrychleji",
+    "Přístroj tam má nejmenší odpor",
+    "Stupnice tam má větší písmena"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Absolutní chyba je pro celý rozsah stejná. Čím větší měřená hodnota, tím menší část z ní chyba tvoří.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "13-b03",
+   "tema": "Přesnost a chyby",
+   "text": "Digitální multimetr má chybu ±(0,5 % + 2 digity) a ukazuje 100,0 V. Jaká je chyba?",
+   "moznosti": [
+    "±0,7 V",
+    "±0,5 V",
+    "±2,5 V",
+    "±0,2 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "0,5 % ze 100,0 V je 0,5 V a dva digity na posledním místě jsou 0,2 V. Dohromady 0,5 V + 0,2 V = 0,7 V.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vypocet": "0.005*100+2*0.1"
+  },
+  {
+   "id": "13-b04",
+   "tema": "Přesnost a chyby",
+   "text": "Skutečná hodnota je 200 V, naměříš 204 V. Jaká je relativní chyba?",
+   "moznosti": [
+    "2 %",
+    "4 %",
+    "0,2 %",
+    "1,96 %"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Absolutní chyba je 4 V a 4 V / 200 V = 0,02, tedy 2 %. Vztahuje se ke skutečné hodnotě.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "4/200*100"
+  },
+  {
+   "id": "13-b05",
+   "tema": "Přesnost a chyby",
+   "text": "Klešťovým ampérmetrem obejmeš celý kabel ke spotřebiči. Co ukáže?",
+   "moznosti": [
+    "Nulu, pole obou vodičů se vyruší",
+    "Dvojnásobek proudu spotřebiče",
+    "Správný proud spotřebiče",
+    "Napětí mezi vodiči"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Proud tam a zpátky vytváří opačná magnetická pole. Nenulový údaj by naopak prozradil proud unikající do země.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "13-b06",
+   "tema": "Přesnost a chyby",
+   "text": "Kolem čelisti kleští namotáš vodič 5krát a přístroj ukáže 6 A. Jaký proud teče?",
+   "moznosti": [
+    "1,2 A",
+    "6 A",
+    "30 A",
+    "11 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Každý závit přispěje stejným polem, takže přístroj ukazuje pětinásobek: 6 A / 5 = 1,2 A.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "6/5"
+  },
+  {
+   "id": "13-b07",
+   "tema": "Přesnost a chyby",
+   "text": "Opakovaně měříš stejnou délku a výsledky se trochu liší. Jak se tomu říká?",
+   "moznosti": [
+    "Náhodná chyba",
+    "Hrubá chyba",
+    "Soustavná chyba",
+    "Třída přesnosti"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Náhodné chyby zmenší průměr z více měření. Soustavná chyba, třeba špatně vynulovaný přístroj, se opakováním neodstraní.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "13-b08",
+   "tema": "Přesnost a chyby",
+   "text": "Co je kalibrace přístroje?",
+   "moznosti": [
+    "Porovnání s přesnějším přístrojem a zápis odchylky",
+    "Výměna baterie a vyčištění displeje",
+    "Vynulování paměti přístroje",
+    "Nastavení jazyka a data"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kalibrační list říká, jak se přístroj odchyluje. Bez něj výsledek před úřadem nebo zákazníkem neobstojí.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "13-b09",
+   "tema": "Přesnost a chyby",
+   "text": "Kterou metodou změříš velmi malý odpor, třeba 5 mΩ?",
+   "moznosti": [
+    "Čtyřvodičovou, odděleně proud a napětí",
+    "Obyčejným ohmmetrem s dlouhými šňůrami",
+    "Měřičem izolačního odporu 500 V",
+    "Zkoušečkou s doutnavkou"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Odpor šňůr a kontaktů je větší než měřená hodnota. Čtyřvodičová metoda měří úbytek přímo na součástce, takže šňůry nevadí.",
+   "obtiznost": 3,
+   "cas": 60
+  },
+  {
+   "id": "13-b10",
+   "tema": "Přesnost a chyby",
+   "text": "Naměříš U = 24 V ± 1 % a I = 2 A ± 2 %. S jakou největší relativní chybou spočítáš výkon?",
+   "moznosti": [
+    "Asi 3 %",
+    "Asi 1 %",
+    "Asi 2 %",
+    "Asi 0,02 %"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při násobení se největší relativní chyby sčítají: 1 % + 2 % = 3 %. Výkon je tedy 48 W ± 1,4 W.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vypocet": "1+2"
+  },
+  {
+   "id": "13-c01",
+   "tema": "Osciloskop a bezpečnost",
+   "text": "Co zobrazuje osciloskop?",
+   "moznosti": [
+    "Průběh napětí v čase",
+    "Průměrný výkon za hodinu",
+    "Odpor obvodu v ohmech",
+    "Teplotu součástek na desce"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Svislá osa je napětí, vodorovná čas. Uvidíš tak zkreslení, špičky i výpadky, které multimetr skryje.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "13-c02",
+   "tema": "Osciloskop a bezpečnost",
+   "text": "Signál má na osciloskopu výšku od vrcholu k vrcholu 6 dílků při 2 V na dílek. Jaká je jeho amplituda?",
+   "moznosti": [
+    "6 V",
+    "12 V",
+    "3 V",
+    "8,5 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Od vrcholu k vrcholu je 6 · 2 V = 12 V. Amplituda je polovina, tedy 6 V.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "6*2/2"
+  },
+  {
+   "id": "13-c03",
+   "tema": "Osciloskop a bezpečnost",
+   "text": "Perioda signálu zabere 5 dílků při 0,2 ms na dílek. Jaký je kmitočet?",
+   "moznosti": [
+    "1 kHz",
+    "200 Hz",
+    "5 kHz",
+    "100 Hz"
+   ],
+   "spravna": 0,
+   "vysvetleni": "T = 5 · 0,2 ms = 1 ms a f = 1 / 0,001 s = 1 000 Hz = 1 kHz.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "1/(5*0.2e-3)/1000"
+  },
+  {
+   "id": "13-c04",
+   "tema": "Osciloskop a bezpečnost",
+   "text": "Proč nesmíš připojit zem sondy osciloskopu na fázový vodič?",
+   "moznosti": [
+    "Je spojená s ochranným vodičem a vznikne zkrat",
+    "Obraz by se otočil vzhůru nohama",
+    "Sonda by zvýšila kmitočet sítě",
+    "Osciloskop by měřil jen stejnosměrné napětí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zemnicí svorka je uvnitř přístroje spojená s kostrou a s kolíkem zásuvky. Na síti se měří přes oddělovací transformátor nebo diferenciální sondou.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "13-c05",
+   "tema": "Osciloskop a bezpečnost",
+   "text": "K čemu je sonda s dělením 10 : 1?",
+   "moznosti": [
+    "Zmenší napětí desetkrát a méně zatíží obvod",
+    "Zesílí slabý signál desetkrát",
+    "Zpomalí signál desetkrát",
+    "Zvýší přesnost na deset desetinných míst"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nezapomeň nastavit stejný poměr i na osciloskopu. Jinak uvidíš hodnoty desetkrát menší.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "13-c06",
+   "tema": "Osciloskop a bezpečnost",
+   "text": "Jaký multimetr potřebuješ na měření proudu za stmívačem nebo měničem?",
+   "moznosti": [
+    "Přístroj s měřením True RMS",
+    "Jakýkoli, průběh nehraje roli",
+    "Přístroj jen na stejnosměrný proud",
+    "Přístroj s největším displejem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Obyčejný přístroj předpokládá sinusovku a u rozsekaného průběhu se může mýlit o desítky procent.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "13-c07",
+   "tema": "Osciloskop a bezpečnost",
+   "text": "Jakou měřicí kategorii potřebuješ nejméně pro měření v domovním rozvaděči?",
+   "moznosti": [
+    "CAT III",
+    "CAT I",
+    "CAT II",
+    "Kategorie nehraje roli"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V rozvaděči hrozí větší přepětí a zkratový proud než u zásuvky. CAT II je pro spotřebiče v zásuvce, CAT IV pro přívod do domu.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "13-c08",
+   "tema": "Osciloskop a bezpečnost",
+   "text": "Čím se měří izolační odpor vedení na 230 V?",
+   "moznosti": [
+    "Měřičem izolace se zkušebním napětím 500 V DC",
+    "Ohmmetrem s baterií 9 V",
+    "Klešťovým ampérmetrem",
+    "Bezdotykovou zkoušečkou"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Slabá izolace se projeví až při vyšším napětí. Před měřením se odpojí spotřebiče a elektronika, aby se nepoškodily.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "13-c09",
+   "tema": "Osciloskop a bezpečnost",
+   "text": "Které údaje nesmí v protokolu o měření chybět?",
+   "moznosti": [
+    "Použitý přístroj, datum, místo, hodnoty a kdo měřil",
+    "Jen výsledná hodnota a cena práce",
+    "Značka automobilu a počet kilometrů",
+    "Jen podpis zákazníka a razítko"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Měření musí jít zopakovat a ověřit. Bez údaje o přístroji a jeho kalibraci nemá číslo žádnou váhu.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "13-c10",
+   "tema": "Osciloskop a bezpečnost",
+   "text": "Co zkontroluješ na měřicích šňůrách před každým měřením?",
+   "moznosti": [
+    "Neporušenou izolaci a kryté hroty",
+    "Že mají stejnou délku",
+    "Že jsou obě černé",
+    "Že jsou namotané na přístroji"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Prasklá izolace nebo dlouhý holý hrot znamenají úraz či zkrat v rozvaděči. Poškozené šňůry se vyřazují, nelepí se páskou.",
+   "obtiznost": 1,
+   "cas": 60
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "Fluke: Průvodce bezpečností digitálních multimetrů (kategorie CAT)",
+   "url": "https://fluke.com/cs-cz/dalsi-informace/blog/bezpecnost/pruvodce-multimetry"
+  },
+  {
+   "nazev": "Fluke: Bezpečné měřicí přístroje v reálném provozu",
+   "url": "https://fluke.com/cs-cz/dalsi-informace/blog/bezpecnost/bezpecne-merici-pristroje-pouziti-v-realnem-provozu"
+  },
+  {
+   "nazev": "ČSN 33 2000-6 ed. 2: Revize (anotace)",
+   "url": "https://www.tzb-info.cz/normy/csn-33-2000-6-ed-2-2017-03"
+  }
+ ]
+}

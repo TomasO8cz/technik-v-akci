@@ -2,9 +2,9 @@
  "id": "06-zidenice",
  "poradi": 6,
  "mestska_cast": "Brno-Židenice",
- "nazev": "Topidlo, které vybíjí",
+ "nazev": "Topidlo, které vyhazuje jističe",
  "tema": "Ohmův zákon, odpor a výkon",
- "popis": "Klubovna topí tak, že padají jističe, a prodlužka se pálí. Spočítej proud, odpor vedení, výkon i cenu za elektřinu.",
+ "popis": "Klubovna topí tak, že padají jističe, a prodlužka pálí do ruky. Spočítej proud, odpor vedení, výkon i cenu za elektřinu.",
  "obtiznost": 1,
  "rvp": [
   "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Základní pojmy, Stejnosměrný proud",
@@ -88,18 +88,18 @@
     "lat": 49.19375,
     "lon": 16.63982
    },
-   "problem": "Když se k topidlu zapne varná konvice, vypadne jistič 16 A.",
+   "problem": "Když se k topidlu a vařiči zapne i varná konvice, vypadne jistič 16 A.",
    "temata": [
     "Ohmův zákon"
    ],
    "rozhovor": [
     {
      "kdo": "vedouci",
-     "text": "Topidlo jede, my chceme čaj, zapneme konvici a je tma. Pokaždé."
+     "text": "Topidlo jede, na vařiči je guláš, zapneme konvici na čaj a za chvíli je tma. Pokaždé."
     },
     {
      "kdo": "ty",
-     "text": "Topidlo má 2 300 W a konvice 2 000 W. Zásuvky visí na <b>jednom jističi 16 A</b>."
+     "text": "Topidlo má 2 300 W, konvice i vařič po 2 000 W. Zásuvky visí na <b>jednom jističi 16 A</b>."
     },
     {
      "kdo": "viktor",
@@ -107,7 +107,7 @@
     },
     {
      "kdo": "ty",
-     "text": "A konvice 2 000 W / 230 V = 8,7 A. Dohromady 18,7 A. Jistič dělá přesně to, co má."
+     "text": "Konvice 2 000 W / 230 V = 8,7 A a vařič taky. Dohromady 27,4 A. Jistič dělá přesně to, co má."
     },
     {
      "kdo": "vedouci",
@@ -135,14 +135,14 @@
     },
     {
      "kdo": "ty",
-     "text": "Řešení je <b>vlastní obvod</b> pro topidlo. A do té doby nejdřív čaj, potom topení."
+     "text": "Řešení je <b>vlastní obvod</b> pro topidlo. A do té doby zapínejte vždycky jen jeden velký spotřebič."
     }
    ],
    "poznamky": [
     "<b>Ohmův zákon</b>: I = U / R, U = R · I, R = U / I.",
     "Menší odpor při stejném napětí znamená <b>větší</b> proud.",
     "Proud spotřebiče: <b>I = P / U</b>. Pro 2 300 W na 230 V je to 10 A.",
-    "Jistič chrání <b>vedení</b>. Nikdy ho nenahrazuj silnějším bez výpočtu.",
+    "Jistič chrání <b>vedení</b>. Za silnější ho smí vyměnit jen elektrotechnik, a jen když to dovolí průřez vodičů.",
     "Proud se měří v <b>ampérech</b>, napětí ve <b>voltech</b>, odpor v <b>ohmech</b>."
    ],
    "kroky": [
@@ -168,7 +168,7 @@
     }
    ],
    "odmena": 2500,
-   "dokonceno": "Čaj i teplo zároveň. Rysi nám za to zazpívali."
+   "dokonceno": "Čaj i teplo, zatím hezky po sobě. Rysi nám za to zazpívali."
   },
   {
    "id": "06-m2",
@@ -318,7 +318,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Poloviční výkon, poloviční spotřeba za stejnou dobu. Kdybys ho ale pustila na poloviční <b>napětí</b>, klesl by výkon na <b>čtvrtinu</b>."
+     "text": "Poloviční výkon, poloviční spotřeba za stejnou dobu. Kdybyste ho ale pustila na poloviční <b>napětí</b>, klesl by výkon na <b>čtvrtinu</b>."
     },
     {
      "kdo": "viktor",
@@ -326,7 +326,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Nejlepší bude utěsnit dveře. Nejlevnější kilowatthodina je ta, kterou nespotřebuješ."
+     "text": "Nejlepší bude utěsnit dveře. Nejlevnější kilowatthodina je ta, kterou nespotřebujete."
     }
    ],
    "poznamky": [
@@ -389,7 +389,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Topidlo 10 A dostane vlastní. Konvice a mikrovlnka se rozdělí na dva zásuvkové okruhy."
+     "text": "Topidlo i sporák dostanou každý vlastní obvod. Konvice a mikrovlnka se rozdělí na dva zásuvkové okruhy."
     },
     {
      "kdo": "ty",
@@ -405,7 +405,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Rozvody navrhne a zapojí elektrotechnik, zásahy do instalace nejsou pro oddíl. My máme podklady."
+     "text": "Rozvody navrhne vedoucí elektrotechnik, zapojí je elektrotechnik a před spuštěním je prověří revizní technik. My máme podklady."
     },
     {
      "kdo": "vedouci",
@@ -588,7 +588,7 @@
   {
    "id": "06-a08",
    "tema": "Ohmův zákon",
-   "text": "Proč nestačí vyměnit padající jistič 16 A za 25 A?",
+   "text": "Proč se nesmí vyměnit vypadávající jistič 16 A za 25 A?",
    "moznosti": [
     "Vodiče by se proudem přehřály dřív, než vypne",
     "Jistič 25 A se do rozvaděče nevejde",
@@ -762,8 +762,8 @@
    "moznosti": [
     "Kabel je odpojený od napětí i od spotřebiče",
     "Kabel je pod napětím 230 V",
-    "Kabel je připojený k zapnutému motoru",
-    "Kabel je ponořený ve vodě"
+    "Kabel je v zásuvce, ale jistič je vypnutý",
+    "Kabel je odpojený ze zásuvky, ale pila v něm zůstává"
    ],
    "spravna": 0,
    "vysvetleni": "Ohmmetr si vyrábí vlastní malé napětí. Připojení k síti by ho zničilo a výsledek by byl nesmysl.",

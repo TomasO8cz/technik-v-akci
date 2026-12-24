@@ -60,7 +60,7 @@ mise:
   rozhovor:
   - pujcovna: "Podle štítku má baterie 100 ampérhodin. Motor bere 25 ampérů. Měla by vydržet čtyři hodiny."
   - ty: "To máš správně. <b>Doba = kapacita / proud</b>: 100 Ah / 25 A = 4 h. Teoreticky."
-  - viktor: "Zapojíme zátěž a měříme. Zkusíme zkušební vybití."
+  - viktor: "Zapojíme zátěž a měříme. Uděláme zkušební vybití."
   - ty: "Vydržela hodinu a půl. Skutečná kapacita je 25 A · 1,5 h = 37,5 Ah. Ani polovina slíbené."
   - pujcovna: "Takže mě někdo okradl?"
   - viktor: "Koukni na články uvnitř: nápis 9 900 mAh. Válečky téhle velikosti s takovou kapacitou nikdo nevyrábí. SidiVolt!"
@@ -94,7 +94,7 @@ mise:
   - ty: "Proto má baterie <b>BMS</b>. Hlídá napětí každého článku, proud i teplotu a při potížích ji odpojí."
   - hasic: "V téhle žádná nebyla. A nabíječka taky ne ta správná. Ta druhá prý byla levnější."
   - viktor: "Lithiový článek se nabíjí nejvýš na <b>4,2 V</b>. Nabíječka na olovo ho klidně přebije."
-  - hasic: "A když už hoří: <b>odpojit nabíječku</b>, pryč od lidí a zavolat <b>150</b>. Články chladíme velkým množstvím vody, protože se samy znovu zahřívají."
+  - hasic: "A když už hoří: <b>lidi pryč</b> a zavolat <b>150</b>. Nabíječku ze zásuvky jen tehdy, když je to bezpečné. Chlazení velkým množstvím vody nechte na nás, články se samy znovu zahřívají."
   - ty: "Takže nabíjet na nehořlavém podkladu, ne přes noc, ne na únikové cestě a vždycky tou správnou nabíječkou."
   - hasic: "A nafouklou, horkou nebo promáčknutou baterii už nikdy nenabíjet. Odevzdat do sběru."
   poznamky:
@@ -102,7 +102,7 @@ mise:
   - "<b>BMS</b> hlídá napětí článků, proud a teplotu."
   - "Nabíjej <b>pod dohledem</b>, na nehořlavém podkladu, ne na chodbě."
   - "Nafouklou, horkou nebo mechanicky poškozenou baterii <b>nenabíjej</b>."
-  - "Požár baterie: odpojit nabíječku, volat <b>150</b>, chladit velkým množstvím vody."
+  - "Požár baterie: lidi pryč, volat <b>150</b>, nabíječku odpojit jen když je to bezpečné. Hašení nech na hasičích."
   - "Vysloužilé baterie patří do <b>sběru</b>, ne do koše."
   kroky:
   - ["Zkontrolovat nabíječku", "Napětí i konektor musí sedět."]
@@ -120,7 +120,7 @@ mise:
   - kapitan: "Potřebujeme zálohu pro osvětlení a vysílačku. A místo, kde se budou baterie nabíjet."
   - ty: "Vysílačka a osvětlení berou 120 W po osm hodin. To je 0,12 kW · 8 h = 0,96 kWh."
   - viktor: "Na 24 voltech: 960 Wh / 24 V = 40 Ah. S rezervou vezmu dvojnásobek."
-  - ty: "A baterii nikdy nevybíjet do dna. Olovu škodí hluboké vybití, lithiu zase úplné vybití a dlouhé skladování plně nabité."
+  - ty: "A baterii nikdy nevybíjet do dna. Olovu škodí hluboké vybití, lithiu zase úplné vybití a dlouhé skladování v plně nabitém stavu."
   - kapitan: "Kam tu nabíječku?"
   - ty: "Do odděleného větraného prostoru, na nehořlavý podklad, s hlásičem kouře. A jen nabíječka pro <b>stejnou chemii</b>."
   - viktor: "A na štítek napíšeme, co je to za typ. Aby někdo nenabíjel lithium jako olovo."
@@ -166,7 +166,7 @@ otazky:
   - o: "Proč se klemy autobaterie odpojují nejdřív od záporného pólu?"
     s: "Aby klíč při dotyku karoserie nezkratoval baterii"
     n: ["Aby se baterie mezitím nabila", "Aby kyselina stekla na jednu stranu", "Aby se nevybil alternátor"]
-    v: "Karoserie je spojená se záporným pólem. Když klíč na kladném pólu dotkneš karoserie, vznikne zkrat. Po odpojení mínusu už ne."
+    v: "Karoserie je spojená se záporným pólem. Když se klíčem na kladném pólu dotkneš karoserie, vznikne zkrat. Po odpojení mínusu už ne."
     d: 2
   - o: "Která baterie má v běžném provedení nejvyšší napětí na jeden článek?"
     s: "Lithium-iontová"
@@ -254,17 +254,17 @@ otazky:
     s: "Hoří prudce a chodba je úniková cesta"
     n: ["V noci je nižší napětí v zásuvce", "Baterie potřebuje denní světlo", "Na chodbě je chladno"]
     v: "Hasiči doporučují nabíjet pod dohledem, na nehořlavém podkladu a mimo únikové cesty. Požár lithiové baterie zesílí během desítek sekund."
-  - o: "Baterie je po pádu vyboulená a horká. Co uděláš?"
-    s: "Odnesu ji na nehořlavé místo a do sběru, nenabíjím"
+  - o: "Baterie je po pádu vyboulená, ale studená. Co uděláš?"
+    s: "Nenabíjím ji, dám ji na nehořlavé místo a odevzdám do sběru"
     n: ["Zatlačím ji zpátky a nabiju ji", "Schovám ji do zásuvky do rána", "Propíchnu ji, ať vyfoukne"]
-    v: "Vyboulení je plyn z rozkladu elektrolytu. Každé další nabití může spustit požár. Manipuluj s ní opatrně a mimo hořlavé věci."
+    v: "Vyboulení je plyn z rozkladu elektrolytu. Každé další nabití může spustit požár. Když hřeje, syčí nebo kouří, nesahej na ni, jdi pryč a volej 150."
   - o: "Lithiová baterie začne hořet. Co uděláš?"
     s: "Jde-li to bezpečně, vypnu nabíjení, volám 150 a držím odstup"
     n: ["Přikryju ji dekou a počkám, až oheň sám uhasne", "Vezmu ji do ruky a vynesu ji na chodbu", "Odejdu a počkám, až se baterie sama vybije"]
     v: "Lithiové články při rozkladu samy uvolňují teplo i kyslík a plameny vystřelují. Hasiči je chladí velkým množstvím vody. Pryč s lidmi a volat pomoc."
-  - o: "Proč nestačí na lithiovou baterii nabíječka na olovo?"
+  - o: "Proč se na lithiovou baterii nehodí nabíječka na olovo?"
     s: "Má jiné napětí i průběh nabíjení a baterii přebije"
-    n: ["Má příliš krátký kabel", "Nabíjí jen v noci", "Má konektor jiné barvy"]
+    n: ["Dává střídavé napětí", "Nabíjí vždy příliš malým proudem", "Má vždy obrácenou polaritu"]
     v: "Lithium se nabíjí stálým proudem a pak stálým napětím a na konci se vypne. Nabíječka na olovo ho drží na příliš vysokém napětí."
     d: 2
   - o: "Proč článkům Li-ion škodí úplné vybití pod dovolenou mez?"
@@ -290,7 +290,7 @@ zaver:
 - marta: "Lodě plují, kemp nabíjí bezpečně a my máme další falešné baterie."
 - viktor: "Kdyby někdo jel na tomhle padělku přes přehradu, uvízl by uprostřed. To už není legrace."
 - ty: "Proto na SidiVolt musí někdo přijít. Zatím pořád jen sbíráme důkazy."
-- marta: "Hned nad námi je hráz a v ní elektrárna. Kníničky. Tam se elektřina rodí z vody."
+- marta: "Kousek od nás je hráz a v ní elektrárna. Kníničky. Tam se elektřina rodí z vody."
 zdroje:
 - ["Encyklopedie fyziky: Olověný akumulátor", "http://fyzika.jreichl.com/main.article/view/1707-oloveny-akumulator"]
 - ["Encyklopedie fyziky: Lithiové akumulátory", "http://fyzika.jreichl.com/main.article/view/1708-lithiove-akumulatory"]

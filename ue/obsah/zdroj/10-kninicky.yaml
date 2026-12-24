@@ -2,7 +2,7 @@ poradi: 10
 mestska_cast: Brno-Kníničky
 nazev: Elektřina z přehrady
 tema: Magnetické pole a elektromagnetická indukce
-popis: "Vodní elektrárna pod hrází vyrábí elektřinu z vody. Zjisti, proč se napětí objeví jen při pohybu, jak funguje generátor a co dělá magnet kolem vodiče."
+popis: "Vodní elektrárna pod hrází vyrábí elektřinu z vody. Zjisti, proč se napětí objeví jen při pohybu, jak funguje generátor a jaké magnetické pole vzniká kolem vodiče."
 obtiznost: 2
 rvp:
 - "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Magnetické pole, Elektromagnetická indukce"
@@ -35,9 +35,9 @@ mise:
   - vodak: "A proč upustí?"
   - ty: "Vinutí se zahřívá, odpor roste a proud klesá. A někdo tu ušetřil na chlazení a na průřezu drátu."
   - viktor: "Zapojíme další závity paralelně?"
-  - ty: "To by zdvojnásobilo odběr i teplo. Lepší je vinutí ze silnějšího drátu a přestávky na vychladnutí."
+  - ty: "To by zdvojnásobilo odběr i teplo. Lepší je větší vinutí: silnější drát, víc závitů a přestávky na vychladnutí."
   - vodak: "A tahle šipka na krytu?"
-  - ty: "Směr pole podle <b>pravidla pravé ruky</b>: palec ve směru proudu, prsty ukazují směr siločar kolem vodiče."
+  - ty: "Směr pole podle <b>pravidla pravé ruky</b>: u cívky ukazují prsty směr proudu v závitech a palec severní pól. U rovného vodiče ukazuje palec proud a prsty siločáry."
   - viktor: "Drží! A nepouští. Vytáhli jsme kolo od kočárku."
   poznamky:
   - "Vodič s proudem má kolem sebe <b>magnetické pole</b>."
@@ -48,7 +48,7 @@ mise:
   kroky:
   - ["Změřit proud cívky", "Zahřátá cívka bere míň."]
   - ["Zkontrolovat jádro", "Vzduchová mezera pole zeslabí."]
-  - ["Vyměnit vinutí za silnější drát", "Víc mědi, víc síly."]
+  - ["Vyměnit vinutí za větší, ze silnějšího drátu", "Víc mědi, víc síly."]
   - ["Vyzkoušet zdvih se zátěží", "Drží i po deseti minutách?"]
   odmena: 3500
   dokonceno: "Česle jsou čisté a kolo od kočárku už má nového majitele."
@@ -63,7 +63,7 @@ mise:
   - ty: "Nestane se nic. Napětí vzniká jen při <b>změně</b> magnetického pole. Klid znamená nulu."
   - ty: "Čím rychleji se pole mění a čím víc závitů cívka má, tím víc napětí. To je <b>Faradayův zákon</b>."
   - jirka: "Proč nejde klikou točit snadno, když svítí žárovka?"
-  - ty: "Kvůli <b>Lenzovu zákonu</b>. Indukovaný proud vytváří pole, které brání pohybu, jaký ho vyvolal. Energii nedostaneš zadarmo."
+  - ty: "Kvůli <b>Lenzovu zákonu</b>. Indukovaný proud vytváří pole, které brání pohybu, který ho vyvolal. Energii nedostaneš zadarmo."
   - viktor: "Takže když žárovku odpojím, půjde to lehčí?"
   - ty: "Přesně. Napětí tam zůstane, ale proud neteče a nic nebrání. Zkus to."
   - jirka: "Teď konečně vím, co na exkurzi říkat."
@@ -88,7 +88,7 @@ mise:
   temata: ["Generátory a stroje"]
   rozhovor:
   - elektrarnik: "Turbína se točí, generátor taky. Kdyby ale běžel o chlup rychleji, síť si toho všimne."
-  - ty: "Kmitočet závisí na <b>otáčkách a počtu pólů</b>: f = p · n / 60. Pro 50 Hz a dva póly je to 3 000 ot/min."
+  - ty: "Kmitočet závisí na <b>otáčkách a počtu pólových dvojic</b> p: f = p · n / 60. Pro 50 Hz a dva póly, tedy p = 1, je to 3 000 ot/min."
   - viktor: "Vodní turbíny se ale točí mnohem pomaleji. Jak to, že dávají taky 50 Hz?"
   - ty: "Víc pólů, míň otáček. Třeba stroj na 300 ot/min potřebuje 20 pólů, tedy p = 10. Pak je 10 · 300 / 60 = 50 Hz."
   - elektrarnik: "A budič?"
@@ -122,17 +122,17 @@ mise:
   - ty: "Cívka brání změně proudu. Čím rychleji proud vypneme, tím větší <b>indukované napětí</b>. Klidně tisíce voltů. Proto je tu <b>zhášecí rezistor</b>."
   - viktor: "Chápu. To je ta rána, když vypnu motor a jiskří to ve spínači."
   - elektrarnik: "Přesně. Teď zkontrolujte ložiska a budič. A pak zase naběhneme."
-  - ty: "Rotor stojí, nikdo se ho nedotýká, dokud není <b>zajištěno proti otočení</b>. Voda totiž umí tlačit i na stojící turbínu."
+  - ty: "Rotor stojí, ale nikdo se ho nedotýká, dokud není stroj <b>odpojený, uzemněný a zajištěný</b> proti zapnutí i proti otočení. Voda umí tlačit i na stojící turbínu."
   - viktor: "Cítím se jako v ponorce."
   - elektrarnik: "Vítej v elektrárně, která tu slouží od roku 1941."
   poznamky:
   - "Přerušení proudu cívkou vyvolá vysoké <b>indukované napětí</b>."
   - "Zhášecí rezistor nebo dioda ochrání spínač."
-  - "Stroj se před prací zajistí i proti <b>otočení vodou</b>."
+  - "Před prací: odpojit, zajistit proti zapnutí, ověřit beznapětí, uzemnit a zkratovat. A zajistit proti <b>otočení vodou</b>."
   kroky:
   - ["Snížit výkon a vypnout", "Podle povelů, ne podle nálady.", "Generátory a stroje"]
   - ["Odbudit rotor", "Zhášecí rezistor v akci.", "Magnetické pole"]
-  - ["Zajistit rotor proti otočení", "Voda je silnější než my.", "Generátory a stroje"]
+  - ["Odpojit, uzemnit a zajistit stroj", "Voda je silnější než my.", "Generátory a stroje"]
   - ["Zkontrolovat cívky", "Vinutí drží, izolace drží.", "Magnetické pole"]
   - ["Změřit indukované napětí při zkoušce", "Malé otáčky, malé napětí.", "Elektromagnetická indukce"]
   - ["Připravit nový start", "Fázování čeká na ráno.", "Elektromagnetická indukce"]
@@ -152,7 +152,7 @@ otazky:
     s: "V teslech (T)"
     n: ["V henry (H)", "V siemensech (S)", "V coulombech (C)"]
     v: "Tesla udává, jak silné pole je. Henry patří indukčnosti cívky, siemens vodivosti a coulomb náboji."
-  - o: "Vodič délky 0,5 m teče proudem 20 A v poli 0,3 T kolmém k vodiči. Jaká je síla?"
+  - o: "Vodičem délky 0,5 m teče proud 20 A v poli 0,3 T kolmém k vodiči. Jaká je síla?"
     s: "3 N"
     n: ["0,03 N", "30 N", "10 N"]
     v: "F = B · I · l = 0,3 · 20 · 0,5 = 3 N. Na tomto principu pracují elektromotory."
@@ -181,7 +181,7 @@ otazky:
     n: ["Mezera pole zesílí stokrát", "Mezera odvádí teplo z vinutí", "Mezera zabraňuje korozi"]
     v: "Vzduch klade magnetickému toku větší odpor než železo. Používá se u tlumivek, aby se jádro při větším proudu nenasytilo."
     d: 3
-  - o: "Ohneš drát s proudem do cívky o mnoha závitech. Co se stane s polem uvnitř?"
+  - o: "Navineš drát do cívky o mnoha závitech a pustíš do něj proud. Co se stane s polem uvnitř?"
     s: "Zesílí, pole závitů se sčítají"
     n: ["Zanikne, pole se vyruší", "Zůstane jako u rovného drátu", "Změní se v elektrické pole"]
     v: "Uvnitř cívky míří pole všech závitů stejným směrem. Proto má dlouhá cívka uvnitř skoro stejnorodé pole."
@@ -189,7 +189,7 @@ otazky:
   "Elektromagnetická indukce":
   - o: "Kdy se v cívce indukuje napětí?"
     s: "Když se mění magnetický tok cívkou"
-    n: ["Když v ní magnet klidně leží", "Když je cívka studená", "Když je cívka připojená na baterii"]
+    n: ["Když v ní magnet klidně leží", "Když je cívka studená", "Když cívkou teče stálý proud z baterie"]
     v: "Rozhoduje změna, ne samotná přítomnost pole. Buď se pohybuje magnet, cívka, nebo se mění proud, který pole vytváří."
   - o: "Cívka má 200 závitů a tok se změní o 0,01 Wb za 0,5 s. Jaké se indukuje napětí?"
     s: "4 V"
@@ -253,8 +253,8 @@ otazky:
     d: 3
     cas: 120
   - o: "Kde se v generátoru indukuje střídavé napětí?"
-    s: "Ve vinutí, kolem kterého se točí magnetické pole"
-    n: ["V ložiskách", "V turbíně", "V regulátoru vody"]
+    s: "Ve vinutí statoru, kterým prochází točivé pole rotoru"
+    n: ["V ložiskách", "V turbíně", "V budicím vinutí rotoru"]
     v: "Rotor vytváří pole a stator má vinutí, ve kterém se napětí indukuje. U malých strojů může být uspořádání opačné."
   - o: "Proč mají generátory pomaloběžných vodních turbín mnoho pólů?"
     s: "Aby i při malých otáčkách dávaly 50 Hz"
@@ -289,13 +289,13 @@ otazky:
     cas: 120
   - o: "Co znamená výkon elektrárny 3,5 MW?"
     s: "Dokáže dodávat 3 500 kW"
-    n: ["Vyrobí za rok 3,5 kWh", "Má napětí 3,5 milionu voltů", "Spotřebuje 3,5 tuny vody"]
+    n: ["Vyrobí za rok 3,5 kWh", "Má napětí 3,5 milionu voltů", "Vyrobí za den 3 500 kWh"]
     v: "Megawatt je milion wattů, tedy 3,5 MW = 3 500 kW. Kolik energie vyrobí, závisí na době provozu a průtoku vody."
     d: 2
 zaver:
 - marta: "Elektrárna běží, exkurze ví, proč se elektřina netočí zadarmo. Ota pozdravuje."
 - viktor: "Nejvíc mě dostalo, že cívka umí vyrobit tisíce voltů při obyčejném vypnutí."
-- ty: "A to si na to dáme pozor i jinde, třeba u motorů."
+- ty: "A na to si dáme pozor i jinde, třeba u motorů."
 - marta: "Nahoře nad Obřany stojí vysílač. Něco tam ladí na špatnou frekvenci."
 zdroje:
 - ["ČEZ: Malá vodní elektrárna Brno Kníničky", "https://www.cez.cz/cs/o-cez/vyrobni-zdroje/obnovitelne-zdroje/voda/vodni-elektrarny/ceska-republika/brno-kninicky-58169"]

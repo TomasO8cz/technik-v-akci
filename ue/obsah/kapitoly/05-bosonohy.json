@@ -39,7 +39,7 @@
   },
   {
    "klic": "mistr",
-   "jmeno": "Mistr Kolář",
+   "jmeno": "Mistr Novotný",
    "role": "mistr odborného výcviku",
    "barva": "#f59e0b"
   },
@@ -170,7 +170,7 @@
     }
    ],
    "odmena": 2000,
-   "dokonceno": "Mistr Kolář přikývl. To prý dělá jednou za rok."
+   "dokonceno": "Mistr Novotný přikývl. To prý dělá jednou za rok."
   },
   {
    "id": "05-m2",
@@ -320,7 +320,7 @@
     },
     {
      "kdo": "lektorka",
-     "text": "Výborně. Zapnout a poslouchat, přístroj mluví. Při výboji se nikdo pacienta nedotýká. Defibrilátor smí použít každý."
+     "text": "Výborně. Zapnout a poslouchat, přístroj mluví. Při analýze ani při výboji se nikdo pacienta nedotýká. Defibrilátor smí použít každý."
     },
     {
      "kdo": "ty",
@@ -371,7 +371,7 @@
     "lat": 49.17334,
     "lon": 16.55178
    },
-   "problem": "Mistr Kolář připravil modelovou situaci a chce vidět celý postup.",
+   "problem": "Mistr Novotný připravil modelovou situaci a chce vidět celý postup.",
    "temata": [
     "Pět bezpečnostních pravidel",
     "Účinky proudu",
@@ -384,7 +384,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Ostatní za čáru. Vypínám, zamykám, ověřuji. Teprve teď k figuríně."
+     "text": "Ostatní za čáru. Vypínám hlavní vypínač a hned k figuríně. Zamknout a ověřit musím, než sáhnu do rozvaděče."
     },
     {
      "kdo": "mistr",
@@ -426,12 +426,17 @@
    ],
    "kroky": [
     {
-     "nazev": "Zajistit pracoviště",
-     "hlaska": "Lidi stranou, vypnout, zamknout.",
+     "nazev": "Vypnout proud a odsunout lidi",
+     "hlaska": "Hlavní vypínač, hned.",
      "tema": "Pět bezpečnostních pravidel"
     },
     {
-     "nazev": "Ověřit stav bez napětí",
+     "nazev": "Zachránit figurínu",
+     "hlaska": "Třicet ku dvěma.",
+     "tema": "První pomoc a hašení"
+    },
+    {
+     "nazev": "Zamknout a ověřit stav bez napětí",
      "hlaska": "Zkoušečka třikrát.",
      "tema": "Pět bezpečnostních pravidel"
     },
@@ -446,24 +451,19 @@
      "tema": "Účinky proudu"
     },
     {
-     "nazev": "Zachránit figurínu",
-     "hlaska": "Třicet ku dvěma.",
-     "tema": "První pomoc a hašení"
-    },
-    {
      "nazev": "Uhasit cvičný požár",
      "hlaska": "Který přístroj?",
      "tema": "První pomoc a hašení"
     }
    ],
    "odmena": 4500,
-   "dokonceno": "Oba máte zápis o zaškolení. Teď vás Marta pustí i k silovým rozvodům."
+   "dokonceno": "Oba máte zápis o zaškolení. Teď vás Marta pustí i k silovým rozvodům, ale jen podle pokynů a po vypnutí."
   }
  ],
  "zaver": [
   {
    "kdo": "marta",
-   "text": "Zápisy o zaškolení mám. Teď už vám můžu svěřit i silové rozvody."
+   "text": "Zápisy o zaškolení mám. Teď už vás podle pokynů elektrotechnika pustím i k silovým rozvodům."
   },
   {
    "kdo": "viktor",
@@ -475,7 +475,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Začnete pořádně od základů. V Židenicích topí topidlo tak, že vybíjí jističe."
+   "text": "Začnete pořádně od základů. V Židenicích topí topidlo tak, že vyhazuje jističe."
   }
  ],
  "otazky": [
@@ -547,7 +547,7 @@
     "Zakryju je nebo ohradím",
     "Označím je jen křídou",
     "Zapamatuju si je a dám pozor",
-    "Přikryju je papírem nebo hadrem"
+    "Omotám je papírovou lepicí páskou nebo hadrem"
    ],
    "spravna": 0,
    "vysvetleni": "Páté pravidlo: živé části v blízkosti se zakryjí izolačním krytem nebo se k nim zamezí přístup. Pozornost sama nestačí.",
@@ -576,7 +576,7 @@
    "moznosti": [
     "Ten, kdo ho zamkl a ví, že je hotovo",
     "Kdokoli, komu chybí proud",
-    "Nejbližší soused",
+    "Kterýkoli elektrotechnik, který jde kolem",
     "Vždy jen majitel domu"
    ],
    "spravna": 0,
@@ -647,7 +647,7 @@
   {
    "id": "05-b02",
    "tema": "Účinky proudu",
-   "text": "Která cesta proudu tělem je nejnebezpečnější?",
+   "text": "Která z těchto cest proudu tělem je nejnebezpečnější?",
    "moznosti": [
     "Z levé ruky do nohou, vede přes srdce",
     "Z palce do ukazováčku téže ruky",
@@ -731,14 +731,14 @@
     "Doba nemá na následky žádný vliv"
    ],
    "spravna": 0,
-   "vysvetleni": "Ochranné přístroje proto vypínají velmi rychle, v koncových obvodech do desetin sekundy.",
+   "vysvetleni": "Ochranné přístroje proto vypínají velmi rychle, v koncových obvodech 230 V v síti TN nejpozději do 0,4 s.",
    "obtiznost": 1,
    "cas": 60
   },
   {
    "id": "05-b08",
    "tema": "Účinky proudu",
-   "text": "Jaký nejvyšší vybavovací proud má chránič, který chrání běžné zásuvky pro laiky?",
+   "text": "Jaký nejvyšší vybavovací proud smí mít chránič, který chrání běžné zásuvky pro laiky?",
    "moznosti": [
     "30 mA",
     "300 mA",
@@ -746,7 +746,7 @@
     "16 A"
    ],
    "spravna": 0,
-   "vysvetleni": "Chránič s proudem do 30 mA vypne dřív, než proud tělem ohrozí život. Hodnota 16 A patří jističi, ten chrání vedení.",
+   "vysvetleni": "Chránič do 30 mA většinou vypne dřív, než proud unikající tělem do země ohrozí život. Je to jen doplňková ochrana: současný dotyk fázového a středního vodiče nepozná. Hodnota 16 A patří jističi.",
    "obtiznost": 2,
    "cas": 60
   },
@@ -862,11 +862,11 @@
    "moznosti": [
     "Každý, přístroj sám radí, co dělat",
     "Jen lékař se specializací",
-    "Jen člověk starší 65 let",
-    "Jen majitel budovy"
+    "Jen člověk se zdravotnickým kurzem",
+    "Jen ten, komu to povolí záchranka"
    ],
    "spravna": 0,
-   "vysvetleni": "AED hlasem vede krok za krokem a výboj dá jen tehdy, když je potřeba. Při výboji se pacienta nikdo nesmí dotýkat.",
+   "vysvetleni": "AED hlasem vede krok za krokem a výboj dá jen tehdy, když je potřeba. Při analýze rytmu ani při výboji se pacienta nikdo nesmí dotýkat.",
    "obtiznost": 1,
    "cas": 60
   },

@@ -2,7 +2,7 @@ poradi: 3
 mestska_cast: Brno-Medlánky
 nazev: Adresy v technologickém parku
 tema: IP adresace a podsítě
-popis: "V technologickém parku se dvě firmy hádají o jednu adresu. Nauč se číst IPv4, masku a bránu, rozdělit síť na podsítě a najít, proč nejdou stránky."
+popis: "V technologickém parku se dva počítače hádají o jednu adresu. Nauč se číst IPv4, masku a bránu, rozdělit síť na podsítě a najít, proč nejdou stránky."
 obtiznost: 2
 rvp:
 - "18-20-M/01 Informační technologie, okruh Počítačové sítě: Adresace v síti, Připojení počítače k lokální síti, Routování mezi sítěmi"
@@ -19,10 +19,10 @@ postavy:
   petr: ["Admin Petr", "správce datového centra NetCore", "#0ea5e9"]
 uvod:
 - marta: "Medlánky, technologický park. Herní studio má výpadky a sousední laboratoř tvrdí, že za ně nemůže."
-- viktor: "Prý mají obě firmy stejnou IP adresu. To je jako dva domy s jedním číslem popisným."
+- viktor: "Prý mají dva počítače v jedné síti stejnou IP adresu. To je jako dva domy s jedním číslem popisným."
 - ty: "Přesně tak. Pošťák pak neví, kam s dopisem."
 - marta: "<b>IPv4 adresa</b> má <b>32 bitů</b>. Píšeme ji jako čtyři čísla od 0 do 255, protože každé z nich má <b>8 bitů</b>."
-- marta: "A pozor, od podsítí se dneska bude i počítat. Vezměte si papír."
+- marta: "A pozor, u podsítí se dneska bude i počítat. Vezměte si papír."
 mise:
 - nazev: Dva počítače, jedna adresa
   klient: Herní studio Pixelka
@@ -77,11 +77,11 @@ mise:
   - "Pro zařízení zbývá <b>2ⁿ − 2</b>: první adresa je síť, poslední broadcast."
   - "<b>/24</b> má 254 použitelných adres, <b>/25</b> 126, <b>/26</b> 62, <b>/27</b> 30, <b>/28</b> 14 a <b>/30</b> 2."
   - "Podsítě /26 začínají na 0, 64, 128 a 192."
-  - "Mezi podsítěmi předává data <b>router</b>."
+  - "Mezi podsítěmi předává data <b>router</b>. Na společném switchi je navíc oddělí až <b>VLAN</b>."
   kroky:
   - ["Spočítat potřebný počet podsítí", "Roboti, kamery, kanceláře, hosté."]
   - ["Určit masku a rozsahy", "Kde podsíť začíná a kde končí?"]
-  - ["Nastavit adresy robotům", "Sedmdesát sedmička patří kam?"]
+  - ["Nastavit adresy robotům", "Sedmasedmdesátka patří kam?"]
   - ["Ověřit oddělení podsítí", "Host se k robotovi dostat nemá."]
   odmena: 3500
   dokonceno: "Roboti jezdí, kamery natáčejí a hosté mají svou vlastní síť."
@@ -99,7 +99,7 @@ mise:
   - ty: "<b>DNS</b> překládá <b>jména na IP adresy</b>. Je to telefonní seznam internetu. Bez něj musíš znát čísla nazpaměť."
   - viktor: "Někdo sem ručně napsal adresu DNS serveru, který už neexistuje."
   - alena: "A jak můžeme mít všichni v kavárně jednu veřejnou adresu?"
-  - ty: "To zařídí <b>NAT</b> v routeru. Zevnitř má každý <b>soukromou adresu</b>, ven jdou všichni pod <b>jednou veřejnou</b>. Router si podle <b>portů</b> pamatuje, komu patří odpověď."
+  - ty: "To zařídí <b>NAT</b> v routeru. Uvnitř má každý <b>soukromou adresu</b>, ven jdou všichni pod <b>jednou veřejnou</b>. Router si podle <b>portů</b> pamatuje, komu patří odpověď."
   - ty: "A <b>výchozí brána</b> je adresa routeru. Posílá se na ni všechno, co nepatří do místní sítě."
   - viktor: "Opravuju DNS. Zkus to teď."
   - alena: "Jde to! Oběd na mě."
@@ -109,7 +109,7 @@ mise:
   - "<b>Výchozí brána</b> je router, přes který data odcházejí mimo místní síť."
   - "<b>NAT</b>: mnoho soukromých adres se ven tváří jako jedna veřejná."
   - "<b>IPv6</b> má 128 bitů, takže adres je dost pro každé zařízení."
-  - "Program <b>tracert</b> ukáže všechny routery po cestě k cíli."
+  - "Program <b>tracert</b> ukáže routery po cestě k cíli."
   kroky:
   - ["Ping na výchozí bránu", "Dostaneme se aspoň k routeru?"]
   - ["Ping na adresu v internetu", "Osm osm osm osm."]
@@ -131,12 +131,12 @@ mise:
   - ty: "Server má být pořád na stejné adrese, aby ho našli ostatní. Pevnou adresu ale vždy vybíráme <b>mimo rozsah, který DHCP rozdává</b>."
   - petr: "Správně. A spoj mezi dvěma routery?"
   - ty: "Tam stačí <b>/30</b>. Zbývají dvě použitelné adresy, pro každý router jedna."
-  - petr: "Mimochodem, ty levné routery s bleskem chodí i do datových center. Nikdo na ně nedává aktualizace. Mám to hlásit?"
+  - petr: "Mimochodem, ty levné routery s bleskem chodí i do datových center. Nikdo pro ně nevydává aktualizace. Mám to hlásit?"
   - ty: "Schovej účtenku i krabici. Budeme je potřebovat."
   poznamky:
   - "Servery a tiskárny mívají <b>pevnou adresu</b> mimo rozsah DHCP."
   - "Pro spoj dvou routerů stačí podsíť <b>/30</b> se dvěma použitelnými adresami."
-  - "Stopa: levné routery <b>SidiVolt</b> bez aktualizací, Petr má účtenku."
+  - "Stopa: levné routery <b>SidiVolt</b> bez aktualizací, od Petra máme účtenku."
   kroky:
   - ["Navrhnout rozsah pro servery", "Pevné adresy mimo DHCP.", "Adresa a maska"]
   - ["Rozdělit síť na podsítě", "Servery, správa, zálohy.", "Podsítě"]
@@ -188,7 +188,7 @@ otazky:
     v: "DHCP nastaví vše, co počítač potřebuje pro komunikaci v síti i mimo ni. MAC adresu má síťová karta od výrobce."
   - o: "Proč má síťová tiskárna mít stálou IP adresu?"
     s: "Aby ji počítače našly pořád na stejném místě"
-    n: ["Aby tiskla rychleji a tišeji", "Aby nepotřebovala masku podsítě", "Aby ji nebylo potřeba napájet"]
+    n: ["Aby se tisková data posílala mimo switch", "Aby nepotřebovala masku podsítě", "Protože DHCP přiděluje adresy jen počítačům"]
     v: "Kdyby se adresa tiskárny měnila, počítače by tiskly do prázdna. Stálou adresu lze nastavit ručně mimo rozsah DHCP, nebo rezervací v DHCP."
   - o: "Kolik různých hodnot může mít jedno z čísel v adrese IPv4?"
     s: "256"
@@ -237,7 +237,7 @@ otazky:
     cas: 90
   - o: "K čemu slouží první adresa v podsíti, například 192.168.10.0/24?"
     s: "Označuje celou síť, zařízení ji mít nesmí"
-    n: ["Je vyhrazená pro nejrychlejší počítač", "Dostane ji vždycky tiskárna", "Je to adresa DNS serveru"]
+    n: ["Je to adresa výchozí brány", "Posílají se na ni zprávy pro všechna zařízení", "Je to adresa DNS serveru"]
     v: "První adresa označuje síť jako celek, například ve směrovací tabulce. Poslední adresa je broadcast pro všechna zařízení v podsíti."
   - o: "Počítače 10.0.0.5/24 a 10.0.1.5/24 jsou zapojené do jednoho switche. Mohou spolu komunikovat přímo?"
     s: "Ne, jsou v různých sítích a potřebují router"
