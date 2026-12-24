@@ -43,7 +43,7 @@ mise:
   - "Nezapojený vstup má <b>neurčitý stav</b>. Pomůže rezistor pull-up nebo pull-down."
   - "<b>A/D převodník</b>: n bitů = 2ⁿ hodnot. Napětí = údaj / 2ⁿ · referenční napětí."
   - "<b>PWM</b>: průměrné napětí = střída · napájecí napětí."
-  - "Výstup čipu dá jen několik <b>miliampérů</b>. Pro relé a motory je tranzistor."
+  - "Výstup čipu dá jen <b>jednotky až desítky miliampérů</b>. Pro relé a motory je tranzistor."
   - "Čip na 3,3 V nemusí snést 5 V na vstupu. Pomůže dělič nebo převodník úrovní."
   - "Vzorkovací kmitočet musí být <b>větší než dvojnásobek</b> nejvyššího kmitočtu signálu."
   kroky:

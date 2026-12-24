@@ -269,11 +269,11 @@
    "nazev": "Bouřka nad lesem",
    "tema": "Ochrana před bleskem a přepětím",
    "blok": "Instalace a ochrany",
-   "popis": "Jímače, svody, uzemnění, přepěťové ochrany a chování za bouřky.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Penzion u lesa má hromosvod, který nikam nevede, a bouřka je za kopcem. Jímače, svody, uzemnění, přepěťové ochrany a chování za bouřky.",
+   "soubor": "kapitoly/21-utechov.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "22-zebetin",
