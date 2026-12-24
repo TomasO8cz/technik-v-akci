@@ -36,6 +36,11 @@ VEKTORY = {
     "pruzkum_budov": (BRNO1 + "Hosted/KAM_pruzkum_budov_OD_WGS_Projekt/FeatureServer/0",
                       "kod_ruian,npodl,strpodl,strecha,np1_1f,np1_2f,np1_3f,np1_4f,np1_5f,np2_1f",
                       "CC BY 4.0", ITEM + "d3afcb7538e04a258353a56e9e94b9cd"),
+    "maloobchod2021": (BRNO1 + "Hosted/KAM_Pruzkum_Maloobchodu_2021/FeatureServer/0",
+                       "sortiment,zbozi_typ,sluzba_typ,objekt,plocha,od_vd,do_vd,od_so,do_so,od_ne,do_ne,automat",
+                       "CC BY", ITEM + "86123d7416fe45318a0767da530ab9f3"),
+    "parkovaci_domy": (AGOL + "carparks_live1/FeatureServer/0", "name,capacity,Latitude,Longitude",
+                       "CC BY", ITEM + "d6c4f8fbcf0544a8b4ffd41570044a8f"),
     # sady pod CC BY-SA: odvozené vrstvy se vydávají pod stejnou licencí
     "chodniky": (AGOL + "chodniky/FeatureServer/0", "uklid",
                  "CC BY-SA 4.0", ITEM + "388a671c5bdb43dba171cc207dbb0657"),

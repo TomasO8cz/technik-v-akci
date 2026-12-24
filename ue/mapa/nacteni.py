@@ -48,6 +48,16 @@ def brno(name):
     return Layer(geoms, props)
 
 
+def brno_points(name):
+    """Sada bez geometrie, která má polohu jen v polích Latitude a Longitude."""
+    data = json.loads((SRC / f"{name}.geojson").read_text(encoding="utf-8"))
+    t = transformer()
+    props = [f["properties"] for f in data["features"] if f["properties"].get("Latitude")]
+    geoms = [shapely.Point(*t.transform(float(p["Longitude"]), float(p["Latitude"]))) for p in props]
+    log(f"  {name}: {len(props)}")
+    return Layer(geoms, props)
+
+
 def transformer(src="EPSG:4326", dst="EPSG:5514"):
     from pyproj import Transformer
     return Transformer.from_crs(src, dst, always_xy=True)

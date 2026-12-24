@@ -29,6 +29,9 @@ Souřadnice jsou S-JTSK (EPSG:5514) v metrech, výšky Bpv. Bloky 2 × 2 km maj�
 | `mobiliar/{blok}.geojson` | lampy s výškou a natočením, trakční stožáry, lavičky, koše, kontejnery s barvou, sušáky, klepadla, stojany na kola, sloupky, závory, hroby, herní prvky, parkovací místa s natočením a další |
 | `budovy_info/budovy.json`, `.csv` | podle `RUIAN_IBO`: podlaží, rok, konstrukce, účel, styl, tvar a barva střechy, barva a materiál fasády, obchody v přízemí |
 | `dmt_upraveny/{blok}.tif` | stejný formát jako `_raw/dmt`, ale v pruhu kolejí a silnic srovnaný na niveletu, takže šalina nezajede do svahu |
+| `parkoviste/parkoviste.geojson`, `P.png` | parkoviště celého Brna pro mapu ve hře: střed, `vjezd`, `nazev`, `druh` (`povrchove`, `parkovaci_dum`, `podzemni`, `p_r`), `mist` (s `mist_odhad`), `pristup`; bez stání u ulic a bez soukromých |
+| `obchody/{blok}.geojson`, `obchody.csv` | obchody, restaurace, služby: `typ`, `nazev`, `elektro` (druh prodejny), `otevreno`, `budova` (RUIAN_IBO), bod na fasádě, `uhel` ven do ulice, `sirka` výlohy, `misto` (`fasada`, `uvnitr`, `volne`), `v_centru` |
+| `obchody/styly.json`, `textury/` | vlastní návrh výloh a vývěsních štítů podle typu (bez cizích log), název dokreslí hra |
 | `mosty3d/{blok}.geojson` | 3D model mostů města (trojúhelníky `[E, N, výška]`) |
 | `okoli/` | 6 km za hranicí města: terén 16 m, ortofoto 4 m, lesy, voda, zástavba, domy, silnice (`popis.json` popisuje dlaždice) |
 
@@ -50,7 +53,9 @@ Patří do `ZDROJE.md` a do menu „Zdroje a licence“ ve hře.
 | Plochy zeleně, technické prvky, stromy a keře, lampy, mobiliář, koše, kontejnery, hroby, průzkum budov, DMT, digitální model povrchu, 3D mosty | Statutární město Brno, data.brno.cz | CC BY 4.0, upraveno |
 | Chodníky, přechody, úseky placeného stání | data.brno.cz | CC BY-SA 4.0; odvozené vrstvy `povrchy`, `linie`, `znaceni` a `mobiliar` jsou proto pod CC BY-SA 4.0 |
 | Registr budov a parcel (RÚIAN), ortofoto, DMR 5G | ČÚZK | CC BY 4.0, upraveno |
-| Silnice, koleje, ploty, voda, parkoviště, okolí | přispěvatelé OpenStreetMap (výřezy BBBike a openstreetmap.fr) | ODbL |
+| Parkovací domy (obsazenost), průzkum maloobchodu 2021 | data.brno.cz | CC BY, upraveno |
+| Obchody, restaurace a parkoviště (`obchody/`, `parkoviste/`) | OpenStreetMap a data.brno.cz | ODbL |
+| Silnice, koleje, ploty, voda, okolí | přispěvatelé OpenStreetMap (výřezy BBBike a openstreetmap.fr) | ODbL |
 
 Adresy jednotlivých sad jsou v `zdroje.py`. Data Googlu se nepoužívají. Z hry hrejbrno.cz není převzatý žádný kód ani modely.
 

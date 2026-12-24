@@ -15,7 +15,9 @@ import budovy  # noqa: E402
 import linie  # noqa: E402
 import mobiliar  # noqa: E402
 import nacteni  # noqa: E402
+import obchody  # noqa: E402
 import okoli  # noqa: E402
+import parkoviste  # noqa: E402
 import povrchy  # noqa: E402
 import stromy  # noqa: E402
 import teren  # noqa: E402
@@ -24,7 +26,7 @@ from spolecne import RAW, SRC, Raster, all_blocks, block_box, block_name, distri
 
 VEKTORY = ["plochy_zelene", "technicke_prvky", "stromy_kere", "lampy", "mobiliar_nabytek", "mobiliar_doprava",
            "mobiliar_jine", "mobiliar_hriste", "mobiliar_voda", "kose", "kontejnery", "hroby", "pruzkum_budov",
-           "chodniky", "prechody", "placene_stani"]
+           "chodniky", "prechody", "placene_stani", "maloobchod2021"]
 
 
 def load(blocks):
@@ -32,6 +34,7 @@ def load(blocks):
     area = unary_union([block_box(b, 100) for b in blocks])
     bounds = area.bounds
     data = {name: nacteni.brno(name) for name in VEKTORY}
+    data["parkovaci_domy"] = nacteni.brno_points("parkovaci_domy")
     data["osm_roads"] = nacteni.osm("brno.osm.pbf", "lines", bounds, lambda t: "highway" in t)
     data["osm_rails"] = nacteni.osm("brno.osm.pbf", "lines", bounds, lambda t: "railway" in t)
     data["osm_water"] = nacteni.osm("brno.osm.pbf", "lines", bounds, lambda t: "waterway" in t)
@@ -91,6 +94,10 @@ def main():
     log("budovy…")
     table = budovy.build(blocks, data, gj, RAW / "budovy_info")
     log(f"  {len(table)} budov")
+    log("parkoviště…")
+    parkoviste.build(blocks, data, gj, RAW / "parkoviste")
+    log("obchody…")
+    obchody.build(blocks, data, gj, RAW / "obchody")
     log(f"3D mosty: {teren.bridges3d(blocks, RAW / 'mosty3d')} trojúhelníků")
     if not args.bez_okoli:
         log("okolí…")
