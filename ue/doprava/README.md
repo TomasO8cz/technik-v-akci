@@ -1,0 +1,86 @@
+# Doprava
+
+Data pro provoz ve hře. Souřadnice jsou v UE cm podle [`ue/KONTRAKT.md`](../KONTRAKT.md), výšku dopočítá hra.
+Natočení `yaw` je v stupních Unrealu (0 = +X, kladně k +Y).
+
+## Tramvajové koleje: `koleje.json`
+
+Celá brněnská síť včetně Modřic: 176 km os kolejí, 255 výhybek proti hrotu, 110 křížení, smyčky a vozovny.
+Ke všem 195 tramvajovým vzorům jízd z `ue/dpmb/dpmb.json` je trasa po konkrétních kolejích.
+
+| Klíč | Obsah |
+|---|---|
+| `uzly` | `x`, `y`, `typ`: `vyhybka`, `krizeni`, `konec` (zarážka), `spoj` |
+| `koleje` | úseky mezi uzly, viz níž |
+| `vyhybky` | výhybky, kde se dá volit směr |
+| `krizeni` | místa, kde se koleje jen kříží |
+| `trasy` | trasy linek po kolejích |
+| `vzory` | `{vzor, trasa}`: vzor z `dpmb.json` → index v `trasy` |
+
+### Kolej
+
+`body` je plochý seznam `[x0, y0, x1, y1, …]` od uzlu `a` k uzlu `b`. Je to osa koleje (rozchod 1435 mm),
+už vyhlazená: mezi sousedními body se směr mění o pár stupňů a na sousední úseky navazuje bez zlomu,
+takže stačí lineární interpolace.
+
+- `smer`: 1 = jezdí se jen od `a` k `b` (brněnské trati mají koleje v obou směrech zvlášť, jezdí se vpravo),
+  0 = oběma směry.
+- **Stav jízdy** je `(kolej, obracene, s)`; `obracene` 1 znamená od `b` k `a`, `s` je vzdálenost v cm od místa,
+  kde se na úsek vjelo.
+- `dal_b` / `dal_a`: kam se dá pokračovat z konce `b` (jízda dopředu) / z konce `a` (jízda obráceně),
+  jako `[kolej, obracene]`. Prázdné = konec koleje.
+- `druh`: `trat`, `vozovna`, `odstavna`, `manipulacni`, `spojka`.
+- `v` km/h, `delka` cm, `polomer_min` cm (nejtěsnější oblouk), `tunel`, `most`, `vrstva`, `mc`.
+- `linky`: které linky tudy jedou. `zastavky`: `{zastavka, obracene, s}`, kde má v tom směru zastavit čelo vozu
+  (`zastavka` je index v `dpmb.json`).
+
+### Výhybky a řízení šaliny
+
+Záznam výhybky: `z` = `{kolej, obracene}`, po které se k ní přijíždí; `moznosti` seřazené zleva doprava
+(`kolej`, `obracene`, `smer`: `vlevo` / `rovne` / `vpravo`); `vychozi` = index nejčastěji používané větve;
+`cislo` = číslo výhybky z OSM; `v` = 15 km/h přes hrot.
+
+- Hráč místo zatáčení volí větev před výhybkou. Po najetí prvního podvozku na uzel se volba zamkne.
+- Vůz si musí pamatovat projeté úseky, aby zadní články jely po stejné větvi jako první.
+- Automatická šalina volbu nepotřebuje: další úsek má ve své trase.
+- Výhybka se hledá podle dvojice `z`; u úseku se dvěma a více položkami v `dal_*` záznam vždy je.
+
+### Trasy
+
+`{linka, cil, zacatek, koleje, zastavky, s}`: `koleje` je seznam `[kolej, obracene]` po sobě, `zacatek` je
+vzdálenost první zastávky od začátku prvního úseku, `s` jsou vzdálenosti zastávek v cm od té první.
+Nahrazují pro šaliny pole `trasy` a `vzdalenost` z `dpmb.json`; délky se liší o jednotky procent.
+
+### Zapojení do hry
+
+- Šaliny vést přesně po ose koleje, **bez posunu 160 cm doprava**, který `TVATransit` dnes používá.
+  Každý podvozek umístit zvlášť podle své vzdálenosti na trase.
+- Kolejnice kreslit ze stejných `body`. Surová čára z OSM se v obloucích liší až o desítky centimetrů.
+- Rychlost v oblouku: přibližně `v [m/s] = sqrt(0,65 · polomer_min [m])`.
+
+### Jak přesná data jsou
+
+- Poloha kolejí je z OpenStreetMap. Výhybky a jejich čísla také.
+- Směr jízdy je ze značek v OSM a z pořadí, v jakém úseky projíždějí linky. Koleje bez linky a bez značky
+  (hlavně vozovny) jsou obousměrné.
+- Vyhlazení oblouků a rychlosti (50 km/h na trati, 10 ve vozovně, 15 přes hrot) jsou odhad, pokud je OSM neuvádí.
+- Zatím nevyzkoušeno v Unrealu ani v prohlížeči.
+
+### Sestavení a kontrola
+
+```
+pip install osmium shapely pyproj numpy matplotlib
+python koleje.py                 # výřez OSM stáhne do ue/_raw/doprava/
+python zkontroluj_koleje.py      # návaznost, lomy, výhybky, trasy
+python nahled_koleje.py ceska.png --zastavka Česká --polomer 200
+```
+
+## Zdroje a licence
+
+Do titulků hry patří:
+
+- © přispěvatelé OpenStreetMap (ODbL), výřez BBBike
+- KORDIS JMK, jízdní řády GTFS (CC BY 4.0)
+- statutární město Brno, data.brno.cz (CC BY 4.0, CC BY-SA)
+
+`koleje.json` je pod ODbL 1.0. Trasy vznikly s pomocí `ue/dpmb/dpmb.json` (CC BY-SA 4.0).
