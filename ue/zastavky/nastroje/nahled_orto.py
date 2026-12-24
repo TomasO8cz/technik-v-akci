@@ -15,7 +15,7 @@ import time
 import urllib.parse
 import urllib.request
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORTO = "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer/export"
@@ -85,9 +85,13 @@ def main():
         d.line([(x, y), (x + 40 * math.cos(a), y + 40 * math.sin(a))], fill=(0, 255, 0), width=3)
         q = z["properties"]
         d.rectangle([0, 0, px, 16], fill=(0, 0, 0))
-        d.text((4, 2), f"{i} {q['nazev']} [{q['typ']}] {'/'.join(q['druhy'])} odj {q['odjezdu_vsedni']} "
-                       f"{'pristresek ' + q['pristresek']['typ'] + ' ' + q['pristresek']['zdroj'] if q['pristresek'] else 'bez pristresku'}"
-               .encode("ascii", "replace").decode(), fill=(255, 255, 255))
+        try:
+            pismo = ImageFont.truetype("DejaVuSans.ttf", 12)
+        except OSError:
+            pismo = ImageFont.load_default()
+        d.text((4, 2), font=pismo, text=f"{i} {q['nazev']} [{q['typ']}] {'/'.join(q['druhy'])} odj {q['odjezdu_vsedni']} "
+                       f"{'pristresek ' + q['pristresek']['typ'] + ' ' + q['pristresek']['zdroj'] if q['pristresek'] else 'bez pristresku'}",
+               fill=(255, 255, 255))
         sheet.paste(im, ((k % cols) * px, (k // cols) * px))
     sheet.save(out, quality=88)
     print(out)
