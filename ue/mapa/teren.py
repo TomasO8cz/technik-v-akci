@@ -7,17 +7,17 @@ import json
 import struct
 
 import numpy as np
+import shapely
 from PIL import Image
 
-from linie import smooth
-from povrchy import VOZOVKY, highway, on_bridge, road_width, underground
+from povrchy import VOZOVKY, highway, road_width
 from spolecne import BLOCK, SRC, block_bounds, block_box, block_name, densify, feature, write_geojson
 
 STEP = 4.0
 N = int(BLOCK / STEP) + 1        # 501 uzlů, řádek 0 je sever (jako _raw/dmt)
 
 
-def corrected(block, data, dmt):
+def corrected(block, dmt, heights):
     x0, y0, _x1, y1 = block_bounds(block)
     xs, ys = x0 + np.arange(N) * STEP, y1 - np.arange(N) * STEP
     gx, gy = np.meshgrid(xs, ys)
@@ -27,24 +27,27 @@ def corrected(block, data, dmt):
     half = np.zeros(z.shape, np.float32)
 
     corridors = []
-    area = block_box(block, 12)
-    for g, t in data["osm_rails"].items(area):
-        if t.get("railway") in ("tram", "rail", "light_rail") and not underground(t) and not on_bridge(t):
-            corridors.append((g, 1.5))
-    for g, t in data["osm_roads"].items(area):
-        if highway(t) in VOZOVKY and not underground(t) and not on_bridge(t):
-            corridors.append((g, (road_width(t) or 6) / 2))
+    net = heights.net
+    for i in heights.ways_in(block_box(block, 12)):
+        w = net.ways[i]
+        if w.bridge or w.tunnel or w.kind == "chodnik" or (w.kind == "silnice" and highway(w.tags) not in VOZOVKY):
+            continue
+        xy = densify(net.xy[w.verts], 2.0)
+        if len(xy) < 2:
+            continue
+        line = shapely.linestrings(net.xy[w.verts])
+        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(net.xy[w.verts], axis=0).T))])
+        h = np.interp(shapely.line_locate_point(line, shapely.points(xy)), s, heights.z[w.verts])
+        ground = h - dmt.at(xy[:, 0], xy[:, 1]) < 2.5     # výš nad terénem je most, ten se nedosypává
+        if ground.sum() < 2:
+            continue
+        width = 3.0 if w.net == "koleje" else road_width(w.tags) or 6
+        corridors.append((xy[ground], h[ground], width / 2))
     span = 3
     offs = np.arange(-span, span + 1)
     di, dj = np.meshgrid(offs, offs, indexing="ij")
     di, dj = di.ravel(), dj.ravel()
-    for g, w in corridors:
-        if g.geom_type != "LineString":
-            continue
-        xy = densify(g.coords, 2.0)
-        if len(xy) < 2:
-            continue
-        h = smooth(dmt.at(xy[:, 0], xy[:, 1]), 7)
+    for xy, h, w in corridors:
         reach = min(w + 2.9, span * STEP)                 # 2,9 m = úhlopříčka buňky / 2
         c = np.rint((xy[:, 0] - x0) / STEP).astype(int)
         r = np.rint((y1 - xy[:, 1]) / STEP).astype(int)
@@ -74,11 +77,32 @@ def corrected(block, data, dmt):
     fill = np.isfinite(best) & (z < target) & (best <= half + 1)  # pod vozovkou dosypat
     out = z.copy()
     out[cut | fill] = target[cut | fill]
+    under_bridges(out, gx, gy, heights, block_box(block, 30))
     return out, float(np.nanmax(np.abs(out - z))) if np.isfinite(z).any() else 0.0
 
 
-def build(block, data, dmt, outdir):
-    z, moved = corrected(block, data, dmt)
+def under_bridges(out, gx, gy, heights, area):
+    """Pod mostem nesmí zůstat hliněná hráz: uzly v ulici pod ním klesnou na úroveň vozovky."""
+    for b in heights.bridges_in(area):
+        corridors = b.corridors()
+        if corridors is None:
+            continue
+        zone = b.footprint.buffer(0.5).intersection(corridors.buffer(6.0))
+        if zone.is_empty:
+            continue
+        x0, y0, x1, y1 = zone.bounds
+        rows, cols = np.nonzero((gx >= x0) & (gx <= x1) & (gy >= y0) & (gy <= y1))
+        if not len(rows):
+            continue
+        xy = np.column_stack([gx[rows, cols], gy[rows, cols]])
+        inside = shapely.contains_xy(zone, xy[:, 0], xy[:, 1])
+        if inside.any():
+            rows, cols = rows[inside], cols[inside]
+            out[rows, cols] = np.minimum(out[rows, cols], b.floor(xy[inside]) - 0.05)
+
+
+def build(block, dmt, heights, outdir):
+    z, moved = corrected(block, dmt, heights)
     outdir.mkdir(parents=True, exist_ok=True)
     Image.fromarray(np.nan_to_num(z, nan=0.0).astype(np.float32), mode="F").save(
         outdir / f"{block_name(block)}.tif")

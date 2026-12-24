@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import budovy  # noqa: E402
 import linie  # noqa: E402
 import mobiliar  # noqa: E402
+import mosty  # noqa: E402
 import nacteni  # noqa: E402
 import obchody  # noqa: E402
 import okoli  # noqa: E402
@@ -72,6 +73,10 @@ def main():
     data = load(blocks)
     log(f"načteno za {time.time() - t0:.0f} s")
 
+    log("výšky silnic a kolejí, mosty…")
+    heights = mosty.Result(data)
+    mosty.write(heights, blocks, RAW / "vysky", RAW / "mosty")
+
     stats = {}
     for i, block in enumerate(blocks):
         name = block_name(block)
@@ -83,10 +88,10 @@ def main():
         parts = povrchy.build(block, data, RAW / "povrchy")
         s = {"povrchy": sum(len(v) for v in parts.values())}
         s["stromy"] = stromy.build(block, data, parts, dmt, dmp, RAW / "stromy")
-        s["mobiliar"] = mobiliar.build(block, data, parts, dmt, RAW / "mobiliar")
-        s["linie"] = linie.build(block, data, parts, dmt, dmp, poles_in(block, data), RAW / "linie")
+        s["mobiliar"] = mobiliar.build(block, data, parts, dmt, RAW / "mobiliar", heights)
+        s["linie"] = linie.build(block, data, parts, dmt, poles_in(block, data), RAW / "linie", heights)
         s["znaceni"] = znaceni.build(block, data, parts, dmt, RAW / "znaceni")
-        s["teren_posun_max_m"] = round(teren.build(block, data, dmt, RAW / "dmt_upraveny"), 1)
+        s["teren_posun_max_m"] = round(teren.build(block, dmt, heights, RAW / "dmt_upraveny"), 1)
         stats[name] = s
         log(f"[{i + 1}/{len(blocks)}] {name} {s} ({time.time() - t0:.0f} s)")
 

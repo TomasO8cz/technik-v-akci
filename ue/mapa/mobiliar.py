@@ -106,7 +106,7 @@ def parked(poly, roads, add, blocked):
             add(q[0], q[1], "parkovaci_misto", uhel=bearing(*direction))
 
 
-def build(block, data, parts, dmt, outdir):
+def build(block, data, parts, dmt, outdir, heights):
     area = block_box(block)
     wide = block_box(block, 30)
     x0, y0, x1, y1 = area.bounds
@@ -128,7 +128,8 @@ def build(block, data, parts, dmt, outdir):
         if dedupe and near(x, y, typ, dedupe):
             return False
         taken.setdefault((typ, int(x // 4), int(y // 4)), []).append((x, y))
-        feats.append(point(x, y, dmt.at(x, y), typ=typ, **props))
+        deck = heights.on_deck(x, y)
+        feats.append(point(x, y, dmt.at(x, y) if deck is None else deck, typ=typ, **props))
         return True
 
     def points_of(layer):

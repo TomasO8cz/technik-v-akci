@@ -41,20 +41,6 @@ def smooth(z, k=5):
     return np.convolve(pad, np.ones(k) / k, mode="valid")[:len(z)]
 
 
-def deck_profile(xy, dmt, dmp):
-    """Výška mostovky: povrch z DMP, očištěný o auta a koruny stromů nad mostem."""
-    z = dmp.at(xy[:, 0], xy[:, 1]).astype(np.float64)
-    ends = dmt.at(xy[[0, -1], 0], xy[[0, -1], 1]).astype(np.float64)
-    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(xy, axis=0).T))])
-    straight = np.interp(s, [0, max(s[-1], 1e-6)], ends)
-    k = 7
-    pad = np.pad(z, k // 2, mode="edge")
-    med = np.array([np.median(pad[i:i + k]) for i in range(len(z))])
-    med = np.where((np.abs(med - straight) > 3.5) | ~np.isfinite(med), straight, med)
-    med[0], med[-1] = ends
-    return smooth(med)
-
-
 class Clip:
     """Zahustí linii, ořízne ji na blok a vrací kusy i s výškou z dané funkce."""
 
@@ -127,8 +113,8 @@ def crossing_lines(block, data):
     return out
 
 
-def build(block, data, parts, dmt, dmp, poles, outdir):
-    """poles = [(x, y)] trakčních stožárů v bloku (z městských lamp)."""
+def build(block, data, parts, dmt, poles, outdir, heights):
+    """poles = [(x, y)] trakčních stožárů v bloku (z městských lamp), heights = mosty.Result."""
     area = block_box(block)
     clip = Clip(area)
     wide = block_box(block, 25)
@@ -191,12 +177,8 @@ def build(block, data, parts, dmt, dmp, poles, outdir):
             for xy, z in clip(g, ground):
                 feats.append(feature(line3(xy, z), typ=typ, tunel=True))
             continue
-        if on_bridge(t):
-            full = densify(g.coords, 4.0)
-            deck = deck_profile(full, dmt, dmp)
-            zfn = _interp_along(full, deck)
-        else:
-            zfn = lambda xy: smooth(ground(xy))  # noqa: E731
+        profile = heights.profile(t.get("osm_id", 0), "koleje")
+        zfn = _interp_along(*profile) if profile else lambda xy: smooth(ground(xy))
         for xy, z in clip(g, zfn, 3.0):
             feats.append(feature(line3(xy, z), typ=typ, most=True if on_bridge(t) else None,
                                  pouzivana=None if t.get("service") is None else "vlecka"))
@@ -208,10 +190,12 @@ def build(block, data, parts, dmt, dmp, poles, outdir):
             continue
         if t.get("trolley_wire") != "yes" and t.get("trolleywire") not in ("yes", "both", "forward", "backward"):
             continue
+        profile = heights.profile(t.get("osm_id", 0))
+        base = _interp_along(*profile) if profile else lambda xy: smooth(ground(xy))
         for side in (-0.3, 0.3):
             shifted = shapely.offset_curve(g, side + (1.5 if t.get("oneway") != "yes" else 0))
             for part in lines_of(shifted):
-                for xy, z in clip(part, lambda xy: smooth(ground(xy)) + BUS_WIRE):
+                for xy, z in clip(part, lambda xy: base(xy) + BUS_WIRE):
                     feats.append(feature(line3(xy, z), typ="trolej_trolejbus"))
                     if side < 0:
                         wires += [(x, y, h) for (x, y), h in zip(xy, z)]
@@ -238,11 +222,10 @@ def build(block, data, parts, dmt, dmp, poles, outdir):
             if width is None:
                 continue
             if on_bridge(t):
-                full = densify(g.coords, 3.0)
-                if len(full) < 2:
+                profile = heights.profile(t.get("osm_id", 0), "koleje" if layer == "osm_rails" else "cesty")
+                if not profile:
                     continue
-                zfn = _interp_along(full, deck_profile(full, dmt, dmp))
-                for xy, z in clip(g, zfn, 3.0):
+                for xy, z in clip(g, _interp_along(*profile), 3.0):
                     feats.append(feature(line3(xy, z), typ="most", druh=druh, sirka=round(width + 1.0, 1),
                                          uroven=t.get("layer")))
             elif t.get("tunnel") in ("yes", "building_passage") and layer == "osm_roads":
