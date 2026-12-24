@@ -235,7 +235,10 @@ def extend_decks(net, terrain, surface, deck):
 def heights(net, dmt, dmp):
     """Výška každého bodu sítě. Vrací (z, upravené body, body na mostě)."""
     terrain = dmt(net.xy)
-    terrain = np.where(np.isfinite(terrain), terrain, np.nanmedian(terrain))
+    good = np.isfinite(terrain)
+    if not good.all():                                         # za hranicí dat: nejbližší známá výška
+        from scipy.spatial import cKDTree
+        terrain[~good] = terrain[good][cKDTree(net.xy[good]).query(net.xy[~good])[1]]
     z = terrain.copy()
     for w in net.ways:                                         # běžný úsek: mírně vyhlazený terén
         if len(w.verts) >= 5:
@@ -464,7 +467,7 @@ def wall(line, bottom_of, top_of):
         return out
     low, high = bottom_of(xy), top_of(xy)
     for k in range(len(xy) - 1):
-        if high[k] - low[k] < 0.3 and high[k + 1] - low[k + 1] < 0.3:
+        if high[k] - low[k] < 0.3 or high[k + 1] - low[k + 1] < 0.3:   # žádné šikmé cípy
             continue
         a0, a1 = (*xy[k], low[k]), (*xy[k], high[k])
         b0, b1 = (*xy[k + 1], low[k + 1]), (*xy[k + 1], high[k + 1])
@@ -472,9 +475,50 @@ def wall(line, bottom_of, top_of):
     return out
 
 
-def model(b):
+def pillars(b, ground, corridors):
+    """Pilíře dlouhých mostů: po 22 a více metrech, mimo spodní ulice a jen kde je most vysoko."""
+    ends, spots = [], []
+    for i in b.ways:
+        v = b.net.ways[i].verts
+        for end in (v[0], v[-1]):
+            if not any(b.net.ways[wi].bridge for _u, _l, wi in b.net.adj[end] if wi != i):
+                ends.append(Point(b.net.xy[end]))
+    keep_out = None if corridors is None else corridors.buffer(1.0)
+    for i in b.ways:
+        line = LineString(b.net.xy[b.net.ways[i].verts])
+        for s in np.arange(2.0, line.length, 4.0):
+            p = line.interpolate(s)
+            if any(p.distance(q) < 12 for q in ends) or any(p.distance(q) < 22 for q, _l, _t in spots):
+                continue
+            if keep_out is not None and keep_out.contains(p):
+                continue
+            top, low = float(b.deck([(p.x, p.y)])[0]) - b.thick, float(ground([(p.x, p.y)])[0])
+            if top - low > 3.0:
+                spots.append((p, low, top))
+    half = 0.25 if b.kind == "chodnik" else 0.7
+    out = []
+    for p, low, top in spots:
+        square = shapely.box(p.x - half, p.y - half, p.x + half, p.y + half)
+        out += wall(square.exterior, lambda xy, low=low: np.full(len(xy), low - 0.3),
+                    lambda xy, top=top: np.full(len(xy), top))
+    return out
+
+
+def banked(b, ground, corridors, xy):
+    """Je v ose mostu za tímto místem násep? Jen tam má smysl opěra, jinde je most volný."""
+    seg = shapely.get_coordinates(b.segments[b.tree.nearest(shapely.points(xy))]).reshape(-1, 2, 2)
+    u = seg[:, 1] - seg[:, 0]
+    u /= np.maximum(np.linalg.norm(u, axis=1), 1e-6)[:, None]
+    reach = np.array([3.0, 6.0, 9.0, 12.0, 16.0, -3.0, -6.0, -9.0, -12.0, -16.0])
+    probes = (xy[:, None, :] + u[:, None, :] * reach[None, :, None]).reshape(-1, 2)
+    h = ground(probes).reshape(len(xy), -1)
+    h[shapely.contains_xy(corridors, probes[:, 0], probes[:, 1]).reshape(h.shape)] = -np.inf
+    return np.max(np.where(np.isfinite(h), h, -np.inf), axis=1) > b.floor(xy) + 3.0
+
+
+def model(b, ground):
     """Geometrie mostu: {'mostovka': trojúhelníky, 'opera': trojúhelníky, 'zabradli': linie 3D}."""
-    top, rings = triangles(b.footprint, b.deck)
+    top, rings = triangles(b.footprint, lambda p: b.deck(p) - 0.08)     # pásy vozovky leží na ní
     deck = list(top)
     deck += [tri[::-1] - np.array([0, 0, b.thick]) for tri in top]
     for ring in rings:
@@ -483,15 +527,19 @@ def model(b):
     walls = []
     corridors = b.corridors()
     if corridors is not None and not corridors.is_empty:
+        def up_to(height):
+            return lambda p: np.where(banked(b, ground, corridors, p), height(p), b.floor(p) - 0.6)
+
         inner = corridors.boundary.intersection(b.footprint.buffer(0.3))
         for part in lines_of(inner):
             if part.length > 0.8:
-                walls += wall(part, lambda p: b.floor(p) - 0.6, lambda p: b.deck(p) - b.thick)
+                walls += wall(part, lambda p: b.floor(p) - 0.6, up_to(lambda p: b.deck(p) - b.thick))
         if b.kind in ("zeleznice", "silnice"):                  # křídla: zakryjí mezeru za opěrou
             sides = b.footprint.boundary.intersection(corridors.buffer(7.0)).difference(corridors)
             for part in lines_of(sides):
                 if part.length > 0.8:
-                    walls += wall(part, lambda p: b.floor(p) - 0.6, lambda p: b.deck(p) - 0.05)
+                    walls += wall(part, lambda p: b.floor(p) - 0.6, up_to(lambda p: b.deck(p) - 0.1))
+    walls += pillars(b, ground, corridors)
     rails = []
     axis = b.segments
     ring = np.asarray(shapely.segmentize(b.footprint.exterior, 3.0).coords)[:, :2]
@@ -523,6 +571,7 @@ class Result:
         self.data = data
         self.dmt, self.dmp = Ground("dmt1m"), Ground("dmp1m")
         self.net = Net(load_ways(data))
+        self.outside = ~np.isfinite(self.dmt(self.net.xy))     # body sítě bez výškových dat
         self.z, self.edited = heights(self.net, self.dmt, self.dmp)
         self.bridges = find_bridges(self.net, self.z)
         under_bridges(self.net, self.z, self.bridges)
@@ -596,6 +645,8 @@ def write(result, blocks, outdir_heights, outdir_bridges):
     for w in net.ways:
         if w.net == "cesty" and not (w.bridge or w.tunnel or any(v in result.edited for v in w.verts)):
             continue
+        if result.outside[w.verts].mean() > 0.5:                # za hranicí výškových dat: nechat terén hry
+            continue
         xy, h = net.xy[w.verts], z[w.verts]
         block = key_of(*xy[len(xy) // 2])
         if block in known and len(xy) > 1:
@@ -610,9 +661,9 @@ def write(result, blocks, outdir_heights, outdir_bridges):
     for b in result.bridges:
         c = b.footprint.representative_point()
         block = key_of(c.x, c.y)
-        if block not in known:
+        if block not in known or not np.isfinite(result.dmt([(c.x, c.y)])[0]):
             continue
-        parts = model(b)
+        parts = model(b, result.dmt)
         ids = [net.ways[i].id for i in b.ways]
         below = []
         for wi, p, h in b.under:
@@ -644,7 +695,8 @@ def write(result, blocks, outdir_heights, outdir_bridges):
         w = csv.writer(f)
         w.writerow(["E", "N", "druh", "nazev", "horni_vyska", "volna_vyska", "pod_mostem"])
         w.writerows(rows)
-    problems = [p for p in result.check() if key_of(p[0], p[1]) in known]
+    problems = [p for p in result.check()
+                if key_of(p[0], p[1]) in known and np.isfinite(result.dmt([p[:2]])[0])]
     with (outdir_bridges / "kontrola.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["E", "N", "osm_id_koleje", "osm_id_cesty", "cesta", "rozdil_vysek", "duvod"])

@@ -4,7 +4,7 @@ Doplňuje `Tools/download_data.py` a `Tools/build_map.py` o věci, které v map�
 
 ## Spuštění
 
-Stačí knihovny, které projekt už má (`numpy`, `pillow`, `shapely`, `pyproj`, `pyogrio`, `requests`).
+Stačí knihovny, které projekt už má (`numpy`, `pillow`, `shapely`, `pyproj`, `pyogrio`, `requests`, `mapbox_earcut`), a navíc `scipy` (`pip install scipy`).
 
 ```
 .venv\Scripts\python.exe -I mapa\stahnout.py                        # celé Brno i okolí (několik GB)
@@ -74,5 +74,7 @@ Adresy jednotlivých sad jsou v `zdroje.py`. Data Googlu se nepoužívají. Z hr
 - **Ploty u zahrad** (`plot` s `odhad: true`) jsou dopočítané z hranic parcel podél ulic.
 - **Stromy mimo městskou zeleň** (`zdroj: dmp`) jsou rozpoznané z výškového modelu. Poloha a výška sedí, druh se neví.
 - **Koleje a troleje** vycházejí z OSM; výška trolejí je jednotná.
+- **Mosty** mají správnou polohu a výšku, tvar je zjednodušený: rovná mostovka, opěry podél spodní ulice a hranaté pilíře po zhruba 25 m. Skutečné tvary má jen část mostů ve 3D modelu města (`mosty3d/`).
+- **`mosty/kontrola.csv`** vypisuje křížení ve stejné výšce, kde v OSM chybí most i přejezd (většinou vyšlapané pěšiny přes koleje).
 - **Čáry mezi pruhy** jsou podle počtu pruhů v OSM, ne podle skutečného značení. Směrové šipky chybí.
 - Zídky a ploty, které nejsou v OSM ani v pasportu zeleně, chybí. Přesnější by byla digitální technická mapa kraje, ta se ale stahuje jen po přihlášení přes NIA.

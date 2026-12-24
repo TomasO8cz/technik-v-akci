@@ -8,6 +8,7 @@ import argparse
 import json
 import sys
 import time
+import traceback
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -58,44 +59,65 @@ def poles_in(block, data):
     return out
 
 
+def one_block(block, data, heights):
+    name = block_name(block)
+    dmt = Raster.load(SRC / "dmt1m" / f"{name}.tif", block)
+    dmp = Raster.load(SRC / "dmp1m" / f"{name}.tif", block)
+    if dmt is None or dmp is None:
+        return None
+    parts = povrchy.build(block, data, RAW / "povrchy")
+    s = {"povrchy": sum(len(v) for v in parts.values())}
+    s["stromy"] = stromy.build(block, data, parts, dmt, dmp, RAW / "stromy")
+    s["mobiliar"] = mobiliar.build(block, data, parts, dmt, RAW / "mobiliar", heights)
+    s["linie"] = linie.build(block, data, parts, dmt, poles_in(block, data), RAW / "linie", heights)
+    s["znaceni"] = znaceni.build(block, data, parts, dmt, RAW / "znaceni")
+    s["teren_posun_max_m"] = round(teren.build(block, dmt, heights, RAW / "dmt_upraveny"), 1)
+    return s
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--casti", nargs="*", help="jen tyto městské části")
+    ap.add_argument("--jen-konec", action="store_true", help="přeskočit vrstvy po blocích (už jsou hotové)")
+    ap.add_argument("--jen-vrstvy", action="store_true",
+                    help="jen vrstvy po blocích (oprava vybraných bloků), souhrnné soubory neměnit")
     ap.add_argument("--bez-okoli", action="store_true", help="nezpracovávat krajinu za hranicí města")
-    ap.add_argument("--bloky", nargs="*", help="jen tyto bloky, např. -298_-581")
+    ap.add_argument("--bloky", help="jen tyto bloky oddělené čárkou, např. --bloky=-298_-581,-298_-580")
     args = ap.parse_args()
     t0 = time.time()
     gj = districts()
     blocks = selected_blocks(args.casti, gj)
     if args.bloky:
-        blocks = [b for b in all_blocks(gj) if block_name(b) in args.bloky]
+        blocks = [b for b in all_blocks(gj) if block_name(b) in args.bloky.split(",")]
     log(f"{len(blocks)} bloků, načítám zdroje…")
     data = load(blocks)
     log(f"načteno za {time.time() - t0:.0f} s")
 
     log("výšky silnic a kolejí, mosty…")
     heights = mosty.Result(data)
-    mosty.write(heights, blocks, RAW / "vysky", RAW / "mosty")
+    if not args.jen_vrstvy:
+        mosty.write(heights, blocks, RAW / "vysky", RAW / "mosty")
 
     stats = {}
-    for i, block in enumerate(blocks):
+    failed = []
+    for i, block in enumerate([] if args.jen_konec else blocks):
         name = block_name(block)
-        dmt = Raster.load(SRC / "dmt1m" / f"{name}.tif", block)
-        dmp = Raster.load(SRC / "dmp1m" / f"{name}.tif", block)
-        if dmt is None or dmp is None:
+        try:
+            s = one_block(block, data, heights)
+        except Exception:
+            log(f"{name}: CHYBA\n{traceback.format_exc()}")
+            failed.append(name)
+            continue
+        if s is None:
             log(f"{name}: chybí výšky, přeskakuji")
             continue
-        parts = povrchy.build(block, data, RAW / "povrchy")
-        s = {"povrchy": sum(len(v) for v in parts.values())}
-        s["stromy"] = stromy.build(block, data, parts, dmt, dmp, RAW / "stromy")
-        s["mobiliar"] = mobiliar.build(block, data, parts, dmt, RAW / "mobiliar", heights)
-        s["linie"] = linie.build(block, data, parts, dmt, poles_in(block, data), RAW / "linie", heights)
-        s["znaceni"] = znaceni.build(block, data, parts, dmt, RAW / "znaceni")
-        s["teren_posun_max_m"] = round(teren.build(block, dmt, heights, RAW / "dmt_upraveny"), 1)
         stats[name] = s
         log(f"[{i + 1}/{len(blocks)}] {name} {s} ({time.time() - t0:.0f} s)")
 
     (RAW / "povrchy" / "tridy.json").write_text(json.dumps(povrchy.TRIDY, ensure_ascii=False), encoding="utf-8")
+    if args.jen_vrstvy:
+        log(f"hotovo za {time.time() - t0:.0f} s" + (f", CHYBY v blocích: {failed}" if failed else ""))
+        return
     log("budovy…")
     table = budovy.build(blocks, data, gj, RAW / "budovy_info")
     log(f"  {len(table)} budov")
@@ -108,7 +130,7 @@ def main():
         log("okolí…")
         okoli.build(gj, RAW / "okoli")
     (RAW / "mapa_statistika.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"hotovo za {time.time() - t0:.0f} s")
+    log(f"hotovo za {time.time() - t0:.0f} s" + (f", CHYBY v blocích: {failed}" if failed else ""))
 
 
 if __name__ == "__main__":

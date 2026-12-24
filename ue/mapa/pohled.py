@@ -16,6 +16,7 @@ from PIL import Image
 from shapely.geometry import LineString, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mosty  # noqa: E402
 import nacteni  # noqa: E402
 from povrchy import VOZOVKY, highway, road_width  # noqa: E402
 from spolecne import BLOCK, RAW, SRC, Raster, block_name, densify, polygons_of, read_tiff  # noqa: E402
@@ -145,9 +146,8 @@ def buildings(scene, area, ground):
             for a, b in zip(ring[:-1], ring[1:]):
                 walls += [[(*a, base), (*b, base), (*b, top)], [(*a, base), (*b, top), (*a, top)]]
             scene.add(walls, (214, 196, 160))
-            tri = shapely.constrained_delaunay_triangles(poly)
-            scene.add([[(x, y, top) for x, y in np.asarray(t.exterior.coords)[:3, :2]] for t in tri.geoms],
-                      (150, 92, 72))
+            tri, _rings = mosty.triangles(poly, lambda xy, top=top: np.full(len(xy), top))
+            scene.add(tri, (150, 92, 72))
 
 
 def main():

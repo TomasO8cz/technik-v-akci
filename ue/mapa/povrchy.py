@@ -44,7 +44,9 @@ def road_width(tags):
 
 
 def underground(tags):
-    return tags.get("tunnel") in ("yes", "culvert", "building_passage") or tags.get("layer", "0").startswith("-")
+    """Pod zemí a neviditelné. Samotné layer=-1 bývá ulice v zářezu pod mostem, ta vidět je."""
+    return tags.get("tunnel") in ("yes", "culvert", "building_passage") or (
+        tags.get("layer", "0").startswith("-") and "yes" in (tags.get("covered"), tags.get("indoor")))
 
 
 def on_bridge(tags):
@@ -124,7 +126,8 @@ def collect(block, data, margin=0):
 
     def add(trida, geom):
         if trida and geom is not None and not geom.is_empty:
-            out.setdefault(trida, []).append(geom)
+            # oprava neplatných ploch umí vrátit i čáry, s těmi by sjednocení spadlo
+            out.setdefault(trida, []).extend(polygons_of(geom))
 
     for g, p in data["plochy_zelene"].items(area):
         add(zelen_trida(p.get("druh_bio_kod") or ""), g)
