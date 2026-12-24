@@ -587,3 +587,178 @@ def ur18():
 @vuz
 def _26tr():
     return solaris3("26tr", "Škoda 26Tr Solaris", "3301", trolej=True, pocet_2025=10)
+
+
+# ---------------- Solaris Urbino 18 čtvrté generace a Škoda 27Tr ----------------
+def _ur4(trolej):
+    T = Typ(W=1.275, ze=2.62, z0=.30, kol=dict(r=.525, R=.485, ring=0))
+    T.bok = simp(sm([(.02, .30), (.003, .42), (0, .7), (0, 1.25), (.012, 1.9), (.030, 2.42), (.042, 2.62), (.070, 2.73), (.13, 2.795), (.23, 2.82), (.36, 2.825)]), .002)
+    T.nos = dict(plan=sm([(0, 0), (.008, .40), (.030, .75), (.065, .98), (.115, 1.12), (.19, 1.215), (.28, 1.255), (.42, 1.275)], 4),
+                 prof=simp(sm([(.13, .30), (.055, .39), (.03, .55), (.018, .75), (.008, 1.0), (0, 1.15), (.012, 1.6), (.03, 2.1), (.05, 2.45), (.062, 2.62), (.075, 2.80), (.095, 2.905), (.14, 2.955), (.34, 2.965)]), .002), D=1.5)
+    T.zad = dict(plan=sm([(0, 0), (.003, .5), (.012, .92), (.04, 1.10), (.085, 1.20), (.15, 1.255), (.24, 1.275)], 4),
+                 prof=simp(sm([(.03, .30), (0, .46), (0, .90), (.018, .95), (.02, 1.5), (.03, 2.1), (.04, 2.62), (.06, 2.74), (.11, 2.80), (.20, 2.822), (.36, 2.825)]), .002), D=1.6)
+    T.podlaha = lambda x: float(np.interp(x, [0, 1.07], [.47, .31])) + .015
+    zp = 1.21                                       # spodek černého pásu
+
+    def pas(S, a, b, F, pr, zd):
+        S.side(rect(a, b, 0, .75), "cervena")
+        S.side(rect(.10 if zd else a, 17.80 if pr else b, zp, 2.815), "cerna")
+        if trolej:                                  # bílý pás nad okny se šikmými konci
+            if zd:
+                S.side(poly((4.66, 2.83), (5.04, 2.50), (7.0, 2.50), (7.0, 2.83)), "bila", .001)
+            else:
+                S.side(poly((8.3, 2.50), (13.0, 2.50), (13.38, 2.83), (8.3, 2.83)), "bila", .001)
+                S.side(poly((14.85, 2.50), (15.27, 2.50), (15.66, 2.83), (15.23, 2.83)), "bila", .001)
+    T.pas = pas
+
+    def okn(S, on, a, b, typ=0):
+        S.side(rect(a, b, 1.385, 2.445, .025), "sklo", -.004, on)
+        if typ in (1, 3):                           # posuvné ventilačky
+            S.side(rect(a - .01, b + .01, 1.965, 1.995), "tmavoseda", .008, on)
+            for m in ([(a + b) / 2] if typ == 1 else [a + (b - a) / 4, (a + b) / 2, a + (b - a) * .75]):
+                S.side(rect(m - .016, m + .016, 1.98 if typ == 1 or abs(m - (a + b) / 2) > .01 else 1.385, 2.45), "tmavoseda" if typ == 1 else "cerna", .006, on)
+        elif typ == 2:
+            q = .07 if b - a < 1.6 else .14
+            S.side(rect(a + q - .07, b - q + .07, 1.995, 2.465), "tmavoseda", .008, on)
+            S.side(rect(a + q, b - q, 2.05, 2.40), "displej", .011, on)
+        elif typ == 4:                              # snížené okno nad podběhem
+            S.side(poly((a - .05, 1.20), (b + .05, 1.20), (b + .05, 1.385), (b - .82, 1.40), (b - .92, 1.675), (a - .05, 1.68)), "cerna", .002, on)
+    T.okno = okn
+
+    def dv(S, a, b, prah="svetleseda"):
+        S.side(rect(a, b, .33, 2.46), "cerna", -.006, "R")
+        m = (a + b) / 2
+        for p, q in ((a + .06, m - .05), (m + .05, b - .06)):
+            S.side(rect(p, q, .45, 2.37, .012), "sklo", -.010, "R")
+        for x in (a, m, b):
+            S.side(rect(x - .007, x + .007, .33, 2.46), "podvozek", -.014, "R")
+        for p, q in ((a + .06, m - .05), (b - .06, m + .05)):
+            S.side(line(sm([(p, 1.275), (p + (q - p) * .35, 1.25), (p + (q - p) * .72, 1.12), (p + (q - p) * .93, .95), (q - (q - p) * .02, .80)], 4), .042), "zluta", -.004, "R")
+            d = .20 if q > p else -.20
+            S.side(rect(p - d * .2, p + d, 1.08, 1.235, .07), "cerna", .002, "R")
+        S.side(rect(a, b, .27, .335), prah, .012, "R")
+        S.side(poly((m - .18, 2.60), (m + .20, 2.60), (m + .24, 2.57), (m + .24, 2.50), (m - .13, 2.50)), "bila" if trolej and 5 < a < 13 else "tmavoseda", .035, "R")
+    T.dvere = dv
+
+    def podbeh(S, x):
+        """Hranatý červený lem kola s černou vložkou."""
+        S.side(poly((x - .72, 0), (x - .73, .75), (x - .585, 1.225), (x - .30, 1.34), (x + .44, 1.225), (x + .58, 1.10), (x + .67, .92), (x + .71, .75), (x + .715, 0)), "cervena", .010)
+        S.side(poly((x - .59, 0), (x - .575, .55), (x - .51, .88), (x - .39, 1.185), (x + .30, 1.085), (x + .53, .82), (x + .60, .58), (x + .605, 0)), "cerna", .003)
+        S.side(line([(x - .585, 1.225), (x - .39, 1.185), (x + .30, 1.085), (x + .44, 1.225)][:2], .008), "podvozek", .008)
+    T.podbeh = podbeh
+
+    def predek(S, F, cislo):
+        S.side(rect(16.28, 17.62, 1.16, 2.44, .04), "sklo", -.004, "L")
+        S.side(rect(16.92, 16.96, 1.16, 2.44), "cerna", .003, "L")
+        S.side(poly((17.55, 2.3), (18.6, 2.3), (18.6, 4), (17.79, 4), (17.68, 2.83), (17.55, 2.80)), "cerna")
+        S.side(rect(17.56, 18.6, 1.0, 2.5), "cerna")
+        S.side(rect(17.60, 17.795, .28, 1.3), "cerna", 0, "R")
+        # bílý panel: na straně dveří níž, u řidiče výš
+        h = sm([(-1.245, .90), (-1.10, .98), (-.80, 1.02), (-.45, 1.09), (-.10, 1.16), (.35, 1.19), (.8, 1.195), (1.10, 1.17), (1.245, 1.10)], 4)
+        S.end(Polygon([*h, (1.245, .60), (-1.245, .60)]), "bila", 0, mirror=False)
+        S.end(Polygon([*h, (1.245, 1.8), (-1.245, 1.8)]), "cerna", 0, mirror=False)
+        S.side(rnd(poly((17.84, 1.24), (17.975, 1.24), (17.935, 2.40), (17.84, 2.40)), .02), "sklo", -.004)
+        S.end(rnd(Polygon([(p, q + .075) for p, q in h if -1.09 <= p <= 1.09] + [(1.10, 2.44), (-1.10, 2.44)]), .04), "sklo", -.003, mirror=False)
+        S.end(rect(-1.08, 1.08, 2.50, 2.86, .04), "sklo", -.002, mirror=False)
+        S.end(rect(-.86, .86, 2.54, 2.82, .02), "displej", .001, mirror=False)
+        S.end(line([(-.70, 1.11), (-.25, 1.24), (.25, 1.30)], .026), "podvozek", .016, mirror=False)
+        S.end(line([(.05, 1.22), (.50, 1.27), (.95, 1.33)], .024), "podvozek", .016, mirror=False)
+        # nárazník: červený střed, šikmé černé světlomety
+        S.end(poly((-.01, .2), (.60, .2), (.75, .60), (.70, .615), (-.01, .60)), "cervena", .002)
+        S.end(rnd(poly((1.27, .54), (1.27, .82), (1.10, .80), (.82, .735), (.70, .685), (.60, .52), (.47, .30), (.47, .2), (.63, .2), (.70, .40), (.80, .575), (1.0, .60)), .01), "podvozek", .008)
+        S.end(poly((.645, .2), (.72, .40), (.82, .56), (1.0, .585), (1.27, .525), (1.27, .2)), "cervena", .008)
+        S.end(rnd(poly((.80, .38), (1.02, .40), (1.10, .49), (.88, .50)), .015), "podvozek", -.006)
+        svetlo(S, .955, .445, .036, d=-.002)
+        svetlo(S, .83, .655, .050, d=.012); svetlo(S, .975, .69, .052, d=.012)
+        S.end(line([(.74, .67), (.90, .735), (1.09, .775)], .016), "svetla_predni", .014)
+        S.end(poly((1.07, .64), (1.17, .63), (1.18, .75), (1.09, .74)), "oranzova", .013)
+        spz(S, "f", .46)
+        S.end(text(cislo, .115, .50, 1.0), "cervena", .004, mirror=False)
+    T.predek = predek
+
+    def zadek(S, cislo):
+        # černý roh se spojlerem a lampami
+        S.side(rect(.18, .235, .44, 2.80), "tmavoseda", .012)
+        S.side(poly((-.5, 1.62), (.03, 1.60), (.18, 1.27), (.18, 2.85), (-.5, 2.85)), "cerna", .004)
+        S.side(poly((-.5, .80), (.17, .80), (.17, 1.265), (.03, 1.59), (-.5, 1.61)), "bila")
+        okno(S, .58, 1.05, 1.385, 2.445, "R", r=.02)
+        S.end(poly((-1.10, 1.62), (1.10, 1.62), (1.16, 1.5), (1.24, 1.4), (1.24, 2.9), (-1.24, 2.9), (-1.24, 1.4), (-1.16, 1.5)), "cerna", .004, "r", mirror=False)
+        S.end(rect(-1.05, 1.05, 1.82, 2.56, .04), "sklo", -.004, "r", mirror=False)
+        S.end(rnd(poly((-1.02, 1.56), (1.02, 1.56), (.94, .63), (-.94, .63)), .03), "podvozek", -.004, "r", mirror=False)
+        S.end(rnd(poly((-1.008, 1.55), (1.008, 1.55), (.928, .64), (-.928, .64)), .03), "bila", 0, "r", mirror=False)
+        S.end(poly((-.933, .64), (.933, .64), (.945, .75), (-.945, .75)), "cervena", .001, "r", mirror=False)
+        for i in range(5):
+            S.end(rect(-.70, .70, 1.33 + i * .04, 1.35 + i * .04), "podvozek", -.012, "r", mirror=False)
+        lampa = poly((1.03, .76), (1.27, .70), (1.27, .87), (1.19, .90), (1.15, 1.28), (1.09, 1.30))
+        S.end(lampa, "podvozek", .010, "r")
+        q = lampa.buffer(-.014)
+        for a, b, m in ((0, .86, "svetla_zadni"), (.872, .985, "oranzova"), (.997, 1.07, "bila"), (1.082, 2, "svetla_zadni")):
+            S.end(q.intersection(box(0, a, 2, b)), m, .017, "r")
+        S.end(rect(-.22, .22, 2.66, 2.70, .01), "svetla_zadni", .010, "r", mirror=False)
+        S.end(rect(.74, .98, .50, .55, .01), "svetla_zadni", .006, "r")
+        spz(S, "r", 1.0)
+        S.end(affinity.scale(text(cislo, .115, .66, 1.16), -1, 1, origin=(0, 0)), "cervena", .004, "r", mirror=False)
+        S.side(poly((-.5, .1), (-.5, .55), (0, .475), (1.07, .305), (1.07, .1)), HOLE)
+    T.zadek = zadek
+    return T
+
+
+def solaris4(vid, nazev, cislo, trolej=False, **info):
+    T = _ur4(trolej)
+    L = 18.0
+    osy = (3.42, 9.44, 15.34)
+    xf, xr = 8.43, 6.86
+
+    def sp(S):
+        for x in osy:
+            if S.x0 < x < S.x1:
+                T.podbeh(S, x)
+        cisla(S, cislo, .115, 14.42, 1.06, "cervena")
+        blinkry(S, [x for x in (.72, 2.61, 4.30, 6.40, 8.58, 10.28, 13.41, 16.14) if S.x0 < x < S.x1], .40, rx=.05, rz=.022)
+        S.side(ell(15.97, 1.285, .065, .034, 12), "oranzova", .012)
+        spara(S, 13.30, .32, 1.21)
+    dz, ds = "zluta" if trolej else "svetleseda", "svetleseda"
+    ok = [(8.60, 10.38, 4), (11.88, 13.26, 1), (13.33, 14.71, 1), (14.81, 16.18, 2)]
+    ol = [(8.60, 10.38, 4), (10.50, 11.80, 0), (11.88, 13.26, 1), (13.33, 14.71, 1), (14.81, 16.18, 0)]
+    MF, SF = dil(T, xf, L, 6.0, True, False, ok, ol, [(10.43, 11.86, ds), (16.24, 17.68, dz)], osy[1:], [osy[1]], sp, cislo)
+    MR, SR = dil(T, 0, xr, 0, False, True, [(2.56, 4.37, 2), (5.88, 6.74, 0)], [(.60, 2.42, 0), (2.56, 4.37, 1), (4.47, 5.80, 0), (5.88, 6.74, 0)],
+                 [(1.08, 2.52, dz), (4.40, 5.84, dz)], [osy[0]], [osy[0]], sp, cislo)
+    spojka(MF, SF, MR, SR, xf, xr, 1.235, .29, 3.08 if trolej else 2.97, folds=11)
+    cl = [Clanek(MF, xf, L, napravy=list(osy[1:])), Clanek(MR, 0, xr, napravy=[osy[0]])]
+    celo = [(17.05, 3.07), (17.40, 3.045), (17.70, 2.99), (17.86, 2.94)]
+    if not trolej:
+        MR.slab(poly((.06, 2.72), (.17, 3.06), (4.75, 3.06), (5.16, 2.72)), -.98, .98, "bila", .09)
+        MR.slab(poly((5.18, 2.72), (5.18, 3.05), (xr, 3.05), (xr, 2.72)), -.90, .90, "bila", .07)
+        MF.slab(poly((xf, 2.72), (xf, 3.05), (15.18, 3.05), (15.18, 2.72)), -.90, .90, "bila", .07)
+        MF.slab(poly((15.20, 2.75), (15.64, 3.07), *celo, (17.86, 2.75)), -.98, .98, "bila", .09)
+        for m, a, b in ((MR, .5, 1.6), (MR, 2.4, 4.2), (MF, 9.2, 11.2), (MF, 15.9, 16.9)):
+            mrizka(m, a, b, .5, 3.055, n=round((b - a) / .2))
+        MR.box(5.6, 6.5, -.4, .4, 3.04, 3.08, "seda", .015); MF.box(12.6, 13.6, -.4, .4, 3.04, 3.08, "seda", .015)
+    else:
+        MR.slab(poly((4.82, 2.75), (5.24, 3.19), (6.80, 3.19), (xr, 3.12), (xr, 2.72), (4.82, 2.72)), -.98, .98, "bila", .10)
+        MR.slab(rnd(rect(2.72, 4.60, 2.5, 3.065), .2, 4), -.80, .80, "bila", .07); mrizka(MR, 3.1, 4.3, .45, 3.065, n=7)
+        MF.slab(poly((xf, 2.72), (xf, 3.12), (8.49, 3.22), (8.77, 3.37), (13.9, 3.37), *sm([(13.95, 3.37), (14.30, 3.31), (14.55, 3.20), (14.70, 3.08)], 4), (14.30, 2.80), (14.30, 2.72)), -1.0, 1.0, "bila", .12)
+        MF.slab(poly((14.34, 2.75), (14.74, 3.075), *celo, (17.86, 2.75)), -.98, .98, "bila", .09)
+        for x in (10.2, 11.9):
+            MF.box(x - .006, x + .006, -.85, .85, 3.365, 3.375, "podvozek")
+        for s in (1, -1):
+            for a, b in ((.24, 2.27), (2.45, 4.50)):
+                MR.tube([(a, s * 1.0, 2.80), (a + .04, s * 1.0, 2.94), (b - .04, s * 1.0, 2.94), (b, s * 1.0, 2.80)], .018, "svetleseda", 6)
+            MR.tube([(.29, s * .55, 2.80), (.29, s * .55, 3.32), (.29, s * .10, 3.32)], .02, "tmavoseda", 6)
+        MR.tube([(.26, -.8, 2.99), (.10, -.8, 2.93), (-.26, -.8, 2.92), (-.26, .8, 2.92), (.10, .8, 2.93), (.26, .8, 2.99)], .018, "tmavoseda", 6)
+        trolley_poles(MR, 5.20, 3.24, 5.5)
+        lano(MR, 5.20, 3.24, 5.5, x=0, z=1.38)
+    for s in (1, -1):
+        MF.tube([(17.72, s * 1.12, 2.68), (17.90, s * 1.30, 2.70), (18.0, s * 1.40, 2.62), (18.02, s * 1.42, 2.50)], .030, "cerna", 8)
+        _krabice_x(MF, rnd(rect(s * 1.42 - .115, s * 1.42 + .115, 2.05, 2.58), .05, 3), 17.95, 18.12, "cerna", .035, zad="sklo")
+    return Vuz(vid, "trolejbus" if trolej else "bus", nazev, cl, displej_celo=(L - .055, 0, 2.68, 1.72, .28), displej_bok=(15.495, 1.27, 2.225, 1.22, .34), **info)
+
+
+@vuz
+def ur18e6():
+    return solaris4("ur18e6", "Solaris Urbino 18 (4. generace)", "2674", pocet_2025=33)
+
+
+@vuz
+def _27tr():
+    return solaris4("27tr", "Škoda 27Tr Solaris", "3649", trolej=True, pocet_2025=40)
