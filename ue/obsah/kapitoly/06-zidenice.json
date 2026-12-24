@@ -97,13 +97,13 @@
     "popis": "klubovna v přízemí",
     "typ": "klubovna",
     "ulice": "Táborská",
-    "lat": 49.193677,
-    "lon": 16.63978,
+    "lat": 49.193682,
+    "lon": 16.639786,
     "povrch": "chodnik",
     "mestska_cast": "Brno-Židenice",
     "zastavka": {
      "nazev": "Buzkova",
-     "metru": 140,
+     "metru": 130,
      "linky": [
       "9",
       "64"
@@ -446,13 +446,13 @@
     "popis": "klubovna v přízemí",
     "typ": "klubovna",
     "ulice": "Táborská",
-    "lat": 49.193677,
-    "lon": 16.63978,
+    "lat": 49.193682,
+    "lon": 16.639786,
     "povrch": "chodnik",
     "mestska_cast": "Brno-Židenice",
     "zastavka": {
      "nazev": "Buzkova",
-     "metru": 140,
+     "metru": 130,
      "linky": [
       "9",
       "64"

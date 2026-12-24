@@ -81,8 +81,8 @@
     "popis": "činžovní dům",
     "typ": "dům",
     "ulice": "Merhautova",
-    "lat": 49.213602,
-    "lon": 16.625519,
+    "lat": 49.213603,
+    "lon": 16.625526,
     "povrch": "chodnik",
     "mestska_cast": "Brno-sever",
     "zastavka": {
@@ -279,8 +279,8 @@
     "popis": "dílna",
     "typ": "dílna",
     "ulice": "Vranovská",
-    "lat": 49.20619,
-    "lon": 16.626683,
+    "lat": 49.206199,
+    "lon": 16.626688,
     "povrch": "chodnik",
     "mestska_cast": "Brno-sever",
     "zastavka": {

@@ -83,8 +83,8 @@
     "popis": "panelový dům",
     "typ": "byt",
     "ulice": "Bzenecká",
-    "lat": 49.206805,
-    "lon": 16.66108,
+    "lat": 49.2068,
+    "lon": 16.661074,
     "povrch": "chodnik",
     "mestska_cast": "Brno-Vinohrady",
     "zastavka": {
@@ -290,8 +290,8 @@
     "popis": "kavárna na náměstí Svobody",
     "typ": "kavárna",
     "ulice": "náměstí Svobody",
-    "lat": 49.194411,
-    "lon": 16.608442,
+    "lat": 49.194458,
+    "lon": 16.6084,
     "povrch": "dlazba",
     "mestska_cast": "Brno-střed",
     "zastavka": {
@@ -413,13 +413,13 @@
     "popis": "knihovna",
     "typ": "knihovna",
     "ulice": "Velkopavlovická",
-    "lat": 49.204888,
-    "lon": 16.661005,
+    "lat": 49.20482,
+    "lon": 16.66094,
     "povrch": "chodnik",
     "mestska_cast": "Brno-Vinohrady",
     "zastavka": {
      "nazev": "Bzenecká",
-     "metru": 150,
+     "metru": 160,
      "linky": [
       "25",
       "27",

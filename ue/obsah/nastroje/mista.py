@@ -5,7 +5,8 @@
     python3 ue/obsah/nastroje/mista.py --kontrola    # jen ověří uložená místa proti plným datům města, nic nezapíše
 
 Potřebuje: numpy, shapely, pyproj, pyogrio, skripty mapy v ue/mapa, stažené podklady
-(`python3 ue/mapa/stahnout.py --casti Brno-Slatina --kroky vektory osm`, složku mění proměnná TVA_RAW)
+(`python3 ue/mapa/stahnout.py --casti Brno-Slatina --kroky vektory osm`, složku mění proměnná TVA_RAW),
+3D model budov města, který hra vykresluje (_raw/brno3d, stahuje ho sestavení mapy hry),
 a nástupiště ue/zastavky/nastupiste.geojson. Jiné umístění: --mapa SLOZKA, --zastavky SOUBOR.
 
 Pravidla výběru: bod leží na chodníku, dlažbě nebo jiné pěší ploše, aspoň 0,6 m od vozovky, 1,2 m od kolejí,
@@ -14,7 +15,7 @@ bez přecházení silnice. Vozovka se bere v širší ze dvou šířek, které p
 Výběr je jen návrh. Po změně mista.yaml se nové místo musí zkontrolovat i na leteckém snímku.
 Potom spusť sestav.py, doprava.py a znovu sestav.py.
 """
-import argparse, json, os, sys
+import argparse, json, os, struct, sys
 import yaml
 
 KOREN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,6 +27,7 @@ ARG = ap.parse_args()
 sys.path.insert(0, ARG.mapa)
 
 import numpy as np  # noqa: E402
+import pyogrio  # noqa: E402
 import shapely  # noqa: E402
 from shapely.geometry import LineString, Point, shape  # noqa: E402
 from shapely.ops import nearest_points, unary_union  # noqa: E402
@@ -76,6 +78,32 @@ def nacti():
         v = [i for i, t in enumerate(p.p) if ("building" in t) == je]
         d[jm] = nacteni.Layer([p.g[i] for i in v], [p.p[i] for i in v])
     return d
+
+
+def domy_3d():
+    """Půdorysy budov z 3D modelu města, stejný soubor a stejné čtení jako ue/Tools/build_map.py."""
+    gdb = os.path.join(os.environ.get("TVA_RAW") or os.path.join(KOREN, "..", "_raw"), "brno3d", "x", "Multipatch_S_JTSK", "Multipatch_S_JTSK.gdb")
+    troj = np.dtype([("bo", "u1"), ("typ", "<u4"), ("nr", "<u4"), ("np", "<u4"), ("p", "<f8", (4, 3))])
+    domy = []
+    for g in pyogrio.raw.read(gdb, columns=[])[2]:
+        casti, off = [], 9
+        for _ in range(struct.unpack_from("<I", g, 5)[0]):
+            n = struct.unpack_from("<I", g, off + 5)[0]
+            casti.append(np.frombuffer(g, troj, n, off + 9)["p"][:, :3, :2])
+            off += 9 + n * troj.itemsize
+        if casti:
+            domy.append(np.concatenate(casti))
+    meze = shapely.box(*np.array([[*d.min((0, 1)), *d.max((0, 1))] for d in domy]).T)
+    return domy, shapely.STRtree(meze)
+
+
+def pudorysy_3d(area):
+    out = []
+    for i in DOMY[1].query(area):
+        t = shapely.polygons(DOMY[0][i])
+        t = t[shapely.area(t) > 0.01]
+        out.append(shapely.union_all(t[shapely.intersects(t, area)], grid_size=0.01))
+    return unary_union(out) if out else PRAZDNO
 
 
 def polygony(g):
@@ -132,7 +160,7 @@ def okoli(area, zaznam):
         "pesi": pesi,
         "vozovka": vozovky(area).intersection(area).union(t.get("vozovka", PRAZDNO)),
         "koleje": t.get("koleje", PRAZDNO),
-        "budovy": vyrez("osm_buildings"),
+        "budovy": vyrez("osm_buildings").union(pudorysy_3d(area)).intersection(area),
         "ostatni": unary_union([t.get(k, PRAZDNO) for k in ("parkoviste", "voda", "kere", "zivy_plot", "zahon", "schody")]
                                + [vyrez("osm_areas", lambda x: x.get("leisure") in ("pitch", "playground", "swimming_pool"))]),
     }
@@ -237,6 +265,7 @@ def main():
 
 if __name__ == "__main__":
     D = nacti()
+    DOMY = domy_3d()
     BUDOVY = {}
     for i, t in enumerate(D["osm_buildings"].p):
         BUDOVY[f"way/{t['osm_way_id']}" if t.get("osm_way_id") else f"relation/{t.get('osm_id')}"] = i

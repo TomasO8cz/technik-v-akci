@@ -91,8 +91,8 @@
     "popis": "chodba s rozvaděči",
     "typ": "panelový dům",
     "ulice": "Osová",
-    "lat": 49.17076,
-    "lon": 16.56831,
+    "lat": 49.170755,
+    "lon": 16.568304,
     "povrch": "chodnik",
     "mestska_cast": "Brno-Starý Lískovec",
     "zastavka": {
@@ -195,7 +195,7 @@
     "typ": "byt",
     "ulice": "Nováčkova",
     "lat": 49.20966,
-    "lon": 16.630584,
+    "lon": 16.630577,
     "povrch": "chodnik",
     "mestska_cast": "Brno-sever",
     "zastavka": {
@@ -434,8 +434,8 @@
     "popis": "chodba s rozvaděči",
     "typ": "panelový dům",
     "ulice": "Osová",
-    "lat": 49.17076,
-    "lon": 16.56831,
+    "lat": 49.170755,
+    "lon": 16.568304,
     "povrch": "chodnik",
     "mestska_cast": "Brno-Starý Lískovec",
     "zastavka": {

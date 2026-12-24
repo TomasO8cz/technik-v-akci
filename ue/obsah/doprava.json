@@ -5,13 +5,13 @@
  "mise": {
   "06-m1": {
    "bod": [
-    49.193677,
-    16.63978
+    49.193682,
+    16.639786
    ],
    "mestska_cast": "Brno-Židenice",
    "zastavka": {
     "nazev": "Buzkova",
-    "metru": 140,
+    "metru": 130,
     "linky": [
      "9",
      "64"
@@ -85,13 +85,13 @@
   },
   "06-m4": {
    "bod": [
-    49.193677,
-    16.63978
+    49.193682,
+    16.639786
    ],
    "mestska_cast": "Brno-Židenice",
    "zastavka": {
     "nazev": "Buzkova",
-    "metru": 140,
+    "metru": 130,
     "linky": [
      "9",
      "64"
@@ -310,8 +310,8 @@
   },
   "08-m3": {
    "bod": [
-    49.192735,
-    16.541823
+    49.19274,
+    16.541822
    ],
    "mestska_cast": "Brno-Kohoutovice",
    "zastavka": {
@@ -324,8 +324,8 @@
   },
   "08-m4": {
    "bod": [
-    49.195467,
-    16.541436
+    49.195472,
+    16.541435
    ],
    "mestska_cast": "Brno-Kohoutovice",
    "zastavka": {
@@ -516,7 +516,7 @@
   "11-m1": {
    "bod": [
     49.227343,
-    16.649499
+    16.649492
    ],
    "mestska_cast": "Brno-Maloměřice a Obřany",
    "zastavka": {
@@ -599,7 +599,7 @@
   "11-m4": {
    "bod": [
     49.227343,
-    16.649499
+    16.649492
    ],
    "mestska_cast": "Brno-Maloměřice a Obřany",
    "zastavka": {
@@ -612,8 +612,8 @@
   },
   "12-m1": {
    "bod": [
-    49.213602,
-    16.625519
+    49.213603,
+    16.625526
    ],
    "mestska_cast": "Brno-sever",
    "zastavka": {
@@ -646,8 +646,8 @@
   },
   "12-m3": {
    "bod": [
-    49.20619,
-    16.626683
+    49.206199,
+    16.626688
    ],
    "mestska_cast": "Brno-sever",
    "zastavka": {
@@ -749,8 +749,8 @@
   },
   "13-m4": {
    "bod": [
-    49.234028,
-    16.622276
+    49.234023,
+    16.622277
    ],
    "mestska_cast": "Brno-sever",
    "zastavka": {
@@ -844,8 +844,8 @@
   },
   "14-m3": {
    "bod": [
-    49.209602,
-    16.556449
+    49.209607,
+    16.556448
    ],
    "mestska_cast": "Brno-Jundrov",
    "zastavka": {
@@ -993,8 +993,8 @@
   },
   "16-m2": {
    "bod": [
-    49.134781,
-    16.652611
+    49.134786,
+    16.652623
    ],
    "mestska_cast": "Brno-Chrlice",
    "zastavka": {
@@ -1036,8 +1036,8 @@
   },
   "17-m1": {
    "bod": [
-    49.258674,
-    16.592546
+    49.258678,
+    16.592531
    ],
    "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
    "zastavka": {
@@ -1091,8 +1091,8 @@
   },
   "17-m3": {
    "bod": [
-    49.258674,
-    16.592546
+    49.258678,
+    16.592531
    ],
    "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
    "zastavka": {
@@ -1131,8 +1131,8 @@
   },
   "17-m4": {
    "bod": [
-    49.258674,
-    16.592546
+    49.258678,
+    16.592531
    ],
    "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
    "zastavka": {
@@ -1376,8 +1376,8 @@
   },
   "02-m3": {
    "bod": [
-    49.17587,
-    16.638795
+    49.175871,
+    16.638802
    ],
    "mestska_cast": "Brno-Černovice",
    "zastavka": {
@@ -1516,8 +1516,8 @@
   },
   "04-m1": {
    "bod": [
-    49.206805,
-    16.66108
+    49.2068,
+    16.661074
    ],
    "mestska_cast": "Brno-Vinohrady",
    "zastavka": {
@@ -1548,8 +1548,8 @@
   },
   "04-m3": {
    "bod": [
-    49.194411,
-    16.608442
+    49.194458,
+    16.6084
    ],
    "mestska_cast": "Brno-střed",
    "zastavka": {
@@ -1582,13 +1582,13 @@
   },
   "04-m4": {
    "bod": [
-    49.204888,
-    16.661005
+    49.20482,
+    16.66094
    ],
    "mestska_cast": "Brno-Vinohrady",
    "zastavka": {
     "nazev": "Bzenecká",
-    "metru": 150,
+    "metru": 160,
     "linky": [
      "25",
      "27",
@@ -1617,8 +1617,8 @@
   },
   "18-m1": {
    "bod": [
-    49.17076,
-    16.56831
+    49.170755,
+    16.568304
    ],
    "mestska_cast": "Brno-Starý Lískovec",
    "zastavka": {
@@ -1637,7 +1637,7 @@
   "18-m2": {
    "bod": [
     49.20966,
-    16.630584
+    16.630577
    ],
    "mestska_cast": "Brno-sever",
    "zastavka": {
@@ -1702,8 +1702,8 @@
   },
   "18-m4": {
    "bod": [
-    49.17076,
-    16.56831
+    49.170755,
+    16.568304
    ],
    "mestska_cast": "Brno-Starý Lískovec",
    "zastavka": {
@@ -1737,8 +1737,8 @@
   },
   "19-m2": {
    "bod": [
-    49.178132,
-    16.559987
+    49.178135,
+    16.559966
    ],
    "mestska_cast": "Brno-Nový Lískovec",
    "zastavka": {
@@ -2370,7 +2370,7 @@
   },
   "28-m1": {
    "bod": [
-    49.174476,
+    49.174472,
     16.574462
    ],
    "mestska_cast": "Brno-Bohunice",
@@ -2385,7 +2385,7 @@
   "28-m2": {
    "bod": [
     49.176726,
-    16.572881
+    16.572888
    ],
    "mestska_cast": "Brno-Bohunice",
    "zastavka": {
@@ -2398,7 +2398,7 @@
   },
   "28-m3": {
    "bod": [
-    49.174476,
+    49.174472,
     16.574462
    ],
    "mestska_cast": "Brno-Bohunice",
@@ -2413,7 +2413,7 @@
   "28-m4": {
    "bod": [
     49.176726,
-    16.572881
+    16.572888
    ],
    "mestska_cast": "Brno-Bohunice",
    "zastavka": {
