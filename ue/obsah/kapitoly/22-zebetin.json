@@ -65,7 +65,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Server firmy od rána neodpovídá. A celý dům bez něj neumí ani rozsvítit."
+   "text": "Server firmy od rána neodpovídá. A bez něj neběží scény, časy ani ovládání telefonem."
   },
   {
    "kdo": "ty",
@@ -115,11 +115,11 @@
     },
     {
      "kdo": "viktor",
-     "text": "Magnetický kontakt na dveřích! Na křídle má být <b>magnet</b> a na rámu jazýčkový kontakt. A magnet leží na podlaze."
+     "text": "Magnetický kontakt na dveřích! Na křídle má být <b>magnet</b> a na rámu jazýčkový kontakt. A magnet <b>chybí</b>."
     },
     {
      "kdo": "tonda",
-     "text": "Aha. To jsem asi vzal na lednici. Držel na něm rozvrh."
+     "text": "Aha. Ten jsem asi vzal na lednici. Drží mi tam rozvrh."
     },
     {
      "kdo": "ty",
@@ -189,7 +189,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Není tu. U <b>sběrnicové instalace</b> tlačítko neproudí světlu proud. Pošle po sběrnici <b>zprávu</b> a relé v rozvaděči světlo sepne."
+     "text": "Není tu. U <b>sběrnicové instalace</b> tlačítko samo proud do světla nespíná. Pošle po sběrnici <b>zprávu</b> a relé v rozvaděči světlo sepne."
     },
     {
      "kdo": "tonda",
@@ -205,15 +205,15 @@
     },
     {
      "kdo": "ty",
-     "text": "A to se u sběrnice KNX nesmí. Dovolená je <b>linie, hvězda i strom</b>, kruh ne. Signál by běžel dvěma cestami a zprávy by se rušily. Smyčku rozpojíme."
+     "text": "A to se u sběrnice KNX nesmí. Dovolená je <b>linie, hvězda i strom</b>, kruh ne. Zprávy by mohly obíhat dokola a zahltit sběrnici. Smyčku rozpojíme."
     },
     {
      "kdo": "viktor",
-     "text": "Kuchyň a koupelna mají stejnou adresu, 1.1.12. Obě tlačítka se hlásí jako jedno."
+     "text": "Kuchyň a koupelna mají stejnou individuální adresu, 1.1.12. Při nahrávání programu se spletly, a tak kuchyň ovládá koupelnu."
     },
     {
      "kdo": "ty",
-     "text": "Každý přístroj musí mít <b>vlastní adresu</b>. Ale povel může jít celé skupině, třeba všem světlům v přízemí. Tomu slouží skupinová adresa."
+     "text": "Každý přístroj musí mít <b>vlastní individuální adresu</b>. Ale povel může jít celé skupině, třeba všem světlům v přízemí. Tomu slouží skupinová adresa."
     },
     {
      "kdo": "iveta",
@@ -268,7 +268,7 @@
     "lat": 49.2036,
     "lon": 16.48943
    },
-   "problem": "Kamera v obýváku svítí, i když ji nikdo nezapnul, a dům nejde ovládat bez internetu.",
+   "problem": "Kamera v obýváku svítí, i když ji nikdo nezapnul, a řada funkcí nejde bez internetu.",
    "temata": [
     "Automatizace a bezpečí"
    ],
@@ -287,7 +287,7 @@
     },
     {
      "kdo": "tonda",
-     "text": "Fuj. To nás někdo viděl hrát karaoke?"
+     "text": "Fuj. To nás někdo viděl zpívat karaoke?"
     },
     {
      "kdo": "ty",
@@ -303,7 +303,7 @@
     },
     {
      "kdo": "iveta",
-     "text": "A co ten server? Dům bez něj neudělá nic."
+     "text": "A co ten server? Bez něj neběží scény, časy ani telefon."
     },
     {
      "kdo": "ty",
@@ -320,7 +320,7 @@
     "Přístroj bez aktualizací od výrobce <b>odpoj od internetu</b> nebo vyměň.",
     "Základní funkce musí jít ovládat <b>místně</b>, i bez internetu.",
     "Kouřový hlásič musí houkat <b>sám</b>, bez centrály a bez sítě.",
-    "Kamera smí mířit jen na <b>vlastní pozemek</b> a lidé o ní mají vědět."
+    "Kameru miř na <b>vlastní pozemek</b>, okolí smí zabrat jen v nezbytné míře. Lidé o ní mají vědět."
    ],
    "kroky": [
     {
@@ -662,7 +662,7 @@
     "Linie"
    ],
    "spravna": 0,
-   "vysvetleni": "Ostatní tři se dají i kombinovat. V kruhu by signál běžel dvěma cestami a zprávy by se rušily.",
+   "vysvetleni": "Ostatní tři se dají i kombinovat. V kruhu by zprávy mohly obíhat dokola a zahltit sběrnici.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -677,7 +677,7 @@
     "650"
    ],
    "spravna": 0,
-   "vysvetleni": "640 mA / 10 mA = 64. Tolik přístrojů smí být i na jednom základním úseku sběrnice KNX.",
+   "vysvetleni": "640 mA / 10 mA = 64. Tolik přístrojů smí být i na klasickém úseku sběrnice KNX, novější přístroje jich dovolí víc.",
    "obtiznost": 1,
    "cas": 90,
    "vypocet": "640/10"
@@ -685,15 +685,15 @@
   {
    "id": "22-b05",
    "tema": "Sběrnice a komunikace",
-   "text": "Dvě tlačítka na sběrnici mají omylem stejnou adresu. Co se stane?",
+   "text": "Dvě tlačítka na sběrnici KNX mají omylem stejnou individuální adresu. Co se stane?",
    "moznosti": [
-    "Systém je nerozezná a povely se pletou",
+    "Systém je nerozliší a nejdou spolehlivě nastavit",
     "Zprávy budou chodit dvakrát rychleji",
     "Druhé tlačítko si samo nastaví volnou adresu",
     "Sběrnice zvýší napětí pro obě tlačítka"
    ],
    "spravna": 0,
-   "vysvetleni": "Adresa je jako číslo domu. Každý přístroj musí mít svou, jinak nejde poznat, kdo zprávu poslal.",
+   "vysvetleni": "Individuální adresa je jako číslo domu, každý přístroj musí mít svou. Skupinovou adresu naopak smí sdílet víc přístrojů.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -750,7 +750,7 @@
     "Přijde mu potvrzení",
     "Změří svítivost žárovky",
     "Slyší cvaknutí relé",
-    "Uplyne nastavená doba"
+    "Má dost silný signál"
    ],
    "spravna": 0,
    "vysvetleni": "Příjemce odpoví krátkou zprávou. Když nepřijde, tlačítko povel zopakuje.",
@@ -793,7 +793,7 @@
    "text": "Proč dát chytré žárovky a kamery do oddělené sítě?",
    "moznosti": [
     "Z napadené věci se útočník nedostane k počítačům",
-    "Žárovky pak svítí jasněji a déle vydrží",
+    "Žárovky pak rychleji reagují na povely",
     "Oddělená síť nepotřebuje heslo ani šifrování",
     "V jedné síti by se jim pletly adresy s mobily"
    ],
@@ -915,7 +915,7 @@
    "moznosti": [
     "Natočit ji jen na vlastní pozemek",
     "Nic, kamera i nahrávky patří mně",
-    "Nahrávat jen v noci, kdy soused spí",
+    "Nahrávat bez zvuku a záznam brzy mazat",
     "Nechat ji tak a vyvěsit ceduli o kameře"
    ],
    "spravna": 0,

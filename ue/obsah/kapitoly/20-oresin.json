@@ -131,12 +131,12 @@
     },
     {
      "kdo": "vojta",
-     "text": "Na bubnu ho ještě kus zbyl. Hřeje, že by na něm šlo uschovat večeři."
+     "text": "Posledních pár metrů zůstalo smotaných na bubnu. Hřejí tak, že by se na nich dala ohřát večeře."
     }
    ],
    "poznamky": [
     "Jednofázové vedení: <b>ΔU = 2 · ρ · l · I / S</b>. Dvojka je za cestu tam a zpátky.",
-    "Trojfázové vedení: <b>ΔU = √3 · I · R · cos φ</b>, kde R je odpor jedné žíly.",
+    "Trojfázové vedení: <b>ΔU = √3 · I · R · cos φ</b>, kde R je odpor jedné žíly. Při rozběhu motoru je cos φ malý, tady asi 0,4.",
     "Měrný odpor mědi: asi <b>0,0178 Ω·mm²/m</b>.",
     "Úbytek vzniká jen při <b>odběru</b>. Naprázdno naměříš plné napětí.",
     "Moment asynchronního motoru klesá s <b>druhou mocninou</b> napětí.",
@@ -189,7 +189,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Kolik mědi je opravdu uvnitř. Kabel je vypnutý, ověřený a zajištěný. Odstřihnu kousek a změřím <b>průměr</b> žíly."
+     "text": "Kolik mědi je opravdu uvnitř. Kabel je vypnutý, zajištěný a ověřený zkoušečkou. Odstřihnu kousek a změřím <b>průměr</b> žíly."
     },
     {
      "kdo": "viktor",
@@ -209,7 +209,7 @@
     },
     {
      "kdo": "ty",
-     "text": "A teplo? Tři žíly, v každé 15 ampérů: 3 · 1,42 · 15² = asi 960 wattů. Kabel topí jako přímotop."
+     "text": "A teplo? Už při běžném chodu, 15 ampérů ve třech žilách, je to 3 · 1,42 · 15² = asi 960 wattů. Při marném rozběhu teče proud několikrát větší a kabel topí mnohem víc."
     },
     {
      "kdo": "vojta",
@@ -225,7 +225,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Počítejme i s rozběhem. S <b>10 mm²</b> klesne napětí při rozběhu asi o 22 voltů místo devadesáti. Průřez se volí podle proudu, uložení i úbytku."
+     "text": "Počítejme i s rozběhem. S <b>10 mm²</b> klesne napětí při rozběhu asi o 22 voltů místo pětaosmdesáti. Průřez se volí podle proudu, uložení i úbytku."
     }
    ],
    "poznamky": [
@@ -387,11 +387,11 @@
     },
     {
      "kdo": "ty",
-     "text": "Přes sedm procent z 230 voltů. Podle projektu smí být nejvýš pět."
+     "text": "Přes sedm procent z 230 voltů. Pro světla se doporučují nejvýš <b>tři</b>."
     },
     {
      "kdo": "viktor",
-     "text": "Tak 2,5: to je 10,3 V, tedy 4,5 procenta. Vejde se to!"
+     "text": "Průřez 2,5: 10,3 V a 4,5 procenta, pořád moc. Se <b>4 mm²</b> vyjde 6,4 V, tedy 2,8 procenta. Vejde se to!"
     },
     {
      "kdo": "ty",
@@ -415,7 +415,7 @@
     },
     {
      "kdo": "vojta",
-     "text": "Ten pán mi nabízel i <b>ochranu proti blesku</b>. Tu si vzal soused z <b>Útěchova</b>, má penzion u lesa. A na večer hlásí bouřky."
+     "text": "Ten prodejce kabelu mi nabízel i <b>ochranu proti blesku</b>. Tu si vzal soused z <b>Útěchova</b>, má penzion u lesa. A na večer hlásí bouřky."
     }
    ],
    "poznamky": [
@@ -488,7 +488,7 @@
    "text": "Proč je na konci dlouhého zatíženého vedení menší napětí než na začátku?",
    "moznosti": [
     "Část napětí zůstane na odporu vodičů",
-    "Část proudu cestou zmizí do vzduchu",
+    "Část proudu se ve vodičích spotřebuje",
     "Na konci vedení klesá kmitočet sítě",
     "Jistič na začátku napětí omezuje"
    ],
@@ -500,7 +500,7 @@
   {
    "id": "20-a02",
    "tema": "Úbytek napětí",
-   "text": "Jednofázové vedení je dlouhé 50 m, má měděné vodiče 2,5 mm² a teče jím 10 A. Jaký je úbytek napětí? (ρ = 0,0178 Ω·mm²/m)",
+   "text": "Jednofázové vedení k topení je dlouhé 50 m, má měděné vodiče 2,5 mm² a teče jím 10 A. Jaký je úbytek napětí? (ρ = 0,0178 Ω·mm²/m)",
    "moznosti": [
     "Asi 7,1 V",
     "Asi 3,6 V",
@@ -524,7 +524,7 @@
     "Úbytek na mědi je dvakrát větší než na hliníku"
    ],
    "spravna": 0,
-   "vysvetleni": "Úbytek vzniká na fázovém i na středním vodiči. U souměrné trojfázové zátěže středním vodičem proud neteče, proto je tam √3.",
+   "vysvetleni": "Úbytek vzniká na fázovém i na středním vodiči. U souměrné trojfázové zátěže středním vodičem proud neteče. Úbytek na jedné žíle je R · I a ve sdruženém napětí se projeví √3krát víc.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -675,12 +675,12 @@
    "text": "Proč se prodlužka na bubnu pro velký odběr musí celá odvinout?",
    "moznosti": [
     "Smotaný kabel se nechladí a může se roztavit",
-    "Smotaný kabel má větší odpor než odvinutý",
+    "Závity vytvoří cívku, která proud zesiluje",
     "Smotaný kabel zvyšuje napětí na spotřebiči",
     "Závity bubnu by vypnuly proudový chránič"
    ],
    "spravna": 0,
-   "vysvetleni": "Odpor je stejný, ale teplo z vnitřních vrstev nemá kudy odejít. Na bubnu bývají dva výkony: menší pro smotaný, větší pro odvinutý.",
+   "vysvetleni": "Smotáním se odpor nezmění, ale teplo z vnitřních vrstev nemá kudy odejít. Na bubnu bývají dva výkony: menší pro smotaný, větší pro odvinutý.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -753,7 +753,7 @@
     "Spoj koroduje, jeho odpor roste a hřeje",
     "Proud by se mezi kovy rozdělil nerovně",
     "Měď má jinou barvu, spletla by se fáze",
-    "Na spoji by se změnil kmitočet"
+    "Hliník má odpor tak velký, že proud nepustí"
    ],
    "spravna": 0,
    "vysvetleni": "Ve vlhku vzniká elektrochemický článek a hliník navíc pod tlakem povoluje. Používají se svorky určené pro spojení mědi s hliníkem.",
@@ -873,8 +873,8 @@
    "moznosti": [
     "Proud může přeskočit vzduchem",
     "Výložník by mohl vypnout ochrany v rozvodně",
-    "Jeřáb by rušil přenos elektřiny",
-    "Výložník by vedení ochladil"
+    "Hrozí jen dotyk, větší odstup je pro jistotu",
+    "Motor jeřábu by ve vedení vyvolal zkrat"
    ],
    "spravna": 0,
    "vysvetleni": "Při vysokém napětí vznikne výboj i přes vzduchovou mezeru. Proto platí bezpečné vzdálenosti a ochranné pásmo.",
@@ -932,7 +932,7 @@
    "text": "Co je krokové napětí?",
    "moznosti": [
     "Rozdíl napětí mezi nohama na zemi",
-    "Napětí, které roste po krocích",
+    "Rozdíl napětí mezi vodičem a zemí",
     "Napětí mezi rukou a nohou",
     "Napětí krokového motoru"
    ],

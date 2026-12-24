@@ -73,7 +73,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Pravidlo číslo jedna: jakmile uslyšíte <b>hřmění</b>, venku nikdo nepracuje. Ani kdyby chyběl jeden šroub."
+   "text": "Pravidlo číslo jedna: jakmile uslyšíte <b>hřmění</b>, venku nikdo nepracuje. Ani kdyby zbýval poslední šroub."
   }
  ],
  "mise": [
@@ -107,7 +107,7 @@
     },
     {
      "kdo": "ty",
-     "text": "A blesk si zbytek cesty najde sám. Přes okap, zeď, rozvody. Přerušený hromosvod je <b>horší než žádný</b>."
+     "text": "A blesk si zbytek cesty najde sám. Přes okap, zeď, rozvody. Přerušený hromosvod dům <b>neochrání</b>."
     },
     {
      "kdo": "viktor",
@@ -127,7 +127,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Bylo. Práce venku <b>končí</b>. Nářadí dolů, od svodu pryč a hosty přesuneme autem k sousedům, ti mají hromosvod po revizi."
+     "text": "Bylo. Práce venku <b>končí</b>. Nářadí dolů, od svodu pryč. Hosté zůstanou <b>uvnitř</b>, dál od oken, zásuvek, vody i zdi se svodem."
     },
     {
      "kdo": "viktor",
@@ -136,7 +136,7 @@
    ],
    "poznamky": [
     "Hromosvod: <b>jímač</b> zachytí, <b>svod</b> odvede, <b>uzemnění</b> rozvede proud v zemi.",
-    "Přerušený svod je <b>nebezpečnější</b> než dům bez hromosvodu.",
+    "Přerušený svod je <b>nebezpečný</b>: proud přeskočí na okap, zeď nebo rozvody.",
     "Napětí na uzemnění: <b>U = R · I</b>. Obvykle se chce odpor nejvýš 10 Ω.",
     "<b>Pospojování</b>: kovové části a uzemnění mají mít stejný potenciál.",
     "První hromosvod na Moravě postavil roku 1754 <b>Prokop Diviš</b> v Příměticích u Znojma.",
@@ -159,13 +159,13 @@
      "tema": "Hromosvod a uzemnění"
     },
     {
-     "nazev": "Převézt hosty do bezpečí",
-     "hlaska": "Zavřená okna auta, klidná jízda.",
+     "nazev": "Zajistit bezpečí hostů",
+     "hlaska": "Uvnitř, dál od oken, zásuvek a vody.",
      "tema": "Hromosvod a uzemnění"
     }
    ],
    "odmena": 3000,
-   "dokonceno": "Hosté jsou v domě se zkontrolovaným hromosvodem. Svod se spojí, až bouřka přejde."
+   "dokonceno": "Hosté čekají uvnitř, dál od oken a zásuvek. Svod se spojí, až bouřka přejde."
   },
   {
    "id": "21-m2",
@@ -229,7 +229,7 @@
     }
    ],
    "poznamky": [
-    "Zvuk urazí kilometr asi za <b>3 sekundy</b>. Do 9 sekund je bouřka nebezpečně blízko.",
+    "Zvuk urazí kilometr asi za <b>3 sekundy</b>. Do 9 sekund je bouřka nejnebezpečnější, ohrozit tě ale může i na 10 km.",
     "Nikdy pod <b>osamělý strom</b>, na okraj lesa, k vodě ani ke sloupům.",
     "Bezpečno je v domě s hromosvodem nebo v <b>autě se zavřenými okny</b>.",
     "Bez úkrytu: <b>podřep, nohy u sebe</b>, nelehat. Skupina se rozestoupí.",
@@ -371,7 +371,7 @@
    "rozhovor": [
     {
      "kdo": "dana",
-     "text": "Půl hodiny bez hřmění, můžeme ven. Nejdřív mi řekněte, kolik má mít uzemnění."
+     "text": "Bouřka je dávno pryč a svod je spojený. Kolik má mít uzemnění a kolik jste naměřili?"
     },
     {
      "kdo": "ty",
@@ -509,7 +509,7 @@
    "tema": "Hromosvod a uzemnění",
    "text": "Svod hromosvodu je dva metry nad zemí přerušený. Co to znamená?",
    "moznosti": [
-    "Dům je ohrožený víc, než kdyby hromosvod neměl",
+    "Proud může ze svodu přeskočit na okap i rozvody",
     "Hromosvod chrání stejně, blesk mezeru přeskočí bez následků",
     "Hromosvod chrání jen přízemí, ne střechu",
     "Nic, stačí, že je jímač výš než komín"
@@ -583,7 +583,7 @@
   {
    "id": "21-a08",
    "tema": "Hromosvod a uzemnění",
-   "text": "Proč má být svod dostatečně daleko od antény a kovových rozvodů, nebo s nimi musí být propojený?",
+   "text": "Proč musí být svod dost daleko od antény a kovových rozvodů, anebo s nimi propojený?",
    "moznosti": [
     "Aby na ně nepřeskočil výboj",
     "Aby se svod o ně nezahříval",
@@ -706,7 +706,7 @@
    "text": "Přepěťová ochrana nemá připojený ochranný vodič. Jak bude fungovat?",
    "moznosti": [
     "Špatně, nemá kam přepětí svést",
-    "Dobře, stačí jí fáze a střední vodič",
+    "Dobře, přepětí vrátí zpátky do sítě",
     "Dobře, přepětí zastaví její kontrolka",
     "Lépe, proud do domu vůbec nevstoupí"
    ],
@@ -738,7 +738,7 @@
     "Spínáním velkých spotřebičů",
     "Malým odběrem v noci",
     "Dlouhou prodlužkou",
-    "Připojením do zásuvky opačně"
+    "Zasunutím vidlice obráceně"
    ],
    "spravna": 0,
    "vysvetleni": "Při vypnutí motoru nebo transformátoru vznikne na indukčnosti napěťová špička. Je menší než od blesku, ale mnohem častější.",
@@ -802,7 +802,7 @@
     "Až bude bouřka přímo nade mnou"
    ],
    "spravna": 0,
-   "vysvetleni": "Blesk může uhodit i několik kilometrů od mraku, ze kterého právě neprší. Kdo slyší hrom, je v dosahu.",
+   "vysvetleni": "Blesk může uhodit i několik kilometrů od místa, kde právě prší. Kdo slyší hrom, je v dosahu.",
    "obtiznost": 1,
    "cas": 60
   },

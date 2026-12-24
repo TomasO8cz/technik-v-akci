@@ -19,7 +19,7 @@ postavy:
 uvod:
 - marta: "Žebětín. Dům má <b>chytrou domácnost</b> od SidiVoltu a Iveta stojí už dvě hodiny před vlastními dveřmi."
 - viktor: "Tak přepíšeme heslo v telefonu a otevřeme na dálku."
-- marta: "Server firmy od rána neodpovídá. A celý dům bez něj neumí ani rozsvítit."
+- marta: "Server firmy od rána neodpovídá. A bez něj neběží scény, časy ani ovládání telefonem."
 - ty: "Dobrý chytrý dům musí umět být i <b>obyčejný dům</b>. S klíčem, vypínačem a bez internetu."
 - marta: "Přesně to jim vysvětlete. A pak to zařiďte."
 mise:
@@ -34,8 +34,8 @@ mise:
   - ty: "Děkujeme. Tohle zapíšeme jako první radu: <b>mechanický klíč</b> patří ke každému chytrému zámku."
   - viktor: "Uvnitř. Takže motor zámku je rozbitý?"
   - ty: "Pomalu. Chytrý dům má tři části. <b>Snímač</b> zjistí stav, <b>řídicí jednotka</b> rozhodne a <b>akční člen</b> to udělá. Zámek jen poslouchá. Kdo mu řekl, že je otevřeno?"
-  - viktor: "Magnetický kontakt na dveřích! Na křídle má být <b>magnet</b> a na rámu jazýčkový kontakt. A magnet leží na podlaze."
-  - tonda: "Aha. To jsem asi vzal na lednici. Držel na něm rozvrh."
+  - viktor: "Magnetický kontakt na dveřích! Na křídle má být <b>magnet</b> a na rámu jazýčkový kontakt. A magnet <b>chybí</b>."
+  - tonda: "Aha. Ten jsem asi vzal na lednici. Drží mi tam rozvrh."
   - ty: "Snímač bez magnetu hlásil otevřeno a jednotka udělala, co měla v programu. Ta chyba není v motoru, ale ve <b>vstupu</b>."
   - viktor: "A světlo na chodbě se rozsvítí pokaždé, když zapne topení."
   - ty: "Pohybové čidlo míří na radiátor. Čidlo <b>PIR</b> nevidí pohyb, reaguje na změny tepelného záření. Pootočíme ho."
@@ -60,13 +60,13 @@ mise:
   temata: ["Sběrnice a komunikace"]
   rozhovor:
   - viktor: "Vypínač v kuchyni má jen dva tenké dráty. Kde je fáze?"
-  - ty: "Není tu. U <b>sběrnicové instalace</b> tlačítko neproudí světlu proud. Pošle po sběrnici <b>zprávu</b> a relé v rozvaděči světlo sepne."
+  - ty: "Není tu. U <b>sběrnicové instalace</b> tlačítko samo proud do světla nespíná. Pošle po sběrnici <b>zprávu</b> a relé v rozvaděči světlo sepne."
   - tonda: "Takže tlačítko je vlastně klávesnice?"
   - ty: "Dobře řečeno. Proto se dá jeho funkce změnit v programu, bez sekání do zdi."
   - viktor: "Plán kabelu… Slatina! To je <b>topologie</b>. Linie, odbočky a tady to někdo na konci spojil zpátky. Kruh."
-  - ty: "A to se u sběrnice KNX nesmí. Dovolená je <b>linie, hvězda i strom</b>, kruh ne. Signál by běžel dvěma cestami a zprávy by se rušily. Smyčku rozpojíme."
-  - viktor: "Kuchyň a koupelna mají stejnou adresu, 1.1.12. Obě tlačítka se hlásí jako jedno."
-  - ty: "Každý přístroj musí mít <b>vlastní adresu</b>. Ale povel může jít celé skupině, třeba všem světlům v přízemí. Tomu slouží skupinová adresa."
+  - ty: "A to se u sběrnice KNX nesmí. Dovolená je <b>linie, hvězda i strom</b>, kruh ne. Zprávy by mohly obíhat dokola a zahltit sběrnici. Smyčku rozpojíme."
+  - viktor: "Kuchyň a koupelna mají stejnou individuální adresu, 1.1.12. Při nahrávání programu se spletly, a tak kuchyň ovládá koupelnu."
+  - ty: "Každý přístroj musí mít <b>vlastní individuální adresu</b>. Ale povel může jít celé skupině, třeba všem světlům v přízemí. Tomu slouží skupinová adresa."
   - iveta: "A není to nebezpečné, dráty u umyvadla?"
   - ty: "Sběrnice má jen asi 30 voltů a je bezpečně oddělená od sítě. Ale nikdy nesmí ležet volně v krabici s vodiči na 230 voltů."
   poznamky:
@@ -86,17 +86,17 @@ mise:
 - nazev: Kdo se to dívá
   klient: Rodina Ivety
   misto: ["obývací pokoj", "dům", "Bartolomějská", 49.2036, 16.48943]
-  problem: "Kamera v obýváku svítí, i když ji nikdo nezapnul, a dům nejde ovládat bez internetu."
+  problem: "Kamera v obýváku svítí, i když ji nikdo nezapnul, a řada funkcí nejde bez internetu."
   temata: ["Automatizace a bezpečí"]
   rozhovor:
   - iveta: "Kamera hlídá psa, když jsme v práci. Ale včera svítila celou noc."
   - viktor: "Jméno admin, heslo admin. To zkusí každý jako první."
   - ty: "A obraz posílala na server SidiVoltu, <b>nešifrovaně</b>. Odpojit. Hned."
-  - tonda: "Fuj. To nás někdo viděl hrát karaoke?"
+  - tonda: "Fuj. To nás někdo viděl zpívat karaoke?"
   - ty: "To nezjistíme. Ale zařídíme, aby to příště nešlo: <b>vlastní heslo</b> ke každému přístroji, aktualizace a chytré věci v <b>oddělené síti</b>."
   - viktor: "Proč oddělené? Vždyť je to jen žárovka."
   - ty: "Žárovka je malý počítač. Když ji někdo ovládne, nesmí se od ní dostat k notebooku s bankou."
-  - iveta: "A co ten server? Dům bez něj neudělá nic."
+  - iveta: "A co ten server? Bez něj neběží scény, časy ani telefon."
   - ty: "To je hlavní chyba návrhu. Pravidla poběží v jednotce <b>přímo v domě</b>. Internet smí přidat pohodlí, ale světlo, topení a zámek musí jít i bez něj."
   - viktor: "V nastavení zůstala adresa servisu: tovární areál v <b>Komárově</b>. Marta z toho bude mít radost."
   poznamky:
@@ -105,7 +105,7 @@ mise:
   - "Přístroj bez aktualizací od výrobce <b>odpoj od internetu</b> nebo vyměň."
   - "Základní funkce musí jít ovládat <b>místně</b>, i bez internetu."
   - "Kouřový hlásič musí houkat <b>sám</b>, bez centrály a bez sítě."
-  - "Kamera smí mířit jen na <b>vlastní pozemek</b> a lidé o ní mají vědět."
+  - "Kameru miř na <b>vlastní pozemek</b>, okolí smí zabrat jen v nezbytné míře. Lidé o ní mají vědět."
   kroky:
   - ["Odpojit kameru od sítě", "Kabel ven, čočka do zdi."]
   - ["Změnit výchozí hesla", "Admin admin odchází do důchodu."]
@@ -209,18 +209,18 @@ otazky:
   - o: "Která topologie je u kabelové sběrnice KNX zakázaná?"
     s: "Kruh"
     n: ["Hvězda", "Strom", "Linie"]
-    v: "Ostatní tři se dají i kombinovat. V kruhu by signál běžel dvěma cestami a zprávy by se rušily."
+    v: "Ostatní tři se dají i kombinovat. V kruhu by zprávy mohly obíhat dokola a zahltit sběrnici."
     d: 1
   - o: "Zdroj sběrnice dá 640 mA a každý přístroj odebírá v průměru 10 mA. Kolik přístrojů utáhne?"
     s: "64"
     n: ["6", "128", "650"]
-    v: "640 mA / 10 mA = 64. Tolik přístrojů smí být i na jednom základním úseku sběrnice KNX."
+    v: "640 mA / 10 mA = 64. Tolik přístrojů smí být i na klasickém úseku sběrnice KNX, novější přístroje jich dovolí víc."
     vyp: "640/10"
     d: 1
-  - o: "Dvě tlačítka na sběrnici mají omylem stejnou adresu. Co se stane?"
-    s: "Systém je nerozezná a povely se pletou"
+  - o: "Dvě tlačítka na sběrnici KNX mají omylem stejnou individuální adresu. Co se stane?"
+    s: "Systém je nerozliší a nejdou spolehlivě nastavit"
     n: ["Zprávy budou chodit dvakrát rychleji", "Druhé tlačítko si samo nastaví volnou adresu", "Sběrnice zvýší napětí pro obě tlačítka"]
-    v: "Adresa je jako číslo domu. Každý přístroj musí mít svou, jinak nejde poznat, kdo zprávu poslal."
+    v: "Individuální adresa je jako číslo domu, každý přístroj musí mít svou. Skupinovou adresu naopak smí sdílet víc přístrojů."
     d: 1
   - o: "K čemu slouží skupinová adresa?"
     s: "Jeden povel ovládne víc přístrojů naráz"
@@ -239,7 +239,7 @@ otazky:
     d: 2
   - o: "Podle čeho bezdrátové tlačítko pozná, že povel dorazil?"
     s: "Přijde mu potvrzení"
-    n: ["Změří svítivost žárovky", "Slyší cvaknutí relé", "Uplyne nastavená doba"]
+    n: ["Změří svítivost žárovky", "Slyší cvaknutí relé", "Má dost silný signál"]
     v: "Příjemce odpoví krátkou zprávou. Když nepřijde, tlačítko povel zopakuje."
     d: 2
   - o: "Co je hlavní úkol centrální jednotky (brány) v chytré domácnosti?"
@@ -255,7 +255,7 @@ otazky:
     d: 1
   - o: "Proč dát chytré žárovky a kamery do oddělené sítě?"
     s: "Z napadené věci se útočník nedostane k počítačům"
-    n: ["Žárovky pak svítí jasněji a déle vydrží", "Oddělená síť nepotřebuje heslo ani šifrování", "V jedné síti by se jim pletly adresy s mobily"]
+    n: ["Žárovky pak rychleji reagují na povely", "Oddělená síť nepotřebuje heslo ani šifrování", "V jedné síti by se jim pletly adresy s mobily"]
     v: "Levné přístroje bývají nejslabším místem. Oddělení omezí škodu, i když se jeden z nich podaří ovládnout."
     d: 1
   - o: "Výrobce chytrého zámku skončil a aktualizace nevydává. Co je rozumné?"
@@ -296,7 +296,7 @@ otazky:
     d: 2
   - o: "Domovní kamera zabírá i sousedovu zahradu. Co s tím?"
     s: "Natočit ji jen na vlastní pozemek"
-    n: ["Nic, kamera i nahrávky patří mně", "Nahrávat jen v noci, kdy soused spí", "Nechat ji tak a vyvěsit ceduli o kameře"]
+    n: ["Nic, kamera i nahrávky patří mně", "Nahrávat bez zvuku a záznam brzy mazat", "Nechat ji tak a vyvěsit ceduli o kameře"]
     v: "Sledovat cizí lidi v jejich soukromí se nesmí. Některé kamery umějí část obrazu trvale zakrýt."
     d: 1
 zaver:

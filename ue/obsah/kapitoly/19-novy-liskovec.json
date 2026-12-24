@@ -85,7 +85,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Policie už jede. Vy zatím zjistěte, co v krabicích opravdu je. A pomozte lidem, kteří to stihli namontovat."
+   "text": "Policie už jede. Vy zatím zjistěte, co v krabicích opravdu je. A pomozte lidem ze sídliště, kterým zlobí elektřina."
   }
  ],
  "mise": [
@@ -135,7 +135,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Říká, jak rychle zareaguje na velký proud. <b>B</b> vypne okamžitě při 3 až 5násobku, <b>C</b> při 5 až 10násobku. C je pro motory a jiné spotřebiče s velkým záběrem."
+     "text": "Říká, při kolikanásobku jmenovitého proudu zabere hned. <b>B</b> vypne okamžitě při 3 až 5násobku, <b>C</b> při 5 až 10násobku. C je pro motory a jiné spotřebiče s velkým záběrem."
     },
     {
      "kdo": "iva",
@@ -303,7 +303,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Správně se bojíte. Do té doby fén z koupelny a tenhle obvod <b>vypnout</b>."
+     "text": "Správně se bojíte. Než zásuvku přemístíme, fén patří ven z koupelny a tenhle obvod <b>vypneme</b>."
     },
     {
      "kdo": "viktor",
@@ -435,7 +435,7 @@
     }
    ],
    "poznamky": [
-    "Pořadí revize: <b>prohlídka, zkoušení, měření, zpráva</b>.",
+    "Pořadí revize: <b>prohlídka, měření a zkoušky, zpráva</b>.",
     "Izolační odpor obvodů 230/400 V se měří napětím <b>500 V DC</b> a má být nejméně 1 MΩ.",
     "Jistič musí při <b>1,45násobku</b> jmenovitého proudu vypnout do jedné hodiny.",
     "Stopa: jističe C40 přelepené na B16, značka <b>SidiVolt</b>. Další zboží: kabel pro pilu v <b>Ořešíně</b>."
@@ -479,7 +479,7 @@
  "zaver": [
   {
    "kdo": "iva",
-   "text": "Kdybych ten křivý štítek přehlédla, visí to dnes ve sto dvaceti bytech."
+   "text": "Kdybych ten křivý štítek přehlédla, byly by dnes ty jističe v desítkách bytů."
   },
   {
    "kdo": "viktor",
@@ -487,7 +487,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Dobrá práce. Šidlův řidič mluví, jeho sklad hledá policie. Ale zboží, které už rozvezl, musíme najít my."
+   "text": "Dobrá práce. Šidlův řidič mluví, sklad už prohledává policie. Ale zboží, které už rozvezl, musíme najít my."
   },
   {
    "kdo": "ty",
@@ -599,7 +599,7 @@
    "moznosti": [
     "U motoru s velkým záběrovým proudem",
     "U dlouhého vedení s malým zkratovým proudem",
-    "U obvodu, kde se často svítí LED lampičkou",
+    "U rychlovarné konvice, protože bere velký proud",
     "U tenkých vodičů, které se rychle ohřejí"
    ],
    "spravna": 0,
@@ -640,7 +640,7 @@
   {
    "id": "19-a10",
    "tema": "Jističe a rozvaděč",
-   "text": "V bytě je zkrat v zásuvce. Vypne jistič B16 v bytě, hlavní jistič B25 zůstane. Jak se tomu říká?",
+   "text": "V bytě je zkrat v zásuvce. Vypne jen jistič tohoto obvodu, ochrany před ním zůstanou zapnuté. Jak se tomu říká?",
    "moznosti": [
     "Selektivita",
     "Symetrie",
@@ -648,7 +648,7 @@
     "Pospojování"
    ],
    "spravna": 0,
-   "vysvetleni": "Má vypnout jen ochrana nejblíž poruše. Zbytek bytu pak zůstane pod napětím. Při velkém zkratu ale mohou vypnout oba.",
+   "vysvetleni": "Má vypnout jen ochrana nejblíž poruše, zbytek pak zůstane pod napětím. Dva jističe za sebou, třeba B16 a B25, to ale při zkratu obvykle nezaručí a mohou vypnout oba.",
    "obtiznost": 2,
    "cas": 60
   },
@@ -763,9 +763,9 @@
    "text": "Co se stane, když v zásuvce prohodíš ochranný vodič a fázi?",
    "moznosti": [
     "Kryt spotřebiče třídy I bude pod napětím",
-    "Spotřebič se bude točit opačným směrem",
-    "Nic, střídavý proud mění směr sám",
-    "Elektroměr začne počítat pozpátku"
+    "Nic, spotřebič poběží dál a je bezpečný",
+    "Jen se prohodí směr proudu a motor se točí obráceně",
+    "Spotřebič poběží jen na poloviční výkon"
    ],
    "spravna": 0,
    "vysvetleni": "Kryt je spojený s kolíkem, takže na něj přijde plných 230 V. Proto se každá zásuvka po zapojení měří.",
@@ -779,7 +779,7 @@
    "moznosti": [
     "Jen v místě, kde se rozděluje PEN",
     "V každé zásuvce, zvýší to bezpečnost",
-    "V libovolné krabici, když jsou stejně dlouhé",
+    "V každém dalším rozvaděči, pro jistotu",
     "Nikde, ani na začátku instalace"
    ],
    "spravna": 0,
@@ -835,7 +835,7 @@
   {
    "id": "19-c03",
    "tema": "Koupelna a revize",
-   "text": "Proč je proud při stejném napětí v koupelně nebezpečnější?",
+   "text": "Proč je stejné napětí v koupelně nebezpečnější než v suchém pokoji?",
    "moznosti": [
     "Mokrá kůže klade proudu menší odpor",
     "Voda zvyšuje napětí v zásuvkách",
@@ -933,7 +933,7 @@
     "Do hodiny má vypnout až při 80 A"
    ],
    "spravna": 0,
-   "vysvetleni": "Smluvený vypínací proud je 1,45násobek jmenovitého: 1,45 · 16 A = 23,2 A. Skutečně to byl přelepený jistič C40.",
+   "vysvetleni": "Smluvený vypínací proud je 1,45násobek jmenovitého: 1,45 · 16 A = 23,2 A. Ve skutečnosti to byl přelepený jistič C40.",
    "obtiznost": 3,
    "cas": 90,
    "vypocet": "1.45*16"

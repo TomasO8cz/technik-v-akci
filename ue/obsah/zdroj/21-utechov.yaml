@@ -21,7 +21,7 @@ uvod:
 - viktor: "Hromosvod přece blesky přitahuje, ne? Tak ho sundáme a je klid."
 - ty: "Nepřitahuje je k domu. Blesk, který by do domu stejně uhodil, zachytí a <b>svede do země</b>. Ale jen když je celý."
 - marta: "Právě. Penzion má novou ochranu od SidiVoltu. A bouřka tu bude za dvě hodiny."
-- marta: "Pravidlo číslo jedna: jakmile uslyšíte <b>hřmění</b>, venku nikdo nepracuje. Ani kdyby chyběl jeden šroub."
+- marta: "Pravidlo číslo jedna: jakmile uslyšíte <b>hřmění</b>, venku nikdo nepracuje. Ani kdyby zbýval poslední šroub."
 mise:
 - nazev: Drát, který nikam nevede
   klient: Penzion U Lesa
@@ -32,16 +32,16 @@ mise:
   - hana: "Fasádníkům ten drát vadil, tak ho uřízli. Pan Šidlo ale říkal, že s jeho krabičkou už hromosvod nepotřebuju."
   - ty: "Potřebujete. Krabička v rozvaděči zásah střechy nezastaví. Hromosvod má tři části: <b>jímač, svod a uzemnění</b>. Když jedna chybí, nefunguje nic."
   - viktor: "Jímač na střeše je, zemnič v zemi taky. Jen mezi nimi chybí tři metry drátu."
-  - ty: "A blesk si zbytek cesty najde sám. Přes okap, zeď, rozvody. Přerušený hromosvod je <b>horší než žádný</b>."
+  - ty: "A blesk si zbytek cesty najde sám. Přes okap, zeď, rozvody. Přerušený hromosvod dům <b>neochrání</b>."
   - viktor: "A jak dobré musí být to uzemnění? Vždyť je to jen kus železa v hlíně."
   - ty: "Spočítej si to. Blesk má třeba 30 tisíc ampérů. Když má uzemnění 10 ohmů, vyjde podle Ohmova zákona <b>300 tisíc voltů</b>. Proto chceme odpor co nejmenší."
   - viktor: "A proto se s ním propojují i trubky a kostra domu! Aby bylo všechno na stejném napětí a nic nepřeskočilo."
   - hana: "Slyšeli jste to? To bylo hřmění?"
-  - ty: "Bylo. Práce venku <b>končí</b>. Nářadí dolů, od svodu pryč a hosty přesuneme autem k sousedům, ti mají hromosvod po revizi."
+  - ty: "Bylo. Práce venku <b>končí</b>. Nářadí dolů, od svodu pryč. Hosté zůstanou <b>uvnitř</b>, dál od oken, zásuvek, vody i zdi se svodem."
   - viktor: "Tomu kusu železa v hlíně se omlouvám. Jdeme."
   poznamky:
   - "Hromosvod: <b>jímač</b> zachytí, <b>svod</b> odvede, <b>uzemnění</b> rozvede proud v zemi."
-  - "Přerušený svod je <b>nebezpečnější</b> než dům bez hromosvodu."
+  - "Přerušený svod je <b>nebezpečný</b>: proud přeskočí na okap, zeď nebo rozvody."
   - "Napětí na uzemnění: <b>U = R · I</b>. Obvykle se chce odpor nejvýš 10 Ω."
   - "<b>Pospojování</b>: kovové části a uzemnění mají mít stejný potenciál."
   - "První hromosvod na Moravě postavil roku 1754 <b>Prokop Diviš</b> v Příměticích u Znojma."
@@ -50,9 +50,9 @@ mise:
   - ["Prohlédnout hromosvod ze země", "Jímač, svod, zemnič. Kde to nesedí?"]
   - ["Najít přerušený svod", "Tři metry chybí za okapem."]
   - ["Ukončit práci při hřmění", "Šroubovák počká, blesk ne."]
-  - ["Převézt hosty do bezpečí", "Zavřená okna auta, klidná jízda."]
+  - ["Zajistit bezpečí hostů", "Uvnitř, dál od oken, zásuvek a vody."]
   odmena: 3000
-  dokonceno: "Hosté jsou v domě se zkontrolovaným hromosvodem. Svod se spojí, až bouřka přejde."
+  dokonceno: "Hosté čekají uvnitř, dál od oken a zásuvek. Svod se spojí, až bouřka přejde."
 - nazev: Ztraceni pod smrkem
   klient: Turisté v lese
   misto: ["okraj lesa nad Útěchovem", "les", "Včelařská", 49.28983, 16.63229]
@@ -71,7 +71,7 @@ mise:
   - petr: "Jsme v autě! A teď to uhodilo přesně do toho smrku!"
   - ty: "Zůstaňte tam aspoň <b>30 minut</b> po posledním zahřmění. Potom přijďte do penzionu na čaj."
   poznamky:
-  - "Zvuk urazí kilometr asi za <b>3 sekundy</b>. Do 9 sekund je bouřka nebezpečně blízko."
+  - "Zvuk urazí kilometr asi za <b>3 sekundy</b>. Do 9 sekund je bouřka nejnebezpečnější, ohrozit tě ale může i na 10 km."
   - "Nikdy pod <b>osamělý strom</b>, na okraj lesa, k vodě ani ke sloupům."
   - "Bezpečno je v domě s hromosvodem nebo v <b>autě se zavřenými okny</b>."
   - "Bez úkrytu: <b>podřep, nohy u sebe</b>, nelehat. Skupina se rozestoupí."
@@ -120,7 +120,7 @@ mise:
   problem: "Obloha je čistá. Zbývá spojit svod, změřit uzemnění a získat revizi."
   temata: ["Hromosvod a uzemnění", "Přepěťové ochrany", "Bezpečně za bouřky"]
   rozhovor:
-  - dana: "Půl hodiny bez hřmění, můžeme ven. Nejdřív mi řekněte, kolik má mít uzemnění."
+  - dana: "Bouřka je dávno pryč a svod je spojený. Kolik má mít uzemnění a kolik jste naměřili?"
   - ty: "Projekt chce nejvýš 10 ohmů. Naměřili jsme <b>6 ohmů</b>."
   - viktor: "Šest je míň než deset, takže nevyhovuje?"
   - dana: "U uzemnění je méně <b>lépe</b>. Vyhovuje. A svod?"
@@ -156,7 +156,7 @@ otazky:
     v: "Svod musí být celý a dobře spojený. Vede se co nejpříměji, bez ostrých smyček, přes které by proud mohl přeskočit."
     d: 1
   - o: "Svod hromosvodu je dva metry nad zemí přerušený. Co to znamená?"
-    s: "Dům je ohrožený víc, než kdyby hromosvod neměl"
+    s: "Proud může ze svodu přeskočit na okap i rozvody"
     n: ["Hromosvod chrání stejně, blesk mezeru přeskočí bez následků", "Hromosvod chrání jen přízemí, ne střechu", "Nic, stačí, že je jímač výš než komín"]
     v: "Jímač výboj zachytí, ale proud nemá kudy do země. Přeskočí na okap, zeď nebo elektrické rozvody."
     d: 2
@@ -181,7 +181,7 @@ otazky:
     n: ["František Křižík", "Benjamin Franklin", "Josef Ressel"]
     v: "Kněz Prokop Diviš postavil uzemněný „meteorologický stroj“ se stovkami hrotů. Franklin pracoval na hromosvodu ve stejné době v Americe."
     d: 1
-  - o: "Proč má být svod dostatečně daleko od antény a kovových rozvodů, nebo s nimi musí být propojený?"
+  - o: "Proč musí být svod dost daleko od antény a kovových rozvodů, anebo s nimi propojený?"
     s: "Aby na ně nepřeskočil výboj"
     n: ["Aby se svod o ně nezahříval", "Aby anténa lépe přijímala", "Aby spoje různých kovů nekorodovaly"]
     v: "Při průchodu blesku je na svodu obrovské napětí. Dostatečná vzdálenost nebo vyrovnání potenciálů zabrání přeskoku."
@@ -224,7 +224,7 @@ otazky:
     d: 1
   - o: "Přepěťová ochrana nemá připojený ochranný vodič. Jak bude fungovat?"
     s: "Špatně, nemá kam přepětí svést"
-    n: ["Dobře, stačí jí fáze a střední vodič", "Dobře, přepětí zastaví její kontrolka", "Lépe, proud do domu vůbec nevstoupí"]
+    n: ["Dobře, přepětí vrátí zpátky do sítě", "Dobře, přepětí zastaví její kontrolka", "Lépe, proud do domu vůbec nevstoupí"]
     v: "Ochrana mezi pracovními vodiči a zemí potřebuje krátkou a spolehlivou cestu do uzemnění. Bez ní je k ničemu."
     d: 2
   - o: "Proč mají být přívody k přepěťové ochraně co nejkratší?"
@@ -234,7 +234,7 @@ otazky:
     d: 3
   - o: "Čím kromě blesku vzniká v síti přepětí?"
     s: "Spínáním velkých spotřebičů"
-    n: ["Malým odběrem v noci", "Dlouhou prodlužkou", "Připojením do zásuvky opačně"]
+    n: ["Malým odběrem v noci", "Dlouhou prodlužkou", "Zasunutím vidlice obráceně"]
     v: "Při vypnutí motoru nebo transformátoru vznikne na indukčnosti napěťová špička. Je menší než od blesku, ale mnohem častější."
     d: 2
   - o: "Okénko na přepěťové ochraně změnilo barvu ze zelené na červenou. Co to znamená?"
@@ -257,7 +257,7 @@ otazky:
   - o: "Pracuješ na střeše a z dálky slyšíš hřmění. Kdy práci ukončíš?"
     s: "Hned, jak hřmění uslyším"
     n: ["Až začne pršet", "Až dokončím poslední spoj", "Až bude bouřka přímo nade mnou"]
-    v: "Blesk může uhodit i několik kilometrů od mraku, ze kterého právě neprší. Kdo slyší hrom, je v dosahu."
+    v: "Blesk může uhodit i několik kilometrů od místa, kde právě prší. Kdo slyší hrom, je v dosahu."
     d: 1
   - o: "Které místo je za bouřky nejhorší?"
     s: "Pod osamělým stromem"
