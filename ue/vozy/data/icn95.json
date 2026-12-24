@@ -1,0 +1,33 @@
+{
+ "id": "icn95",
+ "typ": "bus",
+ "nazev": "SOR ICN 9,5",
+ "delka_cm": 950,
+ "clanky": [
+  {
+   "fbx": "icn95.fbx",
+   "delka_cm": 950,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    -196,
+    232
+   ],
+   "trojuhelniku": 48195
+  }
+ ],
+ "displej_celo": {
+  "x": 430,
+  "y": 0,
+  "z": 242,
+  "sirka": 160,
+  "vyska": 28
+ },
+ "displej_bok": {
+  "x": 249,
+  "y": 125,
+  "z": 240,
+  "sirka": 110,
+  "vyska": 20
+ },
+ "pocet_2025": 20
+}

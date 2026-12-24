@@ -71,7 +71,9 @@ public:
     void Drive(float Throttle, float Steer, bool bBrake);
     float SpeedKmh() const { return FMath::Abs(Speed) * 0.036f; }
     void Place(const FVector& Ground, float Yaw);
-    void Stop() { Speed = 0.f; Throttle = 0.f; Steer = 0.f; }
+    void Stop() { Speed = 0.f; Throttle = 0.f; Steer = 0.f; SteerAngle = 0.f; VSpeed = 0.f; }
+    /** Náraz do jedoucího vozu MHD: odsun a zpomalení. */
+    void Bump(const FVector& Offset);
 
     UPROPERTY(VisibleAnywhere) class UBoxComponent* Box;
     UPROPERTY(VisibleAnywhere) UProceduralMeshComponent* Body;
@@ -80,6 +82,13 @@ public:
 
 private:
     void BuildBody();
+    void BuildWheels();
+    UPROPERTY() TArray<UProceduralMeshComponent*> Wheels;
+    float SteerAngle = 0.f; // natočení předních kol ve stupních
+    float Spin = 0.f;       // otočení kol v radiánech
+    float VSpeed = 0.f;     // svislá rychlost při pádu
+    float Lean = 0.f;
+    float Dive = 0.f;
     float Speed = 0.f;
     float Throttle = 0.f;
     float Steer = 0.f;

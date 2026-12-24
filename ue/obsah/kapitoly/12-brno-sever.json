@@ -4,7 +4,7 @@
  "mestska_cast": "Brno-sever",
  "nazev": "Pekárna na tři fáze",
  "tema": "Trojfázová soustava",
- "popis": "V pekárně hřeje jedna fáze víc a v domě vedle shořely televize. Hvězda, trojúhelník, účiník a proč se nesmí přerušit střední vodič.",
+ "popis": "V pekárně pálí střední vodič a v domě vedle shořely televize. Hvězda, trojúhelník, účiník a proč se nesmí přerušit střední vodič.",
  "obtiznost": 2,
  "rvp": [
   "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Trojfázová soustava",
@@ -57,7 +57,7 @@
  "uvod": [
   {
    "kdo": "marta",
-   "text": "Brno-sever. Pekárna má třífázovou pec a jedna fáze je horká. A v domě vedle odešly tři televize najednou."
+   "text": "Brno-sever. Pekárna má třífázovou pec a v rozvaděči pálí střední vodič. A v domě vedle odešly tři televize najednou."
   },
   {
    "kdo": "viktor",
@@ -65,11 +65,11 @@
   },
   {
    "kdo": "ty",
-   "text": "Tři napětí posunutá o třetinu periody. Dohromady dávají plynulý výkon a víc proudu za méně mědi."
+   "text": "Tři napětí posunutá o třetinu periody. Dohromady dávají plynulý výkon a přenesou ho s menším množstvím mědi."
   },
   {
    "kdo": "marta",
-   "text": "A pozor, tady už budete mezi živými částmi. Vypínat, ověřovat, zajišťovat. Jako v Bosonohách."
+   "text": "A pozor, tady už budete mezi živými částmi. Vypnout, zajistit proti zapnutí a teprve pak ověřit, že tam není napětí. Jako v Bosonohách."
   }
  ],
  "mise": [
@@ -84,7 +84,7 @@
     "lat": 49.21366,
     "lon": 16.62574
    },
-   "problem": "V jednom okamžiku v domě shořely spotřebiče ve třech bytech a v dalších se světla sotva svítí.",
+   "problem": "V jednom okamžiku v domě shořely spotřebiče ve třech bytech a v dalších světla sotva svítí.",
    "temata": [
     "Napětí a zapojení"
    ],
@@ -119,7 +119,7 @@
     },
     {
      "kdo": "distribuce",
-     "text": "Porucha je ve skříni před domem. Svorka středního vodiče shořela. Vyměníme ji a změříme."
+     "text": "Porucha je ve skříni před domem. Shořela svorka vodiče <b>PEN</b>, který je středním i ochranným zároveň. Než ji vyměníme a změříme, nesahejte na kovové kryty spotřebičů."
     },
     {
      "kdo": "sousedka",
@@ -135,7 +135,7 @@
     "Sdružené napětí: <b>U = √3 · U_f</b>. V síti nn 400 V a 230 V.",
     "Střední vodič (N) drží na všech spotřebičích <b>230 V</b>.",
     "Přerušený střední vodič = někde skoro <b>400 V</b>, jinde málo.",
-    "Rozložte jednofázové spotřebiče <b>na všechny tři fáze</b>."
+    "Rozlož jednofázové spotřebiče <b>na všechny tři fáze</b>."
    ],
    "kroky": [
     {
@@ -200,7 +200,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Bylo, <b>třikrát</b>. V <b>trojúhelníku</b> je na každém tělese 400 V místo 230 V. Tělesa by to nevydržela a shořela."
+     "text": "Výkon by byl <b>trojnásobný</b>. V <b>trojúhelníku</b> je na každém tělese 400 V místo 230 V. Tělesa by to nevydržela a shořela."
     },
     {
      "kdo": "viktor",
@@ -219,13 +219,13 @@
     "<b>Hvězda</b>: na spotřebiči fázové napětí 230 V, proud vodičem = proud spotřebičem.",
     "<b>Trojúhelník</b>: na spotřebiči sdružené napětí 400 V, proud vodičem √3krát větší.",
     "Přepojení tělesa z hvězdy do trojúhelníku = <b>trojnásobný</b> výkon.",
-    "Štítek <b>400 V Y</b> nebo <b>230 V D</b> určuje správné zapojení.",
+    "V síti 400 V patří štítek <b>400 V Y / 230 V D</b> do hvězdy, štítek <b>690 V Y / 400 V D</b> do trojúhelníku.",
     "Souměrná zátěž: všechny tři proudy stejné a středním vodičem neteče nic."
    ],
    "kroky": [
     {
      "nazev": "Vypnout a zajistit pec",
-     "hlaska": "Zámek na jističi, klíč v kapse.",
+     "hlaska": "Zámek na jističi, klíč v kapse, zkoušečka nic neukazuje.",
      "tema": "Hvězda a trojúhelník"
     },
     {
@@ -269,7 +269,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Motory potřebují <b>jalový výkon</b> pro magnetické pole. Koná práci jen <b>činný</b>, ale po vedení teče celý <b>zdánlivý</b>."
+     "text": "Motory potřebují <b>jalový výkon</b> pro magnetické pole. Práci koná jen <b>činný</b>, vedení ale musí unést proud pro celý <b>zdánlivý</b>."
     },
     {
      "kdo": "viktor",
@@ -289,7 +289,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Podívej: při 10 kW a cos φ = 0,6 je zdánlivý výkon 10 kW / 0,6 = 16,7 kVA. Se cos φ = 0,95 jen 10,5 kVA."
+     "text": "Podívej: při 10 kW a cos φ = 0,6 je zdánlivý výkon 10 kW / 0,6 = 16,7 kVA. Při cos φ = 0,95 jen 10,5 kVA."
     },
     {
      "kdo": "pekar",
@@ -425,7 +425,7 @@
     }
    ],
    "odmena": 6500,
-   "dokonceno": "Druhá pec jede a v pekárně voní rohlíky i klid."
+   "dokonceno": "Revize prošla, druhá pec jede a v pekárně voní rohlíky i klid."
   }
  ],
  "zaver": [
@@ -500,7 +500,7 @@
     "Mezi fází a středním vodičem",
     "Mezi dvěma fázemi",
     "Mezi středním vodičem a zemí",
-    "Mezi dvěma středními vodiči"
+    "Mezi začátkem a koncem fázového vodiče"
    ],
    "spravna": 0,
    "vysvetleni": "Sdružené napětí je mezi dvěma fázemi a je √3krát větší.",
@@ -590,7 +590,7 @@
    "moznosti": [
     "Poruchu středního vodiče",
     "Nízký účiník spotřebičů",
-    "Přetížený kondenzátor v lampě",
+    "Prohozené pořadí fází",
     "Vysoký odpor zemniče"
    ],
    "spravna": 0,
@@ -636,7 +636,7 @@
     "Fázovými, středním vodičem prakticky nic",
     "Jen středním vodičem",
     "Fázovými i středním stejně",
-    "Jen ochranným vodičem"
+    "Fázovými, středním jejich trojnásobek"
    ],
    "spravna": 0,
    "vysvetleni": "Tři stejné proudy posunuté o 120° se ve středu sečtou na nulu. Proto se u motorů střední vodič nepřipojuje.",
@@ -650,7 +650,7 @@
    "moznosti": [
     "Záběrový proud je ve hvězdě třikrát menší než v trojúhelníku",
     "Motor má ve hvězdě dvojnásobné otáčky",
-    "Hvězda chladí vinutí vzduchem",
+    "Záběrový moment je ve hvězdě třikrát větší",
     "Trojúhelník nejde připojit k síti přímo"
    ],
    "spravna": 0,
@@ -824,7 +824,7 @@
     "Zvyšuje se napětí elektrárny"
    ],
    "spravna": 0,
-   "vysvetleni": "Pro stejný činný výkon je potřeba větší proud a ztráty rostou s druhou mocninou proudu. Proto se jalová energie účtuje firmám zvlášť.",
+   "vysvetleni": "Pro stejný činný výkon je potřeba větší proud a ztráty rostou s druhou mocninou proudu. Velcí odběratelé proto při nízkém účiníku platí přirážku.",
    "obtiznost": 2,
    "cas": 60
   },
@@ -870,7 +870,7 @@
     "Transformátor naprázdno"
    ],
    "spravna": 0,
-   "vysvetleni": "Rezistor nevytváří magnetické pole, které by se přesouvalo tam a zpět. Motory naprázdno mají naopak účiník velmi nízký.",
+   "vysvetleni": "Rezistor mění všechnu energii v teplo a žádnou nevrací do sítě. Motory naprázdno mají naopak účiník velmi nízký.",
    "obtiznost": 2,
    "cas": 60
   },
@@ -901,7 +901,7 @@
     "Aby se zvýšila jejich kapacita"
    ],
    "spravna": 0,
-   "vysvetleni": "Kondenzátory drží náboj po dlouhou dobu. Vybíjecí rezistory sníží napětí během desítek sekund a pracovník ho potom ještě ověří.",
+   "vysvetleni": "Kondenzátory drží náboj po dlouhou dobu. Vybíjecí rezistory sníží napětí na bezpečnou hodnotu nejpozději za několik minut a pracovník ho potom ještě ověří.",
    "obtiznost": 2,
    "cas": 60
   }

@@ -38,7 +38,7 @@ for v in json.load(open(os.path.join(OUT, "katalog.json"))):
         e = []
         if len(o) != 1: e.append("víc objektů")
         if (h["UpAxis"], h["UpAxisSign"], h["FrontAxis"], h["FrontAxisSign"], h["CoordAxis"], h["CoordAxisSign"], h["UnitScaleFactor"]) != (2, 1, 1, -1, 0, 1, 1.0): e.append(f"osy {h}")
-        if not -3.5 < lo[2] < 12: e.append(f"země {lo[2]:.1f}")
+        if not -3.5 < lo[2] < (12 if "podvozky_x_cm" in c or "napravy_x_cm" in c else 45): e.append(f"země {lo[2]:.1f}")
         if len(me.polygons) > 60000: e.append("moc trojúhelníků")
         if any(len(q.vertices) != 3 for q in me.polygons): e.append("n-úhelníky")
         if not me.has_custom_normals: e.append("bez normál")

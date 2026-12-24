@@ -1,0 +1,42 @@
+{
+ "id": "27tr",
+ "typ": "trolejbus",
+ "nazev": "Škoda 27Tr Solaris",
+ "delka_cm": 1800,
+ "clanky": [
+  {
+   "fbx": "27tr_a.fbx",
+   "delka_cm": 957,
+   "mezera_cm": 157,
+   "napravy_x_cm": [
+    -378,
+    212
+   ],
+   "trojuhelniku": 28978
+  },
+  {
+   "fbx": "27tr_b.fbx",
+   "delka_cm": 686,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    -1
+   ],
+   "trojuhelniku": 21997
+  }
+ ],
+ "displej_celo": {
+  "x": 473,
+  "y": 0,
+  "z": 268,
+  "sirka": 172,
+  "vyska": 28
+ },
+ "displej_bok": {
+  "x": 228,
+  "y": 127,
+  "z": 222,
+  "sirka": 122,
+  "vyska": 34
+ },
+ "pocet_2025": 40
+}

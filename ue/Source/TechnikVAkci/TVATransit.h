@@ -57,6 +57,8 @@ struct FTVAPart
 struct FTVAModel
 {
     FString Id;
+    /** Kolik kusů typu DPMB má: podle toho se vybírá vůz na spoj. */
+    int32 Count = 1;
     FString Type;
     TArray<FTVAPart> Parts;
     FVector Display = FVector::ZeroVector;
@@ -90,6 +92,10 @@ public:
     FString StopName(int32 Trip, int32 Index) const;
     int32 NearestStop(const FVector2D& Pos, double MaxDist) const;
     FString Departures(int32 Stop, float Time, int32 Count) const;
+    /** Za kolik sekund odjede ze zastávky nejbližší spoj (pro automatickou zkoušku). */
+    float SecondsToDeparture(int32 Stop, float Time) const;
+    /** Zasahuje bod do vozu? Out = o kolik ho odsunout stranou. */
+    bool Push(const FVector& Pos, float Radius, FVector& Out) const;
     const TArray<FTVAStop>& GetStops() const { return Stops; }
     FString Info; // zdroj a datum stažení jízdních řádů
 

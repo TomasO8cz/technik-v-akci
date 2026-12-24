@@ -1,6 +1,8 @@
 # Technik v akci – verze pro Unreal Engine 5.1
 
-Výuková hra z elektra a počítačových sítí pro 3. ročník SŠ. Hraje se v modelu Brna 1:1, každá městská část je jedna kapitola. Kapitola 1 (Slatina) jsou topologie počítačových sítí.
+Výuková hra z elektra a počítačových sítí pro 3. ročník SŠ. Hraje se v modelu Brna 1:1, každá městská část je jedna kapitola (29 kapitol, 120 zakázek, 925 otázek). Kapitola 1 (Slatina) jsou topologie počítačových sítí. V MHD jezdí 27 typů brněnských šalin, trolejbusů a autobusů podle skutečných jízdních řádů.
+
+Učivo připravila umělá inteligence a **před použitím ve výuce ho musí zkontrolovat učitel**. Balicí skript k tomu do složky hry vyrobí přehled `Pro učitele.html` se všemi otázkami, správnými odpověďmi, vysvětleními a zdroji.
 
 ## Ovládání
 
@@ -36,7 +38,7 @@ Projde menu, obchod, dvě zakázky, mapu, auto i MHD, uloží snímky do `Saved\
 
 ## Kontrolní režimy
 
-`TechnikVAkci.exe -TVACheck=vozy|fps|zvuk|ovladani` zapíše výsledek do `Saved\Kontrola` a skončí: snímky všech modelů MHD, snímkovou frekvenci na čtyřech místech, špičky zvuku (z reproduktorů je test potichu) nebo průchod klávesnicí a myší. Na nainstalované hře 24. 12. 2026 (RTX 4060, 2560×1440) vyšlo 93–100 FPS.
+`TechnikVAkci.exe -TVACheck=vozy|fps|zvuk|ovladani|texty|auto` zapíše výsledek do `Saved\Kontrola` a skončí: snímky všech modelů MHD, snímkovou frekvenci na čtyřech místech, špičky zvuku (z reproduktorů je test potichu), průchod klávesnicí a myší, nejdelší otázku a repliku každé kapitoly nebo snímky servisní dodávky. Na nainstalované hře 24. 12. 2026 (RTX 4060, 2560×1440) vyšlo 91–100 FPS.
 
 ## Výsledky pro učitele
 
@@ -44,10 +46,10 @@ Menu → Výsledky → Exportovat (CSV). Soubor jde do `Dokumenty\TechnikVAkci`.
 
 ## Co není hotové
 
-- Hotové učivo má 10 kapitol z 29 (44 zakázek, 337 otázek). Ostatních 19 má zatím jen osnovu a jejich městské části se dají jen projít.
 - Hra není schválená pro školy a učivo neprošlo posouzením učitele.
-- Jízdní řád se bere podle dne v týdnu, svátky se nerozlišují.
+- Jízdní řád se bere podle dne v týdnu (ve svátky nedělní), zvláštní prázdninové a vánoční režimy se nerozlišují.
 - Budovy mají zjednodušené fasády (okna, dveře a římsy se kreslí výpočtem, nejsou podle fotek).
+- V ulicích nejsou chodci ani jiná auta než MHD a dodávka hráče.
 - Dabing mají jen rozhovory 1. kapitoly, ostatní kapitoly jsou jen s textem.
 
 Zdroje a licence: [ZDROJE.md](ZDROJE.md).

@@ -1,0 +1,948 @@
+{
+ "id": "21-utechov",
+ "poradi": 21,
+ "mestska_cast": "Brno-Útěchov",
+ "nazev": "Bouřka nad lesem",
+ "tema": "Ochrana před bleskem a přepětím",
+ "popis": "Penzion u lesa má hromosvod, který nikam nevede, a bouřka je za kopcem. Jímače, svody, uzemnění, přepěťové ochrany a chování za bouřky.",
+ "obtiznost": 2,
+ "rvp": [
+  "26-41-M/01 Elektrotechnika, okruh Elektroinstalace",
+  "26-51-H/01 Elektrikář, okruh Elektrické rozvody"
+ ],
+ "cile": [
+  "popsat části hromosvodu a jejich úkol",
+  "vysvětlit, proč záleží na odporu uzemnění a na pospojování",
+  "rozlišit přepěťové ochrany typu 1, 2 a 3 a jejich umístění",
+  "bezpečně se chovat za bouřky doma, v práci i v přírodě"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "hana",
+   "jmeno": "Hana",
+   "role": "majitelka penzionu",
+   "barva": "#be185d"
+  },
+  {
+   "klic": "petr",
+   "jmeno": "Petr",
+   "role": "turista",
+   "barva": "#65a30d"
+  },
+  {
+   "klic": "dana",
+   "jmeno": "Dana",
+   "role": "revizní technička",
+   "barva": "#dc2626"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Útěchov leží na kopci mezi lesy, kolem pěti set metrů nad mořem. Když se tu blýská, je to blízko."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Hromosvod přece blesky přitahuje, ne? Tak ho sundáme a je klid."
+  },
+  {
+   "kdo": "ty",
+   "text": "Nepřitahuje je k domu. Blesk, který by do domu stejně uhodil, zachytí a <b>svede do země</b>. Ale jen když je celý."
+  },
+  {
+   "kdo": "marta",
+   "text": "Právě. Penzion má novou ochranu od SidiVoltu. A bouřka tu bude za dvě hodiny."
+  },
+  {
+   "kdo": "marta",
+   "text": "Pravidlo číslo jedna: jakmile uslyšíte <b>hřmění</b>, venku nikdo nepracuje. Ani kdyby zbýval poslední šroub."
+  }
+ ],
+ "mise": [
+  {
+   "id": "21-m1",
+   "nazev": "Drát, který nikam nevede",
+   "klient": "Penzion U Lesa",
+   "misto": {
+    "popis": "penzion na kraji lesa",
+    "typ": "penzion",
+    "ulice": "Adamovská",
+    "lat": 49.28835,
+    "lon": 16.63079
+   },
+   "problem": "Po opravě fasády chybí kus svodu hromosvodu.",
+   "temata": [
+    "Hromosvod a uzemnění"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "hana",
+     "text": "Fasádníkům ten drát vadil, tak ho uřízli. Pan Šidlo ale říkal, že s jeho krabičkou už hromosvod nepotřebuju."
+    },
+    {
+     "kdo": "ty",
+     "text": "Potřebujete. Krabička v rozvaděči zásah střechy nezastaví. Hromosvod má tři části: <b>jímač, svod a uzemnění</b>. Když jedna chybí, nefunguje nic."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Jímač na střeše je, zemnič v zemi taky. Jen mezi nimi chybí tři metry drátu."
+    },
+    {
+     "kdo": "ty",
+     "text": "A blesk si zbytek cesty najde sám. Přes okap, zeď, rozvody. Přerušený hromosvod dům <b>neochrání</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A jak dobré musí být to uzemnění? Vždyť je to jen kus železa v hlíně."
+    },
+    {
+     "kdo": "ty",
+     "text": "Spočítej si to. Blesk má třeba 30 tisíc ampérů. Když má uzemnění 10 ohmů, vyjde podle Ohmova zákona <b>300 tisíc voltů</b>. Proto chceme odpor co nejmenší."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A proto se s ním propojují i trubky a kostra domu! Aby bylo všechno na stejném napětí a nic nepřeskočilo."
+    },
+    {
+     "kdo": "hana",
+     "text": "Slyšeli jste to? To bylo hřmění?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Bylo. Práce venku <b>končí</b>. Nářadí dolů, od svodu pryč. Hosté zůstanou <b>uvnitř</b>, dál od oken, zásuvek, vody i zdi se svodem."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Tomu kusu železa v hlíně se omlouvám. Jdeme."
+    }
+   ],
+   "poznamky": [
+    "Hromosvod: <b>jímač</b> zachytí, <b>svod</b> odvede, <b>uzemnění</b> rozvede proud v zemi.",
+    "Přerušený svod je <b>nebezpečný</b>: proud přeskočí na okap, zeď nebo rozvody.",
+    "Napětí na uzemnění: <b>U = R · I</b>. Obvykle se chce odpor nejvýš 10 Ω.",
+    "<b>Pospojování</b>: kovové části a uzemnění mají mít stejný potenciál.",
+    "První hromosvod na Moravě postavil roku 1754 <b>Prokop Diviš</b> v Příměticích u Znojma.",
+    "Slyšíš hřmění? Práce venku, na střeše i u svodu <b>okamžitě končí</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Prohlédnout hromosvod ze země",
+     "hlaska": "Jímač, svod, zemnič. Kde to nesedí?",
+     "tema": "Hromosvod a uzemnění"
+    },
+    {
+     "nazev": "Najít přerušený svod",
+     "hlaska": "Tři metry chybí za okapem.",
+     "tema": "Hromosvod a uzemnění"
+    },
+    {
+     "nazev": "Ukončit práci při hřmění",
+     "hlaska": "Šroubovák počká, blesk ne.",
+     "tema": "Hromosvod a uzemnění"
+    },
+    {
+     "nazev": "Zajistit bezpečí hostů",
+     "hlaska": "Uvnitř, dál od oken, zásuvek a vody.",
+     "tema": "Hromosvod a uzemnění"
+    }
+   ],
+   "odmena": 3000,
+   "dokonceno": "Hosté čekají uvnitř, dál od oken a zásuvek. Svod se spojí, až bouřka přejde."
+  },
+  {
+   "id": "21-m2",
+   "nazev": "Ztraceni pod smrkem",
+   "klient": "Turisté v lese",
+   "misto": {
+    "popis": "okraj lesa nad Útěchovem",
+    "typ": "les",
+    "ulice": "Včelařská",
+    "lat": 49.28983,
+    "lon": 16.63229
+   },
+   "problem": "Dva turisté volají o radu. Bouřka je chytila na louce u lesa.",
+   "temata": [
+    "Bezpečně za bouřky"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "petr",
+     "text": "Dobrý den, paní Hana mi dala vaše číslo. Jsme na louce, stojí tu jeden velký smrk. Schováme se pod něj?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Pod <b>osamělý strom</b> v žádném případě! Pryč od něj i od okraje lesa."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Vidíte blesky? Počítejte vteřiny, než uslyšíte hrom."
+    },
+    {
+     "kdo": "petr",
+     "text": "Teď… raz, dva, tři, čtyři, pět, šest. Šest vteřin."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Zvuk letí asi 340 metrů za sekundu. 340 · 6 = 2 040 metrů, takže jsou to asi <b>dva kilometry</b>. To je moc blízko!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Kde máte auto?"
+    },
+    {
+     "kdo": "petr",
+     "text": "Na parkovišti, asi sto metrů. Ale vždyť je to plechovka! Není to past?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Naopak. <b>Plechová karoserie</b> vede proud kolem vás. Zavřete okna a dveře a nedotýkejte se kovových částí."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A kdybyste to nestihli: do podřepu, <b>nohy u sebe</b> a nelehat si. Víc lidí se má rozestoupit."
+    },
+    {
+     "kdo": "petr",
+     "text": "Jsme v autě! A teď to uhodilo přesně do toho smrku!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Zůstaňte tam aspoň <b>30 minut</b> po posledním zahřmění. Potom přijďte do penzionu na čaj."
+    }
+   ],
+   "poznamky": [
+    "Zvuk urazí kilometr asi za <b>3 sekundy</b>. Do 9 sekund je bouřka nejnebezpečnější, ohrozit tě ale může i na 10 km.",
+    "Nikdy pod <b>osamělý strom</b>, na okraj lesa, k vodě ani ke sloupům.",
+    "Bezpečno je v domě s hromosvodem nebo v <b>autě se zavřenými okny</b>.",
+    "Bez úkrytu: <b>podřep, nohy u sebe</b>, nelehat. Skupina se rozestoupí.",
+    "Ven až <b>30 minut</b> po posledním zahřmění.",
+    "Zasaženého bleskem se můžeš hned dotknout. Volej <b>155</b> a začni s první pomocí."
+   ],
+   "kroky": [
+    {
+     "nazev": "Zjistit, kde turisté jsou",
+     "hlaska": "Louka, smrk, auto za rohem.",
+     "tema": "Bezpečně za bouřky"
+    },
+    {
+     "nazev": "Spočítat vzdálenost bouřky",
+     "hlaska": "Sekundy krát 340.",
+     "tema": "Bezpečně za bouřky"
+    },
+    {
+     "nazev": "Poslat je do auta",
+     "hlaska": "Okna zavřít, ruce do klína.",
+     "tema": "Bezpečně za bouřky"
+    },
+    {
+     "nazev": "Počkat 30 minut po hřmění",
+     "hlaska": "Trpělivost je taky ochrana.",
+     "tema": "Bezpečně za bouřky"
+    }
+   ],
+   "odmena": 3000,
+   "dokonceno": "Ze smrku zbyly třísky. Petr s kamarádem pijí čaj a celou dobu o něm mluví."
+  },
+  {
+   "id": "21-m3",
+   "nazev": "Zelená kontrolka lže",
+   "klient": "Penzion U Lesa",
+   "misto": {
+    "popis": "technická místnost penzionu",
+    "typ": "penzion",
+    "ulice": "Adamovská",
+    "lat": 49.28835,
+    "lon": 16.63079
+   },
+   "problem": "Blesk uhodil do smrku opodál a v penzionu shořel router, televize i řízení kotle.",
+   "temata": [
+    "Přepěťové ochrany"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "hana",
+     "text": "Do domu neuhodilo, a stejně je všechno mrtvé! A ta krabička za čtyři tisíce celou dobu svítí zeleně."
+    },
+    {
+     "kdo": "ty",
+     "text": "Blesk nemusí trefit dům. Stačí úder poblíž vedení a <b>přepětí</b> přijde po drátech až do zásuvky."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A na to má být ta krabička, ne? Přepěťová ochrana. Něco jako rychlejší jistič."
+    },
+    {
+     "kdo": "ty",
+     "text": "Jistič ne. Jistič obvod <b>rozpojí</b> a na blesk je pomalý. Přepěťová ochrana na okamžik <b>propojí</b> vodiče se zemí a přepětí svede pryč."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Obvod je vypnutý a ověřený. Otevírám ji… dioda, rezistor a nic. Žádný <b>varistor</b>, žádné jiskřiště!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Varistor je součástka, které při vysokém napětí prudce klesne odpor. Bez něj je to jen noční světýlko. Se žlutým bleskem."
+    },
+    {
+     "kdo": "hana",
+     "text": "Takže jsem si koupila lampičku za čtyři tisíce."
+    },
+    {
+     "kdo": "ty",
+     "text": "Dáme poctivé ochrany ve třech stupních. <b>Typ 1</b> na vstup do domu, <b>typ 2</b> do rozvaděče a <b>typ 3</b> k citlivým přístrojům."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Každý stupeň přepětí o kus srazí. A co ten zelenožlutý vodič? Šidlo ho nechal volně viset."
+    },
+    {
+     "kdo": "ty",
+     "text": "Bez cesty do země nemá ochrana <b>kam svádět</b>. A přívody k ní mají být co nejkratší."
+    }
+   ],
+   "poznamky": [
+    "Přepěťová ochrana (<b>SPD</b>) při přepětí na okamžik svede proud do ochranného vodiče a země.",
+    "<b>Varistor</b>: při malém napětí nevede, při velkém jeho odpor prudce klesne.",
+    "<b>Typ 1</b>: vstup do domu, snese část bleskového proudu. <b>Typ 2</b>: rozvaděč. <b>Typ 3</b>: u spotřebiče.",
+    "Stupně snižují přepětí postupně, například na 4 kV, 2,5 kV a <b>1,5 kV</b>.",
+    "Připojovací vodiče mají být <b>krátké</b>, nejlépe do půl metru dohromady.",
+    "Přepětí vzniká i <b>spínáním</b> velkých spotřebičů, nejen bleskem."
+   ],
+   "kroky": [
+    {
+     "nazev": "Vypnout a ověřit rozvaděč",
+     "hlaska": "Bouřka je pryč, napětí taky.",
+     "tema": "Přepěťové ochrany"
+    },
+    {
+     "nazev": "Otevřít zelenou krabičku",
+     "hlaska": "LED, rezistor a díra.",
+     "tema": "Přepěťové ochrany"
+    },
+    {
+     "nazev": "Osadit ochrany typu 1 a 2",
+     "hlaska": "Krátké přívody, PE připojené.",
+     "tema": "Přepěťové ochrany"
+    },
+    {
+     "nazev": "Přidat typ 3 k citlivým přístrojům",
+     "hlaska": "Router, televize, řízení kotle.",
+     "tema": "Přepěťové ochrany"
+    }
+   ],
+   "odmena": 4500,
+   "dokonceno": "Penzion má tři stupně ochrany a zelená krabička jde do sáčku s důkazy."
+  },
+  {
+   "id": "21-m4",
+   "nazev": "Po bouřce",
+   "klient": "Penzion U Lesa",
+   "misto": {
+    "popis": "penzion na kraji lesa",
+    "typ": "penzion",
+    "ulice": "Adamovská",
+    "lat": 49.28835,
+    "lon": 16.63079
+   },
+   "problem": "Obloha je čistá. Zbývá spojit svod, změřit uzemnění a získat revizi.",
+   "temata": [
+    "Hromosvod a uzemnění",
+    "Přepěťové ochrany",
+    "Bezpečně za bouřky"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "dana",
+     "text": "Bouřka je dávno pryč a svod je spojený. Kolik má mít uzemnění a kolik jste naměřili?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Projekt chce nejvýš 10 ohmů. Naměřili jsme <b>6 ohmů</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Šest je míň než deset, takže nevyhovuje?"
+    },
+    {
+     "kdo": "dana",
+     "text": "U uzemnění je méně <b>lépe</b>. Vyhovuje. A svod?"
+    },
+    {
+     "kdo": "viktor",
+     "text": "Nový kus, dvě svorky, žádné ostré smyčky. A od antény je dost daleko, aby na ni nepřeskočil výboj."
+    },
+    {
+     "kdo": "dana",
+     "text": "Výborně. A co když do něj příště opravdu uhodí?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Potom ho musí znovu prohlédnout <b>revizní technik</b>. Blesk umí povolit svorky i natavit jímač."
+    },
+    {
+     "kdo": "hana",
+     "text": "Děkuju. Ten pán mi volal, že dá slevu na <b>chytrou domácnost</b>. Prý ji teď zapojil u mé sestry v <b>Žebětíně</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A jak je sestra spokojená?"
+    },
+    {
+     "kdo": "hana",
+     "text": "Neví. Dům ji od rána nechce pustit dovnitř."
+    }
+   ],
+   "poznamky": [
+    "Odpor uzemnění: <b>čím menší, tím lépe</b>.",
+    "Po zásahu bleskem patří na hromosvod <b>revizní technik</b>.",
+    "Stopa: přepěťová ochrana bez varistoru, značka <b>SidiVolt</b>. Další zakázka: chytrá domácnost v <b>Žebětíně</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Ověřit, že bouřka přešla",
+     "hlaska": "Třicet minut ticha.",
+     "tema": "Bezpečně za bouřky"
+    },
+    {
+     "nazev": "Spojit svod",
+     "hlaska": "Dvě svorky a pořádně dotáhnout.",
+     "tema": "Hromosvod a uzemnění"
+    },
+    {
+     "nazev": "Změřit odpor uzemnění",
+     "hlaska": "Šest ohmů, paráda.",
+     "tema": "Hromosvod a uzemnění"
+    },
+    {
+     "nazev": "Zkontrolovat přepěťové ochrany",
+     "hlaska": "Okénka zelená, a tentokrát doopravdy.",
+     "tema": "Přepěťové ochrany"
+    },
+    {
+     "nazev": "Zkontrolovat pospojování",
+     "hlaska": "Voda, topení, kostra, vše spojené.",
+     "tema": "Přepěťové ochrany"
+    },
+    {
+     "nazev": "Vyvěsit pokyny pro hosty",
+     "hlaska": "Co dělat, když hřmí.",
+     "tema": "Bezpečně za bouřky"
+    }
+   ],
+   "odmena": 5000,
+   "dokonceno": "Penzion U Lesa má hromosvod od střechy až do země a na dveřích pokyny pro bouřku."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "petr",
+   "text": "Od teď počítám vteřiny. A smrkům se vyhýbám."
+  },
+  {
+   "kdo": "hana",
+   "text": "Router je nový, kotel topí a hosté se ptají na historku o blesku."
+  },
+  {
+   "kdo": "marta",
+   "text": "Dobrá práce. A hlavně včasný útěk ze dvora. To je taky odbornost."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Další zastávka Žebětín. Dům, který nepustí majitelku dovnitř."
+  },
+  {
+   "kdo": "marta",
+   "text": "Chytrý dům od hloupého prodejce. Vezměte si i notebook."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "21-a01",
+   "tema": "Hromosvod a uzemnění",
+   "text": "Z jakých tří částí se skládá hromosvod?",
+   "moznosti": [
+    "Jímač, svod a uzemnění",
+    "Jímač, jistič a uzemnění",
+    "Anténa, svod a pojistka",
+    "Varistor, svod a chránič"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Jímač výboj zachytí, svod ho odvede dolů a uzemnění rozvede proud v zemi. Žádná z částí nesmí chybět.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-a02",
+   "tema": "Hromosvod a uzemnění",
+   "text": "K čemu slouží svod hromosvodu?",
+   "moznosti": [
+    "Vede proud od jímače k uzemnění",
+    "Drží jímač, aby ho nevyvrátil vítr",
+    "Vypne elektřinu v domě při bouřce",
+    "Odvádí dešťovou vodu od jímače"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Svod musí být celý a dobře spojený. Vede se co nejpříměji, bez ostrých smyček, přes které by proud mohl přeskočit.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-a03",
+   "tema": "Hromosvod a uzemnění",
+   "text": "Svod hromosvodu je dva metry nad zemí přerušený. Co to znamená?",
+   "moznosti": [
+    "Proud může ze svodu přeskočit na okap i rozvody",
+    "Hromosvod chrání stejně, blesk mezeru přeskočí bez následků",
+    "Hromosvod chrání jen přízemí, ne střechu",
+    "Nic, stačí, že je jímač výš než komín"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Jímač výboj zachytí, ale proud nemá kudy do země. Přeskočí na okap, zeď nebo elektrické rozvody.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "21-a04",
+   "tema": "Hromosvod a uzemnění",
+   "text": "Bleskový proud 30 kA teče do uzemnění s odporem 10 Ω. Jaké napětí na něm vznikne?",
+   "moznosti": [
+    "300 kV",
+    "3 kV",
+    "30 kV",
+    "3 MV"
+   ],
+   "spravna": 0,
+   "vysvetleni": "U = R · I = 10 Ω · 30 000 A = 300 000 V. Proto se odpor snižuje a kovové části se propojují, aby mezi nimi nebyl rozdíl.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "10*30"
+  },
+  {
+   "id": "21-a05",
+   "tema": "Hromosvod a uzemnění",
+   "text": "Projekt požaduje odpor uzemnění nejvýš 10 Ω a měření ukázalo 6 Ω. Co platí?",
+   "moznosti": [
+    "Uzemnění vyhovuje, menší odpor je lepší",
+    "Uzemnění nevyhovuje, má mít aspoň 10 Ω",
+    "Uzemnění nevyhovuje, odpor musí být nulový",
+    "Uzemnění vyhovuje, ale jen v suchém létě"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Čím menší odpor, tím menší napětí na uzemnění při průchodu proudu. V suché půdě odpor roste, proto je dobré mít rezervu.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-a06",
+   "tema": "Hromosvod a uzemnění",
+   "text": "Proč se zemnič ukládá do hloubky, kde půda nevysychá ani nezamrzá?",
+   "moznosti": [
+    "Vlhká půda vede proud lépe",
+    "Suchá půda blesk přitahuje",
+    "V hloubce zemnič nerezaví",
+    "Vlhká půda drží zemnič pevněji"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Měrný odpor suché nebo zmrzlé půdy je mnohem větší. Uzemnění by pak v zimě a v létě fungovalo hůř.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "21-a07",
+   "tema": "Hromosvod a uzemnění",
+   "text": "Kdo postavil v roce 1754 v Příměticích u Znojma zařízení považované za jeden z prvních hromosvodů?",
+   "moznosti": [
+    "Prokop Diviš",
+    "František Křižík",
+    "Benjamin Franklin",
+    "Josef Ressel"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kněz Prokop Diviš postavil uzemněný „meteorologický stroj“ se stovkami hrotů. Franklin pracoval na hromosvodu ve stejné době v Americe.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-a08",
+   "tema": "Hromosvod a uzemnění",
+   "text": "Proč musí být svod dost daleko od antény a kovových rozvodů, anebo s nimi propojený?",
+   "moznosti": [
+    "Aby na ně nepřeskočil výboj",
+    "Aby se svod o ně nezahříval",
+    "Aby anténa lépe přijímala",
+    "Aby spoje různých kovů nekorodovaly"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při průchodu blesku je na svodu obrovské napětí. Dostatečná vzdálenost nebo vyrovnání potenciálů zabrání přeskoku.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "21-a09",
+   "tema": "Hromosvod a uzemnění",
+   "text": "Projektant používá metodu valící se koule. Co tím zjistí?",
+   "moznosti": [
+    "Kam na stavbě může blesk uhodit",
+    "Jaký proud svod bezpečně snese",
+    "Jaký odpor má půda kolem domu",
+    "Kolik bouřek za rok lze čekat"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Pomyslná koule se valí přes model stavby. Místa, kterých se dotkne, potřebují jímač. Kam se nedostane, tam je chráněný prostor.",
+   "obtiznost": 3,
+   "cas": 60
+  },
+  {
+   "id": "21-a10",
+   "tema": "Hromosvod a uzemnění",
+   "text": "Do hromosvodu uhodil blesk a dům je v pořádku. Co má následovat?",
+   "moznosti": [
+    "Kontrola hromosvodu revizním technikem",
+    "Nic, hromosvod je na zásahy stavěný",
+    "Výměna všech jističů v rozvaděči",
+    "Odpojení zemniče na den, aby se vybil"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Proud může natavit jímač nebo povolit svorky. Poškozený hromosvod by při dalším úderu nemusel fungovat.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-b01",
+   "tema": "Přepěťové ochrany",
+   "text": "Co udělá přepěťová ochrana při napěťové špičce?",
+   "moznosti": [
+    "Na okamžik svede proud do země",
+    "Rozpojí obvod stejně jako jistič",
+    "Uloží energii do kondenzátoru",
+    "Přepne dům na záložní zdroj"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Napětí tím omezí na hodnotu, kterou spotřebiče snesou. Jakmile špička odezní, ochrana zase nevede.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-b02",
+   "tema": "Přepěťové ochrany",
+   "text": "Jak se chová varistor?",
+   "moznosti": [
+    "Při velkém napětí jeho odpor prudce klesne",
+    "Při velkém napětí jeho odpor prudce vzroste",
+    "Jeho odpor klesá, když na něj svítí světlo",
+    "Jeho odpor se s napětím vůbec nemění"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Za běžného provozu téměř nevede. Při přepětí se otevře během nanosekund. Světlem se řídí fotorezistor.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "21-b03",
+   "tema": "Přepěťové ochrany",
+   "text": "Kam patří přepěťová ochrana typu 1?",
+   "moznosti": [
+    "Co nejblíž vstupu vedení do domu",
+    "Do zásuvky u počítače",
+    "Na střechu vedle jímače",
+    "Do krabice za vypínačem světla"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Typ 1 snese část bleskového proudu, a proto stojí hned na začátku. Další stupně dočistí, co projde dál.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "21-b04",
+   "tema": "Přepěťové ochrany",
+   "text": "Kam patří přepěťová ochrana typu 3?",
+   "moznosti": [
+    "Přímo k citlivému spotřebiči",
+    "Do elektroměrového rozvaděče",
+    "Na uzemnění hromosvodu",
+    "Do hlavní domovní skříně"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Je to jemná ochrana pro elektroniku. Sama by velkou energii nevydržela, před ní musí být typ 2, případně i typ 1.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "21-b05",
+   "tema": "Přepěťové ochrany",
+   "text": "Proč se přepěťové ochrany řadí do více stupňů?",
+   "moznosti": [
+    "Každý stupeň přepětí sníží o další kus",
+    "Každý stupeň hlídá jednu fázi sítě",
+    "Stupně se střídají, aby se nepřehřály",
+    "Druhý stupeň zapne, až první vypne"
+   ],
+   "spravna": 0,
+   "vysvetleni": "První stupeň zvládne velký proud, další srazí zbytek na hodnotu, kterou snese elektronika.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-b06",
+   "tema": "Přepěťové ochrany",
+   "text": "Přepěťová ochrana nemá připojený ochranný vodič. Jak bude fungovat?",
+   "moznosti": [
+    "Špatně, nemá kam přepětí svést",
+    "Dobře, přepětí vrátí zpátky do sítě",
+    "Dobře, přepětí zastaví její kontrolka",
+    "Lépe, proud do domu vůbec nevstoupí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Ochrana mezi pracovními vodiči a zemí potřebuje krátkou a spolehlivou cestu do uzemnění. Bez ní je k ničemu.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "21-b07",
+   "tema": "Přepěťové ochrany",
+   "text": "Proč mají být přívody k přepěťové ochraně co nejkratší?",
+   "moznosti": [
+    "Na dlouhých vodičích vzniká při rychlé špičce velké napětí",
+    "Dlouhé vodiče by odebíraly zbytečně mnoho proudu ze sítě",
+    "Dlouhé vodiče by spustily proudový chránič při každé špičce",
+    "Krátké vodiče snesou vyšší teplotu než dlouhé vodiče"
+   ],
+   "spravna": 0,
+   "vysvetleni": "I kus drátu má indukčnost a proud blesku roste velmi rychle. Napětí na přívodech se přičte k tomu, co ochrana propustí ke spotřebiči.",
+   "obtiznost": 3,
+   "cas": 60
+  },
+  {
+   "id": "21-b08",
+   "tema": "Přepěťové ochrany",
+   "text": "Čím kromě blesku vzniká v síti přepětí?",
+   "moznosti": [
+    "Spínáním velkých spotřebičů",
+    "Malým odběrem v noci",
+    "Dlouhou prodlužkou",
+    "Zasunutím vidlice obráceně"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při vypnutí motoru nebo transformátoru vznikne na indukčnosti napěťová špička. Je menší než od blesku, ale mnohem častější.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "21-b09",
+   "tema": "Přepěťové ochrany",
+   "text": "Okénko na přepěťové ochraně změnilo barvu ze zelené na červenou. Co to znamená?",
+   "moznosti": [
+    "Modul dosloužil a musí se vyměnit",
+    "Ochrana právě svádí přepětí do země",
+    "Blíží se bouřka, je třeba odpojit dům",
+    "Síť má nižší napětí, než je obvyklé"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Varistor se zásahy opotřebuje a vestavěný odpojovač ho odpojí. Dům funguje dál, ale bez ochrany.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-b10",
+   "tema": "Přepěťové ochrany",
+   "text": "Blesk uhodil kilometr od domu a přesto shořel router. Jak je to možné?",
+   "moznosti": [
+    "Přepětí přišlo po elektrickém nebo datovém vedení",
+    "Router vyzařuje rádiové vlny, a ty blesk přitáhly",
+    "Blesk zvýšil kmitočet sítě a adaptér to nevydržel",
+    "Hromosvod na domě přitáhl druhý, slabší blesk"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Úder do vedení nebo poblíž něj vyvolá napěťovou vlnu, která po drátech doběhne daleko. Pomůže ochrana i odpojení přístrojů.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-c01",
+   "tema": "Bezpečně za bouřky",
+   "text": "Mezi bleskem a zahřměním uplynulo 9 sekund. Jak daleko je bouřka? (Zvuk letí 340 m/s)",
+   "moznosti": [
+    "Asi 3 km",
+    "Asi 9 km",
+    "Asi 1 km",
+    "Asi 30 km"
+   ],
+   "spravna": 0,
+   "vysvetleni": "s = v · t = 340 m/s · 9 s = 3 060 m, tedy asi 3 km. Rychlé pravidlo: každé tři sekundy jeden kilometr.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "340*9/1000"
+  },
+  {
+   "id": "21-c02",
+   "tema": "Bezpečně za bouřky",
+   "text": "Pracuješ na střeše a z dálky slyšíš hřmění. Kdy práci ukončíš?",
+   "moznosti": [
+    "Hned, jak hřmění uslyším",
+    "Až začne pršet",
+    "Až dokončím poslední spoj",
+    "Až bude bouřka přímo nade mnou"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Blesk může uhodit i několik kilometrů od místa, kde právě prší. Kdo slyší hrom, je v dosahu.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-c03",
+   "tema": "Bezpečně za bouřky",
+   "text": "Které místo je za bouřky nejhorší?",
+   "moznosti": [
+    "Pod osamělým stromem",
+    "V autě se zavřenými okny",
+    "V domě s hromosvodem",
+    "V podřepu v suchém příkopu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Blesk míří na vyčnívající předměty a ze stromu může přeskočit na člověka. Hrozí i krokové napětí kolem kořenů.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-c04",
+   "tema": "Bezpečně za bouřky",
+   "text": "Proč je auto s plechovou střechou za bouřky bezpečné?",
+   "moznosti": [
+    "Karoserie vede proud kolem lidí uvnitř",
+    "Pneumatiky blesk k autu vůbec nepustí",
+    "Autobaterie energii blesku pohltí",
+    "Lak na karoserii funguje jako izolace"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Funguje jako Faradayova klec. Pár centimetrů gumy pro blesk, který překonal kilometry vzduchu, žádnou překážkou není.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-c05",
+   "tema": "Bezpečně za bouřky",
+   "text": "Bouřka tě zastihla na louce a žádný úkryt není v dosahu. Co uděláš?",
+   "moznosti": [
+    "Dřepnu si a nohy dám k sobě",
+    "Lehnu si na zem a roztáhnu ruce",
+    "Postavím se s nohama široko od sebe",
+    "Sednu si ke kmeni nejbližšího stromu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Cílem je být nízko a dotýkat se země na co nejmenší ploše. Ležící člověk přemostí větší rozdíl napětí.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-c06",
+   "tema": "Bezpečně za bouřky",
+   "text": "Proč máš mít při bouřce nohy těsně u sebe?",
+   "moznosti": [
+    "Bude mezi nimi menší krokové napětí",
+    "Tělo bude mít menší elektrický odpor",
+    "Tělo bude od země lépe izolované",
+    "Půda pod nohama se rychleji vybije"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Po úderu se proud rozlévá po zemi a mezi dvěma místy je rozdíl napětí. Čím menší krok, tím menší rozdíl.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "21-c07",
+   "tema": "Bezpečně za bouřky",
+   "text": "Člověka zasáhl blesk, leží a nereaguje. Smíš se ho hned dotknout?",
+   "moznosti": [
+    "Ano, v těle žádný náboj nezůstává",
+    "Ne, nejdřív se musí vybít do země",
+    "Ano, ale jen v gumových rukavicích",
+    "Ne, dokud nepřijede záchranka"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zavolej 155, zkontroluj dech, a když normálně nedýchá, začni s masáží srdce. Pozor ale na vlastní bezpečí, bouřka může pokračovat.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-c08",
+   "tema": "Bezpečně za bouřky",
+   "text": "Blíží se bouřka. Co je nejlepší udělat s počítačem a televizí?",
+   "moznosti": [
+    "Odpojit je ze zásuvky i od antény a sítě",
+    "Vypnout je ovladačem do pohotovostního režimu",
+    "Nechat je zapnuté, ochrání je jistič",
+    "Zapojit je do jedné společné prodlužky"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Přepětí přichází po síti, anténě i datovém kabelu. V pohotovostním režimu zůstává přístroj připojený.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-c09",
+   "tema": "Bezpečně za bouřky",
+   "text": "Kdy se dá po bouřce bezpečně vrátit ven?",
+   "moznosti": [
+    "Asi 30 minut po posledním zahřmění",
+    "Hned, jakmile přestane pršet",
+    "Asi 10 minut po posledním blesku",
+    "Asi 2 minuty po posledním blesku"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Blesky přicházejí i z okraje odcházející bouřky. Každé nové zahřmění odpočet spustí od začátku.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "21-c10",
+   "tema": "Bezpečně za bouřky",
+   "text": "Bouřka zastihla skupinu turistů v otevřeném terénu. Jak se mají rozmístit?",
+   "moznosti": [
+    "Dál od sebe, každý zvlášť v podřepu",
+    "Těsně k sobě, aby se navzájem zahřáli",
+    "Do řady za sebou a držet se za ruce",
+    "Do kruhu kolem nejvyššího člověka"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Jeden úder pak nezasáhne všechny a zbývající mohou poskytnout první pomoc.",
+   "obtiznost": 2,
+   "cas": 60
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "HZS ČR na TZB-info: Jak se chovat za bouřky",
+   "url": "https://www.tzb-info.cz/pozarni-bezpecnost-staveb/17740-jak-se-chovat-za-bourky"
+  },
+  {
+   "nazev": "ESTAV: Co je to blesk, jak se chovat za bouřky a jak funguje hromosvod",
+   "url": "https://www.estav.cz/cz/6671.co-je-to-blesk-jak-se-chovat-za-bourky-a-jak-funguje-hromosvod"
+  },
+  {
+   "nazev": "OEZ: Příručka Minia, přepěťové ochrany",
+   "url": "https://www.OEZ.cz/files/editor_source/Dokumenty/Katalogy/Minia/OEZ-Prirucka-Minia-Prepetove-ochrany-CZ.pdf"
+  },
+  {
+   "nazev": "Wikipedie: Hromosvod",
+   "url": "https://cs.wikipedia.org/wiki/Hromosvod"
+  }
+ ]
+}

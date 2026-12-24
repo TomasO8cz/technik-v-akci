@@ -27,6 +27,7 @@
 #include "Misc/Paths.h"
 #include "UnrealClient.h"
 #include "HAL/FileManager.h"
+#include "Materials/Material.h"
 
 namespace
 {
@@ -36,9 +37,16 @@ namespace
         return FParse::Param(FCommandLine::Get(), TEXT("TVAAutotest")) || FParse::Value(FCommandLine::Get(), TEXT("TVACheck="), Mode);
     }
 
-    const TCHAR* SaveSlot()
+    // -TVAId=X dovolí pustit několik automatických zkoušek vedle sebe
+    FString TestSuffix()
     {
-        return IsTestRun() ? TEXT("TVA_autotest") : TEXT("TVA");
+        FString Id;
+        return FParse::Value(FCommandLine::Get(), TEXT("TVAId="), Id) ? TEXT("_") + Id : FString();
+    }
+
+    FString SaveSlot()
+    {
+        return IsTestRun() ? TEXT("TVA_autotest") + TestSuffix() : FString(TEXT("TVA"));
     }
 }
 
@@ -458,7 +466,25 @@ FVector ATVAPlayerController::FreeSpot(const FVector2D& At, float Clearance) con
         GroundAt(P, G);
         FHitResult Hit;
         const bool bHit = GetWorld()->LineTraceSingleByChannel(Hit, G + FVector(0, 0, 8000), G - FVector(0, 0, 500), ECC_WorldStatic, Q);
-        if ((!bHit || Hit.Location.Z < G.Z + 120.f) &&
+        // nízký most poblíž: kamera by v něm uvízla a zakryl by obraz. Domy se nepočítají,
+        // jinak by hráč u zastávky skončil daleko od vozidla.
+        bool bLow = false;
+        for (int32 Side = 0; Side < 8 && !bLow && Try < 80; ++Side)
+        {
+            const FVector Around = G + FVector(FMath::Cos(Side * PI / 4) * 450.f, FMath::Sin(Side * PI / 4) * 450.f, 0);
+            FHitResult Above;
+            FCollisionQueryParams Faces = Q;
+            Faces.bReturnFaceIndex = true;
+            if (GetWorld()->LineTraceSingleByChannel(Above, Around + FVector(0, 0, 600), Around + FVector(0, 0, 160), ECC_WorldStatic, Faces)
+                && Above.GetComponent())
+            {
+                int32 Section = 0;
+                UMaterialInterface* M = Above.GetComponent()->GetMaterialFromCollisionFaceIndex(Above.FaceIndex, Section);
+                UMaterial* Base = M ? M->GetBaseMaterial() : nullptr;
+                bLow = Base && Base->GetName() == TEXT("M_Road"); // mosty; koruny stromů nevadí
+            }
+        }
+        if (!bLow && (!bHit || Hit.Location.Z < G.Z + 120.f) &&
             !GetWorld()->OverlapBlockingTestByChannel(G + FVector(0, 0, Clearance + 40.f), FQuat::Identity, ECC_Pawn,
                                                       FCollisionShape::MakeSphere(Clearance), Q))
         {
@@ -1480,6 +1506,23 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
     }
 
     Transit->Update(GameSeconds, PlayerPos());
+    // jedoucí ani stojící vůz se nedá projít: chodce a auto odsune stranou
+    if (Hero && !IsRiding())
+    {
+        FVector Out;
+        if (IsDriving())
+        {
+            const FVector Ahead = Car->GetActorForwardVector() * 150.f;
+            if (Transit->Push(Car->GetActorLocation() + Ahead, 90.f, Out) || Transit->Push(Car->GetActorLocation() - Ahead, 90.f, Out))
+            {
+                Car->Bump(Out);
+            }
+        }
+        else if (Transit->Push(Hero->GetActorLocation(), 36.f, Out))
+        {
+            Hero->AddActorWorldOffset(Out, true);
+        }
+    }
 
     if (Screen == ETVAScreen::Video)
     {
@@ -1525,7 +1568,7 @@ void ATVAPlayerController::TickAutotest(float DeltaSeconds)
     }
     auto Shot = [this](const TCHAR* Name)
     {
-        const FString Path = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Autotest") / Name) + TEXT(".png");
+        const FString Path = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / (TEXT("Autotest") + TestSuffix()) / Name) + TEXT(".png");
         FScreenshotRequest::RequestScreenshot(Path, true, false);
         UE_LOG(LogTVA, Display, TEXT("AUTOTEST shot %s fps=%.1f screen=%d pos=%s place=%s"), Name,
                AutoTime > 0 ? AutoFrames / AutoTime : 0.f, (int32)Screen, *PlayerPos().ToCompactString(), *Place);
@@ -1661,7 +1704,19 @@ void ATVAPlayerController::TickAutotest(float DeltaSeconds)
         if (Car) { Car->Stop(); }
         if (IsDriving()) { Interact(); }
         // k nejbližší zastávce
-        const int32 Stop = Transit->NearestStop(FVector2D(PlayerPos()), 200000.0);
+        int32 Stop = Transit->NearestStop(FVector2D(PlayerPos()), 200000.0);
+        // zkouška nečeká čtvrt hodiny: vezme nejbližší zastávku, odkud za chvíli něco jede
+        double Best = 1e18;
+        for (int32 I = 0; I < Transit->GetStops().Num(); ++I)
+        {
+            const double D = FVector2D::Distance(Transit->GetStops()[I].Pos, FVector2D(PlayerPos()));
+            const float Wait = Transit->SecondsToDeparture(I, GameSeconds);
+            if (D < 300000.0 && D < Best && Wait > 20.f && Wait < 170.f)
+            {
+                Best = D;
+                Stop = I;
+            }
+        }
         if (Stop >= 0)
         {
             FastTravel(Transit->GetStops()[Stop].Pos + FVector2D(350, 350));

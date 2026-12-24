@@ -1,0 +1,33 @@
+{
+ "id": "uw12d",
+ "typ": "bus",
+ "nazev": "Iveco Urbanway 12 (nafta)",
+ "delka_cm": 1198,
+ "clanky": [
+  {
+   "fbx": "uw12d.fbx",
+   "delka_cm": 1198,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    -282,
+    328
+   ],
+   "trojuhelniku": 49761
+  }
+ ],
+ "displej_celo": {
+  "x": 586,
+  "y": 0,
+  "z": 254,
+  "sirka": 172,
+  "vyska": 27
+ },
+ "displej_bok": {
+  "x": 323,
+  "y": 124,
+  "z": 231,
+  "sirka": 120,
+  "vyska": 25
+ },
+ "pocet_2025": 15
+}

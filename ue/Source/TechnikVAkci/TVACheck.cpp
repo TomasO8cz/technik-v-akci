@@ -1,4 +1,5 @@
 ﻿// Kontrolní režimy hry (parametr -TVACheck=vozy|fps|zvuk). Výstupy jdou do Saved/Kontrola.
+#include "ProceduralMeshComponent.h"
 #include "TVAGame.h"
 #include "TVACity.h"
 #include "TVAPawns.h"
@@ -21,6 +22,7 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "UnrealClient.h"
+#include "UObject/UObjectIterator.h"
 
 #include <atomic>
 
@@ -234,6 +236,136 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             ++Check.Index;
             Check.Step = 1;
             break;
+        }
+        return;
+    }
+
+    // ------------------------------------------------------------ servisní dodávka hráče
+    if (CheckMode == TEXT("auto"))
+    {
+        const FVector Base(Studio.X, Studio.Y, 0);
+        static const FVector Views[] = {{600, -620, 260}, {0, -950, 140}, {-640, 520, 300}, {900, 0, 170}, {-900, 0, 200}};
+        if (Check.Step == 0)
+        {
+            Show(ETVAScreen::Play);
+            ViewCam->GetCameraComponent()->SetFieldOfView(40.f);
+            Block(GetWorld(), TEXT("/Engine/BasicShapes/Cube.Cube"), Base + FVector(0, 0, -10), FVector(90, 90, 0.1), FLinearColor(0.12f, 0.12f, 0.12f));
+            Block(GetWorld(), TEXT("/Engine/BasicShapes/Cylinder.Cylinder"), Base + FVector(0, 260, 90), FVector(0.45, 0.45, 1.8), FLinearColor(0.1f, 0.3f, 0.9f));
+            if (ATVACar* Van = GetWorld()->SpawnActor<ATVACar>(Base + FVector(0, 0, 97), FRotator::ZeroRotator))
+            {
+                Van->Place(Base, 0.f);
+            }
+            Next(4.f);
+            return;
+        }
+        const int32 View = (Check.Step - 1) / 2;
+        if (View >= (int32)UE_ARRAY_COUNT(Views)) { Quit(); Check.Step = 99; return; }
+        if ((Check.Step - 1) % 2 == 0)
+        {
+            const FVector From = Base + Views[View], At = Base + FVector(0, 0, 110);
+            ViewCam->SetActorLocationAndRotation(From, (At - From).Rotation());
+            Next(1.5f);
+        }
+        else
+        {
+            Shot(FString::Printf(TEXT("auto_%d"), View + 1));
+            Next(0.5f);
+        }
+        return;
+    }
+
+    // ------------------------------------------------------------ jízda dodávky na zkušební ploše
+    if (CheckMode == TEXT("jizda"))
+    {
+        static ATVACar* Van = nullptr;
+        const FVector Base(Studio.X, Studio.Y, 0);
+        auto Start = [&](float X, float Y, float Yaw, float Throttle, float Steer)
+        {
+            Van->Place(Base + FVector(X, Y, 0), Yaw);
+            Van->Drive(Throttle, Steer, false);
+            ViewCam->SetActorLocationAndRotation(Base + FVector(X + 600, Y - 1500, 700), FRotator(-24, 90, 0));
+        };
+        auto Note = [&](const TCHAR* What, bool bOk)
+        {
+            const FVector L = Van->GetActorLocation() - Base;
+            const FRotator R = Van->GetActorRotation();
+            Check.Report += FString::Printf(TEXT("%s  %s  x %.0f y %.0f z %.0f  smer %.0f  naklon %.1f/%.1f  rychlost %.0f km/h\r\n"),
+                                            bOk ? TEXT("OK   ") : TEXT("CHYBA"), What, L.X, L.Y, L.Z, R.Yaw, R.Pitch, R.Roll, Van->SpeedKmh());
+        };
+        const FVector L = Van ? Van->GetActorLocation() - Base : FVector::ZeroVector;
+        switch (Check.Step)
+        {
+        case 0:
+        {
+            Show(ETVAScreen::Play);
+            const TCHAR* Cube = TEXT("/Engine/BasicShapes/Cube.Cube");
+            Block(GetWorld(), Cube, Base + FVector(0, 0, -50), FVector(120, 120, 1), FLinearColor(0.12f, 0.12f, 0.12f));
+            Block(GetWorld(), Cube, Base + FVector(2000, 0, 150), FVector(1, 44, 3), FLinearColor(0.4f, 0.1f, 0.1f));      // zeď
+            Block(GetWorld(), Cube, Base + FVector(0, 2200, 6), FVector(4, 6, 0.12f), FLinearColor(0.3f, 0.3f, 0.3f));      // obrubník 12 cm
+            Block(GetWorld(), Cube, Base + FVector(-2500, -2500, 50), FVector(14, 8, 1), FLinearColor(0.2f, 0.25f, 0.3f));  // plošina 1 m
+            Van = GetWorld()->SpawnActor<ATVACar>(Base + FVector(-2500, 0, 97), FRotator::ZeroRotator);
+            Start(-2500, 0, 0, 1.f, 0.f);
+            Next(6.f);
+            break;
+        }
+        case 1:
+            Note(TEXT("celni naraz do zdi (stred pred x 1730)"), L.X < 1735.f && L.X > 900.f);
+            Shot(TEXT("jizda_1_zed"));
+            Next(0.5f);
+            break;
+        case 2: Start(200, -900, 35, 1.f, 0.f); Next(3.5f); break;
+        case 3:
+            Note(TEXT("sikmy naraz: svezt se po zdi, neprojet"), L.X < 1900.f);
+            Start(-2500, 0, 0, 1.f, 1.f);
+            Next(2.f);
+            break;
+        case 4:
+            Note(TEXT("zatacka vpravo (smer roste)"), Van->GetActorRotation().Yaw > 40.f);
+            {
+                TArray<UProceduralMeshComponent*> Parts;
+                Van->GetComponents(Parts);
+                for (const UProceduralMeshComponent* W : Parts)
+                {
+                    if (W != Van->Body)
+                    {
+                        const FRotator A = W->GetRelativeRotation();
+                        Check.Report += FString::Printf(TEXT("      kolo x %.0f y %.0f  natoceni %.1f  otoceni %.1f\r\n"),
+                                                        W->GetRelativeLocation().X, W->GetRelativeLocation().Y, A.Yaw, A.Pitch);
+                    }
+                }
+            }
+            Shot(TEXT("jizda_2_zatacka"));
+            Next(0.5f);
+            break;
+        case 5: Start(-1400, 2200, 0, 1.f, 0.f); Next(2.6f); break;
+        case 6:
+            Note(TEXT("pres obrubnik dal (x za 300)"), L.X > 300.f && FMath::Abs(L.Z - 97.f) < 30.f);
+            Start(-3000, -2500, 0, 1.f, 0.f);
+            Van->Place(Base + FVector(-3000, -2500, 100), 0.f);
+            Van->Drive(1.f, 0.f, false);
+            Next(3.2f);
+            break;
+        case 7:
+            Note(TEXT("sjezd z plosiny 1 m na zem"), L.X > -1600.f && FMath::Abs(L.Z - 97.f) < 15.f);
+            Van->Drive(0.f, 0.f, true);
+            Next(2.f);
+            break;
+        case 8:
+            Note(TEXT("brzda zastavi"), Van->SpeedKmh() < 1.f);
+            Van->Drive(-1.f, 0.f, false);
+            Next(2.f);
+            break;
+        case 9:
+            Note(TEXT("couvani"), Van->SpeedKmh() > 10.f);
+            Van->Drive(0.f, 1.f, true);
+            Next(1.5f);
+            break;
+        case 10:
+            ViewCam->SetActorLocationAndRotation(Van->GetActorLocation() + FVector(0, -800, 60), FRotator(-4, 90, 0));
+            Next(0.5f);
+            break;
+        case 11: Shot(TEXT("jizda_3_kola")); Next(0.5f); break;
+        default: Save(TEXT("jizda.txt")); Quit(); Check.Step = 99; break;
         }
         return;
     }
@@ -462,6 +594,122 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             Quit();
             Check.Step = 99;
             break;
+        }
+        return;
+    }
+
+    // ------------------------------------------------------------ texty: nejdelší otázka a replika každé kapitoly
+    if (CheckMode == TEXT("texty"))
+    {
+        auto Shot = [](const FString& Name)
+        {
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Kontrola") / Name) + TEXT(".png"), true, false);
+        };
+        const TArray<FTVAChapter>& All = GI->Chapters;
+        while (All.IsValidIndex(Check.Index) && !All[Check.Index].bReady) { ++Check.Index; }
+        if (!All.IsValidIndex(Check.Index))
+        {
+            Save(TEXT("texty.txt"));
+            Quit();
+            Check.Step = 99;
+            return;
+        }
+        const FTVAChapter& C = All[Check.Index];
+        const FString Tag = FString::Printf(TEXT("%02d"), C.Order);
+        switch (Check.Step)
+        {
+        case 0: StartChapter(Check.Index); Next(2.f); break;
+        case 1:
+        {
+            const FTVAQuestion* Long = nullptr;
+            auto Size = [](const FTVAQuestion& Q)
+            {
+                int32 N = Q.Text.Len() + Q.Explanation.Len();
+                for (const FString& O : Q.Options) { N += O.Len(); }
+                return N;
+            };
+            for (const FTVAQuestion& Q : C.Questions) { if (!Long || Size(Q) > Size(*Long)) { Long = &Q; } }
+            Ask(*Long, C.Name, [](bool) {});
+            Choose(Quiz.Order.IndexOfByPredicate([&](int32 O) { return O != Quiz.Q.Correct; }));
+            Check.Report += FString::Printf(TEXT("kapitola %d: otázek %d, zakázek %d, nejdelší otázka %s (%d znaků)\r\n"),
+                                            C.Order, C.Questions.Num(), C.Missions.Num(), *Long->Id, Size(*Long));
+            Next(0.5f);
+            break;
+        }
+        case 2: Shot(TEXT("otazka_") + Tag); Next(0.5f); break;
+        case 3:
+        {
+            FTVALine Long;
+            auto Take = [&Long](const TArray<FTVALine>& Lines) { for (const FTVALine& L : Lines) { if (L.Text.Len() > Long.Text.Len()) { Long = L; } } };
+            Take(C.Intro);
+            Take(C.Outro);
+            for (const FTVAMission& M : C.Missions) { Take(M.Talk); Take(M.DoneLines); }
+            Dialog = FTVADialog();
+            Dialog.Lines = {Long};
+            Show(ETVAScreen::Dialog);
+            Next(0.5f);
+            break;
+        }
+        case 4: Shot(TEXT("replika_") + Tag); Next(0.5f); break;
+        default:
+            Show(ETVAScreen::Play);
+            ++Check.Index;
+            Check.Step = 0;
+            break;
+        }
+        return;
+    }
+
+    // ------------------------------------------------------------ nad: co je vidět v horní části obrazu (hledání černých ploch)
+    if (CheckMode == TEXT("nad"))
+    {
+        int32 Order = 25;
+        FParse::Value(FCommandLine::Get(), TEXT("TVAChapter="), Order);
+        const int32 Ch = GI->Chapters.IndexOfByPredicate([Order](const FTVAChapter& C) { return C.Order == Order; });
+        switch (Check.Step)
+        {
+        case 0: StartChapter(Ch); Next(1.f); break;
+        case 1: Dialog = FTVADialog(); Show(ETVAScreen::Play); Next(5.f); break;
+        case 2:
+        {
+            int32 Vx = 0, Vy = 0;
+            GetViewportSize(Vx, Vy);
+            Check.Report += FString::Printf(TEXT("hrac %s\r\n"), *PlayerPos().ToCompactString());
+            for (float Fy : {0.03f, 0.08f, 0.13f, 0.21f})
+            {
+                for (float Fx : {0.1f, 0.5f, 0.9f})
+                {
+                    FVector From, Dir;
+                    DeprojectScreenPositionToWorld(Vx * Fx, Vy * Fy, From, Dir);
+                    Check.Report += FString::Printf(TEXT("-- bod %.2f %.2f z %s smer %s\r\n"), Fx, Fy, *From.ToCompactString(), *Dir.ToCompactString());
+                    FHitResult Hit;
+                    FCollisionQueryParams Q(SCENE_QUERY_STAT(TVASky), true);
+                    Q.bReturnFaceIndex = true;
+                    if (GetWorld()->LineTraceSingleByChannel(Hit, From, From + Dir * 300000.f, ECC_Visibility, Q) && Hit.GetComponent())
+                    {
+                        Check.Report += FString::Printf(TEXT("   zasah %s / %s ve vzdalenosti %.0f m, misto %s\r\n"), *GetNameSafe(Hit.GetActor()),
+                                                        *Hit.GetComponent()->GetName(), Hit.Distance / 100.f, *Hit.Location.ToCompactString());
+                    }
+                    for (TObjectIterator<UPrimitiveComponent> It; It; ++It)
+                    {
+                        UPrimitiveComponent* P = *It;
+                        if (P->GetWorld() != GetWorld() || !P->IsVisible()) { continue; }
+                        const FBoxSphereBounds B = P->Bounds;
+                        if (FMath::LineBoxIntersection(B.GetBox(), From, From + Dir * 300000.f, Dir * 300000.f) && B.BoxExtent.Z < 50000.f)
+                        {
+                            const FVector E = B.BoxExtent / 100.f;
+                            Check.Report += FString::Printf(TEXT("   obal %s.%s  rozmer %.0f x %.0f x %.0f m  stred %s  %s\r\n"), *GetNameSafe(P->GetOwner()), *P->GetName(),
+                                                            E.X * 2, E.Y * 2, E.Z * 2, *B.Origin.ToCompactString(), *GetNameSafe(P->GetMaterial(0)));
+                        }
+                    }
+                }
+            }
+            Save(TEXT("nad.txt"));
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Kontrola/nad.png")), true, false);
+            Next(1.f);
+            break;
+        }
+        default: Quit(); Check.Step = 99; break;
         }
         return;
     }

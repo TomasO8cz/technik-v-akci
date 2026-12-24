@@ -256,6 +256,43 @@ def vertex_material(name, rough, spec):
     finish(m)
 
 
+def leaf_material():
+    """Listí stromů: tvar lístků se počítá z UV, v dálce se slije do celé plochy (jinak by zrnilo)."""
+    m = new_material("M_Leaf")
+    m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+    m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE)
+    m.set_editor_property("opacity_mask_clip_value", 0.5)
+    uv = node(m, unreal.MaterialExpressionTextureCoordinate, -700, 0)
+    vc = node(m, unreal.MaterialExpressionVertexColor, -700, 200)
+    mask = custom(m, NOISE + """
+float2 q = UV * 2.0 - 1.0;
+float blur = saturate(length(fwidth(UV)) * 9.0 - 0.25);
+float leaf = 0.0;
+for (int L = 0; L < 2; L++) {
+  float2 g = UV * 5.0 + L * 0.5;
+  float2 id = floor(g) + L * 17.0;
+  float2 f = frac(g) - 0.5 - (float2(n.H(id), n.H(id + 7.0)) - 0.5) * 0.3;
+  float a = n.H(id + 3.0) * 6.2831;
+  float2 r = float2(f.x * cos(a) - f.y * sin(a), f.x * sin(a) + f.y * cos(a));
+  leaf = max(leaf, step(length(r * float2(1.0, 1.8)), 0.52));
+}
+float disc = step(length(q), 0.98 - 0.12 * n.N(UV * 7.0));
+float solid = step(length(q), 0.8);
+return lerp(leaf * disc, solid, blur);
+""", {"UV": (uv, "")}, out=unreal.CustomMaterialOutputType.CMOT_FLOAT1, y=0)
+    color = custom(m, NOISE + """
+float tone = 0.8 + 0.4 * n.H(floor(UV * 5.0) + 11.0);
+return pow(abs(Col), 2.2) * tone;
+""", {"UV": (uv, ""), "Col": (vc, "")}, y=250)
+    through = custom(m, "return pow(abs(Col), 2.2) * float3(0.9, 1.1, 0.4);", {"Col": (vc, "")}, y=450)
+    mel.connect_material_property(mask, "", unreal.MaterialProperty.MP_OPACITY_MASK)
+    mel.connect_material_property(color, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(through, "", unreal.MaterialProperty.MP_SUBSURFACE_COLOR)
+    const(m, 0.85, unreal.MaterialProperty.MP_ROUGHNESS, 600)
+    const(m, 0.15, unreal.MaterialProperty.MP_SPECULAR, 700)
+    finish(m)
+
+
 def tint_material():
     m = new_material("M_Tint")
     col = node(m, unreal.MaterialExpressionVectorParameter, -500, 0, parameter_name="Color",
@@ -348,7 +385,7 @@ def level():
 
 def main():
     eal.make_directory(DIR)
-    for f in (terrain_material, road_material, roof_material, wall_material, tint_material, glow_material, video_material):
+    for f in (terrain_material, road_material, roof_material, wall_material, leaf_material, tint_material, glow_material, video_material):
         f()
     vertex_material("M_Flat", 0.9, 0.2)
     vertex_material("M_Water", 0.08, 0.5)

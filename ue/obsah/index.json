@@ -152,7 +152,7 @@
    "nazev": "Pekárna na tři fáze",
    "tema": "Trojfázová soustava",
    "blok": "Základy elektrotechniky",
-   "popis": "V pekárně hřeje jedna fáze víc a v domě vedle shořely televize. Hvězda, trojúhelník, účiník a proč se nesmí přerušit střední vodič.",
+   "popis": "V pekárně pálí střední vodič a v domě vedle shořely televize. Hvězda, trojúhelník, účiník a proč se nesmí přerušit střední vodič.",
    "soubor": "kapitoly/12-brno-sever.json",
    "stav": "hotova",
    "pocet_misi": 4,
@@ -191,11 +191,11 @@
    "nazev": "Zkouška u profesora",
    "tema": "Tranzistory a operační zesilovače",
    "blok": "Elektronika a řízení",
-   "popis": "Tranzistor jako spínač, MOSFET, zesílení a zapojení operačních zesilovačů.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Studentské rádio chrčí, zámek dílny pálí výstupy a profesor chce vidět, že rozumíš tomu, co zapojuješ. Tranzistor, MOSFET a operační zesilovač.",
+   "soubor": "kapitoly/15-kralovo-pole.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "16-chrlice",
@@ -204,11 +204,11 @@
    "nazev": "Logika přejezdu",
    "tema": "Číslicová technika",
    "blok": "Elektronika a řízení",
-   "popis": "Číselné soustavy, hradla, Booleova algebra, klopné obvody a čítače.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Cvičný přejezd nechává závory nahoře, i když jede vlak. Dvojková a šestnáctková soustava, hradla, klopné obvody a čítače, které nesmějí minout ani jednu nápravu.",
+   "soubor": "kapitoly/16-chrlice.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "17-reckovice-mokra-hora",
@@ -217,24 +217,24 @@
    "nazev": "Skleník řízený čipem",
    "tema": "Mikrokontroléry a senzory",
    "blok": "Elektronika a řízení",
-   "popis": "A/D převodník, PWM, sběrnice, snímače a chyby programu.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Ve skleníku s orchidejemi se svítí, topí i zalévá, všechno najednou. Vstupy a výstupy čipu, A/D převodník, senzory, sběrnice a chyby v programu.",
+   "soubor": "kapitoly/17-reckovice-mokra-hora.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "18-stary-liskovec",
    "poradi": 18,
    "mestska_cast": "Brno-Starý Lískovec",
-   "nazev": "Chránič",
+   "nazev": "Chránič, který nechrání",
    "tema": "Ochrana před úrazem elektrickým proudem",
    "blok": "Instalace a ochrany",
-   "popis": "Sítě TN, TT a IT, odpojení od zdroje, proudový chránič a třídy ochrany.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "V paneláku je šedesát nových proudových chráničů a ani jeden nevypíná. Sítě TN, TT a IT, automatické odpojení, chránič a třídy ochrany.",
+   "soubor": "kapitoly/18-stary-liskovec.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "19-novy-liskovec",
@@ -243,11 +243,11 @@
    "nazev": "Nový rozvaděč v paneláku",
    "tema": "Domovní instalace a jištění",
    "blok": "Instalace a ochrany",
-   "popis": "Vodiče a barvy, jističe, zásuvkové obvody, koupelna a revize.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Dodávka je ještě na parkovišti a jističe v ní mají přelepené štítky. Vodiče a barvy, jističe, zásuvkové obvody, koupelna a revize.",
+   "soubor": "kapitoly/19-novy-liskovec.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "20-oresin",
@@ -256,11 +256,11 @@
    "nazev": "Pila na konci vedení",
    "tema": "Vedení, průřezy a úbytek napětí",
    "blok": "Instalace a ochrany",
-   "popis": "Úbytek napětí, dimenzování kabelu, přípojka a ochranná pásma.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Motor pily jen bručí a kabel hřeje. Úbytek napětí, volba průřezu, přípojka a ochranná pásma, kde se nekope bagrem.",
+   "soubor": "kapitoly/20-oresin.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "21-utechov",
@@ -269,11 +269,11 @@
    "nazev": "Bouřka nad lesem",
    "tema": "Ochrana před bleskem a přepětím",
    "blok": "Instalace a ochrany",
-   "popis": "Jímače, svody, uzemnění, přepěťové ochrany a chování za bouřky.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Penzion u lesa má hromosvod, který nikam nevede, a bouřka je za kopcem. Jímače, svody, uzemnění, přepěťové ochrany a chování za bouřky.",
+   "soubor": "kapitoly/21-utechov.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "22-zebetin",
@@ -282,11 +282,11 @@
    "nazev": "Chytrý dům na omylu",
    "tema": "Inteligentní elektroinstalace",
    "blok": "Instalace a ochrany",
-   "popis": "Snímače, akční členy, sběrnice, scény, alarm a soukromí.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Dům nepustí majitelku dovnitř, světla se hádají se žaluziemi a kamera vysílá, kam nemá. Snímače, akční členy, sběrnice, scény a soukromí.",
+   "soubor": "kapitoly/22-zebetin.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "23-brno-jih",
@@ -295,11 +295,11 @@
    "nazev": "Rozvodna Komárov",
    "tema": "Transformátory a rozvod energie",
    "blok": "Stroje a energetika",
-   "popis": "Převod, ztráty, chlazení, spínací přístroje a cesta elektřiny z elektrárny.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Tovární areál v Komárově má vlastní trafostanici, a ta hučí, topí a hlásí plyn v oleji. Převod, ztráty, chlazení a cesta elektřiny z elektrárny až do zásuvky.",
+   "soubor": "kapitoly/23-brno-jih.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "24-jehnice",
@@ -308,11 +308,11 @@
    "nazev": "Motor v pivovaru",
    "tema": "Asynchronní motory, stykače a PLC",
    "blok": "Stroje a energetika",
-   "popis": "Skluz, štítek motoru, rozběh, stykačová kombinace, frekvenční měnič a PLC.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Stáčecí linka se nedá zastavit, nové čerpadlo jen vrčí a míchadlo se rozbíhá samo. Asynchronní motor, stykač, frekvenční měnič a programovatelný automat v jedné hale.",
+   "soubor": "kapitoly/24-jehnice.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "25-komin",
@@ -321,11 +321,11 @@
    "nazev": "Trolejbus na zkoušku",
    "tema": "Trakce a výkonová elektronika",
    "blok": "Stroje a energetika",
-   "popis": "Stejnosměrný motor, tyristor, IGBT, střídač, rekuperace a trolejové vedení.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Ve vozovně v Komíně stojí trolejbus s podezřele lehkými moduly IGBT a historický vůz, kterému jiskří motor. Stejnosměrný motor, tyristor, střídač, rekuperace a trolej.",
+   "soubor": "kapitoly/25-komin.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "26-turany",
@@ -334,11 +334,11 @@
    "nazev": "Panely u letiště",
    "tema": "Fotovoltaika",
    "blok": "Stroje a energetika",
-   "popis": "Článek, řetězec, střídač, výroba v kWh a bezpečnost na stejnosměrné straně.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Solární park u letiště přichází o výkon, konektory se taví a střídač nevydržel mrazivé ráno. Články, řetězce, střídač, výroba a napětí, které se ve dne nedá vypnout.",
+   "soubor": "kapitoly/26-turany.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "27-ivanovice",
@@ -347,11 +347,11 @@
    "nazev": "Nabíječka u obchoďáku",
    "tema": "Elektromobilita a nabíjení",
    "blok": "Stroje a energetika",
-   "popis": "Režimy nabíjení, konektory, výkon a čas, chrániče a řízení zátěže.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Den elektromobility v Ivanovicích: kabely, které pálí, fronta na nabíječky a hlavní jistič, který to vzdal. Režimy nabíjení, výkon a čas, chrániče a řízení zátěže.",
+   "soubor": "kapitoly/27-ivanovice.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "28-bohunice",
@@ -360,11 +360,11 @@
    "nazev": "Nemocnice nesmí zhasnout",
    "tema": "Záložní napájení",
    "blok": "Stroje a energetika",
-   "popis": "UPS, dieselagregát, důležité obvody, zdravotnická IT soustava.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "O půlnoci mají v nemocnici vyměnit baterie záložního zdroje za staré s novou nálepkou. UPS, dieselagregát, důležité obvody a soustava, která se při první poruše nevypne.",
+   "soubor": "kapitoly/28-bohunice.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "29-brno-stred",
@@ -373,11 +373,11 @@
    "nazev": "Světla v divadle",
    "tema": "Světelná technika a velké opakování",
    "blok": "Velké finále",
-   "popis": "Lumeny, luxy, měrný výkon, LED a závěrečná zkouška ze všech kapitol.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Galavečer v plném divadle, pan Šidlo v první řadě a světla celého sálu na jeho krabici. Lumeny, luxy, stmívání, nouzové osvětlení a zkouška ze všech městských částí.",
+   "soubor": "kapitoly/29-brno-stred.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 48
   }
  ]
 }

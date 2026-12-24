@@ -179,3 +179,12 @@ def cislo_vozu(S, t, h, x, z, mat, on="LR", d=.003):
         S.side(g, mat, d, "R")
     if "L" in on:
         S.side(affinity.scale(g, -1, 1, origin=(x, 0)), mat, d, "L")
+
+
+def rameno(M, x, z, s, y=.95, ven=1.27, dolu=.62, zr=(.17, .34)):
+    """Zrcátko na dlouhém ohnutém rameni ze střechy."""
+    M.tube([(x - .30, s * y, z), (x - .12, s * (y + .14), z + .03), (x, s * (ven - .07), z - .04), (x + .05, s * ven, z - .22), (x + .06, s * (ven + .01), z - dolu)],
+           [.05, .05, .048, .042, .036], "cerna", 9)
+    w, h = zr
+    p = rnd(rect(s * (ven + .01) - w / 2, s * (ven + .01) + w / 2, z - dolu - h, z - dolu + .03), .05, 3)
+    _krabice_x(M, p, x + .01, x + .12, "cerna", .03, zad="sklo")

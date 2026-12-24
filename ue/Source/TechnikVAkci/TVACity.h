@@ -109,6 +109,8 @@ private:
     UPROPERTY(Transient)
     UMaterialInterface* MatFlat = nullptr;
     UPROPERTY(Transient)
+    UMaterialInterface* MatLeaf = nullptr;
+    UPROPERTY(Transient)
     UMaterialInterface* MatWater = nullptr;
     UPROPERTY(Transient)
     UMaterialInterface* MatFar = nullptr;

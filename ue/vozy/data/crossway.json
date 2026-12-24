@@ -1,0 +1,33 @@
+{
+ "id": "crossway",
+ "typ": "bus",
+ "nazev": "Irisbus Crossway LE",
+ "delka_cm": 1199,
+ "clanky": [
+  {
+   "fbx": "crossway.fbx",
+   "delka_cm": 1199,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    -274,
+    334
+   ],
+   "trojuhelniku": 56180
+  }
+ ],
+ "displej_celo": {
+  "x": 583,
+  "y": 0,
+  "z": 262,
+  "sirka": 184,
+  "vyska": 32
+ },
+ "displej_bok": {
+  "x": 180,
+  "y": 125,
+  "z": 252,
+  "sirka": 132,
+  "vyska": 22
+ },
+ "pocet_2025": 8
+}

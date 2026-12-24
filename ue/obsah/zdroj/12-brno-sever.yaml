@@ -2,7 +2,7 @@ poradi: 12
 mestska_cast: Brno-sever
 nazev: Pekárna na tři fáze
 tema: Trojfázová soustava
-popis: "V pekárně hřeje jedna fáze víc a v domě vedle shořely televize. Hvězda, trojúhelník, účiník a proč se nesmí přerušit střední vodič."
+popis: "V pekárně pálí střední vodič a v domě vedle shořely televize. Hvězda, trojúhelník, účiník a proč se nesmí přerušit střední vodič."
 obtiznost: 2
 rvp:
 - "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Trojfázová soustava"
@@ -17,15 +17,15 @@ postavy:
   sousedka: ["Paní Kučerová", "sousedka", "#ec4899"]
   distribuce: ["Technik distribuce", "pohotovost distribuční soustavy", "#0ea5e9"]
 uvod:
-- marta: "Brno-sever. Pekárna má třífázovou pec a jedna fáze je horká. A v domě vedle odešly tři televize najednou."
+- marta: "Brno-sever. Pekárna má třífázovou pec a v rozvaděči pálí střední vodič. A v domě vedle odešly tři televize najednou."
 - viktor: "Tři fáze? To je jako tři zásuvky?"
-- ty: "Tři napětí posunutá o třetinu periody. Dohromady dávají plynulý výkon a víc proudu za méně mědi."
-- marta: "A pozor, tady už budete mezi živými částmi. Vypínat, ověřovat, zajišťovat. Jako v Bosonohách."
+- ty: "Tři napětí posunutá o třetinu periody. Dohromady dávají plynulý výkon a přenesou ho s menším množstvím mědi."
+- marta: "A pozor, tady už budete mezi živými částmi. Vypnout, zajistit proti zapnutí a teprve pak ověřit, že tam není napětí. Jako v Bosonohách."
 mise:
 - nazev: Televize, které shořely
   klient: Bytový dům
   misto: ["činžovní dům", "dům", "Merhautova", 49.21366, 16.62574]
-  problem: "V jednom okamžiku v domě shořely spotřebiče ve třech bytech a v dalších se světla sotva svítí."
+  problem: "V jednom okamžiku v domě shořely spotřebiče ve třech bytech a v dalších světla sotva svítí."
   temata: ["Napětí a zapojení"]
   rozhovor:
   - sousedka: "Bouchlo to, Novákům shořela televize a u nás se lednice sotva točí. Co to je?"
@@ -35,7 +35,7 @@ mise:
   - ty: "S připojeným středním vodičem má každý byt <b>230 V</b>. Bez něj se byty zapojí mezi fáze a napětí se rozdělí podle spotřeby."
   - viktor: "Takže kdo má zapnutý vařič, má málo voltů, a kdo má jen nabíječku, má skoro 400?"
   - ty: "Přesně. Proto shořely přístroje s malým odběrem."
-  - distribuce: "Porucha je ve skříni před domem. Svorka středního vodiče shořela. Vyměníme ji a změříme."
+  - distribuce: "Porucha je ve skříni před domem. Shořela svorka vodiče <b>PEN</b>, který je středním i ochranným zároveň. Než ji vyměníme a změříme, nesahejte na kovové kryty spotřebičů."
   - sousedka: "A televize?"
   - ty: "Nahlaste škodu provozovateli distribuční soustavy a schovejte si účtenky. Porucha byla v jeho části sítě."
   poznamky:
@@ -43,7 +43,7 @@ mise:
   - "Sdružené napětí: <b>U = √3 · U_f</b>. V síti nn 400 V a 230 V."
   - "Střední vodič (N) drží na všech spotřebičích <b>230 V</b>."
   - "Přerušený střední vodič = někde skoro <b>400 V</b>, jinde málo."
-  - "Rozložte jednofázové spotřebiče <b>na všechny tři fáze</b>."
+  - "Rozlož jednofázové spotřebiče <b>na všechny tři fáze</b>."
   kroky:
   - ["Vypnout přívod a oznámit poruchu", "Nejdřív vypnout, pak volat."]
   - ["Změřit napětí fází proti střednímu", "230 tam má být, a není."]
@@ -62,7 +62,7 @@ mise:
   - viktor: "Změřil jsem to: jedno těleso má nekonečný odpor. Je mrtvé."
   - ty: "Tak proto. Proudy zbylých dvou se nevyruší, středním vodičem teče celý proud jedné fáze a uvolněná svorka se pálí. Tělesa jsou ve <b>hvězdě</b>, na každém je 230 V."
   - pekar: "Slyšel jsem o trojúhelníku. Bylo by tepleji?"
-  - ty: "Bylo, <b>třikrát</b>. V <b>trojúhelníku</b> je na každém tělese 400 V místo 230 V. Tělesa by to nevydržela a shořela."
+  - ty: "Výkon by byl <b>trojnásobný</b>. V <b>trojúhelníku</b> je na každém tělese 400 V místo 230 V. Tělesa by to nevydržela a shořela."
   - viktor: "Proto je na štítku napsané zapojení. Není to dekorace."
   - ty: "Vyměníme těleso za stejný typ, dotáhneme svorku a změříme všechny tři proudy. Mají být stejné."
   - pekar: "Voní to tu zase jako v pekárně a ne jako v tavírně."
@@ -70,10 +70,10 @@ mise:
   - "<b>Hvězda</b>: na spotřebiči fázové napětí 230 V, proud vodičem = proud spotřebičem."
   - "<b>Trojúhelník</b>: na spotřebiči sdružené napětí 400 V, proud vodičem √3krát větší."
   - "Přepojení tělesa z hvězdy do trojúhelníku = <b>trojnásobný</b> výkon."
-  - "Štítek <b>400 V Y</b> nebo <b>230 V D</b> určuje správné zapojení."
+  - "V síti 400 V patří štítek <b>400 V Y / 230 V D</b> do hvězdy, štítek <b>690 V Y / 400 V D</b> do trojúhelníku."
   - "Souměrná zátěž: všechny tři proudy stejné a středním vodičem neteče nic."
   kroky:
-  - ["Vypnout a zajistit pec", "Zámek na jističi, klíč v kapse."]
+  - ["Vypnout a zajistit pec", "Zámek na jističi, klíč v kapse, zkoušečka nic neukazuje."]
   - ["Změřit odpory těles", "Dvě stejná, jedno mrtvé."]
   - ["Osadit náhradní těleso", "Zapojení zůstává do hvězdy."]
   - ["Změřit proudy ve fázích", "Tři stejná čísla, prosím."]
@@ -86,12 +86,12 @@ mise:
   temata: ["Výkon a účiník"]
   rozhovor:
   - pekar: "Truhlárna vedle má vlastní trafostanici a přišel jí účet za jalovou energii. Teta tomu vůbec nerozumí."
-  - ty: "Motory potřebují <b>jalový výkon</b> pro magnetické pole. Koná práci jen <b>činný</b>, ale po vedení teče celý <b>zdánlivý</b>."
+  - ty: "Motory potřebují <b>jalový výkon</b> pro magnetické pole. Práci koná jen <b>činný</b>, vedení ale musí unést proud pro celý <b>zdánlivý</b>."
   - viktor: "Takže platíme za proud, který jen běhá sem a tam?"
   - ty: "Skoro. Poměr činného a zdánlivého je <b>účiník cos φ</b>. Tady ho máme 0,6 a distributor chce aspoň 0,95."
   - viktor: "A oprava?"
   - ty: "<b>Kompenzační kondenzátor</b>. Jalový proud si motor vymění s ním, ne s celou sítí. Přívod se odlehčí."
-  - ty: "Podívej: při 10 kW a cos φ = 0,6 je zdánlivý výkon 10 kW / 0,6 = 16,7 kVA. Se cos φ = 0,95 jen 10,5 kVA."
+  - ty: "Podívej: při 10 kW a cos φ = 0,6 je zdánlivý výkon 10 kW / 0,6 = 16,7 kVA. Při cos φ = 0,95 jen 10,5 kVA."
   - pekar: "To je přesně to, čemu jsem nerozuměl v účtu."
   - ty: "Kompenzaci navrhne odborník. Kondenzátory drží náboj i po vypnutí."
   poznamky:
@@ -134,7 +134,7 @@ mise:
   - ["Změřit napětí všech fází", "Třikrát 400, třikrát 230.", "Napětí a zapojení"]
   - ["Předat podklady pro revizi", "Papíry jsou taky práce.", "Výkon a účiník"]
   odmena: 6500
-  dokonceno: "Druhá pec jede a v pekárně voní rohlíky i klid."
+  dokonceno: "Revize prošla, druhá pec jede a v pekárně voní rohlíky i klid."
 otazky:
   "Napětí a zapojení":
   - o: "Jaké je fázové napětí v síti 400/230 V?"
@@ -152,7 +152,7 @@ otazky:
     d: 2
   - o: "Kde se fázové napětí měří?"
     s: "Mezi fází a středním vodičem"
-    n: ["Mezi dvěma fázemi", "Mezi středním vodičem a zemí", "Mezi dvěma středními vodiči"]
+    n: ["Mezi dvěma fázemi", "Mezi středním vodičem a zemí", "Mezi začátkem a koncem fázového vodiče"]
     v: "Sdružené napětí je mezi dvěma fázemi a je √3krát větší."
   - o: "Naměříš sdružené napětí 410 V. Jaké je fázové napětí v souměrné síti?"
     s: "Asi 237 V"
@@ -180,7 +180,7 @@ otazky:
     v: "Třífázově se rozvádí elektřina od elektrárny až do domu a použije se všude, kde je potřeba velký výkon nebo točivé pole."
   - o: "Naměříš v síti sdružené napětí 390 V, ale fázové kolísá od 180 V do 260 V. Co hledáš?"
     s: "Poruchu středního vodiče"
-    n: ["Nízký účiník spotřebičů", "Přetížený kondenzátor v lampě", "Vysoký odpor zemniče"]
+    n: ["Nízký účiník spotřebičů", "Prohozené pořadí fází", "Vysoký odpor zemniče"]
     v: "Rozdílná fázová napětí při normálním sdruženém znamenají posunutý střed, nejčastěji uvolněnou nebo přerušenou svorku."
     d: 3
   "Hvězda a trojúhelník":
@@ -195,12 +195,12 @@ otazky:
     d: 3
   - o: "Kterými vodiči teče proud při souměrné zátěži zapojené do hvězdy?"
     s: "Fázovými, středním vodičem prakticky nic"
-    n: ["Jen středním vodičem", "Fázovými i středním stejně", "Jen ochranným vodičem"]
+    n: ["Jen středním vodičem", "Fázovými i středním stejně", "Fázovými, středním jejich trojnásobek"]
     v: "Tři stejné proudy posunuté o 120° se ve středu sečtou na nulu. Proto se u motorů střední vodič nepřipojuje."
     d: 2
   - o: "Proč se silné motory rozbíhají přepínačem hvězda-trojúhelník?"
     s: "Záběrový proud je ve hvězdě třikrát menší než v trojúhelníku"
-    n: ["Motor má ve hvězdě dvojnásobné otáčky", "Hvězda chladí vinutí vzduchem", "Trojúhelník nejde připojit k síti přímo"]
+    n: ["Motor má ve hvězdě dvojnásobné otáčky", "Záběrový moment je ve hvězdě třikrát větší", "Trojúhelník nejde připojit k síti přímo"]
     v: "V rozběhu je na vinutí jen fázové napětí, takže proud i moment klesnou na třetinu. Po rozběhu se motor přepne do trojúhelníku."
     d: 3
   - o: "Štítek motoru říká 400 V Y / 230 V D. Jak ho zapojíš v běžné síti 400 V?"
@@ -261,7 +261,7 @@ otazky:
   - o: "Proč distributorovi vadí nízký účiník odběratele?"
     s: "Vedením teče větší proud a rostou ztráty"
     n: ["Elektroměr se točí pomaleji", "Klesá kmitočet v celé síti", "Zvyšuje se napětí elektrárny"]
-    v: "Pro stejný činný výkon je potřeba větší proud a ztráty rostou s druhou mocninou proudu. Proto se jalová energie účtuje firmám zvlášť."
+    v: "Pro stejný činný výkon je potřeba větší proud a ztráty rostou s druhou mocninou proudu. Velcí odběratelé proto při nízkém účiníku platí přirážku."
     d: 2
   - o: "Čím se zlepší účiník dílny s mnoha motory?"
     s: "Připojením kompenzačních kondenzátorů"
@@ -276,7 +276,7 @@ otazky:
   - o: "Která zátěž má účiník blízký jedné?"
     s: "Topné těleso"
     n: ["Nezatížený elektromotor", "Zářivka se starou tlumivkou", "Transformátor naprázdno"]
-    v: "Rezistor nevytváří magnetické pole, které by se přesouvalo tam a zpět. Motory naprázdno mají naopak účiník velmi nízký."
+    v: "Rezistor mění všechnu energii v teplo a žádnou nevrací do sítě. Motory naprázdno mají naopak účiník velmi nízký."
     d: 2
   - o: "Třífázový spotřebič 12 kW s cos φ = 1 je na 400 V. Jaký proud teče jednou fází?"
     s: "Asi 17,3 A"
@@ -287,7 +287,7 @@ otazky:
   - o: "Proč se kompenzační kondenzátory po vypnutí samy vybíjejí přes rezistory?"
     s: "Aby na nich nezůstalo nebezpečné napětí"
     n: ["Aby se zlepšil účiník i ve vypnutém stavu", "Aby se do sítě vrátila uložená energie", "Aby se zvýšila jejich kapacita"]
-    v: "Kondenzátory drží náboj po dlouhou dobu. Vybíjecí rezistory sníží napětí během desítek sekund a pracovník ho potom ještě ověří."
+    v: "Kondenzátory drží náboj po dlouhou dobu. Vybíjecí rezistory sníží napětí na bezpečnou hodnotu nejpozději za několik minut a pracovník ho potom ještě ověří."
     d: 2
 zaver:
 - marta: "Pekárna jede, dům má zase 230 voltů a paní Kučerová přinesla rohlíky."

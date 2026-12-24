@@ -1,0 +1,34 @@
+{
+ "id": "variolf",
+ "typ": "tram",
+ "nazev": "Vario LFR.E",
+ "delka_cm": 1497,
+ "clanky": [
+  {
+   "fbx": "variolf.fbx",
+   "delka_cm": 1497,
+   "mezera_cm": 0,
+   "podvozky_x_cm": [
+    -370,
+    373
+   ],
+   "trojuhelniku": 59736
+  }
+ ],
+ "displej_celo": {
+  "x": 718,
+  "y": 0,
+  "z": 257,
+  "sirka": 144,
+  "vyska": 26
+ },
+ "displej_bok": {
+  "x": 150,
+  "y": 122,
+  "z": 238,
+  "sirka": 112,
+  "vyska": 23
+ },
+ "delka_se_sprahly_cm": 1620,
+ "pocet_2025": 32
+}

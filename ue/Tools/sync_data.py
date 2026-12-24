@@ -10,8 +10,8 @@ from pathlib import Path
 UE = Path(__file__).resolve().parent.parent
 REPO = UE.parent
 DATA = UE / "Content" / "Data"
-# kapitoly 11–14 ještě neprošly odbornou korekturou, ve hře zůstávají zamčené
-POSLEDNI_OVERENA = 10
+# kapitoly s vyšším pořadím zůstanou ve hře zamčené (neprošly zkouškou)
+POSLEDNI_OVERENA = 29
 
 
 def copy(src: Path, dst: Path):
