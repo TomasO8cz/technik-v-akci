@@ -611,13 +611,10 @@ export class MHD {
     A.smycka('mhd:valeni', (typ === 'tram' ? 'tramvaj' : typ === 'bus' ? 'autobus' : 'trolejbus') + '/valeni', vn * Math.min(1, kmh / 40));
   }
 
-  // tabule odjezdů u zastávky
-  odjezdy() {
-    const G = this.G, h = G.hrac, box = $('odjezdy');
-    let nazev = null, nd = 13;
-    if (h.rezim === 'pesky') for (const [n, x, z] of this.d.zastavky) { const d = Math.hypot(x - h.x, z - h.z); if (d < nd) { nd = d; nazev = n; } }
-    if (!nazev || !this.start) { box.hidden = true; return; }
-    const ted = G.cas.sekDne, seznam = [];
+  // nejbližší odjezdy ze zastávky: [čas, linka, cíl, barva]
+  odjezdyZ(nazev) {
+    const seznam = [], ted = this.G.cas.sekDne;
+    if (!this.start) return seznam;
     const b = this.od(ted + 2400);
     for (let j = this.od(ted - 7200); j < b; j++) {
       const v = this.d.vzory[this.vzor[j]];
@@ -628,7 +625,16 @@ export class MHD {
         break;
       }
     }
-    seznam.sort((a, b2) => a[0] - b2[0]);
+    return seznam.sort((a, b2) => a[0] - b2[0]);
+  }
+
+  // tabule odjezdů u zastávky
+  odjezdy() {
+    const G = this.G, h = G.hrac, box = $('odjezdy');
+    let nazev = null, nd = 13;
+    if (h.rezim === 'pesky') for (const [n, x, z] of this.d.zastavky) { const d = Math.hypot(x - h.x, z - h.z); if (d < nd) { nd = d; nazev = n; } }
+    if (!nazev || !this.start) { box.hidden = true; return; }
+    const seznam = this.odjezdyZ(nazev), ted = G.cas.sekDne;
     box.hidden = false;
     box.innerHTML = '';
     box.append(el('b', {}, nazev), seznam.slice(0, 5).map(([t, c, cil, barva]) => el('div', {}, el('span', { class: 'cislo', style: `background:${barva}` }, c), el('span', {}, cil), el('span', {}, t - ted < 60 ? 'teď' : `${Math.round((t - ted) / 60)} min`))).reduce((frag, x) => (frag.append(x), frag), document.createDocumentFragment()));

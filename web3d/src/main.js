@@ -22,6 +22,7 @@ import { Mise } from './game/mise.js';
 import { Lide } from './entities/lide.js';
 import { MHD } from './entities/mhd.js';
 import { Doprava } from './entities/doprava.js';
+import { Zastavky } from './world/zastavky.js';
 
 const G = {
   save, input,
@@ -204,6 +205,7 @@ async function start() {
   G.lide = new Lide(G);
   G.mhd = new MHD(G);
   G.doprava = new Doprava(G);
+  G.zastavkyVybaveni = new Zastavky(G);
   initInput(platno, document.body);
   G.hud.akce.addEventListener('pointerdown', (e) => e.stopPropagation());
 
@@ -323,6 +325,7 @@ function krok(dt) {
     G.lide.update(dt);
     G.mhd?.update(dt);
     G.doprava.update(dt);
+    G.zastavkyVybaveni.update(dt);
     G.lide.hotovo();
     G.nav.update(dt);
   }
