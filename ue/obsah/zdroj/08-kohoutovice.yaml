@@ -35,7 +35,7 @@ mise:
   - viktor: "Tisíce voltů a on žije?"
   - ty: "Protože náboj je maličký a výboj trvá zlomek mikrosekundy. Člověk ho ucítí až při <b>několika tisících voltů</b>, čipu ale ublíží i <b>pár stovek</b> a tomu nejcitlivějšímu ještě míň."
   - sona: "Takže ho zničíme a ani si toho nevšimneme?"
-  - ty: "Přesně tak. Proto <b>náramek</b>, podložka a obuv spojené se zemí. V náramku je odpor asi 1 MΩ, aby tě neohrozil, kdybys sáhl na živou část."
+  - ty: "Přesně tak. Proto <b>náramek</b>, podložka a obuv spojené se zemí. V náramku je odpor asi 1 MΩ, aby tě chránil při dotyku živé části."
   - viktor: "A součástky patří do <b>antistatických sáčků</b>. Do těch stříbrných, ne do igelitu."
   - ty: "A vlhkost vzduchu držte kolem 50 procent. V suchém zimním vzduchu se nabíjí všechno."
   - filip: "Dobře, mikina půjde do skříňky a já si vezmu ten plášť."
@@ -65,7 +65,7 @@ mise:
   - viktor: "Jak velkou?"
   - ty: "<b>W = ½ · C · U²</b>. Tady 100 µF na 400 V: 0,5 · 0,0001 · 400² = 8 J. To už je nebezpečná rána."
   - filip: "A jak ho vybít?"
-  - ty: "<b>Vybíjecím rezistorem</b>, nikdy šroubovákem. A pak <b>změřit</b>, že je napětí nulové. Zkrat vybije i oblouk, ale spálí kontakty."
+  - ty: "<b>Vybíjecím rezistorem</b>, nikdy šroubovákem. A pak <b>změřit</b>, že je napětí nulové. Zkrat šroubovákem ho vybije taky, ale obloukem: spálí vývody a může popálit i tebe."
   - viktor: "Na desce je i jiný, vyboulený. Vypadá nafouklý."
   - ty: "To je elektrolyt po životnosti. <b>Vyboulený kryt</b> znamená výměnu. Pozor na <b>polaritu</b>: přepólovaný elektrolyt se přehřeje a může vybuchnout."
   - filip: "Koupil jsem stejné, levnější. Žlutý blesk na obalu."
@@ -91,12 +91,12 @@ mise:
   problem: "Pan Vávra staví model majáku, který má blikat přesně jednou za tři sekundy."
   temata: ["Nabíjení a vybíjení"]
   rozhovor:
-  - dedek: "Chci maják do modelu. Má blikat pomalu, a já mám jen rezistory, kondenzátory a tranzistor."
+  - dedek: "Chci maják do modelu. Má blikat pomalu, a já mám jen rezistory, kondenzátory a dva tranzistory."
   - ty: "Stačí. Kondenzátor se nabíjí přes rezistor a rychlost určuje <b>časová konstanta</b>: τ = R · C."
-  - viktor: "Zkusíme 100 kΩ a 10 µF. To je 100 000 Ω · 0,00001 F = 1 s."
+  - viktor: "Zkusíme 100 kΩ a 22 µF. To je 100 000 Ω · 0,000022 F = 2,2 s."
   - ty: "Za jednu časovou konstantu se nabije asi na <b>63 procent</b> napětí. Za <b>pět</b> konstant je prakticky nabitý."
-  - dedek: "Takže za pět sekund?"
-  - ty: "Přesně. Při vybíjení je to obdobné: za τ zbude asi 37 procent."
+  - dedek: "Takže za jedenáct sekund?"
+  - ty: "Přesně. Blikač se dvěma tranzistory se ale překlopí dřív, celá perioda je asi 1,4 · τ, tedy zhruba 3 s. A při vybíjení za τ zbude asi 37 procent."
   - viktor: "Můžu použít i víc kondenzátorů paralelně, když nemám ten správný?"
   - ty: "Ano. <b>Paralelně se kapacity sčítají</b>, přesně naopak než odpory. V sérii výsledek klesá, ale zvýší se dovolené napětí."
   - dedek: "Bliká! Jako maják na Šumavě."
@@ -113,9 +113,9 @@ mise:
   - ["Spočítat časovou konstantu", "Ohm krát farad jsou sekundy."]
   - ["Vybrat součástky", "Co najdeme v šuplíku?"]
   - ["Zapojit kondenzátor správně", "Pruh na mínus, prosím."]
-  - ["Změřit délku bliknutí", "Tři sekundy? Tři sekundy."]
+  - ["Změřit dobu mezi bliknutími", "Tři sekundy? Tři sekundy."]
   odmena: 2500
-  dokonceno: "Maják bliká a pan Vávra má kolem krku náramek proti statice."
+  dokonceno: "Maják bliká a pan Vávra má na zápěstí náramek proti statice."
 - nazev: Nová čistá výroba
   klient: Mikroskopy Morava
   misto: ["nová výrobní hala", "výroba elektroniky", "Libušina třída", 49.19367, 16.54317]
@@ -126,9 +126,9 @@ mise:
   - ty: "<b>Podlahou</b>. Bude vodivá a uzemněná, stejně jako stoly a skříně. Všechno na stejném potenciálu."
   - viktor: "Každý stůl s náramkem a tester u vchodu. Kdo neprojde, ten nemontuje."
   - sona: "A zdroj 30 kV pro mikroskop?"
-  - ty: "Vzduch vydrží asi <b>3 kV na milimetr</b>, takže na 30 kV potřebujeme aspoň centimetr vzduchu, prakticky mnohem víc. Vysoké napětí smí jen lidé s odbornou způsobilostí."
+  - ty: "Vzduch vydrží asi <b>3 kV na milimetr</b>, takže na 30 kV potřebujeme aspoň centimetr vzduchu, prakticky mnohem víc. Na vysokém napětí smějí pracovat jen lidé s odbornou způsobilostí."
   - ty: "A kryt s <b>blokováním</b>: když ho někdo otevře, zdroj se vypne a kondenzátory se samy vybijí přes rezistory."
-  - viktor: "S τ aspoň desetkrát kratší, než kdo stihne sáhnout dovnitř."
+  - viktor: "A časová konstanta bude aspoň desetkrát kratší než doba, za kterou někdo stihne sáhnout dovnitř."
   - sona: "Koukám, že se od vás budeme učit i my."
   poznamky:
   - "Elektrická pevnost vzduchu je asi <b>3 kV/mm</b>."
@@ -139,8 +139,8 @@ mise:
   - ["Zavést testování náramků", "Zelená, jdi montovat.", "Statická elektřina"]
   - ["Navrhnout vybíjecí rezistory", "Kolik ohmů a kolik wattů?", "Kondenzátory a energie"]
   - ["Zapojit blokování krytu", "Otevřít znamená vypnout.", "Kondenzátory a energie"]
-  - ["Spočítat dobu vybití", "Pět konstant a dost.", "Nabíjení a vybíjení"]
-  - ["Zkontrolovat zbytkové napětí", "Voltmetr rozhodne.", "Nabíjení a vybíjení"]
+  - ["Spočítat dobu vybití", "Po pěti konstantách tu zbývá ještě 200 voltů.", "Nabíjení a vybíjení"]
+  - ["Zkontrolovat zbytkové napětí", "Měřit vysokonapěťovou sondou, pak uzemnit a zkratovat.", "Nabíjení a vybíjení"]
   odmena: 6000
   dokonceno: "Hala jede bez jediné zničené desky. Soňa poslala dort ve tvaru elektronu."
 otazky:
@@ -219,7 +219,7 @@ otazky:
   - o: "Jak zvětšíš kapacitu deskového kondenzátoru?"
     s: "Zvětším desky nebo zmenším mezeru mezi nimi"
     n: ["Zmenším desky a zvětším mezeru", "Zvýším napětí zdroje", "Zahřeju desky na 50 °C"]
-    v: "C = ε₀ · εᵣ · S / d. Kapacita roste s plochou desek a s materiálem mezi nimi a klesá se vzdáleností desek."
+    v: "C = ε₀ · εᵣ · S / d. Kapacita roste s plochou desek a s permitivitou materiálu mezi nimi a klesá se vzdáleností desek."
     d: 2
   - o: "Kondenzátor je označený 25 V. Co to znamená?"
     s: "Nesmí být připojený na vyšší napětí"
@@ -267,7 +267,7 @@ otazky:
   - o: "Co udělá kondenzátor se stejnosměrným proudem v obvodu?"
     s: "Po nabití ho nepropustí"
     n: ["Propustí ho vždy beze změny", "Změní ho na střídavý", "Zdvojnásobí ho"]
-    v: "Proud teče jen při nabíjení nebo vybíjení. Střídavý proud naopak kondenzátorem prochází, protože se pořád přebíjí."
+    v: "Proud teče jen při nabíjení nebo vybíjení. Střídavý proud naopak kondenzátorem prochází, protože se kondenzátor pořád střídavě nabíjí a vybíjí."
   - o: "Chceš prodloužit dobu nabíjení na dvojnásobek. Co uděláš?"
     s: "Zvětším rezistor na dvojnásobek"
     n: ["Zmenším rezistor na polovinu", "Zmenším kondenzátor na polovinu", "Zvýším napětí zdroje"]
@@ -290,7 +290,7 @@ otazky:
     vyp: "5*470*1000e-6"
     d: 3
     cas: 120
-  - o: "Kondenzátor 220 µF nabíjíš proudem omezeným na 10 mA. Za jak dlouho dosáhne napětí 5 V?"
+  - o: "Kondenzátor 220 µF nabíjíš stálým proudem 10 mA. Za jak dlouho dosáhne napětí 5 V?"
     s: "Asi za 0,11 s"
     n: ["Asi za 1,1 s", "Asi za 11 s", "Asi za 0,011 s"]
     v: "Při stálém proudu platí U = I · t / C, takže t = C · U / I = 0,00022 · 5 / 0,01 = 0,11 s."

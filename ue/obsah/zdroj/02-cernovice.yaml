@@ -69,8 +69,8 @@ mise:
   - mistr: "A jak to, že světlo nevyteče ven?"
   - ty: "Drží ho <b>úplný odraz</b>. <b>Jádro</b> má větší index lomu než <b>plášť</b>, a když světlo dopadne na jejich rozhraní dost šikmo, celé se odrazí zpátky."
   - ty: "<b>Jednovidové</b> vlákno má jádro asi 9 mikrometrů a hodí se na kilometry. <b>Mnohovidové</b> má jádro 50 mikrometrů a stačí uvnitř budov a areálů."
-  - viktor: "Proč tu kratší nevzít taky jednovid?"
-  - ty: "Klidně. V mnohovidovém jde světlo více cestami, které dorazí v různý čas. Tomu se říká <b>vidová disperze</b> a ta omezuje dosah i rychlost."
+  - viktor: "Proč na kratší trasu nevzít taky jednovid?"
+  - ty: "Klidně. V mnohovidovém jde světlo více cestami a jeho části dorazí v různý čas. Tomu se říká <b>vidová disperze</b> a ta omezuje dosah i rychlost."
   - mistr: "Viktore, nedívejte se do toho konce!"
   - ty: "Správně, <b>nikdy se nedívej do vlákna ani do konektoru</b>. Laser v síti bývá <b>neviditelný, infračervený</b>, a přesto může poškodit zrak."
   - ty: "Další výhoda: sklo nevede proud. Haly budou <b>galvanicky oddělené</b> a rozdíl potenciálů mezi nimi síti neublíží."
@@ -85,8 +85,8 @@ mise:
   - "Konektory (LC, SC) se před zapojením <b>čistí</b>. Do switche se vlákno připojí modulem <b>SFP</b>."
   kroky:
   - ["Vybrat typ vlákna", "Tři sta metrů, výroba, rušení. Co sem patří?"]
-  - ["Položit kabel s dostatečným ohybem", "Žádné ostré rohy, sklo se neláme rádo."]
-  - ["Vyčistit konektory a osadit SFP", "Prach pryč, krytky dolů až na poslední chvíli."]
+  - ["Položit kabel s dostatečným poloměrem ohybu", "Žádné ostré rohy, sklo by prasklo."]
+  - ["Vyčistit konektory a osadit SFP", "Prach pryč, krytky dolů až těsně před zapojením."]
   - ["Změřit útlum trasy", "Sečteme vlákno, svary a konektory."]
   odmena: 3000
   dokonceno: "Svářečky jedou naplno a síť mezi halami ani nemrkne."
@@ -114,7 +114,7 @@ mise:
   - "Neznámého příjemce hledá switch tak, že rámec pošle na <b>všechny ostatní porty</b>."
   - "<b>Smyčka</b> mezi switchi vyvolá <b>broadcastovou bouři</b>. Brání jí protokol <b>STP</b>."
   - "<b>VLAN</b> rozdělí jeden switch na více oddělených sítí."
-  - "Port switche se svítící <b>link</b> LED znamená, že spojení na fyzické vrstvě funguje."
+  - "Svítící kontrolka <b>link</b> na portu switche znamená, že spojení na fyzické vrstvě funguje."
   kroky:
   - ["Najít smyčku", "Který kabel vede sám do sebe?"]
   - ["Zkontrolovat tabulku MAC adres", "Kdo je na kterém portu?"]
@@ -172,7 +172,7 @@ otazky:
     s: "Bílooranžová"
     n: ["Bílozelená", "Modrá", "Hnědá"]
     v: "T568B začíná: bílooranžová, oranžová, bílozelená, modrá, bílomodrá, zelená, bílohnědá, hnědá. T568A začíná bílozelenou."
-  - o: "V kabelu je přerušený modrý pár (piny 4 a 5). Jak se to projeví?"
+  - o: "V kabelu je přerušený modrý pár (piny 4 a 5). Jak se to na gigabitové síti nejčastěji projeví?"
     s: "Spojení poběží jen rychlostí 100 Mb/s místo gigabitu"
     n: ["Kabel nebude fungovat vůbec", "Rychlost se nezmění, modrý pár je rezervní", "Data půjdou jen jedním směrem"]
     v: "Gigabit potřebuje všechny čtyři páry, 100 Mb/s stačí páry na pinech 1-2 a 3-6. Rychlost 100 Mb/s na gigabitovém portu proto často prozradí vadný kabel."
@@ -193,7 +193,7 @@ otazky:
     vyp: "15.4-20*0.35**2"
     d: 3
     cas: 120
-  - o: "Switch má pro PoE k dispozici 120 W. Kolik kamer s odběrem 12 W napájí?"
+  - o: "Switch má pro PoE k dispozici 120 W. Kolik kamer s odběrem 12 W může nejvýš napájet, když zanedbáš ztráty v kabelech?"
     s: "10 kamer"
     n: ["8 kamer", "12 kamer", "24 kamer"]
     v: "120 W / 12 W = 10 kamer. V praxi necháváme rezervu, protože switch počítá i se ztrátami v kabelech."
@@ -228,7 +228,7 @@ otazky:
     d: 3
   - o: "Proč se nikdy nesmíš dívat do konce zapojeného vlákna?"
     s: "Neviditelné infračervené záření může poškodit zrak"
-    n: ["Oko by odrazilo světlo zpět a zničilo switch", "Vlákno by se pohledem znečistilo", "Hrozí úraz elektrickým proudem z vlákna"]
+    n: ["Světlo je jen velmi jasné a oslní tě na několik minut", "Vlákno by se pohledem znečistilo", "Hrozí úraz elektrickým proudem z vlákna"]
     v: "Síťové lasery pracují obvykle na 850, 1310 nebo 1550 nm. To oko nevidí, takže nevaruje ani mrkací reflex. Světlo ve vlákně se zjišťuje měřičem."
   - o: "Trasa má 2 km vlákna s útlumem 0,4 dB/km a dva konektory po 0,5 dB. Jaký je celkový útlum?"
     s: "1,8 dB"
@@ -253,7 +253,7 @@ otazky:
     v: "Switch pracuje na linkové (druhé) vrstvě a drží tabulku MAC adres s čísly portů. Podle IP adresy rozhoduje router."
   - o: "Co udělá hub s daty, která přijdou jedním portem?"
     s: "Pošle je všemi ostatními porty"
-    n: ["Pošle je jen správnému příjemci", "Uloží je a pošle v noci", "Zašifruje je a pošle do internetu"]
+    n: ["Pošle je jen správnému příjemci", "Pošle je zpět jen portem, kterým přišla", "Zašifruje je a pošle do internetu"]
     v: "Hub signál jen zesílí a pošle všude. Všichni sdílejí jednu kolizní doménu. Switch proti tomu posílá data jen tam, kam patří."
   - o: "Které zařízení spojuje domácí síť s internetem?"
     s: "Router"
@@ -296,7 +296,7 @@ zaver:
 - viktor: "A ta krabice s bleskem? Na webu mají všechno: kabely, jističe, nabíječky. Všechno za půlku."
 - marta: "Levné může být i poctivé. Ale hliník vydávaný za měď poctivý není. Mějte oči otevřené."
 - ty: "Kam teď?"
-- marta: "Do Medlánek. V technologickém parku se dvě firmy hádají o jednu IP adresu."
+- marta: "Do Medlánek. V technologickém parku se dva počítače hádají o jednu IP adresu."
 zdroje:
 - ["Wikipedia: Category 6 cable (šířka pásma, 10GBASE-T do 37 až 55 m)", "https://en.wikipedia.org/wiki/Category_6_cable"]
 - ["Ethernet Alliance: Overview of 802.3bt PoE (výkony PSE a PD)", "https://ethernetalliance.org/wp-content/uploads/2019/12/WP_EA_Overview8023bt_V2p1_FINAL.pdf"]

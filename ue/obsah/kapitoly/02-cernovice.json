@@ -222,11 +222,11 @@
     },
     {
      "kdo": "viktor",
-     "text": "Proč tu kratší nevzít taky jednovid?"
+     "text": "Proč na kratší trasu nevzít taky jednovid?"
     },
     {
      "kdo": "ty",
-     "text": "Klidně. V mnohovidovém jde světlo více cestami, které dorazí v různý čas. Tomu se říká <b>vidová disperze</b> a ta omezuje dosah i rychlost."
+     "text": "Klidně. V mnohovidovém jde světlo více cestami a jeho části dorazí v různý čas. Tomu se říká <b>vidová disperze</b> a ta omezuje dosah i rychlost."
     },
     {
      "kdo": "mistr",
@@ -264,13 +264,13 @@
      "tema": "Optická vlákna"
     },
     {
-     "nazev": "Položit kabel s dostatečným ohybem",
-     "hlaska": "Žádné ostré rohy, sklo se neláme rádo.",
+     "nazev": "Položit kabel s dostatečným poloměrem ohybu",
+     "hlaska": "Žádné ostré rohy, sklo by prasklo.",
      "tema": "Optická vlákna"
     },
     {
      "nazev": "Vyčistit konektory a osadit SFP",
-     "hlaska": "Prach pryč, krytky dolů až na poslední chvíli.",
+     "hlaska": "Prach pryč, krytky dolů až těsně před zapojením.",
      "tema": "Optická vlákna"
     },
     {
@@ -353,7 +353,7 @@
     "Neznámého příjemce hledá switch tak, že rámec pošle na <b>všechny ostatní porty</b>.",
     "<b>Smyčka</b> mezi switchi vyvolá <b>broadcastovou bouři</b>. Brání jí protokol <b>STP</b>.",
     "<b>VLAN</b> rozdělí jeden switch na více oddělených sítí.",
-    "Port switche se svítící <b>link</b> LED znamená, že spojení na fyzické vrstvě funguje."
+    "Svítící kontrolka <b>link</b> na portu switche znamená, že spojení na fyzické vrstvě funguje."
    ],
    "kroky": [
     {
@@ -491,7 +491,7 @@
   },
   {
    "kdo": "marta",
-   "text": "Do Medlánek. V technologickém parku se dvě firmy hádají o jednu IP adresu."
+   "text": "Do Medlánek. V technologickém parku se dva počítače hádají o jednu IP adresu."
   }
  ],
  "otazky": [
@@ -573,7 +573,7 @@
   {
    "id": "02-a06",
    "tema": "Kroucená dvojlinka",
-   "text": "V kabelu je přerušený modrý pár (piny 4 a 5). Jak se to projeví?",
+   "text": "V kabelu je přerušený modrý pár (piny 4 a 5). Jak se to na gigabitové síti nejčastěji projeví?",
    "moznosti": [
     "Spojení poběží jen rychlostí 100 Mb/s místo gigabitu",
     "Kabel nebude fungovat vůbec",
@@ -634,7 +634,7 @@
   {
    "id": "02-a10",
    "tema": "Kroucená dvojlinka",
-   "text": "Switch má pro PoE k dispozici 120 W. Kolik kamer s odběrem 12 W napájí?",
+   "text": "Switch má pro PoE k dispozici 120 W. Kolik kamer s odběrem 12 W může nejvýš napájet, když zanedbáš ztráty v kabelech?",
    "moznosti": [
     "10 kamer",
     "8 kamer",
@@ -743,7 +743,7 @@
    "text": "Proč se nikdy nesmíš dívat do konce zapojeného vlákna?",
    "moznosti": [
     "Neviditelné infračervené záření může poškodit zrak",
-    "Oko by odrazilo světlo zpět a zničilo switch",
+    "Světlo je jen velmi jasné a oslní tě na několik minut",
     "Vlákno by se pohledem znečistilo",
     "Hrozí úraz elektrickým proudem z vlákna"
    ],
@@ -820,7 +820,7 @@
    "moznosti": [
     "Pošle je všemi ostatními porty",
     "Pošle je jen správnému příjemci",
-    "Uloží je a pošle v noci",
+    "Pošle je zpět jen portem, kterým přišla",
     "Zašifruje je a pošle do internetu"
    ],
    "spravna": 0,

@@ -31,7 +31,7 @@ mise:
   temata: ["Rádio a kanály"]
   rozhovor:
   - dvorak: "Po kabelu to letí, přes Wi-Fi to stojí. Vždycky mezi sedmou a desátou večer."
-  - ty: "Analyzátor ukazuje dvacet sítí v pásmu <b>2,4 GHz</b> a polovina vysílá na <b>stejném kanálu</b>. Všichni se střídají o jeden vzduch."
+  - ty: "Analyzátor ukazuje dvacet sítí v pásmu <b>2,4 GHz</b> a polovina vysílá na <b>stejném kanálu</b>. Všechny se dělí o jeden vzduch."
   - viktor: "Tak jim přidáme výkon, ne?"
   - ty: "To by jen víc rušilo sousedy. Lepší je <b>jiný kanál</b>. V pásmu 2,4 GHz se nepřekrývají kanály <b>1, 6 a 11</b>."
   - klara: "A co pásmo 5 GHz? Doma ho mám taky."
@@ -149,7 +149,7 @@ otazky:
   - o: "Které kanály se v pásmu 2,4 GHz při šířce 20 MHz navzájem nepřekrývají?"
     s: "1, 6 a 11"
     n: ["1, 2 a 3", "5, 6 a 7", "1, 4 a 8"]
-    v: "Kanál je široký asi 20 MHz, ale jejich středy jsou od sebe jen 5 MHz. Proto se bez překryvu vejdou jen tři, nejčastěji 1, 6 a 11."
+    v: "Kanál je široký asi 20 MHz, ale středy sousedních kanálů jsou od sebe jen 5 MHz. Proto se bez překryvu vejdou jen tři, nejčastěji 1, 6 a 11."
   - o: "Čím se pásmo 5 GHz liší od pásma 2,4 GHz?"
     s: "Má více kanálů a vyšší rychlost, ale kratší dosah"
     n: ["Má menší rychlost, ale mnohem delší dosah", "Projde snáz zdí i podlahou", "Funguje jen pro mobilní telefony"]
@@ -179,11 +179,11 @@ otazky:
     v: "Trouba ohřívá jídlo na kmitočtu asi 2,45 GHz. Malá část energie uniká a ruší Wi-Fi ve stejném pásmu. Pásmu 5 GHz nevadí."
     d: 2
   - o: "Proč při velkém počtu sítí nepomůže přidat routeru výkon?"
-    s: "Víc by rušil sousedy a oni jeho"
-    n: ["Router by vysílal jinou barvou", "Zkrátil by se kabel k modemu", "Zvýšilo by se napětí v zásuvce"]
+    s: "Víc by rušil sousedy a kanál by zůstal obsazený"
+    n: ["Router by se sám přepnul na jiný kanál", "Vyšší výkon zkracuje dosah sítě", "Telefony silný signál neumějí přijmout"]
     v: "Problém není ve slabém signálu, ale v obsazeném kanálu. Pomůže jiný kanál nebo pásmo. Výkon navíc omezují předpisy."
     d: 2
-  - o: "Jak se jmenuje název Wi-Fi sítě, který vidíš v seznamu?"
+  - o: "Jakou zkratkou se označuje název Wi-Fi sítě, který vidíš v seznamu?"
     s: "SSID"
     n: ["MAC", "DNS", "NAT"]
     v: "SSID je název sítě. MAC je adresa síťové karty, DNS překládá jména na adresy a NAT sdílí jednu veřejnou adresu."
@@ -198,7 +198,7 @@ otazky:
     n: ["WPA2 s AES", "WPA3", "WPA3-Enterprise"]
     v: "Klíč WEP jde zjistit během několika minut běžným nástrojem. Dnes patří na síť WPA3, případně WPA2 s AES."
   - o: "Které heslo je pro útočníka nejtěžší?"
-    s: "modry-tramvaj-kouzli-42-okurka"
+    s: "modra-tramvaj-kouzli-42-okurka"
     n: ["Heslo123", "12345678", "Brno!"]
     v: "Rozhoduje hlavně délka a nepředvídatelnost. Krátká a běžná hesla má útočník ve slovníku."
   - o: "Proč má mít každý účet jiné heslo?"
@@ -221,7 +221,7 @@ otazky:
     d: 3
   - o: "K čemu slouží síť pro hosty?"
     s: "Host má internet, ale nevidí domácí zařízení"
-    n: ["Host získá rychlejší internet než domácí", "Host může měnit nastavení routeru", "Host se připojí bez elektřiny"]
+    n: ["Host získá rychlejší internet než domácí", "Host může měnit nastavení routeru", "Host se dostane i k domácí tiskárně"]
     v: "Cizí nebo zavirovaný telefon zůstane oddělený od tvých počítačů, tiskárny a úložiště."
   - o: "Stačí skrýt název sítě, aby byla v bezpečí?"
     s: "Ne, skrytou síť běžný nástroj najde"
@@ -241,7 +241,7 @@ otazky:
   - o: "Co je phishing?"
     s: "Podvod, který z tebe vyláká heslo nebo platbu"
     n: ["Program na měření síly signálu", "Zařízení na zesílení Wi-Fi", "Způsob zálohování dat"]
-    v: "Útočník se vydává za banku, školu nebo kavárnu a čeká, že údaje zadáš sám. Vždy ověř adresu stránky a odesílatele."
+    v: "Útočník se vydává za banku, školu nebo kavárnu a čeká, že údaje zadáš dobrovolně. Vždy ověř adresu stránky a odesílatele."
   - o: "Stránka má v adrese HTTPS. Co to znamená?"
     s: "Spojení je šifrované, ale podvod to nevylučuje"
     n: ["Stránku ověřila policie", "Stránka nemůže obsahovat viry", "Heslo tam lze psát bez obav"]
@@ -260,7 +260,7 @@ otazky:
     n: ["Heslo se nemusí nikdy zadávat", "Heslo může být krátké a jednoduché", "Přihlášení proběhne dvakrát rychleji"]
     v: "Kromě hesla potvrzuješ přihlášení něčím, co máš u sebe, třeba aplikací v telefonu nebo bezpečnostním klíčem."
   - o: "Právě teď odešlo tvoje heslo na podvodnou stránku. Co uděláš jako první?"
-    s: "Změním heslo tam i všude, kde bylo stejné"
+    s: "Změním heslo na pravé stránce služby i všude, kde bylo stejné"
     n: ["Počkám, jestli si toho někdo všimne", "Vypnu na hodinu telefon", "Smažu ikonu prohlížeče"]
     v: "Čím dřív heslo změníš, tím méně útočník stihne. Potom zapni dvoufázové ověření a oznam to správci sítě nebo bance."
   - o: "Co je ransomware?"
@@ -274,11 +274,11 @@ otazky:
     d: 2
   - o: "Co dělá firewall v routeru?"
     s: "Propouští jen povolenou komunikaci"
-    n: ["Chladí procesor routeru", "Hlídá požár v rozvaděči", "Zvyšuje rychlost stahování"]
-    v: "Firewall porovnává provoz s pravidly a nevyžádané spojení zvenčí zahodí. Přestože se tak jmenuje, s ohněm nemá nic společného."
+    n: ["Šifruje všechny soubory v počítači", "Zálohuje nastavení na internet", "Zvyšuje rychlost stahování"]
+    v: "Firewall porovnává provoz s pravidly a nevyžádané spojení zvenčí zahodí."
   - o: "Chceš vyzkoušet, jak snadno se dá prolomit Wi-Fi. Kde to smíš?"
     s: "Jen na vlastní síti nebo se souhlasem majitele"
-    n: ["Na síti souseda, když nespí", "Na jakékoli síti bez hesla", "Ve škole kdykoli o přestávce"]
+    n: ["Na sousedově síti, když nic nepoškodím", "Na jakékoli síti bez hesla", "Ve škole kdykoli o přestávce"]
     v: "Neoprávněný přístup do cizího systému je trestný čin. Bezpečnostní testy se dělají s písemným souhlasem majitele."
     d: 2
 zaver:

@@ -4,7 +4,7 @@
  "mestska_cast": "Brno-Medlánky",
  "nazev": "Adresy v technologickém parku",
  "tema": "IP adresace a podsítě",
- "popis": "V technologickém parku se dvě firmy hádají o jednu adresu. Nauč se číst IPv4, masku a bránu, rozdělit síť na podsítě a najít, proč nejdou stránky.",
+ "popis": "V technologickém parku se dva počítače hádají o jednu adresu. Nauč se číst IPv4, masku a bránu, rozdělit síť na podsítě a najít, proč nejdou stránky.",
  "obtiznost": 2,
  "rvp": [
   "18-20-M/01 Informační technologie, okruh Počítačové sítě: Adresace v síti, Připojení počítače k lokální síti, Routování mezi sítěmi",
@@ -62,7 +62,7 @@
   },
   {
    "kdo": "viktor",
-   "text": "Prý mají obě firmy stejnou IP adresu. To je jako dva domy s jedním číslem popisným."
+   "text": "Prý mají dva počítače v jedné síti stejnou IP adresu. To je jako dva domy s jedním číslem popisným."
   },
   {
    "kdo": "ty",
@@ -74,7 +74,7 @@
   },
   {
    "kdo": "marta",
-   "text": "A pozor, od podsítí se dneska bude i počítat. Vezměte si papír."
+   "text": "A pozor, u podsítí se dneska bude i počítat. Vezměte si papír."
   }
  ],
  "mise": [
@@ -238,7 +238,7 @@
     "Pro zařízení zbývá <b>2ⁿ − 2</b>: první adresa je síť, poslední broadcast.",
     "<b>/24</b> má 254 použitelných adres, <b>/25</b> 126, <b>/26</b> 62, <b>/27</b> 30, <b>/28</b> 14 a <b>/30</b> 2.",
     "Podsítě /26 začínají na 0, 64, 128 a 192.",
-    "Mezi podsítěmi předává data <b>router</b>."
+    "Mezi podsítěmi předává data <b>router</b>. Na společném switchi je navíc oddělí až <b>VLAN</b>."
    ],
    "kroky": [
     {
@@ -253,7 +253,7 @@
     },
     {
      "nazev": "Nastavit adresy robotům",
-     "hlaska": "Sedmdesát sedmička patří kam?",
+     "hlaska": "Sedmasedmdesátka patří kam?",
      "tema": "Podsítě"
     },
     {
@@ -315,7 +315,7 @@
     },
     {
      "kdo": "ty",
-     "text": "To zařídí <b>NAT</b> v routeru. Zevnitř má každý <b>soukromou adresu</b>, ven jdou všichni pod <b>jednou veřejnou</b>. Router si podle <b>portů</b> pamatuje, komu patří odpověď."
+     "text": "To zařídí <b>NAT</b> v routeru. Uvnitř má každý <b>soukromou adresu</b>, ven jdou všichni pod <b>jednou veřejnou</b>. Router si podle <b>portů</b> pamatuje, komu patří odpověď."
     },
     {
      "kdo": "ty",
@@ -336,7 +336,7 @@
     "<b>Výchozí brána</b> je router, přes který data odcházejí mimo místní síť.",
     "<b>NAT</b>: mnoho soukromých adres se ven tváří jako jedna veřejná.",
     "<b>IPv6</b> má 128 bitů, takže adres je dost pro každé zařízení.",
-    "Program <b>tracert</b> ukáže všechny routery po cestě k cíli."
+    "Program <b>tracert</b> ukáže routery po cestě k cíli."
    ],
    "kroky": [
     {
@@ -415,7 +415,7 @@
     },
     {
      "kdo": "petr",
-     "text": "Mimochodem, ty levné routery s bleskem chodí i do datových center. Nikdo na ně nedává aktualizace. Mám to hlásit?"
+     "text": "Mimochodem, ty levné routery s bleskem chodí i do datových center. Nikdo pro ně nevydává aktualizace. Mám to hlásit?"
     },
     {
      "kdo": "ty",
@@ -425,7 +425,7 @@
    "poznamky": [
     "Servery a tiskárny mívají <b>pevnou adresu</b> mimo rozsah DHCP.",
     "Pro spoj dvou routerů stačí podsíť <b>/30</b> se dvěma použitelnými adresami.",
-    "Stopa: levné routery <b>SidiVolt</b> bez aktualizací, Petr má účtenku."
+    "Stopa: levné routery <b>SidiVolt</b> bez aktualizací, od Petra máme účtenku."
    ],
    "kroky": [
     {
@@ -610,9 +610,9 @@
    "text": "Proč má síťová tiskárna mít stálou IP adresu?",
    "moznosti": [
     "Aby ji počítače našly pořád na stejném místě",
-    "Aby tiskla rychleji a tišeji",
+    "Aby se tisková data posílala mimo switch",
     "Aby nepotřebovala masku podsítě",
-    "Aby ji nebylo potřeba napájet"
+    "Protože DHCP přiděluje adresy jen počítačům"
    ],
    "spravna": 0,
    "vysvetleni": "Kdyby se adresa tiskárny měnila, počítače by tiskly do prázdna. Stálou adresu lze nastavit ručně mimo rozsah DHCP, nebo rezervací v DHCP.",
@@ -736,8 +736,8 @@
    "text": "K čemu slouží první adresa v podsíti, například 192.168.10.0/24?",
    "moznosti": [
     "Označuje celou síť, zařízení ji mít nesmí",
-    "Je vyhrazená pro nejrychlejší počítač",
-    "Dostane ji vždycky tiskárna",
+    "Je to adresa výchozí brány",
+    "Posílají se na ni zprávy pro všechna zařízení",
     "Je to adresa DNS serveru"
    ],
    "spravna": 0,
@@ -843,7 +843,7 @@
    "moznosti": [
     "Více zařízení sdílí jednu veřejnou IP adresu",
     "Jedno zařízení má více MAC adres",
-    "Router nepotřebuje napájení",
+    "Každé zařízení dostane vlastní veřejnou adresu",
     "Wi-Fi pokryje větší dům"
    ],
    "spravna": 0,
@@ -932,9 +932,9 @@
    "text": "Podle čeho router vybírá, kam paket pošle?",
    "moznosti": [
     "Podle cílové IP adresy a směrovací tabulky",
-    "Podle barvy kabelu",
-    "Podle zdrojové MAC adresy",
-    "Podle velikosti monitoru"
+    "Podle MAC adresy cílového počítače",
+    "Podle zdrojové IP adresy odesílatele",
+    "Podle názvu souboru, který se přenáší"
    ],
    "spravna": 0,
    "vysvetleni": "Router najde ve směrovací tabulce nejpřesněji odpovídající síť. Když žádná neodpovídá, použije výchozí cestu.",
