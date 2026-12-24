@@ -360,11 +360,11 @@
    "nazev": "Nemocnice nesmí zhasnout",
    "tema": "Záložní napájení",
    "blok": "Stroje a energetika",
-   "popis": "UPS, dieselagregát, důležité obvody, zdravotnická IT soustava.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "O půlnoci mají v nemocnici vyměnit baterie záložního zdroje za staré s novou nálepkou. UPS, dieselagregát, důležité obvody a soustava, která se při první poruše nevypne.",
+   "soubor": "kapitoly/28-bohunice.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "29-brno-stred",
