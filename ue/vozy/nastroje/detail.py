@@ -1,4 +1,4 @@
-"""python3 detail.py [--nahled] id... : rozložený model zblízka (karoserie, skla, interiér, křídla dveří) a společné díly (kola, podvozky).
+"""python3 detail.py id... : rozložený model zblízka (karoserie, skla, interiér, křídla dveří) a společné díly (kola, podvozky).
 
 Výstup: ../detail/*.fbx, ../dily/*.fbx a záznam "detail" v ../data/<id>.json. Polohy v katalogu jsou v souřadnicích Unrealu
 (cm, X dopředu, Y doprava, Z nahoru, yaw po směru hodinových ručiček shora) vůči počátku článku."""
@@ -170,7 +170,9 @@ def main():
         def uloz(slozka, nm, K, xc=0.0):
             if nm not in hot:
                 ob = E.mesh_object(K, nm, xc)
-                E.save_fbx(ob, os.path.join(slozka, nm + ".fbx"))
+                p = os.path.join(slozka, nm + ".fbx")
+                if slozka == DET or not os.path.exists(p):      # společné díly se nepřepisují
+                    E.save_fbx(ob, p)
                 hot[nm] = ob
             return hot[nm]
         for nm, K in kridla.values():
