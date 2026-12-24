@@ -28,6 +28,19 @@ for k in katalog:
     bad = [v.index for v in me.data.vertices if abs(sum(g.weight for g in v.groups) - 1) > .02 or len([g for g in v.groups if g.weight > 0]) > 4]
     ck(not bad, f'{k["id"]}: špatné váhy {len(bad)}'); mats = [m.name.split(".")[0] for m in me.data.materials]
     ck(mats == [m["slot"] for m in k["materialy"]], f'{k["id"]}: sloty {mats}'); tr = sum(len(p.vertices) - 2 for p in me.data.polygons); ck(tr < 60000, f'{k["id"]}: {tr} trojúhelníků')
+    # doplňky lícem ven: hra kreslí jen líc, obrácený díl by byl vidět zevnitř
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(me.data); zb = {f for f in bm.faces if mats[f.material_index] == "M_Doplnky"}; obr = 0
+    while zb:
+        q = [zb.pop()]; ost = []
+        while q:
+            f = q.pop(); ost.append(f)
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g in zb: zb.discard(g); q.append(g)
+        if any(len(e.link_faces) == 1 for f in ost for e in f.edges): continue
+        z = ost[0].verts[0].co.copy(); obr += sum((f.verts[0].co - z).dot((f.verts[i].co - z).cross(f.verts[i + 1].co - z)) for f in ost for i in range(1, len(f.verts) - 1)) < 0
+    bm.free(); ck(obr == 0, f'{k["id"]}: obrácené díly {obr}')
     for m in k["materialy"]:
         for x in ("bc", "n", "orm", "e"):
             if m.get(x): ck(os.path.exists(os.path.join(OUT, "textury", m[x])), f'{k["id"]}: chybí {m[x]}')

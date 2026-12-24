@@ -11,6 +11,7 @@ Všechny postavy jsou smyšlené a nevznikly podle skutečných lidí.
 | `rekvizity/SM_*.fbx`, `rekvizity/rekvizity.json` | nářadí a věci do ruky, žebřík; v JSON materiály a ke které kosti patří |
 | `textury/` | `_BC` barva (u vlasů a obočí s průhledností), `_N` normály v DirectX směru pro UE, `_ORM` AO/drsnost/kov, `_E` svícení |
 | `nahledy/` | obrázky do obchodu |
+| `gltf/` | totéž pro HTML verzi: `SK_X.glb` (hráč), `SK_X_dav.glb` (chodci v dálce, třetina trojúhelníků, textury 512), `animace.glb`, `rekvizity.glb` |
 | `import_ue.py` | import všeho do `/Game/Postavy` včetně materiálů (UE Python); s parametrem `animace` jen animace a nářadí |
 | `zdroj/` | skripty pro Blender, kterými to celé vzniklo |
 
@@ -173,6 +174,23 @@ V three.js: `vec.applyMatrix4(skeleton.boneInverses[skeleton.bones.indexOf(kost)
 `SM_Zebrik` se nepřipíná k ruce, stojí ve světě: na začátku smyčky `LadderUp` je první příčka 15 cm nad počátkem postavy a další po 28 cm.
 Hra postavu během jedné smyčky (1,2 s) plynule zvedne o 56 cm, u `LadderDown` sníží. `LadderWork` stojí na stejných příčkách, takže se dá přepnout bez skoku.
 
+## glTF pro HTML verzi
+
+Metry, Y nahoru, postava čelem k +Z. Vyzkoušeno s three.js r128 a `GLTFLoader` z `v2/hra/lib`, nepotřebuje žádný dekodér. Animace jsou jen kostra
+(84 klipů, 1,8 MB) a hrají na libovolné postavě, protože se kosti jmenují stejně.
+
+```js
+const animace = {}; (await nacti("gltf/animace.glb")).animations.forEach(k => animace[k.name] = k);
+const postava = (await nacti("gltf/SK_Technik.glb")).scene, mix = new THREE.AnimationMixer(postava);
+postava.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+mix.clipAction(animace.Measure).play();                       // plynulý přechod: nova.reset().fadeIn(.2).play(); stara.fadeOut(.2)
+// věc do ruky podle v_ruce v animace.json
+const kost = sk.bones.findIndex(b => b.name === "hand_r"), vec = rekvizity.getObjectByName("SM_Sroubovak").clone();
+vec.matrixAutoUpdate = false; vec.matrix.copy(sk.boneInverses[kost]); sk.bones[kost].add(vec);      // sk = SkinnedMesh.skeleton
+```
+
+Víc stejných postav najednou: `SkeletonUtils.clone`. Vlasy a obočí mají `alphaMode: MASK`, s vyhlazováním jim pomůže `material.alphaToCoverage = true`.
+
 ## Technicky
 
 - Binární FBX, 1 jednotka = 1 cm, Z nahoru, postava čelem k +Y (v Characteru yaw -90), počátek na zemi mezi chodidly.
@@ -195,6 +213,7 @@ blender -b -P zdroj/nahled.py -- elektrikar nahledy/elektrikar.png front 768 102
 blender -b -P zdroj/katalog.py
 blender -b -P zdroj/arch.py -- energetik arch.png Measure:-35:1.3 LadderUp:-140   # kontrolní arch animací
 blender -b -P zdroj/over.py                        # kontrola zpětným importem
+GLTFPACK=…/gltfpack blender -b -P zdroj/gltf.py    # glTF pro HTML verzi (npm gltfpack)
 ```
 
 ## Licence
