@@ -91,7 +91,7 @@ window.TechnikBoot = (ASSETS) => {
       ]
     },
     {
-      name: "Velké finále", block: [-90, -90], color: 0x2dd4bf, speaker: "plechacek", topics: ["Základy", "Hvězda", "Sběrnice", "Kruh", "Strom", "Mesh", "Další", "Srovnání"],
+      name: "Velké finále", block: [-90, -90], color: 0x2dd4bf, speaker: "plechacek", topics: ["Základy", "Hvězda", "Sběrnice", "Kruh", "Strom", "Mesh", "Srovnání"],
       client: "Hlavní nádraží – tabule", issue: "„Zhasly všechny odjezdové tabule. Pan Plecháček to viděl jako první.“", pay: 12000,
       npc: { shirt: 0x6b6b4e, hair: 0xa3a3a3, look: "collector" },
       steps: [
