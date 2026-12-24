@@ -97,14 +97,14 @@
    "id": "08-kohoutovice",
    "poradi": 8,
    "mestska_cast": "Brno-Kohoutovice",
-   "nazev": "Pod elektronovým mikroskopem",
-   "tema": "Elektrostatické pole a kondenzátory",
+   "nazev": "Rány z ničeho",
+   "tema": "Elektrostatika a kondenzátory",
    "blok": "Základy elektrotechniky",
-   "popis": "Náboj, intenzita, kapacita, spojování kondenzátorů, časová konstanta a ESD.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "Ve firmě na elektronové mikroskopy odcházejí čipy a zdroj dává rány i po vypnutí. Statická elektřina, kondenzátory a energie, která v nich zůstává.",
+   "soubor": "kapitoly/08-kohoutovice.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "09-bystrc",
