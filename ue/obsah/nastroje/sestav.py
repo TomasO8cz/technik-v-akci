@@ -319,6 +319,30 @@ def doplnit_vyklad(k):
         k[c] = k.pop(c)
 
 
+def minihry():
+    """Výklad k minihrám: stejné karty jako před otázkou a vysvětlení po chybě."""
+    d = yaml.safe_load(open(os.path.join(KOREN, "vyklad", "minihry.yaml"), encoding="utf-8"))
+
+    def karta(x, kde):
+        vyklad_ok(x["text"], "karta", kde)
+        if x.get("priklad"):
+            vyklad_ok(x["priklad"], "priklad", kde)
+        return {"id": kde, "nazev": x["nazev"], "kdo": "marta", "text": x["text"], **({"priklad": x["priklad"]} if x.get("priklad") else {})}
+
+    out = {}
+    for hra, x in d.items():
+        if hra == "topologie":
+            out[hra] = {}
+            for i, (t, y) in enumerate(x.items(), 1):
+                vyklad_ok(y["chyba"], "omyl", f"mini-{hra}")
+                out[hra][t] = {"karta": karta(y["karta"], f"mini-{hra}{i}"), "chyba": y["chyba"]}
+        else:
+            for t in x["chyby"].values():
+                vyklad_ok(t, "omyl", f"mini-{hra}")
+            out[hra] = {"karta": karta(x["karta"], f"mini-{hra}"), "chyby": x["chyby"]}
+    return out
+
+
 def vyklad_ok(t, druh, kde):
     text_ok(t, druh, kde)
     m = re.search(r"\b(jsi \w+l|\w+l jsi|bys \w+l|\w+l bys|(první|druhá|třetí|čtvrtá|poslední) (možnost|odpověď)|správná odpověď|odpověď [A-D])\b", t)
@@ -473,6 +497,7 @@ def main():
         CHYBY.append("osnova nemá 29 různých městských částí")
     vystup = {os.path.join(KOREN, "kapitoly", k["id"] + ".json"): k for k in hotove.values()}
     vystup[os.path.join(KOREN, "index.json")] = index
+    vystup[os.path.join(KOREN, "minihry.json")] = minihry()
     for cesta, data in vystup.items():
         novy = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
         stary = open(cesta, encoding="utf-8").read() if os.path.exists(cesta) else ""
