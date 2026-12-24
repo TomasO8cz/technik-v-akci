@@ -18,6 +18,8 @@ Jedna městská část = jedna kapitola = jedno téma 3. ročníku elektro obor�
 | 15 až 29 | **ne**, jen osnova | | | |
 
 „Otázky naslepo“: nezávislá kontrola odpověděla na všechny otázky bez klíče a výsledek se porovnal s klíčem.
+Po těchto kontrolách se některé špatné možnosti přeformulovaly, nové znění už podruhé naslepo neprošlo.
+V kapitolách 2 a 4 je správná odpověď pořád častěji nejdelší, než by odpovídalo náhodě.
 Kontroly i korekturu dělala AI podle zdrojů uvedených u kapitol. Placené normy ČSN nebyly k dispozici v plném znění.
 Před použitím ve výuce má texty přečíst učitel elektro předmětů. O vhodnosti pro výuku rozhoduje škola.
 
