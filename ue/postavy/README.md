@@ -189,7 +189,13 @@ const kost = sk.bones.findIndex(b => b.name === "hand_r"), vec = rekvizity.getOb
 vec.matrixAutoUpdate = false; vec.matrix.copy(sk.boneInverses[kost]); sk.bones[kost].add(vec);      // sk = SkinnedMesh.skeleton
 ```
 
-Víc stejných postav najednou: `SkeletonUtils.clone`. Vlasy a obočí mají `alphaMode: MASK`, s vyhlazováním jim pomůže `material.alphaToCoverage = true`.
+Víc stejných postav najednou: `SkeletonUtils.clone`. Vlasy a obočí mají `alphaMode: MASK`. Hrany vyhladí `alphaToCoverage`, ale jen s doostřením
+v shaderu, samotné by vlasy zprůsvitnilo:
+
+```js
+if (m.alphaTest) { m.alphaToCoverage = true; m.onBeforeCompile = s => s.fragmentShader = s.fragmentShader.replace("#include <alphatest_fragment>",
+  "diffuseColor.a = clamp((diffuseColor.a - ALPHATEST) / max(fwidth(diffuseColor.a), .0001) + .5, 0., 1.); if (diffuseColor.a <= 0.) discard;"); }
+```
 
 ## Technicky
 

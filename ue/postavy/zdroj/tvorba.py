@@ -115,18 +115,18 @@ def _(c): return zebrik(c, -1)
 
 def zebrik(c, sm):
     """Příčky po PRICKA; střídá pravá ruka + levá noha a naopak. Držená příčka klesá stejnou rychlostí, jakou hra zvedá postavu."""
-    K = stoj(c, klid=1); K.panev((.008, -.02, -.03), drz_nohy=False); u = c.t / c.d; F = c.F; K.panev(c.v(c.s(1, 0, .018), 0, c.s(2, 0, .006)), drz_nohy=False); K.trup(5, uklon=c.s(1, 0, 3), otoceni=c.s(1, 0, 4)); K.hlava(-14 if sm > 0 else 12, otoceni=0 if sm > 0 else 14)
+    K = stoj(c, klid=1); K.panev((.008, .05, -.03), drz_nohy=False); u = c.t / c.d; F = c.F; K.panev(c.v(c.s(1, 0, .018), 0, c.s(2, 0, .006)), drz_nohy=False); K.trup(5, uklon=c.s(1, 0, 3), otoceni=c.s(1, 0, 4)); K.hlava(-14 if sm > 0 else 12, otoceni=0 if sm > 0 else 14)
     def krok(faze):
         """Výška 0…2 příčky: drží (klesá) 62 % času, zbytek přehmat nahoru; zvednuti = odtažení od žebříku."""
         x = np.mod(u * sm + faze, 1); q = np.clip((x - .62) / .38, 0, 1); e = q ** 3 * (10 - 15 * q + 6 * q * q); return np.where(x < .62, 0, 2 * e) - 2 * x, np.where(x < .62, 0, np.sin(np.pi * q))
     for z, s, f in ((1., "_l", 0.), (-1., "_r", .5)):
-        h, o = krok(f); K.ruka(s, c.v(z * .17, ZEBRIK + .05 * o, 1.62 + PRICKA * (h + .75) + .02 * o), (.0, -.55, 1), (0, -1, -.35), [("tyc", 1 - o * .7), ("rovne", o * .7)], (z * .9, .3, -.8)); h, o = krok(f + .5); K.noha(s, c.v(z * .115, ZEBRIK + .115 + .07 * o, .388 + PRICKA * (h + .55) + .03 * o), euler(np.full(F, 4.) - 14 * o), (z * .45, -1, .1))
+        h, o = krok(f); K.ruka(s, c.v(z * .17, ZEBRIK + .05 * o, 1.62 + PRICKA * (h + .75) + .02 * o), (.0, -.55, 1), (0, -1, -.35), [("tyc", 1 - o * .7), ("rovne", o * .7)], (z * .9, .3, -.8)); h, o = krok(f + .5); K.noha(s, c.v(z * .115, ZEBRIK + .12 + .07 * o, .388 + PRICKA * (h + .55) + .03 * o), euler(np.full(F, 4.) - 14 * o), (z * .8, -1, .1))
     return K
 
 @kl("LadderWork", 4, True, "práce na žebříku: levá drží, pravá šroubuje nad hlavou")
 def _(c):
-    K = stoj(c, klid=.95); K.panev((0, -.01, .145), drz_nohy=False); K.trup(-2, otoceni=5 + c.s(1, 0, 2)); K.hlava(-22, otoceni=-6)
-    oba(lambda z, s: K.noha(s, c.v(z * .12, ZEBRIK + .115, .262 + (PRICKA if z > 0 else 0)), np.repeat(np.eye(3)[None], c.F, 0), (z * .4, -1, .1))); r = np.radians(c.k(*[(i * 1. + t, v) for i in range(4) for t, v in ((0, -20), (.5, 65), (.6, 65), (.9, -20))]))
+    K = stoj(c, klid=.95); K.panev((0, .06, .145), drz_nohy=False); K.trup(-2, otoceni=5 + c.s(1, 0, 2)); K.hlava(-22, otoceni=-6)
+    oba(lambda z, s: K.noha(s, c.v(z * .12, ZEBRIK + .12, .262 + (PRICKA if z > 0 else 0)), np.repeat(np.eye(3)[None], c.F, 0), (z * .8, -1, .1))); r = np.radians(c.k(*[(i * 1. + t, v) for i in range(4) for t, v in ((0, -20), (.5, 65), (.6, 65), (.9, -20))]))
     K.ruka("_l", c.v(.17, ZEBRIK, 1.55), (-.1, -.55, 1), (0, -1, -.35), "tyc", (.9, .2, -.9)); return K.nastroj("_r", "sroubovak", c.v(-.10, -.42, 2.10), (.03, -.45, .89), (.85, -.3, -.3), kroutit=np.degrees(r), posun=.205, loket=(-1, -.1, -.6))
 
 @kl("CablePull", 2, True, "tahání kabelu ručkováním")
