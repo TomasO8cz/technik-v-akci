@@ -12,20 +12,27 @@
 
 | Soubor | Co to je |
 |---|---|
-| `<id>.fbx` | karoserie s interiérem a průhlednými skly, bez kol, 14–17 tisíc trojúhelníků s koly |
+| `<id>.fbx` | karoserie s kabinou a průhlednými skly, bez kol, volantu a ručičky; 16–22 tisíc trojúhelníků s koly |
 | `kolo_<poloměr mm>_<šířka mm>_<paprsky>.fbx` | kolo, počátek ve středu, osa otáčení Y, vnější strana +Y |
+| `volant.fbx`, `rucicka.fbx` | volant a ručička tachometru (společné všem), počátek v ose otáčení, osa je vlastní X |
 | `<id>_lod1.fbx`, `<id>_lod2.fbx` | zjednodušené verze s koly (asi 3400 a 850 trojúhelníků) |
-| `glb/<id>.glb` | totéž pro HTML verzi: uzly `lod0` (karoserie a 4 kola), `lod1`, `lod2` |
-| `katalog.json` | rozměry, umístění kol, místo řidiče, váhy výskytu a barvy |
+| `glb/<id>.glb` | totéž pro HTML verzi: uzel `lod0` (`karoserie`, `interier`, `volant`, `rucicka`, 4 kola), `lod1`, `lod2` |
+| `katalog.json` | rozměry, umístění kol, místo řidiče (`kabina`), váhy výskytu a barvy |
 | `materialy.json` | barvy a vlastnosti materiálů |
 
-**Formát** je stejný jako u vozů MHD: binární FBX, 1 jednotka = 1 cm, Z nahoru, předek +X, počátek na zemi uprostřed délky. Import: Normal Import Method = Import Normals, Combine Meshes zapnuto, měřítko 1.0. glTF je v metrech, předek +X, nahoru +Y.
+**Formát** je stejný jako u vozů MHD: binární FBX, 1 jednotka = 1 cm, Z nahoru, předek +X, počátek na zemi uprostřed délky.
+Souřadnice v katalogu jsou jako v modelu (y kladně **doleva**); v Unrealu po importu FBX je to −y. Import: Normal Import Method = Import Normals, Combine Meshes zapnuto, měřítko 1.0. glTF je v metrech, předek +X, nahoru +Y.
 
 ## Zapojení ve hře
 
 - **Kola:** pro každou položku `kola` v katalogu vložit kolo na `x, y, z` (cm od počátku auta) a otočit o `otoceni_z` stupňů kolem Z. Za jízdy se točí kolem osy Y, přední (`ridi: true`) se natáčejí kolem Z.
+- **Pohled zevnitř:** kamera na `kabina.oko_cm`, FOV kolem 80°. Volant vložit na `kabina.volant` se sklonem
+  `sklon` (vrch věnce od řidiče; v UE `FRotator(Pitch=-sklon, Yaw=0, Roll=úhel)`) a otáčet kolem jeho vlastní
+  osy X, kladně = doprava. Ručičku stejně na `kabina.rucicka`; úhel = `uhel_0 + (uhel_max - uhel_0) · km/h / max_kmh`.
+  V HTML nastavit uzlu sklon z modelu a pak `rotateX(úhel)`. Jednostranné materiály stačí, sklo zevnitř není vidět.
+- **Zjednodušování v HTML:** uzly `interier`, `volant` a `rucicka` neprořezávat, drobné díly by zmizely.
 - **Barva:** materiál `lak` se přebarvuje; `barvy` v katalogu mají váhu, s jakou je vybírat (váhy jsou odhad).
-- **Sklo:** materiál `sklo` potřebuje průhledný materiál (`nepruhlednost` v `materialy.json`). Současný `M_Vuz` z `Tools/import_vehicles.py` průhlednost neumí, je potřeba druhý, průsvitný.
+- **Sklo:** materiál `sklo` potřebuje průhledný materiál (`nepruhlednost` v `materialy.json`). Současný `M_Vuz` z `Tools/import_vehicles.py` průhlednost neumí, je potřeba druhý, průsvitný. `obrazovka` má lehce svítit.
 - **Výběr modelu:** náhodně podle `vaha` (počet v Brně).
 - **Vzdálenost:** LOD0 zhruba do 25 m, LOD1 do 80 m, dál LOD2. Zaparkovaným autům stačí LOD1 a LOD2.
 - **Parkování:** místa s natočením dodává vrstva `mobiliar` (`typ = parkovaci_misto`) z `ue/mapa`.

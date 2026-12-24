@@ -117,5 +117,19 @@
   "kov": 0.0,
   "svitivost": 0.0,
   "nepruhlednost": 1.0
+ },
+ "strop": {
+  "barva": "#8f918e",
+  "drsnost": 0.92,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "obrazovka": {
+  "barva": "#14324d",
+  "drsnost": 0.12,
+  "kov": 0.0,
+  "svitivost": 0.6,
+  "nepruhlednost": 1.0
  }
 }

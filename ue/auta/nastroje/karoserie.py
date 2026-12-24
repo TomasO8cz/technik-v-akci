@@ -13,6 +13,7 @@ from scipy.interpolate import PchipInterpolator
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
+import interier as I
 from sit import Mesh, casti, elipsa, poly, rect, trojuhelniky, unit, zaobli
 
 KT = 0.33          # kolik metrů zhruba odpovídá jednomu dílku t (kvůli zaoblení a šířkám v rovině x, T)
@@ -548,76 +549,111 @@ def podbehy(a: Auto):
 
 
 def interier(a: Auto, telo: Mesh):
-    """Zjednodušený interiér a vnitřní strana střechy a sloupků."""
+    """Kabina pro pohled zevnitř. Vrátí (síť, údaje o místě řidiče); souřadnice jako karoserie před posunem."""
     p, L = a.p, a.L
     M = Mesh()
-    cd = p["cowl"][0]
+    cd, rf = p["cowl"][0], p["rf"]
     dB, dCt, dCb, dQ = p["okna"]
-    w = a.W / 2
+    W = a.W / 2
+    van = p["styl"] == "van"
+    suv = p["styl"] == "suv"
     # vnitřek karoserie nad pasem (aby nebylo vidět skrz střechu a sloupky)
     for (i, j, k), mat in zip(telo.f, telo.m):
         if mat not in ("lak", "plast"):
             continue
         P = [telo.v[q] for q in (i, j, k)]
         c = sum(P) / 3
-        if c[2] < a.rameno(c[0]) - 0.02 or not 0.3 < c[0] < L - p["cowl"][0]:
+        if c[2] < a.rameno(c[0]) - 0.02 or not 0.03 < c[0] < L - cd - 0.02 \
+                or (c[0] > L - cd - 0.35 and abs(c[1]) < a.sirka(c[0]) - 0.17):     # tady je palubka
             continue
         N = [telo.n[q] for q in (i, j, k)]
         Q = [v - n * 0.018 for v, n in zip(P, N)]
-        M.tri(Q[0], Q[2], Q[1], "interier", -N[0], -N[2], -N[1])
-    podlaha = a.spodek(L / 2) + 0.14
+        M.tri(Q[0], Q[2], Q[1], "strop", -N[0], -N[2], -N[1])
+    zf = a.spodek(L / 2) + 0.14
     vz = np.array((0, 0, 1.0))
-    x_pred, x_zad = L - cd - 0.05, max(L - dCb - 0.15, a.xr + 0.25)
-    yi = w - 0.37
-    M.quad((x_zad, -yi, podlaha), (x_pred, -yi, podlaha), (x_pred, yi, podlaha), (x_zad, yi, podlaha), "interier", vz)
-    # výplně dveří
-    for side in (1, -1):
-        n = np.array((0, -side, 0.0))
-        for x0, x1 in zip(np.linspace(a.xr + a.Ra + 0.02, a.xf - a.Ra - 0.02, 5)[:-1],
-                          np.linspace(a.xr + a.Ra + 0.02, a.xf - a.Ra - 0.02, 5)[1:]):
-            y0, y1 = side * (a.sirka(x0) - 0.085), side * (a.sirka(x1) - 0.085)
-            M.quad((x0, y0, podlaha), (x1, y1, podlaha), (x1, y1, a.rameno(x1) - 0.01), (x0, y0, a.rameno(x0) - 0.01),
-                   "interier", n)
-    # přístrojová deska
+    xc = L - cd                                                   # pata čelního skla
+    x_fw = min(xc + 0.02, a.xf - a.Ra - 0.01)                     # přední stěna nad blatníkem
+    x_dv = a.xr + a.Ra + 0.02                                     # odkud dozadu zasahuje zadní podběh
+    x_zad = max(L - dCb - 0.15, a.xr + 0.25) if not van else max(L - p["tail"] + 0.12, 0.14)
+    yb = lambda x: a.sirka(x) - 0.085                             # líc boku v kabině
+    y_podb = W - 0.36                                             # vnitřní stěna podběhu
+    # podlaha až k bokům
+    for x0, x1 in zip(np.linspace(x_dv, x_fw, 6)[:-1], np.linspace(x_dv, x_fw, 6)[1:]):
+        M.quad((x0, -yb(x0), zf), (x1, -yb(x1), zf), (x1, yb(x1), zf), (x0, yb(x0), zf), "interier", vz)
+    M.quad((x_zad, -y_podb, zf), (x_dv, -y_podb, zf), (x_dv, y_podb, zf), (x_zad, y_podb, zf), "interier", vz)
+    # přední stěna a zadní stěna
     zd = a.pas(L - cd - 0.2)
-    x = L - cd
-    M.slab(poly((x + 0.04, zd - 0.04), (x - 0.22, zd - 0.01), (x - 0.34, zd - 0.12), (x - 0.30, zd - 0.32),
-                (x, zd - 0.32)), -(w - 0.14), w - 0.14, "interier")
-    # přístroje před řidičem
-    M.box(x - 0.30, x - 0.20, 0.22, 0.52, zd - 0.04, zd + 0.035, "plast", 0.025)
-    # volant (řidič vlevo = +y)
-    stred = np.array((x - 0.44, 0.37, zd - 0.09))
-    kruh = [stred + np.array((0.17 * math.sin(u) * 0.42, 0.175 * math.cos(u), 0.17 * math.sin(u) * 0.9))
-            for u in np.linspace(0, 2 * math.pi, 20, endpoint=False)]
-    M.tube(kruh, 0.017, "plast", 6, closed=True)
-    M.tube([stred, stred + (0.16, 0, -0.08)], 0.03, "plast", 6)
-    M.tube([kruh[5], stred, kruh[15]], 0.012, "plast", 5)
+    I.plocha(M, [(x_fw, -yb(x_fw), zf), (x_fw, yb(x_fw), zf), (x_fw, yb(x_fw), zd - 0.26), (x_fw, -yb(x_fw), zd - 0.26)],
+             "tma", (-1, 0, 0))
+    z_zad = a.rameno(x_zad + 0.1) - 0.06
+    I.plocha(M, [(x_zad, -y_podb, zf), (x_zad, y_podb, zf), (x_zad, y_podb, z_zad), (x_zad, -y_podb, z_zad)],
+             "interier", (1, 0, 0))
+    # boky: výplně dveří a kryty zadních podběhů
+    z_podb = a.R + a.Ra + 0.03
+    xs = np.linspace(x_dv, x_fw, 9)
+    for side in (1, -1):
+        I.vypln_dveri(M, xs, [side * yb(x) for x in xs], zf, a.rameno, side)
+        y0, y1 = side * y_podb, side * yb(x_dv)
+        I.plocha(M, [(x_zad, y0, zf), (x_dv, y0, zf), (x_dv, y0, z_podb), (x_zad, y0, z_podb)], "interier", (0, -side, 0))
+        M.quad((x_zad, y0, z_podb), (x_dv, y0, z_podb), (x_dv, y1, z_podb), (x_zad, y1, z_podb), "interier", vz)
+        I.plocha(M, [(x_dv, y0, zf), (x_dv, y1, zf), (x_dv, y1, z_podb), (x_dv, y0, z_podb)], "interier", (1, 0, 0))
+        xz = np.linspace(x_zad, x_dv, 4)
+        for x0, x1 in zip(xz[:-1], xz[1:]):
+            n = (0, -side, 0)
+            I.plocha(M, [(x0, side * yb(x0), z_podb), (x1, side * yb(x1), z_podb), (x1, side * yb(x1), a.rameno(x1)),
+                         (x0, side * yb(x0), a.rameno(x0))], "interier", n)
+    zs = zf + (0.40 if van else 0.22 if suv else 0.17)            # výška sedáku
+    top = min(a.H - 0.33, zs + 0.64)
+    x = L - dB
+    for strana in (1, -1):
+        for x0, x1 in ((x, min(x + 0.95, x_fw - 0.12)), (max(x - 0.80, x_dv), x - 0.06)):
+            if x1 - x0 > 0.45:
+                xm = (x0 + x1) / 2
+                I.doplnky_dveri(M, x0, x1, strana * (yb(xm) - 0.002), a.rameno(xm), strana)
+    # palubní deska, přístroje, pedály
+    w = a.sirka(xc - 0.2) - 0.09
+    tach, lic = I.palubka(M, xc, zd, w, zf, obrazovka=p["id"] != "felicia")
+    # uzavření mezery mezi deskou a čelním sklem
+    horni = a.top(xc - 0.03)
+    ys = np.linspace(-w - 0.02, w + 0.02, 11)
+    hrana = [horni - (horni - a.rameno(xc - 0.03)) * (abs(y) / (w + 0.02)) ** 2 - 0.012 for y in ys]
+    for y0, y1, h0, h1 in zip(ys[:-1], ys[1:], hrana[:-1], hrana[1:]):
+        M.quad((xc - 0.20, y0, zd - 0.01), (xc - 0.015, y0, max(h0, zd - 0.04)), (xc - 0.015, y1, max(h1, zd - 0.04)),
+               (xc - 0.20, y1, zd - 0.01), "plast", vz)
+    I.pedaly(M, x_fw - 0.02, 0.37, zf, spojka=True)
     # sedadla
-    zs = podlaha + 0.16
-    top = min(a.H - 0.35, zs + 0.64)
     for y in (0.37, -0.37):
-        x = L - dB
-        M.box(x + 0.04, x + 0.54, y - 0.24, y + 0.24, podlaha, zs + 0.02, "sedadlo", 0.06)
-        M.slab(poly((x + 0.12, zs - 0.02), (x - 0.07, top), (x - 0.19, top), (x - 0.02, zs - 0.04), r=0.035),
-               y - 0.23, y + 0.23, "sedadlo")
-        M.slab(rect(x - 0.20, x - 0.09, top + 0.04, top + 0.21, 0.04), y - 0.13, y + 0.13, "sedadlo")
-        M.tube([(x - 0.14, y, top - 0.02), (x - 0.145, y, top + 0.06)], 0.012, "chrom", 5)
+        I.sedadlo(M, x, y, zf, zs, top)
+    I.konzola(M, x - 0.02, lic + 0.06, zf)
     if dCb - dB > 0.55:
-        x = L - dCb
-        yz = w - 0.38
-        M.box(x + 0.10, x + 0.58, -yz, yz, podlaha, zs + 0.03, "sedadlo", 0.06)
-        M.slab(poly((x + 0.18, zs), (x + 0.02, top - 0.06), (x - 0.10, top - 0.06), (x + 0.04, zs - 0.03), r=0.035),
-               -(w - 0.22), w - 0.22, "sedadlo")
+        x2 = L - dCb
+        yz = W - 0.38
+        M.box(x2 + 0.10, x2 + 0.58, -yz, yz, zf, zs + 0.03, "sedadlo", 0.06)
+        M.slab(poly((x2 + 0.18, zs), (x2 + 0.02, top - 0.06), (x2 - 0.10, top - 0.06), (x2 + 0.04, zs - 0.03), r=0.035),
+               -(W - 0.22), W - 0.22, "sedadlo")
         for y in (0.40, -0.40):
-            M.slab(rect(x - 0.09, x + 0.02, top - 0.04, top + 0.10, 0.035), y - 0.11, y + 0.11, "sedadlo")
+            M.slab(rect(x2 - 0.09, x2 + 0.02, top - 0.04, top + 0.10, 0.035), y - 0.11, y + 0.11, "sedadlo")
     # plato za zadními sedadly
-    if p["styl"] != "van":
+    if not van:
         x1 = L - dCb + 0.02
         x0 = max(L - p["rw"][0] - 0.02, 0.1)
         if x1 - x0 > 0.08:
             z = a.rameno(x0 + 0.1) - 0.06
-            M.quad((x0, -(w - 0.2), z), (x1, -(w - 0.2), z), (x1, w - 0.2, z), (x0, w - 0.2, z), "interier", vz)
-    return M
+            M.quad((x0, -(W - 0.2), z), (x1, -(W - 0.2), z), (x1, W - 0.2, z), (x0, W - 0.2, z), "interier", vz)
+    # zrcátko a stínítka pod čelním okrajem střechy
+    xr = L - rf[0]
+    I.zrcatko(M, xr + 0.015, rf[1] - 0.105)
+    for y in (0.36, -0.36):
+        M.box(xr - 0.13, xr - 0.01, y - 0.19, y + 0.19, rf[1] - 0.062, rf[1] - 0.045, "strop", 0.006)
+    # místo řidiče
+    oko = np.array((x + 0.09, 0.37, min(a.H - 0.23, zs + 0.74)))
+    # volant tak vysoko, aby bylo na přístroje vidět nad jeho středem
+    vx = oko[0] + 0.44
+    vz_v = oko[2] - (oko[2] - tach[2]) * (vx - oko[0]) / (tach[0] - oko[0]) - 0.095
+    volant = np.array((vx, 0.37, min(max(vz_v, oko[2] - 0.42), oko[2] - 0.27)))
+    I.ovladace_u_volantu(M, volant)
+    kabina = dict(oko=oko, volant=volant, rucicka=tach)
+    return M, kabina
 
 
 def doplnky(a: Auto, lod=0):
@@ -697,11 +733,14 @@ def kolo(R, sirka, paprsky, lod=0):
 
 
 def postav(p, lod=0):
-    """Vrátí (karoserie, kolo, umístění kol) – vše v metrech, počátek uprostřed délky na zemi."""
+    """Vrátí (karoserie, kolo, umístění kol, místo řidiče, kabina) – v metrech, počátek uprostřed délky na zemi.
+
+    Kabina (jen lod 0, jinak None) je zvlášť: dict(sit, oko, volant, rucicka)."""
     a = Auto(p)
     telo = karoserie(a, lod)
+    kabina = None
     if lod == 0:
-        telo.add(interier(a, telo))
+        vnitrek, kabina = interier(a, telo)
         telo.add(podbehy(a))
     if lod < 2:
         telo.add(doplnky(a, lod))
@@ -711,5 +750,9 @@ def postav(p, lod=0):
             for n, x, side in (("LP", a.xf, 1), ("PP", a.xf, -1), ("LZ", a.xr, 1), ("PZ", a.xr, -1))]
     posun = np.array((-a.L / 2, 0, 0))
     telo.v = [v + posun for v in telo.v]
+    if kabina:
+        vnitrek.v = [v + posun for v in vnitrek.v]
+        kabina = {n: v + posun for n, v in kabina.items()}
+        kabina["sit"] = vnitrek
     ridic = (a.L - p["okna"][0] + 0.16 - a.L / 2, 0.37, a.spodek(a.L / 2) + 0.30)
-    return telo, k, kola, ridic
+    return telo, k, kola, ridic, kabina

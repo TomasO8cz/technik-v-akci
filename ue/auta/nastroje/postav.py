@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 OUT = os.path.dirname(HERE)
 
+import interier                        # noqa: E402
 import karoserie                       # noqa: E402
 from modely import BARVY, VSECHNA      # noqa: E402
 from sit import Mesh                   # noqa: E402
@@ -51,12 +52,15 @@ def postav_jedno(args):
     t = time.time()
     i = p["id"]
     lody = [karoserie.postav(p, lod) for lod in ((0,) if jen_nahled else (0, 1, 2))]
-    telo, kolo, kola, ridic = lody[0]
+    telo, kolo, kola, ridic, kab = lody[0]
+    vsechno = Mesh()
+    vsechno.add(telo)
+    vsechno.add(kab["sit"])
     E.reset()
     info = None
     if not jen_nahled:
         kk = jmeno_kola(p)
-        o = E.objekt(telo, i, 100)
+        o = E.objekt(vsechno, i, 100)
         tri0 = len(o.data.polygons)
         E.fbx(o, os.path.join(OUT, i + ".fbx"))
         ok = E.objekt(kolo, kk, 100)
@@ -64,7 +68,7 @@ def postav_jedno(args):
         E.fbx(ok, os.path.join(OUT, kk + ".fbx"))
         tris = [tri0 + 4 * tri_kolo]
         for lod in (1, 2):
-            t2, k2, ko2, _ = lody[lod]
+            t2, k2, ko2 = lody[lod][:3]
             o = E.objekt(s_koly(t2, k2, ko2), f"{i}_lod{lod}", 100)
             tris.append(len(o.data.polygons))
             E.fbx(o, os.path.join(OUT, f"{i}_lod{lod}.fbx"))
@@ -73,6 +77,11 @@ def postav_jedno(args):
         koren = [E.prazdny(f"lod{n}") for n in range(3)]
         o = E.objekt(telo, "karoserie")
         o.parent = koren[0]
+        o = E.objekt(kab["sit"], "interier")
+        o.parent = koren[0]
+        for n, m in dily_rizeni(kab).items():
+            ob = E.objekt(m[0], n)
+            ob.location, ob.rotation_euler, ob.parent = tuple(m[1]), (0, math.radians(m[2]), 0), koren[0]
         kolo_ob = E.objekt(kolo, "kolo")
         for k in kola:
             n = bpy_kopie(kolo_ob, "kolo_" + k["nazev"])
@@ -82,7 +91,7 @@ def postav_jedno(args):
         import bpy
         bpy.data.objects.remove(kolo_ob)
         for lod in (1, 2):
-            t2, k2, ko2, _ = lody[lod]
+            t2, k2, ko2 = lody[lod][:3]
             o = E.objekt(s_koly(t2, k2, ko2), f"auto_lod{lod}")
             o.parent = koren[lod]
         os.makedirs(os.path.join(OUT, "glb"), exist_ok=True)
@@ -95,13 +104,21 @@ def postav_jedno(args):
             kola=[dict(nazev=k["nazev"], x=cm(k["x"]), y=cm(k["y"]), z=cm(k["z"]),
                        otoceni_z=180 if k["otoceno"] else 0, ridi=k["nazev"][1] == "P" and k["x"] > 0) for k in kola],
             ridic_cm=dict(x=cm(ridic[0]), y=cm(ridic[1]), z=cm(ridic[2])),
+            kabina=dict(
+                oko_cm=dict(zip("xyz", map(cm, kab["oko"]))),
+                volant=dict(zip("xyz", map(cm, kab["volant"])), sklon=interier.SKLON_VOLANTU),
+                rucicka=dict(zip("xyz", map(cm, kab["rucicka"])), sklon=interier.SKLON_PRISTROJU,
+                             uhel_0=interier.UHLY[0], uhel_max=interier.UHLY[1], max_kmh=interier.MAX_KMH)),
             lod1=f"{i}_lod1.fbx", lod2=f"{i}_lod2.fbx", glb=f"glb/{i}.glb", trojuhelniku=tris)
         print(f"{i:14} troj. {tris} {time.time() - t:.0f} s", flush=True)
     if nahled:
         E.reset()
         E.studio(int(os.environ.get("VZORKY", 12)))
         barva = barva_nahledu([q["id"] for q in VSECHNA].index(i))
-        E.objekt(telo, "t", barva_laku=barva)
+        E.objekt(vsechno, "t", barva_laku=barva)
+        for n, m in dily_rizeni(kab).items():
+            ob = E.objekt(m[0], n)
+            ob.location, ob.rotation_euler = tuple(m[1]), (0, math.radians(m[2]), 0)
         ok = E.objekt(kolo, "k")
         for k in kola:
             n = bpy_kopie(ok, k["nazev"])
@@ -120,6 +137,12 @@ def postav_jedno(args):
             elif z == "zadek":
                 E.zaber(path, (-L * 1.55, L * 1.25, 2.1), (-0.15, 0, 0.62), lens=70, res=(800, 500))
     return info
+
+
+def dily_rizeni(kab):
+    """Pohyblivé díly kabiny: název -> (síť s počátkem v ose otáčení, umístění, sklon)."""
+    return {"volant": (interier.volant(), kab["volant"], interier.SKLON_VOLANTU),
+            "rucicka": (interier.rucicka(), kab["rucicka"], interier.SKLON_PRISTROJU)}
 
 
 def bpy_kopie(ob, name):
@@ -151,6 +174,10 @@ def main():
         hotove = [r for r in ex.map(postav_jedno, prace) if r]
     if jen_nahled:
         return
+    import export as E
+    E.reset()
+    E.fbx(E.objekt(interier.volant(), "volant", 100), os.path.join(OUT, "volant.fbx"))
+    E.fbx(E.objekt(interier.rucicka(), "rucicka", 100), os.path.join(OUT, "rucicka.fbx"))
     katalog(hotove)
 
 
@@ -172,7 +199,8 @@ def katalog(hotove):
         auta.append(x)
     barvy = [dict(nazev=n, barva=c, vaha=v) for n, c, v in BARVY]
     with open(cesta, "w", encoding="utf-8") as f:
-        f.write('{\n"barvy": ' + json.dumps(barvy, ensure_ascii=False) + ',\n"auta": [\n'
+        f.write('{\n"volant": "volant.fbx",\n"rucicka": "rucicka.fbx",\n"barvy": '
+                + json.dumps(barvy, ensure_ascii=False) + ',\n"auta": [\n'
                 + ",\n".join(json.dumps(x, ensure_ascii=False) for x in auta) + "\n]\n}\n")
     mats = {n: dict(barva=c, drsnost=r, kov=k, svitivost=s, nepruhlednost=al) for n, (c, r, k, s, al) in E.MATERIALY.items()}
     with open(os.path.join(OUT, "materialy.json"), "w", encoding="utf-8") as f:

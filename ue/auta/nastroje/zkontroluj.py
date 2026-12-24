@@ -2,11 +2,14 @@
 import contextlib
 import io
 import json
+import math
 import os
 import sys
 
 import bpy
 import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -30,6 +33,32 @@ def nacti(p):
     if spatne > .002:
         e.append(f"obrácené normály {spatne:.2%}")
     return V.min(0), V.max(0), len(me.polygons), [m.name.split(".")[0] for m in me.materials], e
+
+
+def diry(a):
+    """Z místa řidiče nesmí být pod sebe vidět ven: paprsky šikmo dolů musí trefit lícovou stranu dílu."""
+    lo, hi, tri, mats, e = nacti(os.path.join(OUT, a["fbx"]))
+    me = next(x for x in bpy.data.objects if x.type == "MESH")
+    strom = BVHTree.FromObject(me, bpy.context.evaluated_depsgraph_get())
+    M = me.matrix_world.inverted()
+    o = a["kabina"]["oko_cm"]
+    oko = Vector((o["x"], o["y"], o["z"]))
+    ven = celkem = 0
+    for sklon in range(35, 86, 5):
+        for az in range(0, 360, 6):
+            t, k = math.radians(sklon), math.radians(az)
+            d = Vector((math.cos(t) * math.cos(k), math.cos(t) * math.sin(k), -math.sin(t)))
+            p, smer = M @ oko, (M.to_3x3() @ d).normalized()
+            for _ in range(40):
+                bod, normala, _i, _d = strom.ray_cast(p, smer)
+                if bod is None:
+                    ven += 1
+                    break
+                if normala.dot(smer) < 0:
+                    break
+                p = bod + smer * 1e-3
+            celkem += 1
+    return ven / celkem
 
 
 def main():
@@ -60,6 +89,16 @@ def main():
             chyb += bool(e)
             print(f"{a[klic]:26} {d:6.0f} × {s:4.0f} × {hi[2]:4.0f} cm  troj. {tri:6d}  {'CHYBA: ' + ', '.join(e) if e else 'v pořádku'}")
         kola[a["kolo"]] = a["polomer_kola_cm"]
+        podil = diry(a)
+        chyb += podil > 0.01
+        print(f"{a['id']:26} z místa řidiče je pod sebe vidět ven v {100 * podil:.1f} % směrů"
+              + ("  CHYBA" if podil > 0.01 else ""))
+    for k in ("volant", "rucicka"):
+        lo, hi, tri, mats, e = nacti(os.path.join(OUT, kat[k]))
+        if abs(lo[1] + hi[1]) > 1 or np.abs(np.r_[lo, hi]).max() > 25 or set(mats) - mat:
+            e.append(f"rozměr nebo počátek {lo} {hi}")
+        chyb += bool(e)
+        print(f"{kat[k]:26} troj. {tri:5d}  {'CHYBA: ' + ', '.join(e) if e else 'v pořádku'}")
     for k, r in sorted(kola.items()):
         lo, hi, tri, mats, e = nacti(os.path.join(OUT, k))
         if abs(hi[0] - r) > 0.5 or abs(lo[2] + r) > 0.5 or abs(lo[1] + hi[1]) > 3:
