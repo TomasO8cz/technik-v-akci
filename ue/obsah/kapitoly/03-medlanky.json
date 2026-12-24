@@ -86,12 +86,13 @@
     "popis": "kancelář v technologickém parku",
     "typ": "kancelářská budova",
     "ulice": "Purkyňova",
-    "lat": 49.23208,
-    "lon": 16.57635,
+    "lat": 49.231845,
+    "lon": 16.57585,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Medlánky",
     "zastavka": {
      "nazev": "Technologický park",
-     "metru": 50,
+     "metru": 100,
      "linky": [
       "12",
       "65",
@@ -190,12 +191,13 @@
     "popis": "laboratoř v technologickém parku",
     "typ": "laboratoř",
     "ulice": "Hudcova",
-    "lat": 49.23823,
-    "lon": 16.57836,
+    "lat": 49.238087,
+    "lon": 16.575852,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Medlánky",
     "zastavka": {
      "nazev": "Medlánky, škola",
-     "metru": 10,
+     "metru": 210,
      "linky": [
       "41",
       "65"
@@ -292,12 +294,13 @@
     "popis": "kavárna u náměstí",
     "typ": "kavárna",
     "ulice": "náměstí Odboje",
-    "lat": 49.24079,
-    "lon": 16.57054,
+    "lat": 49.241051,
+    "lon": 16.570598,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Medlánky",
     "zastavka": {
      "nazev": "V Újezdech",
-     "metru": 300,
+     "metru": 270,
      "linky": [
       "65"
      ]
@@ -398,12 +401,13 @@
     "popis": "pobočka datového centra",
     "typ": "kancelářská budova",
     "ulice": "Purkyňova",
-    "lat": 49.23208,
-    "lon": 16.57635,
+    "lat": 49.231368,
+    "lon": 16.576223,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Medlánky",
     "zastavka": {
      "nazev": "Technologický park",
-     "metru": 50,
+     "metru": 60,
      "linky": [
       "12",
       "65",
@@ -411,7 +415,7 @@
      ]
     },
     "cesta": {
-     "minut": 14,
+     "minut": 15,
      "useky": [
       {
        "linka": "65",

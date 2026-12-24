@@ -81,12 +81,13 @@
     "popis": "klubovna radioklubu",
     "typ": "klubovna",
     "ulice": "Obřanská",
-    "lat": 49.22748,
-    "lon": 16.64971,
+    "lat": 49.227343,
+    "lon": 16.649492,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Maloměřice a Obřany",
     "zastavka": {
      "nazev": "Obřanský most",
-     "metru": 10,
+     "metru": 20,
      "linky": [
       "4"
      ]
@@ -178,12 +179,13 @@
     "popis": "hudební klub",
     "typ": "klub",
     "ulice": "Štefánikova",
-    "lat": 49.20885,
-    "lon": 16.60366,
-    "mestska_cast": "Brno-střed",
+    "lat": 49.208844,
+    "lon": 16.603834,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Královo Pole",
     "zastavka": {
      "nazev": "Pionýrská",
-     "metru": 150,
+     "metru": 140,
      "linky": [
       "1",
       "6",
@@ -192,7 +194,7 @@
      ]
     },
     "cesta": {
-     "minut": 27,
+     "minut": 28,
      "useky": [
       {
        "linka": "4",
@@ -297,8 +299,9 @@
     "popis": "anténní stanoviště pod Hády",
     "typ": "louka",
     "ulice": "Hády",
-    "lat": 49.221,
-    "lon": 16.65518,
+    "lat": 49.221131,
+    "lon": 16.655241,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Maloměřice a Obřany",
     "zastavka": {
      "nazev": "Podzimní",
@@ -321,7 +324,7 @@
        "linka": "64",
        "typ": "autobus",
        "z": "Údolíček",
-       "do": "Jarní ČD",
+       "do": "Podzimní",
        "minut": 6
       }
      ]
@@ -418,12 +421,13 @@
     "popis": "klubovna radioklubu",
     "typ": "klubovna",
     "ulice": "Obřanská",
-    "lat": 49.22748,
-    "lon": 16.64971,
+    "lat": 49.227343,
+    "lon": 16.649492,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Maloměřice a Obřany",
     "zastavka": {
      "nazev": "Obřanský most",
-     "metru": 10,
+     "metru": 20,
      "linky": [
       "4"
      ]

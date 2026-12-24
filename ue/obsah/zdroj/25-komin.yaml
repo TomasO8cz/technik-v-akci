@@ -23,7 +23,7 @@ uvod:
 mise:
 - nazev: Lehký modul
   klient: Vozovna Komín
-  misto: ["dílna vozovny", "vozovna", "Vozovna Komín", 49.21322, 16.55953]
+  misto: ["dílna vozovny", "vozovna"]
   problem: "Trolejbus při zkoušce ztratil tah a v měniči je cítit spálenina."
   temata: ["Výkonová elektronika"]
   rozhovor:
@@ -54,7 +54,7 @@ mise:
   dokonceno: "Měnič má zase šest pravých modulů. Falešné leží v krabici, která váží sotva kilo."
 - nazev: Dědeček jiskří
   klient: Vozovna Komín
-  misto: ["hala historických vozidel", "vozovna", "Vozovna Komín", 49.21322, 16.55953]
+  misto: ["hala historických vozidel", "vozovna"]
   problem: "Historickému trolejbusu před slavnostní jízdou silně jiskří motor."
   temata: ["Stejnosměrný motor"]
   rozhovor:
@@ -85,7 +85,7 @@ mise:
   dokonceno: "Dědeček jede. Pan Beneš si otřel oči. Prý od uhlíkového prachu."
 - nazev: Brzda, která vyrábí
   klient: Vozovna Komín
-  misto: ["točna trolejbusů v Kohoutovicích", "ulice", "Jírovcova", 49.18831, 16.53411]
+  misto: ["točna trolejbusů v Kohoutovicích", "ulice"]
   problem: "Trolejbus při zkušební jízdě do kopce uvízl v Kohoutovicích. Hlídač izolace hlásí závadu a při brzdění se nevracela energie."
   temata: ["Trolej a rekuperace"]
   rozhovor:
@@ -116,7 +116,7 @@ mise:
   dokonceno: "Trolejbus brzdí, vyrábí a nikoho nekope. Míla podepsala protokol."
 - nazev: Ranní výjezd
   klient: Vozovna Komín
-  misto: ["vozovna Komín", "vozovna", "Vozovna Komín", 49.21322, 16.55953]
+  misto: ["vozovna Komín", "vozovna"]
   problem: "Do výjezdu zbývá hodina. Zbývá zkušební jízda, předání vozu a jedna otázka."
   temata: ["Stejnosměrný motor", "Výkonová elektronika", "Trolej a rekuperace"]
   rozhovor:

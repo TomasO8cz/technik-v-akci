@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Dva multimetry
   klient: Opravna Igor
-  misto: ["opravna spotřebičů", "dílna", "Minská", 49.21186, 16.581]
+  misto: ["opravna spotřebičů", "dílna"]
   problem: "Dva multimetry ukazují na stejném místě 228 V a 251 V."
   temata: ["Multimetr v praxi"]
   rozhovor:
@@ -53,8 +53,8 @@ mise:
   odmena: 3000
   dokonceno: "Igor vrátil do oběhu osm dobrých ledniček a jeden měřák je v důkazech."
 - nazev: Skrytý proud
-  klient: Tiskárna na Hradecké
-  misto: ["tiskárna", "provozovna", "Hradecká", 49.21476, 16.5874]
+  klient: Tiskárna na Voroněžské
+  misto: ["tiskárna", "provozovna"]
   problem: "Tiskárna má večer všechno vypnuté, a přesto elektroměr běží."
   temata: ["Přesnost a chyby"]
   rozhovor:
@@ -84,7 +84,7 @@ mise:
   dokonceno: "Zapomenutá lednice je vypnutá a tiskárna ušetří každou noc."
 - nazev: Co je vidět na obrazovce
   klient: Opravna Igor
-  misto: ["opravna spotřebičů", "dílna", "Minská", 49.21186, 16.581]
+  misto: ["opravna spotřebičů", "dílna"]
   problem: "Regulátor otáček vysavače ukazuje na multimetru správné napětí, ale motor škube."
   temata: ["Osciloskop a bezpečnost"]
   rozhovor:
@@ -114,7 +114,7 @@ mise:
   dokonceno: "Vysavač jede hladce a na sondě visí cedulka: POZOR, ZEM."
 - nazev: Protokol, který obstojí
   klient: Zkušebna spotřebičů
-  misto: ["metrologická zkušebna", "laboratoř", "Okružní", 49.22393, 16.62123]
+  misto: ["metrologická zkušebna", "laboratoř"]
   problem: "Zkušebna v Lesné má ověřit výrobky z tržnice a její výsledky musí obstát před úřady."
   temata: ["Multimetr v praxi", "Přesnost a chyby", "Osciloskop a bezpečnost"]
   rozhovor:

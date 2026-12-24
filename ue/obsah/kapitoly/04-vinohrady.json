@@ -83,14 +83,16 @@
     "popis": "panelový dům",
     "typ": "byt",
     "ulice": "Bzenecká",
-    "lat": 49.20698,
-    "lon": 16.66351,
+    "lat": 49.2068,
+    "lon": 16.661074,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Vinohrady",
     "zastavka": {
-     "nazev": "Mikulovská",
-     "metru": 160,
+     "nazev": "Bzenecká",
+     "metru": 110,
      "linky": [
-      "72",
+      "25",
+      "27",
       "78"
      ]
     }
@@ -187,12 +189,13 @@
     "popis": "rodinný byt",
     "typ": "byt",
     "ulice": "Velkopavlovická",
-    "lat": 49.20489,
-    "lon": 16.66157,
+    "lat": 49.205029,
+    "lon": 16.662013,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Vinohrady",
     "zastavka": {
      "nazev": "Bzenecká",
-     "metru": 130,
+     "metru": 120,
      "linky": [
       "25",
       "27",
@@ -287,12 +290,13 @@
     "popis": "kavárna na náměstí Svobody",
     "typ": "kavárna",
     "ulice": "náměstí Svobody",
-    "lat": 49.19481,
-    "lon": 16.60845,
+    "lat": 49.194458,
+    "lon": 16.6084,
+    "povrch": "dlazba",
     "mestska_cast": "Brno-střed",
     "zastavka": {
      "nazev": "Náměstí Svobody",
-     "metru": 130,
+     "metru": 180,
      "linky": [
       "4",
       "9"
@@ -409,12 +413,13 @@
     "popis": "knihovna",
     "typ": "knihovna",
     "ulice": "Velkopavlovická",
-    "lat": 49.20489,
-    "lon": 16.66157,
+    "lat": 49.20482,
+    "lon": 16.66094,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Vinohrady",
     "zastavka": {
      "nazev": "Bzenecká",
-     "metru": 130,
+     "metru": 160,
      "linky": [
       "25",
       "27",
@@ -427,9 +432,9 @@
       {
        "linka": "9",
        "typ": "tramvaj",
-       "z": "Náměstí Svobody",
+       "z": "Zelný trh",
        "do": "Dělnický dům",
-       "minut": 13
+       "minut": 11
       },
       {
        "linka": "78",

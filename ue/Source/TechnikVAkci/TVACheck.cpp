@@ -1,4 +1,4 @@
-﻿// Kontrolní režimy hry (parametr -TVACheck=vozy|fps|zvuk|most|ovladani|texty|nad|auto|jizda|ridic). Výstupy jdou do Saved/Kontrola.
+﻿// Kontrolní režimy hry (parametr -TVACheck=vozy|fps|zvuk|most|mise|ovladani|texty|nad|auto|jizda|ridic). Výstupy jdou do Saved/Kontrola.
 #include "ProceduralMeshComponent.h"
 #include "TVAGame.h"
 #include "TVACity.h"
@@ -825,6 +825,47 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
         }
         default: Quit(); Check.Step = 99; break;
         }
+        return;
+    }
+
+    // ------------------------------------------------------------ mise: stojí se na každém bodě volně a mimo vozovku?
+    if (CheckMode == TEXT("mise"))
+    {
+        TArray<TPair<int32, int32>> All;
+        for (int32 C = 0; C < GI->Chapters.Num(); ++C)
+        {
+            for (int32 M = 0; M < GI->Chapters[C].Missions.Num(); ++M)
+            {
+                All.Emplace(C, M);
+            }
+        }
+        if (Check.Index >= All.Num())
+        {
+            Check.Report += FString::Printf(TEXT("misi celkem %d, s problemem %d\r\n"), All.Num(), Check.Step);
+            Save(TEXT("mise.txt"));
+            Quit();
+            Check.Index = 0;
+            Check.Wait = 1e6f;
+            return;
+        }
+        const FTVAChapter& Ch = GI->Chapters[All[Check.Index].Key];
+        const FTVAMission& M = Ch.Missions[All[Check.Index].Value];
+        ++Check.Index;
+        const FVector2D At = TVAData::FromLatLon(M.Lat, M.Lon);
+        City->LoadImmediate(FVector(At.X, At.Y, 0), 8000.f);
+        const FVector G = StandAt(At);
+        FCollisionQueryParams Q(SCENE_QUERY_STAT(TVACheckSpot), true);
+        const bool bFree = !GetWorld()->OverlapBlockingTestByChannel(G + FVector(0, 0, 130), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeSphere(70.f), Q);
+        const double Off = Roads.Loaded() ? Roads.Clearance(At) : 999.0;
+        float Ground = 0.f;
+        City->HeightAt(At, Ground);
+        if (!M.bExact || !bFree || Off < 50.0 || G.Z - Ground > 100.f)
+        {
+            ++Check.Step;
+            Check.Report += FString::Printf(TEXT("%s / %s (%s): presny=%d volno=%d od_vozovky=%.1f m nad_terenem=%.1f m\r\n"), *Ch.Id, *M.Id, *M.Street, M.bExact ? 1 : 0,
+                                            bFree ? 1 : 0, Off / 100.0, (G.Z - Ground) / 100.f);
+        }
+        Check.Wait = 0.f;
         return;
     }
 

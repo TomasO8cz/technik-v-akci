@@ -85,12 +85,13 @@
     "popis": "studentská dílna",
     "typ": "dílna",
     "ulice": "Kolejní",
-    "lat": 49.23126,
-    "lon": 16.56971,
+    "lat": 49.231364,
+    "lon": 16.570637,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Královo Pole",
     "zastavka": {
      "nazev": "Kolejní",
-     "metru": 230,
+     "metru": 160,
      "linky": [
       "65",
       "72"
@@ -185,26 +186,21 @@
     "popis": "studio studentského rádia",
     "typ": "studio",
     "ulice": "Božetěchova",
-    "lat": 49.22929,
-    "lon": 16.5941,
+    "lat": 49.226815,
+    "lon": 16.59711,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Královo Pole",
     "zastavka": {
-     "nazev": "Semilasso",
-     "metru": 120,
+     "nazev": "Mojmírovo náměstí",
+     "metru": 100,
      "linky": [
-      "1",
-      "6",
       "30",
-      "41",
-      "42",
-      "44",
-      "70",
       "72",
       "84"
      ]
     },
     "cesta": {
-     "minut": 22,
+     "minut": 24,
      "useky": [
       {
        "linka": "65",
@@ -314,26 +310,27 @@
     "popis": "laboratoř elektroniky",
     "typ": "laboratoř",
     "ulice": "Technická",
-    "lat": 49.22573,
-    "lon": 16.57497,
+    "lat": 49.226139,
+    "lon": 16.575481,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Královo Pole",
     "zastavka": {
      "nazev": "Podnikatelská",
-     "metru": 220,
+     "metru": 150,
      "linky": [
       "65",
       "72"
      ]
     },
     "cesta": {
-     "minut": 19,
+     "minut": 21,
      "useky": [
       {
        "linka": "72",
        "typ": "autobus",
-       "z": "Semilasso",
+       "z": "Husitská",
        "do": "Podnikatelská",
-       "minut": 9
+       "minut": 7
       }
      ]
     }
@@ -437,12 +434,13 @@
     "popis": "laboratoř elektroniky",
     "typ": "laboratoř",
     "ulice": "Technická",
-    "lat": 49.22573,
-    "lon": 16.57497,
+    "lat": 49.226139,
+    "lon": 16.575481,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Královo Pole",
     "zastavka": {
      "nazev": "Podnikatelská",
-     "metru": 220,
+     "metru": 150,
      "linky": [
       "65",
       "72"

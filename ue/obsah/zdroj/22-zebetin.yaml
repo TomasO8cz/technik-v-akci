@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Dveře tvrdí, že jsou otevřené
   klient: Rodina Ivety
-  misto: ["rodinný dům", "dům", "Bartolomějská", 49.2036, 16.48943]
+  misto: ["rodinný dům", "dům"]
   problem: "Elektronický zámek odmítá odemknout, i když kód je správný."
   temata: ["Snímače a akční členy"]
   rozhovor:
@@ -54,7 +54,7 @@ mise:
   dokonceno: "Zámek zase ví, co jsou dveře. Pan Vrba dostal koláč a klíč mu zůstal."
 - nazev: Sběrnice v kruhu
   klient: Rodina Ivety
-  misto: ["rozvaděč rodinného domu", "dům", "Bartolomějská", 49.2036, 16.48943]
+  misto: ["rozvaděč rodinného domu", "dům"]
   problem: "Povely se opakují, tlačítka ovládají cizí světla a některá nic."
   temata: ["Sběrnice a komunikace"]
   rozhovor:
@@ -84,7 +84,7 @@ mise:
   dokonceno: "Sběrnice má začátek i konec a Tonda umí vysvětlit, co je skupinová adresa."
 - nazev: Kdo se to dívá
   klient: Rodina Ivety
-  misto: ["obývací pokoj", "dům", "Bartolomějská", 49.2036, 16.48943]
+  misto: ["obývací pokoj", "dům"]
   problem: "Kamera v obýváku svítí, i když ji nikdo nezapnul, a řada funkcí nejde bez internetu."
   temata: ["Automatizace a bezpečí"]
   rozhovor:
@@ -114,7 +114,7 @@ mise:
   dokonceno: "Kamera hlídá psa a nikoho jiného. Dům poslouchá i s vypnutým internetem."
 - nazev: Zkouška tmou
   klient: Rodina Ivety
-  misto: ["rodinný dům", "dům", "Bartolomějská", 49.2036, 16.48943]
+  misto: ["rodinný dům", "dům"]
   problem: "Všechno běží. Zbývá ověřit, co dům udělá, když se něco pokazí."
   temata: ["Snímače a akční členy", "Sběrnice a komunikace", "Automatizace a bezpečí"]
   rozhovor:

@@ -27,7 +27,7 @@ uvod:
 mise:
 - nazev: Klubovna v zimě
   klient: Turistický oddíl Rysi
-  misto: ["klubovna v přízemí", "klubovna", "Táborská", 49.19375, 16.63982]
+  misto: ["klubovna v přízemí", "klubovna"]
   problem: "Když se k topidlu a vařiči zapne i varná konvice, vypadne jistič 16 A."
   temata: ["Ohmův zákon"]
   rozhovor:
@@ -57,7 +57,7 @@ mise:
   dokonceno: "Čaj i teplo, zatím hezky po sobě. Rysi nám za to zazpívali."
 - nazev: Horká prodlužka
   klient: Truhlářství Benda
-  misto: ["truhlářská dílna", "dílna", "Zábrdovická", 49.20246, 16.62934]
+  misto: ["truhlářská dílna", "dílna"]
   problem: "Prodlužovací kabel k pile pálí do ruky a pila nemá sílu."
   temata: ["Odpor vodičů"]
   rozhovor:
@@ -89,7 +89,7 @@ mise:
   dokonceno: "Pila řeže jako nová. Kabel SidiVolt si bereme s sebou, je to první kousek do krabice s důkazy."
 - nazev: Účet za elektřinu
   klient: Paní Rozálie
-  misto: ["byt v činžovním domě", "byt", "Viniční", 49.19901, 16.64942]
+  misto: ["byt v činžovním domě", "byt"]
   problem: "Paní Rozálie dostala vyúčtování a neví, co v bytě tolik žere."
   temata: ["Výkon a práce"]
   rozhovor:
@@ -119,7 +119,7 @@ mise:
   dokonceno: "Paní Rozálie nám napekla štrúdl. Trouba: 2 kW, ale stálo to za to."
 - nazev: Klubovna podruhé
   klient: Turistický oddíl Rysi
-  misto: ["klubovna v přízemí", "klubovna", "Táborská", 49.19375, 16.63982]
+  misto: ["klubovna v přízemí", "klubovna"]
   problem: "Oddíl dostal grant a chce klubovnu s topením, kuchyňkou a dílnou."
   temata: ["Ohmův zákon", "Odpor vodičů", "Výkon a práce"]
   rozhovor:

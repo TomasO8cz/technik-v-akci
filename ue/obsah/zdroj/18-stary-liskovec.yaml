@@ -25,7 +25,7 @@ uvod:
 mise:
 - nazev: Šedesát prázdných krabiček
   klient: Panelový dům na Osové
-  misto: ["chodba s rozvaděči", "panelový dům", "Osová", 49.16923, 16.56706]
+  misto: ["chodba s rozvaděči", "panelový dům"]
   problem: "Chrániče v bytech nereagují na tlačítko TEST."
   temata: ["Odpojení a chránič"]
   rozhovor:
@@ -54,7 +54,7 @@ mise:
   dokonceno: "Šedesát falešných chráničů je v krabici s důkazy a Dana sepsala oznámení."
 - nazev: Dva dráty ve zdi
   klient: Paní Olga
-  misto: ["byt s původní instalací", "byt", "Nováčkova", 49.20971, 16.63053]
+  misto: ["byt s původní instalací", "byt"]
   problem: "Domovníkova sestra Olga bydlí v Husovicích. V bytě s původními hliníkovými rozvody chce technik přidat chránič, ale nejde to zapojit."
   temata: ["Sítě TN, TT a IT"]
   rozhovor:
@@ -85,7 +85,7 @@ mise:
   dokonceno: "Paní Olga má návrh rekonstrukce a zatím bezpečně utažené spoje."
 - nazev: Vrtačka bez kolíku
   klient: Kutilská dílna
-  misto: ["kutilská dílna v suterénu", "dílna", "U hřiště", 49.16816, 16.5587]
+  misto: ["kutilská dílna v suterénu", "dílna"]
   problem: "Matěj upravil vidlici stojanové vrtačky a od té doby ho kovový kryt kope."
   temata: ["Třídy ochrany a krytí"]
   rozhovor:
@@ -115,7 +115,7 @@ mise:
   dokonceno: "Matěj má vrtačku s ochranným vodičem a na zdi nápis: KOLÍK JE KAMARÁD."
 - nazev: Dana měří
   klient: Panelový dům na Osové
-  misto: ["chodba s rozvaděči", "panelový dům", "Osová", 49.16923, 16.56706]
+  misto: ["chodba s rozvaděči", "panelový dům"]
   problem: "Nové chrániče jsou na místě. Každý byt musí projít měřením, než dostane proud."
   temata: ["Odpojení a chránič", "Sítě TN, TT a IT", "Třídy ochrany a krytí"]
   rozhovor:

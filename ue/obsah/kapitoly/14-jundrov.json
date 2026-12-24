@@ -85,12 +85,13 @@
     "popis": "modelářská klubovna",
     "typ": "klubovna",
     "ulice": "Veslařská",
-    "lat": 49.20349,
-    "lon": 16.56304,
+    "lat": 49.20347,
+    "lon": 16.562015,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Jundrov",
     "zastavka": {
-     "nazev": "Veslařská",
-     "metru": 190,
+     "nazev": "Jundrov, hřiště",
+     "metru": 240,
      "linky": [
       "44",
       "84"
@@ -184,12 +185,13 @@
     "popis": "zkušebna kapely",
     "typ": "zkušebna",
     "ulice": "Cejl",
-    "lat": 49.19626,
-    "lon": 16.61605,
+    "lat": 49.196705,
+    "lon": 16.616545,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-střed",
     "zastavka": {
      "nazev": "Malinovského náměstí",
-     "metru": 210,
+     "metru": 290,
      "linky": [
       "1",
       "2",
@@ -200,7 +202,7 @@
      ]
     },
     "cesta": {
-     "minut": 34,
+     "minut": 36,
      "useky": [
       {
        "linka": "44",
@@ -305,12 +307,13 @@
     "popis": "byt v rodinném domě",
     "typ": "byt",
     "ulice": "Nálepkova",
-    "lat": 49.2094,
-    "lon": 16.556,
+    "lat": 49.209607,
+    "lon": 16.556448,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Jundrov",
     "zastavka": {
      "nazev": "Jundrovský most",
-     "metru": 70,
+     "metru": 40,
      "linky": [
       "44",
       "67",
@@ -324,15 +327,8 @@
        "linka": "10",
        "typ": "tramvaj",
        "z": "Malinovského náměstí",
-       "do": "Rosického náměstí",
-       "minut": 14
-      },
-      {
-       "linka": "67",
-       "typ": "autobus",
-       "z": "Rosického náměstí",
-       "do": "Optátova",
-       "minut": 5
+       "do": "Vozovna Komín",
+       "minut": 17
       }
      ]
     }
@@ -424,12 +420,13 @@
     "popis": "modelářská klubovna",
     "typ": "klubovna",
     "ulice": "Veslařská",
-    "lat": 49.20349,
-    "lon": 16.56304,
+    "lat": 49.20347,
+    "lon": 16.562015,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Jundrov",
     "zastavka": {
-     "nazev": "Veslařská",
-     "metru": 190,
+     "nazev": "Jundrov, hřiště",
+     "metru": 240,
      "linky": [
       "44",
       "84"

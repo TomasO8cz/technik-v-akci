@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Konektor, kterému se nevěří
   klient: Solární park v Tuřanech
-  misto: ["solární park u letiště", "průmysl", "Tuřanka", 49.16691, 16.67662]
+  misto: ["solární park u letiště", "průmysl"]
   problem: "Spoj mezi kabely pod panely se taví a termokamera na něm ukazuje 140 °C."
   temata: ["Bezpečnost fotovoltaiky"]
   rozhovor:
@@ -54,7 +54,7 @@ mise:
   dokonceno: "Spoj má 18 stupňů a ovce se vrátily. Lojza to považuje za úřední zkoušku."
 - nazev: Ráno, kdy střídač umrzl
   klient: Solární park v Tuřanech
-  misto: ["technický domek solárního parku", "průmysl", "Tuřanka", 49.16691, 16.67662]
+  misto: ["technický domek solárního parku", "průmysl"]
   problem: "Střídač za jasného mrazivého rána vypověděl službu. V létě přitom fungoval."
   temata: ["Panely a řetězce"]
   rozhovor:
@@ -85,7 +85,7 @@ mise:
   dokonceno: "Střídač přežije i nejstudenější ráno. Dva panely navíc leží ve skladu jako náhradní."
 - nazev: Kde se ztrácí slunce
   klient: Solární park v Tuřanech
-  misto: ["velín solárního parku", "kancelář", "Tuřanka", 49.16691, 16.67662]
+  misto: ["velín solárního parku", "kancelář"]
   problem: "Park vyrábí o pětinu méně, než by měl, a slib od SidiVoltu byl ještě mnohem vyšší."
   temata: ["Střídač a výroba"]
   rozhovor:
@@ -116,7 +116,7 @@ mise:
   dokonceno: "Výroba se vrací k výpočtu, který dává smysl. Ovce dostaly přidáno."
 - nazev: Slunce pod kontrolou
   klient: Solární park v Tuřanech
-  misto: ["solární park u letiště", "průmysl", "Tuřanka", 49.16691, 16.67662]
+  misto: ["solární park u letiště", "průmysl"]
   problem: "Park čeká revize a cvičení s hasiči. A Tereze při nabíjení auta pálí zástrčka."
   temata: ["Panely a řetězce", "Střídač a výroba", "Bezpečnost fotovoltaiky"]
   rozhovor:

@@ -96,19 +96,15 @@
    "misto": {
     "popis": "jeviště",
     "typ": "divadlo",
-    "ulice": "Dvořákova",
-    "lat": 49.19631,
-    "lon": 16.61254,
+    "ulice": "Rooseveltova",
+    "lat": 49.198027,
+    "lon": 16.611978,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-střed",
     "zastavka": {
-     "nazev": "Malinovského náměstí",
-     "metru": 50,
+     "nazev": "Janáčkovo divadlo",
+     "metru": 160,
      "linky": [
-      "1",
-      "2",
-      "4",
-      "7",
-      "10",
       "67"
      ]
     }
@@ -200,12 +196,13 @@
     "popis": "světelná kabina",
     "typ": "divadlo",
     "ulice": "Rooseveltova",
-    "lat": 49.19787,
-    "lon": 16.61062,
+    "lat": 49.198,
+    "lon": 16.6107,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-střed",
     "zastavka": {
      "nazev": "Janáčkovo divadlo",
-     "metru": 30,
+     "metru": 40,
      "linky": [
       "67"
      ]
@@ -297,19 +294,15 @@
    "misto": {
     "popis": "zkušebna",
     "typ": "divadlo",
-    "ulice": "Za Divadlem",
-    "lat": 49.1968,
-    "lon": 16.61358,
+    "ulice": "Rooseveltova",
+    "lat": 49.198027,
+    "lon": 16.611978,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-střed",
     "zastavka": {
-     "nazev": "Malinovského náměstí",
-     "metru": 110,
+     "nazev": "Janáčkovo divadlo",
+     "metru": 160,
      "linky": [
-      "1",
-      "2",
-      "4",
-      "7",
-      "10",
       "67"
      ]
     }
@@ -404,19 +397,15 @@
    "misto": {
     "popis": "hlediště",
     "typ": "divadlo",
-    "ulice": "Divadelní",
-    "lat": 49.19466,
-    "lon": 16.61419,
+    "ulice": "Rooseveltova",
+    "lat": 49.198,
+    "lon": 16.6107,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-střed",
     "zastavka": {
-     "nazev": "Malinovského náměstí",
-     "metru": 80,
+     "nazev": "Janáčkovo divadlo",
+     "metru": 40,
      "linky": [
-      "1",
-      "2",
-      "4",
-      "7",
-      "10",
       "67"
      ]
     }

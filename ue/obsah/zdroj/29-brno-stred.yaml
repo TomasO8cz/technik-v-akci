@@ -26,7 +26,7 @@ uvod:
 mise:
 - nazev: Dvacet pět tisíc lumenů
   klient: Divadlo v centru
-  misto: ["jeviště", "divadlo", "Dvořákova", 49.19631, 16.61254]
+  misto: ["jeviště", "divadlo"]
   problem: "Nové reflektory svítí slabě a červený kostým v nich vypadá hnědě."
   temata: ["Světlo a osvětlení"]
   rozhovor:
@@ -56,7 +56,7 @@ mise:
   dokonceno: "Jeviště svítí. Zuzana si na zeď připsala dnešní datum hned pod rok 1882."
 - nazev: Krabice, která řídí všechno
   klient: Divadlo v centru
-  misto: ["světelná kabina", "divadlo", "Rooseveltova", 49.19787, 16.61062]
+  misto: ["světelná kabina", "divadlo"]
   problem: "Řídicí skříň SidiVolt stmívá sál. A s ním i to, co se stmívat nikdy nesmí."
   temata: ["Stmívání a nouzové osvětlení"]
   rozhovor:
@@ -86,7 +86,7 @@ mise:
   dokonceno: "Značky východů svítí i ve tmě. Panu Šidlovi se poprvé nesvítí oči."
 - nazev: Zkouška před zkouškou
   klient: Divadlo v centru
-  misto: ["zkušebna", "divadlo", "Za Divadlem", 49.1968, 16.61358]
+  misto: ["zkušebna", "divadlo"]
   problem: "Dana s profesorem nepustí k večernímu provozu nikoho, kdo neprokáže, že ví, co dělá."
   temata: ["Velká závěrečná zkouška"]
   rozhovor:
@@ -117,7 +117,7 @@ mise:
   dokonceno: "Zkouška složená. K večernímu provozu smíte všichni. I Viktor."
 - nazev: Galavečer
   klient: Divadlo v centru
-  misto: ["hlediště", "divadlo", "Divadelní", 49.19466, 16.61419]
+  misto: ["hlediště", "divadlo"]
   problem: "Opona jde nahoru. A někdo v zákulisí zapojuje žlutou krabici zpátky."
   temata: ["Světlo a osvětlení", "Stmívání a nouzové osvětlení", "Velká závěrečná zkouška"]
   rozhovor:

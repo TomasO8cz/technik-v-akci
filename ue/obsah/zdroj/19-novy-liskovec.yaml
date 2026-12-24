@@ -26,7 +26,7 @@ uvod:
 mise:
 - nazev: Štítek pod štítkem
   klient: Panelový dům na Oblé
-  misto: ["technická místnost v přízemí", "panelový dům", "Oblá", 49.17631, 16.55513]
+  misto: ["technická místnost v přízemí", "panelový dům"]
   problem: "Jističe v nové dodávce mají podezřele nalepené štítky."
   temata: ["Jističe a rozvaděč"]
   rozhovor:
@@ -57,7 +57,7 @@ mise:
   dokonceno: "Sto dvacet přelepených jističů nikdo nenamontuje. Luboš dává policii adresu skladu i rozpis jízd."
 - nazev: Modrá není vždycky nula
   klient: Pan Horák
-  misto: ["kuchyň v rekonstrukci", "byt", "Kamínky", 49.17795, 16.55977]
+  misto: ["kuchyň v rekonstrukci", "byt"]
   problem: "Po výměně vypínače kope objímka lampy, i když je zhasnuto."
   temata: ["Vodiče a zapojení"]
   rozhovor:
@@ -89,7 +89,7 @@ mise:
   dokonceno: "Lustr je po zhasnutí opravdu bez napětí. Pan Horák už ví, proč na instalaci patří elektrotechnik, a ne soused."
 - nazev: Fén nad vanou
   klient: Klára a spolubydlící
-  misto: ["koupelna studentského bytu", "byt", "Veveří", 49.20559, 16.59397]
+  misto: ["koupelna studentského bytu", "byt"]
   problem: "Klára studuje a bydlí s kamarádkami v podnájmu na Veveří. V koupelně mají zásuvku třicet centimetrů od vany."
   temata: ["Koupelna a revize"]
   rozhovor:
@@ -120,7 +120,7 @@ mise:
   dokonceno: "Zásuvka je na opačné stěně za chráničem 30 mA. Klára se poprvé za měsíc vykoupala v klidu."
 - nazev: Zpráva o revizi
   klient: Panelový dům na Oblé
-  misto: ["technická místnost v přízemí", "panelový dům", "Oblá", 49.17631, 16.55513]
+  misto: ["technická místnost v přízemí", "panelový dům"]
   problem: "Nový rozvaděč s pravými jističi čeká na výchozí revizi."
   temata: ["Jističe a rozvaděč", "Vodiče a zapojení", "Koupelna a revize"]
   rozhovor:

@@ -234,6 +234,7 @@ private:
     void MenuCamera(float DeltaSeconds);
     void SpawnPlayer(const FVector2D& At, const FVector2D& Dir);
     void BuildSpots();
+    FVector StandAt(const FVector2D& At) const; // povrch přesně v daném bodě
     void SpawnClient();
     void RunMission(int32 M);
     void RunStep(int32 M, int32 S);

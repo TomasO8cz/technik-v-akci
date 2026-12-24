@@ -209,6 +209,7 @@ namespace
             Mi.Street = Str(Place, TEXT("ulice"));
             Mi.Lat = Num(Place, TEXT("lat"));
             Mi.Lon = Num(Place, TEXT("lon"));
+            Mi.bExact = Place.IsValid() && Place->HasField(TEXT("povrch"));
             {
                 TArray<FString> Legs;
                 for (const auto& U : Arr(Child(Place, TEXT("cesta")), TEXT("useky")))

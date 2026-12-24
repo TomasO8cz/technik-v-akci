@@ -472,6 +472,23 @@ void ATVAPlayerController::BuildSpots()
     }
 }
 
+/** Výška povrchu přesně v bodě (bod se nikam neposouvá). */
+FVector ATVAPlayerController::StandAt(const FVector2D& At) const
+{
+    FCollisionQueryParams Q(SCENE_QUERY_STAT(TVAStand), true);
+    if (Hero) { Q.AddIgnoredActor(Hero); }
+    if (Car) { Q.AddIgnoredActor(Car); }
+    if (Client) { Q.AddIgnoredActor(Client); }
+    FVector G;
+    GroundAt(At, G);
+    FHitResult Hit;
+    if (GetWorld()->LineTraceSingleByChannel(Hit, G + FVector(0, 0, 130), G - FVector(0, 0, 500), ECC_WorldStatic, Q))
+    {
+        G.Z = FMath::Max(G.Z, (double)Hit.Location.Z);
+    }
+    return G;
+}
+
 /** Nejbližší volné místo na zemi: ne v budově, ne pod střechou a ne nalepené na zdi. */
 FVector ATVAPlayerController::FreeSpot(const FVector2D& At, float Clearance) const
 {
@@ -562,9 +579,11 @@ void ATVAPlayerController::SpawnClient()
     }
     // souřadnice zakázky bývá uvnitř domu: zákazník vyjde před něj
     City->LoadImmediate(Spots[M], 25000.f);
-    // a nikdy nestojí ve vozovce ani v kolejích: hledá se nejbližší místo na chodníku
-    FVector G = FreeSpot(FVector2D(Spots[M]), 90.f);
-    if (Roads.Loaded() && Roads.Clearance(FVector2D(G)) < 120.0)
+    // a nikdy nestojí ve vozovce ani v kolejích: hledá se nejbližší místo na chodníku.
+    // Body ověřené při sestavení učiva už na chodníku jsou a neposouvají se.
+    const bool bExact = Chapter() && Chapter()->Missions.IsValidIndex(M) && Chapter()->Missions[M].bExact;
+    FVector G = bExact ? StandAt(FVector2D(Spots[M])) : FreeSpot(FVector2D(Spots[M]), 90.f);
+    if (!bExact && Roads.Loaded() && Roads.Clearance(FVector2D(G)) < 120.0)
     {
         const FVector2D Wanted(Spots[M]);
         int32 Tries = 0;
@@ -877,7 +896,7 @@ void ATVAPlayerController::RunMission(int32 M)
     TArray<FTVALine> Lines;
     if (!Mi.Problem.IsEmpty())
     {
-        Lines.Add({TEXT("#") + Mi.Client, Mi.Problem, TEXT("")});
+        Lines.Add({TEXT("#") + Mi.Client, Mi.Problem, Mi.Id + TEXT("-problem")});
     }
     Lines.Append(Mi.Talk);
     auto Talk = [this, M, Lines]()
@@ -914,7 +933,7 @@ void ATVAPlayerController::RunStep(int32 M, int32 S)
     }
     const FTVAStep& Step = Mi.Steps[S];
     TArray<FTVALine> Lines;
-    Lines.Add({TEXT("ty"), FString::Printf(TEXT("<b>%s.</b> %s"), *Step.Name, *Step.Message), TEXT("")});
+    Lines.Add({TEXT("ty"), FString::Printf(TEXT("<b>%s.</b> %s"), *Step.Name, *Step.Message), FString::Printf(TEXT("%s-krok-%d"), *Mi.Id, S)});
     Say(Lines, [this, M, S]() { AskStep(M, S); });
 }
 

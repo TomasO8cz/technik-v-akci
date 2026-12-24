@@ -72,6 +72,7 @@ struct FTVAMission
     FString Problem;
     double Lat = 0.0;
     double Lon = 0.0;
+    bool bExact = false; // bod je ověřený na chodníku, neposouvá se
     TArray<FTVALine> Talk;
     TArray<FString> Notes;
     TArray<FTVAStep> Steps;

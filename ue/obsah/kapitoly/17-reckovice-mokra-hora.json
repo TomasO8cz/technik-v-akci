@@ -85,12 +85,13 @@
     "popis": "skleník s orchidejemi",
     "typ": "skleník",
     "ulice": "Pod zahradami",
-    "lat": 49.25727,
-    "lon": 16.59239,
+    "lat": 49.258678,
+    "lon": 16.592531,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
     "zastavka": {
      "nazev": "Mokrá Hora",
-     "metru": 160,
+     "metru": 120,
      "linky": [
       "70"
      ]
@@ -183,19 +184,20 @@
     "popis": "komunitní zahrada u arboreta",
     "typ": "zahrada",
     "ulice": "třída Generála Píky",
-    "lat": 49.22027,
-    "lon": 16.61951,
-    "mestska_cast": "Brno-sever",
+    "lat": 49.21591,
+    "lon": 16.615161,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Královo Pole",
     "zastavka": {
-     "nazev": "Fügnerova",
-     "metru": 60,
+     "nazev": "Bieblova",
+     "metru": 40,
      "linky": [
       "7",
       "9"
      ]
     },
     "cesta": {
-     "minut": 33,
+     "minut": 36,
      "useky": [
       {
        "linka": "70",
@@ -208,8 +210,15 @@
        "linka": "72",
        "typ": "autobus",
        "z": "Královo Pole, nádraží",
-       "do": "U tunýlku",
-       "minut": 5
+       "do": "Halasovo náměstí",
+       "minut": 7
+      },
+      {
+       "linka": "7",
+       "typ": "tramvaj",
+       "z": "Halasovo náměstí",
+       "do": "Bieblova",
+       "minut": 2
       }
      ]
     }
@@ -305,25 +314,33 @@
     "popis": "skleník s orchidejemi",
     "typ": "skleník",
     "ulice": "Pod zahradami",
-    "lat": 49.25727,
-    "lon": 16.59239,
+    "lat": 49.258678,
+    "lon": 16.592531,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
     "zastavka": {
      "nazev": "Mokrá Hora",
-     "metru": 160,
+     "metru": 120,
      "linky": [
       "70"
      ]
     },
     "cesta": {
-     "minut": 35,
+     "minut": 36,
      "useky": [
+      {
+       "linka": "7",
+       "typ": "tramvaj",
+       "z": "Bieblova",
+       "do": "Halasovo náměstí",
+       "minut": 2
+      },
       {
        "linka": "44",
        "typ": "autobus",
-       "z": "U tunýlku",
+       "z": "Halasovo náměstí",
        "do": "Semilasso",
-       "minut": 7
+       "minut": 8
       },
       {
        "linka": "70",
@@ -426,12 +443,13 @@
     "popis": "skleník s orchidejemi",
     "typ": "skleník",
     "ulice": "Pod zahradami",
-    "lat": 49.25727,
-    "lon": 16.59239,
+    "lat": 49.258678,
+    "lon": 16.592531,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
     "zastavka": {
      "nazev": "Mokrá Hora",
-     "metru": 160,
+     "metru": 120,
      "linky": [
       "70"
      ]

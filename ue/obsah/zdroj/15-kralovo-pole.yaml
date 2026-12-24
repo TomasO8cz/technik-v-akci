@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Zámek, který pálí čipy
   klient: Studentská dílna
-  misto: ["studentská dílna", "dílna", "Kolejní", 49.23126, 16.56971]
+  misto: ["studentská dílna", "dílna"]
   problem: "Relé zámku dveří řídí mikrokontrolér. Už třetímu shořel výstup."
   temata: ["Tranzistor jako spínač"]
   rozhovor:
@@ -55,7 +55,7 @@ mise:
   dokonceno: "Zámek cvaká a čtvrtý čip žije. Ondra mu dal jméno."
 - nazev: Rádio, které chrčí
   klient: Studentské rádio
-  misto: ["studio studentského rádia", "studio", "Božetěchova", 49.22929, 16.5941]
+  misto: ["studio studentského rádia", "studio"]
   problem: "Po výměně koncových tranzistorů zesilovač potichu chrčí a nahlas se přehřívá."
   temata: ["Tranzistor jako zesilovač"]
   rozhovor:
@@ -86,7 +86,7 @@ mise:
   dokonceno: "Rádio vysílá čistě. První písnička byla věnovaná Viktorovi, prý omylem."
 - nazev: Pět voltů z pěti voltů
   klient: Laboratoř profesora Brázdy
-  misto: ["laboratoř elektroniky", "laboratoř", "Technická", 49.22573, 16.57497]
+  misto: ["laboratoř elektroniky", "laboratoř"]
   problem: "Teploměr ukazuje správně jen do 35 stupňů, potom se číslo zastaví."
   temata: ["Operační zesilovače"]
   rozhovor:
@@ -119,7 +119,7 @@ mise:
   dokonceno: "Teploměr měří do padesáti stupňů a profesor si poznamenal vaše jména."
 - nazev: Zkouška
   klient: Laboratoř profesora Brázdy
-  misto: ["laboratoř elektroniky", "laboratoř", "Technická", 49.22573, 16.57497]
+  misto: ["laboratoř elektroniky", "laboratoř"]
   problem: "Úkol: hlídač teploty, který sám spustí větrák. Od snímače až po motor."
   temata: ["Tranzistor jako spínač", "Tranzistor jako zesilovač", "Operační zesilovače"]
   rozhovor:

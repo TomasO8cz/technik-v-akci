@@ -84,13 +84,14 @@
    "misto": {
     "popis": "cvičný přejezd",
     "typ": "přejezd",
-    "ulice": "Nad Nádražím",
-    "lat": 49.13153,
-    "lon": 16.66008,
+    "ulice": "Nad nádražím",
+    "lat": 49.131613,
+    "lon": 16.657965,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Chrlice",
     "zastavka": {
      "nazev": "Chrlice, nádraží",
-     "metru": 330,
+     "metru": 130,
      "linky": [
       "64"
      ]
@@ -183,13 +184,15 @@
     "popis": "klubovna s kolejištěm",
     "typ": "klubovna",
     "ulice": "Zámecká",
-    "lat": 49.13472,
-    "lon": 16.6525,
+    "lat": 49.134786,
+    "lon": 16.652623,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Chrlice",
     "zastavka": {
-     "nazev": "Šromova",
-     "metru": 150,
+     "nazev": "Chrlické náměstí",
+     "metru": 140,
      "linky": [
+      "64",
       "78"
      ]
     }
@@ -280,13 +283,14 @@
    "misto": {
     "popis": "cvičný přejezd",
     "typ": "přejezd",
-    "ulice": "Nad Nádražím",
-    "lat": 49.13153,
-    "lon": 16.66008,
+    "ulice": "Nad nádražím",
+    "lat": 49.131613,
+    "lon": 16.657965,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Chrlice",
     "zastavka": {
      "nazev": "Chrlice, nádraží",
-     "metru": 330,
+     "metru": 130,
      "linky": [
       "64"
      ]
@@ -378,12 +382,13 @@
     "popis": "pronajatý sklad",
     "typ": "sklad",
     "ulice": "Tovární",
-    "lat": 49.13346,
-    "lon": 16.67335,
+    "lat": 49.134649,
+    "lon": 16.671098,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Chrlice",
     "zastavka": {
      "nazev": "Tovární",
-     "metru": 20,
+     "metru": 290,
      "linky": [
       "40"
      ]

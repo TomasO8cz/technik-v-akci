@@ -25,7 +25,7 @@ uvod:
 mise:
 - nazev: Dvacet sítí v jednom domě
   klient: Panelák na Bzenecké
-  misto: ["panelový dům", "byt", "Bzenecká", 49.20698, 16.66351]
+  misto: ["panelový dům", "byt"]
   problem: "Večer se internet přes Wi-Fi skoro zastaví, po kabelu jde v pořádku."
   temata: ["Rádio a kanály"]
   rozhovor:
@@ -57,7 +57,7 @@ mise:
   dokonceno: "Pan Dvořák kouká večer na film a nic se neseká."
 - nazev: Heslo 12345678
   klient: Rodina na Velkopavlovické
-  misto: ["rodinný byt", "byt", "Velkopavlovická", 49.20489, 16.66157]
+  misto: ["rodinný byt", "byt"]
   problem: "Na domácí síti visí tři neznámá zařízení a router nikdo nikdy neaktualizoval."
   temata: ["Šifrování a hesla"]
   rozhovor:
@@ -87,7 +87,7 @@ mise:
   dokonceno: "Cizí televize je pryč a heslo má pětadvacet znaků."
 - nazev: Dvě stejné kavárny
   klient: Kavárna U Hroznu
-  misto: ["kavárna na náměstí Svobody", "kavárna", "náměstí Svobody", 49.19481, 16.60845]
+  misto: ["kavárna na náměstí Svobody", "kavárna"]
   problem: "Obě ukradená hesla zmizela ve stejné kavárně v centru. Vysílají tam dvě sítě se stejným názvem a jedna z nich chce heslo k e-mailu."
   temata: ["Útoky a obrana"]
   rozhovor:
@@ -118,7 +118,7 @@ mise:
   dokonceno: "Falešný router je v pytlíku na důkazy. Tonda má pravou síť s heslem."
 - nazev: Bezpečná knihovna
   klient: Sídlištní knihovna
-  misto: ["knihovna", "knihovna", "Velkopavlovická", 49.20489, 16.66157]
+  misto: ["knihovna", "knihovna"]
   problem: "Nová knihovna chce Wi-Fi pro čtenáře, pro personál i pro čtečky knih."
   temata: ["Rádio a kanály", "Šifrování a hesla", "Útoky a obrana"]
   rozhovor:

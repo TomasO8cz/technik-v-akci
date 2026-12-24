@@ -24,7 +24,7 @@ uvod:
 mise:
 - nazev: Nálepka přes nálepku
   klient: Nemocnice v Bohunicích
-  misto: ["místnost záložního zdroje", "nemocnice", "Jihlavská", 49.17333, 16.58157]
+  misto: ["místnost záložního zdroje", "nemocnice"]
   problem: "Záložní zdroj hlásí po výměně baterií podivnou závadu."
   temata: ["Záložní zdroje"]
   rozhovor:
@@ -54,7 +54,7 @@ mise:
   dokonceno: "Záložní zdroj zase zálohuje. Dvacet starých baterií čeká na ekologický odvoz."
 - nazev: Obr, který nechtěl vstát
   klient: Nemocnice v Bohunicích
-  misto: ["strojovna dieselagregátu", "nemocnice", "Kamenice", 49.17776, 16.57119]
+  misto: ["strojovna dieselagregátu", "nemocnice"]
   problem: "Dieselagregát při zkoušce jen cvakne a nenastartuje."
   temata: ["Náhradní zdroj a obvody"]
   rozhovor:
@@ -85,7 +85,7 @@ mise:
   dokonceno: "Obr vstává za devět sekund. Bohdan mu poděkoval poklepáním na kapotu."
 - nazev: Sál číslo tři
   klient: Nemocnice v Bohunicích
-  misto: ["operační sál", "nemocnice", "Jihlavská", 49.17333, 16.58157]
+  misto: ["operační sál", "nemocnice"]
   problem: "Na panelu operačního sálu svítí výstraha izolace. Přístroje běží dál."
   temata: ["Zdravotnická IT soustava"]
   rozhovor:
@@ -115,7 +115,7 @@ mise:
   dokonceno: "Operace začala na čas. Primářka vám podala ruku. Tedy až po umytí."
 - nazev: Zhasneme schválně
   klient: Nemocnice v Bohunicích
-  misto: ["velín nemocnice", "nemocnice", "Kamenice", 49.17776, 16.57119]
+  misto: ["velín nemocnice", "nemocnice"]
   problem: "Čtyři hodiny ráno, neoperuje se. Je čas na zkoušku, která ukáže pravdu."
   temata: ["Záložní zdroje", "Náhradní zdroj a obvody", "Zdravotnická IT soustava"]
   rozhovor:

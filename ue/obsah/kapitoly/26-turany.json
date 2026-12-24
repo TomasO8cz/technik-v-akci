@@ -79,16 +79,16 @@
    "misto": {
     "popis": "solární park u letiště",
     "typ": "průmysl",
-    "ulice": "Tuřanka",
-    "lat": 49.16691,
-    "lon": 16.67662,
+    "ulice": "letiště Tuřany",
+    "lat": 49.146215,
+    "lon": 16.685741,
+    "povrch": "kraj_cesty",
     "mestska_cast": "Brno-Tuřany",
     "zastavka": {
-     "nazev": "Černovická terasa II",
-     "metru": 60,
+     "nazev": "Pratecká",
+     "metru": 390,
      "linky": [
-      "72",
-      "77"
+      "48"
      ]
     }
    },
@@ -178,16 +178,16 @@
    "misto": {
     "popis": "technický domek solárního parku",
     "typ": "průmysl",
-    "ulice": "Tuřanka",
-    "lat": 49.16691,
-    "lon": 16.67662,
+    "ulice": "letiště Tuřany",
+    "lat": 49.146215,
+    "lon": 16.685741,
+    "povrch": "kraj_cesty",
     "mestska_cast": "Brno-Tuřany",
     "zastavka": {
-     "nazev": "Černovická terasa II",
-     "metru": 60,
+     "nazev": "Pratecká",
+     "metru": 390,
      "linky": [
-      "72",
-      "77"
+      "48"
      ]
     }
    },
@@ -281,16 +281,16 @@
    "misto": {
     "popis": "velín solárního parku",
     "typ": "kancelář",
-    "ulice": "Tuřanka",
-    "lat": 49.16691,
-    "lon": 16.67662,
+    "ulice": "letiště Tuřany",
+    "lat": 49.146215,
+    "lon": 16.685741,
+    "povrch": "kraj_cesty",
     "mestska_cast": "Brno-Tuřany",
     "zastavka": {
-     "nazev": "Černovická terasa II",
-     "metru": 60,
+     "nazev": "Pratecká",
+     "metru": 390,
      "linky": [
-      "72",
-      "77"
+      "48"
      ]
     }
    },
@@ -384,16 +384,16 @@
    "misto": {
     "popis": "solární park u letiště",
     "typ": "průmysl",
-    "ulice": "Tuřanka",
-    "lat": 49.16691,
-    "lon": 16.67662,
+    "ulice": "letiště Tuřany",
+    "lat": 49.146215,
+    "lon": 16.685741,
+    "povrch": "kraj_cesty",
     "mestska_cast": "Brno-Tuřany",
     "zastavka": {
-     "nazev": "Černovická terasa II",
-     "metru": 60,
+     "nazev": "Pratecká",
+     "metru": 390,
      "linky": [
-      "72",
-      "77"
+      "48"
      ]
     }
    },

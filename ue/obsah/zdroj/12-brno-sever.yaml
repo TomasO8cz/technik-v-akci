@@ -23,7 +23,7 @@ uvod:
 mise:
 - nazev: Televize, které shořely
   klient: Bytový dům
-  misto: ["činžovní dům", "dům", "Merhautova", 49.21366, 16.62574]
+  misto: ["činžovní dům", "dům"]
   problem: "V jednom okamžiku v domě shořely spotřebiče ve třech bytech a v dalších světla sotva svítí."
   temata: ["Napětí a zapojení"]
   rozhovor:
@@ -52,7 +52,7 @@ mise:
   dokonceno: "V bytech je zase 230 V a pan Novák čeká na novou televizi."
 - nazev: Pec s jedním horkým drátem
   klient: Pekárna U Kaštanu
-  misto: ["pekárna", "provozovna", "Provazníkova", 49.21435, 16.63347]
+  misto: ["pekárna", "provozovna"]
   problem: "Pec peče nerovnoměrně a v rozvaděči pálí střední vodič, který má být studený."
   temata: ["Hvězda a trojúhelník"]
   rozhovor:
@@ -80,7 +80,7 @@ mise:
   dokonceno: "Chleba je konečně celý zlatý, vpravo i vlevo."
 - nazev: Účet za nic
   klient: Truhlářství Sever
-  misto: ["dílna", "dílna", "Vranovská", 49.20599, 16.62648]
+  misto: ["dílna", "dílna"]
   problem: "Velká truhlárna s vlastní trafostanicí platí za jalovou energii."
   temata: ["Výkon a účiník"]
   rozhovor:
@@ -108,7 +108,7 @@ mise:
   dokonceno: "Dílna platí jen za práci, kterou stroje opravdu udělají."
 - nazev: Ranní směna
   klient: Pekárna U Kaštanu
-  misto: ["pekárna", "provozovna", "Provazníkova", 49.21435, 16.63347]
+  misto: ["pekárna", "provozovna"]
   problem: "Pekárna přidává druhou pec, mísič a chladírnu a chce mít rovnoměrné zatížení."
   temata: ["Napětí a zapojení", "Hvězda a trojúhelník", "Výkon a účiník"]
   rozhovor:

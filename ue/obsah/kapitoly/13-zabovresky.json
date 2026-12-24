@@ -85,12 +85,13 @@
     "popis": "opravna spotřebičů",
     "typ": "dílna",
     "ulice": "Minská",
-    "lat": 49.21186,
-    "lon": 16.581,
+    "lat": 49.211942,
+    "lon": 16.580659,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Žabovřesky",
     "zastavka": {
      "nazev": "Burianovo náměstí",
-     "metru": 210,
+     "metru": 180,
      "linky": [
       "3",
       "10"
@@ -179,19 +180,21 @@
   {
    "id": "13-m2",
    "nazev": "Skrytý proud",
-   "klient": "Tiskárna na Hradecké",
+   "klient": "Tiskárna na Voroněžské",
    "misto": {
     "popis": "tiskárna",
     "typ": "provozovna",
-    "ulice": "Hradecká",
-    "lat": 49.21476,
-    "lon": 16.5874,
+    "ulice": "Voroněžská",
+    "lat": 49.215688,
+    "lon": 16.585203,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Žabovřesky",
     "zastavka": {
-     "nazev": "Tererova",
+     "nazev": "Náměstí Svornosti",
      "metru": 220,
      "linky": [
-      "12"
+      "34",
+      "36"
      ]
     }
    },
@@ -282,12 +285,13 @@
     "popis": "opravna spotřebičů",
     "typ": "dílna",
     "ulice": "Minská",
-    "lat": 49.21186,
-    "lon": 16.581,
+    "lat": 49.211942,
+    "lon": 16.580659,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Žabovřesky",
     "zastavka": {
      "nazev": "Burianovo náměstí",
-     "metru": 210,
+     "metru": 180,
      "linky": [
       "3",
       "10"
@@ -381,38 +385,42 @@
     "popis": "metrologická zkušebna",
     "typ": "laboratoř",
     "ulice": "Okružní",
-    "lat": 49.22393,
-    "lon": 16.62123,
+    "lat": 49.234023,
+    "lon": 16.622277,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-sever",
     "zastavka": {
-     "nazev": "Halasovo náměstí",
-     "metru": 120,
+     "nazev": "Haškova",
+     "metru": 160,
      "linky": [
-      "7",
-      "9",
-      "44",
+      "46",
       "57",
-      "66",
-      "72",
-      "84"
+      "66"
      ]
     },
     "cesta": {
-     "minut": 33,
+     "minut": 40,
      "useky": [
       {
        "linka": "3",
        "typ": "tramvaj",
        "z": "Burianovo náměstí",
-       "do": "Moravské náměstí",
-       "minut": 10
+       "do": "Konečného náměstí",
+       "minut": 5
       },
       {
-       "linka": "9",
-       "typ": "tramvaj",
-       "z": "Moravské náměstí",
-       "do": "Halasovo náměstí",
-       "minut": 10
+       "linka": "25",
+       "typ": "trolejbus",
+       "z": "Konečného náměstí",
+       "do": "Lesnická",
+       "minut": 6
+      },
+      {
+       "linka": "46",
+       "typ": "autobus",
+       "z": "Lesnická",
+       "do": "Haškova",
+       "minut": 9
       }
      ]
     }

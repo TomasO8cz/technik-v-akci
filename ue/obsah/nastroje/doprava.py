@@ -101,7 +101,7 @@ for r in json.load(open(os.path.join(KOREN, "index.json"), encoding="utf-8"))["k
         x, y = ue(lat, lon)
         z = {"bod": [lat, lon], "mestska_cast": cast(x, y)}
         x, y = x / 100, y / 100
-        d, a = min(pesky(x, y, 5000))
+        d, a = min(pesky(x, y, 10000))
         linky = set().union(*(LINKY_ZASTAVKY[b] for b in ZIVE if Z[b][2] == Z[a][2] and math.hypot(Z[b][0] - Z[a][0], Z[b][1] - Z[a][1]) < 300))
         z["zastavka"] = {"nazev": Z[a][2], "metru": int(round(d, -1)), "linky": sorted((D["linky"][l]["cislo"] for l in linky), key=int)}
         if minule and math.hypot(x - minule[0], y - minule[1]) > 1000:

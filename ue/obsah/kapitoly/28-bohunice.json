@@ -85,12 +85,13 @@
     "popis": "místnost záložního zdroje",
     "typ": "nemocnice",
     "ulice": "Jihlavská",
-    "lat": 49.17333,
-    "lon": 16.58157,
+    "lat": 49.174472,
+    "lon": 16.574462,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Bohunice",
     "zastavka": {
-     "nazev": "Uzbecká",
-     "metru": 40,
+     "nazev": "Stará nemocnice",
+     "metru": 280,
      "linky": [
       "69"
      ]
@@ -183,12 +184,13 @@
     "popis": "strojovna dieselagregátu",
     "typ": "nemocnice",
     "ulice": "Kamenice",
-    "lat": 49.17776,
-    "lon": 16.57119,
+    "lat": 49.176726,
+    "lon": 16.572888,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Bohunice",
     "zastavka": {
      "nazev": "Kamenice",
-     "metru": 110,
+     "metru": 160,
      "linky": [
       "69"
      ]
@@ -285,12 +287,13 @@
     "popis": "operační sál",
     "typ": "nemocnice",
     "ulice": "Jihlavská",
-    "lat": 49.17333,
-    "lon": 16.58157,
+    "lat": 49.174472,
+    "lon": 16.574462,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Bohunice",
     "zastavka": {
-     "nazev": "Uzbecká",
-     "metru": 40,
+     "nazev": "Stará nemocnice",
+     "metru": 280,
      "linky": [
       "69"
      ]
@@ -383,12 +386,13 @@
     "popis": "velín nemocnice",
     "typ": "nemocnice",
     "ulice": "Kamenice",
-    "lat": 49.17776,
-    "lon": 16.57119,
+    "lat": 49.176726,
+    "lon": 16.572888,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Bohunice",
     "zastavka": {
      "nazev": "Kamenice",
-     "metru": 110,
+     "metru": 160,
      "linky": [
       "69"
      ]

@@ -26,7 +26,7 @@ uvod:
 mise:
 - nazev: Pět pravidel
   klient: Školní dílny
-  misto: ["dílny odborného výcviku", "škola", "Jihlavská", 49.17334, 16.55178]
+  misto: ["dílny odborného výcviku", "škola"]
   problem: "Před výměnou zásuvkového obvodu v dílně je potřeba zajistit pracoviště."
   temata: ["Pět bezpečnostních pravidel"]
   rozhovor:
@@ -56,7 +56,7 @@ mise:
   dokonceno: "Mistr Novotný přikývl. To prý dělá jednou za rok."
 - nazev: Proud, který svírá
   klient: Školní dílny
-  misto: ["učebna první pomoci", "škola", "Jihlavská", 49.17334, 16.55178]
+  misto: ["učebna první pomoci", "škola"]
   problem: "Klára našla v dílně prodlužku s poškozenou izolací a ptá se, co by se stalo, kdyby na ni sáhla."
   temata: ["Účinky proudu"]
   rozhovor:
@@ -88,7 +88,7 @@ mise:
   dokonceno: "Prodlužka od SidiVoltu má v katalogu tři hvězdičky. My jí dáváme nulu."
 - nazev: Minuty, které rozhodují
   klient: Kurz první pomoci
-  misto: ["výcviková učebna v univerzitním kampusu", "škola", "Kamenice", 49.17776, 16.57119]
+  misto: ["výcviková učebna v univerzitním kampusu", "škola"]
   problem: "První pomoc se učí v kampusu v Bohunicích. Nácvik: kolega leží u rozvaděče, svírá vodič a nereaguje."
   temata: ["První pomoc a hašení"]
   rozhovor:
@@ -119,7 +119,7 @@ mise:
   dokonceno: "Figurína přežila. Viktor prý taky, ale zadýchal se víc."
 - nazev: Zkouška u mistra
   klient: Školní dílny
-  misto: ["dílny odborného výcviku", "škola", "Jihlavská", 49.17334, 16.55178]
+  misto: ["dílny odborného výcviku", "škola"]
   problem: "Mistr Novotný připravil modelovou situaci a chce vidět celý postup."
   temata: ["Pět bezpečnostních pravidel", "Účinky proudu", "První pomoc a hašení"]
   rozhovor:

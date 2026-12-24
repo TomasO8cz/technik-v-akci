@@ -81,12 +81,13 @@
     "popis": "depozitář městské dopravy",
     "typ": "muzeum",
     "ulice": "Holzova",
-    "lat": 49.19786,
-    "lon": 16.69409,
+    "lat": 49.20036,
+    "lon": 16.694627,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Líšeň",
     "zastavka": {
-     "nazev": "Letecká",
-     "metru": 160,
+     "nazev": "Muzeum dopravy",
+     "metru": 100,
      "linky": [
       "78"
      ]
@@ -182,29 +183,27 @@
     "popis": "letní kino na Špilberku",
     "typ": "park",
     "ulice": "Špilberk",
-    "lat": 49.19529,
-    "lon": 16.59793,
+    "lat": 49.194684,
+    "lon": 16.598518,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-střed",
     "zastavka": {
-     "nazev": "Tvrdého",
-     "metru": 370,
+     "nazev": "Nemocnice u sv. Anny",
+     "metru": 460,
      "linky": [
-      "25",
-      "26",
-      "35",
-      "38",
-      "39"
+      "5",
+      "6"
      ]
     },
     "cesta": {
-     "minut": 50,
+     "minut": 49,
      "useky": [
       {
        "linka": "78",
        "typ": "autobus",
-       "z": "Letecká",
+       "z": "Muzeum dopravy",
        "do": "Mifkova",
-       "minut": 3
+       "minut": 2
       },
       {
        "linka": "8",
@@ -214,11 +213,11 @@
        "minut": 19
       },
       {
-       "linka": "4",
+       "linka": "12",
        "typ": "tramvaj",
        "z": "Hlavní nádraží",
-       "do": "Komenského náměstí",
-       "minut": 6
+       "do": "Šilingrovo náměstí",
+       "minut": 2
       }
      ]
     }
@@ -310,39 +309,33 @@
     "popis": "dílna depozitáře",
     "typ": "dílna",
     "ulice": "Holzova",
-    "lat": 49.19786,
-    "lon": 16.69409,
+    "lat": 49.20036,
+    "lon": 16.694627,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Líšeň",
     "zastavka": {
-     "nazev": "Letecká",
-     "metru": 160,
+     "nazev": "Muzeum dopravy",
+     "metru": 100,
      "linky": [
       "78"
      ]
     },
     "cesta": {
-     "minut": 52,
+     "minut": 49,
      "useky": [
       {
-       "linka": "4",
+       "linka": "9",
        "typ": "tramvaj",
-       "z": "Komenského náměstí",
-       "do": "Hlavní nádraží",
-       "minut": 7
+       "z": "Náměstí Svobody",
+       "do": "Dělnický dům",
+       "minut": 13
       },
       {
-       "linka": "31",
-       "typ": "trolejbus",
-       "z": "Hlavní nádraží",
-       "do": "Křehlíkova",
-       "minut": 16
-      },
-      {
-       "linka": "78",
+       "linka": "58",
        "typ": "autobus",
-       "z": "Křehlíkova",
-       "do": "Letecká",
-       "minut": 6
+       "z": "Dělnický dům",
+       "do": "Karolíny Světlé",
+       "minut": 11
       }
      ]
     }
@@ -437,12 +430,13 @@
     "popis": "depozitář městské dopravy",
     "typ": "muzeum",
     "ulice": "Holzova",
-    "lat": 49.19786,
-    "lon": 16.69409,
+    "lat": 49.20036,
+    "lon": 16.694627,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Líšeň",
     "zastavka": {
-     "nazev": "Letecká",
-     "metru": 160,
+     "nazev": "Muzeum dopravy",
+     "metru": 100,
      "linky": [
       "78"
      ]

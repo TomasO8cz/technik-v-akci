@@ -84,13 +84,14 @@
    "misto": {
     "popis": "parkoviště obchodního centra",
     "typ": "parkoviště",
-    "ulice": "Hatě",
-    "lat": 49.26836,
-    "lon": 16.56664,
+    "ulice": "Řečkovická",
+    "lat": 49.263767,
+    "lon": 16.572465,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Ivanovice",
     "zastavka": {
-     "nazev": "Mácova",
-     "metru": 430,
+     "nazev": "OC Kaskády",
+     "metru": 120,
      "linky": [
       "41"
      ]
@@ -187,33 +188,34 @@
     "popis": "nabíjecí stání u výstaviště",
     "typ": "parkoviště",
     "ulice": "Křížkovského",
-    "lat": 49.18442,
-    "lon": 16.58193,
+    "lat": 49.183907,
+    "lon": 16.581148,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-střed",
     "zastavka": {
      "nazev": "Výstaviště - 4. brána",
-     "metru": 50,
+     "metru": 60,
      "linky": [
       "44",
       "84"
      ]
     },
     "cesta": {
-     "minut": 53,
+     "minut": 51,
      "useky": [
       {
        "linka": "41",
        "typ": "autobus",
-       "z": "Mácova",
+       "z": "Příjezdová",
        "do": "Semilasso",
-       "minut": 14
+       "minut": 12
       },
       {
        "linka": "44",
        "typ": "autobus",
        "z": "Semilasso",
-       "do": "Výstaviště - 4. brána",
-       "minut": 23
+       "do": "Velodrom",
+       "minut": 22
       }
      ]
     }
@@ -308,19 +310,20 @@
    "misto": {
     "popis": "rozvodna obchodního centra",
     "typ": "průmysl",
-    "ulice": "Hatě",
-    "lat": 49.26836,
-    "lon": 16.56664,
+    "ulice": "Řečkovická",
+    "lat": 49.263767,
+    "lon": 16.572465,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Ivanovice",
     "zastavka": {
-     "nazev": "Mácova",
-     "metru": 430,
+     "nazev": "OC Kaskády",
+     "metru": 120,
      "linky": [
       "41"
      ]
     },
     "cesta": {
-     "minut": 54,
+     "minut": 52,
      "useky": [
       {
        "linka": "84",
@@ -333,8 +336,8 @@
        "linka": "41",
        "typ": "autobus",
        "z": "Semilasso",
-       "do": "Mácova",
-       "minut": 14
+       "do": "Příjezdová",
+       "minut": 12
       }
      ]
     }
@@ -429,13 +432,14 @@
    "misto": {
     "popis": "parkoviště obchodního centra",
     "typ": "parkoviště",
-    "ulice": "Hatě",
-    "lat": 49.26836,
-    "lon": 16.56664,
+    "ulice": "Řečkovická",
+    "lat": 49.263767,
+    "lon": 16.572465,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Ivanovice",
     "zastavka": {
-     "nazev": "Mácova",
-     "metru": 430,
+     "nazev": "OC Kaskády",
+     "metru": 120,
      "linky": [
       "41"
      ]

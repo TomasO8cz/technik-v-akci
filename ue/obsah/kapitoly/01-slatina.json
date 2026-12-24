@@ -159,12 +159,13 @@
     "popis": "Účetní kancelář Bílek",
     "typ": "residential",
     "ulice": "Přemyslovo náměstí",
-    "lat": 49.177428,
-    "lon": 16.685271,
+    "lat": 49.177664,
+    "lon": 16.684959,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Slatina",
     "zastavka": {
      "nazev": "Mikulčická",
-     "metru": 120,
+     "metru": 80,
      "linky": [
       "33"
      ]
@@ -283,8 +284,9 @@
     "popis": "ZŠ Komenského – učebna IT",
     "typ": "civic",
     "ulice": "Bučovická",
-    "lat": 49.179604,
-    "lon": 16.684653,
+    "lat": 49.179638,
+    "lon": 16.684551,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Slatina",
     "zastavka": {
      "nazev": "Mikulčická",
@@ -395,18 +397,19 @@
     "popis": "Muzeum počítačů",
     "typ": "civic",
     "ulice": "Purkyňova",
-    "lat": 49.2278,
-    "lon": 16.5815,
+    "lat": 49.228397,
+    "lon": 16.58196,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Královo Pole",
     "zastavka": {
      "nazev": "Technické muzeum",
-     "metru": 80,
+     "metru": 30,
      "linky": [
       "12"
      ]
     },
     "cesta": {
-     "minut": 51,
+     "minut": 50,
      "useky": [
       {
        "linka": "33",
@@ -531,8 +534,9 @@
     "popis": "Poliklinika Jih",
     "typ": "civic",
     "ulice": "Kroměřížská",
-    "lat": 49.178963,
-    "lon": 16.686284,
+    "lat": 49.178986,
+    "lon": 16.686287,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Slatina",
     "zastavka": {
      "nazev": "Mikulčická",
@@ -542,7 +546,7 @@
      ]
     },
     "cesta": {
-     "minut": 48,
+     "minut": 46,
      "useky": [
       {
        "linka": "12",
@@ -668,12 +672,13 @@
     "popis": "Datové centrum NetCore",
     "typ": "warehouse",
     "ulice": "Langrova",
-    "lat": 49.17782,
-    "lon": 16.680257,
+    "lat": 49.177845,
+    "lon": 16.680287,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-Slatina",
     "zastavka": {
      "nazev": "Langrova",
-     "metru": 300,
+     "metru": 290,
      "linky": [
       "33"
      ]
@@ -797,16 +802,19 @@
     "popis": "Univerzita – katedra fyziky",
     "typ": "civic",
     "ulice": "Kotlářská",
-    "lat": 49.2046,
-    "lon": 16.5977,
+    "lat": 49.204918,
+    "lon": 16.597285,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-střed",
     "zastavka": {
-     "nazev": "Sušilova",
-     "metru": 90,
+     "nazev": "Konečného náměstí",
+     "metru": 140,
      "linky": [
-      "32",
-      "34",
-      "36"
+      "3",
+      "10",
+      "12",
+      "25",
+      "26"
      ]
     },
     "cesta": {
@@ -965,12 +973,13 @@
     "popis": "Taxi Rychlík – dispečink",
     "typ": "warehouse",
     "ulice": "Zvonařka",
-    "lat": 49.18735,
-    "lon": 16.61985,
+    "lat": 49.187545,
+    "lon": 16.620993,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-střed",
     "zastavka": {
      "nazev": "Autobusové nádraží",
-     "metru": 150,
+     "metru": 260,
      "linky": [
       "12",
       "40",
@@ -981,7 +990,7 @@
      ]
     },
     "cesta": {
-     "minut": 23,
+     "minut": 25,
      "useky": [
       {
        "linka": "12",
@@ -1125,12 +1134,13 @@
     "popis": "Hlavní nádraží – tabule",
     "typ": "civic",
     "ulice": "Nádražní",
-    "lat": 49.1909,
-    "lon": 16.6127,
+    "lat": 49.191231,
+    "lon": 16.612949,
+    "povrch": "chodnik",
     "mestska_cast": "Brno-střed",
     "zastavka": {
      "nazev": "Hlavní nádraží",
-     "metru": 50,
+     "metru": 30,
      "linky": [
       "1",
       "2",
