@@ -6,7 +6,7 @@ from lib import *
 import struct, subprocess, tempfile, shutil
 from PIL import Image
 from klip import JM, IX, RODIC, R0, P0, mat2q, j, q2mat
-D = os.path.join(OUT, "gltf"); os.makedirs(D, exist_ok=True); YZ = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float); META = json.load(open(os.path.join(OUT, "katalog.json")))
+D = os.path.join(OUT, "gltf"); os.makedirs(D, exist_ok=True); YZ = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float); META = [x for f in ("katalog.json", "npc.json") for x in json.load(open(os.path.join(OUT, f)))]
 
 
 def cti(p):

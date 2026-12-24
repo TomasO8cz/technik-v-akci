@@ -118,7 +118,7 @@ export class Lide {
   }
 
   #material(plynule, hloubka = false) {
-    const m = hloubka ? new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }) : new THREE.MeshLambertMaterial({ map: this.atlas });
+    const m = hloubka ? new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }) : new THREE.MeshLambertMaterial({ map: this.atlas, side: plynule ? THREE.DoubleSide : THREE.FrontSide });      // kabát je zevnitř vidět, obal do dálky je uzavřený
     m.defines = { ...(m.defines || {}), KOSTI: plynule ? 4 : 2, ...(plynule ? { PLYNULE: 1 } : {}) };
     m.onBeforeCompile = (s) => {
       s.uniforms.uKosti = { value: this.texKosti }; s.uniforms.uCas = this.cas;
@@ -239,7 +239,7 @@ export class Lide {
     for (let i = 0; i < n; i++) { let s = -1; for (let k = 0; k < 4; k++) if (O.array[i * 4 + k] > 127) s = k; for (let k = 0; k < 3; k++) C[i * 3 + k] = s < 0 ? 1 : t[s].getComponent ? t[s].getComponent(k) / SEDA : [t[s].r, t[s].g, t[s].b][k] / SEDA; }
     g.setAttribute('position', g0.attributes.position); g.setAttribute('normal', g0.attributes.normal); g.setAttribute('uv', g0.attributes.uv); g.setAttribute('skinIndex', g0.attributes.kosti); g.setAttribute('skinWeight', g0.attributes.vahy); g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setIndex(g0.index);
     const kor = this.koren.clone(true), k = new Map(); kor.traverse((o) => { if (o.isBone) k.set(o.name, o); });
-    const m = new THREE.SkinnedMesh(g, (this.matJeden ||= new THREE.MeshLambertMaterial({ map: this.atlas, vertexColors: true })));
+    const m = new THREE.SkinnedMesh(g, (this.matJeden ||= new THREE.MeshLambertMaterial({ map: this.atlas, vertexColors: true, side: THREE.DoubleSide })));
     m.frustumCulled = false; m.normalizeSkinWeights(); kor.add(m); kor.updateMatrixWorld(true); m.bind(new THREE.Skeleton(this.jmena.map((j) => k.get(j)), this.inverze.map((x) => x.clone())), new THREE.Matrix4());
     const G = new THREE.Group(); G.add(kor); G.scale.setScalar(c.vel); return G;
   }

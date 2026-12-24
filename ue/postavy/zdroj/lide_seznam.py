@@ -57,7 +57,7 @@ LIDE = {
     "Muz12": C("muz", Ma, .58, "m3", [("male_elegantsuit01", None)], "shoes03", "short02", "lehke", doplnky=TAc),
     "Muz13": C("muz", Ma, .52, "m1", [("male_casualsuit05", None)], "shoes02", "short03", "lehke"),
     "Muz14": C("muz", Ma, .49, "m5", [SVETR, DZINY["m"]], "shoes01", "culturalibre_hair_05", "lehke"),
-    "Muz15": C("muz", Ma, .57, "m7", [("male_casualsuit01", None)], "shoes02", "short04", "lehke", rasa="asian", telo_w=.68),
+    "Muz15": C("muz", Ma, .57, "m7", [("male_casualsuit03", VRCH), KAPSACE], "shoes02", "short04", "lehke", rasa="asian", telo_w=.68),
     "Muz16": C("muz", Ma, .44, "m2", [KAPSACE], "shoes06", "short04", plast=MIKINA, kapuce=True, cepice=dict(jak="ksilt", color="latka"), sezona="lehke"),
     # senioři
     "Seniorka01": C("seniorka", Fa, .90, "z4", [VLNA], "shoes03", BOB[2], plast=KABAT, sala=dict(), doplnky=TA),

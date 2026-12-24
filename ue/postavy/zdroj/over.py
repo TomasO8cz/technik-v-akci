@@ -3,7 +3,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 import struct
 from klip import Klip, Cas, IX as KIX
-master = load_master(); names = [b["name"] for b in master]; chyby = []; katalog = json.load(open(os.path.join(OUT, "katalog.json")))
+master = load_master(); names = [b["name"] for b in master]; chyby = []; katalog = [x for f in ("katalog.json", "npc.json") for x in json.load(open(os.path.join(OUT, f)))]
 
 
 def ck(ok, txt):

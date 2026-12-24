@@ -173,9 +173,16 @@ def temeno(skin, vlasy, jm):
     from PIL import Image, ImageFilter
     x, y, w, h = DL["vlasy_" + ("toigo_blunt_bob" if jm in VLASY_JAKO else jm)]; im = np.asarray(Image.open(os.path.join(OUT, "textury", "T_Lide_BC.jpg")).crop([round(v * N) for v in (x, y, x + w, y + h)]).convert("L").filter(ImageFilter.GaussianBlur(3))).astype(float); j, i = np.unravel_index(np.abs(im - np.percentile(im, 40)).argmin(), im.shape); bod = ((x * N + i + .5) / N, 1 - (y * N + j + .5) / N)      # jedno místo z vlasů, ať plochy zůstanou spojené
     kryte = [v.co.z > max(zem, 1.40) and t.ray_cast(v.co + v.normal * .0005, v.normal, .045)[0] is not None for v in me.vertices]
+    kr = np.array([sum(kryte[i] for i in p.vertices) + (t.ray_cast(p.center + p.normal * .0005, p.normal, .045)[0] is not None) >= len(p.vertices) + 1 for p in me.polygons]); hr = {}
     for p in me.polygons:
-        if all(kryte[i] for i in p.vertices) and t.ray_cast(p.center + p.normal * .0005, p.normal, .045)[0] is not None:
-            U[p.loop_start:p.loop_start + p.loop_total] = bod; r[p.index] = VLASY
+        for e in p.edge_keys: hr.setdefault(e, []).append(p.index)
+    for _ in range(4):                                          # ojedinělé skvrny mezi zakrytými plochami
+        d = kr.copy()
+        for p in me.polygons:
+            if not kr[p.index] and sum(any(kr[j] for j in hr[e] if j != p.index) for e in p.edge_keys) >= 2: d[p.index] = True
+        kr = d
+    for p in me.polygons:
+        if kr[p.index]: U[p.loop_start:p.loop_start + p.loop_total] = bod; r[p.index] = VLASY
     zapis(skin, U); me.attributes["oblast"].data.foreach_set("value", r)
 
 

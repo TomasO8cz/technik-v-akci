@@ -7,12 +7,14 @@ Všechny postavy jsou smyšlené a nevznikly podle skutečných lidí.
 |---|---|
 | `katalog.json` | seznam pro obchod: id, název, popis, cena, mesh, textury, náhled, sloty materiálů |
 | `postavy/SK_*.fbx` | modely (Skeletal Mesh), každý na stejné kostře |
+| `npc.json` | postavy příběhu, které se neprodávají (šéfová Marta, Viktor Zámek), stejný formát jako katalog |
+| `lide.json`, `lide/SK_Lide_*.fbx`, `lide/lod/`, `textury/T_Lide_BC.jpg` | 63 náhodných lidí do města, viz [Náhodní lidé](#náhodní-lidé-do-města-npc) |
 | `animace/A_*.fbx`, `animace/animace.json` | animace na stejné kostře, 30 fps, na místě (bez root motion); v JSON délka, smyčka, k čemu je, co má postava v ruce a kde má stát okolí |
 | `rekvizity/SM_*.fbx`, `rekvizity/rekvizity.json` | nářadí a věci do ruky, žebřík; v JSON materiály a ke které kosti patří |
 | `textury/` | `_BC` barva (u vlasů a obočí s průhledností), `_N` normály v DirectX směru pro UE, `_ORM` AO/drsnost/kov, `_E` svícení |
 | `nahledy/` | obrázky do obchodu |
-| `gltf/` | totéž pro HTML verzi: `SK_X.glb` (hráč), `SK_X_dav.glb` (chodci v dálce, třetina trojúhelníků, textury 512), `animace.glb`, `rekvizity.glb` |
-| `import_ue.py` | import všeho do `/Game/Postavy` včetně materiálů (UE Python); s parametrem `animace` jen animace a nářadí |
+| `gltf/` | totéž pro HTML verzi: `SK_X.glb` (hráč), `SK_X_dav.glb` (chodci v dálce, třetina trojúhelníků, textury 512), `animace.glb`, `rekvizity.glb`; `lide*.glb` + `lide.js` náhodní lidé |
+| `import_ue.py` | import všeho do `/Game/Postavy` včetně materiálů (UE Python); s parametrem `animace` jen animace a nářadí, s `lide` jen náhodní lidé |
 | `zdroj/` | skripty pro Blender, kterými to celé vzniklo |
 
 ## Seznam
@@ -33,6 +35,13 @@ Všechny postavy jsou smyšlené a nevznikly podle skutečných lidí.
 | <img src="nahledy/volt.png" width="90"> | Kapitán Volt | 60 000 Kč | epická | 38 030 |
 | <img src="nahledy/budoucnost.png" width="90"> | Technička 2099 | 80 000 Kč | epická | 49 898 |
 | <img src="nahledy/robot.png" width="90"> | Robot VOLT-3 | 120 000 Kč | legendární | 35 048 |
+
+Postavy příběhu (`npc.json`, neprodávají se):
+
+| | Postava | Trojúhelníky |
+|---|---|---|
+| <img src="nahledy/marta.png" width="90"> | Šéfová Marta | 28 882 |
+| <img src="nahledy/viktor.png" width="90"> | Viktor Zámek | 29 112 |
 
 Ceny vychází z odměn za mise (zhruba 1 500 až 12 000 Kč za misi).
 
@@ -197,6 +206,66 @@ if (m.alphaTest) { m.alphaToCoverage = true; m.onBeforeCompile = s => s.fragment
   "diffuseColor.a = clamp((diffuseColor.a - ALPHATEST) / max(fwidth(diffuseColor.a), .0001) + .5, 0., 1.); if (diffuseColor.a <= 0.) discard;"); }
 ```
 
+## Náhodní lidé do města (NPC)
+
+63 různých lidí na stejné kostře jako skiny: ženy, muži, senioři, děti, studenti a povolání (řidič MHD, revizor, prodavač, strážník bez skutečných znaků, dělník).
+Zimní i lehké oblečení, batohy, tašky, čepice, šály, brýle. Hra každému vylosuje barvu vlasů, vršku, spodku a doplňku, takže z nich složí přes 300 000 podob.
+Skiny z obchodu do davu nepoužívat, hráč by potkával sám sebe.
+
+**Jeden materiál a jedna textura pro všechny.** Oblečení a vlasy jsou v `T_Lide_BC.jpg` šedé a obarví se až ve hře. Co se smí obarvit, říká barva vrcholů:
+
+| kanál | oblast | parametr v `M_Lide` |
+|---|---|---|
+| R | vlasy | `VlasyBarva` |
+| G | vršek | `VrchBarva` |
+| B | spodek | `SpodekBarva` |
+| A | doplněk (čepice, šála, taška, batoh) | `DoplnekBarva` |
+| nic | kůže, oči, boty, uniforma | zůstává podle textury |
+
+Výsledek = textura × barva / 0,515 (všechno lineárně, 0,515 je ta šedá).
+
+### lide.json
+
+- `lide`: kdo to je (`typ`), soubor, `sezona` (`zima`, `lehke`, `vzdy`) a povolené `barvy` pro každou oblast. Když má `oblek: true`, spodek dostane stejnou barvu jako vršek.
+- `typy`: rozsah měřítka (děti 0,66 až 0,84) a druhy chůze s vahou a skutečnou rychlostí v m/s.
+- `mista`: kdo a s jakou vahou se kde objeví, kolik jich je, kolik procent jde a co dělají ostatní: `chodnik`, `zastavka`, `ve_voze`, `namesti`, `u_skoly`, `obchod`, `stavba`.
+- `prace`: kde a s jakými pohyby jsou povolání. `pravidla`: zimní a letní oblečení, děti jen ve dne a u dospělého, nejmenší vzdálenost dvou stejných lidí.
+- `rychlost_ms`: jak rychle postava jde při rychlosti přehrávání 1, změřeno z pohybu chodidla na zemi. Aby nohy neklouzaly: **rychlost přehrávání = rychlost chodce / (`rychlost_ms` × měřítko)**.
+- `v_ruce`: co patří do ruky ke kterému pohybu (mobil, hůlka, kufřík, hrnek).
+
+### UE
+
+`import_ue.py lide` naimportuje do `/Game/Postavy/Lide` všech 63 meshů se třemi úrovněmi podrobnosti (zhruba 10 000, 2 600 a 460 trojúhelníků) a materiál `M_Lide`. Losování:
+
+```cpp
+UMaterialInstanceDynamic* M = Mesh->CreateDynamicMaterialInstance(0);          // slot je jen jeden
+M->SetVectorParameterValue("VrchBarva", FLinearColor(FColor::FromHex(Barva)));  // totéž VlasyBarva, SpodekBarva, DoplnekBarva
+Mesh->SetRelativeScale3D(FVector(Meritko));
+Mesh->SetPlayRate(RychlostCmS / (RychlostMs * 100.f * Meritko));
+Mesh->bEnableUpdateRateOptimizations = true;                                   // v dálce se kostra počítá řidčeji
+```
+
+Úrovně podrobnosti stačí přepínat zhruba na 12 a 35 m (`SetForcedLOD`), stín od druhé úrovně dál.
+
+### HTML (three.js)
+
+`gltf/lide.js` je hotový modul pro three.js (vyzkoušeno s r188). Pohyby kostí jsou v jedné malé textuře společné pro všechny, lidé se kreslí instancovaně
+a každý má svůj pohyb, fázi, výšku a barvy. 400 lidí na náměstí = asi 90 vykreslovacích volání, 250 000 trojúhelníků a 1,5 ms práce procesoru na snímek.
+
+```js
+import { Lide } from './lide.js';
+const lide = new Lide({ lod: [lide_glb, lide_l1_glb, lide_l2_glb], klipy, data: lide_json, scena, vzdalenosti: [14, 38] });   // glTF z GLTFLoaderu, klipy z animace.glb
+const c = lide.nahodny('zastavka', { sezona: 'zima' });                        // c.v rychlost v m/s, c.vel měřítko, c.typ
+const cinnost = lide.coDela('zastavka');                                       // Wait, Phone, LookAround…
+// každý snímek
+lide.zacni(dt, kamera);                                                        // kamera je nepovinná, vynechá lidi mimo záběr
+lide.clovek(c, x, y, z, yaw, jde ? 'jde' : cinnost, vzdalenost);               // yaw: směr (cos, sin) v rovině x, z
+lide.hotovo();
+const zadavatel = lide.samostatny(c);                                          // jeden člověk s vlastní kostrou pro AnimationMixer
+```
+
+`sada: 30` vybere jen část lidí (telefony), `stiny: true` zapne vržené stíny. Soubory snesou další zmenšení (quantize, meshopt).
+
 ## Technicky
 
 - Binární FBX, 1 jednotka = 1 cm, Z nahoru, postava čelem k +Y (v Characteru yaw -90), počátek na zemi mezi chodidly.
@@ -220,6 +289,10 @@ blender -b -P zdroj/katalog.py
 blender -b -P zdroj/arch.py -- energetik arch.png Measure:-35:1.3 LadderUp:-140   # kontrolní arch animací
 blender -b -P zdroj/over.py                        # kontrola zpětným importem
 GLTFPACK=…/gltfpack blender -b -P zdroj/gltf.py    # glTF pro HTML verzi (npm gltfpack)
+blender -b -P zdroj/lide_atlas.py                  # společná textura náhodných lidí
+blender -b -P zdroj/lide.py -- Zena01 Muz05        # náhodní lidé (id z lide_seznam.py, bez id všichni)
+GLTFPACK=…/gltfpack blender -b -P zdroj/lide_export.py   # lide.json, glTF a zjednodušené verze pro UE
+blender -b -P zdroj/lide_over.py                   # kontrola zpětným importem
 ```
 
 ## Licence

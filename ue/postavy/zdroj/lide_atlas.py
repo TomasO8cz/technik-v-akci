@@ -91,7 +91,7 @@ def bez_znacky(a, jm):
     n = a.shape[0]; q = n / 2048; a = a.copy()
     def zaplata(x0, y0, x1, y1, dx, dy=0):
         x0, y0, x1, y1, dx, dy = (int(v * q) for v in (x0, y0, x1, y1, dx, dy)); m = np.zeros((n, n), np.float32); m[y0:y1, x0:x1] = 1; m = T.blur(m, 7 * q)[..., None]; a[:] = a * (1 - m) + (np.roll(a, (dy, dx), (0, 1)) + np.roll(a, (dy, -dx), (0, 1))) / 2 * m
-    if jm == "shoes06": zaplata(938, 1612, 1078, 1712, 0, 118); zaplata(985, 1190, 1110, 1300, 0, -70)
+    if jm == "shoes06": zaplata(938, 1618, 1080, 1700, 0, -76); zaplata(985, 1190, 1110, 1300, 0, -70)
     if jm == "shoes05":
         L = a.mean(2); yy, xx = np.mgrid[0:n, 0:n] / q; r = (yy > 1080) & (yy < 1475) & (((xx > 440) & (xx < 790)) | ((xx > 1180) & (xx < 1590)))
         m = T.blur((r & (L < .42)).astype(np.float32), 5 * q); m = T.blur((m > .06).astype(np.float32), 2 * q)[..., None]; sv = np.median(a[r & (L > .6)], 0); a = a * (1 - m) + sv * T.noise(n, 3, .05)[..., None] * m

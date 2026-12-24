@@ -87,9 +87,10 @@ def boty(c, key, name, color=None, rough=.6, detail=.9):
     if lem < .3: bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, max(lem + .02, .105)), plane_no=(0, 0, 1), clear_outer=True)
     bm.to_mesh(o.data); bm.free()
     n = f"T_{c['S']['asset']}_Boty_BC.jpg"; d = cesta(c, f"clothes/{name}"); a = T.load(os.path.join(d, name + "_diffuse.png"), 1024)
-    if color:
-        import numpy as np
-        a = T.tint(a, np.ones(a.shape[:2], np.float32), color, detail)
+    import numpy as np
+    from lide_atlas import bez_znacky                                # na fotkách bot v MakeHuman jsou značky skutečných výrobců, do hry nepatří
+    a = np.concatenate([bez_znacky(a[..., :3], name), a[..., 3:]], 2) if a.shape[2] > 3 else bez_znacky(a, name)
+    if color: a = T.tint(a, np.ones(a.shape[:2], np.float32), color, detail)
     T.save(a, ukaz(c, n)); nn = None
     if os.path.exists(os.path.join(d, name + "_normal.png")): nn = normala(c, f"clothes/{name}/{name}_normal.png", name, 1024)
     c["slot"](c["fr"][key], "M_Boty", n, nn, rough)

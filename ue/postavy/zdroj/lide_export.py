@@ -1,5 +1,6 @@
 """Náhodní lidé ven do her: ../lide.json (kdo, jaké barvy, kde a jak se hýbe) a ../gltf/lide*.glb pro HTML verzi.
-Spuštění: blender -b -P lide_export.py -- [json] [gltf]   (glTF potřebuje gltfpack v proměnné GLTFPACK)
+Pro UE navíc zjednodušené verze ../lide/lod/SK_Lide_X_LOD1.fbx a _LOD2.fbx.
+Spuštění: blender -b -P lide_export.py -- [json] [gltf] [lod [id…]]   (glTF potřebuje gltfpack v proměnné GLTFPACK)
 """
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json, subprocess, tempfile, shutil
@@ -129,6 +130,36 @@ def dalka(o, cil=460, k=.02):
     q.materials.append(me.materials[0]); q.shade_smooth(); return n
 
 
+def napis_lod(ids):
+    from lib import bpy, build_armature, load_master, Matrix, export_fbx
+    D = os.path.join(OUT, "lide", "lod"); os.makedirs(D, exist_ok=True); master = load_master()
+    for k in ids or LS.LIDE:
+        for i in (1, 2):
+            bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
+            with bpy.data.libraries.load(os.path.join(W, "lide_" + k + ".blend")) as (src, dst): dst.objects = [n for n in src.objects if n.startswith("SK_Lide")]
+            o = dst.objects[0]; sc.collection.objects.link(o); o.parent = None; o.modifiers.clear(); bpy.context.view_layer.objects.active = o; o.select_set(True)
+            if i == 1: vse = [o]
+            if i == 1 and LS.LIDE[k]["typ"] in ("delnik", "straznik"):          # reflexní pruhy jsou samostatné plošky, zjednodušení by je roztrhalo
+                x0, y0, w0, h0 = np.load(os.path.join(W, "lide_atlas.npz"))["d_paleta"]; u = o.data.uv_layers[0].data; ve = lambda q: x0 <= q[0] <= x0 + w0 and y0 <= 1 - q[1] <= y0 + h0
+                for q in o.data.polygons: q.select = ve(u[q.loop_start].uv)
+                bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_mode(type="FACE"); bpy.ops.mesh.separate(type="SELECTED"); bpy.ops.object.mode_set(mode="OBJECT"); vse = [q for q in sc.collection.objects if q.type == "MESH"]
+            if i == 1:
+                tr = sum(len(p.vertices) - 2 for p in o.data.polygons); m = o.modifiers.new("d", "DECIMATE"); m.ratio = min(1, (2600 if len(vse) == 1 else 1900) / tr); bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier="d")
+                if len(vse) > 1:
+                    for q in vse: q.select_set(True)
+                    bpy.ops.object.join()
+            else: n = dalka(o); bpy.data.objects.remove(o); o = n
+            for v in o.data.vertices:                              # nejvýš 4 kosti na vrchol, součet 1
+                g = sorted(((e.weight, e.group) for e in v.groups), reverse=True); q = sum(w for w, _ in g[:4])
+                for _, e in g[4:]: o.vertex_groups[e].remove([v.index])
+                for w, e in g[:4]: o.vertex_groups[e].add([v.index], w / q, "REPLACE")
+            o.name = o.data.name = "SK_Lide_" + k + f"_LOD{i}"; ma = bpy.data.materials.new("M"); o.data.materials.clear(); o.data.materials.append(ma)
+            for x in list(bpy.data.materials):
+                if x is not ma: bpy.data.materials.remove(x)
+            ma.name = "M_Lide"; sc.unit_settings.system = "METRIC"; sc.unit_settings.scale_length = .01; o.data.transform(Matrix.Scale(100, 4)); rig = build_armature(master, 100.); o.parent = rig; o.modifiers.new("Armature", "ARMATURE").object = rig; export_fbx(os.path.join(D, o.name + ".fbx"), [rig, o])
+        print("HOTOVO", k, "LOD")
+
+
 def napis_gltf():
     from lib import bpy, build_armature, load_master, Matrix
     from PIL import Image
@@ -157,7 +188,7 @@ def napis_gltf():
     def bez_textury(J):
         for q in J["materials"]: q["pbrMetallicRoughness"].pop("baseColorTexture", None)
         for x in ("textures", "images", "samplers"): J.pop(x, None)
-    for i, (jm, par) in enumerate((("lide", ["-si", "0.3", "-slb"]), ("lide_l1", ["-si", "0.14", "-se", "0.04"]), ("lide_l2", []))):
+    for i, (jm, par) in enumerate((("lide", ["-si", "0.36", "-se", "0.0025", "-sv"]), ("lide_l1", ["-si", "0.14", "-se", "0.04"]), ("lide_l2", []))):
         if i == 1: uprav(hr, bez_textury)
         if i == 2:
             for o in [o for o in sc.collection.all_objects if o.type == "MESH"]:
@@ -171,6 +202,7 @@ def napis_gltf():
 
 
 if __name__ == "__main__":
-    a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []; a = a or ["json", "gltf"]
+    a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []; a = a or ["json", "gltf", "lod"]
     if "json" in a: napis_json()
     if "gltf" in a: napis_gltf()
+    if "lod" in a: napis_lod(a[a.index("lod") + 1:])

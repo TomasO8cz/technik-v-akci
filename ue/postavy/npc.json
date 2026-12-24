@@ -1,0 +1,239 @@
+[
+ {
+  "id": "marta",
+  "nazev": "Šéfová Marta",
+  "popis": "Vedoucí firmy.",
+  "mesh": "postavy/SK_Marta.fbx",
+  "textury": [
+   "textury/T_Doplnky_BC.png",
+   "textury/T_Doplnky_E.png",
+   "textury/T_Doplnky_ORM.png",
+   "textury/T_Marta_Boty_BC.jpg",
+   "textury/T_Marta_Kalhoty_BC.jpg",
+   "textury/T_Marta_Kuze_BC.jpg",
+   "textury/T_Marta_Oboci_BC.png",
+   "textury/T_Marta_Svetr_BC.jpg",
+   "textury/T_Marta_Vlasy_BC.png",
+   "textury/T_Oci_green_BC.png",
+   "textury/T_Rasy_eyelashes02_BC.png",
+   "textury/T_Svetr_N.jpg"
+  ],
+  "animace_slozka": "animace",
+  "nahled": "nahledy/marta.png",
+  "mesh_vyska_cm": 173.8,
+  "trojuhelniky": 28882,
+  "materialy": [
+   {
+    "slot": "M_Svetr",
+    "bc": "T_Marta_Svetr_BC.jpg",
+    "n": "T_Svetr_N.jpg",
+    "orm": null,
+    "e": null,
+    "rough": 0.92,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Oci",
+    "bc": "T_Oci_green_BC.png",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.12,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Oboci",
+    "bc": "T_Marta_Oboci_BC.png",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.8,
+    "metal": 0,
+    "alpha": "mask",
+    "dvoustranny": true
+   },
+   {
+    "slot": "M_Rasy",
+    "bc": "T_Rasy_eyelashes02_BC.png",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.8,
+    "metal": 0,
+    "alpha": "mask",
+    "dvoustranny": true
+   },
+   {
+    "slot": "M_Kalhoty",
+    "bc": "T_Marta_Kalhoty_BC.jpg",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.9,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Boty",
+    "bc": "T_Marta_Boty_BC.jpg",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.6,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Vlasy",
+    "bc": "T_Marta_Vlasy_BC.png",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.55,
+    "metal": 0,
+    "alpha": "mask",
+    "dvoustranny": true
+   },
+   {
+    "slot": "M_Kuze",
+    "bc": "T_Marta_Kuze_BC.jpg",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.52,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Doplnky",
+    "bc": "T_Doplnky_BC.png",
+    "n": null,
+    "orm": "T_Doplnky_ORM.png",
+    "e": "T_Doplnky_E.png",
+    "rough": 0.5,
+    "metal": 0,
+    "alpha": null,
+    "dvoustranny": false
+   }
+  ]
+ },
+ {
+  "id": "viktor",
+  "nazev": "Viktor Zámek",
+  "popis": "Kolega na zkoušku.",
+  "mesh": "postavy/SK_Viktor.fbx",
+  "textury": [
+   "textury/T_Kapsace_N.jpg",
+   "textury/T_Oci_brown_BC.png",
+   "textury/T_Rasy_eyelashes01_BC.png",
+   "textury/T_Svetr_N.jpg",
+   "textury/T_Viktor_Boty_BC.jpg",
+   "textury/T_Viktor_Kalhoty_BC.jpg",
+   "textury/T_Viktor_Kuze_BC.jpg",
+   "textury/T_Viktor_Oboci_BC.png",
+   "textury/T_Viktor_Svetr_BC.jpg",
+   "textury/T_Viktor_Vlasy_BC.png"
+  ],
+  "animace_slozka": "animace",
+  "nahled": "nahledy/viktor.png",
+  "mesh_vyska_cm": 174.3,
+  "trojuhelniky": 29112,
+  "materialy": [
+   {
+    "slot": "M_Svetr",
+    "bc": "T_Viktor_Svetr_BC.jpg",
+    "n": "T_Svetr_N.jpg",
+    "orm": null,
+    "e": null,
+    "rough": 0.92,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Oci",
+    "bc": "T_Oci_brown_BC.png",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.12,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Oboci",
+    "bc": "T_Viktor_Oboci_BC.png",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.8,
+    "metal": 0,
+    "alpha": "mask",
+    "dvoustranny": true
+   },
+   {
+    "slot": "M_Rasy",
+    "bc": "T_Rasy_eyelashes01_BC.png",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.8,
+    "metal": 0,
+    "alpha": "mask",
+    "dvoustranny": true
+   },
+   {
+    "slot": "M_Kalhoty",
+    "bc": "T_Viktor_Kalhoty_BC.jpg",
+    "n": "T_Kapsace_N.jpg",
+    "orm": null,
+    "e": null,
+    "rough": 0.85,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Boty",
+    "bc": "T_Viktor_Boty_BC.jpg",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.5,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Vlasy",
+    "bc": "T_Viktor_Vlasy_BC.png",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.55,
+    "metal": 0,
+    "alpha": "mask",
+    "dvoustranny": true
+   },
+   {
+    "slot": "M_Kuze",
+    "bc": "T_Viktor_Kuze_BC.jpg",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.52,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   }
+  ]
+ }
+]
