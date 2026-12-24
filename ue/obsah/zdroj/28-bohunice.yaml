@@ -31,8 +31,8 @@ mise:
   rozhovor:
   - bohdan: "Čtyřicet baterií v sérii, každá 12 voltů. Dvacet z nich je z té palety. A přístroj hlásí, že vydrží <b>čtyři minuty</b>. Dřív to bylo čtyřicet."
   - viktor: "Čtyřicet krát 12… to je <b>480 voltů</b> stejnosměrných! A to se dá vypnout?"
-  - ty: "Baterie se vypnout nedá. Žádné prsteny a hodinky, izolované nářadí, štít. Řadu nejdřív rozpojíme uprostřed na menší části."
-  - bohdan: "Zátěž jsem převedl na druhý záložní zdroj. Tenhle je v servisním režimu, <b>odpojený, zajištěný a ověřený</b>."
+  - ty: "Baterie se vypnout nedá. Žádné prsteny a hodinky, izolované nářadí, štít. Řadu nejdřív rozpojíme na čtyři části po 120 voltech."
+  - bohdan: "Zátěž jsem převedl na druhý záložní zdroj. Tenhle má vypnutý vstup, výstup i jistič baterií, je <b>zajištěný a ověřený</b>."
   - viktor: "Baterie číslo jedna: 12,7 voltu. Dvojka taky. Vždyť jsou úplně v pořádku!"
   - ty: "Naprázdno skoro každá. Dej na ni zkoušečku, která ji na chvíli <b>zatíží</b>."
   - viktor: "Klesla na <b>8 voltů</b>. A pod nálepkou je druhá… vyrobeno před devíti lety!"
@@ -48,7 +48,7 @@ mise:
   - "Řada baterií má nebezpečné <b>stejnosměrné napětí</b> a nedá se vypnout. Izolované nářadí, žádné šperky."
   kroky:
   - ["Převést zátěž na druhý zdroj", "Sály nic nepoznaly."]
-  - ["Rozdělit řadu baterií", "Místo 480 V čtyři menší části."]
+  - ["Rozdělit řadu baterií", "Místo 480 V čtyřikrát 120 V."]
   - ["Změřit baterie pod zátěží", "12,7 a pak 8. Usvědčeno."]
   - ["Vrátit prověřené baterie", "Doba zálohy: 41 minut."]
   odmena: 6000
@@ -64,12 +64,12 @@ mise:
   - ty: "Baterie vydrží desítky minut, diesel <b>hodiny i dny</b>. A diesel zase potřebuje čas na start. Jeden překlene začátek, druhý zbytek."
   - viktor: "Svorky startovací baterie: 12,5 voltu. Při startu… <b>6 voltů</b>. A na boku žlutý blesk!"
   - bohdan: "Měnili ji minulý týden zdarma, jako pozornost podniku."
-  - ty: "Drahá pozornost. Nová baterie, čisté svorky a zkontrolovat, že ji <b>nabíječka</b> opravdu dobíjí."
-  - viktor: "Naskočil! Devět vteřin. Proč ale ještě nesvítí všechno?"
-  - bohdan: "Protože všechno nemusí. <b>Zelené</b> zásuvky jsou důležité obvody, ty jede diesel. Bílé a hnědé počkají, až se vrátí síť."
+  - ty: "Drahá pozornost. Nejdřív <b>zablokovat automatický start</b>, ať nám motor nenaskočí pod rukama. Odpojit minus, pak plus, dát novou baterii, očistit svorky a ověřit, že ji nabíječka opravdu dobíjí."
+  - viktor: "Naskočil! Devět vteřin. Takže až vypadne síť, rozsvítí se od něj všechno?"
+  - bohdan: "Ne, všechno nemusí. <b>Zelené</b> zásuvky jsou důležité obvody, ty napájí diesel. Bílé a hnědé počkají, až se vrátí síť."
   - ty: "A velké stroje se připínají postupně. Kdyby všechny motory naskočily naráz, <b>záběrový proud</b> by generátor položil."
   - viktor: "A tenhle velký přepínač?"
-  - ty: "Hlídá, aby se síť a generátor <b>nikdy nespojily</b>. Nejsou sfázované a proud mezi nimi by zničil obojí. A mohl by zabít toho, kdo opravuje vedení."
+  - ty: "Hlídá, aby se síť a generátor <b>nikdy nespojily</b>. Nejsou sfázované a proud mezi nimi by zničil obojí. A napětí z generátoru by ve vypnuté síti mohlo zabít toho, kdo opravuje vedení."
   poznamky:
   - "<b>Dieselagregát</b>: naftový motor otáčí generátorem. Startuje automaticky, ale trvá to sekundy."
   - "<b>Důležité obvody</b>: zelené zásuvky, napájí je při výpadku náhradní zdroj."
@@ -79,9 +79,9 @@ mise:
   - "Agregát se zkouší pravidelně a <b>pod zátěží</b>. Spaliny musí jít ven, obsahují jedovatý oxid uhelnatý."
   kroky:
   - ["Změřit startovací baterii při startu", "6 V. Na takového obra málo."]
-  - ["Vyměnit baterii a prověřit nabíječku", "13,6 V v klidu. Dobíjí."]
+  - ["Zablokovat start a vyměnit baterii", "13,6 V s nabíječkou. Dobíjí."]
   - ["Nastartovat a změřit čas", "Devět sekund."]
-  - ["Vyzkoušet přepnutí obvodů", "Zelené svítí, bílé počkají."]
+  - ["Zkontrolovat rozdělení obvodů", "Zelené na diesel, bílé počkají."]
   odmena: 5800
   dokonceno: "Obr vstává za devět sekund. Bohdan mu poděkoval poklepáním na kapotu."
 - nazev: Sál číslo tři
@@ -90,7 +90,7 @@ mise:
   problem: "Na panelu operačního sálu svítí výstraha izolace. Přístroje běží dál."
   temata: ["Zdravotnická IT soustava"]
   rozhovor:
-  - jana: "Na panelu svítí žlutá výstraha a píská to. Zvuk jsem ztišila. Za hodinu máme <b>plánovanou operaci</b>."
+  - jana: "Na panelu svítí žlutá výstraha a píská to. Za hodinu tu máme <b>operaci</b>."
   - viktor: "Porucha izolace! Kde je chránič? Proč to nevypnul?"
   - ty: "Schválně tu není. Představ si, že by se uprostřed operace kvůli malé poruše <b>vypnul přístroj</b>, který za pacienta dýchá."
   - viktor: "Takže radši riskují úraz?"
@@ -104,9 +104,9 @@ mise:
   - "<b>IT soustava</b>: živé vodiče nejsou přímo spojené se zemí. První porucha nic nevypne."
   - "<b>Hlídač izolačního stavu</b> měří odpor proti zemi a hlásí první poruchu světlem a zvukem."
   - "První poruchu odstraň co nejdřív. <b>Druhá</b> už může být zkrat."
-  - "Zásuvky: <b>žlutá</b> zdravotnická izolovaná soustava, <b>oranžová</b> velmi důležité obvody."
+  - "Zásuvky: <b>žlutá</b> je zdravotnická izolovaná soustava. <b>Oranžová</b> jsou velmi důležité obvody: také izolované, navíc zálohované z UPS bez přerušení."
   - "<b>Pospojování</b>: všechny kovové části kolem pacienta mají stejný potenciál."
-  - "Uvnitř těla nechrání kůže. Srdci může ublížit i proud <b>menší než miliampér</b>."
+  - "Uvnitř těla už kůže nechrání. Srdci může ublížit i proud <b>menší než miliampér</b>."
   kroky:
   - ["Přečíst výstrahu na panelu", "První porucha. Sál běží dál."]
   - ["Odpojovat přístroje po jednom", "Odsávačka. Pískání ustalo."]
@@ -122,10 +122,10 @@ mise:
   rozhovor:
   - alena: "Neoperujeme, oddělení vědí, sestry stojí u přístrojů. Máte můj souhlas. <b>Jednou</b>."
   - bohdan: "Vypínám přívod ze sítě. Tři, dva, jedna…"
-  - viktor: "Chodba zhasla. Ale sály svítí! Ani neblikly."
+  - viktor: "Chodba potemněla, svítí jen nouzová svítidla. Ale sály jedou! Ani neblikly."
   - ty: "To drží záložní zdroj. Počítej vteřiny."
-  - viktor: "…osm, devět. Diesel běží! Jedenáct a chodba s nouzovým osvětlením je zpátky. A <b>zelené</b> zásuvky taky."
-  - bohdan: "Baterie klesly o dvě procenta a už se zase nabíjejí z agregátu. Hlídač izolace mlčí. Vracím síť."
+  - viktor: "…osm, devět. Diesel běží! Jedenáct a důležitá světla na chodbě jsou zpátky. A <b>zelené</b> zásuvky taky."
+  - bohdan: "Baterie klesly sotva o procento a už se zase nabíjejí z agregátu. Hlídač izolace mlčí. Vracím síť."
   - alena: "Děkuji. Za třicet let jsem se u zkoušky poprvé nebála."
   - marta: "Montéři dorazili o půlnoci a místo baterií našli policii. Jeden z nich mluví: Šidlo dnes večer <b>osobně</b> předává svou největší zakázku."
   - viktor: "Kde?"
@@ -140,15 +140,15 @@ mise:
   - ["Vypnout přívod ze sítě", "Sály ani neblikly.", "Záložní zdroje"]
   - ["Změřit náběh agregátu", "Devět sekund do napětí.", "Náhradní zdroj a obvody"]
   - ["Zkontrolovat hlídače izolace", "Všechny sály zelené.", "Zdravotnická IT soustava"]
-  - ["Zapsat protokol a vrátit síť", "Podpis energetika i primářky.", "Zdravotnická IT soustava"]
+  - ["Vrátit síť a zapsat protokol", "Podpis energetika i primářky.", "Zdravotnická IT soustava"]
   odmena: 8000
-  dokonceno: "Nemocnice zhasla na jedenáct sekund a nikdo z pacientů se nevzbudil."
+  dokonceno: "Nemocnice potemněla na jedenáct sekund a nikdo z pacientů se nevzbudil."
 otazky:
   "Záložní zdroje":
   - o: "K čemu je UPS?"
     s: "Při výpadku hned napájí zátěž z baterie"
     n: ["Snižuje účet za elektřinu v noci", "Mění stejnosměrný proud ze sítě na střídavý", "Zvyšuje výkon připojených přístrojů"]
-    v: "Zkratka znamená nepřerušitelný zdroj napájení. Překlene krátký výpadek nebo dobu, než nastartuje agregát."
+    v: "Zkratka znamená zdroj nepřerušovaného napájení. Překlene krátký výpadek nebo dobu, než nastartuje agregát."
     d: 1
   - o: "Čím je zvláštní on-line UPS?"
     s: "Zátěž napájí stále přes střídač, takže nepřepíná"
@@ -195,7 +195,7 @@ otazky:
     d: 2
   - o: "Proč se místnost s olověnými bateriemi větrá?"
     s: "Při nabíjení může unikat vodík"
-    n: ["Baterie potřebují k nabíjení kyslík", "Olovo se na čerstvém vzduchu čistí", "Vlhký vzduch zvyšuje jejich napětí"]
+    n: ["Baterie potřebují k nabíjení kyslík", "Bez větrání by baterie ztratily napětí", "Vlhký vzduch zvyšuje jejich napětí"]
     v: "Vodík se vzduchem tvoří výbušnou směs. Proto se tu větrá, nekouří a nepoužívá otevřený oheň."
     d: 1
   "Náhradní zdroj a obvody":
@@ -206,12 +206,12 @@ otazky:
     d: 1
   - o: "Proč má nemocnice záložní baterie i dieselagregát?"
     s: "Baterie překlenou dobu, než agregát naběhne"
-    n: ["Agregát pracuje ve dne a baterie jen v noci a o víkendu", "Baterie pohánějí motor agregátu, dokud běží", "Každý z nich napájí jinou fázi"]
+    n: ["Agregát je jen náhrada pro případ, že se baterie pokazí", "Baterie slouží jen ke startování agregátu", "Každý z nich napájí jinou fázi"]
     v: "Agregát potřebuje několik sekund na start. Některé přístroje ale nesmějí vypadnout ani na okamžik."
     d: 1
   - o: "Proč přepínač záskoku nesmí spojit síť a generátor dohromady?"
     s: "Nejsou sfázované a proud by je poškodil"
-    n: ["Napětí by se sečetlo na 800 V stejnosměrných", "Generátor by začal vyrábět naftu ze sítě", "Elektroměr by přestal měřit spotřebu"]
+    n: ["Napětí by se sečetlo na 800 V stejnosměrných", "Generátor by se roztočil na dvojnásobné otáčky", "Elektroměr by přestal měřit spotřebu"]
     v: "Mezi zdroji s různou fází napětí by tekl obrovský vyrovnávací proud. Generátor by navíc mohl napájet vypnutou síť, kde někdo pracuje."
     d: 3
   - o: "V nemocnici vypadla síť. Která zásuvka podle obvyklého barevného značení patří k obvodům s dieselagregátem?"
@@ -221,7 +221,7 @@ otazky:
     d: 1
   - o: "Co se stane při výpadku sítě s méně důležitými obvody?"
     s: "Zůstanou bez napětí, dokud se síť nevrátí"
-    n: ["Přepnou se na baterie nepřerušitelného zdroje", "Napájí je agregát polovičním napětím", "Zůstanou pod napětím ještě dvě minuty"]
+    n: ["Přepnou se na baterie záložního zdroje UPS", "Napájí je agregát polovičním napětím", "Zůstanou pod napětím ještě dvě minuty"]
     v: "Náhradní zdroj má omezený výkon. Proto se předem rozhodne, co musí jet, a co může počkat."
     d: 2
   - o: "Agregát spotřebuje při plné zátěži 50 litrů nafty za hodinu. V nádrži je 600 litrů. Jak dlouho vydrží?"
@@ -232,7 +232,7 @@ otazky:
     d: 1
   - o: "Proč se agregát pravidelně zkouší i se skutečnou zátěží?"
     s: "Ukáže se, zda odběr opravdu převezme"
-    n: ["Motor si tím zvyšuje výkon", "Nafta by se jinak v nádrži vypařila", "Generátor se tím znovu zmagnetuje na rok"]
+    n: ["Motor si tím zvyšuje výkon", "Startovací baterie se jinak nedá dobít", "Generátor se tím znovu zmagnetuje na rok"]
     v: "Při běhu naprázdno se neprojeví slabé palivové čerpadlo, špatný regulátor ani přepínač. Bez zátěže se navíc motor zanáší."
     d: 2
   - o: "Proč nesmí přenosná elektrocentrála běžet v garáži nebo ve sklepě?"
@@ -248,7 +248,7 @@ otazky:
     d: 2
   - o: "Proč se po výpadku připojují velké motory k agregátu postupně?"
     s: "Součet záběrových proudů by ho přetížil"
-    n: ["Motory by se točily každý jiným směrem a rychlostí", "Agregát umí napájet jen jeden motor", "Baterie by se přitom nestihly nabít"]
+    n: ["Motory by se rozběhly opačným směrem", "Agregát umí napájet jen jeden motor", "Baterie by se přitom nestihly nabít"]
     v: "Motor bere při rozběhu několikanásobek proudu. Kdyby naskočily všechny naráz, napětí a kmitočet generátoru by se propadly."
     d: 2
   "Zdravotnická IT soustava":
@@ -262,9 +262,9 @@ otazky:
     n: ["Hned vypne všechny přístroje na sále", "Přepne sál na dieselagregát", "Sníží napětí na 24 V"]
     v: "První porucha neuzavře obvod. Personál dokončí výkon a vadný přístroj se potom najde a vyřadí."
     d: 1
-  - o: "Proč na životně důležitých zásuvkách sálu nestačí jen obyčejný chránič?"
+  - o: "Proč se zásuvky pro životně důležité přístroje na sále nechrání jen obyčejným chráničem?"
     s: "Vypnul by i přístroj, na kterém závisí život"
-    n: ["Chránič nefunguje při umělém osvětlení", "Lékařské přístroje nemají unikající proud", "Chránič by rušil měření srdeční činnosti"]
+    n: ["Chránič se vyrábí jen pro trojfázové obvody", "Lékařské přístroje nemají unikající proud", "Chránič by rušil měření srdeční činnosti"]
     v: "Chránič při poruše vypíná, a to je tu nebezpečné. Soustava IT ochrání pacienta, a přitom přístroj nechá běžet."
     d: 1
   - o: "Proč se první porucha v IT soustavě musí co nejdřív odstranit?"
@@ -298,9 +298,9 @@ otazky:
     v: "Žlutá je pro přístroje, které se nesmějí vypnout při první závadě izolace. Bílá slouží pro úklid a běžné spotřebiče."
     d: 2
   - o: "Proč je pacient při operaci na elektrický proud citlivější než zdravý člověk na chodbě?"
-    s: "Proud může jít tělem přímo přes srdce"
+    s: "Nástroje v těle obcházejí kůži, která proud brzdí"
     n: ["Při operaci má kůže větší odpor", "Operační stůl zesiluje napětí", "Sterilní kůže vede proud lépe než voda"]
-    v: "Kůže většinu proudu obvykle zadrží. Nástroje a katetry ji obcházejí, takže srdci může ublížit i proud menší než miliampér."
+    v: "Suchá kůže má velký odpor a proud omezí. Přes katetr nebo nástroj může jít proud rovnou k srdci, a tomu ublíží i méně než miliampér."
     d: 3
 zaver:
 - alena: "Až budete někdy něco potřebovat… raději ať nic nepotřebujete. Ale dveře máte otevřené."

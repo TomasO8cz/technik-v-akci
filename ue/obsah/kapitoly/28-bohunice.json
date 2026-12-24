@@ -103,11 +103,11 @@
     },
     {
      "kdo": "ty",
-     "text": "Baterie se vypnout nedá. Žádné prsteny a hodinky, izolované nářadí, štít. Řadu nejdřív rozpojíme uprostřed na menší části."
+     "text": "Baterie se vypnout nedá. Žádné prsteny a hodinky, izolované nářadí, štít. Řadu nejdřív rozpojíme na čtyři části po 120 voltech."
     },
     {
      "kdo": "bohdan",
-     "text": "Zátěž jsem převedl na druhý záložní zdroj. Tenhle je v servisním režimu, <b>odpojený, zajištěný a ověřený</b>."
+     "text": "Zátěž jsem převedl na druhý záložní zdroj. Tenhle má vypnutý vstup, výstup i jistič baterií, je <b>zajištěný a ověřený</b>."
     },
     {
      "kdo": "viktor",
@@ -150,7 +150,7 @@
     },
     {
      "nazev": "Rozdělit řadu baterií",
-     "hlaska": "Místo 480 V čtyři menší části.",
+     "hlaska": "Místo 480 V čtyřikrát 120 V.",
      "tema": "Záložní zdroje"
     },
     {
@@ -205,15 +205,15 @@
     },
     {
      "kdo": "ty",
-     "text": "Drahá pozornost. Nová baterie, čisté svorky a zkontrolovat, že ji <b>nabíječka</b> opravdu dobíjí."
+     "text": "Drahá pozornost. Nejdřív <b>zablokovat automatický start</b>, ať nám motor nenaskočí pod rukama. Odpojit minus, pak plus, dát novou baterii, očistit svorky a ověřit, že ji nabíječka opravdu dobíjí."
     },
     {
      "kdo": "viktor",
-     "text": "Naskočil! Devět vteřin. Proč ale ještě nesvítí všechno?"
+     "text": "Naskočil! Devět vteřin. Takže až vypadne síť, rozsvítí se od něj všechno?"
     },
     {
      "kdo": "bohdan",
-     "text": "Protože všechno nemusí. <b>Zelené</b> zásuvky jsou důležité obvody, ty jede diesel. Bílé a hnědé počkají, až se vrátí síť."
+     "text": "Ne, všechno nemusí. <b>Zelené</b> zásuvky jsou důležité obvody, ty napájí diesel. Bílé a hnědé počkají, až se vrátí síť."
     },
     {
      "kdo": "ty",
@@ -225,7 +225,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Hlídá, aby se síť a generátor <b>nikdy nespojily</b>. Nejsou sfázované a proud mezi nimi by zničil obojí. A mohl by zabít toho, kdo opravuje vedení."
+     "text": "Hlídá, aby se síť a generátor <b>nikdy nespojily</b>. Nejsou sfázované a proud mezi nimi by zničil obojí. A napětí z generátoru by ve vypnuté síti mohlo zabít toho, kdo opravuje vedení."
     }
    ],
    "poznamky": [
@@ -243,8 +243,8 @@
      "tema": "Náhradní zdroj a obvody"
     },
     {
-     "nazev": "Vyměnit baterii a prověřit nabíječku",
-     "hlaska": "13,6 V v klidu. Dobíjí.",
+     "nazev": "Zablokovat start a vyměnit baterii",
+     "hlaska": "13,6 V s nabíječkou. Dobíjí.",
      "tema": "Náhradní zdroj a obvody"
     },
     {
@@ -253,8 +253,8 @@
      "tema": "Náhradní zdroj a obvody"
     },
     {
-     "nazev": "Vyzkoušet přepnutí obvodů",
-     "hlaska": "Zelené svítí, bílé počkají.",
+     "nazev": "Zkontrolovat rozdělení obvodů",
+     "hlaska": "Zelené na diesel, bílé počkají.",
      "tema": "Náhradní zdroj a obvody"
     }
    ],
@@ -279,7 +279,7 @@
    "rozhovor": [
     {
      "kdo": "jana",
-     "text": "Na panelu svítí žlutá výstraha a píská to. Zvuk jsem ztišila. Za hodinu máme <b>plánovanou operaci</b>."
+     "text": "Na panelu svítí žlutá výstraha a píská to. Za hodinu tu máme <b>operaci</b>."
     },
     {
      "kdo": "viktor",
@@ -322,9 +322,9 @@
     "<b>IT soustava</b>: živé vodiče nejsou přímo spojené se zemí. První porucha nic nevypne.",
     "<b>Hlídač izolačního stavu</b> měří odpor proti zemi a hlásí první poruchu světlem a zvukem.",
     "První poruchu odstraň co nejdřív. <b>Druhá</b> už může být zkrat.",
-    "Zásuvky: <b>žlutá</b> zdravotnická izolovaná soustava, <b>oranžová</b> velmi důležité obvody.",
+    "Zásuvky: <b>žlutá</b> je zdravotnická izolovaná soustava. <b>Oranžová</b> jsou velmi důležité obvody: také izolované, navíc zálohované z UPS bez přerušení.",
     "<b>Pospojování</b>: všechny kovové části kolem pacienta mají stejný potenciál.",
-    "Uvnitř těla nechrání kůže. Srdci může ublížit i proud <b>menší než miliampér</b>."
+    "Uvnitř těla už kůže nechrání. Srdci může ublížit i proud <b>menší než miliampér</b>."
    ],
    "kroky": [
     {
@@ -379,7 +379,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Chodba zhasla. Ale sály svítí! Ani neblikly."
+     "text": "Chodba potemněla, svítí jen nouzová svítidla. Ale sály jedou! Ani neblikly."
     },
     {
      "kdo": "ty",
@@ -387,11 +387,11 @@
     },
     {
      "kdo": "viktor",
-     "text": "…osm, devět. Diesel běží! Jedenáct a chodba s nouzovým osvětlením je zpátky. A <b>zelené</b> zásuvky taky."
+     "text": "…osm, devět. Diesel běží! Jedenáct a důležitá světla na chodbě jsou zpátky. A <b>zelené</b> zásuvky taky."
     },
     {
      "kdo": "bohdan",
-     "text": "Baterie klesly o dvě procenta a už se zase nabíjejí z agregátu. Hlídač izolace mlčí. Vracím síť."
+     "text": "Baterie klesly sotva o procento a už se zase nabíjejí z agregátu. Hlídač izolace mlčí. Vracím síť."
     },
     {
      "kdo": "alena",
@@ -442,13 +442,13 @@
      "tema": "Zdravotnická IT soustava"
     },
     {
-     "nazev": "Zapsat protokol a vrátit síť",
+     "nazev": "Vrátit síť a zapsat protokol",
      "hlaska": "Podpis energetika i primářky.",
      "tema": "Zdravotnická IT soustava"
     }
    ],
    "odmena": 8000,
-   "dokonceno": "Nemocnice zhasla na jedenáct sekund a nikdo z pacientů se nevzbudil."
+   "dokonceno": "Nemocnice potemněla na jedenáct sekund a nikdo z pacientů se nevzbudil."
   }
  ],
  "zaver": [
@@ -485,7 +485,7 @@
     "Zvyšuje výkon připojených přístrojů"
    ],
    "spravna": 0,
-   "vysvetleni": "Zkratka znamená nepřerušitelný zdroj napájení. Překlene krátký výpadek nebo dobu, než nastartuje agregát.",
+   "vysvetleni": "Zkratka znamená zdroj nepřerušovaného napájení. Překlene krátký výpadek nebo dobu, než nastartuje agregát.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -619,7 +619,7 @@
    "moznosti": [
     "Při nabíjení může unikat vodík",
     "Baterie potřebují k nabíjení kyslík",
-    "Olovo se na čerstvém vzduchu čistí",
+    "Bez větrání by baterie ztratily napětí",
     "Vlhký vzduch zvyšuje jejich napětí"
    ],
    "spravna": 0,
@@ -648,8 +648,8 @@
    "text": "Proč má nemocnice záložní baterie i dieselagregát?",
    "moznosti": [
     "Baterie překlenou dobu, než agregát naběhne",
-    "Agregát pracuje ve dne a baterie jen v noci a o víkendu",
-    "Baterie pohánějí motor agregátu, dokud běží",
+    "Agregát je jen náhrada pro případ, že se baterie pokazí",
+    "Baterie slouží jen ke startování agregátu",
     "Každý z nich napájí jinou fázi"
    ],
    "spravna": 0,
@@ -664,7 +664,7 @@
    "moznosti": [
     "Nejsou sfázované a proud by je poškodil",
     "Napětí by se sečetlo na 800 V stejnosměrných",
-    "Generátor by začal vyrábět naftu ze sítě",
+    "Generátor by se roztočil na dvojnásobné otáčky",
     "Elektroměr by přestal měřit spotřebu"
    ],
    "spravna": 0,
@@ -693,7 +693,7 @@
    "text": "Co se stane při výpadku sítě s méně důležitými obvody?",
    "moznosti": [
     "Zůstanou bez napětí, dokud se síť nevrátí",
-    "Přepnou se na baterie nepřerušitelného zdroje",
+    "Přepnou se na baterie záložního zdroje UPS",
     "Napájí je agregát polovičním napětím",
     "Zůstanou pod napětím ještě dvě minuty"
    ],
@@ -725,7 +725,7 @@
    "moznosti": [
     "Ukáže se, zda odběr opravdu převezme",
     "Motor si tím zvyšuje výkon",
-    "Nafta by se jinak v nádrži vypařila",
+    "Startovací baterie se jinak nedá dobít",
     "Generátor se tím znovu zmagnetuje na rok"
    ],
    "spravna": 0,
@@ -770,7 +770,7 @@
    "text": "Proč se po výpadku připojují velké motory k agregátu postupně?",
    "moznosti": [
     "Součet záběrových proudů by ho přetížil",
-    "Motory by se točily každý jiným směrem a rychlostí",
+    "Motory by se rozběhly opačným směrem",
     "Agregát umí napájet jen jeden motor",
     "Baterie by se přitom nestihly nabít"
    ],
@@ -812,10 +812,10 @@
   {
    "id": "28-c03",
    "tema": "Zdravotnická IT soustava",
-   "text": "Proč na životně důležitých zásuvkách sálu nestačí jen obyčejný chránič?",
+   "text": "Proč se zásuvky pro životně důležité přístroje na sále nechrání jen obyčejným chráničem?",
    "moznosti": [
     "Vypnul by i přístroj, na kterém závisí život",
-    "Chránič nefunguje při umělém osvětlení",
+    "Chránič se vyrábí jen pro trojfázové obvody",
     "Lékařské přístroje nemají unikající proud",
     "Chránič by rušil měření srdeční činnosti"
    ],
@@ -919,13 +919,13 @@
    "tema": "Zdravotnická IT soustava",
    "text": "Proč je pacient při operaci na elektrický proud citlivější než zdravý člověk na chodbě?",
    "moznosti": [
-    "Proud může jít tělem přímo přes srdce",
+    "Nástroje v těle obcházejí kůži, která proud brzdí",
     "Při operaci má kůže větší odpor",
     "Operační stůl zesiluje napětí",
     "Sterilní kůže vede proud lépe než voda"
    ],
    "spravna": 0,
-   "vysvetleni": "Kůže většinu proudu obvykle zadrží. Nástroje a katetry ji obcházejí, takže srdci může ublížit i proud menší než miliampér.",
+   "vysvetleni": "Suchá kůže má velký odpor a proud omezí. Přes katetr nebo nástroj může jít proud rovnou k srdci, a tomu ublíží i méně než miliampér.",
    "obtiznost": 3,
    "cas": 60
   }

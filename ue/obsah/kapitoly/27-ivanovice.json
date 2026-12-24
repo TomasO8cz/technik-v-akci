@@ -73,7 +73,7 @@
   },
   {
    "kdo": "marta",
-   "text": "A stánek se žlutým bleskem prodává kabely se slevou padesát procent. Prosím, rychle a slušně."
+   "text": "A stánek se žlutým bleskem prodává kabely s padesátiprocentní slevou. Prosím, rychle a slušně."
   }
  ],
  "mise": [
@@ -95,11 +95,11 @@
    "rozhovor": [
     {
      "kdo": "filip",
-     "text": "Já jsem tu první den! Kabel má napsáno 32 ampérů a zapadne. Tak co je na něm špatně?"
+     "text": "Já jsem na stánku první den! Na kabelu je napsáno <b>32 ampérů</b> a do stanice pasuje. Tak co je na něm špatně?"
     },
     {
      "kdo": "ty",
-     "text": "Nabíjení zastavit na stanici, počkat, až se <b>zámek uvolní</b>, a kabel vytáhnout. Nikdy ne silou."
+     "text": "Nejdřív <b>ukončit nabíjení</b> na stanici. Počkat, až se zámek uvolní a kabel zchladne, a teprve pak ho vytáhnout. Nikdy ne silou."
     },
     {
      "kdo": "viktor",
@@ -225,11 +225,11 @@
     },
     {
      "kdo": "viktor",
-     "text": "Do večera potřebuješ 90 kilometrů. Při spotřebě 20 na sto je to 18 kilowatthodin. Ty už skoro máš!"
+     "text": "Do večera potřebuješ 90 kilometrů. Při spotřebě 20 na sto je to <b>18 kilowatthodin</b>. Dvanáct už v baterii máš. Stačí dobít deset, i s rezervou."
     },
     {
      "kdo": "honza",
-     "text": "Takže jsem tu čekal hodinu zbytečně. Dík. A tady máš balík, je pro vás."
+     "text": "Takže necelá hodina místo tří. Dík. A tady máš balík, je pro vás."
     }
    ],
    "poznamky": [
@@ -237,7 +237,7 @@
     "Střídavé nabíjení omezuje <b>palubní nabíječka</b> v autě, ne jen stanice.",
     "Doba: <b>energie děleno výkonem</b>. K tomu přičti ztráty.",
     "Nad 80 procent se rychlonabíjení <b>zpomaluje</b>, chrání se tím baterie.",
-    "Dojezd: energie v baterii děleno spotřebou na 100 km, krát 100.",
+    "Dojezd: energie v baterii dělená spotřebou na 100 km, krát 100.",
     "V zimě je dojezd kratší: z baterie se <b>topí</b> a studená baterie dává méně."
    ],
    "kroky": [
@@ -248,12 +248,12 @@
     },
     {
      "nazev": "Spočítat potřebnou energii",
-     "hlaska": "Do večera stačí 18 kWh.",
+     "hlaska": "Stačí dobít 10 kWh.",
      "tema": "Výkon a čas nabíjení"
     },
     {
      "nazev": "Spočítat dobu nabíjení",
-     "hlaska": "Hodina a tři čtvrtě, ne celý den.",
+     "hlaska": "Necelá hodina, ne tři.",
      "tema": "Výkon a čas nabíjení"
     },
     {
@@ -276,14 +276,14 @@
     "lat": 49.26836,
     "lon": 16.56664
    },
-   "problem": "Když se zapojí šesté auto, zhasne celé parkoviště i kavárna.",
+   "problem": "Když se zapojí čtvrté auto, za chvíli zhasne celé parkoviště i kavárna.",
    "temata": [
     "Ochrana a řízení zátěže"
    ],
    "rozhovor": [
     {
      "kdo": "kamila",
-     "text": "Máme šest stanic po 22 kilowattech. Pět aut dobrý, šesté a <b>tma</b>. A kavárna plná lidí."
+     "text": "Máme šest stanic po <b>22 kilowattech</b>. Tři auta v pořádku, se čtvrtým za chvíli tma. A kavárna plná lidí."
     },
     {
      "kdo": "viktor",
@@ -291,7 +291,7 @@
     },
     {
      "kdo": "ty",
-     "text": "A shoří kabel. Jistič chrání přívod, ten se zvětšit nedá jen tak. Šestkrát 22 je <b>132 kilowattů</b>. Kolik má přívod pro nabíjení?"
+     "text": "A shoří kabel. Jistič chrání přívodní kabel, a proto ho nejde jen tak vyměnit za větší. Šestkrát 22 je <b>132 kilowattů</b>. Kolik unese přívod?"
     },
     {
      "kdo": "kamila",
@@ -299,7 +299,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Takže budou stanice spolupracovat. <b>Řízení zátěže</b> rozdělí 66 kilowattů na šest aut po 11. Když jedno odjede, ostatní dostanou víc."
+     "text": "Čtyři auta po 22 chtějí 88. Proto <b>řízení zátěže</b>: měří celý přívod a rozdělí nejvýš 66 kilowattů, tedy šesti autům po 11. Když kavárna zapne troubu, trochu ubere. Když auto odjede, ostatní dostanou víc."
     },
     {
      "kdo": "viktor",
@@ -307,7 +307,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Dvě chyby. Každé místo má mít <b>vlastní chránič</b> do 30 miliampérů, aby porucha jednoho auta nevypnula všechny."
+     "text": "Dvě chyby. Tenhle společný půjde ven. Každé místo má mít <b>vlastní chránič</b> do 30 miliampérů, aby porucha jednoho auta nevypnula všechny."
     },
     {
      "kdo": "viktor",
@@ -315,7 +315,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Z nabíječky v autě může unikat <b>hladký stejnosměrný proud</b>. Ten běžný chránič přesytí a potom nevypne nic. Proto typ B, nebo typ A a hlídání stejnosměrného proudu od 6 miliampérů."
+     "text": "Z nabíječky v autě může unikat <b>hladký stejnosměrný proud</b>. Takový proud běžný chránič přesytí a ten pak při poruše nevypne. Proto typ B, nebo typ A a hlídání stejnosměrného proudu od 6 miliampérů."
     },
     {
      "kdo": "kamila",
@@ -323,7 +323,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Méně než jedno shořelé parkoviště. Vypnuto, zajištěno, ověřeno. Můžeme začít."
+     "text": "Méně než jedno shořelé parkoviště. Vypnuto, zajištěno, ověřeno, živé části vedle zakryté. Můžeme začít."
     }
    ],
    "poznamky": [
@@ -342,7 +342,7 @@
     },
     {
      "nazev": "Osadit chránič každému místu",
-     "hlaska": "Šest míst, šest chráničů.",
+     "hlaska": "Společný typ AC ven, šest nových dovnitř.",
      "tema": "Ochrana a řízení zátěže"
     },
     {
@@ -351,8 +351,8 @@
      "tema": "Ochrana a řízení zátěže"
     },
     {
-     "nazev": "Zapojit šest aut najednou",
-     "hlaska": "Svítí i kavárna.",
+     "nazev": "Změřit chrániče a pak zapojit šest aut",
+     "hlaska": "Vypínají včas, kavárna svítí.",
      "tema": "Ochrana a řízení zátěže"
     }
    ],
@@ -395,7 +395,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Na každé auto 11 kilowattů. Páté odjelo a ostatní mají přes 13. Ono to <b>dýchá</b>!"
+     "text": "Na každé auto 11 kilowattů. Jedno odjelo a zbylých pět má přes 13. Ono to <b>dýchá</b>!"
     },
     {
      "kdo": "honza",
@@ -439,8 +439,8 @@
      "tema": "Režimy a konektory"
     },
     {
-     "nazev": "Změřit časy chráničů",
-     "hlaska": "Všech šest vypne včas.",
+     "nazev": "Změřit ochranný vodič, izolaci a chrániče",
+     "hlaska": "Vše v mezích, všech šest vypne včas.",
      "tema": "Ochrana a řízení zátěže"
     },
     {
@@ -537,7 +537,7 @@
    "text": "Co má konektor CCS navíc proti konektoru Typ 2?",
    "moznosti": [
     "Dva silné kontakty pro stejnosměrný proud",
-    "Dva kontakty pro napájení přívěsu",
+    "Druhý ochranný vodič pro větší proud",
     "Pojistku, kterou může řidič vyměnit",
     "Čtvrtou fázi pro rychlejší nabíjení"
    ],
@@ -766,7 +766,7 @@
   {
    "id": "27-b09",
    "tema": "Výkon a čas nabíjení",
-   "text": "Auto spotřebuje 18 kWh na 100 km. Jak daleko dojede s 45 kWh?",
+   "text": "Auto spotřebuje 18 kWh na 100 km. Jak daleko dojede se 45 kWh?",
    "moznosti": [
     "250 km",
     "810 km",
@@ -797,15 +797,15 @@
   {
    "id": "27-c01",
    "tema": "Ochrana a řízení zátěže",
-   "text": "Centrum má šest stanic po 22 kW, ale přívod jen na 69 kW. Co je správné řešení?",
+   "text": "Centrum má šest stanic po 22 kW, ale přívod jen na 69 kW. Jak bezpečně nabíjet všech šest aut najednou?",
    "moznosti": [
     "Řízení, které výkon rozdělí mezi auta",
     "Hlavní jistič s vyšším proudem",
-    "Střídat auta, vždy jen jedno",
+    "Šest samostatných jističů po 32 A bez řízení",
     "Zapojit všechny stanice na jednu fázi"
    ],
    "spravna": 0,
-   "vysvetleni": "Větší jistič by dovolil přetížit kabel. Řízení zátěže hlídá celkový odběr a výkon plynule rozděluje.",
+   "vysvetleni": "Větší jistič by dovolil přetížit kabel a šest jističů po 32 A celkový odběr nesníží. Řízení zátěže hlídá součet a výkon plynule rozděluje.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -848,7 +848,7 @@
     "Přesytí jeho jádro a chránič nevypne",
     "Zvýší jeho citlivost a chránič shoří",
     "Obrátí v něm fázi a střední vodič",
-    "Ochladí jeho cívku a ta se zmenší"
+    "Rozpojí obvod zkušebního tlačítka"
    ],
    "spravna": 0,
    "vysvetleni": "Součtový transformátor chrániče reaguje na změny magnetického toku. Stálý tok ho nasytí a skutečnou poruchu už nepozná.",
@@ -942,7 +942,7 @@
     "Stanice tehdy nepotřebuje chránič"
    ],
    "spravna": 0,
-   "vysvetleni": "Večer se odběr sčítá s domácnostmi. V noci je spotřeba malá a v poledne pomáhají solární elektrárny, bývá i levnější cena.",
+   "vysvetleni": "Večer se odběr sčítá s domácnostmi. V noci je spotřeba malá a v poledne pomáhají solární elektrárny, bývá i nižší cena.",
    "obtiznost": 2,
    "cas": 60
   }

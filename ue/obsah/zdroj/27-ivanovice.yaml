@@ -21,7 +21,7 @@ uvod:
 - viktor: "Co je na tom složitého? Zástrčka, zásuvka, káva, hotovo."
 - marta: "Zástrčka pálí, zásuvka taky a káva se nevaří, protože vypadl <b>hlavní jistič</b>."
 - ty: "Auto bere hodiny v kuse tolik co celý dům. Co u lampičky projde, tady shoří."
-- marta: "A stánek se žlutým bleskem prodává kabely se slevou padesát procent. Prosím, rychle a slušně."
+- marta: "A stánek se žlutým bleskem prodává kabely s padesátiprocentní slevou. Prosím, rychle a slušně."
 mise:
 - nazev: Kabel, který lže
   klient: Obchodní centrum v Ivanovicích
@@ -29,8 +29,8 @@ mise:
   problem: "Nabíjecí kabel ze stánku je po půl hodině horký a jeho plášť měkne."
   temata: ["Režimy a konektory"]
   rozhovor:
-  - filip: "Já jsem tu první den! Kabel má napsáno 32 ampérů a zapadne. Tak co je na něm špatně?"
-  - ty: "Nabíjení zastavit na stanici, počkat, až se <b>zámek uvolní</b>, a kabel vytáhnout. Nikdy ne silou."
+  - filip: "Já jsem na stánku první den! Na kabelu je napsáno <b>32 ampérů</b> a do stanice pasuje. Tak co je na něm špatně?"
+  - ty: "Nejdřív <b>ukončit nabíjení</b> na stanici. Počkat, až se zámek uvolní a kabel zchladne, a teprve pak ho vytáhnout. Nikdy ne silou."
   - viktor: "Pálí. A je lehký jako prádelní šňůra."
   - filip: "Jenže ta stanice je chytrá. Kdyby byl kabel slabý, přece by to poznala!"
   - ty: "Pozná jen to, co jí kabel řekne. V zástrčce je malý <b>rezistor</b>. Pro 32 ampérů má mít 220 ohmů, pro 20 ampérů 680."
@@ -69,39 +69,39 @@ mise:
   - ty: "A 36 děleno 11 jsou asi <b>3,3 hodiny</b>. Ve skutečnosti trochu víc, část energie se ztratí jako teplo."
   - honza: "Tři hodiny?! A do stovky?"
   - ty: "Do stovky ještě déle. Skoro plná baterie nesmí přijímat velký proud, a proto se nabíjení ke konci <b>zpomaluje</b>."
-  - viktor: "Do večera potřebuješ 90 kilometrů. Při spotřebě 20 na sto je to 18 kilowatthodin. Ty už skoro máš!"
-  - honza: "Takže jsem tu čekal hodinu zbytečně. Dík. A tady máš balík, je pro vás."
+  - viktor: "Do večera potřebuješ 90 kilometrů. Při spotřebě 20 na sto je to <b>18 kilowatthodin</b>. Dvanáct už v baterii máš. Stačí dobít deset, i s rezervou."
+  - honza: "Takže necelá hodina místo tří. Dík. A tady máš balík, je pro vás."
   poznamky:
   - "Výkon jednofázově: <b>P = U · I</b>. Třífázově: <b>P = √3 · U · I</b>. 16 A dá asi 11 kW, 32 A asi 22 kW."
   - "Střídavé nabíjení omezuje <b>palubní nabíječka</b> v autě, ne jen stanice."
   - "Doba: <b>energie děleno výkonem</b>. K tomu přičti ztráty."
   - "Nad 80 procent se rychlonabíjení <b>zpomaluje</b>, chrání se tím baterie."
-  - "Dojezd: energie v baterii děleno spotřebou na 100 km, krát 100."
+  - "Dojezd: energie v baterii dělená spotřebou na 100 km, krát 100."
   - "V zimě je dojezd kratší: z baterie se <b>topí</b> a studená baterie dává méně."
   kroky:
   - ["Zjistit výkon palubní nabíječky", "11 kW, stojí to v návodu."]
-  - ["Spočítat potřebnou energii", "Do večera stačí 18 kWh."]
-  - ["Spočítat dobu nabíjení", "Hodina a tři čtvrtě, ne celý den."]
+  - ["Spočítat potřebnou energii", "Stačí dobít 10 kWh."]
+  - ["Spočítat dobu nabíjení", "Necelá hodina, ne tři."]
   - ["Uvolnit místo dalšímu", "Honza odjel, fronta tleská."]
   odmena: 3800
   dokonceno: "Honza stihl všech čtyřicet balíků. V tom našem byla nová kávová konvice."
 - nazev: Hlavní jistič to vzdal
   klient: Obchodní centrum v Ivanovicích
   misto: ["rozvodna obchodního centra", "průmysl", "Hatě", 49.26836, 16.56664]
-  problem: "Když se zapojí šesté auto, zhasne celé parkoviště i kavárna."
+  problem: "Když se zapojí čtvrté auto, za chvíli zhasne celé parkoviště i kavárna."
   temata: ["Ochrana a řízení zátěže"]
   rozhovor:
-  - kamila: "Máme šest stanic po 22 kilowattech. Pět aut dobrý, šesté a <b>tma</b>. A kavárna plná lidí."
+  - kamila: "Máme šest stanic po <b>22 kilowattech</b>. Tři auta v pořádku, se čtvrtým za chvíli tma. A kavárna plná lidí."
   - viktor: "Dáme větší jistič!"
-  - ty: "A shoří kabel. Jistič chrání přívod, ten se zvětšit nedá jen tak. Šestkrát 22 je <b>132 kilowattů</b>. Kolik má přívod pro nabíjení?"
+  - ty: "A shoří kabel. Jistič chrání přívodní kabel, a proto ho nejde jen tak vyměnit za větší. Šestkrát 22 je <b>132 kilowattů</b>. Kolik unese přívod?"
   - kamila: "Podle smlouvy 100 ampérů na fázi. To je asi 69 kilowattů."
-  - ty: "Takže budou stanice spolupracovat. <b>Řízení zátěže</b> rozdělí 66 kilowattů na šest aut po 11. Když jedno odjede, ostatní dostanou víc."
+  - ty: "Čtyři auta po 22 chtějí 88. Proto <b>řízení zátěže</b>: měří celý přívod a rozdělí nejvýš 66 kilowattů, tedy šesti autům po 11. Když kavárna zapne troubu, trochu ubere. Když auto odjede, ostatní dostanou víc."
   - viktor: "Tady je jeden chránič pro všech šest stanic. Typ <b>AC</b>. A na něm žlutý blesk."
-  - ty: "Dvě chyby. Každé místo má mít <b>vlastní chránič</b> do 30 miliampérů, aby porucha jednoho auta nevypnula všechny."
+  - ty: "Dvě chyby. Tenhle společný půjde ven. Každé místo má mít <b>vlastní chránič</b> do 30 miliampérů, aby porucha jednoho auta nevypnula všechny."
   - viktor: "A ta druhá?"
-  - ty: "Z nabíječky v autě může unikat <b>hladký stejnosměrný proud</b>. Ten běžný chránič přesytí a potom nevypne nic. Proto typ B, nebo typ A a hlídání stejnosměrného proudu od 6 miliampérů."
+  - ty: "Z nabíječky v autě může unikat <b>hladký stejnosměrný proud</b>. Takový proud běžný chránič přesytí a ten pak při poruše nevypne. Proto typ B, nebo typ A a hlídání stejnosměrného proudu od 6 miliampérů."
   - kamila: "Kolik to bude stát?"
-  - ty: "Méně než jedno shořelé parkoviště. Vypnuto, zajištěno, ověřeno. Můžeme začít."
+  - ty: "Méně než jedno shořelé parkoviště. Vypnuto, zajištěno, ověřeno, živé části vedle zakryté. Můžeme začít."
   poznamky:
   - "Větší jistič neřeší přetížený přívod. Shořel by <b>kabel</b>."
   - "<b>Řízení zátěže</b> dělí dostupný výkon mezi připojená auta."
@@ -111,9 +111,9 @@ mise:
   - "Kouří se z auta? <b>Odejdi, varuj ostatní, volej 150.</b> Nehas sám baterii."
   kroky:
   - ["Vypnout, zajistit a ověřit", "Parkoviště počká, bezpečí ne."]
-  - ["Osadit chránič každému místu", "Šest míst, šest chráničů."]
+  - ["Osadit chránič každému místu", "Společný typ AC ven, šest nových dovnitř."]
   - ["Nastavit řízení zátěže", "66 kW pro všechny dohromady."]
-  - ["Zapojit šest aut najednou", "Svítí i kavárna."]
+  - ["Změřit chrániče a pak zapojit šest aut", "Vypínají včas, kavárna svítí."]
   odmena: 5000
   dokonceno: "Šest aut, šest chráničů a žádná tma. Kamila pustila kávu zdarma."
 - nazev: Den elektromobility, druhý pokus
@@ -126,7 +126,7 @@ mise:
   - ty: "Až po měření. Zkušební přístroj <b>předstírá auto</b> a ukáže, jestli stanice pustí proud jen tehdy, když smí."
   - viktor: "Připojeno, ochranný vodič schválně přerušený… Stanice <b>odmítla</b>. Hodná."
   - ty: "Teď chráničům změříme čas vypnutí. A nakonec šest aut naráz."
-  - viktor: "Na každé auto 11 kilowattů. Páté odjelo a ostatní mají přes 13. Ono to <b>dýchá</b>!"
+  - viktor: "Na každé auto 11 kilowattů. Jedno odjelo a zbylých pět má přes 13. Ono to <b>dýchá</b>!"
   - honza: "Prší. Můžu nabíjet i v dešti?"
   - ty: "Ano. Zařízení jsou na to stavěná, konektory těsní a napětí v nich není, dokud nejsou zasunuté. Ale s <b>prasklou zástrčkou</b> nikdy, ani za sucha."
   - filip: "Já jsem si vzpomněl. Včera večer jsme nakládali <b>baterie</b>. Těžké, staré, přelepené novou nálepkou. Prý do záložních zdrojů."
@@ -140,7 +140,7 @@ mise:
   kroky:
   - ["Zkontrolovat kabely a konektory", "Bez prasklin, správný rezistor.", "Režimy a konektory"]
   - ["Vyzkoušet stanici bez ochranného vodiče", "Odmítla nabíjet. Správně.", "Režimy a konektory"]
-  - ["Změřit časy chráničů", "Všech šest vypne včas.", "Ochrana a řízení zátěže"]
+  - ["Změřit ochranný vodič, izolaci a chrániče", "Vše v mezích, všech šest vypne včas.", "Ochrana a řízení zátěže"]
   - ["Změřit skutečný výkon stanice", "11 kW na auto, jak má být.", "Výkon a čas nabíjení"]
   - ["Vyzkoušet řízení zátěže", "Auto odjede, ostatní zrychlí.", "Ochrana a řízení zátěže"]
   - ["Vyvěsit tabulku s dobou nabíjení", "Kilowatty a hodiny, žádná kouzla.", "Výkon a čas nabíjení"]
@@ -165,7 +165,7 @@ otazky:
     d: 2
   - o: "Co má konektor CCS navíc proti konektoru Typ 2?"
     s: "Dva silné kontakty pro stejnosměrný proud"
-    n: ["Dva kontakty pro napájení přívěsu", "Pojistku, kterou může řidič vyměnit", "Čtvrtou fázi pro rychlejší nabíjení"]
+    n: ["Druhý ochranný vodič pro větší proud", "Pojistku, kterou může řidič vyměnit", "Čtvrtou fázi pro rychlejší nabíjení"]
     v: "Díky tomu má auto jednu zásuvku pro střídavé i stejnosměrné nabíjení. Dolní dva kontakty vedou velký proud do baterie."
     d: 2
   - o: "Kdy pustí nabíjecí stanice napětí do kabelu?"
@@ -248,7 +248,7 @@ otazky:
     v: "Účinnost je 36 kWh / 40 kWh = 0,9, tedy 90 %. Zbytek ohřál nabíječku, kabel a baterii."
     vyp: "36 / 40 * 100"
     d: 2
-  - o: "Auto spotřebuje 18 kWh na 100 km. Jak daleko dojede s 45 kWh?"
+  - o: "Auto spotřebuje 18 kWh na 100 km. Jak daleko dojede se 45 kWh?"
     s: "250 km"
     n: ["810 km", "180 km", "400 km"]
     v: "45 / 18 = 2,5, tedy dvaapůlkrát 100 km. Vyjde 250 km."
@@ -260,10 +260,10 @@ otazky:
     v: "Vytápění kabiny a baterie odebírá energii navíc. Chemické děje v chladné baterii jsou pomalejší a její odpor je větší."
     d: 1
   "Ochrana a řízení zátěže":
-  - o: "Centrum má šest stanic po 22 kW, ale přívod jen na 69 kW. Co je správné řešení?"
+  - o: "Centrum má šest stanic po 22 kW, ale přívod jen na 69 kW. Jak bezpečně nabíjet všech šest aut najednou?"
     s: "Řízení, které výkon rozdělí mezi auta"
-    n: ["Hlavní jistič s vyšším proudem", "Střídat auta, vždy jen jedno", "Zapojit všechny stanice na jednu fázi"]
-    v: "Větší jistič by dovolil přetížit kabel. Řízení zátěže hlídá celkový odběr a výkon plynule rozděluje."
+    n: ["Hlavní jistič s vyšším proudem", "Šest samostatných jističů po 32 A bez řízení", "Zapojit všechny stanice na jednu fázi"]
+    v: "Větší jistič by dovolil přetížit kabel a šest jističů po 32 A celkový odběr nesníží. Řízení zátěže hlídá součet a výkon plynule rozděluje."
     d: 1
   - o: "Pro nabíjení je k dispozici 66 kW a nabíjí se šest stejných aut. Kolik dostane každé?"
     s: "11 kW"
@@ -278,7 +278,7 @@ otazky:
     d: 2
   - o: "Jak může hladký stejnosměrný unikající proud vyřadit běžný chránič typu A?"
     s: "Přesytí jeho jádro a chránič nevypne"
-    n: ["Zvýší jeho citlivost a chránič shoří", "Obrátí v něm fázi a střední vodič", "Ochladí jeho cívku a ta se zmenší"]
+    n: ["Zvýší jeho citlivost a chránič shoří", "Obrátí v něm fázi a střední vodič", "Rozpojí obvod zkušebního tlačítka"]
     v: "Součtový transformátor chrániče reaguje na změny magnetického toku. Stálý tok ho nasytí a skutečnou poruchu už nepozná."
     d: 3
   - o: "Která ochrana rozpozná střídavý i hladký stejnosměrný unikající proud?"
@@ -310,7 +310,7 @@ otazky:
   - o: "Proč je pro síť výhodné nabíjet auta v noci nebo v poledne za slunečného dne?"
     s: "Elektřiny je dost a síť je méně vytížená"
     n: ["V tu dobu má proud vyšší kmitočet", "Baterie se tehdy nabíjí bez ztrát", "Stanice tehdy nepotřebuje chránič"]
-    v: "Večer se odběr sčítá s domácnostmi. V noci je spotřeba malá a v poledne pomáhají solární elektrárny, bývá i levnější cena."
+    v: "Večer se odběr sčítá s domácnostmi. V noci je spotřeba malá a v poledne pomáhají solární elektrárny, bývá i nižší cena."
     d: 2
 zaver:
 - kamila: "Děkuji. Příští rok uděláme den elektromobility znovu. Bez stánku."

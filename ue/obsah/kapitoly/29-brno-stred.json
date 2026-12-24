@@ -143,7 +143,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Vracím staré reflektory. Tah dolů na podlahu, vypnuto, zajištěno. A nechat <b>vychladnout</b>, halogen pálí ještě dlouho."
+     "text": "Vracím staré reflektory. Vypnuto, zajištěno, ověřeno, pod tahem nikdo nestojí a jede dolů. A na halogeny potom nesahat, pálí ještě <b>dlouho po zhasnutí</b>."
     }
    ],
    "poznamky": [
@@ -161,7 +161,7 @@
      "tema": "Světlo a osvětlení"
     },
     {
-     "nazev": "Spočítat skutečný světelný tok",
+     "nazev": "Spočítat tok dopadající na jeviště",
      "hlaska": "8 100 lm místo 25 000.",
      "tema": "Světlo a osvětlení"
     },
@@ -225,7 +225,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Méně než jedna chyba. Nouzová svítidla vracím na <b>vlastní obvod</b>, mimo stmívač, a každé dostane zpátky svou baterii."
+     "text": "Méně než jedna chyba. Nejdřív tu skříň vypneme. Nouzová svítidla pak vrátíme na <b>vlastní obvod</b>, mimo stmívač, a každé dostane zpátky svou baterii."
     },
     {
      "kdo": "viktor",
@@ -246,8 +246,8 @@
    ],
    "kroky": [
     {
-     "nazev": "Vypnout a zajistit řídicí skříň",
-     "hlaska": "Zámek visí, klíč v kapse.",
+     "nazev": "Vypnout, zajistit a ověřit řídicí skříň",
+     "hlaska": "Zámek visí, uvnitř bez napětí.",
      "tema": "Stmívání a nouzové osvětlení"
     },
     {
@@ -262,7 +262,7 @@
     },
     {
      "nazev": "Vyzkoušet výpadek",
-     "hlaska": "Tma. A pak zelené značky všude.",
+     "hlaska": "Sál zhasl, zelené značky svítí dál.",
      "tema": "Stmívání a nouzové osvětlení"
     }
    ],
@@ -315,7 +315,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "V <b>hvězdě</b> jen to jedno. Ve sběrnici všechna. A když mám na konci linky zakončovací odpor, signál se neodráží."
+     "text": "Ve <b>hvězdě</b> jen to jedno. Ve sběrnici všechna za přerušením. A ta před ním mohou blikat, protože linka přišla o zakončovací odpor a signál se odráží."
     },
     {
      "kdo": "dana",
@@ -429,7 +429,7 @@
    "poznamky": [
     "<b>Selektivita</b>: při poruše vypne jen nejbližší jištění, zbytek jede dál.",
     "Po poruše se zařízení <b>odpojí, zajistí a znovu nezapíná</b>, dokud se nenajde příčina.",
-    "Nebezpečný výrobek patří nahlásit <b>České obchodní inspekci</b>."
+    "Nebezpečný výrobek nahlas <b>České obchodní inspekci</b>."
    ],
    "kroky": [
     {
@@ -673,7 +673,7 @@
     "Zařazuje k LED postupně další odpory"
    ],
    "spravna": 0,
-   "vysvetleni": "Když je LED zapnutá 30 % času, vypadá zhruba na 30 % světla. Kmitočet musí být tak vysoký, aby blikání nebylo znát.",
+   "vysvetleni": "Když je LED zapnutá 30 % času, vydá v průměru 30 % světla. Oku se to zdá o něco víc. Kmitočet musí být tak vysoký, aby blikání nebylo znát.",
    "obtiznost": 2,
    "cas": 60
   },
@@ -730,7 +730,7 @@
     "Z baterie, kterou má v sobě",
     "Ze sousedního obvodu zásuvek",
     "Z kondenzátoru ve stmívači",
-    "Z proudu, který zbyl v kabelech"
+    "Z jiné fáze, která ještě funguje"
    ],
    "spravna": 0,
    "vysvetleni": "Baterie se dobíjí, dokud je síť v pořádku. Při výpadku se svítidlo samo rozsvítí a ukáže cestu ven.",
@@ -790,7 +790,7 @@
    "moznosti": [
     "Aby se signál na konci linky neodrážel",
     "Aby poslední světlo mělo vyšší napětí",
-    "Aby se linka v zimě ohřívala",
+    "Aby se omezil proud, který světla odebírají",
     "Aby pult poznal počet světel"
    ],
    "spravna": 0,
@@ -855,7 +855,7 @@
     "Odpovím a zeptám se, jestli je pravý"
    ],
    "spravna": 0,
-   "vysvetleni": "Spěch a výhrůžka jsou typické znaky podvodu. Zámek jen říká, že je spojení šifrované, ne s kým. Zopakuj si Vinohrady.",
+   "vysvetleni": "Spěch a výhrůžka jsou typické znaky podvodu. Volej na číslo ze své karty, ne z e-mailu. Zámek jen říká, že je spojení šifrované, ne s kým. Zopakuj si Vinohrady.",
    "obtiznost": 1,
    "cas": 60
   },
@@ -1163,7 +1163,7 @@
     "Přepojit motor do hvězdy"
    ],
    "spravna": 0,
-   "vysvetleni": "Prohozením dvou fází se obrátí točivé pole. Posun všech tří směr nezmění. Ochranný vodič se nepřehazuje nikdy. Zopakuj si Jehnice.",
+   "vysvetleni": "Nejdřív vypnout, zajistit a ověřit. Prohozením dvou fází se obrátí točivé pole. Posun všech tří směr nezmění. Ochranný vodič se nepřehazuje nikdy. Zopakuj si Jehnice.",
    "obtiznost": 2,
    "cas": 60
   },
