@@ -136,8 +136,12 @@ def cisla(t):
     return [re.sub(r"[  \u202f]", "", c).replace(",", ".") for c in RE_CISLO.findall(re.sub(r"</?b>", "", t))]
 
 
-def sedi(vyraz, text):
-    """Odpovídá výsledek výrazu (nebo seznamu výrazů) číslům v textu odpovědi?"""
+def bez_cisel(t):
+    return re.sub(r"\s+", " ", RE_CISLO.sub("#", re.sub(r"</?b>", "", t))).strip().lower()
+
+
+def sedi(vyraz, text, nejvic=None):
+    """Odpovídá výsledek výrazu (nebo seznamu výrazů) číslům v textu odpovědi? nejvic = pevná relativní tolerance."""
     vyrazy = vyraz if isinstance(vyraz, list) else [vyraz]
     nums = cisla(text)
     for i, v in enumerate(vyrazy):
@@ -151,7 +155,11 @@ def sedi(vyraz, text):
         c = nums[i]
         des = len(c.split(".")[1]) if "." in c else 0
         cele = des == 0 and abs(h - round(h)) < 1e-9 and abs(h) < 5000  # celá čísla (adresy, bity) musí sedět přesně
-        if abs(float(c) - h) > (1e-6 if cele else max(0.51 * 10 ** (-des), 0.004 * abs(h))):
+        if nejvic is not None:
+            mez = 1e-6 if cele else nejvic * abs(h)
+        else:
+            mez = 1e-6 if cele else min(max(0.51 * 10 ** (-des), 0.004 * abs(h)), 0.05 * abs(h) + 1e-12)
+        if abs(float(c) - h) > mez:
             return False, h
     return True, None
 
@@ -255,7 +263,7 @@ def kapitola(cesta):
                     CHYBY.append(f"{qid}: výpočet dává {h}, odpověď je „{moz[0]}“")
                 for x in moz[1:]:
                     try:
-                        if cisla(x) and sedi(vy, x)[0]:
+                        if bez_cisel(x) == bez_cisel(moz[0]) and sedi(vy, x, 0.01)[0]:
                             CHYBY.append(f"{qid}: i špatná možnost „{x}“ vychází správně")
                     except Exception:
                         pass
