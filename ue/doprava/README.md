@@ -66,13 +66,62 @@ Nahrazují pro šaliny pole `trasy` a `vzdalenost` z `dpmb.json`; délky se liš
 - Vyhlazení oblouků a rychlosti (50 km/h na trati, 10 ve vozovně, 15 přes hrot) jsou odhad, pokud je OSM neuvádí.
 - Zatím nevyzkoušeno v Unrealu ani v prohlížeči.
 
-### Sestavení a kontrola
+## Silniční síť: `sit.json`
+
+Všechny ulice sjízdné autem v Brně a 1,5 km za hranicí: 1 880 km, 21 tisíc úseků, z toho na 504 km je
+intenzita dopravy z měření BKOM. Síť je orientovaný graf, dá se po ní hledat trasa (navigace) i řídit provoz.
+Vodorovné značení tu není, to kreslí `ue/mapa/znaceni.py`; šířka silnice se počítá stejně jako tam.
+
+`uzly` = seznam `[x, y]`. Úsek:
+
+| Klíč | Obsah |
+|---|---|
+| `a`, `b` | indexy uzlů; `body` je osa silnice od `a` k `b` jako `[x0, y0, …]` (surová čára z OSM jako v mapě) |
+| `sirka` | šířka vozovky v cm |
+| `vpred`, `vzad` | počet pruhů od `a` k `b` a zpět (`vzad` 0 = jednosměrka), `uzka` = oba směry v jedné stopě |
+| `trida`, `v`, `nazev`, `mc` | třída silnice, rychlost v km/h, ulice, městská část |
+| `voz24`, `nakladni` | vozidel za 24 h v obou směrech a podíl nákladních v %, `voz24_odhad` = neměřeno |
+| `dal_b`, `dal_a` | kam se pokračuje z konce: `[usek, obracene, "rovne"/"vlevo"/"vpravo"/"otocit", [[z pruhu, do pruhu]]]` |
+| `rizeni_b`, `rizeni_a` | křižovatka na konci: `typ` `hlavni`, `dej`, `stop`, `zprava`, `semafor`, `volno`; `stop` = o kolik cm před koncem osy zastavit |
+| `prechody`, `prahy` | vzdálenosti v cm od `a`: přechody pro chodce a zpomalovací prahy |
+| `tunel`, `most`, `rampa`, `kruhac`, `zona30`, `jen_cil` | příznaky; `jen_cil` = vjezd jen k cíli |
+| `sit` | 1 dopředu, 2 zpět, 3 obojí: směry, které leží v hlavní souvislé síti (jen tam vypouštět auta) |
+
+**Pruhy.** Pruh 0 je nejvíc vpravo. Jeho osa leží od osy silnice doprava po směru jízdy o
+`sirka/2 − (i + 0,5) · sirka/(vpred + vzad)`; u `uzka` je to 0. „Doprava“ pro směr `(dx, dy)` v Unrealu je `(−dy, dx)`.
+
+**Jízda.** Auto jede po pruhu do vzdálenosti `stop` před koncem, podle `rizeni` počká, a obloukem (Bézier)
+přejede na začátek cílového pruhu z `dal_*`. Odbočující vlevo dává přednost protijedoucím.
+
+**Hustota.** Počet aut na kilometr jednoho směru: `voz24 · denni_prubeh_procenta[hodina] / 100 / 2 / v`
+(u jednosměrky nedělit dvěma). `denni_prubeh_procenta` je odhad typického pracovního dne.
+
+**Navigace.** A* nad `dal_*` s cenou `delka / v` a přirážkou za odbočení; úseky `jen_cil` zdražit.
+Ukázka je ve funkci `trasa` v `zkontroluj_silnice.py`.
+
+## Semafory: `semafory.json`
+
+185 řízených míst. `krizovatky[]`: `x`, `y`, `cyklus` (s), `posun` (s), `skupiny`, `navestidla`.
+
+- Skupina `{id, typ: auta/chodci, zelena: [od, do]}` v sekundách cyklu; čas skupiny je `(t + posun) mod cyklus`.
+  Po zelené pro auta `zluta_s` (3 s) žlutá, před zelenou `cervenozluta_s` (2 s) červená se žlutou.
+- Návěstidlo `{x, y, yaw, model, skupina}`: model `semafor_auta` nebo `semafor_chodci`, `yaw` je směr,
+  kam svítí. U aut i `usek` a `obracene`, pro který přijíždějící proud platí.
+- Úsek na křižovatku odkazuje v `rizeni_*`: `{typ: "semafor", krizovatka, skupina, stop}`.
+
+Polohy semaforů jsou z OpenStreetMap. **Fázové plány jsou odhad**: dva směry střídavě, zelená podle intenzity,
+chodci souběžně s kolmým směrem, bez samostatných šipek a bez preference MHD.
+
+## Sestavení a kontrola
 
 ```
 pip install osmium shapely pyproj numpy matplotlib
 python koleje.py                 # výřez OSM stáhne do ue/_raw/doprava/
+python silnice.py                # sit.json a semafory.json
 python zkontroluj_koleje.py      # návaznost, lomy, výhybky, trasy
+python zkontroluj_silnice.py     # pruhy, souvislost, hledání tras, fáze semaforů
 python nahled_koleje.py ceska.png --zastavka Česká --polomer 200
+python nahled_silnice.py krizovatka.png --xy 2614 1030 --polomer 60
 ```
 
 ## Zdroje a licence
@@ -80,7 +129,8 @@ python nahled_koleje.py ceska.png --zastavka Česká --polomer 200
 Do titulků hry patří:
 
 - © přispěvatelé OpenStreetMap (ODbL), výřez BBBike
+- BKOM, intenzita dopravy 2024, data.brno.cz (CC BY 4.0)
 - KORDIS JMK, jízdní řády GTFS (CC BY 4.0)
 - statutární město Brno, data.brno.cz (CC BY 4.0, CC BY-SA)
 
-`koleje.json` je pod ODbL 1.0. Trasy vznikly s pomocí `ue/dpmb/dpmb.json` (CC BY-SA 4.0).
+`koleje.json`, `sit.json` a `semafory.json` jsou pod ODbL 1.0. Trasy vznikly s pomocí `ue/dpmb/dpmb.json` (CC BY-SA 4.0).
