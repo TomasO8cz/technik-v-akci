@@ -131,6 +131,12 @@
   "kov": 0.0,
   "svitivost": 0.0
  },
+ "sedak3": {
+  "barva": "#6d5a5c",
+  "drsnost": 0.9,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
  "sed_skorepina": {
   "barva": "#596168",
   "drsnost": 0.45,
