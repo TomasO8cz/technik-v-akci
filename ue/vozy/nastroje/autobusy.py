@@ -1011,3 +1011,129 @@ def crossway():
     kopule(M, 5.4, 7.4, .72, 2.98, 3.17, "bila", .15, .2, .06); mrizka(M, 5.8, 7.0, .45, 3.17, n=7)
     zrcatka(M, L - .36, 1.10, 2.68, L + .12, 1.40, 2.56, .20, .46, .026, .14)
     return Vuz("crossway", "bus", "Irisbus Crossway LE", [Clanek(M, 0, L, napravy=[3.26, 9.33])], displej_celo=(L - .165, 0, 2.62, 1.84, .32), displej_bok=(7.79, 1.255, 2.52, 1.32, .22), pocet_2025=8)
+
+
+# ---------------- Irisbus Citelis 12 CNG ----------------
+def _cit():
+    T = Typ(W=1.25, ze=2.50, z0=.28, kol=dict(r=.55, R=.47, ring=.05))
+    T.bok = simp(sm([(.025, .28), (.004, .45), (0, .8), (0, 1.3), (.01, 2.0), (.025, 2.50), (.045, 2.60), (.10, 2.69), (.21, 2.745), (.38, 2.765)]), .002)
+    T.nos = dict(plan=sm([(0, 0), (.006, .35), (.022, .65), (.05, .87), (.10, 1.03), (.18, 1.15), (.29, 1.22), (.45, 1.25)], 4),
+                 prof=simp(sm([(.09, .28), (.03, .38), (0, .53), (.006, .7), (.02, .95), (.03, 1.2), (.055, 1.6), (.095, 2.1), (.135, 2.50), (.165, 2.62), (.26, 2.715), (.45, 2.765)]), .002), D=2.4)
+    T.zad = dict(plan=sm([(0, 0), (.004, .5), (.016, .85), (.045, 1.05), (.09, 1.16), (.17, 1.225), (.28, 1.25)], 4),
+                 prof=simp(sm([(.03, .28), (0, .45), (.005, .72), (.02, .9), (.03, 1.6), (.05, 2.2), (.10, 2.50), (.18, 2.63), (.32, 2.72), (.52, 2.765)]), .002), D=2.2)
+    T.podlaha = lambda x: .28 + max(0, (.88 - x) * .18) + .012
+
+    def pas(S, a, b, F, pr, zd):
+        S.side(rect(a, b, 0, .74), "cervena")
+        S.side(rect(a, b, .74, .765), "podvozek", .002)
+        S.side(rect(.91, 11.59, 1.26, 2.50), "cerna")
+        S.side(rect(.95, 11.45, 2.525, 2.555), "seda", .008)
+    T.pas = pas
+
+    def okn(S, on, a, b, typ=0):
+        if typ == 2:
+            okno(S, a, b, 1.305, 2.05, on)
+            S.side(rect(a, b, 2.14, 2.41, .02), "podvozek", .004, on)
+            S.side(rect(a + .04, b - .04, 2.17, 2.38, .02), "displej", .006, on)
+        else:
+            okno(S, a, b, 1.305, 2.275, on, vent=1.91 if typ == 1 else None, t=.02)
+    T.okno = okn
+
+    def dv(S, a, b):
+        S.side(rect(a, b, .28, 2.28), "cerna", .002, "R")
+        dvere(S, a + .05, b - .05, .30, 2.20, "R", 2, ram="podvozek", okraj=.09, sg0=.41, sg1=2.02, r=.03, prah="seda", spara=.02)
+        m = (a + b) / 2
+        S.side(rect(m - .07, m + .07, .30, 2.19), "cerna", .002, "R")
+        oblouky(S, a + .05, b - .05, .09, 1.44, .94, "zluta")
+        S.side(rect(m - .20, m + .20, 2.41, 2.435), "seda", .02, "R")
+        S.side(rect(m - .17, m - .01, 2.385, 2.41, .01), "svetla_predni", .014, "R")
+        S.side(rect(m + .01, m + .17, 2.385, 2.41, .01), "svetla_zadni", .014, "R")
+    T.dvere = dv
+
+    def predek(S, F, cislo):
+        # okno řidiče
+        okno(S, 10.12, 11.50, 1.305, 2.275, "L", r=.05, t=.02)
+        S.side(rect(10.80, 10.83, 1.31, 2.27), "cerna", .003, "L")
+        S.side(rect(11.59, 12.6, 0, 3), "bila")
+        S.side(poly((11.50, 0), (12.6, 0), (12.6, .57), (11.93, .60), (11.80, .69), (11.59, .755), (11.50, .755)), "cervena")
+        S.side(rnd(poly((11.67, 1.16), (12.6, 1.16), (12.6, 2.61), (11.70, 2.61)), .07), "cerna", .002)
+        # čelní sklo přes celou šířku v černém rámu, displej a stěrače
+        S.end(rnd(poly((-1.10, 1.16), (1.10, 1.16), (1.10, 2.44), (1.03, 2.60), (.80, 2.635), (-.80, 2.635), (-1.03, 2.60), (-1.10, 2.44)), .06), "cerna", .002, mirror=False)
+        S.end(rnd(poly((-1.065, 1.22), (1.065, 1.22), (1.065, 2.42), (.99, 2.56), (.78, 2.595), (-.78, 2.595), (-.99, 2.56), (-1.065, 2.42)), .05), "sklo", -.004, mirror=False)
+        S.side(rnd(poly((11.755, 1.22), (11.92, 1.22), (11.86, 2.40), (11.755, 2.40)), .03), "sklo", -.004)
+        S.end(rect(-.86, .76, 2.27, 2.55, .03), "displej", 0, mirror=False)
+        S.end(line([(.06, 1.19), (.45, 1.27), (.88, 1.50)], .024), "podvozek", .014, mirror=False)
+        S.end(line([(-.78, 1.19), (-.38, 1.24), (.0, 1.40)], .024), "podvozek", .014, mirror=False)
+        # maska, světlomety, nárazník
+        S.end(rect(-.01, .60, .725, .745), "podvozek", .003)
+        S.end(rect(-.01, 1.24, .2, .725), "cervena")
+        S.end(rect(-.62, .62, 1.075, 1.095), "seda", .008, mirror=False)
+        sv = poly(*sm([(.60, .62), (.70, .80), (.82, .98), (.99, 1.085), (1.13, 1.075), (1.20, .95), (1.215, .60)], 4), (.75, .565))
+        S.end(sv.buffer(.014), "cervena", .004); S.end(sv, "seda", .010)
+        for y, z, r in ((1.04, .955, .058), (.90, .775, .055), (1.07, .775, .055)):
+            svetlo(S, y, z, r, d=.016)
+        S.end(ell(1.135, .87, .025, .05, 10), "oranzova", .015)
+        S.end(ell(1.0, .40, .05), "seda", .004); svetlo(S, 1.0, .40, .036, d=.010)
+        spz(S, "f", .44)
+        S.end(text(cislo, .11, .42, .90), "cervena", .004, mirror=False)
+        S.side(poly((11.705, .64), (11.705, .95), (11.76, 1.05), (11.82, 1.075), (11.82, .59), (11.76, .60)), "seda", .010)
+    T.predek = predek
+
+    def zadek(S, cislo):
+        S.side(rect(-.5, .88, .765, 3), "bila")
+        S.side(line([(-.2, 2.13), (.12, 2.13), (.83, 1.86), (.83, .92), (-.2, .92)], .014), "podvozek", -.006)
+        for i, a in enumerate((.35, .40, .47)):
+            S.side(rect(a, .77, 2.545 + i * .042, 2.563 + i * .042), "podvozek", -.006)
+        S.side(rect(.12, .40, 1.20, 1.55, .02).buffer(.005), "podvozek", -.003, "R"); S.side(rect(.12, .40, 1.20, 1.55, .02), "bila", 0, "R")
+        S.end(rnd(poly((-1.0, 1.90), (1.0, 1.90), (1.0, 2.50), (.95, 2.56), (-.95, 2.56), (-1.0, 2.50)), .05), "cerna", .003, "r", mirror=False)
+        S.end(rnd(poly((-.95, 1.95), (.95, 1.95), (.95, 2.47), (.91, 2.51), (-.91, 2.51), (-.95, 2.47)), .04), "sklo", -.004, "r", mirror=False)
+        S.end(rect(-.22, .30, 2.12, 2.34, .02), "displej", -.002, "r", mirror=False)
+        vik = poly((-1.10, .885), (1.10, .885), (1.13, 1.68), (1.06, 1.77), (.95, 1.78), (.92, 1.855), (-.92, 1.855), (-.95, 1.78), (-1.06, 1.77), (-1.13, 1.68))
+        S.end(vik.buffer(.009), "podvozek", -.006, "r", mirror=False); S.end(vik.buffer(-.009), "bila", 0, "r", mirror=False)
+        for z in (1.56, 1.64):
+            S.end(ell(-.66, z, .24, .026, 14), "podvozek", -.008, "r", mirror=False)
+        S.end(ell(-.05, 1.845, .16, .02, 12), "seda", .010, "r", mirror=False)
+        for y, m in ((1.03, "oranzova"), (.86, "svetla_zadni"), (.69, "seda")):
+            S.end(ell(y, .80, .062), "podvozek", .003, "r"); S.end(ell(y, .80, .05), m, .012, "r")
+        S.end(ell(1.12, 1.99, .062), "podvozek", .003, "r")
+        S.end(ell(1.12, 1.99, .05), "svetla_zadni", .012, "r")
+        S.end(rect(-.42, .42, .745, .855, .02), "seda", -.004, "r", mirror=False)
+        spz(S, "r", .80)
+        S.end(rect(-1.24, 1.24, .1, .72), "cervena", 0, "r", mirror=False)
+        S.end(rect(-1.24, 1.24, .50, .512), "podvozek", -.004, "r", mirror=False)
+        S.end(affinity.scale(text(cislo, .11, .68, 1.36), -1, 1, origin=(0, 0)), "cervena", .004, "r", mirror=False)
+        S.side(poly((-.5, .1), (-.5, .52), (0, .45), (.88, .282), (.88, .1)), HOLE)
+    T.zadek = zadek
+    return T
+
+
+@vuz
+def citelis():
+    T, L, cislo = _cit(), 11.99, "7005"
+
+    def sp(S):
+        cisla(S, cislo, .115, 8.80, 1.07, "cervena")
+        blinkry(S, (.79, 2.55, 5.43, 7.12, 9.94), .60)
+        for x in (3.98, 8.56):
+            spara(S, x, .30, 1.26)
+        for z in (.58, .64):
+            S.side(rect(4.10, 4.53, z, z + .02), "podvozek", -.004)
+        for x in (2.51, 5.42, 7.11, 9.95):
+            S.side(ell(x, 1.10, .045, n=10), "zluta", .012, "R")
+        for x in (2.50, 5.45, 10.01):
+            S.side(ell(x, 1.38, .04, n=10), "svetla_zadni", .010, "R")
+        for x in (5.44, 7.08):
+            S.side(rect(x - .025, x + .025, 1.73, 1.83), "oranzova", .012, "R")
+    M, S = dil(T, 0, L, 0, True, True, [(2.63, 3.93, 1), (4.02, 5.32, 1), (7.21, 8.52, 2), (8.61, 9.91, 1)],
+               [(1.02, 2.50, 0), (2.63, 3.93, 1), (4.02, 5.32, 1), (5.44, 7.05, 0), (7.21, 8.52, 1), (8.61, 9.98, 0)],
+               [(.90, 2.41), (5.52, 7.04), (10.07, 11.58)], [3.20, 9.34], [3.20], sp, cislo)
+    # nádrže CNG: nízký kryt po celé šířce a vyšší užší hřbet, vpředu klimatizace kabiny
+    kopule(M, .92, 6.10, 1.03, 2.72, 2.99, "bila", .34, .42, .10)
+    kopule(M, 1.75, 6.55, .76, 2.72, 3.24, "bila", .75, 1.05, .14)
+    M.box(.93, 6.09, -1.045, 1.045, 2.735, 2.775, "seda", .01)
+    M.box(8.67, 9.82, -.42, .42, 2.75, 2.795, "seda", .02)
+    kopule(M, 10.80, 11.44, .55, 2.72, 2.96, "bila", .06, .12, .06)
+    mrizka(M, 11.05, 11.32, .4, 2.96, n=4)
+    zrcatka(M, L - .37, 1.10, 2.42, L + .17, 1.34, 2.32, .20, .44, .03, .14, strany=(-1,))
+    zrcatka(M, L - .37, 1.12, 2.46, L - .22, 1.44, 2.32, .20, .44, .026, .14, strany=(1,))
+    return Vuz("citelis", "bus", "Irisbus Citelis 12 CNG", [Clanek(M, 0, L, napravy=[3.20, 9.34])], displej_celo=(L - .11, -.05, 2.41, 1.6, .27), displej_bok=(7.865, 1.255, 2.275, 1.2, .21), pocet_2025=5)
