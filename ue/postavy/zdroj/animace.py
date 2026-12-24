@@ -13,10 +13,13 @@ ANIM = {
     "Sit": (1, "Sitting_Idle_Loop", None, True), "Repair": (1, "Fixing_Kneeling", None, False), "PickUp": (1, "PickUp_Table", None, False),
     "Phone": (2, "Idle_TalkingPhone_Loop", None, True), "Carry": (2, "Walk_Carry_Loop", None, True), "Yes": (2, "Yes", None, False), "No": (2, "Idle_No_Loop", None, True),
     "Wait": (2, "Idle_FoldArms_Loop", None, True), "Dance": (1, "Dance_Loop", None, True),
+    "SitDown": (1, "Sitting_Enter", None, False), "StandUp": (1, "Sitting_Exit", None, False), "SitTalk": (1, "Sitting_Talking_Loop", None, True), "WalkFormal": (1, "Walk_Formal_Loop", None, True),
+    "Push": (1, "Push_Loop", None, True), "LeanRail": (2, "Idle_Rail_Loop", None, True), "OpenToolbox": (2, "Chest_Open", None, False),
 }
 # úprava postoje: (záda nahoru °, hlava nahoru °, šířka stoje) – knihovní pózy jsou bojovnější, než se hodí pro technika
 POSTOJ = {"Idle": (9, 11, .5), "Talk": (9, 11, .5), "Phone": (9, 9, .5), "Wait": (9, 9, .5), "Yes": (9, 10, .5), "No": (9, 14, .5), "Dance": (5, 6, 1), "Interact": (6, 6, .8),
-          "Walk": (11, 12, .85), "Carry": (6, 6, .85), "Run": (18, 15, 1), "Sprint": (14, 12, 1), "JumpStart": (6, 6, 1), "JumpLoop": (6, 8, 1), "JumpLand": (4, 4, 1)}
+          "Walk": (11, 12, .85), "Carry": (6, 6, .85), "Run": (18, 15, 1), "Sprint": (14, 12, 1), "JumpStart": (6, 6, 1), "JumpLoop": (6, 8, 1), "JumpLand": (4, 4, 1),
+          "WalkFormal": (8, 8, .85)}
 DIR = os.path.join(HERE, "animace_data"); FB = os.path.join(OUT, "animace"); os.makedirs(DIR, exist_ok=True); os.makedirs(FB, exist_ok=True)
 
 
