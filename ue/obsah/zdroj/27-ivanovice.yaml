@@ -304,7 +304,7 @@ otazky:
     d: 1
   - o: "Smí se auto venku nabíjet v dešti?"
     s: "Ano, když je kabel i konektor v pořádku"
-    n: ["Ne, voda by zkratovala baterii", "Jen pomalu z domácí zásuvky", "Ano, ale jen pod střechou nebo deštníkem"]
+    n: ["Ne, voda by zkratovala baterii", "Jen pomalu z domácí zásuvky", "Ano, ale jen pod přístřeškem"]
     v: "Venkovní stanice jsou proti dešti chráněné a napětí se zapne až po zasunutí a kontrole. Poškozený kabel se nesmí použít nikdy."
     d: 1
   - o: "Proč je pro síť výhodné nabíjet auta v noci nebo v poledne za slunečného dne?"
