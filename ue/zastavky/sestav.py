@@ -264,7 +264,7 @@ class Ways:
 
     def near(self, p, r):
         seen = set()
-        for seg in self.grid.near(p, r):
+        for seg in self.grid.near(p, r + 13):    # úsek je v mřížce po bodech nejvýš 25 m od sebe
             if id(seg) in seen:
                 continue
             seen.add(id(seg))
@@ -307,11 +307,15 @@ class Ways:
             c = dot(t, smer)
             if abs(c) < cos:
                 continue
+            proti = tags.get("oneway") == ("yes" if c < 0 else "-1")     # jednosměrka opačným směrem
             if c < 0:
                 a, b, ka, kb, t = b, a, kb, ka, (-t[0], -t[1])
             lat = dot(sub(p, q), right(t))
-            score = e + (20 if lat < -0.8 else 0) + (3 if kind in ("service", "pedestrian") else 0) \
-                + 6 * (1 - abs(c))
+            score = e + (0 if lat >= -0.8 else 8 if lat > -3.5 and tram else 20) + (3 if kind in ("service", "pedestrian") else 0) \
+                + 6 * (1 - abs(c)) + (15 if proti else 0)
+            if tram and any(sg[4] == "tram" and 1.8 < dot(sub(q2, q), right(t)) < 3.9
+                            and abs(dot(norm(sub(sg[1], sg[0])), t)) > 0.95 for _, q2, sg in self.near(q, 4.0)):
+                score += 12     # vpravo je hned další kolej, nástupiště by se tam nevešlo
             if best is None or score < best[0]:
                 best = (score, q, a, b, ka, kb, kind, tags, t)
         if best is None:
@@ -536,6 +540,64 @@ def posun_k_pristresku(pfs, g_shel):
             pf["e"] = min(lats)[1] - 2.0
 
 
+def od_koleje(ways, q):
+    """Vzdálenost k nejbližší ose tramvajové koleje (do 3 m, jinak 9)."""
+    return min((e for e, _, seg in ways.near(q, 3.0) if seg[4] == "tram"), default=9.0)
+
+
+def odsun_od_koleji(pfs, ways):
+    """Hrana nesmí ležet v průjezdním profilu tramvaje (smyčky, sbíhající se koleje, souběh s autobusem)."""
+    n = 16
+    for pf in pfs:
+        for _ in range(4):
+            line, e, s0, s1 = pf["line"], pf["e"], pf["s0"], pf["s1"]
+            ss = [s0 + (s1 - s0) * k / n for k in range(n + 1)]
+            spatne = [od_koleje(ways, line.point(s, e)) < 1.22 for s in ss]
+            if not any(spatne):
+                break
+            # zasahuje jen na konci: nástupiště zkrátit
+            useky, i = [], 0
+            while i <= n:
+                if spatne[i]:
+                    i += 1
+                    continue
+                j = i
+                while j < n and not spatne[j + 1]:
+                    j += 1
+                useky.append((ss[j] - ss[i], ss[i], ss[j]))
+                i = j + 1
+            signs = [sg for _, sg, _ in pf["clenove"]]
+            useky = [u for u in useky if u[0] >= 9 and u[1] - 0.8 <= min(signs) and max(signs) <= u[2] + 0.8]
+            if useky and sum(spatne) <= 0.45 * (n + 1):
+                _, pf["s0"], pf["s1"] = max(useky)
+                pf["odhad"].append("delka")
+                break
+            # jinak hranu odsunout za krajní kolej
+            lats = []
+            for s, zle in zip(ss, spatne):
+                if zle:
+                    c, t = line.at(s)
+                    lats += [dot(sub(q, c), right(t)) for _, q, seg in ways.near(line.point(s, e), 1.3)
+                             if seg[4] == "tram"]
+            nove = max(lats) + 1.32 if lats else e
+            if not 0.01 < nove - e < 6.0:
+                break
+            pf["e"] = nove
+            pf["odhad"].append("hrana")
+        # označník u sbíhající se koleje posunout po nástupišti
+        clenove = []
+        for zz, sg, node in pf["clenove"]:
+            for k in range(25):
+                s = sg - 0.5 * k
+                if s < pf["s0"] + 0.8:
+                    break
+                if od_koleje(ways, pf["line"].point(s, pf["e"] + 0.45)) >= 1.45:
+                    sg = s
+                    break
+            clenove.append((zz, sg, node))
+        pf["clenove"] = clenove
+
+
 # ---------------------------------------------------------------- mobiliář
 def city_points(name):
     g = Grid(25)
@@ -652,6 +714,8 @@ class Mobiliar:
                  odhad=zdroj == "odhad")
         if delka:
             f["delka_m"] = round(delka, 1)
+        if model.startswith("pristresek_"):     # délka je součást id modelu v katalog.json
+            f["model"] = "%s_%d" % (model, round(delka * 10))
         self.items.append((p, f))
 
     def na(self, model, pf, s, lat, zdroj, delka=None):
@@ -804,8 +868,12 @@ def main():
     pfs = slouc(pfs)
     rozdel_ostruvky(pfs)
     posun_k_pristresku(pfs, g_shel)
+    odsun_od_koleji(pfs, ways)
     mob = vybav(pfs, g_shel, load_around(), city_points("brno_lavicky.geojson"),
                 city_points("brno_kose.geojson"), rucne)
+    # drobnosti, které by stály v kolejišti, vypustit
+    mob.items = [(p, f) for p, f in mob.items
+                 if f["model"].startswith("oznacnik_") or od_koleje(ways, p) >= 1.4]
 
     body, plochy = [], []
     for pf in pfs:
@@ -838,7 +906,7 @@ def main():
     mfeat = [feature("Point", xy(p), props) for p, props in mob.items]
     write("zastavky.geojson", body, "stanoviště (označníky), jedno na zastávku z ue/dpmb/dpmb.json")
     write("nastupiste.geojson", plochy, "nástupní hrany (LineString) a plochy nástupišť (Polygon)")
-    write("mobiliar.geojson", mfeat, "mobiliář zastávek; model a natočení podle katalog.json")
+    write("mobiliar.geojson", mfeat, "mobiliář zastávek; model = id v katalog.json, yaw_ue = natočení osy +X modelu")
 
     c = collections.Counter(pf["typ"] for pf in pfs)
     print("stanovišť", len(body), "nástupišť", len(pfs), dict(c))
