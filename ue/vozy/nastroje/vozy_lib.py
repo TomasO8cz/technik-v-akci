@@ -350,6 +350,26 @@ class Shell:
             out[i] = np.interp(-a, -X, s.hh)
         return out
 
+    def _inv_side(s, x, z):
+        v = s._v_side(z)
+        vg = np.unique(np.r_[s.sv, *[c["v"] for c in s.cab.values()]])
+        zs = np.interp(vg, s.sv, s.sz)
+        for _ in range(1 if not s.cab or z.max() <= s.ze + 1e-9 else 12):
+            h = s._h_side(x, v)
+            if z.max() <= s.ze + 1e-9:
+                break
+            px = np.interp(h, s.h, s.px)
+            for i in range(len(x)):
+                zz = zs
+                for k in s.cab:
+                    W = s._w(k, px[i:i + 1])[0]
+                    if W > 0:
+                        zz = zz * (1 - W) + W * np.interp(vg, s.cab[k]["v"], s.cab[k]["z"])
+                zz = np.maximum.accumulate(zz)
+                n = .5 * v[i] + .5 * np.interp(z[i], zz + np.arange(len(zz)) * 1e-7, vg)
+                v[i] = n if _ < 10 else np.interp(z[i], zz + np.arange(len(zz)) * 1e-7, vg)
+        return s._h_side(x, v), v
+
     def _map(s, g, fn, dens):
         parts = []
         for p in (g.geoms if hasattr(g, "geoms") else [g]):
@@ -369,8 +389,7 @@ class Shell:
             ("r" in s.cab and b[0] < s.x0 + s.cab["r"]["D"] + .05)
 
         def fn(c):
-            v = s._v_side(c[:, 1])
-            return np.c_[s._h_side(c[:, 0], v), v]
+            return np.c_[s._inv_side(c[:, 0], c[:, 1])]
         q = s._map(g, fn, 0.09 if curved else None)
         for k in on:
             s.layers.append((1 if k == "L" else -1, q, mat, depth))
@@ -420,11 +439,11 @@ class Shell:
         for key in ("f", "r"):          # oblast, kde se bok láme skosením čela
             if key in s.cab:
                 a, b = (s.hf, s.hf + s.cab[key]["D"]) if key == "f" else (s.hr - s.cab[key]["D"], s.hr)
-                us += list(np.linspace(max(a, 0), min(b, s.U), 7)[1:-1])
+                us += list(np.linspace(max(a, 0), min(b, s.U), max(7, int((b - a) / .3)))[1:-1])
         vs = [x for x in np.unique(np.round(np.r_[s.sv, *[c["v"] for c in s.cab.values()]], 4)) if s.v0 < x < s.V]
         out = []
         for i, x in enumerate(vs):
-            if not out or x - out[-1] > 0.012:
+            if not out or x - out[-1] > 0.02:
                 out.append(x)
         vs = out
         grid = [LineString([(u, s.v0), (u, s.V)]) for u in us] + [LineString([(0, v), (s.U, v)]) for v in vs]
@@ -516,6 +535,27 @@ class Shell:
         """Střecha: rovná plocha uprostřed; zones = [(polygon (x,y), materiál)]."""
         o = s.outline(s.V)
         z = float(s.sz[-1])
+        zt = [c["z"][-1] for c in s.cab.values()]
+        if any(abs(a - z) > .005 for a in zt):       # střecha stoupá k čelu: pásy podle x
+            hh = np.linspace(0, s.U, 400)
+            P = s.pos(hh, np.full(400, s.V))
+            q = np.argsort(P[:, 0])
+            X, Z = P[q, 0], P[q, 2]
+            zf = lambda x: float(np.interp(x, X, Z))
+            b = o.bounds
+            xs = [b[0] - .01]
+            while xs[-1] < b[2]:
+                xs.append(xs[-1] + .22)
+            def pasy(g):
+                return [q for q in (g.intersection(box(a, -9, c, 9)) for a, c in zip(xs[:-1], xs[1:])) if not q.is_empty]
+            rest = o
+            for g, m in zones:
+                for q in pasy(g.intersection(rest)):
+                    M.flat(q, zf, True, m)
+                rest = rest.difference(g)
+            for q in pasy(rest):
+                M.flat(q, zf, True, mat)
+            return
         rest = o
         for g, m in zones:
             M.flat(g.intersection(rest), z, True, m)
@@ -577,12 +617,12 @@ def road_wheel(M, x, side, w, R=0.478, tw=0.285, twin=False, rim="kov"):
     s = side
     rr = R * 0.60
     prof = [(R - .06, -tw), (R - .015, -tw + .02), (R, -tw + .05), (R, -.05), (R - .015, -.018), (R - .06, 0), (rr + .02, -.012), (rr, -.03)]
-    M.lathe(prof, x, R, "podvozek", 30, s, s * yo)
+    M.lathe(prof, x, R, "podvozek", 26, s, s * yo)
     dep = 0.135 if twin else 0.03
     if twin:
-        M.lathe([(rr, -.03), (rr - .02, -.05), (rr - .035, -dep), (.13, -dep), (.125, -.03), (.09, -.012), (0, -.012)], x, R, rim, 26, s, s * yo)
+        M.lathe([(rr, -.03), (rr - .02, -.05), (rr - .035, -dep), (.13, -dep), (.125, -.03), (.09, -.012), (0, -.012)], x, R, rim, 20, s, s * yo)
     else:
-        M.lathe([(rr, -.03), (rr - .02, -.02), (rr - .05, -.045), (.175, -.005), (.15, .012), (.10, .02), (.085, .045), (0, .045)], x, R, rim, 26, s, s * yo)
+        M.lathe([(rr, -.03), (rr - .02, -.02), (rr - .05, -.045), (.175, -.005), (.15, .012), (.10, .02), (.085, .045), (0, .045)], x, R, rim, 20, s, s * yo)
     for k in range(10):
         a = 2 * math.pi * k / 10
         ro = (rr - .05 + .17) / 2 + .01

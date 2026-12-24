@@ -1,0 +1,33 @@
+{
+ "id": "32tr",
+ "typ": "trolejbus",
+ "nazev": "Škoda 32Tr",
+ "delka_cm": 1200,
+ "clanky": [
+  {
+   "fbx": "32tr.fbx",
+   "delka_cm": 1200,
+   "mezera_cm": 0,
+   "napravy_x_cm": [
+    -261,
+    328
+   ],
+   "trojuhelniku": 51111
+  }
+ ],
+ "displej_celo": {
+  "x": 588,
+  "y": 0,
+  "z": 242,
+  "sirka": 156,
+  "vyska": 29
+ },
+ "displej_bok": {
+  "x": 202,
+  "y": 131,
+  "z": 260,
+  "sirka": 159,
+  "vyska": 22
+ },
+ "pocet_2025": 40
+}

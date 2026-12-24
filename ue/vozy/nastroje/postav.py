@@ -59,7 +59,7 @@ def main():
             m = (x0 + x1) / 2
             LL = x1 - x0
             for name in os.environ.get("ZABERY", "bok,celo,zad").split(","):
-                p = os.path.join(tmp, f"{v.id}_{name}.png")
+                p = os.path.join(tmp, f"{v.id}.jpg" if name == "cely" else f"{v.id}_{name}.png")
                 if name == "bok":
                     E.shot(p, (m, -3000, 260), (m, 0, 260), ortho=LL * 1.03, res=(1900, int(1900 * 620 / (LL * 1.03))))
                 elif name == "celo":
