@@ -5,6 +5,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 import textury as T
 from doplnky import Kit
+from skorapka import Telo
 import postavy
 
 TEX = os.path.join(OUT, "textury"); FBX = os.path.join(OUT, "postavy")
@@ -20,6 +21,9 @@ def sestav(pid):
         m = material(name, bc and os.path.join(TEX, bc), None, rough, metal, alpha, orm=orm and os.path.join(TEX, orm), emissive=em and os.path.join(TEX, em), twosided=two)
         use_material(o, m); parts.append(o)
         info.append(dict(slot=name, bc=bc, n=n, orm=orm, e=em, rough=rough, metal=metal, alpha=alpha, dvoustranny=bool(two or alpha)))
+
+    def slot_bc(name, f):                                       # textura doplněná dodatečně
+        next(i for i in info if i["slot"] == name)["bc"] = f
 
     if S.get("robot"):
         import robot
@@ -37,24 +41,35 @@ def sestav(pid):
         rd = rig_data(rig)
         for m in [m for m in body.modifiers if m.type == "MASK"]:
             m.show_viewport = True
-        fr = {k: freeze(o) for k, o in ob.items()}; skin = freeze(body)
+        fr = {k: freeze(o) for k, o in ob.items()}; masky = [m for m in body.modifiers if m.type == "MASK" and "elper" not in m.name]
+        for m in masky: m.show_viewport = False
+        cele = freeze(body)                                                      # celé tělo jako předloha pro vestu a brnění
+        for m in masky: m.show_viewport = True
+        skin = freeze(body)
         # pro hlavu a krk potřebujeme i nezakrytou kůži
         g = next(b for b in master if b["name"] == "head")["matrix"][2][3] / rd["head"]["m"][2, 3]
-        conform([skin, *fr.values()], rd, master, S.get("sirka", 1.) * g)
+        conform([skin, cele, *fr.values()], rd, master, S.get("sirka", 1.) * g)
         lo = min(v.co.z for o in fr.values() for v in o.data.vertices)          # podrážky přesně na zem
         shoes = [fr[k] for k in fr if k.startswith("boty")]
         print("PODRAZKA", round(lo, 4))
-        for o in [skin, *fr.values()]:
+        for o in [skin, cele, *fr.values()]:
             o.data.transform(Matrix.Translation((0, 0, -lo)))
-        ctx = dict(T=T, TEX=TEX, DATA=DATA, id=pid, slot=slot, fr=fr, skin=skin, bones=bones, S=S)
+        if S.get("pred"): S["pred"](fr, skin)                                     # úpravy vrstev konkrétní postavy
+        for o in fr.values(): zjednodus(o, 14000)
+        obl = [o for k, o in fr.items() if k not in ("oci", "oboci", "rasy", "vlasy", "bryle", "cepice")]
+        print("KUZE POD OBLECENIM", skryj_kuzi(skin, obl))
+        ctx = dict(T=T, TEX=TEX, DATA=DATA, id=pid, slot=slot, slot_bc=slot_bc, fr=fr, skin=skin, bones=bones, S=S)
         surf_src = [fr[k] for k in S["povrch"]]
         cp = []
         for o in surf_src:
             c = o.copy(); c.data = o.data.copy(); bpy.context.collection.objects.link(c); cp.append(c)
         surf = join(cp, "povrch") if len(cp) > 1 else cp[0]
-        kit = Kit(bones, surf, skin, skin)
+        T.write_prints(TEX); kit = Kit(bones, surf, skin, skin); ctx["kit"] = kit; ctx["telo"] = Telo(cele, surf_src, bones, master)
         S["oblec"](ctx, kit)
         bpy.data.objects.remove(surf)
+        if kit.prints:
+            for p in kit.prints: p.data.materials.clear()
+            slot(join(kit.prints, "potisky"), "M_Potisk", "T_Potisky_BC.png", None, .7, 0, "mask")
         if kit.parts:
             for p in kit.parts:
                 p.data.materials.clear()
@@ -82,6 +97,8 @@ def sestav(pid):
     sc = bpy.context.scene; sc.unit_settings.system = "METRIC"; sc.unit_settings.scale_length = .01
     mesh.data.transform(Matrix.Scale(100, 4)); bpy.ops.object.select_all(action="DESELECT"); bpy.data.objects.remove(rig)
     mesh.modifiers.clear(); rig = build_armature(master, 100.); mesh.parent = rig; mesh.modifiers.new("Armature", "ARMATURE").object = rig
+    for m in mesh.data.materials:                                       # ve FBX zůstanou jen pojmenované sloty, bez cest k texturám
+        for x in [x for x in m.node_tree.nodes if x.type == "TEX_IMAGE"]: m.node_tree.nodes.remove(x)
     path = os.path.join(FBX, name + ".fbx"); export_fbx(path, [rig, mesh])
     seen = {}; [seen.setdefault(i["slot"], i) for i in info]
     order = [m.name for m in mesh.data.materials]

@@ -95,7 +95,10 @@ for k in K:
         if s: m.set_editor_property("material_interface", instance(asset[3:], s))
         else: unreal.log_warning(f"Postavy: {asset}: neznámý slot {sl}")
         new.append(m)
-    sm.set_editor_property("materials", new); lib.save_loaded_asset(sm); b = sm.get_bounds().box_extent; unreal.log(f"Postavy: {asset} OK, výška cca {b.z*2:.0f} cm")
+    sm.set_editor_property("materials", new)
+    try: unreal.EditorSkeletalMeshLibrary.regenerate_lod(sm, 3)                      # úspornější verze pro postavy v dálce
+    except Exception as e: unreal.log_warning(f"Postavy: LOD {asset}: {e}")
+    lib.save_loaded_asset(sm); b = sm.get_bounds().box_extent; unreal.log(f"Postavy: {asset} OK, výška cca {b.z*2:.0f} cm")
 for n, a in AN.items():
     s = task(os.path.join(SRC, a["soubor"]), f"{DST}/Animace", "A_" + n, ui("anim", skel)); unreal.log(f"Postavy: A_{n} {'OK' if s else 'CHYBA'}")
 for k in K:                                                                      # náhledy do obchodu
