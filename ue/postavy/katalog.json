@@ -1,0 +1,118 @@
+[
+ {
+  "id": "elektrikar",
+  "nazev": "Elektrikář Ondra",
+  "popis": "",
+  "cena": 0,
+  "vzacnost": "běžná",
+  "mesh": "postavy/SK_Elektrikar.fbx",
+  "textury": [
+   "textury/T_Doplnky_BC.png",
+   "textury/T_Doplnky_E.png",
+   "textury/T_Doplnky_ORM.png",
+   "textury/T_Elektrikar_Boty_BC.jpg",
+   "textury/T_Elektrikar_Kuze_BC.jpg",
+   "textury/T_Elektrikar_Obleceni_BC.jpg",
+   "textury/T_Elektrikar_Oboci_BC.png",
+   "textury/T_Elektrikar_Vlasy_BC.png",
+   "textury/T_Monterky_N.jpg",
+   "textury/T_Oci_blue_BC.png",
+   "textury/T_Rasy_eyelashes01_BC.png",
+   "textury/T_short02_normal_N.jpg"
+  ],
+  "animace_slozka": "animace",
+  "nahled": null,
+  "mesh_vyska_cm": 175.3,
+  "trojuhelniky": 36932,
+  "materialy": [
+   {
+    "slot": "M_Obleceni",
+    "bc": "T_Elektrikar_Obleceni_BC.jpg",
+    "n": "T_Monterky_N.jpg",
+    "orm": null,
+    "e": null,
+    "rough": 0.82,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Oci",
+    "bc": "T_Oci_blue_BC.png",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.12,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Oboci",
+    "bc": "T_Elektrikar_Oboci_BC.png",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.8,
+    "metal": 0,
+    "alpha": "mask",
+    "dvoustranny": true
+   },
+   {
+    "slot": "M_Rasy",
+    "bc": "T_Rasy_eyelashes01_BC.png",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.8,
+    "metal": 0,
+    "alpha": "mask",
+    "dvoustranny": true
+   },
+   {
+    "slot": "M_Boty",
+    "bc": "T_Elektrikar_Boty_BC.jpg",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.6,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Vlasy",
+    "bc": "T_Elektrikar_Vlasy_BC.png",
+    "n": "T_short02_normal_N.jpg",
+    "orm": null,
+    "e": null,
+    "rough": 0.55,
+    "metal": 0,
+    "alpha": "mask",
+    "dvoustranny": true
+   },
+   {
+    "slot": "M_Kuze",
+    "bc": "T_Elektrikar_Kuze_BC.jpg",
+    "n": null,
+    "orm": null,
+    "e": null,
+    "rough": 0.52,
+    "metal": 0.0,
+    "alpha": null,
+    "dvoustranny": false
+   },
+   {
+    "slot": "M_Doplnky",
+    "bc": "T_Doplnky_BC.png",
+    "n": null,
+    "orm": "T_Doplnky_ORM.png",
+    "e": "T_Doplnky_E.png",
+    "rough": 0.5,
+    "metal": 0,
+    "alpha": null,
+    "dvoustranny": false
+   }
+  ]
+ }
+]

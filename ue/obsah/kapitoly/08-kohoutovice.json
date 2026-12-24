@@ -1,0 +1,952 @@
+{
+ "id": "08-kohoutovice",
+ "poradi": 8,
+ "mestska_cast": "Brno-Kohoutovice",
+ "nazev": "Rány z ničeho",
+ "tema": "Elektrostatika a kondenzátory",
+ "popis": "Ve firmě na elektronové mikroskopy odcházejí čipy a zdroj dává rány i po vypnutí. Statická elektřina, kondenzátory a energie, která v nich zůstává.",
+ "obtiznost": 2,
+ "rvp": [
+  "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Elektrostatické pole",
+  "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Základní pojmy"
+ ],
+ "cile": [
+  "vysvětlit vznik statického náboje a ochranu součástek před výbojem",
+  "spočítat náboj, kapacitu a energii kondenzátoru",
+  "použít časovou konstantu při nabíjení a vybíjení",
+  "bezpečně vybít kondenzátor po vypnutí přístroje"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "sona",
+   "jmeno": "Ing. Soňa",
+   "role": "vývojářka mikroskopů",
+   "barva": "#8b5cf6"
+  },
+  {
+   "klic": "filip",
+   "jmeno": "Filip",
+   "role": "technik montáže",
+   "barva": "#22d3ee"
+  },
+  {
+   "klic": "dedek",
+   "jmeno": "Pan Vávra",
+   "role": "sběratel starých rádií",
+   "barva": "#a16207"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Kohoutovice. Firma na elektronové mikroskopy vyhazuje jednu desku za druhou a nikdo neví proč."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Třetina elektronových mikroskopů na světě prý pochází z Brna. To by byla ostuda, kdyby je zničila mikina."
+  },
+  {
+   "kdo": "ty",
+   "text": "Mikina?"
+  },
+  {
+   "kdo": "marta",
+   "text": "Fleecová. A suchý vzduch. <b>Statická elektřina</b> zabije čip dřív, než ji vůbec ucítíš."
+  },
+  {
+   "kdo": "marta",
+   "text": "A ještě něco: tentokrát bude nebezpečné i to, co je <b>vypnuté</b>. Kondenzátory si pamatují."
+  }
+ ],
+ "mise": [
+  {
+   "id": "08-m1",
+   "nazev": "Mikina zabiják",
+   "klient": "Mikroskopy Morava",
+   "misto": {
+    "popis": "montážní hala",
+    "typ": "výroba elektroniky",
+    "ulice": "Libušina třída",
+    "lat": 49.19367,
+    "lon": 16.54317
+   },
+   "problem": "Každá pátá deska řídicí elektroniky nefunguje, přestože prošla kontrolou dodavatele.",
+   "temata": [
+    "Statická elektřina"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "sona",
+     "text": "Desky přijdou v pořádku. Po montáži jich pětina nefunguje. Už jsme vyměnili dodavatele i software."
+    },
+    {
+     "kdo": "filip",
+     "text": "A mě to pořád kope, když sáhnu na kliku."
+    },
+    {
+     "kdo": "ty",
+     "text": "Tak tady je viník. Chůzí po podlaze a třením mikiny se <b>nabíjíš</b>. Klidně na několik <b>tisíc voltů</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Tisíce voltů a on žije?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Protože náboj je maličký a výboj trvá zlomek mikrosekundy. Člověk ho ucítí až při <b>několika tisících voltů</b>, čipu ale ublíží i <b>pár stovek</b> a tomu nejcitlivějšímu ještě míň."
+    },
+    {
+     "kdo": "sona",
+     "text": "Takže ho zničíme a ani si toho nevšimneme?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Přesně tak. Proto <b>náramek</b>, podložka a obuv spojené se zemí. V náramku je odpor asi 1 MΩ, aby tě neohrozil, kdybys sáhl na živou část."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A součástky patří do <b>antistatických sáčků</b>. Do těch stříbrných, ne do igelitu."
+    },
+    {
+     "kdo": "ty",
+     "text": "A vlhkost vzduchu držte kolem 50 procent. V suchém zimním vzduchu se nabíjí všechno."
+    },
+    {
+     "kdo": "filip",
+     "text": "Dobře, mikina půjde do skříňky a já si vezmu ten plášť."
+    },
+    {
+     "kdo": "sona",
+     "text": "První bezchybná série po měsíci. A to jsme už chtěli měnit celou linku!"
+    }
+   ],
+   "poznamky": [
+    "Statický náboj vzniká <b>třením</b> a oddělením dvou materiálů.",
+    "Souhlasné náboje se <b>odpuzují</b>, nesouhlasné <b>přitahují</b>.",
+    "Výboj ucítíš až při <b>tisících voltů</b>, čip zničí i stovky nebo desítky.",
+    "Ochrana: <b>náramek</b>, antistatická podložka, obuv, plášť, vlhkost vzduchu.",
+    "Náramek má v sobě odpor asi <b>1 MΩ</b> kvůli tvé bezpečnosti.",
+    "Deska patří do <b>antistatického sáčku</b>, ne do igelitu."
+   ],
+   "kroky": [
+    {
+     "nazev": "Změřit náboj na člověku",
+     "hlaska": "Měřič pole ukazuje tisíce voltů.",
+     "tema": "Statická elektřina"
+    },
+    {
+     "nazev": "Uzemnit pracoviště",
+     "hlaska": "Náramek, podložka, zem.",
+     "tema": "Statická elektřina"
+    },
+    {
+     "nazev": "Zkontrolovat obaly součástek",
+     "hlaska": "Igelit do koše.",
+     "tema": "Statická elektřina"
+    },
+    {
+     "nazev": "Ověřit novou sérii desek",
+     "hlaska": "Nula vadných kusů.",
+     "tema": "Statická elektřina"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Nula vadných desek za celý týden. Filip si koupil bavlněné tričko."
+  },
+  {
+   "id": "08-m2",
+   "nazev": "Zdroj, který kope i vypnutý",
+   "klient": "Mikroskopy Morava",
+   "misto": {
+    "popis": "servisní dílna",
+    "typ": "dílna",
+    "ulice": "Libušina třída",
+    "lat": 49.19367,
+    "lon": 16.54317
+   },
+   "problem": "Servisní technik dostal ránu z přístroje, který byl hodinu odpojený.",
+   "temata": [
+    "Kondenzátory a energie"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "filip",
+     "text": "Vytáhl jsem vidlici, počkal hodinu a stejně mě to prohodilo dílnou."
+    },
+    {
+     "kdo": "ty",
+     "text": "Uvnitř jsou velké <b>kondenzátory</b>. Ty si energii podrží, i když je přístroj odpojený."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Jak velkou?"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>W = ½ · C · U²</b>. Tady 100 µF na 400 V: 0,5 · 0,0001 · 400² = 8 J. To už je nebezpečná rána."
+    },
+    {
+     "kdo": "filip",
+     "text": "A jak ho vybít?"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Vybíjecím rezistorem</b>, nikdy šroubovákem. A pak <b>změřit</b>, že je napětí nulové. Zkrat vybije i oblouk, ale spálí kontakty."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Na desce je i jiný, vyboulený. Vypadá nafouklý."
+    },
+    {
+     "kdo": "ty",
+     "text": "To je elektrolyt po životnosti. <b>Vyboulený kryt</b> znamená výměnu. Pozor na <b>polaritu</b>: přepólovaný elektrolyt se přehřeje a může vybuchnout."
+    },
+    {
+     "kdo": "filip",
+     "text": "Koupil jsem stejné, levnější. Žlutý blesk na obalu."
+    },
+    {
+     "kdo": "ty",
+     "text": "Vevnitř je menší kondenzátor v plechovém obalu. SidiVolt! Naměřím 22 µF a napsáno je 470 µF."
+    },
+    {
+     "kdo": "filip",
+     "text": "Tak proto zdroj nefunguje ani po opravě."
+    }
+   ],
+   "poznamky": [
+    "Kapacita: <b>C = Q / U</b>, jednotka <b>farad</b>. V praxi pF, nF a µF.",
+    "Energie: <b>W = ½ · C · U²</b>. Na napětí záleží víc než na kapacitě.",
+    "Kondenzátor vybij <b>rezistorem</b> a pak <b>změř</b> napětí.",
+    "Elektrolytický kondenzátor má <b>polaritu</b>. Přepólovaný může vybuchnout.",
+    "Vyboulený kryt nebo vytékající elektrolyt = výměna.",
+    "Kapacita deskového kondenzátoru: <b>C = ε₀ · εᵣ · S / d</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Odpojit a vybít kondenzátory",
+     "hlaska": "Rezistor, ne šroubovák.",
+     "tema": "Kondenzátory a energie"
+    },
+    {
+     "nazev": "Změřit zbytkové napětí",
+     "hlaska": "Nula? Ještě jednou.",
+     "tema": "Kondenzátory a energie"
+    },
+    {
+     "nazev": "Změřit kapacitu náhradního kusu",
+     "hlaska": "Popis tvrdí jedno, měřák druhé.",
+     "tema": "Kondenzátory a energie"
+    },
+    {
+     "nazev": "Osadit kondenzátor podle polarity",
+     "hlaska": "Pruh je mínus.",
+     "tema": "Kondenzátory a energie"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Zdroj běží. Falešný kondenzátor s malým uvnitř jde do sbírky důkazů."
+  },
+  {
+   "id": "08-m3",
+   "nazev": "Blikající maják",
+   "klient": "Pan Vávra",
+   "misto": {
+    "popis": "klub sběratelů radiopřijímačů",
+    "typ": "klubovna",
+    "ulice": "Chalabalova",
+    "lat": 49.19355,
+    "lon": 16.54271
+   },
+   "problem": "Pan Vávra staví model majáku, který má blikat přesně jednou za tři sekundy.",
+   "temata": [
+    "Nabíjení a vybíjení"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "dedek",
+     "text": "Chci maják do modelu. Má blikat pomalu, a já mám jen rezistory, kondenzátory a tranzistor."
+    },
+    {
+     "kdo": "ty",
+     "text": "Stačí. Kondenzátor se nabíjí přes rezistor a rychlost určuje <b>časová konstanta</b>: τ = R · C."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Zkusíme 100 kΩ a 10 µF. To je 100 000 Ω · 0,00001 F = 1 s."
+    },
+    {
+     "kdo": "ty",
+     "text": "Za jednu časovou konstantu se nabije asi na <b>63 procent</b> napětí. Za <b>pět</b> konstant je prakticky nabitý."
+    },
+    {
+     "kdo": "dedek",
+     "text": "Takže za pět sekund?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Přesně. Při vybíjení je to obdobné: za τ zbude asi 37 procent."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Můžu použít i víc kondenzátorů paralelně, když nemám ten správný?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Ano. <b>Paralelně se kapacity sčítají</b>, přesně naopak než odpory. V sérii výsledek klesá, ale zvýší se dovolené napětí."
+    },
+    {
+     "kdo": "dedek",
+     "text": "Bliká! Jako maják na Šumavě."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Na Šumavě přece žádný maják není."
+    },
+    {
+     "kdo": "dedek",
+     "text": "Právě proto ho stavím."
+    }
+   ],
+   "poznamky": [
+    "Časová konstanta: <b>τ = R · C</b>, v sekundách.",
+    "Za 1 τ asi <b>63 %</b>, za 5 τ prakticky <b>100 %</b>.",
+    "Při vybíjení zbude za 1 τ asi <b>37 %</b> napětí.",
+    "<b>Paralelně</b> se kapacity sčítají, v sérii výsledek klesá.",
+    "V sérii mají kondenzátory <b>stejný náboj</b>, napětí se mezi ně rozdělí.",
+    "Kondenzátor stejnosměrný proud po nabití <b>nepropustí</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Spočítat časovou konstantu",
+     "hlaska": "Ohm krát farad jsou sekundy.",
+     "tema": "Nabíjení a vybíjení"
+    },
+    {
+     "nazev": "Vybrat součástky",
+     "hlaska": "Co najdeme v šuplíku?",
+     "tema": "Nabíjení a vybíjení"
+    },
+    {
+     "nazev": "Zapojit kondenzátor správně",
+     "hlaska": "Pruh na mínus, prosím.",
+     "tema": "Nabíjení a vybíjení"
+    },
+    {
+     "nazev": "Změřit délku bliknutí",
+     "hlaska": "Tři sekundy? Tři sekundy.",
+     "tema": "Nabíjení a vybíjení"
+    }
+   ],
+   "odmena": 2500,
+   "dokonceno": "Maják bliká a pan Vávra má kolem krku náramek proti statice."
+  },
+  {
+   "id": "08-m4",
+   "nazev": "Nová čistá výroba",
+   "klient": "Mikroskopy Morava",
+   "misto": {
+    "popis": "nová výrobní hala",
+    "typ": "výroba elektroniky",
+    "ulice": "Libušina třída",
+    "lat": 49.19367,
+    "lon": 16.54317
+   },
+   "problem": "Firma rozšiřuje výrobu a chce pracoviště, kde se žádná deska nezničí.",
+   "temata": [
+    "Statická elektřina",
+    "Kondenzátory a energie",
+    "Nabíjení a vybíjení"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "sona",
+     "text": "Nová hala, dvacet montážních stolů a vysokonapěťový zdroj pro mikroskopy. Kde začneme?"
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Podlahou</b>. Bude vodivá a uzemněná, stejně jako stoly a skříně. Všechno na stejném potenciálu."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Každý stůl s náramkem a tester u vchodu. Kdo neprojde, ten nemontuje."
+    },
+    {
+     "kdo": "sona",
+     "text": "A zdroj 30 kV pro mikroskop?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Vzduch vydrží asi <b>3 kV na milimetr</b>, takže na 30 kV potřebujeme aspoň centimetr vzduchu, prakticky mnohem víc. Vysoké napětí smí jen lidé s odbornou způsobilostí."
+    },
+    {
+     "kdo": "ty",
+     "text": "A kryt s <b>blokováním</b>: když ho někdo otevře, zdroj se vypne a kondenzátory se samy vybijí přes rezistory."
+    },
+    {
+     "kdo": "viktor",
+     "text": "S τ aspoň desetkrát kratší, než kdo stihne sáhnout dovnitř."
+    },
+    {
+     "kdo": "sona",
+     "text": "Koukám, že se od vás budeme učit i my."
+    }
+   ],
+   "poznamky": [
+    "Elektrická pevnost vzduchu je asi <b>3 kV/mm</b>.",
+    "Kryt vysokého napětí má <b>blokování</b> a <b>samočinné vybíjení</b>.",
+    "Stopa: falešný kondenzátor <b>SidiVolt</b> s malým kusem uvnitř."
+   ],
+   "kroky": [
+    {
+     "nazev": "Uzemnit podlahu a stoly",
+     "hlaska": "Všechno na jeden potenciál.",
+     "tema": "Statická elektřina"
+    },
+    {
+     "nazev": "Zavést testování náramků",
+     "hlaska": "Zelená, jdi montovat.",
+     "tema": "Statická elektřina"
+    },
+    {
+     "nazev": "Navrhnout vybíjecí rezistory",
+     "hlaska": "Kolik ohmů a kolik wattů?",
+     "tema": "Kondenzátory a energie"
+    },
+    {
+     "nazev": "Zapojit blokování krytu",
+     "hlaska": "Otevřít znamená vypnout.",
+     "tema": "Kondenzátory a energie"
+    },
+    {
+     "nazev": "Spočítat dobu vybití",
+     "hlaska": "Pět konstant a dost.",
+     "tema": "Nabíjení a vybíjení"
+    },
+    {
+     "nazev": "Zkontrolovat zbytkové napětí",
+     "hlaska": "Voltmetr rozhodne.",
+     "tema": "Nabíjení a vybíjení"
+    }
+   ],
+   "odmena": 6000,
+   "dokonceno": "Hala jede bez jediné zničené desky. Soňa poslala dort ve tvaru elektronu."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "marta",
+   "text": "Firma nemá od té doby jedinou vadnou desku. A Filip chodí v bavlně."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Já už znám jen dvě jistoty: kondenzátor po vypnutí a SidiVolt všude."
+  },
+  {
+   "kdo": "ty",
+   "text": "Ten jejich kondenzátor měl uvnitř menší kus v prázdné plechovce. To už je promyšlené podvádění."
+  },
+  {
+   "kdo": "marta",
+   "text": "Na přehradě mají problém s loďkou. Prý má baterku, která lže o své kapacitě."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "08-a01",
+   "tema": "Statická elektřina",
+   "text": "Proč se člověk nabije chůzí po koberci?",
+   "moznosti": [
+    "Třením se oddělí náboje a jeden druh na něm zůstane",
+    "Koberec vyrábí střídavý proud",
+    "Kroky zvyšují napětí v zásuvce",
+    "Nohy vedou proud ze země"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při tření a oddělení dvou materiálů přejdou elektrony z jednoho na druhý. Člověk i koberec pak mají opačný náboj.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "08-a02",
+   "tema": "Statická elektřina",
+   "text": "Co se stane mezi dvěma souhlasně nabitými tělesy?",
+   "moznosti": [
+    "Odpuzují se",
+    "Přitahují se",
+    "Nijak na sebe nepůsobí",
+    "Vyrovnají si teplotu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Souhlasné náboje se odpuzují, nesouhlasné přitahují. Proto se nabité vlasy od sebe rozestoupí a naježí.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "08-a03",
+   "tema": "Statická elektřina",
+   "text": "Proč může elektrostatický výboj zničit čip, i když ho člověk vůbec necítí?",
+   "moznosti": [
+    "Čipu ublíží napětí, které člověk ještě nevnímá",
+    "Výboj má velký střídavý kmitočet",
+    "Čip není připojený k zásuvce",
+    "Výboj čip roztaví magneticky"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Člověk vnímá výboj až při několika tisících voltů, tenké vrstvy v čipu ale proráží mnohem menší napětí. Poškození se může projevit až za čas.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "08-a04",
+   "tema": "Statická elektřina",
+   "text": "K čemu je v antistatickém náramku odpor asi 1 MΩ?",
+   "moznosti": [
+    "Chrání člověka, kdyby se dotkl živé části",
+    "Zesiluje výboj, aby proběhl rychleji",
+    "Nabíjí člověka na bezpečné napětí",
+    "Měří odpor lidského těla"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Náboj odteče i přes velký odpor během zlomku sekundy. Při doteku na 230 V ale odpor omezí proud na méně než miliampér.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "08-a05",
+   "tema": "Statická elektřina",
+   "text": "Kam uložíš vyjmutou základní desku?",
+   "moznosti": [
+    "Do antistatického sáčku nebo na uzemněnou podložku",
+    "Do igelitového sáčku z obchodu",
+    "Na vlněný svetr",
+    "Na plastové víko od krabice"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Běžný plast se snadno nabíjí. Antistatický obal náboj odvede a desku stíní.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "08-a06",
+   "tema": "Statická elektřina",
+   "text": "Proč je statická elektřina v zimě horší?",
+   "moznosti": [
+    "Suchý vzduch náboj neodvádí",
+    "V zimě je nižší síťové napětí",
+    "Mráz zvyšuje odpor kabelů",
+    "Studený vzduch je vodivý"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při nízké vlhkosti se na povrchu nevytvoří tenká vodivá vrstva, po které by náboj odtekl. Proto se ve výrobě hlídá vlhkost vzduchu.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "08-a07",
+   "tema": "Statická elektřina",
+   "text": "Vzduch vydrží asi 3 kV na milimetr. Přes jakou mezeru přibližně přeskočí jiskra při 9 kV?",
+   "moznosti": [
+    "Asi 3 mm",
+    "Asi 27 mm",
+    "Asi 0,3 mm",
+    "Asi 3 cm"
+   ],
+   "spravna": 0,
+   "vysvetleni": "d = U / E = 9 kV / 3 kV/mm = 3 mm. Hodnota platí mezi hladkými elektrodami, na hrotech přeskočí jiskra i přes delší mezeru.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "9/3"
+  },
+  {
+   "id": "08-a08",
+   "tema": "Statická elektřina",
+   "text": "Dva náboje se přiblíží na poloviční vzdálenost. Jak se změní síla mezi nimi?",
+   "moznosti": [
+    "Vzroste čtyřikrát",
+    "Vzroste dvakrát",
+    "Klesne na polovinu",
+    "Nezmění se"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Podle Coulombova zákona síla klesá s druhou mocninou vzdálenosti. Poloviční vzdálenost znamená čtyřnásobnou sílu.",
+   "obtiznost": 3,
+   "cas": 60
+  },
+  {
+   "id": "08-a09",
+   "tema": "Statická elektřina",
+   "text": "Kde se hromadí náboj na nabitém kovovém tělese?",
+   "moznosti": [
+    "Na povrchu, nejvíc na hrotech",
+    "Uprostřed tělesa",
+    "Rovnoměrně v celém objemu",
+    "Jen na spodní straně"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Náboje se odpuzují a uspořádají se na povrchu. Na hrotech je pole nejsilnější, proto z nich snadno přeskočí jiskra. Využívá toho i bleskosvod.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "08-a10",
+   "tema": "Statická elektřina",
+   "text": "Co je Faradayova klec?",
+   "moznosti": [
+    "Vodivý obal, uvnitř kterého není elektrické pole",
+    "Klec, která vyrábí elektřinu z větru",
+    "Druh izolace kabelu",
+    "Zařízení na měření proudu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Náboj zůstane na povrchu a uvnitř je pole nulové. Proto je auto při bouřce bezpečným místem.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "08-b01",
+   "tema": "Kondenzátory a energie",
+   "text": "Kondenzátor 100 µF je nabitý na 50 V. Jaká je v něm uložená energie?",
+   "moznosti": [
+    "0,125 J",
+    "0,25 J",
+    "5 J",
+    "0,005 J"
+   ],
+   "spravna": 0,
+   "vysvetleni": "W = ½ · C · U² = 0,5 · 0,0001 · 50² = 0,125 J. Hodnota 0,25 J vyjde, když zapomeneš na polovinu.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "0.5*100e-6*50**2"
+  },
+  {
+   "id": "08-b02",
+   "tema": "Kondenzátory a energie",
+   "text": "Kondenzátor je nabitý nábojem 2 mC a má napětí 20 V. Jakou má kapacitu?",
+   "moznosti": [
+    "100 µF",
+    "40 µF",
+    "10 µF",
+    "1 µF"
+   ],
+   "spravna": 0,
+   "vysvetleni": "C = Q / U = 0,002 C / 20 V = 0,0001 F, tedy 100 µF.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "0.002/20*1e6"
+  },
+  {
+   "id": "08-b03",
+   "tema": "Kondenzátory a energie",
+   "text": "Proč se dotkneš přístroje s kondenzátory až po vybití, i když je odpojený?",
+   "moznosti": [
+    "Kondenzátor drží náboj dlouho po vypnutí",
+    "Odpojený přístroj bere proud ze vzduchu",
+    "Kondenzátor vyrábí proud z tepla",
+    "Jistič vypnul jen polovinu přístroje"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Energie zůstává uložená v elektrickém poli kondenzátoru. Vybij ho rezistorem a napětí změř.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "08-b04",
+   "tema": "Kondenzátory a energie",
+   "text": "Čím vybiješ velký kondenzátor správně?",
+   "moznosti": [
+    "Rezistorem s dostatečným výkonem, pak změřím",
+    "Šroubovákem přes vývody",
+    "Mokrou houbou",
+    "Krokosvorkami na baterii"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Rezistor omezí proud, takže se nic neroztaví ani neodprskne. Zkrat šroubovákem vytvoří oblouk a poškodí vývody.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "08-b05",
+   "tema": "Kondenzátory a energie",
+   "text": "Elektrolytický kondenzátor je zapojený obráceně. Co se stane?",
+   "moznosti": [
+    "Zahřeje se, vyboulí a může vybuchnout",
+    "Bude mít dvojnásobnou kapacitu",
+    "Bude fungovat, jen pomaleji",
+    "Změní se na baterii"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Elektrolyt má polaritu. Obrácené napětí naruší vrstvu oxidu, součástka se zahřívá a přetlak kryt roztrhne.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "08-b06",
+   "tema": "Kondenzátory a energie",
+   "text": "Jak zvětšíš kapacitu deskového kondenzátoru?",
+   "moznosti": [
+    "Zvětším desky nebo zmenším mezeru mezi nimi",
+    "Zmenším desky a zvětším mezeru",
+    "Zvýším napětí zdroje",
+    "Zahřeju desky na 50 °C"
+   ],
+   "spravna": 0,
+   "vysvetleni": "C = ε₀ · εᵣ · S / d. Kapacita roste s plochou desek a s materiálem mezi nimi a klesá se vzdáleností desek.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "08-b07",
+   "tema": "Kondenzátory a energie",
+   "text": "Kondenzátor je označený 25 V. Co to znamená?",
+   "moznosti": [
+    "Nesmí být připojený na vyšší napětí",
+    "Vyrábí napětí 25 V",
+    "Nabije se jen na 25 %",
+    "Potřebuje proud 25 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Je to nejvyšší dovolené napětí. V praxi se volí součástka s rezervou, třeba 25 V pro obvod 12 V.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "08-b08",
+   "tema": "Kondenzátory a energie",
+   "text": "Dva kondenzátory po 10 µF jsou zapojené do série. Jaká je výsledná kapacita?",
+   "moznosti": [
+    "5 µF",
+    "20 µF",
+    "10 µF",
+    "100 µF"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V sérii platí C = C₁ · C₂ / (C₁ + C₂) = 10 µF · 10 µF / 20 µF = 5 µF. Je to opačné než u rezistorů.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "10*10/20"
+  },
+  {
+   "id": "08-b09",
+   "tema": "Kondenzátory a energie",
+   "text": "Zvýšíš napětí kondenzátoru na dvojnásobek. Kolikrát vzroste uložená energie?",
+   "moznosti": [
+    "Čtyřikrát",
+    "Dvakrát",
+    "Osmkrát",
+    "Nezmění se"
+   ],
+   "spravna": 0,
+   "vysvetleni": "W = ½ · C · U², napětí je na druhou. Proto se kondenzátory pro velkou energii dělají na vyšší napětí.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "08-b10",
+   "tema": "Kondenzátory a energie",
+   "text": "Kolik nanofaradů je 0,47 µF?",
+   "moznosti": [
+    "470 nF",
+    "47 nF",
+    "4,7 nF",
+    "4 700 nF"
+   ],
+   "spravna": 0,
+   "vysvetleni": "1 µF = 1 000 nF, takže 0,47 · 1 000 nF = 470 nF.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vypocet": "0.47*1000"
+  },
+  {
+   "id": "08-c01",
+   "tema": "Nabíjení a vybíjení",
+   "text": "Rezistor 10 kΩ a kondenzátor 100 µF. Jaká je časová konstanta?",
+   "moznosti": [
+    "1 s",
+    "10 s",
+    "0,1 s",
+    "100 s"
+   ],
+   "spravna": 0,
+   "vysvetleni": "τ = R · C = 10 000 Ω · 0,0001 F = 1 s.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "10e3*100e-6"
+  },
+  {
+   "id": "08-c02",
+   "tema": "Nabíjení a vybíjení",
+   "text": "Na kolik procent napětí se kondenzátor nabije za jednu časovou konstantu?",
+   "moznosti": [
+    "Asi na 63 %",
+    "Na 100 %",
+    "Asi na 37 %",
+    "Na 50 %"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Za jednu konstantu dosáhne 1 − 1/e, což je asi 63 % napětí zdroje. Úplně se nabíjí teoreticky nekonečně dlouho.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "08-c03",
+   "tema": "Nabíjení a vybíjení",
+   "text": "Za jak dlouho je kondenzátor prakticky nabitý, když τ = 2 s?",
+   "moznosti": [
+    "Asi za 10 s",
+    "Za 2 s",
+    "Asi za 20 s",
+    "Za 1 s"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Prakticky nabitý je po 5 časových konstantách: 5 · 2 s = 10 s. Zbývá pak méně než jedno procento.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "5*2"
+  },
+  {
+   "id": "08-c04",
+   "tema": "Nabíjení a vybíjení",
+   "text": "Kondenzátor se vybíjí a τ = 0,5 s. Kolik napětí zbude za 0,5 s, když začínal na 20 V?",
+   "moznosti": [
+    "Asi 7,4 V",
+    "Asi 12,6 V",
+    "0 V",
+    "10 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Za jednu konstantu zbude asi 37 % napětí: 20 V · 0,37 = 7,4 V.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vypocet": "20*0.368"
+  },
+  {
+   "id": "08-c05",
+   "tema": "Nabíjení a vybíjení",
+   "text": "Co udělá kondenzátor se stejnosměrným proudem v obvodu?",
+   "moznosti": [
+    "Po nabití ho nepropustí",
+    "Propustí ho vždy beze změny",
+    "Změní ho na střídavý",
+    "Zdvojnásobí ho"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Proud teče jen při nabíjení nebo vybíjení. Střídavý proud naopak kondenzátorem prochází, protože se pořád přebíjí.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "08-c06",
+   "tema": "Nabíjení a vybíjení",
+   "text": "Chceš prodloužit dobu nabíjení na dvojnásobek. Co uděláš?",
+   "moznosti": [
+    "Zvětším rezistor na dvojnásobek",
+    "Zmenším rezistor na polovinu",
+    "Zmenším kondenzátor na polovinu",
+    "Zvýším napětí zdroje"
+   ],
+   "spravna": 0,
+   "vysvetleni": "τ = R · C, takže čas roste s odporem i s kapacitou. Napětí zdroje dobu nabíjení neovlivní.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "08-c07",
+   "tema": "Nabíjení a vybíjení",
+   "text": "Jaký proud teče při nabíjení na začátku, když je kondenzátor vybitý?",
+   "moznosti": [
+    "Největší, omezuje ho jen rezistor",
+    "Nulový, kondenzátor je ještě prázdný",
+    "Stejný jako na konci nabíjení",
+    "Záporný, teče zpátky do zdroje"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vybitý kondenzátor se chová jako zkrat, proud je I = U / R. Jak roste jeho napětí, proud klesá k nule.",
+   "obtiznost": 3,
+   "cas": 60
+  },
+  {
+   "id": "08-c08",
+   "tema": "Nabíjení a vybíjení",
+   "text": "K čemu slouží kondenzátor na výstupu zdroje?",
+   "moznosti": [
+    "Vyhlazuje napětí a drží ho při poklesu",
+    "Mění stejnosměrný proud na střídavý",
+    "Chrání zásuvku před vlhkostí",
+    "Snižuje spotřebu na nulu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V době, kdy usměrněné napětí klesá, dodává proud kondenzátor. Čím větší kapacita, tím menší zvlnění.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "08-c09",
+   "tema": "Nabíjení a vybíjení",
+   "text": "Kondenzátor 1 000 µF vybíjíš rezistorem 470 Ω. Za jak dlouho zbude prakticky nulové napětí?",
+   "moznosti": [
+    "Asi za 2,4 s",
+    "Asi za 0,47 s",
+    "Asi za 24 s",
+    "Asi za 0,1 s"
+   ],
+   "spravna": 0,
+   "vysvetleni": "τ = 470 Ω · 0,001 F = 0,47 s a pět konstant je 5 · 0,47 s = 2,35 s. Potom napětí vždy změř.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "5*470*1000e-6"
+  },
+  {
+   "id": "08-c10",
+   "tema": "Nabíjení a vybíjení",
+   "text": "Kondenzátor 220 µF nabíjíš proudem omezeným na 10 mA. Za jak dlouho dosáhne napětí 5 V?",
+   "moznosti": [
+    "Asi za 0,11 s",
+    "Asi za 1,1 s",
+    "Asi za 11 s",
+    "Asi za 0,011 s"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při stálém proudu platí U = I · t / C, takže t = C · U / I = 0,00022 · 5 / 0,01 = 0,11 s.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "220e-6*5/0.01"
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "Encyklopedie fyziky: Energie kondenzátoru",
+   "url": "http://fyzika.jreichl.com/main.article/view/235-energie-kondenzatoru"
+  },
+  {
+   "nazev": "Encyklopedie fyziky: Spojování kondenzátorů",
+   "url": "http://fyzika.jreichl.com/main.article/view/234-spojovani-kondenzatoru"
+  },
+  {
+   "nazev": "Encyklopedie fyziky: Přechodný děj",
+   "url": "http://fyzika.jreichl.com/main.article/view/308-prechodny-dej"
+  },
+  {
+   "nazev": "TESCAN: o společnosti",
+   "url": "https://tescan.com/"
+  }
+ ]
+}

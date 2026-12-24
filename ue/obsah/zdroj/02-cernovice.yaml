@@ -1,0 +1,304 @@
+poradi: 2
+mestska_cast: Brno-Černovice
+nazev: Kabely na Terase
+tema: Kabeláž a síťové prvky
+popis: "Na Černovické terase zhasínají kamery. Zjisti, z čeho je kabel, kdy patří do země optika a co dělá switch, když ho někdo zapojí sám do sebe."
+obtiznost: 1
+rvp:
+- "18-20-M/01 Informační technologie, okruh Počítačové sítě: Pasivní prvky sítí, Aktivní prvky sítí"
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Principy přenosu informace, Optoelektronika"
+cile:
+- "vybrat kategorii kroucené dvojlinky podle rychlosti a délky"
+- "zapojit konektor RJ-45 podle T568B a poznat závadu podle rychlosti linky"
+- "vysvětlit napájení po síťovém kabelu (PoE) a spočítat ztrátu v kabelu"
+- "rozhodnout, kdy použít optické vlákno, a zacházet s ním bezpečně"
+- "vysvětlit rozdíl mezi hubem, switchem a routerem"
+postavy:
+  sklad: ["Paní Hrubá", "vedoucí skladu", "#38bdf8"]
+  mistr: ["Mistr Kolář", "mistr výroby", "#facc15"]
+  knihovna: ["Paní Jelínková", "knihovnice", "#f472b6"]
+uvod:
+- marta: "Dobré ráno! Naše firma ode dneška opravuje sítě a elektriku v celém Brně. Devětadvacet městských částí, devětadvacet kapitol."
+- viktor: "A já jezdím s vámi. Na zkoušku. Slíbil jsem, že už žádné sběrnice."
+- marta: "Dnes jedete do Černovic, na průmyslovou Terasu. V novém skladu zhasínají kamery, ve výrobě padá linka mezi halami a knihovna je úplně bez sítě."
+- ty: "Topologii už známe. Teď půjde o to, čím a přes co jsou ty hvězdy propojené."
+- marta: "Přesně. <b>Pasivní prvky</b> jsou kabely, konektory a zásuvky. <b>Aktivní prvky</b> potřebují napájení a se signálem pracují: switch, router, přístupový bod."
+- marta: "Viktore, dávej pozor. A ty dávej pozor na Viktora."
+mise:
+- nazev: Kamery, které usínají
+  klient: Sklad Hrubá Logistika
+  misto: ["nový sklad na Černovické terase", "sklad", "Vlastimila Pecha", 49.18204, 16.65733]
+  problem: "Kamery naběhnou a po chvíli zhasnou. Čím dál od rozvaděče, tím hůř."
+  temata: ["Kroucená dvojlinka"]
+  rozhovor:
+  - sklad: "Kabely natahovala levná parta minulý týden. Blízké kamery jedou, vzdálené se pořád restartují."
+  - ty: "Kamery jsou napájené po síťovém kabelu, takže mají <b>PoE</b>, Power over Ethernet. Data i napájení jdou jedním kabelem."
+  - viktor: "Tak to bude slabý switch. Koupíme silnější a hotovo."
+  - ty: "Napřed změříme kabel. <b>Kroucená dvojlinka</b> má <b>čtyři páry</b> vodičů. Zkroucení omezuje rušení a <b>přeslech</b> mezi páry."
+  - sklad: "Na kabelu je napsáno Cat 6. To je snad dobře, ne?"
+  - ty: "To ano. <b>Cat 5e</b> má šířku pásma 100 MHz, <b>Cat 6</b> 250 MHz a <b>Cat 6A</b> 500 MHz. Délka celé trasy i s propojkami smí být <b>nejvýš 100 m</b>."
+  - viktor: "Hele, seškrábl jsem kousek vodiče. Venku měď, uvnitř stříbrné. To je hliník!"
+  - ty: "Takzvané <b>CCA</b>, hliník potažený mědí. Má asi o polovinu vyšší odpor než měď, víc hřeje a na konci zbude menší napětí. Norma pro síťové kabely chce <b>plnou měď</b>."
+  - sklad: "Takže vzdálená kamera prostě nedostane dost?"
+  - ty: "Přesně. I poctivý kabel něco ztratí: zdroj PoE podle 802.3af dodá <b>15,4 W</b>, zařízení má jistých jen <b>12,95 W</b>. S hliníkem je ztráta ještě větší."
+  - viktor: "Na krabici je nálepka: žlutý blesk v kroužku a nápis SidiVolt. Poloviční cena, plný výkon."
+  - ty: "Tu krabici si necháme. A kabely natáhneme znovu, z mědi a s konektory podle <b>T568B</b> na obou koncích."
+  poznamky:
+  - "<b>Kroucená dvojlinka</b>: 4 páry, zkroucení omezuje rušení a <b>přeslech</b>."
+  - "<b>Cat 5e</b> 100 MHz, <b>Cat 6</b> 250 MHz, <b>Cat 6A</b> 500 MHz (10 Gb/s na celých 100 m)."
+  - "Trasa má nejvýš <b>100 m</b>: 90 m pevného kabelu a 10 m propojek."
+  - "<b>T568B</b>: bílooranžová, oranžová, bílozelená, modrá, bílomodrá, zelená, bílohnědá, hnědá."
+  - "<b>PoE</b> 802.3af: zdroj 15,4 W, zařízení 12,95 W. Rozdíl se ztratí v kabelu."
+  - "<b>CCA</b> (hliník potažený mědí) má vyšší odpor a do sítě nepatří."
+  kroky:
+  - ["Změřit trasu kabelu testerem", "Tester ukáže délku i zapojení párů."]
+  - ["Nakrimpovat konektory podle T568B", "Bílooranžová, oranžová, bílozelená…"]
+  - ["Spočítat ztrátu v kabelu", "Kolik wattů zbude na kameru?"]
+  - ["Připojit kamery přes PoE", "Obraz drží. I u té nejvzdálenější."]
+  odmena: 2000
+  dokonceno: "Kamery drží obraz. Krabice s nálepkou žlutého blesku putuje k nám do dodávky."
+- nazev: Světlo mezi halami
+  klient: Strojírna Kolář
+  misto: ["dvě výrobní haly", "výrobní hala", "Těžební", 49.18436, 16.65719]
+  problem: "Měděná linka mezi halami vypadává, kdykoli se rozjede velký stroj."
+  temata: ["Optická vlákna"]
+  rozhovor:
+  - mistr: "Haly jsou od sebe tři sta metrů. Kabel vede kolem svářeček. Zapneme je a síť je pryč."
+  - viktor: "Tři sta metrů po mědi? To jsem nezapojoval já, přísahám."
+  - ty: "Měď končí na sto metrech a kolem svářeček chytá rušení. Sem patří <b>optické vlákno</b>. Přenáší <b>světlo</b>, takže mu <b>elektromagnetické rušení nevadí</b>."
+  - mistr: "A jak to, že světlo nevyteče ven?"
+  - ty: "Drží ho <b>úplný odraz</b>. <b>Jádro</b> má větší index lomu než <b>plášť</b>, a když světlo dopadne na jejich rozhraní dost šikmo, celé se odrazí zpátky."
+  - ty: "<b>Jednovidové</b> vlákno má jádro asi 9 mikrometrů a hodí se na kilometry. <b>Mnohovidové</b> má jádro 50 mikrometrů a stačí uvnitř budov a areálů."
+  - viktor: "Proč tu kratší nevzít taky jednovid?"
+  - ty: "Klidně. V mnohovidovém jde světlo více cestami, které dorazí v různý čas. Tomu se říká <b>vidová disperze</b> a ta omezuje dosah i rychlost."
+  - mistr: "Viktore, nedívejte se do toho konce!"
+  - ty: "Správně, <b>nikdy se nedívej do vlákna ani do konektoru</b>. Laser v síti bývá <b>neviditelný, infračervený</b>, a přesto může poškodit zrak."
+  - ty: "Další výhoda: sklo nevede proud. Haly budou <b>galvanicky oddělené</b> a rozdíl potenciálů mezi nimi síti neublíží."
+  - mistr: "Tak do toho. A ty konektory prý mám před zapojením čistit?"
+  - ty: "Vždycky. Jádro je tenčí než vlas a jediné zrnko prachu zakryje půlku světla."
+  poznamky:
+  - "Vlákno přenáší <b>světlo</b>: nevadí mu rušení a obě strany <b>galvanicky odděluje</b>."
+  - "Světlo drží v jádře <b>úplný odraz</b>: jádro má větší index lomu než plášť."
+  - "<b>Jednovidové</b> (jádro asi 9 µm) na kilometry, <b>mnohovidové</b> (50 µm) na kratší trasy."
+  - "Útlum se měří v <b>dB</b>. Útlumy úseků, svarů a konektorů se <b>sčítají</b>."
+  - "<b>Nikdy se nedívej do vlákna.</b> Infračervený laser nevidíš, ale zrak poškodit může."
+  - "Konektory (LC, SC) se před zapojením <b>čistí</b>. Do switche se vlákno připojí modulem <b>SFP</b>."
+  kroky:
+  - ["Vybrat typ vlákna", "Tři sta metrů, výroba, rušení. Co sem patří?"]
+  - ["Položit kabel s dostatečným ohybem", "Žádné ostré rohy, sklo se neláme rádo."]
+  - ["Vyčistit konektory a osadit SFP", "Prach pryč, krytky dolů až na poslední chvíli."]
+  - ["Změřit útlum trasy", "Sečteme vlákno, svary a konektory."]
+  odmena: 3000
+  dokonceno: "Svářečky jedou naplno a síť mezi halami ani nemrkne."
+- nazev: Smyčka v knihovně
+  klient: Místní knihovna
+  misto: ["malá knihovna u náměstí", "občanská budova", "Faměrovo náměstí", 49.17605, 16.639]
+  problem: "Všechny kontrolky na switchi blikají jako o Vánocích a nic nejde."
+  temata: ["Aktivní prvky"]
+  rozhovor:
+  - knihovna: "Včera jsem uklízela pod stolem. Volný konec kabelu jsem zastrčila zpátky do té krabičky, aby se neválel."
+  - viktor: "Do které krabičky? Vždyť ten kabel vede z jedné zásuvky switche do druhé zásuvky téhož switche!"
+  - ty: "A máme <b>smyčku</b>. Rámce pro všechny v ní obíhají dokola a množí se, dokud síť nezahltí. Říká se tomu <b>broadcastová bouře</b>."
+  - knihovna: "Panebože. Co ta krabička vlastně dělá?"
+  - ty: "<b>Switch</b> si pamatuje, která <b>MAC adresa</b> je na kterém portu. Rámec pak pošle jen tam, kam patří. Pracuje na <b>druhé, linkové vrstvě</b>."
+  - viktor: "To starý <b>hub</b> uměl jen jedno: co přišlo jedním portem, poslal všemi ostatními. Proto se v něm data srážela."
+  - knihovna: "A tahle druhá krabička, od poskytovatele?"
+  - ty: "To je <b>router</b>. Spojuje <b>různé sítě</b>, vaši s internetem, a cestu vybírá podle <b>IP adres</b>. To je <b>třetí, síťová vrstva</b>."
+  - knihovna: "Takže stačí vytáhnout ten kabel?"
+  - ty: "Ano. A na lepším switchi zapneme ochranu proti smyčkám, protokol <b>STP</b>. Ten přebytečnou cestu sám zablokuje."
+  - viktor: "Čtenáři a účetní budou na jednom switchi?"
+  - ty: "Budou, ale každý ve své <b>VLAN</b>. To jsou oddělené virtuální sítě na společném zařízení."
+  poznamky:
+  - "<b>Hub</b> posílá vše všem (1. vrstva), <b>switch</b> posílá podle <b>MAC adresy</b> (2. vrstva)."
+  - "<b>Router</b> spojuje různé sítě a rozhoduje podle <b>IP adresy</b> (3. vrstva)."
+  - "Neznámého příjemce hledá switch tak, že rámec pošle na <b>všechny ostatní porty</b>."
+  - "<b>Smyčka</b> mezi switchi vyvolá <b>broadcastovou bouři</b>. Brání jí protokol <b>STP</b>."
+  - "<b>VLAN</b> rozdělí jeden switch na více oddělených sítí."
+  - "Port switche se svítící <b>link</b> LED znamená, že spojení na fyzické vrstvě funguje."
+  kroky:
+  - ["Najít smyčku", "Který kabel vede sám do sebe?"]
+  - ["Zkontrolovat tabulku MAC adres", "Kdo je na kterém portu?"]
+  - ["Zapnout ochranu STP", "Příště se síť ubrání sama."]
+  - ["Oddělit čtenáře a účetní pomocí VLAN", "Každý ve své síti."]
+  odmena: 2500
+  dokonceno: "Kontrolky blikají v klidu a paní Jelínková si na kabely lepí štítky."
+- nazev: Přejímka na Terase
+  klient: Sklad Hrubá Logistika
+  misto: ["řídicí místnost skladu", "sklad", "Vlastimila Pecha", 49.18204, 16.65733]
+  problem: "Přejímka celé sítě. Paní Hrubá se bude ptát na všechno."
+  temata: ["Kroucená dvojlinka", "Optická vlákna", "Aktivní prvky"]
+  rozhovor:
+  - sklad: "Než podepíšu předání, chci síti rozumět. Projdeme to spolu od zásuvky až k internetu."
+  - ty: "Od zásuvky vede <b>kroucená dvojlinka</b>, nejvýš 90 metrů, k panelu v rozvaděči. Propojky přidají nejvýš dalších deset."
+  - viktor: "Z panelu do <b>switche</b>. Ten zároveň přes <b>PoE</b> napájí kamery."
+  - ty: "Mezi budovami je <b>optika</b>. Vzdálenost a rušení jí nevadí a budovy nejsou vodivě spojené."
+  - sklad: "A do internetu?"
+  - ty: "Přes <b>router</b>. Jen on spojuje vaši síť s cizí."
+  - viktor: "Mimochodem, volal jsem na číslo z té krabice s bleskem. Ozval se nějaký <b>pan Šidlo</b>. Prý má dodávky po celém Brně."
+  - ty: "To si zapíšeme. Teď předání: poslední měření a jedeme."
+  poznamky:
+  - "Trasa: zásuvka, pevný kabel (do 90 m), patch panel, propojka, switch, optika, router."
+  - "Měď do 100 m, delší trasy a trasy mezi budovami vedeme <b>optikou</b>."
+  - "Stopa: krabice s nálepkou <b>žlutého blesku</b>, prodejce <b>SidiVolt</b>, pan Šidlo."
+  kroky:
+  - ["Proměřit měděné trasy", "Všechny čtyři páry v pořádku?", "Kroucená dvojlinka"]
+  - ["Proměřit optiku mezi halami", "Útlum v mezích?", "Optická vlákna"]
+  - ["Zkontrolovat nastavení switche", "STP zapnuté, VLAN oddělené.", "Aktivní prvky"]
+  - ["Zkontrolovat napájení kamer", "Kolik wattů zbývá v rozpočtu PoE?", "Kroucená dvojlinka"]
+  - ["Zkontrolovat označení tras", "Každý kabel má štítek na obou koncích.", "Optická vlákna"]
+  - ["Předat síť zákaznici", "Podpis a kafe.", "Aktivní prvky"]
+  odmena: 5000
+  dokonceno: "Síť je předaná a kapitola splněná. A my máme první stopu."
+otazky:
+  "Kroucená dvojlinka":
+  - o: "Proč jsou vodiče v páru síťového kabelu zkroucené?"
+    s: "Aby se omezilo rušení a přeslech mezi páry"
+    n: ["Aby byl kabel ohebnější a delší", "Aby vodiči procházel větší proud", "Aby se dal kabel zapojit oběma konci"]
+    v: "Zkroucením se rušení v obou vodičích páru z velké části vyruší a páry se méně ovlivňují. Proto se páry u konektoru rozplétají co nejméně."
+  - o: "Kolik párů vodičů má běžný síťový kabel Cat 5e nebo Cat 6?"
+    s: "4 páry"
+    n: ["2 páry", "6 párů", "8 párů"]
+    v: "Kroucená dvojlinka má 4 páry, tedy 8 vodičů. Gigabitový Ethernet 1000BASE-T používá všechny čtyři páry."
+  - o: "Jaká je největší délka celé měděné trasy Ethernetu včetně propojek?"
+    s: "100 m"
+    n: ["50 m", "90 m", "250 m"]
+    v: "Celý kanál smí mít nejvýš 100 m: 90 m pevného kabelu ve stěně a 10 m propojovacích kabelů na obou koncích."
+  - o: "Potřebuješ 10 Gb/s na trase dlouhé 80 m. Kterou kategorii kabelu zvolíš?"
+    s: "Cat 6A"
+    n: ["Cat 5e", "Cat 5", "Cat 6"]
+    v: "Cat 6A (500 MHz) je určený pro 10 Gb/s na celých 100 m. Obyčejný Cat 6 zvládne 10 Gb/s jen na kratší vzdálenost, nejvýš asi 55 m."
+    d: 2
+  - o: "Která barva patří podle T568B na pin číslo 1?"
+    s: "Bílooranžová"
+    n: ["Bílozelená", "Modrá", "Hnědá"]
+    v: "T568B začíná: bílooranžová, oranžová, bílozelená, modrá, bílomodrá, zelená, bílohnědá, hnědá. T568A začíná bílozelenou."
+  - o: "V kabelu je přerušený modrý pár (piny 4 a 5). Jak se to projeví?"
+    s: "Spojení poběží jen rychlostí 100 Mb/s místo gigabitu"
+    n: ["Kabel nebude fungovat vůbec", "Rychlost se nezmění, modrý pár je rezervní", "Data půjdou jen jedním směrem"]
+    v: "Gigabit potřebuje všechny čtyři páry, 100 Mb/s stačí páry na pinech 1-2 a 3-6. Rychlost 100 Mb/s na gigabitovém portu proto často prozradí vadný kabel."
+    d: 3
+  - o: "Co je kabel označovaný jako CCA?"
+    s: "Kabel s hliníkovými vodiči potaženými mědí"
+    n: ["Kabel z čisté mědi s certifikátem", "Kabel se stíněním každého páru", "Kabel pro venkovní uložení do země"]
+    v: "CCA (copper-clad aluminium) má hliníkové jádro jen potažené mědí. Má vyšší odpor než měď, víc se zahřívá a normy pro strukturovanou kabeláž ho nedovolují."
+  - o: "Proč je hliníkový kabel CCA zvlášť nevhodný pro PoE?"
+    s: "Má vyšší odpor, víc hřeje a na konci je menší napětí"
+    n: ["Hliník nevede stejnosměrný proud", "Hliník zesiluje napětí a spálí kameru", "PoE funguje jen se stíněným kabelem"]
+    v: "Ztráta v kabelu je R · I². Vyšší odpor znamená víc tepla v kabelu a menší napětí na konci, takže vzdálené kamery vypadávají."
+    d: 2
+  - o: "Zdroj PoE dodává do kabelu 15,4 W. Kabel má odpor 20 Ω a teče jím 0,35 A. Kolik zbude kameře?"
+    s: "12,95 W"
+    n: ["2,45 W", "8,4 W", "15,4 W"]
+    v: "Ztráta v kabelu je R · I² = 20 Ω · (0,35 A)² = 2,45 W. Kameře zbude 15,4 W − 2,45 W = 12,95 W."
+    vyp: "15.4-20*0.35**2"
+    d: 3
+    cas: 120
+  - o: "Switch má pro PoE k dispozici 120 W. Kolik kamer s odběrem 12 W napájí?"
+    s: "10 kamer"
+    n: ["8 kamer", "12 kamer", "24 kamer"]
+    v: "120 W / 12 W = 10 kamer. V praxi necháváme rezervu, protože switch počítá i se ztrátami v kabelech."
+    vyp: "120/12"
+  "Optická vlákna":
+  - o: "Čím se přenáší informace v optickém vlákně?"
+    s: "Světlem"
+    n: ["Elektrickým proudem", "Rádiovými vlnami", "Zvukovými vlnami"]
+    v: "Do vlákna svítí laser nebo LED a data přenášejí změny světla. Na druhém konci je na elektrický signál převede fotodioda."
+  - o: "Který jev udrží světlo uvnitř jádra vlákna?"
+    s: "Úplný odraz"
+    n: ["Elektromagnetická indukce", "Polarizace dielektrika", "Fotoelektrický jev"]
+    v: "Jádro má větší index lomu než plášť. Světlo dopadající na rozhraní pod dost velkým úhlem od kolmice se celé odrazí zpět do jádra."
+  - o: "Jaký index lomu musí mít jádro vlákna proti plášti?"
+    s: "Větší než plášť"
+    n: ["Menší než plášť", "Stejný jako plášť", "Na indexu lomu nezáleží"]
+    v: "Úplný odraz nastává jen při přechodu z prostředí s větším indexem lomu do prostředí s menším. Proto má jádro index lomu větší."
+    d: 2
+  - o: "Která výhoda optiky rozhodla ve výrobní hale plné svářeček?"
+    s: "Odolnost proti elektromagnetickému rušení"
+    n: ["Možnost napájet zařízení po vlákně", "Nižší cena konektorů i nářadí", "Možnost ohnout kabel do pravého úhlu"]
+    v: "Světlo ve skle elektromagnetické pole svářeček neovlivní. Napájení PoE po běžném vlákně nejde a ostré ohyby vláknu škodí."
+  - o: "Potřebuješ spojit dvě budovy vzdálené 5 km. Které vlákno zvolíš?"
+    s: "Jednovidové s jádrem asi 9 µm"
+    n: ["Mnohovidové s jádrem 50 µm", "Plastové s jádrem 1 mm", "Mnohovidové s jádrem 62,5 µm"]
+    v: "V jednovidovém vlákně jde světlo jedinou cestou, takže nevzniká vidová disperze a signál se dostane na kilometry daleko. Mnohovidové stačí na stovky metrů."
+    d: 2
+  - o: "Co způsobuje vidová disperze v mnohovidovém vlákně?"
+    s: "Impulzy se rozšiřují, a tím se omezuje rychlost i dosah"
+    n: ["Vlákno se zahřívá a může prasknout", "Světlo změní barvu na viditelnou", "Vlákno začne vést elektrický proud"]
+    v: "Světlo jde více cestami různé délky a části impulzu dorazí v různý čas. Impulz se roztáhne a sousední impulzy začnou splývat."
+    d: 3
+  - o: "Proč se nikdy nesmíš dívat do konce zapojeného vlákna?"
+    s: "Neviditelné infračervené záření může poškodit zrak"
+    n: ["Oko by odrazilo světlo zpět a zničilo switch", "Vlákno by se pohledem znečistilo", "Hrozí úraz elektrickým proudem z vlákna"]
+    v: "Síťové lasery pracují obvykle na 850, 1310 nebo 1550 nm. To oko nevidí, takže nevaruje ani mrkací reflex. Světlo ve vlákně se zjišťuje měřičem."
+  - o: "Trasa má 2 km vlákna s útlumem 0,4 dB/km a dva konektory po 0,5 dB. Jaký je celkový útlum?"
+    s: "1,8 dB"
+    n: ["0,9 dB", "1,3 dB", "2,8 dB"]
+    v: "Útlumy v decibelech se sčítají: 2 · 0,4 dB + 2 · 0,5 dB = 0,8 dB + 1,0 dB = 1,8 dB."
+    vyp: "2*0.4+2*0.5"
+    d: 2
+  - o: "Čím se optické vlákno připojí do switche s volnou zásuvkou SFP?"
+    s: "Výměnným modulem SFP s optickým konektorem"
+    n: ["Redukcí z RJ-45 přímo na sklo", "Injektorem PoE", "Koaxiálním konektorem BNC"]
+    v: "Modul SFP převádí elektrický signál na světlo a zpět. Musí odpovídat typu vlákna, vlnové délce i rychlosti."
+    d: 2
+  - o: "Co znamená, že optická linka budovy galvanicky odděluje?"
+    s: "Mezi budovami není vodivé spojení a neteče mezi nimi proud"
+    n: ["Budovy mají společné uzemnění přes vlákno", "Každá budova má vlastní poskytovatele internetu", "Vlákno je potažené vrstvou zinku"]
+    v: "Sklo je izolant. Rozdíl potenciálů mezi budovami ani přepětí po blesku se vláknem nepřenese, pokud kabel nemá kovové prvky."
+    d: 2
+  "Aktivní prvky":
+  - o: "Podle čeho se switch rozhoduje, na který port rámec pošle?"
+    s: "Podle cílové MAC adresy"
+    n: ["Podle cílové IP adresy", "Podle délky kabelu", "Podle názvu počítače"]
+    v: "Switch pracuje na linkové (druhé) vrstvě a drží tabulku MAC adres s čísly portů. Podle IP adresy rozhoduje router."
+  - o: "Co udělá hub s daty, která přijdou jedním portem?"
+    s: "Pošle je všemi ostatními porty"
+    n: ["Pošle je jen správnému příjemci", "Uloží je a pošle v noci", "Zašifruje je a pošle do internetu"]
+    v: "Hub signál jen zesílí a pošle všude. Všichni sdílejí jednu kolizní doménu. Switch proti tomu posílá data jen tam, kam patří."
+  - o: "Které zařízení spojuje domácí síť s internetem?"
+    s: "Router"
+    n: ["Hub", "Patch panel", "Switch bez správy"]
+    v: "Router (směrovač) spojuje různé sítě a vybírá cestu podle IP adres. Patch panel je pasivní prvek, jen propojuje kabely."
+  - o: "Na které vrstvě modelu ISO/OSI pracuje router?"
+    s: "Na třetí, síťové"
+    n: ["Na první, fyzické", "Na druhé, linkové", "Na sedmé, aplikační"]
+    v: "Router pracuje s IP adresami, a ty patří do třetí (síťové) vrstvy. Hub je na první a běžný switch na druhé vrstvě."
+  - o: "Switch dostal rámec pro MAC adresu, kterou ještě nezná. Co udělá?"
+    s: "Pošle rámec na všechny ostatní porty"
+    n: ["Rámec zahodí a ohlásí chybu", "Pošle rámec do internetu", "Počká, až se adresa objeví"]
+    v: "Tomu se říká flooding. Jakmile cílové zařízení odpoví, switch si podle zdrojové adresy zapamatuje, na kterém portu je."
+    d: 2
+  - o: "Kabel omylem spojil dva porty stejného switche. Co se v síti bez ochrany stane?"
+    s: "Vznikne smyčka a broadcastová bouře zahltí síť"
+    n: ["Síť bude dvakrát rychlejší", "Switch se přepne na optiku", "Vypne se jen jeden počítač"]
+    v: "Rámce určené všem ve smyčce obíhají a množí se. Switch je zahlcený a síť nefunguje, dokud se smyčka nerozpojí."
+  - o: "Který protokol brání smyčkám mezi switchi?"
+    s: "STP"
+    n: ["DHCP", "DNS", "PoE"]
+    v: "Spanning Tree Protocol zablokuje přebytečné cesty. Když hlavní cesta vypadne, záložní zase povolí."
+    d: 2
+  - o: "K čemu slouží VLAN?"
+    s: "Rozdělí jeden switch na více oddělených sítí"
+    n: ["Zrychlí optické vlákno", "Napájí kamery po síťovém kabelu", "Přidělí počítači jméno"]
+    v: "Porty ve stejné VLAN se navzájem vidí, porty v různých VLAN ne. Provoz mezi nimi musí projít routerem, kde ho lze kontrolovat."
+    d: 2
+  - o: "Kolik kolizních domén má switch s osmi obsazenými porty?"
+    s: "8, každý port má vlastní"
+    n: ["1, všechny porty ji sdílejí", "4, každá patří dvojici portů", "16, na port připadají dvě"]
+    v: "Každý port switche je samostatná kolizní doména. U hubu by všech osm portů tvořilo jedinou kolizní doménu."
+    d: 3
+  - o: "Kontrolka link na portu nesvítí. Co zkontroluješ nejdřív?"
+    s: "Kabel, konektory a jestli je druhé zařízení zapnuté"
+    n: ["Heslo k Wi-Fi a název sítě", "Nastavení DNS serveru", "Verzi webového prohlížeče"]
+    v: "Zhasnutá kontrolka znamená, že chybí spojení na fyzické vrstvě. Nejdřív se ověřuje kabel a napájení, teprve potom nastavení."
+zaver:
+- marta: "Slyšela jsem, že paní Hrubá podepsala bez jediné připomínky. Dobrá práce."
+- viktor: "A ta krabice s bleskem? Na webu mají všechno: kabely, jističe, nabíječky. Všechno za půlku."
+- marta: "Levné může být i poctivé. Ale hliník vydávaný za měď poctivý není. Mějte oči otevřené."
+- ty: "Kam teď?"
+- marta: "Do Medlánek. V technologickém parku se dvě firmy hádají o jednu IP adresu."
+zdroje:
+- ["Wikipedia: Category 6 cable (šířka pásma, 10GBASE-T do 37 až 55 m)", "https://en.wikipedia.org/wiki/Category_6_cable"]
+- ["Ethernet Alliance: Overview of 802.3bt PoE (výkony PSE a PD)", "https://ethernetalliance.org/wp-content/uploads/2019/12/WP_EA_Overview8023bt_V2p1_FINAL.pdf"]
+- ["Fluke Networks: Copper Clad Aluminum (CCA) cable", "https://flukenetworks.com/findit/6002212"]
+- ["MŠMT: RVP 18-20-M/01 a 26-41-M/01", "https://edu.gov.cz/dokumenty/rvp-ramcove-vzdelavaci-programy/"]

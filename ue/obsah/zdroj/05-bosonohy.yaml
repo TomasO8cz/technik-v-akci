@@ -1,0 +1,292 @@
+poradi: 5
+mestska_cast: Brno-Bosonohy
+nazev: Bezpečnost na prvním místě
+tema: Bezpečnost práce a první pomoc
+popis: "Než někdo sáhne na elektřinu, musí umět vypnout, ověřit a pomoct. Pět bezpečnostních pravidel, účinky proudu, hašení a první pomoc."
+obtiznost: 1
+rvp:
+- "26-51-H/01 Elektrikář, okruh Elektrotechnika: první pomoc při úrazu elektrickým proudem, bezpečnost práce"
+- "26-41-M/01 Elektrotechnika: odborné kompetence, dbát na bezpečnost práce a ochranu zdraví při práci"
+- "26-41-L/01 Mechanik elektrotechnik: bezpečnost a ochrana zdraví při práci, hygiena práce, požární prevence"
+cile:
+- "vyjmenovat pět bezpečnostních pravidel ve správném pořadí"
+- "vysvětlit, na čem závisí následky úrazu elektrickým proudem"
+- "bezpečně vyprostit zasaženého člověka a zahájit resuscitaci"
+- "zvolit správný hasicí přístroj na elektrické zařízení"
+- "vysvětlit, kdo smí na elektrickém zařízení pracovat"
+postavy:
+  mistr: ["Mistr Kolář", "mistr odborného výcviku", "#f59e0b"]
+  lektorka: ["Lucie", "lektorka první pomoci", "#ef4444"]
+  klara: ["Klára", "studentka průmyslovky", "#14b8a6"]
+uvod:
+- marta: "Dneska žádné opravy. Jedeme do školních dílen v Bosonohách, kde vás proškolí."
+- viktor: "Školení? Vždyť jsem dospělý."
+- marta: "Elektřina se na věk neptá. Bez <b>zaškolení</b> vás k živému zařízení nepustím ani na metr."
+- ty: "A Viktor bude figurína."
+- marta: "Od téhle kapitoly platí jedno: co jsme <b>nevypnuli a neověřili</b>, to je pod napětím."
+mise:
+- nazev: Pět pravidel
+  klient: Školní dílny
+  misto: ["dílny odborného výcviku", "škola", "Jihlavská", 49.17334, 16.55178]
+  problem: "Před výměnou zásuvkového obvodu v dílně je potřeba zajistit pracoviště."
+  temata: ["Pět bezpečnostních pravidel"]
+  rozhovor:
+  - mistr: "Budeme pracovat na tomhle rozvodu. Co uděláte jako první?"
+  - viktor: "Vypnu jistič a jdu na to."
+  - mistr: "Kolega by to za deset minut zase zapnul. Existuje <b>pět bezpečnostních pravidel</b> a jejich pořadí se nemění."
+  - ty: "Za prvé <b>vypnout</b>. Za druhé <b>zajistit proti opětovnému zapnutí</b>: zámek a tabulka „Nezapínej, na zařízení se pracuje“."
+  - mistr: "Za třetí?"
+  - ty: "<b>Ověřit, že tam napětí opravdu není</b>. Dvoupólovou zkoušečkou, kterou předtím i potom vyzkouším na místě, kde napětí je."
+  - klara: "Proč dvakrát? Zkoušečka přece funguje, nebo ne."
+  - ty: "Právě že to nevíš. Kdyby se rozbila mezi tím, ukázala by „bez napětí“ i na živém vodiči."
+  - mistr: "Za čtvrté <b>uzemnit a zkratovat</b>. Na nízkém napětí to nebývá potřeba vždy, na vysokém a na venkovním vedení ano."
+  - ty: "A za páté <b>zakrýt nebo ohradit</b> části v okolí, které zůstaly pod napětím."
+  - mistr: "Teprve teď smíte začít. A až skončíte, zapínáte v <b>opačném pořadí</b>."
+  poznamky:
+  - "Pět pravidel: <b>vypnout, zajistit, ověřit, uzemnit a zkratovat, zakrýt</b>."
+  - "Zkoušečku vyzkoušej na živém místě <b>před měřením i po něm</b>."
+  - "Vypínač zajisti <b>zámkem a tabulkou</b>."
+  - "Po práci se opatření ruší v <b>opačném pořadí</b>."
+  - "Dokud není ověřeno, že zařízení je bez napětí, považuj ho za <b>živé</b>."
+  kroky:
+  - ["Vypnout obvod v rozvaděči", "Páčka dolů. A dál?"]
+  - ["Zamknout a vyvěsit tabulku", "Klíč mám v kapse já."]
+  - ["Vyzkoušet zkoušečku a ověřit napětí", "Živé místo, naše místo, živé místo."]
+  - ["Zakrýt sousední živé části", "Kryt na místo a teprve teď nářadí."]
+  odmena: 2000
+  dokonceno: "Mistr Kolář přikývl. To prý dělá jednou za rok."
+- nazev: Proud, který svírá
+  klient: Školní dílny
+  misto: ["učebna první pomoci", "škola", "Jihlavská", 49.17334, 16.55178]
+  problem: "Klára našla v dílně prodlužku s poškozenou izolací a ptá se, co by se stalo, kdyby na ni sáhla."
+  temata: ["Účinky proudu"]
+  rozhovor:
+  - klara: "Tahle prodlužka má prasklou izolaci. A nálepku se žlutým bleskem. Co by se stalo, kdybych na ni sáhla?"
+  - ty: "Tělem by protekl <b>proud</b>. Záleží na jeho velikosti, na době, na cestě tělem a na druhu proudu."
+  - viktor: "Prý zabíjí proud, ne napětí."
+  - ty: "Proud určí napětí a odpor těla. Podle Ohmova zákona <b>I = U / R</b>: při 230 V a odporu těla 1 000 Ω je to 230 V / 1 000 Ω = 0,23 A."
+  - klara: "A to je hodně?"
+  - ty: "Hodně. Už kolem <b>deseti miliampérů</b> střídavého proudu svaly sevře křeč a člověk se nemusí umět pustit."
+  - lektorka: "A desítky miliampérů přes hrudník mohou rozhodit srdce. Komory se jen chvějí a krev nepumpují. Tomu se říká <b>fibrilace komor</b>."
+  - viktor: "Proto má proudový chránič třicet miliampérů?"
+  - ty: "Ano, a vypíná velmi rychle. <b>Kratší doba</b> je pro tělo stejně důležitá jako menší proud."
+  - lektorka: "Vlhká kůže má mnohem menší odpor než suchá. Proto jsou koupelny a mokré dílny nebezpečnější."
+  - ty: "Prodlužku vyřadíme. Ustřihnu vidlici, aby ji nikdo nemohl omylem použít."
+  poznamky:
+  - "Následky závisí na <b>proudu, době, cestě tělem</b> a druhu proudu."
+  - "Nejhorší je cesta <b>přes srdce</b>, třeba z levé ruky do nohou."
+  - "Asi od 10 mA střídavého proudu se člověk nemusí umět pustit."
+  - "<b>Fibrilace komor</b>: srdce se chvěje a nepumpuje krev."
+  - "Mokrá kůže má <b>menší odpor</b>, proud je větší."
+  - "Poškozený kabel <b>vyřadit</b>, neopravovat páskou."
+  kroky:
+  - ["Vyřadit poškozenou prodlužku", "Páska izolaci nevrátí."]
+  - ["Spočítat proud tělem", "Ohmův zákon i tady."]
+  - ["Projít trasy proudu tělem", "Kudy je to nejhorší?"]
+  - ["Vysvětlit funkci chrániče", "Třicet miliampérů a dost."]
+  odmena: 2000
+  dokonceno: "Prodlužka od SidiVoltu má v katalogu tři hvězdičky. My jí dáváme nulu."
+- nazev: Minuty, které rozhodují
+  klient: Kurz první pomoci
+  misto: ["tělocvična s figurínami", "tělocvična", "Bosonožské náměstí", 49.17544, 16.53066]
+  problem: "Nácvik: kolega leží u rozvaděče, svírá vodič a nereaguje."
+  temata: ["První pomoc a hašení"]
+  rozhovor:
+  - lektorka: "Kolega leží u rozvaděče a drží vodič. Co teď? Čas běží."
+  - viktor: "Chytím ho a odtáhnu!"
+  - lektorka: "A máme dva zraněné. Nejdřív <b>vypnout proud</b>: jistič, hlavní vypínač nebo vytáhnout vidlici."
+  - ty: "Když to nejde hned, odsunu vodič <b>suchým nevodivým předmětem</b>. Ale jen u nízkého napětí. U <b>vysokého</b> se nepřibližuju vůbec."
+  - lektorka: "Vypnuto. Teď oslovit, zatřást ramenem. Nereaguje. Co dál?"
+  - ty: "Volám <b>155</b> na hlasitý odposlech a zjišťuju, jestli <b>normálně dýchá</b>. Lapavé vzdechy nejsou normální dýchání."
+  - lektorka: "Nedýchá. Začni <b>stlačovat hrudník</b>: uprostřed, do hloubky <b>5 až 6 cm</b>, <b>100 až 120krát</b> za minutu."
+  - ty: "Kdo umí dýchat z úst do úst, střídá <b>30 stlačení a 2 vdechy</b>. Kdo ne, stlačuje bez přestávky."
+  - klara: "Nesu <b>AED</b> ze vstupní haly!"
+  - lektorka: "Výborně. Zapnout a poslouchat, přístroj mluví. Při výboji se nikdo pacienta nedotýká. Defibrilátor smí použít každý."
+  - ty: "A kdyby hořel rozvaděč? Hasicí přístroj <b>CO₂ nebo práškový</b>, nikdy voda."
+  poznamky:
+  - "Nejdřív <b>vypnout proud</b>, teprve potom se dotknout člověka."
+  - "Záchranka <b>155</b>, tísňová linka <b>112</b>, hasiči <b>150</b>."
+  - "Stlačovat <b>5 až 6 cm</b>, <b>100 až 120krát</b> za minutu, poměr <b>30 : 2</b>."
+  - "<b>AED</b> zapni a poslouchej. Může ho použít každý."
+  - "Rozvaděč pod napětím: <b>CO₂ nebo prášek</b>, nikdy voda ani pěna."
+  - "Po úrazu proudem vždy k <b>lékaři</b>, potíže se srdcem mohou přijít později."
+  kroky:
+  - ["Vypnout přívod proudu", "Nejdřív vypnout, pak se dotýkat."]
+  - ["Zavolat 155 a zjistit dýchání", "Hlasitý odposlech, ruce volné."]
+  - ["Stlačovat hrudník", "Sto až sto dvacet za minutu."]
+  - ["Použít AED", "Přístroj mluví, stačí poslouchat."]
+  odmena: 2500
+  dokonceno: "Figurína přežila. Viktor prý taky, ale zadýchal se víc."
+- nazev: Zkouška u mistra
+  klient: Školní dílny
+  misto: ["dílny odborného výcviku", "škola", "Jihlavská", 49.17334, 16.55178]
+  problem: "Mistr Kolář připravil modelovou situaci a chce vidět celý postup."
+  temata: ["Pět bezpečnostních pravidel", "Účinky proudu", "První pomoc a hašení"]
+  rozhovor:
+  - mistr: "Závěrečná zkouška. Porucha v rozvaděči, u něj figurína, kolem studenti. Předveďte se."
+  - ty: "Ostatní za čáru. Vypínám, zamykám, ověřuji. Teprve teď k figuríně."
+  - mistr: "Viktore, kdo smí na elektrickém zařízení pracovat?"
+  - viktor: "Samostatně <b>elektrotechnik</b> se zkouškou. Já jsem <b>osoba poučená</b>, pracuju podle pokynů. A Klára jako žákyně po <b>zaškolení, pod vedením</b> určeného člověka."
+  - mistr: "Přesně. A obsluhovat? Rozsvítit nebo zapnout vrtačku?"
+  - klara: "To smí každý, kdo ví, jak se přístroj používá. Kryt ale otevírat nesmí."
+  - mistr: "A na čem stojíš, když měříš v rozvaděči?"
+  - ty: "Na <b>izolačním koberci</b>, v pevné obuvi a bez prstýnků. Brýle a rukavice podle toho, co dělám."
+  - mistr: "Dobře. Poslední otázka: co je na bezpečnosti nejdůležitější?"
+  - viktor: "Mít čas. Když spěchám, přeskočím krok. To už jsem zkusil."
+  poznamky:
+  - "Žák smí pracovat <b>po zaškolení</b> a pod vedením určené osoby."
+  - "<b>Osoba poučená</b> pracuje podle pokynů, <b>elektrotechnik</b> samostatně. Obsluha vypínače není práce na zařízení."
+  - "Stopa: prodlužka <b>SidiVolt</b> s prasklou izolací a bez údajů o výrobci."
+  kroky:
+  - ["Zajistit pracoviště", "Lidi stranou, vypnout, zamknout.", "Pět bezpečnostních pravidel"]
+  - ["Ověřit stav bez napětí", "Zkoušečka třikrát.", "Pět bezpečnostních pravidel"]
+  - ["Posoudit rizika", "Mokro, kov, výška?", "Účinky proudu"]
+  - ["Zkontrolovat ochranné pomůcky", "Bez prstýnků, prosím.", "Účinky proudu"]
+  - ["Zachránit figurínu", "Třicet ku dvěma.", "První pomoc a hašení"]
+  - ["Uhasit cvičný požár", "Který přístroj?", "První pomoc a hašení"]
+  odmena: 4500
+  dokonceno: "Oba máte zápis o zaškolení. Teď vás Marta pustí i k silovým rozvodům."
+otazky:
+  "Pět bezpečnostních pravidel":
+  - o: "Jaké je správné pořadí prvních tří bezpečnostních pravidel?"
+    s: "Vypnout, zajistit proti zapnutí, ověřit stav bez napětí"
+    n: ["Ověřit stav bez napětí, vypnout, zajistit proti zapnutí", "Zajistit proti zapnutí, ověřit stav bez napětí, vypnout", "Vypnout, ověřit stav bez napětí, začít pracovat"]
+    v: "Napětí ověřujeme až po vypnutí a zajištění. Jinak by ho mohl někdo zapnout, zatímco měříš nebo pracuješ."
+  - o: "Proč nestačí jen vypnout jistič?"
+    s: "Někdo jiný by ho mohl zase zapnout"
+    n: ["Jistič se sám po minutě zapne", "Vypnutý jistič vede polovinu proudu", "Jistič vypíná jen světla"]
+    v: "Proto se vypínač zamyká a označuje tabulkou, že se na zařízení pracuje. Klíč má u sebe ten, kdo pracuje."
+  - o: "Proč zkoušíme zkoušečku i po měření?"
+    s: "Mohla se pokazit během měření"
+    n: ["Musí se po měření vybít", "Šetří se tím baterie", "Jinak by ukázala vyšší napětí"]
+    v: "Vadná zkoušečka ukáže stav bez napětí i na živém vodiči. Ověření před měřením i po něm to odhalí."
+    d: 2
+  - o: "Kde se vždy uzemňuje a zkratuje?"
+    s: "Na vysokém napětí a na venkovním vedení"
+    n: ["Jen u svítidel a vypínačů v bytě", "U každé zásuvky při výměně žárovky", "Pouze na zařízení s vlastní baterií"]
+    v: "Na vypnutém venkovním vedení se může napětí objevit indukcí nebo omylem z jiné strany. Zkratovací souprava pracovníka ochrání."
+    d: 2
+  - o: "Co uděláš se sousedními částmi, které musí zůstat pod napětím?"
+    s: "Zakryju je nebo ohradím"
+    n: ["Namažu je vazelínou", "Zapamatuju si je a dám pozor", "Přikryju je papírem"]
+    v: "Páté pravidlo: živé části v blízkosti se zakryjí izolačním krytem nebo se k nim zamezí přístup. Pozornost sama nestačí."
+  - o: "Práce skončila. V jakém pořadí se bezpečnostní opatření ruší?"
+    s: "V opačném pořadí, než se zaváděla"
+    n: ["Ve stejném pořadí, jako se zaváděla", "V libovolném pořadí podle situace", "Nejdřív se zapne napětí, pak zbytek"]
+    v: "Odstraní se zákryty, pak uzemnění, zrušíme zajištění a napětí se zapíná jako poslední. Předtím musí všichni pracoviště opustit."
+    d: 2
+  - o: "Kdo smí odemknout zámek na vypnutém jističi?"
+    s: "Ten, kdo ho zamkl a ví, že je hotovo"
+    n: ["Kdokoli, komu chybí proud", "Nejbližší soused", "Vždy jen majitel domu"]
+    v: "Zámek chrání konkrétní pracovníky. Kdyby ho odemkl někdo jiný, mohl by zapnout proud někomu do rukou."
+  - o: "Žák 3. ročníku chce v dílně pracovat na elektrickém zařízení. Co k tomu potřebuje?"
+    s: "Zaškolení se zápisem a vedení určené osoby"
+    n: ["Stačí ústní souhlas spolužáků", "Stačí vlastní nářadí a rukavice", "Nic, smí to až po složení maturity"]
+    v: "Podle nařízení vlády č. 194/2022 Sb. mohou žáci při výuce pracovat na zařízení po zaškolení a pod vedením osoby, která je k tomu určená."
+    d: 2
+  - o: "Která činnost NENÍ práce na elektrickém zařízení, ale jen obsluha?"
+    s: "Zapnutí stolní lampy vypínačem"
+    n: ["Výměna zásuvky", "Připojení sporáku na svorkovnici", "Oprava rozvaděče"]
+    v: "Obsluhovat zařízení nízkého napětí smí každý, kdo byl s obsluhou seznámen. Zásah pod kryt už je práce pro člověka s odbornou způsobilostí."
+  - o: "Která zkoušečka je k ověření stavu bez napětí vhodná?"
+    s: "Dvoupólová, s ověřením na živém místě"
+    n: ["Doutnavka v šroubováku", "Bezdotyková tužka jako jediná kontrola", "Žárovka na dvou holých drátech"]
+    v: "Dvoupólová zkoušečka měří mezi dvěma body a není závislá na poloze těla. Bezdotyková slouží jen k orientaci."
+    d: 2
+  "Účinky proudu":
+  - o: "Na čem hlavně závisí následky úrazu elektrickým proudem?"
+    s: "Na velikosti proudu, době a cestě tělem"
+    n: ["Na barvě vodiče a délce kabelu", "Jen na napětí v zásuvce", "Na výšce a věku člověka"]
+    v: "Čím větší proud, delší doba a čím blíž k srdci prochází, tím horší následky. Vliv má i druh proudu a vlhkost kůže."
+  - o: "Která cesta proudu tělem je nejnebezpečnější?"
+    s: "Z levé ruky do nohou, vede přes srdce"
+    n: ["Z palce do ukazováčku téže ruky", "Mezi dvěma prsty na jedné noze", "Z malíčku do zápěstí téže ruky"]
+    v: "Proud procházející hrudníkem může vyvolat fibrilaci komor. Cesta z levé ruky do nohou jde přímo přes srdce."
+  - o: "Jaký proud projde tělem s odporem 1 000 Ω při napětí 230 V?"
+    s: "0,23 A"
+    n: ["2,3 A", "0,023 A", "4,3 A"]
+    v: "I = U / R = 230 V / 1 000 Ω = 0,23 A, tedy 230 mA. To je mnohonásobně víc, než srdce vydrží."
+    vyp: "230/1000"
+  - o: "Co je fibrilace srdečních komor?"
+    s: "Srdce se chvěje a nepumpuje krev"
+    n: ["Srdce bije pravidelně, ale rychleji", "Zástava krvácení z rány", "Křeč v lýtku po námaze"]
+    v: "Při fibrilaci přestane proudit krev do mozku. Pomůže masáž srdce a co nejrychlejší použití defibrilátoru."
+  - o: "Proč je úraz proudem ve vlhku nebezpečnější?"
+    s: "Mokrá kůže má menší odpor a proud vzroste"
+    n: ["Voda zvýší napětí v zásuvce", "Vlhkost zvýší odpor těla", "Voda změní proud na stejnosměrný"]
+    v: "Napětí zůstává stejné, ale podle Ohmova zákona menší odpor znamená větší proud. Proto jsou v koupelnách přísnější pravidla."
+  - o: "Proč se člověk často nedokáže vodiče pustit sám?"
+    s: "Proud mu stáhne svaly do křeče"
+    n: ["Vodič se zahřeje a přilepí", "Vodič přitahuje ruku magneticky", "Izolace vodiče se roztaví na kůži"]
+    v: "Asi od 10 mA střídavého proudu svaly na předloktí sevřou ruku. Proto je potřeba nejdřív vypnout proud."
+  - o: "Proč je důležitá doba, po kterou proud tělem prochází?"
+    s: "Čím déle, tím větší hrozí nebezpečí pro srdce"
+    n: ["Tělo si po minutě na proud zvykne", "Proud s časem sám klesne na nulu", "Doba nemá na následky žádný vliv"]
+    v: "Ochranné přístroje proto vypínají velmi rychle, v koncových obvodech do desetin sekundy."
+  - o: "Jaký nejvyšší vybavovací proud má chránič, který chrání běžné zásuvky pro laiky?"
+    s: "30 mA"
+    n: ["300 mA", "3 A", "16 A"]
+    v: "Chránič s proudem do 30 mA vypne dřív, než proud tělem ohrozí život. Hodnota 16 A patří jističi, ten chrání vedení."
+    d: 2
+  - o: "V dílně leží prodlužka s prasklou izolací. Co s ní?"
+    s: "Vyřadím ji z používání a označím"
+    n: ["Omotám ji izolepou a používám", "Používám ji jen v suchu", "Schovám ji pro spolužáky"]
+    v: "Poškozená izolace znamená přímý přístup k živé části. Lepicí páska pevnou izolaci nenahradí."
+  - o: "Jak se značí meze malého a nízkého napětí u střídavého proudu?"
+    s: "Malé do 50 V, nízké do 1 000 V"
+    n: ["Malé do 230 V, nízké do 400 V", "Malé do 12 V, nízké do 50 V", "Malé do 1 000 V, nízké do 22 000 V"]
+    v: "Střídavé napětí do 50 V je malé, do 1 000 V nízké a nad ním vysoké. U stejnosměrného proudu jsou hranice 120 V a 1 500 V."
+    d: 3
+  "První pomoc a hašení":
+  - o: "Kolega svírá vodič a nemůže se pustit. Co uděláš jako první?"
+    s: "Vypnu proud jističem nebo hlavním vypínačem"
+    n: ["Chytím ho za ruku a odtáhnu", "Poleju ho vodou", "Začnu s umělým dýcháním"]
+    v: "Dokud je zasažený součástí obvodu, proud by prošel i tebou. Vypnutí je nejbezpečnější a nejrychlejší pomoc."
+  - o: "Proud nejde hned vypnout, jde o nízké napětí. Jak vodič odsuneš?"
+    s: "Suchým nevodivým předmětem, třeba dřevěnou tyčí"
+    n: ["Kovovou trubkou, hlavně rychle", "Mokrou předložkou z koupelny", "Holou rukou, ale jen na okamžik"]
+    v: "Předmět musí být suchý a nevodivý a ty stojíš na suché podložce. U vysokého napětí se nepřibližuj vůbec a volej pomoc."
+    d: 2
+  - o: "Zasažený nereaguje a nedýchá normálně. Co uděláš?"
+    s: "Zavolám 155 a začnu stlačovat hrudník"
+    n: ["Uložím ho na bok a čekám, až se probere", "Dám mu napít studené vody a cukr", "Posadím ho ke zdi a otevřu okno"]
+    v: "Volej na hlasitý odposlech a stlačuj, operátor tě povede. Lapavé vzdechy nejsou normální dýchání."
+  - o: "Jakou rychlostí stlačuješ hrudník dospělého?"
+    s: "100 až 120krát za minutu"
+    n: ["20 až 30krát za minutu", "60 až 70krát za minutu", "200krát za minutu"]
+    v: "Zhruba dvakrát za sekundu. Podle doporučení Evropské resuscitační rady do hloubky aspoň 5 cm a nejvýš 6 cm."
+  - o: "Jaký je poměr stlačení hrudníku a vdechů u dospělého?"
+    s: "30 stlačení a 2 vdechy"
+    n: ["15 stlačení a 5 vdechů", "2 stlačení a 30 vdechů", "10 stlačení a 1 vdech"]
+    v: "Kdo umělé dýchání neumí nebo nechce dělat, stlačuje hrudník bez přerušování. Je to vždy lepší než nic."
+  - o: "Kdo smí použít automatický defibrilátor AED?"
+    s: "Každý, přístroj sám radí, co dělat"
+    n: ["Jen lékař se specializací", "Jen člověk starší 65 let", "Jen majitel budovy"]
+    v: "AED hlasem vede krok za krokem a výboj dá jen tehdy, když je potřeba. Při výboji se pacienta nikdo nesmí dotýkat."
+  - o: "Hoří rozvaděč, který nešlo vypnout. Čím ho hasíš?"
+    s: "Přístrojem CO₂ nebo práškovým"
+    n: ["Vodou z hadice", "Pěnovým přístrojem", "Mokrým ručníkem"]
+    v: "Voda i pěna vedou proud a mohly by hasiče zabít. CO₂ navíc nezanechá zbytky, prášek elektroniku zanese."
+  - o: "Kolega po ráně elektřinou vypadá v pořádku. Co mu poradíš?"
+    s: "Ať se nechá prohlédnout lékařem"
+    n: ["Ať si dá kávu a pokračuje v práci", "Ať se jde domů prospat a mlčí o tom", "Ať vyzkouší, jestli to brní znovu"]
+    v: "Poruchy srdečního rytmu se mohou objevit s odstupem. Úraz se také hlásí vedoucímu a zapíše do knihy úrazů."
+  - o: "Na jaké číslo voláš zdravotnickou záchrannou službu v Česku?"
+    s: "155"
+    n: ["150", "158", "156"]
+    v: "155 je záchranka, 150 hasiči, 158 policie a 156 městská policie. Na jednotné evropské číslo 112 se dovoláš také."
+  - o: "Spadlé vedení vysokého napětí leží na poli. Co uděláš?"
+    s: "Držím se dál, varuju ostatní a volám 112"
+    n: ["Odsunu ho dřevěnou větví", "Přejdu přes něj opatrně", "Počkám vedle něj na energetiky"]
+    v: "Kolem místa, kde se vodič dotýká země, vzniká krokové napětí. Zařízení se také může samo znovu zapnout. Přibližovat se smí jen energetici."
+    d: 2
+zaver:
+- marta: "Zápisy o zaškolení mám. Teď už vám můžu svěřit i silové rozvody."
+- viktor: "Ta prodlužka mi pořád leží v hlavě. SidiVolt neprodává jen šmejdy, ale i nebezpečné věci."
+- ty: "Tím spíš je potřeba zjistit, kdo je dodává."
+- marta: "Začnete pořádně od základů. V Židenicích topí topidlo tak, že vybíjí jističe."
+zdroje:
+- ["ERC Guidelines 2025: Souhrn doporučení, český překlad (Anesteziologie a intenzivní medicína 1/2026)", "https://aimjournal.cz/artkey/aim-202688-0001_Doporucene-postupy-pro-resuscitaci-ERC-2025-Souhrn-doporuceni.php"]
+- ["Nařízení vlády č. 194/2022 Sb., odborná způsobilost v elektrotechnice", "https://www.zakonyprolidi.cz/cs/2022-194"]
+- ["VUT v Brně, FEKT: Bezpečnost v elektrotechnice (skripta)", "https://cw.felk.cvut.cz/courses/a6m33bez/materialy/stud%20material%20stazeny%20z%20Internetu/el_bezpecnost/BBZ.pdf"]
+- ["HZS ČR: Přenosné hasicí přístroje", "https://hzscr.gov.cz/soubor/letaky-a4-prenosne-hasici-pristroje.aspx"]

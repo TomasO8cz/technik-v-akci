@@ -1,0 +1,104 @@
+"""Import postav do Unreal Engine 5.1 (spustit v editoru: py "…/ue/postavy/import_ue.py", nebo UnrealEditor-Cmd -run=pythonscript -script=…).
+
+Vytvoří /Game/Postavy: jednu společnou kostru, Skeletal Mesh pro každou postavu z katalog.json, animace, textury,
+3 základní materiály a instance pro jednotlivé sloty. Dá se pouštět opakovaně (přepíše existující).
+"""
+import json, os
+import unreal
+
+SRC = os.path.dirname(os.path.abspath(__file__)); DST = "/Game/Postavy"
+K = json.load(open(os.path.join(SRC, "katalog.json"), encoding="utf-8")); AN = json.load(open(os.path.join(SRC, "animace", "animace.json"), encoding="utf-8"))
+tools = unreal.AssetToolsHelpers.get_asset_tools(); lib = unreal.EditorAssetLibrary; mel = unreal.MaterialEditingLibrary
+
+
+def sp(o, **kw):
+    for k, v in kw.items():
+        try: o.set_editor_property(k, v)
+        except Exception as e: unreal.log_warning(f"Postavy: {type(o).__name__}.{k}: {e}")
+
+
+def task(f, dst, name, opts=None):
+    t = unreal.AssetImportTask(); sp(t, filename=f, destination_path=dst, destination_name=name, automated=True, replace_existing=True, save=True)
+    if opts: sp(t, options=opts)
+    tools.import_asset_tasks([t]); return lib.load_asset(f"{dst}/{name}")
+
+
+def texture(fn):
+    n = os.path.splitext(fn)[0]; p = f"{DST}/Textury/{n}"
+    if lib.does_asset_exist(p): return lib.load_asset(p)
+    t = task(os.path.join(SRC, "textury", fn), f"{DST}/Textury", n)
+    if n.endswith("_N"): sp(t, srgb=False, compression_settings=unreal.TextureCompressionSettings.TC_NORMALMAP)
+    elif n.endswith("_ORM"): sp(t, srgb=False, compression_settings=unreal.TextureCompressionSettings.TC_MASKS)
+    lib.save_loaded_asset(t); return t
+
+
+def master(name, masked=False, orm=False):
+    p = f"{DST}/Materialy/{name}"
+    if lib.does_asset_exist(p): return lib.load_asset(p)
+    m = tools.create_asset(name, f"{DST}/Materialy", unreal.Material, unreal.MaterialFactoryNew())
+    P = unreal.MaterialProperty
+    def tex(par, y, st, default):
+        e = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -600, y); sp(e, parameter_name=par, sampler_type=st)
+        if default: sp(e, texture=default)
+        return e
+    ST = unreal.MaterialSamplerType
+    bc = tex("BaseColor", -300, ST.SAMPLERTYPE_COLOR, texture("T_Doplnky_BC.png")); mel.connect_material_property(bc, "RGB", P.MP_BASE_COLOR)
+    if orm:
+        o = tex("ORM", 0, ST.SAMPLERTYPE_MASKS, texture("T_Doplnky_ORM.png")); mel.connect_material_property(o, "G", P.MP_ROUGHNESS); mel.connect_material_property(o, "B", P.MP_METALLIC)
+        e = tex("Emissive", 300, ST.SAMPLERTYPE_COLOR, texture("T_Doplnky_E.png")); s = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -600, 550); sp(s, parameter_name="EmissiveSila", default_value=3.0)
+        x = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -250, 350); mel.connect_material_expressions(e, "RGB", x, "A"); mel.connect_material_expressions(s, "", x, "B"); mel.connect_material_property(x, "", P.MP_EMISSIVE_COLOR)
+    else:
+        for par, y, pr, v in (("Drsnost", 0, P.MP_ROUGHNESS, .7), ("Kov", 100, P.MP_METALLIC, 0.)):
+            s = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -400, y); sp(s, parameter_name=par, default_value=v); mel.connect_material_property(s, "", pr)
+        flat = unreal.load_asset("/Engine/EngineMaterials/DefaultNormal"); n = tex("Normal", 250, ST.SAMPLERTYPE_NORMAL, flat); mel.connect_material_property(n, "RGB", P.MP_NORMAL)
+    if masked:
+        sp(m, blend_mode=unreal.BlendMode.BLEND_MASKED, two_sided=True, opacity_mask_clip_value=.4); mel.connect_material_property(bc, "A", P.MP_OPACITY_MASK)
+    try: mel.set_material_usage(m, unreal.MaterialUsage.MATUSAGE_SKELETAL_MESH)
+    except Exception as e: unreal.log_warning(str(e))
+    mel.recompile_material(m); lib.save_loaded_asset(m); return m
+
+
+def instance(asset, s):
+    par = M_ORM if s["orm"] else (M_MASK if s["alpha"] else M_BASE); n = f"MI_{asset}_{s['slot'][2:]}"; p = f"{DST}/Materialy/{n}"
+    mi = lib.load_asset(p) if lib.does_asset_exist(p) else tools.create_asset(n, f"{DST}/Materialy", unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    mel.set_material_instance_parent(mi, par)
+    for key, pn in (("bc", "BaseColor"), ("n", "Normal"), ("orm", "ORM"), ("e", "Emissive")):
+        if s.get(key): mel.set_material_instance_texture_parameter_value(mi, pn, texture(s[key]))
+    if not s["orm"]:
+        mel.set_material_instance_scalar_parameter_value(mi, "Drsnost", s["rough"]); mel.set_material_instance_scalar_parameter_value(mi, "Kov", s["metal"])
+    mel.update_material_instance(mi); lib.save_loaded_asset(mi); return mi
+
+
+def ui(kind, skel=None):
+    u = unreal.FbxImportUI(); sp(u, automated_import_should_detect_type=False, import_materials=False, import_textures=False, create_physics_asset=False)
+    if skel: sp(u, skeleton=skel)
+    if kind == "mesh":
+        sp(u, mesh_type_to_import=unreal.FBXImportType.FBXIT_SKELETAL_MESH, original_import_type=unreal.FBXImportType.FBXIT_SKELETAL_MESH, import_as_skeletal=True, import_mesh=True, import_animations=False)
+        sp(u.get_editor_property("skeletal_mesh_import_data"), normal_import_method=unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS, convert_scene=True, convert_scene_unit=False, force_front_x_axis=False, import_uniform_scale=1.0, import_morph_targets=False)
+    else:
+        sp(u, mesh_type_to_import=unreal.FBXImportType.FBXIT_ANIMATION, original_import_type=unreal.FBXImportType.FBXIT_ANIMATION, import_as_skeletal=True, import_mesh=False, import_animations=True)
+        sp(u.get_editor_property("anim_sequence_import_data"), animation_length=unreal.FBXAnimationLengthImportType.FBXALIT_EXPORTED_TIME, import_bone_tracks=True, remove_redundant_keys=False, use_default_sample_rate=False, custom_sample_rate=30,
+           convert_scene=True, convert_scene_unit=False, force_front_x_axis=False, import_uniform_scale=1.0)
+    return u
+
+
+M_BASE, M_MASK, M_ORM = master("M_Postava"), master("M_Postava_Vlasy", masked=True), master("M_Postava_Doplnky", orm=True)
+skel_path = f"{DST}/SKEL_Postava"; skel = lib.load_asset(skel_path) if lib.does_asset_exist(skel_path) else None
+for k in K:
+    asset = os.path.splitext(os.path.basename(k["mesh"]))[0]; sm = task(os.path.join(SRC, k["mesh"]), f"{DST}/Modely", asset, ui("mesh", skel))
+    if not sm: unreal.log_error(f"Postavy: {asset} se nenaimportoval"); continue
+    if skel is None:
+        skel = sm.get_editor_property("skeleton"); lib.rename_loaded_asset(skel, skel_path); skel = lib.load_asset(skel_path)
+    by = {s["slot"]: s for s in k["materialy"]}; mats = sm.get_editor_property("materials"); new = []
+    for m in mats:
+        sl = str(m.get_editor_property("imported_material_slot_name") or m.get_editor_property("material_slot_name")); s = by.get(sl) or by.get(str(m.get_editor_property("material_slot_name")))
+        if s: m.set_editor_property("material_interface", instance(asset[3:], s))
+        else: unreal.log_warning(f"Postavy: {asset}: neznámý slot {sl}")
+        new.append(m)
+    sm.set_editor_property("materials", new); lib.save_loaded_asset(sm); b = sm.get_bounds().box_extent; unreal.log(f"Postavy: {asset} OK, výška cca {b.z*2:.0f} cm")
+for n, a in AN.items():
+    s = task(os.path.join(SRC, a["soubor"]), f"{DST}/Animace", "A_" + n, ui("anim", skel)); unreal.log(f"Postavy: A_{n} {'OK' if s else 'CHYBA'}")
+for k in K:                                                                      # náhledy do obchodu
+    if k.get("nahled"):
+        t = task(os.path.join(SRC, k["nahled"]), f"{DST}/Nahledy", "T_Nahled_" + k["id"]); sp(t, compression_settings=unreal.TextureCompressionSettings.TC_EDITOR_ICON, mip_gen_settings=unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS, lod_group=unreal.TextureGroup.TEXTUREGROUP_UI); lib.save_loaded_asset(t)
+unreal.log(f"Postavy: hotovo, {len(K)} postav, {len(AN)} animací")
