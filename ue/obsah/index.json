@@ -227,14 +227,14 @@
    "id": "18-stary-liskovec",
    "poradi": 18,
    "mestska_cast": "Brno-Starý Lískovec",
-   "nazev": "Chránič",
+   "nazev": "Chránič, který nechrání",
    "tema": "Ochrana před úrazem elektrickým proudem",
    "blok": "Instalace a ochrany",
-   "popis": "Sítě TN, TT a IT, odpojení od zdroje, proudový chránič a třídy ochrany.",
-   "soubor": "",
-   "stav": "osnova",
-   "pocet_misi": 0,
-   "pocet_otazek": 0
+   "popis": "V paneláku je šedesát nových proudových chráničů a ani jeden nevypíná. Sítě TN, TT a IT, automatické odpojení, chránič a třídy ochrany.",
+   "soubor": "kapitoly/18-stary-liskovec.json",
+   "stav": "hotova",
+   "pocet_misi": 4,
+   "pocet_otazek": 30
   },
   {
    "id": "19-novy-liskovec",
