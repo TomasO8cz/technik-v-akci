@@ -1,0 +1,192 @@
+karty:
+  va1:
+    nazev: "Kanál je společný vzduch"
+    text: "Wi-Fi je rádio. <b>Kanál</b> je úsek pásma, na kterém síť vysílá. V jednu chvíli tam smí mluvit jen <b>jedno zařízení</b>, ostatní ho slyší a čekají, až domluví. Čím víc sítí je na kanálu, tím méně času na každou zbude. Silnější vysílač kanál neuvolní, jen je ho slyšet dál."
+  va2:
+    nazev: "Které kanály se překrývají"
+    text: "V pásmu 2,4 GHz jsou středy sousedních kanálů od sebe jen <b>5 MHz</b>. Jeden kanál je ale široký asi <b>20 MHz</b>, takže zasahuje i do těch vedlejších. Aby se dvě sítě nerušily, musí se čísla jejich kanálů lišit aspoň <b>o pět</b>."
+    priklad: "Kanály 2 a 7: rozdíl 5 · 5 MHz = 25 MHz, to stačí. Kanály 2 a 4: 2 · 5 MHz = 10 MHz, ty se překrývají."
+  va3:
+    nazev: "Pásma 2,4, 5 a 6 GHz"
+    text: "Čím <b>vyšší kmitočet</b>, tím hůř rádiový signál prochází zdmi a tím dřív zeslábne. Vyšší pásma jsou zato mnohem širší. Vejde se do nich víc kanálů, sítě se tolik neruší a data tečou rychleji. Pásmo 2,4 GHz je úzké a používají ho i jiné přístroje, třeba Bluetooth nebo mikrovlnky."
+  va4:
+    nazev: "Síla signálu v dBm"
+    text: "Sílu signálu ukazuje telefon v jednotkách <b>dBm</b>. Nula na téhle stupnici znamená výkon jeden miliwatt. Signál Wi-Fi je v telefonu mnohem slabší, proto vychází číslo <b>záporné</b>. Je to jako teplota pod nulou: čím dál od nuly, tím méně. Každých deset dílků dolů je signál <b>desetkrát</b> slabší."
+    priklad: "Signál −70 dBm je desetkrát slabší než −60 dBm."
+  va5:
+    nazev: "Co signál tlumí"
+    text: "Vysílač Wi-Fi si představ jako lampu, svítí na všechny strany. Každá překážka vrhá stín. Nejhorší je <b>kov</b>, který vlny odráží, a pak <b>voda</b> a <b>železobeton</b>, které je tlumí. Nábytek u podlahy stíní také. Rozmysli si, kam patří lampa, která má svítit do všech pokojů najednou."
+  va6:
+    nazev: "Vlnová délka"
+    text: "Rádiová vlna letí rychlostí světla, <b>c</b> = 300 000 000 m/s. Kmitočet <b>f</b> v hertzech říká, kolik vln vznikne za sekundu. Délka jedné vlny je <b>λ = c / f</b>, písmeno λ se čte lambda. Jeden gigahertz je miliarda hertzů. Čím vyšší kmitočet, tím kratší vlna."
+    priklad: "Kmitočet 10 GHz: 300 000 000 / 10 000 000 000 = 0,03. Vlna měří 0,03 m = 3 cm."
+  va7:
+    nazev: "Název sítě a víc vysílačů"
+    text: "Vysílači Wi-Fi se říká <b>přístupový bod</b> a název, který síť ukazuje, je <b>SSID</b>. Velký dům jeden bod nepokryje. Dá se jich tedy víc se <b>stejným názvem</b> a telefon si vybírá ten, který slyší nejlépe. Přípojku do internetu to nezrychlí. Sousední body musí mít různé kanály, jinak by na sebe čekaly."
+  vb1:
+    nazev: "WEP, WPA2 a WPA3"
+    text: "Wi-Fi slyší každý v dosahu, proto se data musí <b>šifrovat</b>. Nejstarší způsob <b>WEP</b> má chybu přímo v návrhu a klíč se z něj dá zjistit za pár minut. Nahradilo ho <b>WPA2</b> se šifrou AES a potom <b>WPA3</b>. Verze Enterprise je pro firmy, každý se v ní hlásí svým účtem. Vybírej nejnovější, kterou tvoje přístroje umí."
+  vb2:
+    nazev: "Co dělá heslo silným"
+    text: "Útočník hesla nehádá ručně. Program nejdřív projde <b>slovník</b> běžných hesel, jmen a číselných řad, potom všechny krátké kombinace. Pomáhá proto hlavně <b>délka</b> a to, že heslo nejde předvídat. Každý další náhodný znak totiž počet možností <b>vynásobí</b> tím, z kolika znaků se vybírá."
+    priklad: "PIN z číslic 0 až 9: tři místa dají 1 000 možností, čtyři místa 10 000, tedy desetkrát víc."
+  vb3:
+    nazev: "Jiné heslo pro každý účet"
+    text: "Občas někdo ukradne hesla všech uživatelů nějaké služby. Útočníci je pak nechají program zkoušet <b>všude jinde</b>, v poště, v bance i na sociálních sítích. Desítky různých hesel si ale nikdo nezapamatuje. Od toho je <b>správce hesel</b>: drží je zašifrovaná a tobě stačí umět jedno silné. Lístek ani poznámka zašifrované nejsou."
+  vb4:
+    nazev: "Router je malý počítač"
+    text: "V routeru běží vlastní program, <b>firmware</b>, a nastavuje se přes účet <b>správce</b>. Heslo správce z výroby bývá u celé řady stejné a dá se najít na internetu. Kdo se do routeru dostane, ovládá celou síť. Ve firmwaru se navíc časem najdou chyby. Výrobce je opravuje <b>aktualizací</b>, rychlejší anténu nebo delší dosah ti ale nepřidá."
+  vb5:
+    nazev: "Oddělená síť"
+    text: "Kdo je ve stejné síti jako ty, může zkoušet, co všechno mu odpoví: počítač, tiskárna nebo úložiště. U cizího telefonu přitom nevíš, jestli v něm neběží nějaký virus. Router proto umí vysílat ještě druhou síť. Z té vede cesta <b>jen ven do internetu</b>, dovnitř k domácím přístrojům ne."
+  vb6:
+    nazev: "Skrytý název sítě"
+    text: "Router umí svůj název nevysílat. Síť pak zmizí ze seznamu v telefonu, ale rádio <b>běží dál</b> a přístroje si název řeknou při každém připojování. Program, který poslouchá Wi-Fi, ho zachytí. Ke skryté síti se připojíš tak, že název napíšeš ručně. Data chrání jen <b>šifrování</b> a dobré heslo."
+  vb7:
+    nazev: "Společné heslo, nebo účty"
+    text: "Společné heslo zná každý, komu ho kdy někdo řekl. Když se má jednomu vzít přístup, musí se změnit všem. V režimu <b>Enterprise</b> má proto každý <b>vlastní jméno a heslo</b>. Správce může každý účet zvlášť vypnout a vidí, kdo se kdy připojil. Data se přitom šifrují pořád a dosah sítě zůstává stejný."
+  vc1:
+    nazev: "Phishing"
+    text: "Nejsnazší cesta k cizímu heslu je říct si o něj. Útočník pošle zprávu nebo postaví stránku, která vypadá jako banka, škola nebo e-shop, a čeká, že do ní údaje <b>napíšeš dobrovolně</b>. Říká se tomu <b>phishing</b>. Bývá v tom spěch a strach. Pokaždé si přečti odesílatele a celou <b>adresu stránky</b>."
+  vc2:
+    nazev: "Šifrování chrání jen cestu"
+    text: "<b>HTTPS</b> šifruje data mezi tebou a webovou stránkou. <b>VPN</b> zašifruje všechno, co z přístroje odchází, a pošle to na svůj server. V cizí síti pak po cestě nikdo nic nepřečte. Obojí ale chrání jen <b>cestu</b>. O tom, kdo stránku provozuje, neříká nic. HTTPS si může zařídit každý, tedy i podvodník."
+  vc3:
+    nazev: "Falešný přístupový bod"
+    text: "Název Wi-Fi si každý nastaví, jak chce. Útočník tak může postavit vlastní vysílač se <b>stejným názvem</b>, jaký má kavárna, a lidem podstrčit falešnou přihlašovací stránku. Silný signál ani vyšší rychlost pravost nedokazují. Jistotu má jen ten, komu síť patří. A heslo k tvému e-mailu žádná Wi-Fi nepotřebuje."
+  vc4:
+    nazev: "Když se heslo dostane ven"
+    text: "Ukradené heslo zkouší útočník hned a na všech službách, které ho napadnou. Zastaví ho jen to, že <b>přestane platit</b>, a rozhoduje rychlost. Druhá pojistka je <b>dvoufázové ověření</b>. Kromě hesla, které znáš, chce i něco, co <b>máš u sebe</b>: potvrzení v telefonu nebo bezpečnostní klíč."
+  vc5:
+    nazev: "Ransomware a zálohy"
+    text: "<b>Ransomware</b> je škodlivý program. Soubory zašifruje a za klíč k nim chce <b>výkupné</b>. Dostane se na všechno, k čemu má počítač právě přístup: do všech složek, na druhý oddíl disku i na připojenou flešku. Pomůže jen <b>záloha</b>, na kterou v tu chvíli nedosáhne."
+  vc6:
+    nazev: "Firewall"
+    text: "Po internetu pořád někdo zkouší, kde najde otevřené dveře. <b>Firewall</b> stojí v routeru jako vrátný. Každé spojení porovná s <b>pravidly</b>. Odpověď na to, o co si tvůj počítač řekl, pustí dál. Pokus zvenčí, který nikdo nečekal, zahodí. Do souborů v počítači nezasahuje."
+  vc7:
+    nazev: "Zkoušet se smí jen se souhlasem"
+    text: "Kdo bez dovolení překoná ochranu cizí sítě nebo počítače, páchá <b>trestný čin</b>, i kdyby nic nepoškodil. Také síť bez hesla někomu patří. Rozhoduje <b>souhlas</b> toho, komu patří, ne to, jak snadné to je. Firmy si proto zkoušky bezpečnosti objednávají písemně."
+
+otazky:
+  a01:
+    karty: [va2]
+    proc: "Navzájem se nepřekrývají kanály 1, 6 a 11. Mezi sousedy v téhle trojici je pět čísel, tedy 25 MHz, a to je víc než šířka jednoho kanálu. Každá síť má proto svůj kus pásma pro sebe. V Evropě se dají použít i kanály 12 a 13, ale trojice 1, 6 a 11 je nejběžnější."
+    omyly: ["Tahle čísla jsou hned vedle sebe, jen po 5 MHz. Kanály široké 20 MHz tu leží skoro přes sebe.", "I tady jde o tři sousední kanály. Každý z nich ruší oba zbylé.", "Kanály 1 a 4 dělí jen 15 MHz, a to je méně než šířka kanálu. Stačí jedna taková dvojice a sítě se ruší."]
+  a02:
+    karty: [va3]
+    proc: "Pásmo 5 GHz má více kanálů a vyšší rychlost, ale kratší dosah. Je v něm víc místa, takže se sítě méně ruší. Vyšší kmitočet se ale hůř dostává přes zdi. V paneláku je to skoro výhoda, protože tě pak méně ruší i sousedé."
+    omyly: ["Je to obráceně. Dál dosáhne pásmo 2,4 GHz a rychlejší bývá 5 GHz.", "Zdí i podlahou prochází hůř. Vyšší kmitočet překážky tlumí víc.", "Umějí ho i notebooky, televize a routery. Mobilní síť telefonu je něco jiného než Wi-Fi."]
+  a03:
+    karty: [va4]
+    proc: "Lepší signál má telefon s −50 dBm. Číslo je blíž nule, a proto je výkon větší. Rozdíl je 30 dílků a každých deset znamená desetkrát, takže k němu dorazí tisíckrát silnější signál. S −80 dBm už se spojení může trhat."
+    omyly: ["Osmdesátka vypadá větší, ale je před ní minus. Je to jako mráz: −80 je níž než −50.", "Rozdíl 30 dílků je obrovský, výkon se liší tisíckrát.", "Právě k tomu dBm slouží. Je to síla přijatého signálu a dá se přímo porovnat."]
+  a04:
+    karty: [va5]
+    proc: "Nejlepší místo je doprostřed bytu a výš, volně do prostoru. Signál se šíří na všechny strany, takže ze středu je to do každého pokoje podobně daleko. Nad nábytkem mu navíc stojí v cestě méně překážek."
+    omyly: ["Kovová skříňka signál odráží a skoro nic nepustí ven. U podlahy ho navíc stíní nábytek.", "Lednička je velká kovová krabice, za ní vznikne stín přes půl bytu.", "Akvárium je plné vody a ta signál tlumí. Z rohu navíc velká část signálu odejde mimo byt."]
+  a05:
+    karty: [va1]
+    proc: "Všechny sítě se dělí o čas vysílání, a proto se zpomalí. Kanál je jako jedna místnost: když mluví jeden, ostatní čekají. Večer, když jsou doma všichni, čekají sítě na sebe nejdéle. Po kabelu přitom internet jede v pořádku."
+    omyly: ["Rychlost se nesčítá, dělí se. Kanál má jen jednu kapacitu pro všechny.", "Cizí sítě tvůj signál nezesílí, naopak v něm dělají šum a zabírají čas.", "Kabel jim nikdo nedá. Všechny vysílají vzduchem, a ten je společný."]
+  a06:
+    karty: [va6]
+    proc: "Vlna měří přibližně 6 cm. Za sekundu uletí 300 milionů metrů a vysílač za tu dobu vyšle 5 miliard vln, takže na jednu připadne jen malý kousek metru. I proto stačí na Wi-Fi anténka, která se vejde do telefonu."
+    postup: ["Převod: 5 GHz = 5 000 000 000 Hz.", "Vzorec: λ = c / f.", "λ = 300 000 000 / 5 000 000 000 = 0,06 m.", "Na centimetry: 0,06 m = 6 cm."]
+    omyly: ["15 vyjde, když trojku a pětku vynásobíš. Rychlost se ale kmitočtem dělí.", "0,6 mm je stokrát méně. Tak krátké vlny by vysílal přístroj na 500 GHz.", "60 cm je desetkrát víc, ujela desetinná čárka. Metr má jen 100 cm, takže 0,06 m je 6 cm."]
+  a07:
+    karty: [va3]
+    proc: "Mikrovlnná trouba pracuje také v okolí 2,4 GHz, přesněji asi na 2,45 GHz. Většinu vln drží kovový plášť uvnitř, malý zbytek ale unikne a pro citlivou Wi-Fi je to hluk. Pásmu 5 GHz trouba nevadí."
+    omyly: ["Router i trouba mají každý svůj proud ze zásuvky. Navzájem si ho neberou.", "Trouba ohřívá jídlo uvnitř, ne vzduch u antény. A teplejší vzduch rádiovým vlnám nevadí.", "Trouba žádný název sítě nevysílá, vůbec to není Wi-Fi. Vydává jen rušení."]
+  a08:
+    karty: [va1]
+    proc: "Vyšší výkon by víc rušil sousedy a kanál by zůstal obsazený. Problém totiž není slabý signál, ale fronta na vzduch. Když zesílíš ty, uslyší tě víc sítí a všechny budou čekat. Pomůže volnější kanál nebo jiné pásmo. Výkon navíc omezují předpisy."
+    omyly: ["Volba kanálu na výkonu nezávisí. Přepne ho jen automatika nebo člověk v nastavení.", "Vyšší výkon dosah prodlouží, ne zkrátí. Právě proto by rušil víc sousedů.", "Silný signál telefony přijmou dobře. Potíž je v tom, že se na kanálu musí čekat."]
+  a09:
+    karty: [va7]
+    proc: "Název Wi-Fi sítě se označuje SSID. Vysílá ho přístupový bod, aby síť šla v seznamu najít. Pozor na to, že si ho může nastavit každý, jak chce. Známý název tedy ještě neznamená, že je to opravdu ta správná síť."
+    omyly: ["MAC je adresa síťové karty, šest dvojic znaků od výrobce.", "DNS překládá jména webových serverů na IP adresy.", "NAT v routeru dovolí mnoha zařízením sdílet jednu veřejnou IP adresu."]
+  a10:
+    karty: [va7, va1]
+    proc: "Víc bodů se stejným názvem zajistí větší pokrytí a přepojování při chůzi. Telefon bere všechny jako jednu síť a cestou se chytá toho, který je slyšet lépe. Různé kanály mají proto, aby sousední body na sebe nemusely čekat."
+    omyly: ["Přípojka do domu zůstane stejná. Přístupové body ji jen rozvedou do víc místností.", "Na počtu bodů bezpečnost nezávisí. Bez hesla a šifrování by dovnitř mohl každý, jen z větší plochy.", "Kvůli tomu se body nepřidávají. Spotřeba telefonu závisí hlavně na displeji a na tom, co na něm děláš."]
+  b01:
+    karty: [vb1]
+    proc: "Dnes se už nesmí používat WEP. Má chybu v samotném návrhu, takže nepomůže ani dlouhé heslo, klíč se zjistí běžným programem během minut. Zapni WPA3, a kde ho starší přístroj neumí, aspoň WPA2 s AES."
+    omyly: ["WPA2 s AES je starší než WPA3, ale s dlouhým heslem pořád použitelné.", "WPA3 je naopak nejnovější z nabídky, to se dnes doporučuje.", "WPA3-Enterprise je WPA3 pro firmy, kde má každý vlastní účet. Prolomené není."]
+  b02:
+    karty: [vb2]
+    proc: "Nejtěžší je modra-tramvaj-kouzli-42-okurka. Má třicet znaků a slova, která k sobě nepatří, takže ve slovníku takové spojení není a vyzkoušet všechny kombinace by trvalo nepředstavitelně dlouho. Přitom se dobře pamatuje. Jen si vymysli vlastní, tohle už zná celá třída."
+    omyly: ["Slovo „heslo“ a číselná řada jsou ve slovníku útočníka mezi prvními. Velké písmeno to nezachrání.", "Číselná řada patří k nejčastějším heslům na světě. Program ji zkusí hned na začátku.", "Vykřičník nepomůže. Heslo má jen pět znaků a jméno města je ve slovníku."]
+  b03:
+    karty: [vb3]
+    proc: "Když má každý účet jiné heslo, únik z jedné služby neohrozí ostatní. Uniklá hesla totiž programy zkoušejí na stovkách dalších stránek. Se stejným heslem by útočník jedním klíčem otevřel poštu, školu i bankovnictví."
+    omyly: ["Prohlížeč si zapamatuje i stejná hesla. Bezpečnější tím nebudou.", "Heslo s rychlostí nesouvisí. Je to jen krátký text při přihlášení.", "Hesla sama od sebe neprocházejí jen proto, že jsou stejná. Problém nastane, až někde uniknou."]
+  b04:
+    karty: [vb4]
+    proc: "Heslo „admin“ hned změň na vlastní silné heslo. Výchozí hesla jsou veřejně známá, stačí najít typ routeru. Kdo se do nastavení dostane, může třeba přesměrovat celou síť na podvodné stránky. Heslo správce je přitom něco jiného než heslo k Wi-Fi, změnit potřebuješ obě."
+    omyly: ["Změna hesla k běžnému používání patří a záruku neruší. Výrobci ji sami doporučují.", "Do poruchy by měl do routeru přístup každý, kdo si najde návod. Útočník na poruchu nečeká.", "Na dveřích by heslo četl každý návštěvník. A pořád by to bylo to známé heslo z výroby."]
+  b05:
+    karty: [vb4]
+    proc: "Aktualizace firmwaru opravuje bezpečnostní díry a chyby. Jakmile je oprava venku, vědí o díře i útočníci a hledají routery, které ji ještě mají. Když výrobce aktualizace přestane vydávat, je lepší takový router vyměnit."
+    omyly: ["Napětí dává napájecí zdroj ze zásuvky. Program v routeru ho nezvýší.", "Adresu MAC má každá síťová karta od výrobce, firmware routeru ji v počítačích nemění.", "Dosah určuje hlavně anténa, výkon a zdi. Aktualizace ho dvakrát neprodlouží."]
+  b06:
+    karty: [vb2]
+    proc: "Možností bude 26krát víc. Ke každému dosavadnímu heslu můžeš na konec připsat kterékoli z 26 písmen, takže z jednoho hesla je jich 26. U dvou znaků navíc už je to 26 · 26 = 676krát. Proto délka pomáhá tolik."
+    postup: ["Osm náhodných znaků má 26⁸ možností.", "Devět znaků má 26 · 26⁸ možností.", "Poměr je 26, tedy 26krát víc."]
+    omyly: ["2krát víc by jich bylo, kdyby se vybíralo jen ze dvou znaků, třeba z nuly a jedničky.", "10krát víc by jich bylo u číslic 0 až 9. Tady se vybírá z písmen.", "52krát by platilo, kdyby se střídala malá i velká písmena, 2 · 26 = 52."]
+  b07:
+    karty: [vb5]
+    proc: "Host má v takové síti internet, ale nevidí domácí zařízení. Jeho telefon může být zavirovaný, a on o tom ani neví. Když zůstane oddělený, nemá se virus jak dostat k tvým počítačům, tiskárně ani fotkám na úložišti. A heslo k hlavní síti nemusíš nikomu říkat."
+    omyly: ["Rychlejší nebude. Internet má dům jeden a síti pro hosty se rychlost často ještě omezí.", "Do nastavení routeru se host dostat nemá, to je hlavní důvod oddělení.", "Je to přesně naopak. K domácí tiskárně se z oddělené sítě dostat nemá."]
+  b08:
+    karty: [vb6]
+    proc: "Nestačí, skrytou síť běžný nástroj najde. Skryje se jen název, rádio vysílá dál a přístroje název prozradí při připojování. Je to jako sundat ze dveří cedulku, ale nechat je odemčené. Ochranou je WPA3 nebo WPA2 s AES a dobré heslo."
+    omyly: ["Neviditelná je jen pro telefon, který ukazuje seznam názvů. Vysílání zachytí každý, kdo poslouchá rádio.", "Krátké heslo ochranu naopak zhorší. Skrytí názvu ho nenahradí.", "Použít se dá, název se jen napíše ručně. Bezpečnější ale není."]
+  b09:
+    karty: [vb7]
+    proc: "Při odchodu člověka stačí zrušit jeho účet a ostatních se to nedotkne. Společné heslo by se muselo změnit ve všech telefonech a noteboocích ve firmě. Účty navíc ukazují, kdo se kdy připojil. Tomu režimu se říká Enterprise."
+    omyly: ["Šifrování je potřeba vždycky, protože rádio slyší každý. Účet jen říká, kdo se připojuje.", "Účty jsou právě pro Wi-Fi. Kabel je jiný způsob připojení a nikdo ho nevynucuje.", "Dosah určuje výkon, anténa a zdi. Na způsobu přihlášení nezávisí."]
+  b10:
+    karty: [vb3]
+    proc: "Nejrozumnější je správce hesel chráněný silným heslem. Hesla drží zašifrovaná, takže i kdyby někdo soubor ukradl, bez hlavního hesla ho nepřečte. Umí také vymyslet dlouhá náhodná hesla. Hlavní heslo proto musí být opravdu silné a nikde jinde použité."
+    omyly: ["Pod klávesnici se podívá každý, kdo jde kolem stolu. Je to první místo, kde se hledá.", "Kdo si půjčí nebo najde odemčený telefon, přečte všechno najednou. Poznámka zašifrovaná není.", "Kdo se dostane do e-mailu, získá všechna hesla naráz. Navíc v něm zůstanou roky."]
+  c01:
+    karty: [vc1]
+    proc: "Phishing je podvod, který z tebe vyláká heslo nebo platbu. Útočník nic neprolamuje, jen se vydává za někoho, komu věříš, a údaje mu dáš ty. Proto nepomůže ani silné heslo. Pomáhá zastavit se, přečíst si adresu a raději otevřít stránku služby ručně."
+    omyly: ["Sílu signálu měří analyzátor Wi-Fi. S podvodem nemá nic společného.", "Signál rozšíří další přístupový bod nebo opakovač. Phishing není žádné zařízení.", "Záloha je kopie dat pro případ nehody. Phishing naopak údaje krade."]
+  c02:
+    karty: [vc2]
+    proc: "Spojení je šifrované, ale podvod to nevylučuje. Nikdo po cestě nepřečte, co píšeš, jenže na druhém konci může sedět podvodník a dostane to v pořádku celé. HTTPS mají dnes i falešné stránky, proto si vždycky přečti celou adresu webu."
+    omyly: ["Policie stránky neschvaluje. Certifikát pro HTTPS si zařídí každý, kdo web provozuje.", "Šifrování chrání cestu, ne obsah. I přes HTTPS se dá stáhnout zavirovaný soubor.", "Heslo dorazí bezpečně, ale možná k podvodníkovi. Nejdřív zkontroluj adresu stránky."]
+  c03:
+    karty: [vc3]
+    proc: "Zeptej se obsluhy na správnou síť a heslo. Stejný název si může nastavit kdokoli, takže podle seznamu v telefonu pravou síť nepoznáš. Ví to jen ten, komu patří. Než dostaneš odpověď, nepřipojuj se k žádné a použij třeba mobilní data."
+    omyly: ["Silnější může být právě ta falešná, protože útočník sedí blíž. Síla signálu nic nedokazuje.", "Bez hesla si ji může postavit každý. Rychlost o poctivosti neříká nic.", "To je přesně to, na co útočník čeká. Kavárna heslo k tvému e-mailu nikdy nepotřebuje."]
+  c04:
+    karty: [vc2]
+    proc: "VPN vytvoří šifrovaný tunel přes cizí síť. Data se zašifrují už v telefonu a rozbalí se až na serveru VPN, takže provozovatel kavárny vidí jen nečitelný proud. Když ale heslo vyplníš na podvodné stránce, tunel ho tam jen bezpečně doručí."
+    omyly: ["VPN je program, ne zesilovač. Signál se zlepší jen blíž k vysílači nebo na lepším místě.", "Fotografie zálohuje jiná služba. VPN nic neukládá, jen šifruje přenos.", "Kabel musí vyměnit technik. A bez spojení nefunguje ani VPN."]
+  c05:
+    karty: [vc4]
+    proc: "S dvoufázovým ověřením samotné ukradené heslo k přihlášení nestačí. Útočník by potřeboval ještě tvůj telefon nebo bezpečnostní klíč, a ten zůstává u tebe. Potvrzuj proto jen přihlášení, které právě děláš ty, a kód nikomu neříkej."
+    omyly: ["Heslo se zadává dál. Druhý krok ho doplňuje, nenahrazuje.", "Slabé heslo je pořád slabé a druhá pojistka není neprůstřelná. Obě mají být dobré.", "Přihlášení naopak trvá o chvilku déle, protože má krok navíc."]
+  c06:
+    karty: [vc4]
+    proc: "Změň heslo na pravé stránce služby i všude, kde bylo stejné. Jakmile staré heslo přestane platit, útočník má v ruce bezcenný text. Adresu služby napiš ručně, ne přes odkaz ze zprávy. Pak zapni dvoufázové ověření a dej vědět správci sítě nebo bance."
+    omyly: ["Všimne si toho hlavně útočník. Každá minuta čekání mu dává čas účet převzít.", "Heslo už je u útočníka. Vypnutý telefon mu v přihlášení z jiného počítače nezabrání.", "Ikona je jen zástupce programu na ploše. Ukradené heslo platí dál."]
+  c07:
+    karty: [vc5]
+    proc: "Ransomware je program, který zašifruje data a chce výkupné. Soubory zůstanou v počítači, ale bez klíče se nedají otevřít. Ani zaplacení nezaručí, že klíč přijde. Nejlepší obrana jsou odpojené zálohy, aktualizace a opatrnost u příloh."
+    omyly: ["Počítač naopak zatíží a data znepřístupní. Za zrychlovač se ale někdy vydává, aby si ho lidé stáhli.", "Reklamy blokuje doplněk prohlížeče a ten soubory nešifruje.", "Záložní disk tě před ním chrání. Ransomware je právě to, kvůli čemu zálohu potřebuješ."]
+  c08:
+    karty: [vc5]
+    proc: "Obstojí kopie na odpojeném disku uloženém jinde. Škodlivý program zašifruje všechno, na co počítač dosáhne, a na disk ve skříni nedosáhne. Uložení na jiném místě navíc pomůže i při požáru nebo krádeži. Disk připoj jen na dobu zálohování."
+    omyly: ["Program projde celou složku a zašifruje originál i kopii vedle něj.", "Oddíl je jen část stejného disku. Program na něj dosáhne, a když disk odejde, zmizí obojí.", "Co je stále připojené, to se zašifruje také. Proto se disk po zálohování odpojuje."]
+  c09:
+    karty: [vc6]
+    proc: "Firewall propouští jen povolenou komunikaci. Porovná každé spojení s pravidly a to, o které si nikdo zevnitř neřekl, zahodí. Útočník zvenčí se tak k počítačům doma ani nedostane. Podvodnou stránku, kterou otevřeš ty, ale zastavit nemusí."
+    omyly: ["Soubory v počítači šifruje jiný program. Firewall kontroluje jen spojení, do disku nevidí.", "Zálohu nastavení uděláš v nabídce routeru. Firewall s tím nesouvisí.", "Rychlost určuje přípojka. Firewall provoz jen kontroluje, nezrychlí ho."]
+  c10:
+    karty: [vc7]
+    proc: "Zkoušet to smíš jen na vlastní síti nebo se souhlasem majitele. Neoprávněné proniknutí do cizího systému je trestný čin, i když nic nepoškodíš. Lidé, kteří bezpečnost testují jako povolání, mají proto vždycky písemnou smlouvu, co a kdy smějí zkoušet."
+    omyly: ["Nezáleží na tom, že nic nepoškodíš. Bez souhlasu souseda je prolomení jeho sítě trestné.", "I síť bez hesla někomu patří. Otevřené dveře nejsou pozvánka k útoku.", "Síť patří škole. Bez jejího souhlasu, nejlépe písemného, to nejde ani o přestávce, ani po vyučování."]

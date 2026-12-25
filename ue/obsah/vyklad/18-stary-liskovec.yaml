@@ -1,0 +1,197 @@
+karty:
+  va1:
+    nazev: "Co říkají písmena TN, TT a IT"
+    text: "První písmeno patří <b>zdroji</b>, tedy uzlu transformátoru, kde se setkávají všechny fáze. <b>T</b> je zkratka slova terra, země: uzel je s ní přímo spojený. <b>I</b> znamená izolovaný od země. Druhé písmeno patří <b>krytům</b> spotřebičů. <b>N</b>: kryty jsou vodičem spojené s uzlem zdroje. <b>T</b>: kryty jsou uzemněné samy, na zdroji nezávisle."
+  va2:
+    nazev: "Vodiče N, PE a PEN"
+    text: "<b>Střední vodič N</b> je světle modrý a vrací provozní proud ke zdroji. <b>Ochranný vodič PE</b> je zelenožlutý, spojuje kovové kryty se zemí a běžně jím proud neteče. Fáze bývají hnědé, černé a šedé. Ve starších rozvodech dělá obě úlohy najednou jediný vodič a jméno má složené z obou: <b>PEN</b>."
+  va3:
+    nazev: "TN-C a TN-S"
+    text: "Písmeno za pomlčkou říká, jak je to v síti TN s vodiči N a PE. <b>C</b> je z anglického combined, sloučený: místo dvou vodičů vede jeden PEN. <b>S</b> je separated, oddělený: každý vede zvlášť. Kolik vodičů má rozvod, spočítáš tak, že k fázím přičteš jeden vodič, nebo dva. Fáze je v rozvodu jedna, nebo tři."
+    priklad: "Jednofázová zásuvka má v síti TN-C dva vodiče, L a PEN. V síti TN-S má tři: L, N a PE."
+  va4:
+    nazev: "Když se PEN rozdělí"
+    text: "Často přijde do domu PEN a v rozvaděči se rozdělí na N a PE. Odtud má každý svou práci: N vede <b>provozní proud</b>, PE jen <b>chrání</b>. Kdyby se dál znovu potkaly, část provozního proudu by si našla cestu ochranným vodičem a přes kryty. PE se taky nikdy nejistí ani nevypíná, protože ochrana musí být celá pořád."
+  va5:
+    nazev: "Přerušený vodič PEN"
+    text: "V síti TN-C je PEN zpáteční cesta proudu a zároveň je s ním spojený kovový kryt spotřebiče. Když se PEN přeruší, zpátky už nic neteče. Kus vodiče za přerušením ale zůstane přes zapnutý spotřebič <b>spojený s fází</b>, a s ním všechno, co je na něj připojené. Jistič reaguje jen na velký proud."
+  va6:
+    nazev: "Síť IT a první porucha"
+    text: "V síti IT je zdroj od země izolovaný. Když se fáze poprvé spojí s krytem nebo se zemí, proud nemá kudy zpátky. Teče jen nepatrný, takže všechno <b>běží dál</b>. Hlídač izolačního stavu závadu ohlásí a ta se musí rychle opravit, protože druhá porucha už by byla zkrat. Jističe a běžné napětí má i tahle síť."
+  va7:
+    nazev: "Chránič a vodič PEN"
+    text: "Proudový chránič porovnává proud, který jím teče <b>tam</b>, s proudem, který se jím vrací <b>zpátky</b>. Vypne, jen když se liší. Poruchový proud ho tedy musí obejít: samostatným vodičem PE vedeným mimo chránič, nebo zemí. PEN ho obejít nemůže, protože je to i vodič pro provozní proud a chráničem prochází."
+  vb1:
+    nazev: "Co hlídá proudový chránič"
+    text: "Oba pracovní vodiče procházejí uvnitř chrániče <b>součtovým transformátorem</b>. Kolik proudu teče tam, tolik se ho má vrátit. Když se proudy liší, část <b>utíká jinudy</b>, třeba přes člověka do země. Chránič 30 mA vypne nejpozději při rozdílu 30 miliampérů, pod 15 mA vypnout nemá. Na velikosti odběru nezáleží."
+    priklad: "Tam teče 5,20 A, zpátky 5,19 A. Rozdíl je 0,01 A = 10 mA, chránič 30 mA nevypne."
+  vb2:
+    nazev: "Impedance smyčky"
+    text: "Když se fáze dotkne krytu, teče proud smyčkou: fází na kryt a ochranným vodičem zpět ke zdroji. Odpor celé té cesty je <b>impedance smyčky Z</b>. Čím je menší, tím větší proud poteče a tím jistěji jistič vypne. Typ B vypne určitě okamžitě při <b>pětinásobku</b> jmenovitého proudu. Největší dovolená impedance je <b>Z = U / I</b>, kde I je tento proud."
+    priklad: "Jistič B10: 5 · 10 A = 50 A. Z = 230 V / 50 A = 4,6 Ω."
+  vb3:
+    nazev: "Do kdy se musí odpojit"
+    text: "Čím déle proud teče tělem, tím hůř to dopadne. Pro odpojení při poruše je proto určený <b>nejdelší čas</b>. U zásuvkového obvodu 230 V v síti TN jsou to <b>čtyři desetiny sekundy</b>, v síti TT jen dvě desetiny. Až pět sekund smějí mít v síti TN třeba rozvodné obvody, tedy přívody k dalším rozvaděčům."
+  vb4:
+    nazev: "Uzemnění v síti TT"
+    text: "V síti TT se poruchový proud vrací <b>zemí</b>, a ta má velký odpor. Jistič proto nemusí vypnout a hlídá to chránič. Než vypne, může být na krytu nejvýš <b>50 V</b>. Z toho plyne největší odpor uzemnění <b>R = U / I</b>, kde I je citlivost chrániče v ampérech. Miliampéry na ampéry převedeš dělením tisícem."
+    priklad: "Chránič 100 mA, tedy 0,1 A: R = 50 V / 0,1 A = 500 Ω."
+  vb5:
+    nazev: "Tlačítko TEST"
+    text: "Po stisku TEST pustí chránič malý proud tak, aby jeho součtovým transformátorem prošel jen jednou. Napodobí tím <b>únik</b> a zdravý chránič pod napětím hned vypne. Čas vypnutí ani ochranný vodič v zásuvce tím neověříš. Chránič, který na TEST nevypne, <b>nechrání</b>: obvod se nesmí používat a výměna patří elektrotechnikovi."
+  vb6:
+    nazev: "Co chránič nepozná"
+    text: "Chránič je slepý ke všemu, kde se <b>celý proud vrací</b> vodiči, které jím procházejí. Přetížený obvod má velký proud, ale tam i zpátky stejný. Zkrat mezi fází a středním vodičem taky. Velký proud proto hlídá <b>jistič</b> a dotyku živých částí mají zabránit hlavně izolace a kryty."
+  vb7:
+    nazev: "Dva chrániče za sebou"
+    text: "Na začátku domu bývá chránič 300 mA, hlavně proti požáru. Za ním jsou v jednotlivých obvodech citlivější chrániče 30 mA. Hlavní chránič <b>typu S</b> schválně chvilku počká. Když je závada v jednom obvodu, stihne ji ten menší odpojit dřív. Takovému pořadí se říká <b>selektivita</b>. Jističe nenahradí ani jeden z nich."
+  vc1:
+    nazev: "Dvě vrstvy ochrany"
+    text: "První vrstva je <b>základní ochrana</b>. Brání dotyku částí, které jsou pod napětím i za běžného provozu, tedy tvoří zábranu mezi člověkem a živým vodičem. Druhá vrstva je <b>ochrana při poruše</b>. Uplatní se, až když zábrana selže: automatické odpojení, uzemnění krytu a pospojování."
+    priklad: "PVC na žíle kabelu nebo víko rozvaděče jsou zábrany. Vypnutí jističe už je reakce na poruchu."
+  vc2:
+    nazev: "Třída ochrany I"
+    text: "Spotřebič třídy I má kovový kryt <b>spojený s ochranným vodičem</b> přes kolík v zásuvce. Když se izolace uvnitř prorazí, poruchový proud odteče ochranným vodičem a jistič nebo chránič obvod odpojí. K samotnému chodu ochranný vodič potřeba není. Když chybí, spotřebič <b>běží dál</b> a na pohled nic nepoznáš."
+  vc3:
+    nazev: "Třída ochrany II"
+    text: "Spotřebič třídy II ochranný vodič nepotřebuje. Chrání ho <b>dvojitá izolace</b>, tedy dvě nezávislé vrstvy, nebo jedna zesílená. Když jedna povolí, druhá drží. Vidlici má bez ochranného kontaktu a na štítku najdeš značku <b>dvou čtverců v sobě</b>. O odolnosti proti vodě ta značka nic neříká."
+  vc4:
+    nazev: "Třída III a napětí SELV"
+    text: "Třída III stojí na tom, že samo napětí je <b>malé</b>, u střídavého nejvýš 50 V. Dodává ho zdroj <b>SELV</b>, třeba ochranný transformátor. Od sítě musí být <b>bezpečně oddělený</b> a jeho obvod se <b>neuzemňuje</b>, aby se do něj nedostalo cizí napětí. Podobný systém <b>PELV</b> uzemněný být smí."
+  vc5:
+    nazev: "Krytí IP"
+    text: "Za písmeny IP jsou dvě číslice, stupně z tabulky. <b>První</b> platí pro pevná tělesa: 2 zastaví prst, 4 drát od 1 mm, 5 a 6 chrání před prachem. <b>Druhá</b> platí pro vodu: 0 je bez ochrany, 1 kapky shora, 4 stříkání ze všech stran, 5 tryskání, 7 krátké ponoření. Vyšší číslo je lepší ochrana."
+    priklad: "IP65: prach dovnitř nepronikne a snese i tryskající vodu. IP21: prst neprojde, vydrží jen kapky shora."
+  vc6:
+    nazev: "Ochranné pospojování"
+    text: "Proud teče tělem, jen když se člověk dotýká dvou míst s <b>různým napětím</b>. Pospojování propojí vodičem kovové věci kolem, třeba potrubí, vanu a kryty, takže mají všechny <b>stejný potenciál</b>. Samo nic neodpojí ani nevede proud spotřebičů. Jističe a chrániče nenahrazuje, doplňuje se s nimi."
+  vc7:
+    nazev: "Proud lidským tělem"
+    text: "I pro tělo platí Ohmův zákon: <b>I = U / R</b>. Výsledek vyjde v ampérech, na miliampéry ho <b>vynásob tisícem</b>. Odpor těla se mění, mokrá kůže ho má mnohem menší než suchá. Životu nebezpečné jsou už desítky miliampérů, proto rozhodují zlomky sekundy."
+    priklad: "230 V a odpor 2 300 Ω: I = 230 V / 2 300 Ω = 0,1 A = 100 mA."
+
+otazky:
+  a01:
+    karty: [va3, va2]
+    proc: "Síť TN-S má střední a ochranný vodič oddělený, v síti TN-C zastane obě úlohy jediný vodič PEN. S je separated, oddělený, C je combined, sloučený. Oddělení se vyplatí: ochranným vodičem běžně neteče žádný proud, na krytech proto není napětí z úbytku a dá se použít proudový chránič."
+    omyly: ["Dva vodiče má naopak jednofázový rozvod TN-C, kde PEN nahrazuje N i PE. V TN-S vedou k zásuvce tři.", "Neuzemněný uzel zdroje má síť IT. Písmeno T na začátku TN-S i TN-C říká, že uzel uzemněný je.", "Vlastní zemnič mají kryty v síti TT. V sítích TN jsou kryty vodičem spojené s uzlem zdroje."]
+  a02:
+    karty: [va2]
+    proc: "PEN je ochranný a střední vodič v jednom, i jeho název je složený z PE a N. Teče jím provozní proud zpátky ke zdroji a zároveň chrání kryty spotřebičů. Právě proto je nebezpečné, když se přeruší: zmizí obě úlohy najednou."
+    omyly: ["Fázový vodič se značí L a je pod napětím proti zemi, ať je za chráničem, nebo před ním. PEN je se zemí spojený.", "Spojení dvou fází by byl zkrat, žádný takový vodič se do rozvodu nedává.", "Blesk odvádí do země svod hromosvodu. S provozním proudem ani s názvem PEN nemá nic společného."]
+  a03:
+    karty: [va1]
+    proc: "První písmeno T říká, že uzel zdroje je přímo spojený se zemí. T je z latinského slova terra, země. Díky tomu má každá fáze proti zemi stálé známé napětí a při poruše se proud má kudy vrátit, takže ochrany mohou vypnout. O krytech spotřebičů mluví až druhé písmeno."
+    omyly: ["Tři fázové vodiče mívají všechny tyhle sítě, i IT. Počet fází se v označení sítě vůbec neuvádí.", "Zdroj izolovaný od země má na prvním místě písmeno I, tedy síť IT.", "Vlastní zemnič krytů značí T až na druhém místě, v síti TT. První písmeno patří zdroji."]
+  a04:
+    karty: [va1, vb4]
+    proc: "V síti TT mají kryty spotřebičů vlastní uzemnění, které na zdroji nezávisí. Říká to druhé písmeno T. Při poruše se proud vrací zemí, a ta má velký odpor. Proud je pak malý, jistič nemusí vypnout, a proto se v síti TT používá proudový chránič."
+    omyly: ["S vodičem PEN jsou kryty spojené v síti TN-C. Síť TT žádný PEN pro kryty nemá.", "Střední vodič N vede provozní proud a kryty se na něj nepřipojují. Kdyby se přerušil, byly by pod napětím.", "Neuzemněný kovový kryt by po proražení izolace zůstal pod napětím. Kryty se uzemňují ve všech těchto sítích."]
+  a05:
+    karty: [va6]
+    proc: "První zemní porucha v síti IT ještě nevypne napájení. Zdroj je od země izolovaný, proud se nemá kudy vrátit a teče jen nepatrný. Přístroje při operaci proto běží dál, hlídač izolačního stavu závadu ohlásí a technici ji odstraní dřív, než přijde druhá."
+    omyly: ["Výkon záleží na napětí a proudu, ne na tom, jestli je zdroj uzemněný. Síť TN přenese stejně.", "Jističe síť IT má taky a navíc potřebuje hlídač izolačního stavu. Bez něj by se o první poruše nevědělo.", "Napětí bývá stejné, i na sále jsou běžné zásuvky 230 V. Jiné je jen spojení zdroje se zemí."]
+  a06:
+    karty: [va4]
+    proc: "Od místa rozdělení se už PE a N nesmějí nikde spojit. Další spojení by provoznímu proudu otevřelo druhou cestu, přes ochranný vodič. Na krytech by se mohlo objevit napětí a chránič by vypínal, protože by se mu část proudu vracela jinudy."
+    omyly: ["Propojka v zásuvce se dělala ve starých rozvodech TN-C, kde vedl jen PEN. Po rozdělení by pustila provozní proud do PE.", "Ochranný vodič se nejistí nikdy. Pojistka by ho mohla přerušit a kryty by zůstaly bez ochrany.", "Provozní proud patří do vodiče N. V ochranném vodiči smí téct jen při poruše, než ochrana vypne."]
+  a07:
+    karty: [va7, va3]
+    proc: "V síti TN-C se poruchový proud vrací vodičem PEN, a ten prochází chráničem. Chránič pak vidí stejný proud tam i zpátky, rozdíl nevznikne a nevypne. Nejdřív se proto musí PEN rozdělit na N a PE a ochranný vodič se vede mimo chránič. Pak poruchový proud při návratu chybí a chránič ho pozná."
+    omyly: ["Vlastní zemnič krytů chránič nepotřebuje. Funguje i v síti TN-S, kde mu stačí samostatný vodič PE.", "Napětí je v síti TN-C stejné jako v TN-S, 230 V proti zemi. Chrániči nevadí napětí, ale společný vodič.", "Jednofázové chrániče jsou úplně běžné, hlídají jednu fázi a střední vodič."]
+  a08:
+    karty: [va5]
+    proc: "Na kovovém krytu spotřebiče se objeví síťové napětí. Fáze projde zapnutým spotřebičem až k místu přerušení a kryt je na stejném vodiči. Spotřebič přitom jen zhasne, takže to vypadá jako obyčejná závada. Ničeho kovového se nedotýkej, vypni jistič a zavolej elektrotechnika."
+    omyly: ["Proud se nemá kudy vrátit, takže se spotřebič zastaví úplně. Zhasnutý ale neznamená bezpečný.", "Jistič vypíná, když teče velký proud. Tady je obvod přerušený, proud neteče a jistič nic nepozná.", "Fáze má proti zemi pořád 230 V a přes spotřebič se tohle napětí dostane až na kryt. Na polovinu neklesne."]
+  a09:
+    karty: [va3]
+    proc: "Třífázový rozvod TN-S se středním vodičem má pět vodičů: tři fázové, střední N a ochranný PE. Písmeno S znamená, že N a PE vedou každý zvlášť, proto se počítají oba. Takový je třeba kabel k třífázové zásuvce s pěti kolíky."
+    omyly: ["Tři jsou jen fáze. Chybí k nim střední vodič a ochranný vodič.", "Čtyři vodiče stačí v síti TN-C, kde N a PE nahradí jeden společný PEN.", "Šestý vodič už nemá co dělat. Tři fáze, jeden N a jeden PE dávají dohromady pět."]
+  a10:
+    karty: [va2]
+    proc: "Samostatný ochranný vodič PE je zelenožlutý. Tahle kombinace je vyhrazená jen pro ochranu a nesmí se použít na nic jiného. Kdo ji uvidí, počítá s tím, že na vodiči nebezpečné napětí není. Přesto se každý vodič před prací ověřuje zkoušečkou."
+    omyly: ["Světle modrý je střední vodič N. Ten vede provozní proud, ochranný vodič ne.", "Hnědá patří fázi, tedy vodiči pod napětím.", "Černá se používá pro fázi, stejně jako hnědá a šedá."]
+  b01:
+    karty: [vb1]
+    proc: "Chránič porovnává proud, který do obvodu teče, s proudem, který se vrací. Oba vodiče procházejí součtovým transformátorem a stejné proudy se v něm vyruší. Když část proudu utíká jinudy, třeba přes tělo do země, zbude rozdíl a chránič obvod odpojí."
+    omyly: ["Napětí chránič neměří. Napětí na krytu zjistí zkoušečka nebo voltmetr, chránič reaguje až na unikající proud.", "S jističem se nic neporovnává. Jistič si velikost proudu hlídá sám, chránič ji vůbec neposuzuje.", "Odpor vodičů měří revizní technik přístrojem. Chránič ani nepozná, že v zásuvce ochranný vodič chybí."]
+  b02:
+    karty: [vb1]
+    proc: "Chránič vypne, protože rozdíl proudů je 40 mA a to je víc než 30 mA. Těch 40 miliampérů se nevrátilo středním vodičem, takže utíkají jinudy, třeba přes poškozenou izolaci nebo přes člověka. Na tom, že obvodem teče skoro 8,5 A, chrániči nezáleží."
+    postup: ["Tam teče 8,45 A, zpátky 8,41 A.", "Rozdíl: 8,45 A − 8,41 A = 0,04 A.", "Převod: 0,04 A = 40 mA.", "40 mA je víc než 30 mA, chránič vypne."]
+    omyly: ["4 mA vyjde, když ampéry násobíš jen stem. Jeden ampér má ale tisíc miliampérů, takže 0,04 A je 40 mA.", "Proud je opravdu menší než 16 A, jenže to je údaj pro jistič. Chránič sleduje jen rozdíl.", "Vypne, ale z jiného důvodu. Hranice 30 mA platí pro rozdíl proudů, fází smí téct běžně několik ampérů."]
+  b03:
+    karty: [vb2]
+    proc: "Smyčka smí mít nejvýš asi 2,9 Ω. Aby jistič B16 určitě vypnul okamžitě, musí při poruše téct aspoň 80 A. Kdyby měla smyčka větší odpor, proud by byl menší a jistič by mohl váhat, zatímco kryt je pod napětím. V praxi se proto chce hodnota ještě menší, s rezervou."
+    postup: ["Jistič B vypne okamžitě při 5 · Iₙ = 5 · 16 A = 80 A.", "Z = U / I.", "Z = 230 V / 80 A = 2,875 Ω, zaokrouhleno asi 2,9 Ω."]
+    omyly: ["14 vyjde, když 230 V dělíš jen 16 A. Při jmenovitém proudu ale jistič nevypíná, má ho vést trvale.", "0,35 vyjde, když dělíš obráceně, 80 / 230. Taková smyčka by byla výborná, ale největší dovolená není.", "29 Ω je desetkrát víc, ujela desetinná čárka. Proud by byl jen asi 8 A a B16 by nevypnul vůbec."]
+  b04:
+    karty: [vb4]
+    proc: "Uzemnění smí mít odpor nejvýš asi 1 670 Ω. Při poruše teče do země těsně před vypnutím skoro 30 mA a na odporu uzemnění vznikne napětí, které je i na krytu. Při větším odporu by překročilo 50 V. V praxi se dělá uzemnění s mnohem menším odporem, protože půda během roku vysychá a promrzá."
+    postup: ["Známe U = 50 V a I = 30 mA = 0,03 A.", "R = U / I.", "R = 50 V / 0,03 A = 1 667 Ω, zaokrouhleno asi 1 670 Ω."]
+    omyly: ["167 je desetkrát méně, vyjde pro chránič 300 mA. Vyhovělo by taky, ale největší dovolená hodnota to není.", "7 670 vyjde, když dosadíš síťových 230 V místo dovolených 50 V.", "1,5 vyjde, když napětí a proud násobíš. Odpor se počítá dělením."]
+  b05:
+    karty: [vb5]
+    proc: "Tlačítko TEST vyvolá uvnitř chrániče umělý rozdíl proudů. Malý zkušební proud projde transformátorem jen jednou, a tak se chová jako únik. Funkční chránič pod napětím musí vypnout. TEST ale neověří vypínací čas ani to, jestli je v zásuvce připojený ochranný vodič, to změří až revizní technik."
+    omyly: ["Ochranný vodič TEST vůbec nezkouší. Jeho odpor se měří zvlášť přístrojem.", "Bez proudu to nejde. Když je chránič bez napětí, tlačítko nic neudělá, protože nemá čím únik napodobit.", "Do zásuvky chránič nevidí. Prohozené nebo chybějící vodiče odhalí jen měření."]
+  b06:
+    karty: [vb5]
+    proc: "Obvod přestaneš používat a zavoláš elektrotechnika. Chránič, který nevypne na TEST, nevypne ani ve chvíli, kdy proud poteče přes člověka. Kdo o závadě neví, spoléhá na ochranu, která neexistuje. Po výměně se chránič znovu proměří."
+    omyly: ["Pravidelný TEST podle návodu je správný, ale tenhle už selhal. Celý měsíc by byt zůstal bez ochrany.", "Přemostěný chránič nechrání vůbec a závadu jen schová.", "Přepnutí jističe vadný chránič neopraví. Obvod by dál běžel bez doplňkové ochrany."]
+  b07:
+    karty: [vb6]
+    proc: "Nenahradí, protože na přetížení ani na zkrat mezi L a N nereaguje. V obou případech teče stejný proud tam i zpátky, takže chránič nevidí žádný rozdíl a vedení by se mohlo přehřát. Oba přístroje se proto používají spolu, nebo se vezme jeden kombinovaný, chránič s nadproudovou ochranou."
+    omyly: ["Velký proud mu nevadí. Reaguje jen na rozdíl, a ten při přetížení nevznikne.", "Údaj 16 A na chrániči říká, kolik proudu trvale snese. Neznamená, že při větším vypne.", "Na rychlosti to nestojí. Velký proud bez rozdílu chránič nevypne ani rychle, ani pomalu."]
+  b08:
+    karty: [vb3]
+    proc: "Zásuvkový obvod 230 V se v síti TN musí při poruše odpojit do 0,4 s. Proud tělem může už za zlomek sekundy narušit rytmus srdce, a proto je čas u zásuvek tak krátký. Ze zásuvek se navíc napájejí věci, které člověk drží v ruce."
+    omyly: ["5 s smějí v síti TN mít třeba rozvodné obvody. U zásuvky je to příliš dlouho.", "0,2 s platí pro zásuvky v síti TT. V síti TN se žádá 0,4 s.", "4 s je desetkrát víc, než je dovoleno. Tak dlouhý průchod proudu tělem by mohl být smrtelný."]
+  b09:
+    karty: [vb6, vb1]
+    proc: "Proud projde z fáze tělem do středního vodiče, vrátí se přes chránič a žádný rozdíl nevznikne. Do země kvůli podložce neuteče nic. Pro chránič je člověk obyčejný spotřebič. Proto chránič nikdy nenahrazuje izolaci, kryty ani práci na vypnutém zařízení."
+    omyly: ["Podložka chránič nevyřadí, ten funguje dál. Jen proudu zavře cestu do země, a tak nevznikne rozdíl.", "Chrániče jsou jednofázové i třífázové. Tady rozhoduje, kudy se proud vrací.", "Je to naopak. Proud z ruky do ruky může jít přes srdce a při 230 V je životu nebezpečný."]
+  b10:
+    karty: [vb7]
+    proc: "Při poruše vypne jen chránič v postiženém obvodu a zbytek domu zůstane pod napětím. Hlavní chránič typu S má schválně zpoždění, takže menšímu nechá čas závadu odpojit jako první. Říká se tomu selektivita. Hlavní zůstává jako záloha a ochrana před požárem."
+    omyly: ["Citlivosti se nesčítají ani nedělí. Při 15 mA nemá vypnout ani chránič 30 mA, natož 300 mA.", "Chránič na přetížení ani na zkrat L a N nereaguje, zpoždění na tom nic nemění. Jističe jsou potřeba dál.", "Tomu má zpoždění právě zabránit. Jinak by kvůli jedné vadné pračce zhasl celý dům."]
+  c01:
+    karty: [vc3]
+    proc: "Dva čtverce v sobě znamenají třídu ochrany II, tedy dvojitou izolaci. Vnější čtverec si představ jako druhou vrstvu kolem té první. Když jedna povolí, druhá drží, a proto spotřebič nemá ani nepotřebuje ochranný kontakt. Bývá to třeba ruční vrtačka nebo fén."
+    omyly: ["Třída I má ochranný vodič a na jeho svorce značku uzemnění, ne dva čtverce.", "Třída III má na štítku značku s římskou číslicí III a pracuje s malým napětím.", "O vodě mluví krytí IP. Spotřebič třídy II může mít klidně jen IP20."]
+  c02:
+    karty: [vc2]
+    proc: "Pračka má kovový kryt spojený s ochranným vodičem. Když se uvnitř prorazí izolace, poruchový proud neteče přes člověka, ale ochranným vodičem, a jistič nebo chránič obvod odpojí. Proto musí mít vidlice i zásuvka funkční ochranný kontakt."
+    omyly: ["To je popis třídy II. Pračka má velký kovový kryt a vidlici s ochranným kontaktem.", "Malým napětím do 50 V se napájí třída III. Pračka běží na 230 V.", "Se středním vodičem se kryt ve vidlici nespojuje. Kdyby se střední vodič přerušil, byl by kryt pod napětím."]
+  c03:
+    karty: [vc4]
+    proc: "Spotřebič třídy III se napájí bezpečným malým napětím. Ochranou je tu samo napětí: je tak nízké, že běžně neprotlačí tělem nebezpečný proud. Zdroj ale musí být od sítě bezpečně oddělený, třeba ochranným transformátorem. Obyčejný levný adaptér to zaručit nemusí."
+    omyly: ["Za chráničem je v zásuvce pořád plných 230 V. Chránič jen odpojí při úniku, napětí nesníží.", "400 V je napětí mezi dvěma fázemi, ještě vyšší než v zásuvce. S malým napětím nemá nic společného.", "230 V bez ochranného vodiče používá třída II. Tu chrání dvojitá izolace, ne velikost napětí."]
+  c04:
+    karty: [vc5]
+    proc: "IP44 znamená ochranu před tělesy od 1 mm a před stříkající vodou. První čtyřka platí pro pevná tělesa, dovnitř neprojde ani drát silný 1 mm. Druhá čtyřka platí pro vodu stříkající ze všech stran. Pro zásuvky a svítidla ve vlhku nebo venku je to obvyklá volba."
+    omyly: ["Prach zastaví až první číslice 5 nebo 6 a ponoření zvládne druhá číslice 7. To by bylo třeba IP67.", "Prst zastaví už první číslice 2 a proti kapkám shora stačí druhá číslice 1. To je IP21.", "Číslice nejsou milimetry ani centimetry, ale stupně z tabulky. Čtyřka u těles znamená 1 mm, u vody stříkání."]
+  c05:
+    karty: [vc5]
+    proc: "Pro svítidlo na venkovní zdi bez stříšky zvolíš IP44. Rozhoduje druhá číslice, protože venku na svítidlo prší a voda stříká ze všech stran. Čtyřka stříkající vodu zvládne. Kdyby na svítidlo mířil silný proud vody z hadice, bylo by potřeba krytí ještě vyšší."
+    omyly: ["IP20 má druhou číslici 0, takže proti vodě nechrání vůbec. Hodí se jen do suché místnosti.", "IP40 zastaví drát od 1 mm, ale druhá číslice je 0, takže déšť by natekl dovnitř.", "IP00 nechrání před dotykem ani před vodou. Volně přístupné takové zařízení být nesmí."]
+  c06:
+    karty: [vc1]
+    proc: "K základní ochraně patří izolace a kryty. Jsou to zábrany, které nepustí ruku k částem, jež jsou pod napětím i za normálního provozu. Všechno ostatní nastupuje, až když zábrana selže. Dobré zařízení má obě vrstvy, aby jedna chyba nestačila k úrazu."
+    omyly: ["Automatické odpojení dotyku nezabrání. Zapracuje, až když porucha vznikne, je to ochrana při poruše.", "Pospojování jen vyrovnává napětí mezi kovovými částmi. K živým částem přístup nezavře.", "Uzemněný kryt pomůže, až když se na něj dostane napětí při poruše. Je to druhá vrstva ochrany."]
+  c07:
+    karty: [vc2]
+    proc: "Nejhorší je to ve chvíli, kdy se prorazí izolace: kryt zůstane pod napětím. Poruchový proud nemá kudy odtéct, takže jistič nevypne a čeká se na prvního, kdo se krytu dotkne. Spotřebič přitom celou dobu fungoval normálně. Přerušený vodič odhalí jen měření jeho odporu."
+    omyly: ["Spotřebič se rozběhne úplně normálně, ochranný vodič k chodu nepotřebuje. Proto si závady nikdo nevšimne.", "Přívod hřeje provozní proud ve fázi a středním vodiči. Ochranným vodičem běžně žádný neteče.", "Ochranný vodič není náhrada za N a provozní proud vést nesmí. Je tu kvůli bezpečí člověka."]
+  c08:
+    karty: [vc6]
+    proc: "Ochranné pospojování vyrovná napětí mezi kovovými částmi. Když mají potrubí, vana a kryty stejný potenciál, může se jich člověk dotknout současně a proud jím nepoteče, protože ho nemá co pohánět. Důležité je to hlavně v koupelnách, kde je kůže mokrá a kovu kolem hodně."
+    omyly: ["Odběr pračky určuje její výkon a proud jde pracovními vodiči. Pospojování s ním nemá nic společného.", "Střední vodič vede provozní proud. Pospojování na to není určené a nahradit ho nesmí.", "Pospojování nic neodpojí, jen srovná napětí. Chránič u zásuvek v koupelně musí být i tak."]
+  c09:
+    karty: [vc4]
+    proc: "Zdroj SELV musí být od sítě bezpečně oddělený a jeho obvod nesmí být uzemněný. Oddělení nepustí na výstup síťové napětí. A díky tomu, že obvod není spojený se zemí, se do něj nedostane napětí z poruchy někde jinde. Uzemněný smí být podobný systém PELV."
+    omyly: ["Oddělení sedí, ale uzemněný obvod smí mít PELV. U SELV by se přes uzemnění mohlo přivést cizí napětí.", "Vypínač obvod jen rozpojí. Po zapnutí je spotřebič spojený přímo se sítí, a to žádné oddělení není.", "Na velikosti záleží hodně, napětí musí být malé. A SELV může být i střídavé, třeba 12 V z transformátoru."]
+  c10:
+    karty: [vc7]
+    proc: "Tělem poteče asi 153 mA. Životu nebezpečné jsou už desítky miliampérů a tady je jich přes sto padesát. Takový proud může zastavit srdce, a proto musí ochrana obvod odpojit během zlomku sekundy."
+    postup: ["Známe U = 230 V a R = 1 500 Ω.", "I = U / R = 230 V / 1 500 Ω = 0,153 A.", "Převod: 0,153 A = 153 mA."]
+    omyly: ["15 mA je desetkrát méně, ujela desetinná čárka při převodu na miliampéry.", "6,5 vyjde, když dělíš obráceně, odpor napětím: 1 500 / 230.", "345 vyjde, když napětí a odpor násobíš a výsledek dělíš tisícem. Proud se ale počítá dělením."]

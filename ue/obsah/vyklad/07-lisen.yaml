@@ -1,0 +1,222 @@
+karty:
+  va1:
+    nazev: "Jedna cesta bez odboček"
+    text: "V <b>sérii</b> jsou prvky za sebou jako korálky na niti. Proud má jedinou cestu a nemůže nikde odbočit, takže co do prvku vteče, to z něj zase vyteče. Žárovka proud nespotřebuje, bere si z něj jen energii. Proto teče všude <b>stejný proud</b>. A když se nit kdekoli přetrhne, zastaví se proud v celém obvodu."
+  va2:
+    nazev: "Odpory v sérii"
+    text: "Proud musí překonat všechny překážky jednu po druhé, proto se odpory v sérii <b>sčítají</b>: <b>R = R₁ + R₂</b> a tak dál. Výsledek je vždycky větší než největší z nich. Stejné rezistory jen vynásobíš jejich počtem. Pozor na předponu kilo, 1 kΩ je 1 000 Ω."
+    priklad: "47 Ω a 33 Ω v sérii: R = 47 Ω + 33 Ω = 80 Ω. Tři stejné po 200 Ω: 3 · 200 Ω = 600 Ω."
+  va3:
+    nazev: "Druhý Kirchhoffův zákon"
+    text: "Napětí zdroje se v sérii rozdělí mezi všechny prvky a nic nezbude ani nechybí. <b>Součet napětí na prvcích je napětí zdroje.</b> Stejné prvky dostanou stejný díl. Když hledáš, kolik jich potřebuješ, vyděl napětí zdroje napětím jednoho kusu a zaokrouhli nahoru, ať žádný nedostane víc, než snese."
+    priklad: "Na prvcích je 6 V, 2 V a 10 V, zdroj má 18 V. Žárovky na 14 V a zdroj 60 V: 60 / 14 = asi 4,3, dáš jich pět."
+  va4:
+    nazev: "Kdo dostane větší napětí"
+    text: "Proud je v sérii společný a napětí na každém prvku je <b>U = R · I</b>. Prvek s větším odporem proto dostane <b>větší napětí</b>. Postup je pořád stejný: sečti odpory, spočítej proud <b>I = U / R</b> a tím proudem vynásob odpor, který tě zajímá."
+    priklad: "10 Ω a 20 Ω na 6 V: celkem 30 Ω, I = 6 V / 30 Ω = 0,2 A. Na 20 Ω je U = 20 Ω · 0,2 A = 4 V."
+  va5:
+    nazev: "Svorka, která topí"
+    text: "Uvolněná nebo zoxidovaná svorka je <b>odpor navíc v sérii</b>. Říká se mu přechodový. Změříš na ní úbytek napětí, změříš proud a vydělíš: <b>R = U / I</b>. Vyjdou setiny ohmu, a přesto při velkém proudu topí, protože teplo je <b>P = R · I²</b>. Dotahuje a čistí se vždy na vypnutém zařízení."
+    priklad: "Úbytek 2 V při 10 A: R = 2 V / 10 A = 0,2 Ω. Teplo P = 0,2 · 10² = 20 W."
+  va6:
+    nazev: "Žárovka je taky rezistor"
+    text: "Odpor žárovky zjistíš ze štítku: <b>R = U² / P</b>. Výkon je dole, takže na stejné napětí má <b>větší výkon menší odpor</b>. V sérii ale na štítek nehleď. Všemi žárovkami teče stejný proud a výkon je <b>P = R · I²</b>, takže rozhoduje odpor. Kdo má větší výkon, ten víc svítí."
+    priklad: "Žárovka 25 W na 230 V: R = 230² / 25 = 2 116 Ω. Rezistory 10 Ω a 30 Ω v sérii při 2 A: 40 W a 120 W."
+  va7:
+    nazev: "Hledání přerušeného vlákna"
+    text: "Obvod vypni, ověř, že je bez napětí, a měř žárovky <b>jednu po druhé</b>. Ohmmetr pošle do žárovky malý vlastní proud. Dobré vlákno ho pustí a ukáže malý odpor. Přetrženým neprojde nic. Odpor je pak tak velký, že na něj stupnice nestačí, a na displeji svítí <b>OL</b>, tedy přetečení."
+  vb1:
+    nazev: "Každý má vlastní cestu"
+    text: "<b>Paralelně</b> znamená vedle sebe: oba konce každého spotřebiče vedou na <b>stejné dva body</b>. Napětí se měří mezi dvěma body, takže tady není co dělit. Každá větev si bere svůj proud a o ostatních neví. Když jednu vypneš, druhé jedou dál. Takhle jsou zapojené i zásuvky doma."
+  vb2:
+    nazev: "První Kirchhoffův zákon"
+    text: "Místo, kde se vodiče spojují, je <b>uzel</b>. Proud se v něm nehromadí ani neztrácí: <b>co přiteče, to odteče</b>. Zdroj proto musí dodat součet proudů všech větví. Když jeden proud neznáš, dopočítej ho tak, aby byl přítok stejný jako odtok."
+    priklad: "Do uzlu přitéká 6 A, odtéká 2,2 A a 3 A. Zbývá 6 − 2,2 − 3 = 0,8 A a taky odtéká."
+  vb3:
+    nazev: "Další pokladna v obchodě"
+    text: "Když v obchodě otevřou další pokladnu, lidé projdou rychleji, i když je stejně pomalá jako ostatní. Nová větev je pro proud taky <b>cesta navíc</b>. Zdroj při stejném napětí dodá víc proudu, a to podle Ohmova zákona znamená, že před sebou vidí menší překážku. Výsledný odpor je vždycky <b>menší než nejmenší</b> z větví."
+  vb4:
+    nazev: "Stejné rezistory vedle sebe"
+    text: "Když je vedle sebe několik stejných rezistorů, proud se mezi ně rozdělí rovným dílem. Výsledný odpor dostaneš, když odpor jednoho <b>vydělíš jejich počtem</b>: <b>R = R₁ / n</b>. Písmeno n je počet rezistorů."
+    priklad: "Tři rezistory 90 Ω paralelně: R = 90 Ω / 3 = 30 Ω."
+  vb5:
+    nazev: "Dva různé rezistory vedle sebe"
+    text: "Pro dva rezistory paralelně platí <b>součin lomeno součet</b>: <b>R = R₁ · R₂ / (R₁ + R₂)</b>. Nakonec si výsledek zkontroluj. Musí být menší než menší z obou rezistorů. Když není, někde je chyba."
+    priklad: "30 Ω a 60 Ω: R = 30 · 60 / (30 + 60) = 1 800 / 90 = 20 Ω. To je míň než 30 Ω, sedí to."
+  vb6:
+    nazev: "Smíšené zapojení"
+    text: "Obvod, kde je něco vedle sebe a něco za sebou, počítej <b>po kouscích zevnitř</b>. Nejdřív paralelní dvojici nahraď jedním rezistorem: součin odporů lomeno jejich součet. Potom ho jako každý jiný odpor v sérii <b>přičti</b> k ostatním."
+    priklad: "5 Ω v sérii s dvojicí 20 Ω a 20 Ω: dvojice dá 20 · 20 / (20 + 20) = 10 Ω, celkem 5 Ω + 10 Ω = 15 Ω."
+  vb7:
+    nazev: "Kolik proudu dodá zdroj"
+    text: "Proud zdroje je <b>I = U / R</b>, kde R je výsledný odpor celého obvodu. Druhá cesta je spočítat proud každé větve zvlášť a sečíst je. Obojí musí vyjít stejně. Větev, která v obvodu už byla, si svůj proud nechá. Přidaná větev k němu jen přidá další."
+    priklad: "Na 24 V jsou větve 8 Ω a 12 Ω: 24 V / 8 Ω = 3 A a 24 V / 12 Ω = 2 A. Zdroj dodává 3 A + 2 A = 5 A."
+  vc1:
+    nazev: "Odpor schovaný ve zdroji"
+    text: "Každý zdroj má uvnitř malý odpor, jako by byl v <b>sérii</b> se spotřebičem. Čím větší proud teče, tím víc napětí zůstane na něm a na svorkách ho chybí: <b>U = Uₑ − Rᵢ · I</b>. Uₑ je elektromotorické napětí, Rᵢ vnitřní odpor. Bez proudu je úbytek nulový. Stejně ubírá napětí i odpor kabelů."
+    priklad: "Zdroj 12 V, Rᵢ = 0,2 Ω, proud 5 A: U = 12 − 0,2 · 5 = 11 V."
+  vc2:
+    nazev: "Jak změřit vnitřní odpor"
+    text: "Dovnitř zdroje ohmmetr nestrčíš, ale stačí dvě měření. Změř napětí <b>naprázdno</b> a potom <b>při zatížení</b> i s proudem. Rozdíl obou napětí se ztratil uvnitř. Vyděl ho proudem a máš vnitřní odpor. Zdroji s malým vnitřním odporem se říká <b>tvrdý</b>, protože napětí drží."
+    priklad: "Naprázdno 9 V, při 2 A jen 8,4 V. Rozdíl je 0,6 V a Rᵢ = 0,6 V / 2 A = 0,3 Ω."
+  vc3:
+    nazev: "Zkrat na svorkách baterie"
+    text: "Když svorky spojíš kusem kovu, venku skoro žádný odpor není. Proud brzdí už jen <b>vnitřní odpor</b> a ten má autobaterie nepatrný. Klíč se může rozžhavit, vznikne oblouk a baterie může vybuchnout. Sama se nevypne. Proto si u ní sundej prstýnky a hodinky a nářadím nikdy nespoj oba póly."
+    priklad: "Akumulátor 12 V s vnitřním odporem 0,01 Ω: I = 12 V / 0,01 Ω = 1 200 A."
+  vc4:
+    nazev: "Dělič napětí"
+    text: "Dva rezistory v sérii rozdělí napětí v poměru svých odporů. Napětí na spodním je <b>U₂ = U · R₂ / (R₁ + R₂)</b>. Představ si celé napětí jako dort rozdělený na tolik dílů, kolik je dohromady kiloohmů. Spodní rezistor dostane svoje díly, horní zbytek. Oba musí snést napětí i výkon."
+    priklad: "12 V, nahoře 3 kΩ, dole 1 kΩ: U₂ = 12 · 1 / (3 + 1) = 3 V. Nahoře zůstane 9 V."
+  vc5:
+    nazev: "Dělič pod zátěží"
+    text: "Vzorec děliče platí, jen když z něj <b>nic neodebíráš</b>. Spotřebič připojený na spodní rezistor je s ním <b>paralelně</b>. Dvě cesty vedle sebe mají dohromady menší odpor než jedna. A v sérii platí, že na menší odpor připadne menší díl napětí. O kolik, to záleží na odporu spotřebiče."
+    priklad: "Dole 1 kΩ a k němu spotřebič 1 kΩ: společně 0,5 kΩ. Dělič 1 kΩ a 1 kΩ na 12 V tak dá místo 6 V jen 4 V."
+  vc6:
+    nazev: "Články za sebou a vedle sebe"
+    text: "V <b>sérii</b> se sčítají <b>napětí</b> článků a kapacita zůstane jako u jednoho. <b>Paralelně</b> se sčítají <b>kapacity</b> a napětí zůstane jako u jednoho. Kapacita v ampérhodinách říká, jak dlouho baterie vydrží. Spojuj jen stejné a stejně nabité kusy, jinak se začnou nabíjet navzájem velkým proudem."
+    priklad: "Dvě baterie 6 V a 10 Ah: v sérii 12 V a 10 Ah, paralelně 6 V a 20 Ah."
+  vc7:
+    nazev: "Voltmetr a ampérmetr"
+    text: "Napětí je rozdíl <b>mezi dvěma body</b>, proto voltmetr přiložíš dvěma hroty ke koncům měřené součástky a obvod nerozpojuješ. Má velký odpor, takže mu skoro žádný proud neteče. Ampérmetr počítá proud, který jím <b>projde</b>, a proto se vkládá přímo do cesty. Na živém obvodu měří jen člověk s kvalifikací."
+
+otazky:
+  a01:
+    karty: [va2]
+    proc: "Výsledný odpor je 320 Ω. Proud musí projít oběma rezistory za sebou, takže první ho brzdí a druhý ho brzdí ještě víc. Zdroj vidí jednu dlouhou překážku. Rychlá kontrola: v sérii musí vyjít víc než u většího z obou rezistorů, tedy víc než 220 Ω."
+    postup: ["Známe R₁ = 100 Ω a R₂ = 220 Ω v sérii.", "Vzorec: R = R₁ + R₂.", "R = 100 Ω + 220 Ω = 320 Ω."]
+    omyly: ["68,8 Ω platí pro paralelní zapojení, 100 · 220 / 320. V sérii nemůže vyjít méně, než má jeden rezistor.", "120 vyjde, když odpory odečteš. Druhá překážka ale proudu nepomáhá, jen ho víc brzdí.", "22 000 vyjde, když odpory vynásobíš. Ohmy krát ohmy ale nejsou odpor."]
+  a02:
+    karty: [va4, va2]
+    proc: "Na rezistoru 300 Ω je 9 V. Oběma teče stejný proud, takže třikrát větší odpor si vezme třikrát větší napětí. Na menším zbudou 3 V a dohromady to dá 12 V zdroje. Tou kontrolou si výsledek vždycky ověř."
+    postup: ["Celkový odpor: 100 Ω + 300 Ω = 400 Ω.", "Proud: I = 12 V / 400 Ω = 0,03 A.", "Napětí: U = 300 Ω · 0,03 A = 9 V.", "Kontrola: 9 V + 3 V = 12 V."]
+    omyly: ["3 V je napětí na menším rezistoru, 100 Ω · 0,03 A.", "12 V je napětí celého zdroje. To by na jednom rezistoru bylo, jen kdyby tam druhý nebyl.", "4 vyjde, když 12 V vydělíš třemi. Odpory jsou sice 1 : 3, ale dílů je dohromady čtyři."]
+  a03:
+    karty: [va1]
+    proc: "Druhou žárovkou teče také 0,5 A. V sériovém obvodu je jediná cesta, takže každý elektron, který projde první žárovkou, musí projít i druhou. Žárovka si z proudu bere energii, ne proud samotný. Ampérmetr ukáže totéž na kterémkoli místě obvodu."
+    postup: ["Obvod nemá odbočku, proud je všude stejný: I₁ = I₂.", "První žárovkou teče 0,5 A, druhou tedy také 0,5 A."]
+    omyly: ["Na polovinu by se proud rozdělil jen mezi dvě stejné větve vedle sebe. Tady žádná odbočka není.", "Proud se cestou nemá kde zdvojnásobit. V sérii se sčítají napětí, ne proudy.", "Nula by znamenala přerušený obvod. Potom by ale nesvítila ani první žárovka."]
+  a04:
+    karty: [va1]
+    proc: "Prasklé vlákno přeruší jedinou cestu a proud nemá kudy téct. Ostatní žárovky jsou v pořádku, jen jimi nic neprochází. Vánoční řetězy s náhradními můstky to obcházejí tak, že se ve vadné žárovce můstek sepne a proud pustí kolem vlákna. Zbylé žárovky pak dostanou o trochu větší napětí."
+    omyly: ["Bez proudu se nic nezahřívá. Ostatní žárovky naopak hned vychladnou a zůstanou celé.", "Napětí zdroje zůstává. Celé se dokonce objeví na přerušeném místě, proto se tam nesmí sahat.", "Pojistka se přepálí velkým proudem. Tady proud klesl na nulu, pojistka zůstane celá."]
+  a05:
+    karty: [va3]
+    proc: "Zapojíš asi 10 žárovek. Každá snese 24 V, takže dohromady musí jejich díly pokrýt celých 230 V. Při deseti kusech připadne na každou 23 V, tedy o trochu méně, než na kolik je, a to jí prospívá. Řetěz o deseti kusech je proto obvyklý."
+    postup: ["Počet: 230 V / 24 V = asi 9,6.", "Zaokrouhlíš nahoru, tedy 10 kusů.", "Kontrola: 230 V / 10 = 23 V na každou, to je pod 24 V."]
+    omyly: ["Jedna žárovka na 24 V by dostala celých 230 V a okamžitě by shořela.", "Číslo 24 je napětí žárovky, ne jejich počet. Při 24 kusech by na každou zbylo jen asi 9,6 V.", "Při 230 kusech by na každou připadl jediný volt a žádná by se ani nerozsvítila."]
+  a06:
+    karty: [va2]
+    proc: "Jeden rezistor má 500 Ω. V sérii se odpory sčítají a oba jsou stejné, takže každý nese přesně polovinu celkového odporu. Stačí převést kiloohm na ohmy a vydělit dvěma."
+    postup: ["Převod: 1 kΩ = 1 000 Ω.", "Dva stejné v sérii: R = 2 · R₁.", "R₁ = 1 000 Ω / 2 = 500 Ω."]
+    omyly: ["2 kΩ vyjde, když násobíš místo dělení. Dva takové v sérii by měly 4 kΩ.", "1 kΩ je odpor obou dohromady. Jeden musí mít méně.", "250 Ω vyjde, když dělíš čtyřmi. Dva takové v sérii by daly jen 500 Ω."]
+  a07:
+    karty: [va3]
+    proc: "Zdroj má 12 V. Podle druhého Kirchhoffova zákona se napětí zdroje mezi prvky v sérii rozdělí beze zbytku, takže když díly sečteš, dostaneš zase celek. V praxi se to hodí opačně: když součet nesedí, některé napětí se ztrácí na místě, kde by nemělo, třeba na špatné svorce."
+    postup: ["Tři rezistory v sérii, napětí 5 V, 3 V a 4 V.", "Napětí zdroje je jejich součet.", "U = 5 V + 3 V + 4 V = 12 V."]
+    omyly: ["5 V je jen největší z naměřených dílů, zbylé dva by chyběly.", "4 V je napětí třetího rezistoru a zároveň průměr všech tří. Zdroj ale musí pokrýt jejich součet.", "60 vyjde, když napětí vynásobíš. Díly celku se ale sčítají."]
+  a08:
+    karty: [va6]
+    proc: "Víc svítí šedesátiwattová, protože má větší odpor. Oběma teče stejný proud a výkon je odpor krát proud na druhou, takže vyhraje ta s větším odporem. Její vlákno je tenčí: 230² / 60 je 882 Ω, stowattová má jen 529 Ω. Napětí se navíc rozdělí na dvě, takže obě svítí slaběji než samotné."
+    postup: ["R = U² / P, šedesátka: 230² / 60 = 882 Ω.", "Stovka: 230² / 100 = 529 Ω.", "Proud je společný, P = R · I², víc výkonu je na 882 Ω."]
+    omyly: ["Víc svítí stovka, jen když mají obě plných 230 V, tedy vedle sebe. V sérii o výkonu rozhoduje odpor.", "Stejně by svítily jen dvě stejné žárovky. Tyhle mají odpor různý, takže i výkon.", "Obvod je celý, proud teče oběma vlákny. Jen je menší než u jedné žárovky."]
+  a09:
+    karty: [va7]
+    proc: "Ohmmetr na přerušené žárovce ukáže nekonečný odpor, na displeji obvykle OL. Přetrženým vláknem neprojde ani malý proud, který přístroj posílá, takže odpor je pro něj neměřitelně velký. Dobrá žárovka ukáže za studena jen malý odpor, menší, než vychází ze štítku, protože studené vlákno vede lépe."
+    omyly: ["Nulový odpor znamená zkrat, tedy že se proud dostane skrz bez překážky. To je přesný opak přerušení.", "230 je napětí v síti, ne odpor. Celé vlákno může mít třeba desítky ohmů, prasklé žádnou takovou hodnotu neukáže.", "Voltmetr měří napětí, ne proud. A v odpojeném obvodu nenaměří nic."]
+  a10:
+    karty: [va5]
+    proc: "Přechodový odpor je 0,05 Ω. Vypadá to jako nic, ale při 20 A na něm vzniká 20 W tepla v jediném šroubku. Svorka se tím ohřívá, dál oxiduje a její odpor ještě roste, až se spálí. Proto se silové svorky dotahují předepsaným momentem a kontrolují."
+    postup: ["Známe U = 1 V a I = 20 A.", "R = U / I.", "R = 1 V / 20 A = 0,05 Ω.", "Teplo: P = 0,05 · 20² = 20 W."]
+    omyly: ["20 vyjde, když dělíš obráceně, proud napětím. Na 20 Ω by při 20 A bylo 400 V.", "0,5 Ω je desetkrát víc, ujela desetinná čárka. Úbytek by pak byl 10 V.", "5 Ω je stokrát víc. Na takové svorce by při 20 A bylo 100 V."]
+  b01:
+    karty: [vb4]
+    proc: "Výsledný odpor je 30 Ω. Proud má dvě stejně široké cesty, takže každou teče polovina. Zdroj tedy dodá při stejném napětí dvakrát víc proudu než do jednoho rezistoru, a to odpovídá polovičnímu odporu. Vzorec součin lomeno součet dá totéž."
+    postup: ["Dva stejné rezistory: R = R₁ / n = 60 Ω / 2 = 30 Ω.", "Kontrola: 60 · 60 / (60 + 60) = 30 Ω."]
+    omyly: ["120 Ω vyjde, když odpory sečteš. Tak se počítá sériové zapojení.", "60 Ω má jeden rezistor sám. Druhá cesta proudu pomůže, takže odpor musí klesnout.", "15 Ω by daly čtyři rezistory po 60 Ω vedle sebe, tady jsou jen dva."]
+  b02:
+    karty: [vb5, vb3]
+    proc: "Výsledný odpor je 3 Ω. Většina proudu jde menším rezistorem 4 Ω a rezistor 12 Ω přidá ještě vedlejší cestu. Proto je výsledek o kousek menší než 4 Ω. Tohle je nejrychlejší kontrola: paralelně musí vyjít vždy méně, než má menší z odporů."
+    postup: ["Vzorec: R = R₁ · R₂ / (R₁ + R₂).", "Součin: 12 · 4 = 48, součet: 12 + 4 = 16.", "R = 48 / 16 = 3 Ω."]
+    omyly: ["16 Ω je součet, ten platí pro sériové zapojení.", "8 Ω je průměr i rozdíl obou odporů. Paralelně ale musí vyjít méně než 4 Ω.", "2 Ω by daly dva rezistory po 4 Ω. Rezistor 12 Ω pustí méně proudu, takže tolik nepomůže."]
+  b03:
+    karty: [vb1]
+    proc: "Na všech paralelních spotřebičích je stejné napětí. Každý má jeden konec na prvním společném bodu a druhý na druhém, takže mezi jeho svorkami je vždycky totéž co na zdroji. Různé jsou až proudy, protože ty určuje odpor každého spotřebiče. Proto jsou i zásuvky v bytě zapojené paralelně."
+    omyly: ["Na díly se napětí dělí v sérii, kde jsou prvky za sebou. Vedle sebe má každý celé.", "To platí v sérii. Paralelně je na větším odporu stejné napětí a teče jím menší proud.", "O kousek ho ubere jen odpor dlouhých kabelů. Samo zapojení vedle sebe napětí neubírá."]
+  b04:
+    karty: [vb2]
+    proc: "Zdroj dodává 10 A. Všechny tři proudy se musí nejdřív dostat ze zdroje do uzlu, teprve tam se rozdělí do větví. Podle prvního Kirchhoffova zákona se v uzlu nic neztratí ani nevznikne. Na tenhle součet se pak navrhuje průřez společného přívodu i jistič."
+    postup: ["Větve odebírají 2 A, 3 A a 5 A.", "Proud zdroje je jejich součet.", "I = 2 A + 3 A + 5 A = 10 A."]
+    omyly: ["5 A je jen největší z větví. Ostatní dvě by neměly odkud brát.", "3 A teče jen prostřední větví, zbylých 7 A by chybělo.", "30 vyjde, když proudy vynásobíš. V uzlu se ale sčítají."]
+  b05:
+    karty: [vb3]
+    proc: "Výsledný odpor klesne. Nová větev je cesta navíc, takže při stejném napětí poteče ze zdroje větší proud. A když je napětí stejné a proud větší, musí být odpor menší. Proto se přívod přetíží, když na jednu prodlužku zapojíš příliš mnoho spotřebičů."
+    omyly: ["Stoupl by při přidání do série, kde proud musí překonat další překážku. Paralelně dostane další cestu.", "Beze změny by zůstal, jen kdyby novou větví nic neteklo, třeba s vypnutým spotřebičem.", "Nulový by byl jen při zkratu, kdy je nová větev holý drát. Každý spotřebič nějaký odpor má."]
+  b06:
+    karty: [vb4]
+    proc: "Výsledný odpor je 50 Ω. Čtyři stejné cesty vedle sebe pustí čtyřikrát víc proudu než jedna, takže odpor klesne na čtvrtinu. Stejný trik se používá, když jeden rezistor nesnese potřebný výkon: čtyři si ho mezi sebe rozdělí."
+    postup: ["Známe R₁ = 200 Ω a počet n = 4.", "Vzorec pro stejné rezistory: R = R₁ / n.", "R = 200 Ω / 4 = 50 Ω."]
+    omyly: ["800 Ω vyjde, když čtyřmi násobíš. To je sériové zapojení.", "200 Ω má jediný rezistor. Každá další cesta odpor zmenší.", "100 Ω by daly jen dva takové rezistory, tady jsou čtyři."]
+  b07:
+    karty: [vb1]
+    proc: "Paralelně má každý spotřebič plných 230 V a funguje nezávisle na ostatních. Když zhasneš lampu, lednička běží dál. S každým dalším zapnutým spotřebičem se ale přičte jeho proud, a proto má obvod jistič, který hlídá, aby jich vodiče neměly moc."
+    omyly: ["Stejný proud teče v sérii. Doma má každý spotřebič jiný, konvice třeba 10 A a nabíječka zlomek ampéru.", "Kdyby se napětí dělilo, nedostal by spotřebič svých 230 V a nefungoval by. Dělí se jen v sérii.", "Je to naopak. Paralelně jde vypnout každý zvlášť, všechny najednou zhasnou v sérii."]
+  b08:
+    karty: [vb2]
+    proc: "Posledním vodičem odtéká 0,5 A. Do uzlu přitečou 4 A a známými vodiči jich odejde jen 3,5 A. Zbytek v uzlu nemůže zůstat, takže musí odtéct posledním vodičem. Směr poznáš podle toho, na které straně něco chybí."
+    postup: ["Přítok: 4 A.", "Známý odtok: 1 A + 2,5 A = 3,5 A.", "Zbývá: 4 A − 3,5 A = 0,5 A a musí odtékat."]
+    omyly: ["Kdyby přitékalo, bylo by na přítoku 4,5 A a na odtoku jen 3,5 A. To nesedí.", "7,5 vyjde, když sečteš všechna čísla. Z uzlu ale nemůže odtéct víc, než do něj přiteče.", "Pak by přitékaly 4 A a odtékalo jen 3,5 A. Půl ampéru by se muselo někde hromadit, a to nejde."]
+  b09:
+    karty: [vb6]
+    proc: "Celkový odpor je 10 Ω. Dvojice vedle sebe se chová jako jediný rezistor 4 Ω, menší než 6 Ω, jak to paralelně musí být. Proud pak prochází nejdřív samostatným rezistorem a potom touhle náhradou, takže se oba odpory sečtou."
+    postup: ["Dvojice: 12 · 6 / (12 + 6) = 72 / 18 = 4 Ω.", "Série: 6 Ω + 4 Ω = 10 Ω."]
+    omyly: ["24 Ω je součet všech tří. Dvojice je ale vedle sebe a její odpor se nesčítá.", "3,4 Ω je méně než samotný rezistor 6 Ω, který je v sérii. Dvojice k němu odpor vždy ještě přidá.", "18 vyjde, když sečteš jen odpory ve dvojici. Ta ale není za sebou a chybí třetí rezistor."]
+  b10:
+    karty: [vb7, vb4]
+    proc: "Zdroj bude dodávat 4 A. Původní větev má pořád svých 10 V, takže jí dál tečou 2 A. Stejná nová větev si vezme další 2 A. Z pohledu zdroje klesl odpor na polovinu, a proto proud vzrostl na dvojnásobek."
+    postup: ["Dvě větve po 5 Ω paralelně: 5 Ω / 2 = 2,5 Ω.", "I = U / R = 10 V / 2,5 Ω = 4 A.", "Kontrola po větvích: 2 A + 2 A = 4 A."]
+    omyly: ["2 A tekly před přidáním větve. Nová větev si ale bere proud navíc.", "1 A by tekl s rezistorem přidaným do série, tedy 10 V / 10 Ω.", "8 A by odpovídalo čtyřem větvím po 5 Ω, tady jsou jen dvě."]
+  c01:
+    karty: [vc2]
+    proc: "Vnitřní odpor je 0,04 Ω. Naprázdno neteče proud, takže vidíš celé napětí. Při 30 A se 1,2 V ztratí uvnitř zdroje. Čím menší vnitřní odpor, tím je zdroj tvrdší a napětí při zatížení méně klesá. U stárnoucí autobaterie vnitřní odpor roste, proto pak hůř startuje."
+    postup: ["Úbytek uvnitř: 12,6 V − 11,4 V = 1,2 V.", "Rᵢ = úbytek / proud.", "Rᵢ = 1,2 V / 30 A = 0,04 Ω."]
+    omyly: ["0,4 Ω je desetkrát víc. Úbytek by pak byl 12 V a na svorkách by nezbylo skoro nic.", "0,38 vyjde, když dělíš 11,4 V proudem. To je ale odpor zátěže, ne vnitřek zdroje.", "25 vyjde, když dělíš obráceně, proud úbytkem 1,2 V."]
+  c02:
+    karty: [vc1]
+    proc: "Největší napětí má zdroj nezatížený. Bez proudu se na vnitřním odporu nic neztratí, takže na svorkách naměříš celé elektromotorické napětí. Jakmile začne proud téct, napětí klesá. Proto slabou baterii neodhalíš měřením naprázdno, musíš ji při měření zatížit."
+    omyly: ["Při zkratu je to přesně obráceně. Skoro všechno napětí zůstane uvnitř a na svorkách je téměř nula.", "Největší proud dělá největší úbytek uvnitř zdroje, takže napětí na svorkách je nejmenší.", "Zatížený zdroj má napětí vždy menší než naprázdno. Chlad navíc u baterií vnitřní odpor zvětšuje."]
+  c03:
+    karty: [vc4]
+    proc: "Na R₂ je 10 V. Oba rezistory mají dohromady 10 kΩ, tedy deset stejných dílů po 10 V. Spodní má jeden díl, horní devět. Díky tomu může voltmetr do 100 V měřit i stovky voltů, stačí výsledek vynásobit deseti. Na kiloohmech nezáleží, v poměru se vykrátí."
+    postup: ["Vzorec: U₂ = U · R₂ / (R₁ + R₂).", "Součet odporů: 9 kΩ + 1 kΩ = 10 kΩ.", "U₂ = 100 V · 1 / 10 = 10 V."]
+    omyly: ["90 V je na horním rezistoru R₁, ten má devět dílů z deseti.", "11 vyjde, když dělíš jen devíti. Do součtu patří i spodní rezistor.", "1 V je jen setina napětí zdroje. Spodní rezistor má ale desetinu celkového odporu."]
+  c04:
+    karty: [vc6]
+    proc: "Čtyři články v sérii dají 6 V. Jeden navazuje na druhý, plus na mínus, a každý přidá svých 1,5 V. Takhle to mají hračky a svítilny, které berou čtyři tužkové baterie. Kapacita přitom zůstane stejná jako u jednoho článku, protože všemi teče tentýž proud."
+    postup: ["Jeden článek: 1,5 V, počet: 4.", "V sérii se napětí sčítají.", "U = 4 · 1,5 V = 6 V."]
+    omyly: ["1,5 V zůstane, když články zapojíš paralelně. Tam se sčítá jen kapacita.", "3 V dají jen dva články v sérii.", "0,375 vyjde, když 1,5 V vydělíš čtyřmi. Články ale napětí přidávají, nedělí se o něj."]
+  c05:
+    karty: [vc6]
+    proc: "Získáš 12 V a 200 Ah. Plus je spojené s plusem a mínus s mínusem, takže napětí je stejné jako u jednoho. Zásoby se ale sečtou a spotřebič poběží dvakrát déle. Spojovat se smí jen stejné a stejně nabité akumulátory, jinak silnější nabíjí slabší nebezpečně velkým proudem."
+    postup: ["Napětí zůstane jako u jednoho kusu: 12 V.", "Kapacity se sečtou: 2 · 100 Ah = 200 Ah.", "Celkem: 12 V a 200 Ah."]
+    omyly: ["24 V a 100 Ah dostaneš v sérii. Tam se sčítá napětí a kapacita zůstává.", "Obojí najednou zdvojnásobit nejde. Dva akumulátory mají dvojnásobek energie, tohle by byl čtyřnásobek.", "To má jeden akumulátor sám. Druhý přece svoji zásobu přidá."]
+  c06:
+    karty: [vc3, vc1]
+    proc: "Poteče obrovský proud, který omezuje jen vnitřní odpor. Venku je odpor skoro nulový, takže svorkové napětí klesne k nule a celé elektromotorické napětí žene proud přes nepatrný odpor uvnitř. Jsou to stovky až tisíce ampérů. Hrozí popálení, oblouk i výbuch."
+    omyly: ["Napětí na svorkách naopak klesne skoro na nulu, protože se všechno ztratí uvnitř.", "Olověný akumulátor žádný vypínač uvnitř nemá. Proud přeruší jen pojistka v obvodu, a tu zkrat přímo na svorkách obejde.", "Nula by tekla při přerušení. Zkrat je opak, proud má cestu skoro bez odporu."]
+  c07:
+    karty: [vc7]
+    proc: "Voltmetr připojíš paralelně, tedy oběma hroty na dva body, mezi kterými chceš napětí znát. Obvod se kvůli tomu nerozpojuje. Voltmetr má tak velký odpor, že skoro žádný proud neodebírá a měření neovlivní. Ampérmetr se naopak vkládá do série, protože jím měřený proud musí projít."
+    omyly: ["Velký odpor voltmetru by v sérii proud skoro zastavil a spotřebič by přestal pracovat. Do série patří ampérmetr.", "Napětí je rozdíl mezi dvěma body. Na jedné svorce nemá přístroj s čím porovnávat.", "Je to měření proti náhodnému místu a na kovu by se mohlo objevit nebezpečné napětí. Měří se na svorkách spotřebiče."]
+  c08:
+    karty: [vc5, vc4]
+    proc: "Napětí klesne, protože spotřebič je se spodním rezistorem paralelně a jejich společný odpor je menší. Menší odpor dostane v sérii menší díl napětí. Čím větší proud si spotřebič bere, tím víc napětí klesne. Proto se dělič hodí k měření, ale ne jako napájecí zdroj."
+    omyly: ["Větší proud teče i horním rezistorem a na něm se ztratí víc napětí. Dole ho proto zbude méně.", "Pevný je dělič jen bez zátěže. Spotřebič je další rezistor a poměr změní.", "O kolik napětí klesne, záleží na odporu spotřebiče. Přesná polovina by vyšla jen náhodou."]
+  c09:
+    karty: [vc1]
+    proc: "Na svorkách bude 8 V. Proud 2 A musí projít i vnitřkem zdroje a na jeho odporu nechá jeden volt. Ten se změní v teplo, takže se zdroj při práci trochu hřeje. Spotřebič dostane jen to, co zbude."
+    postup: ["Známe Uₑ = 9 V, Rᵢ = 0,5 Ω a I = 2 A.", "Úbytek uvnitř: 0,5 Ω · 2 A = 1 V.", "Na svorkách: U = 9 V − 1 V = 8 V."]
+    omyly: ["9 V je na svorkách jen naprázdno. Tady ale tečou 2 A.", "10 vyjde, když úbytek přičteš. Na vnitřním odporu se ale napětí ztrácí, nevzniká.", "4,5 vyjde, když 9 V vynásobíš odporem 0,5 Ω. Odporem se násobí proud."]
+  c10:
+    karty: [vc1]
+    proc: "Startér odebírá velký proud a ten zvětší úbytek napětí uvnitř akumulátoru. Motor startéru si bere i stovky ampérů. Na vnitřním odporu a na kabelech se ztratí třeba dva volty a ty pak chybějí i světlům, která jsou připojená na stejné svorky. Když startér skončí, napětí se vrátí."
+    omyly: ["Dokud motor neběží, alternátor nic nedodává, takže ho není co vypínat. Všechno táhne akumulátor.", "Polarita akumulátoru se startováním nemění. Obrácená polarita by zničila elektroniku v autě.", "Žádnou přednost nemají. Světla i startér jsou na stejných svorkách a mají stejné napětí."]

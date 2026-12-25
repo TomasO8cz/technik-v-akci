@@ -1,0 +1,382 @@
+karty:
+  va1:
+    nazev: "Uzly a plán sítě"
+    text: "Síť tvoří <b>uzly</b>. Uzel je každé zařízení, které je do ní zapojené: počítač, tiskárna, kamera i switch. Aby se uzly domluvily, musí mezi nimi vést spoje. <b>Topologie</b> je plán takové sítě. Ukazuje, kdo je s kým spojený a kudy si uzly předávají zprávy."
+    priklad: "Tři počítače a tiskárna zapojené do jednoho switche jsou dohromady pět uzlů."
+  va2:
+    nazev: "Fyzická topologie"
+    text: "Projdi budovu s tužkou a nakresli si, odkud kam vede který drát. To, co máš na papíře, je <b>fyzická topologie</b>. Je to skutečné zapojení, na které si můžeš sáhnout. Podle něj hledáš poškozené místo a počítáš, kolik metrů kabelu koupit."
+  va3:
+    nazev: "Logická topologie"
+    text: "<b>Logická topologie</b> sleduje zprávu na její cestě: kdo ji komu předá a v jakém pořadí. Představ si poštu. Silnice jsou fyzická síť, trasa pošťáka je ta logická. Silnice vedou pořád stejně, ale pošťák po nich může jezdit různě. Na kabelech proto logickou topologii neuvidíš."
+  va4:
+    nazev: "Kabely do hvězdy, data dokola"
+    text: "Vedení kabelů a cesta dat jsou <b>dvě různé věci</b>. Ukazuje to stará síť <b>Token Ring</b>. Od každého počítače vede kabel do jednoho rozbočovače, kterému se říká <b>MAU</b>. Na pohled je to hvězda. Data se v něm ale předávají od jednoho počítače k dalšímu, až oběhnou všechny. Logicky je to <b>kruh</b>."
+  vb1:
+    nazev: "Hvězda"
+    text: "Ve <b>hvězdě</b> stojí uprostřed jedno zařízení a od něj vede ke každému počítači samostatný kabel, jako paprsky. Tím středem bývá <b>switch</b>, česky přepínač, dřív to býval jednodušší <b>hub</b>. Dva počítače spolu nikdy nemluví napřímo, zprávu jim vždycky předá střed."
+  vb2:
+    nazev: "Kolik toho porucha vezme s sebou"
+    text: "Porucha je tím horší, čím víc zařízení na pokažené části závisí. Kabel ve hvězdě slouží jedinému počítači, na středu ale závisí všichni. Místu, které samo dokáže položit celou síť, se říká <b>jediný bod selhání</b>, anglicky <b>single point of failure</b>. U každé sítě ho najdi jako první."
+  vb3:
+    nazev: "Kolik kabelu hvězda spolkne"
+    text: "Ve hvězdě si počítače kabel nesdílejí. I když stojí dva vedle sebe, táhneš od každého zvlášť až ke switchi. Je to daň za to, že se navzájem neovlivňují. Společný kabel, který jen obejde místnost, by byl mnohem kratší."
+    priklad: "Deset počítačů, každý 20 m od switche: 10 · 20 m = 200 m kabelu."
+  vb4:
+    nazev: "Proč hvězda vyhrála"
+    text: "Když ve hvězdě něco nejde, kontrolka na portu switche ukáže, kterého kabelu se to týká. Nový počítač přidáš jedním kabelem do volného portu a ostatní mezitím pracují dál. Proto dnes většina <b>LAN</b>, tedy místních sítí v bytech, školách a kancelářích, vypadá právě takhle."
+  vc1:
+    nazev: "Sběrnice"
+    text: "Představ si dlouhý kabel, na kterém visí všechny počítače jako prádlo na šňůře. To je <b>sběrnice</b>, anglicky bus. Když jeden z nich vysílá, signál se od místa připojení rozběhne po kabelu <b>doleva i doprava</b>, až k oběma koncům. Nic ho nesměruje, žádný switch tu není."
+  vc2:
+    nazev: "Komu zpráva patří"
+    text: "Na společném kabelu slyší každou zprávu úplně všichni. Aby v tom nebyl zmatek, nese každá zpráva <b>adresu příjemce</b>. Síťová karta si adresu přečte a porovná ji se svou. Když nesouhlasí, zprávu zahodí a počítač se o ní ani nedozví."
+  vc3:
+    nazev: "Přerušený společný kabel"
+    text: "Na obou koncích sběrnice musí být <b>terminátor</b>, malý odpor, který signál pohltí. Bez něj se signál odrazí zpátky a ruší další zprávy. Když se kabel kdekoli přeruší, vzniknou nové konce bez terminátoru. Ruší se provoz na celém kabelu, na kterém závisí všichni, a místo poruchy se hledá těžko."
+  vc4:
+    nazev: "Kolize a jak je řešit"
+    text: "Když na společný kabel začnou vysílat dva počítače naráz, signály se smíchají a obě zprávy se zničí. To je <b>kolize</b>. Pravidla, co s tím, se jmenují <b>CSMA/CD</b>: nejdřív poslouchej, jestli je ticho, pak vysílej. Když se přesto srazíš s jiným, přestaň, počkej náhodnou dobu a zkus to znovu."
+  vc5:
+    nazev: "Levná, ale křehká"
+    text: "Sběrnici stačí jeden kabel, který jde nejkratší cestou od počítače k počítači. Nepotřebuje switch ani rozvaděč. Ve srovnání topologií má proto <b>nízkou cenu</b>. Na jediném kabelu ale závisí úplně všichni a hledání závady je pracné, takže <b>nízká</b> je i její spolehlivost."
+  vc6:
+    nazev: "Kde sběrnice žila a kde žije dál"
+    text: "Kolem roku 1990 se počítače běžně propojovaly tenkým koaxiálním kabelem. Síť se jmenovala <b>10Base2</b> neboli tenký Ethernet. Pak switche zlevnily a z počítačových sítí sběrnici skoro úplně vytlačila hvězda. Princip společného vedení přežil jinde: v autech se jmenuje CAN a najdeš ho i v chytrých domech."
+  vd1:
+    nazev: "Kruh"
+    text: "V <b>kruhu</b> nemá síť začátek ani konec. Každý počítač zná jen souseda před sebou a souseda za sebou. Od jednoho zprávu dostane a druhému ji předá, takže data obíhají pořád <b>stejným směrem</b> a projdou každým počítačem. Příjemce si je zkopíruje a odesílatel je po celém oběhu odstraní."
+  vd2:
+    nazev: "Token, povolení vysílat"
+    text: "Kruhem koluje malá zpráva zvaná <b>token</b>. Vysílat smí jen ten, kdo ho zrovna má, a pak ho pošle dál. Nikdy tedy nevysílají dva naráz a na každého pravidelně dojde řada. Síť je díky tomu zatížená rovnoměrně. Metoda se jmenuje <b>token passing</b>, předávání tokenu."
+  vd3:
+    nazev: "Slabina kruhu a její oprava"
+    text: "Kruh funguje, jen když je celý. Zprávu předává soused sousedovi, takže jediný porouchaný počítač nebo přetržený kabel řetěz přeruší a data neoběhnou. Pomůže <b>záloha</b>: vést vedle sebe kruhy dva. Když se první přeruší, data se vrátí po druhém."
+  vd4:
+    nazev: "Token Ring, FDDI a dnešek"
+    text: "Nejznámější kruhové sítě byly <b>Token Ring</b> od firmy IBM a <b>FDDI</b>, rychlejší síť z optických vláken se dvěma kruhy. V kancelářích je nahradila hvězda se switchem, takže v dnešní LAN na kruh narazíš jen výjimečně. Kruhy z optiky ale dál stavějí operátoři, protože mají cestu z obou stran."
+  ve1:
+    nazev: "Strom"
+    text: "<b>Strom</b> je síť uspořádaná do pater, odborně <b>hierarchie</b>. Vznikl tak, že se několik hvězd zavěsilo na jednu společnou páteř, tedy na sběrnici. Dnes páteřní kabel obvykle nahrazuje <b>kořenový switch</b>. Od něj vedou větve ke switchům na patrech a od nich teprve k počítačům."
+  ve2:
+    nazev: "Čím výš, tím hůř"
+    text: "Ve stromu záleží na tom, jak vysoko se něco pokazí. Vadný kabel k počítači odpojí jeden počítač. Vadný switch na patře odpojí celé patro. U každého místa ve stromu se proto zeptej: co všechno visí pod ním? To, pod čím visí nejvíc, je <b>kritický bod</b>."
+  ve3:
+    nazev: "Komu se strom hodí"
+    text: "Když firma přistaví patro, dovedeš k němu jednu větev a zavěsíš na ni nový switch. Každá větev se dá spravovat zvlášť, takže strom zvládne i stovky zařízení. Najdeš ho v podnicích, v <b>datacentrech</b> plných serverů a v <b>campus sítích</b>, které spojují víc budov jednoho areálu."
+  ve4:
+    nazev: "Co strom stojí"
+    text: "Strom potřebuje switch na každém patře a nahoře silný kořenový, přes který teče provoz mezi větvemi. Víc krabic a výkonnější krabice znamenají <b>větší nároky na hardware</b>, a tedy i vyšší cenu, než má jedna hvězda. V malé kanceláři by se to nevyplatilo."
+  ve5:
+    nazev: "Hybridní topologie"
+    text: "Hvězda, sběrnice, kruh a mesh jsou základní tvary sítí. V praxi se často <b>míchají</b>. Síť složená aspoň ze dvou různých tvarů se jmenuje <b>hybridní</b>, podobně jako hybridní auto má dva různé motory. Patří sem i strom, protože věší hvězdy na společnou páteř."
+  vf1:
+    nazev: "Full mesh a partial mesh"
+    text: "V síti typu <b>mesh</b> vedou mezi zařízeními přímé spoje bez prostředníka uprostřed. Anglické <b>full</b> znamená plný, <b>partial</b> částečný. Full mesh nevynechá žádnou dvojici zařízení. Partial mesh má přímé spoje jen tam, kde se vyplatí, a zbytek provozu jde přes sousedy."
+  vf2:
+    nazev: "Kolik spojů má full mesh"
+    text: "Každé z <b>n</b> zařízení potřebuje spoj ke všem ostatním, tedy k n−1 dalším. Když obě čísla vynásobíš, máš každý kabel započítaný dvakrát, jednou z každého konce. Výsledek proto ještě vyděl dvěma. Vzorec je <b>n·(n−1)/2</b>."
+    priklad: "Sedm zařízení: 7 · 6 = 42 konců kabelu, 42 / 2 = 21 spojů."
+  vf3:
+    nazev: "Když jedna cesta nestačí"
+    text: "V mesh vede mezi dvěma místy víc cest. Když se jedna linka přeruší, zařízení pošlou data jinudy a uživatel to skoro nepozná. Takové rezervě navíc se říká <b>redundance</b>. Čím víc nezávislých cest, tím těžší je síť položit. Žádná jiná topologie jich nemá tolik."
+  vf4:
+    nazev: "Komu se mesh vyplatí"
+    text: "Každý spoj v mesh znamená kabel, dva porty a nastavení. Spojů přibývá mnohem rychleji než zařízení, proto je mesh ze všech topologií <b>nejdražší a nejsložitější</b>. Vyplatí se tam, kde by výpadek stál ještě víc: v páteři velkých sítí, ve <b>WAN</b>, tedy síti mezi městy, nebo v energetice a u záchranářů."
+  vf5:
+    nazev: "Bezdrátová mesh"
+    text: "Mesh jde postavit i bez kabelů. Zařízení se spojí <b>rádiem</b>, každé s těmi, na která dosáhne, a zprávu si podávají, dokud nedojde k cíli. Kdo přijatý signál pošle dál, je <b>opakovač</b>. Takhle funguje domácí <b>Wi-Fi mesh</b> i síť <b>Zigbee</b> pro chytré žárovky, zásuvky a čidla."
+  vg1:
+    nazev: "Dosah po krátkých skocích"
+    text: "Rádiový signál slábne se vzdáleností a s každou zdí. Přidat vysílači výkon nejde, omezují ho předpisy. Jeden router proto na druhý konec domu často nedosáhne. Pomůže rozdělit jeden dlouhý skok na několik <b>krátkých</b>, z místnosti do místnosti."
+  vg2:
+    nazev: "Kdo v Zigbee přeposílá a kdo spí"
+    text: "Přeposílat cizí zprávy znamená být pořád vzhůru a poslouchat. To si může dovolit prvek, který má <b>stálé napájení ze sítě</b>. Čidlo na baterku by ji tím brzy vybilo. Většinu času proto spí, vzbudí se, jen když má co hlásit, a cizí zprávy nepředává."
+  vg3:
+    nazev: "Co se děje v rozbočovači MAU"
+    text: "Rozbočovač <b>MAU</b> dostane data po kabelu od jednoho počítače a hned je pošle kabelem dalšímu. Ten je vrátí a MAU je předá zase dál, až dojdou k prvnímu. Kolečko se tedy uzavírá <b>v té krabičce</b>, ne v kabelech na chodbě. Obyčejný hub by data rozeslal všem najednou."
+  vh1:
+    nazev: "Srovnání: spolehlivost"
+    text: "Zeptej se, co všechno položí jediná porucha. <b>Sběrnici</b> celou, má spolehlivost nízkou. <b>Kruh</b> je o stupeň výš, na střední: nemá kolize a dá se zdvojit. <b>Hvězda a strom</b> mají vysokou, vadný kabel odpojí jen část sítě. <b>Mesh</b> má maximální, protože poruchu obejde."
+  vh2:
+    nazev: "Srovnání: cena"
+    text: "Cena roste s počtem kabelů a krabic. <b>Sběrnice</b> má cenu nízkou, stačí jí jeden kabel. <b>Hvězda a kruh</b> jsou uprostřed, na střední ceně. <b>Strom</b> je o stupeň dražší, protože skládá víc switchů nad sebe. Úplně nahoře je <b>mesh</b> s velmi vysokou cenou."
+  vh3:
+    nazev: "Srovnání: náročnost správy"
+    text: "Náročnost správy říká, kolik práce dá síť nastavit a udržet v chodu. <b>Sběrnice a hvězda</b> ji mají nízkou, není tam skoro co nastavovat. <b>Kruh a strom</b> střední, hlídáš oběh tokenu nebo několik pater switchů. <b>Mesh</b> vysokou, protože má spoustu spojů a cest."
+  vh4:
+    nazev: "Co se používá dnes"
+    text: "V běžné LAN vyhrála <b>hvězda</b>. Podniky a kampusy, tedy areály s víc budovami, skládají hvězdy do <b>stromu</b>. <b>Mesh</b> drží páteře a sítě, které nesmějí vypadnout. Topologie, které může zastavit jediná porucha kabelu nebo uzlu, z LAN skoro zmizely a potkáš je spíš v muzeu."
+
+otazky:
+  a01:
+    karty: [va1]
+    proc: "Topologie popisuje, jak jsou zařízení v síti propojená a jak spolu komunikují. Je to mapa sítě a poznáš z ní, co se stane, když se někde přeruší kabel. Stejné počítače můžeš zapojit do hvězdy i do kruhu a síť se pak bude chovat úplně jinak."
+    omyly: ["Rychlost internetu závisí na kabelech, síťových prvcích a na poskytovateli. Topologie říká, co je s čím spojené.", "IP adresy jsou nastavení. Dají se změnit v počítači a zapojení sítě přitom zůstane stejné.", "Operační systém je věc každého počítače. V jedné síti klidně běží vedle sebe Windows, Linux i telefony."]
+  a02:
+    karty: [va2]
+    proc: "Fyzická topologie popisuje, jak jsou vedeny kabely, tedy skutečné zapojení sítě. Dá se zakreslit do plánu budovy a ověřit očima. Potřebuješ ji, když hledáš přerušený kabel nebo počítáš, kolik metrů ho koupit."
+    omyly: ["Cesta dat je logická topologie. Ta se od vedení kabelů může lišit.", "Protokoly jsou pravidla, podle kterých si zařízení rozumějí. Z nákresu kabelů je nepoznáš.", "IP adresy se nastavují v zařízeních. Na tom, kudy vede kabel, nic nemění."]
+  a03:
+    karty: [va3]
+    proc: "Logická topologie popisuje, jak data skutečně putují od jednoho uzlu k druhému. Na kabelech ji neuvidíš, protože o ní rozhodují zařízení, kterými data procházejí. Dvě sítě se stejně vedenými kabely proto můžou mít logickou topologii různou."
+    omyly: ["Vedení kabelů je fyzická topologie. Na tu si můžeš sáhnout, na logickou ne.", "Rychlost linky říká, kolik dat projde za sekundu, ne kudy jdou.", "Umístění serverovny je věc stavby a fyzického zapojení. O pořadí, v jakém si uzly data předávají, nic neříká."]
+  a04:
+    karty: [va4, va3]
+    proc: "Nemusí, logická topologie se může od fyzické lišit. Kabely jsou jen silnice a o tom, kudy po nich data pojedou, rozhodují zařízení. Důkazem je síť Token Ring: kabely vedou do hvězdy k rozbočovači MAU, ale data obíhají dokola jako v kruhu."
+    omyly: ["Shodovat se můžou, třeba u klasické sběrnice. Nutné to ale není, jak ukazuje Token Ring.", "Síť funguje i tehdy, když se liší. Token Ring tak byl schválně navržený.", "Logická topologie existuje v každé síti. Data vždycky jdou nějakou cestou a právě té se tak říká."]
+  a05:
+    karty: [va1]
+    proc: "Zařízení zapojená do sítě se souhrnně nazývají uzly. Pomůže představa rybářské sítě: provázky jsou spoje a tam, kde se stýkají, je uzel. Uzlem je počítač i tiskárna, switch nebo kamera."
+    omyly: ["Kořen je jen jeden určitý uzel, ten nejvyšší ve stromové topologii.", "Token je malá zpráva, která koluje v kruhové síti a dává právo vysílat.", "Sběrnice je společný kabel, na který se zařízení připojují, tedy jeden druh topologie."]
+  b01:
+    karty: [vb1]
+    proc: "Každé zařízení je připojené k centrálnímu prvku a každé má svůj vlastní kabel. Na nákresu to vypadá jako hvězda s paprsky. Výhoda je v tom, že kabel jednoho počítače nikdo jiný nepoužívá, takže se zařízení při poruše navzájem neovlivní."
+    omyly: ["Jeden společný kabel pro všechny je znak sběrnice. Ve hvězdě má každý svůj.", "Dva sousedy má každé zařízení v kruhu. Ve hvězdě vede od počítače jediný kabel, a to do středu.", "Každé s každým je full mesh. Pro deset zařízení by to bylo 45 spojů, hvězdě jich stačí deset."]
+  b02:
+    karty: [vb1]
+    proc: "Uprostřed hvězdy je switch, případně starší hub. Kabely od všech zařízení končí v jeho portech a on mezi nimi předává data. Switch je pošle jen tomu, komu patří, hub je rozešle všem."
+    omyly: ["Token je zpráva, která koluje v kruhové síti. Není to zařízení, takže se k němu nedá nic připojit.", "Koaxiální kabel tvořil společné vedení sběrnice. Je to kabel, ne prvek, do kterého by se ostatní zapojili.", "Terminátor je malý odpor na konci sběrnice. Pohlcuje signál, nic nepropojuje."]
+  b03:
+    karty: [vb1]
+    proc: "Data jdou ve hvězdě vždy přes centrální prvek. Jiná cesta ani není, protože kabel od každého počítače končí ve switchi. Když posíláš soubor kolegovi u vedlejšího stolu, jde po tvém kabelu do switche a odtud jeho kabelem ke kolegovi."
+    omyly: ["Postupně přes všechny uzly jdou data v kruhu. Ve hvězdě ostatní počítače cizí data nepředávají.", "Přímé spoje mezi všemi má full mesh. Ve hvězdě mezi dvěma počítači žádný kabel nevede.", "Oběma směry po jednom společném kabelu se šíří signál na sběrnici. Ve hvězdě má každý svůj kabel."]
+  b04:
+    karty: [vb2, vb1]
+    proc: "Porucha ovlivní jen jedno zařízení, to na konci vadného kabelu. Ostatní mají vlastní kabely a nic nepoznají. Proto paní Bílkové internet nešel a kolegům ano. Je to i rada pro hledání závady: když nejde jeden počítač, začni u jeho kabelu."
+    omyly: ["Celá síť by spadla při poruše switche uprostřed, nebo na sběrnici s jediným společným kabelem.", "Data se na přerušeném kabelu neotočí. Do počítače vede ve hvězdě jen jedna cesta a ta je pryč.", "Kolize vznikají, když dva vysílají naráz do společného vedení. S přerušeným kabelem jednoho počítače to nesouvisí."]
+  b05:
+    karty: [vb2, vb1]
+    proc: "Jediným bodem selhání je centrální prvek, tedy switch nebo hub. Jde přes něj úplně všechno, takže když se porouchá nebo přijde o napájení, nemluví spolu nikdo. Proto se vyplatí mít po ruce náhradní switch."
+    omyly: ["Vadný kabel k jednomu počítači odpojí jen ten jeden počítač. Zbytek sítě jede dál.", "Síťová karta patří jednomu počítači. Když odejde, ostatní pracují dál.", "Token se používá v kruhové síti. Ve hvězdě se switchem žádný není."]
+  b06:
+    karty: [vb3, vb4]
+    proc: "Nevýhodou hvězdy je vyšší spotřeba kabelu, protože ke každému zařízení vede ze středu samostatný. I dva počítače u jednoho stolu potřebují dva kabely až ke switchi. Druhou slabinou je, že na centrálním prvku závisí celá síť."
+    omyly: ["Závady se ve hvězdě hledají naopak snadno. Když nejde jeden počítač, chyba je na jeho kabelu, kartě nebo portu.", "Token patří do kruhu a kolizím tam právě brání. Ve hvězdě se switchem se nepoužívá.", "Rozšiřuje se velmi snadno. Stačí nový kabel do volného portu switche."]
+  b07:
+    karty: [vb4]
+    proc: "V moderních sítích LAN je nejběžnější hvězda. Porucha jednoho kabelu nepoloží ostatní, závada se rychle najde a nový počítač připojíš jedním kabelem. Spolehlivost a snadná správa za rozumnou cenu z ní udělaly standard."
+    omyly: ["Sběrnice je v LAN už historie. Jediný přerušený kabel v ní zastavil celou síť.", "Kruh se používal dřív, třeba v sítích Token Ring. V dnešní LAN ho skoro nepotkáš.", "Full mesh je na běžnou LAN moc drahá, protože potřebuje spoj mezi každou dvojicí. Patří do páteřních sítí."]
+  b08:
+    karty: [vb4, vb3]
+    proc: "Výhodou hvězdy je snadná diagnostika a rozšiřování. Každé zařízení má svůj kabel i port, takže podle kontrolky na switchi hned víš, kde hledat. Další počítač připojíš do volného portu a nikdo kvůli tomu nepřestane pracovat. K tomu má hvězda vysokou spolehlivost."
+    omyly: ["Nejméně kabelu spotřebuje sběrnice. Hvězda ho naopak potřebuje hodně, ke každému zařízení vlastní.", "Kritický bod hvězda má, je to switch uprostřed. Když vypadne, stojí všechno.", "Jedním směrem obíhají data v kruhu. Ve hvězdě jdou ke switchi i zpátky."]
+  c01:
+    karty: [vc1]
+    proc: "Na sběrnici jsou všechna zařízení připojená k jedné společné kabeláži. Kabel vede místností od počítače k počítači a každý se na něj jen napojí, u sítě 10Base2 spojkou ve tvaru písmene T. Switch ani rozvaděč nejsou potřeba."
+    omyly: ["Vlastní kabel do switche má každé zařízení ve hvězdě. Sběrnice žádný switch nemá.", "V kruhu data běží dokola a síť nemá konec. Sběrnice má konce dva a na obou je terminátor.", "Každé s každým je full mesh. Sběrnici naopak stačí jediný společný kabel."]
+  c02:
+    karty: [vc1]
+    proc: "Data putují po sběrnici oběma směry. Počítač je napojený někde na trase kabelu a jeho signál se rozběhne na obě strany, až ke koncům. Tam ho pohltí terminátory, aby se neodrazil zpátky. Díky tomu zprávu dostanou všichni, ať sedí na kterékoli straně."
+    omyly: ["Jedním směrem obíhají data v kruhu. Na sběrnici by tak počítače na druhé straně nic nedostaly.", "Ke switchi míří data ve hvězdě. Na sběrnici žádný switch není.", "Kořen má stromová topologie. Sběrnice je jeden kabel a nic jako vrchol v ní není."]
+  c03:
+    karty: [vc2]
+    proc: "Data zpracuje jen zařízení, kterému jsou určená. Signál po společném kabelu dorazí ke všem, ale síťová karta porovná adresu ve zprávě se svou a cizí zprávy zahodí. Má to háček: na sběrnici se dá cizí provoz odposlouchávat, protože po kabelu běží kolem všech."
+    omyly: ["Slyší je všechna zařízení, zpracuje je ale jen adresát. Výjimkou jsou zprávy určené úplně všem.", "Na pořadí u kabelu nezáleží. Signál dorazí k prvnímu i poslednímu a rozhoduje adresa.", "Token řídí vysílání v kruhové síti. Určuje, kdo smí mluvit, ne komu data patří."]
+  c04:
+    karty: [vc3]
+    proc: "Při poruše kabelu padá celá síť. Všichni sdílejí jeden kabel, takže nikdo nemá náhradní cestu. Přerušené konce navíc nemají terminátor, signál se od nich odráží a ruší i počítače, které zůstaly na stejné straně. Přesně to se stalo v učebně po bouřce."
+    omyly: ["Jen jedno zařízení vypadne ve hvězdě, kde má každý svůj kabel. Tady je kabel společný.", "Záložní cestu má mesh nebo dvojitý kruh. Na sběrnici vede jediný kabel a obejít ho nejde.", "Přerušený kabel se sám nespojí. Místo poruchy musíš najít a opravit, a to je na sběrnici pracné."]
+  c05:
+    karty: [vc4]
+    proc: "Kolize na sběrnici řeší metoda CSMA/CD. Počítač nejdřív poslouchá, jestli nikdo nevysílá. Když přesto začnou dva naráz, poznají to, oba přestanou a každý počká jinak dlouhou náhodnou dobu. Úplně kolizím nezabrání, ale síť se z nich rychle vzpamatuje."
+    omyly: ["Token passing je metoda pro kruh. Vysílá jen držitel tokenu, takže kolize vůbec nevzniknou.", "Mesh routing hledá nejlepší cestu v síti s mnoha spoji. Na sběrnici je cesta jen jedna.", "Dvojitý kruh je odolnější zapojení kruhové sítě, ne pravidlo pro vysílání na společném kabelu."]
+  c06:
+    karty: [vc5, vc4]
+    proc: "Sběrnice je jednoduchá, levná a stačí jí málo kabelu. Jeden kabel obejde všechny počítače a switch není potřeba. V době, kdy byly síťové prvky drahé, to byl silný důvod. Platí se za to nízkou spolehlivostí."
+    omyly: ["Maximální spolehlivost má mesh se záložními cestami. Sběrnici položí jediné přerušení kabelu.", "Závady se na sběrnici hledají těžko. Když se kabel přeruší, nejde to nikomu a místo poruchy nic neprozradí.", "Kolize na sběrnici naopak vznikají, hlavně při větším provozu. Proto potřebuje metodu CSMA/CD."]
+  c07:
+    karty: [vc6]
+    proc: "Sběrnici používala síť 10Base2, takzvaný tenký Ethernet, vedený tenkým koaxiálním kabelem. Desítka v názvu je rychlost 10 Mb/s. Dvojka připomíná největší délku úseku, 185 m zaokrouhlených na dvě stovky. Dnes už se s takovou sítí skoro nesetkáš."
+    omyly: ["Wi-Fi mesh je moderní bezdrátová síť. Společný kabel, na kterém sběrnice stojí, nemá.", "Zigbee je bezdrátová síť pro chytrou domácnost. Tvoří mesh, ne sběrnici, a historická není.", "FDDI byla síť z optických vláken zapojená do dvojitého kruhu."]
+  c08:
+    karty: [vc6]
+    proc: "V běžných počítačových sítích se sběrnice téměř nepoužívá, je historická. Nahradila ji hvězda se switchem, protože tu jeden vadný kabel nepoloží. Princip ale nezmizel: společné vedení spojuje řídicí jednotky v autech, kde se jmenuje CAN, a prvky v chytrých instalacích."
+    omyly: ["Nejběžnější v LAN je dnes hvězda se switchem. Právě ta sběrnici vytlačila.", "Páteř internetu stojí na optických spojích se záložními cestami. Sběrnice by na to byla moc křehká.", "Datacentra používají hlavně strom a mesh. Jeden vadný kabel tam nesmí zastavit všechno."]
+  c09:
+    karty: [vc5, vc3]
+    proc: "Sběrnice má spolehlivost nízkou, ze všech topologií nejhorší. Jediná porucha společného kabelu vyřadí úplně všechny a při větším provozu síť brzdí kolize. Zato má nízkou cenu i nízkou náročnost správy."
+    omyly: ["Střední spolehlivost má ve srovnání kruh. Nevznikají v něm kolize a dá se zdvojit.", "Vysokou spolehlivost mají hvězda a strom, protože vadný kabel tam odpojí jen část sítě.", "Maximální spolehlivost má mesh, kde data můžou vadnou linku obejít."]
+  d01:
+    karty: [vd1]
+    proc: "V kruhu je každé zařízení propojené se dvěma sousedními. Od jednoho data přijímá a druhému je posílá dál. Poslední se spojí s prvním, takže řada nemá začátek ani konec a data můžou obíhat."
+    omyly: ["Každé s každým je full mesh. V kruhu má zařízení jen dva sousedy, ať je síť jakkoli velká.", "Všechna zařízení k jednomu switchi vedou ve hvězdě. V kruhu si data předávají přímo sousedé.", "Jeden kabel s konci a terminátory je sběrnice. Kruh žádné konce nemá."]
+  d02:
+    karty: [vd1]
+    proc: "Data putují jedním směrem a postupně procházejí všemi uzly. Každý je přijme a pošle dál svému sousedovi. Cíl si je cestou zkopíruje a odesílatel je po celém oběhu odstraní, aby nekroužila donekonečna."
+    omyly: ["Oběma směry se šíří signál po sběrnici. V kruhu má každý určeno, od koho přijímá a komu předává.", "Přes centrální switch jdou data ve hvězdě. V kruhu je předává soused sousedovi.", "Přímo k cíli jdou data ve full mesh, kde má spoj každá dvojice. V kruhu musí projít přes uzly po cestě."]
+  d03:
+    karty: [vd2]
+    proc: "Kolize v kruhu nevznikají díky metodě token passing. Obíhá v něm token a vysílat smí jen ten, kdo ho má, takže dva nikdy nezačnou naráz. Je to jako porada, kde mluví jen ten, kdo drží mikrofon."
+    omyly: ["CSMA/CD patří na sběrnici. Kolizím úplně nebrání, jen je pozná a řeší.", "Kruh žádný switch uprostřed nepotřebuje. Pořádek v něm drží token.", "Kruh může mít i desítky zařízení. Kolizím brání pravidlo pro vysílání, ne malý počet počítačů."]
+  d04:
+    karty: [vd3, vd2]
+    proc: "Jednoduchý kruh může celý zastavit porucha jediného zařízení nebo kabelu. Data si předává soused se sousedem, takže stačí jedno přerušené místo a neoběhnou. Proto v muzeu nefungovala celá síť, a ne jen jeden počítač."
+    omyly: ["Kruh má jen tolik spojů, kolik je zařízení. Mesh jich potřebuje mnohem víc, spotřeba kabelu tu slabinou není.", "Kolize v kruhu nevznikají, protože vysílá jen držitel tokenu.", "Dokud je kruh celý, data jím normálně obíhají. Sítě Token Ring tak spojovaly celé kanceláře."]
+  d05:
+    karty: [vd4]
+    proc: "Kruhovou topologii měly sítě Token Ring od IBM a FDDI a v obou koloval token. Token Ring spojoval hlavně kanceláře. FDDI stála na optických vláknech a měla dva kruhy, aby vydržela poruchu. Dnes jsou obě okrajové."
+    omyly: ["10Base2 byla sběrnice z koaxiálního kabelu a Zigbee je bezdrátová mesh. Kruh není ani jedna.", "Wi-Fi mesh je síť s bezdrátovými opakovači. WAN znamená rozlehlou síť mezi městy, není to název topologie.", "Campus sítě spojují budovy jednoho areálu a staví se obvykle jako strom."]
+  d06:
+    karty: [vd3]
+    proc: "Odolnější je dvojitý kruh. Když se jeden kruh přeruší, provoz může jít druhým a síť jede dál. Takhle byla postavená síť FDDI a ze stejného důvodu dnes zdvojují cesty i operátoři optických sítí."
+    omyly: ["Poloviční kruh není žádná topologie. Neuzavřeným kruhem data neoběhnou, je to vlastně porucha.", "Bez tokenu by nebylo jasné, kdo smí vysílat, a hrozily by kolize. Přerušený kabel by to neobešlo.", "Sběrnice by přidala další společný kabel, na kterém závisí všichni. Záložní cestu kruhu nedá."]
+  d07:
+    karty: [vd2, vd3]
+    proc: "Výhodou kruhu je rovnoměrné zatížení a žádné kolize. Token obíhá pořád dokola, takže se každý dostane na řadu a nikdo nevysílá přes druhého. I při velkém provozu se proto síť chová předvídatelně."
+    omyly: ["Nejnižší cenu má sběrnice, které stačí jediný kabel. Kruh je ve srovnání uprostřed.", "U jednoduchého kruhu může naopak jediná porucha zastavit celou síť.", "Diagnostika je v kruhu složitější. Data jdou přes všechny uzly a těžko se pozná, který řetěz přerušil."]
+  d08:
+    karty: [vd4]
+    proc: "V běžných sítích LAN je dnes kruh okrajový. Nahradila ho hvězda se switchem, která se snáz rozšiřuje i opravuje. Úplně ale nezmizel. Operátoři stavějí kruhy z optických vláken, protože když se kabel někde přeruší, data dorazí z druhé strany."
+    omyly: ["Nejrozšířenější v LAN je hvězda se switchem. Kruh tam potkáš jen výjimečně.", "V domácnostech bývá hvězda kolem routeru, případně bezdrátová mesh. Kruh se doma nestaví.", "Switch je střed hvězdy. Obyčejná síť se switchem proto není kruh."]
+  e01:
+    karty: [ve1]
+    proc: "Strom je hierarchické propojení, které kombinuje hvězdu a sběrnici: několik hvězd visí na společné páteři. V dnešních sítích páteř nahrazuje kořenový switch. Od něj se síť dělí k patrům a od nich k počítačům, podobně jako se kmen dělí na větve."
+    omyly: ["Každé s každým je full mesh. Ve stromu se počítač připojí jen k jednomu switchi nad sebou.", "Kruh je jiná topologie a data v něm obíhají dokola. Strom se naopak větví.", "Síť bez kabelů, kde si zařízení předávají data rádiem, je bezdrátová mesh. Strom se staví hlavně z kabelů."]
+  e02:
+    karty: [ve2, ve1]
+    proc: "Kritickým bodem stromu je kořenový switch. Stojí úplně nahoře a visí pod ním všechno ostatní. Když vypadne, odpojí se vše pod ním: patra se nedomluví mezi sebou a nedostanou se ani ven. Důležité sítě proto kořenový switch zdvojují."
+    omyly: ["Vadný kabel ke koncovému zařízení odpojí jen jeden počítač. Nic dalšího pod ním nevisí.", "Token řídí vysílání v kruhu. Ve stromu se nepoužívá.", "Terminátor zakončuje kabel sběrnice. V dnešním stromu ze switchů žádný není."]
+  e03:
+    karty: [ve3, ve4]
+    proc: "Strom se snadno rozšiřuje, dobře se spravuje a hodí se pro velké sítě. Nové patro připojíš jednou větví a zbytku sítě se to nedotkne. Když se něco pokazí, podle postižené větve hned víš, kde hledat."
+    omyly: ["Nejnižší cenu má sběrnice. Strom potřebuje víc switchů, takže patří k dražším.", "Kritický bod strom má, je to kořenový switch. Když vypadne, odřízne všechno pod sebou.", "Switchů potřebuje naopak víc než obyčejná hvězda, na každém patře aspoň jeden."]
+  e04:
+    karty: [ve3, ve4]
+    proc: "Strom se používá v podnikových a campus sítích a v datacentrech. Všude tam je mnoho zařízení, která se dají rozdělit do skupin: patra, budovy nebo skříně se servery. Každá skupina dostane svou větev a síť zůstane přehledná."
+    omyly: ["10Base2 byla síť s jedním společným koaxiálním kabelem, tedy sběrnice.", "Malé kanceláři s jedním switchem stačí obyčejná hvězda. Strom má smysl, až když je switchů víc.", "Dva počítače propojí jediný kabel. Není co větvit, takže o strom nejde."]
+  e05:
+    karty: [ve4]
+    proc: "Strom má vyšší nároky na hardware, a proto je i dražší. Potřebuje switche na každém patře a nahoře výkonný kořenový switch, přes který jde provoz mezi větvemi. Když kořen nestačí, zpomalí se celá síť."
+    omyly: ["Jedním směrem jdou data v kruhu. Ve stromu jdou nahoru ke kořeni i dolů k počítačům.", "Rozšiřování je naopak silná stránka stromu. Stačí přidat větev s dalším switchem.", "Kolize na koaxiálním kabelu trápily sběrnici. Dnešní strom je ze switchů a ty jednotlivé porty oddělují."]
+  e06:
+    karty: [ve5]
+    proc: "Hybridní topologie je kombinace dvou nebo více základních topologií. V praxi je běžná: každá část sítě použije tvar, který jí nejlíp vyhovuje, a části se pak propojí. Typickým příkladem je strom, kde se potkává hvězda se sběrnicí."
+    omyly: ["Hybridní síť může být celá z kabelů. Slovo hybridní znamená smíšený, ne bezdrátový.", "Kruh je pořád jedna základní topologie, ať je v něm tokenů kolik chce. Chybí druhý tvar.", "Jeden počítač nemá být s kým propojený, takže netvoří žádnou topologii."]
+  e07:
+    karty: [ve5, ve1]
+    proc: "Hybridem hvězdy a sběrnice je stromová topologie. Skupiny počítačů jsou zapojené do hvězd a středy těch hvězd visí na společné páteři, tedy na sběrnici. Dnes páteřní kabel obvykle nahrazuje kořenový switch."
+    omyly: ["Kruh je samostatná základní topologie. Nemá střed jako hvězda ani společný kabel s konci.", "Full mesh propojuje každého s každým napřímo. Střed ani společnou páteř nemá.", "Bezdrátová mesh spojuje zařízení rádiem a zprávy si předávají samy uzly. Hvězda na páteři to není."]
+  f01:
+    karty: [vf1]
+    proc: "Full mesh znamená úplné propojení, každé zařízení má přímý spoj s každým. Nikdo nepotřebuje prostředníka a porucha jedné linky se dá obejít. Proto je to nejspolehlivější, ale i nejdražší zapojení."
+    omyly: ["Jen s některými je zařízení propojené v partial mesh, tedy v částečné variantě.", "Všechna zařízení na jednom kabelu má sběrnice. Ta je pravým opakem full mesh.", "Do jednoho switche vedou kabely ve hvězdě. Ve full mesh žádný společný střed není."]
+  f02:
+    karty: [vf1]
+    proc: "V partial mesh jsou zařízení propojená jen s některými dalšími, ne se všemi. Důležité dvojice mají vlastní linku a ostatní si data posílají přes sousedy. Ušetří se spousta spojů a záložní cesta přitom na důležitých místech zůstane."
+    omyly: ["Každé s každým je full mesh, tedy úplné propojení. Partial znamená částečný.", "Partial mesh může mít desítky zařízení. Neúplný je počet spojů, ne počet zařízení.", "Jeden společný switch je znak hvězdy. V mesh vedou spoje přímo mezi zařízeními."]
+  f03:
+    karty: [vf2]
+    proc: "Full mesh potřebuje n·(n−1)/2 spojení. Každé z n zařízení má spoj ke všem ostatním, a těch je n−1. Součin n·(n−1) ale počítá konce kabelů a každý kabel má konce dva, takže spojů je jen polovina."
+    postup: ["Z jednoho zařízení vede n−1 spojů.", "Ze všech zařízení dohromady n·(n−1), ale každý spoj je tu dvakrát.", "Po vydělení dvěma: n·(n−1)/2."]
+    omyly: ["Stejně spojů jako zařízení má kruh. Full mesh jich už od čtyř zařízení potřebuje víc.", "2·n sedí náhodou jen pro pět zařízení. Pro čtyři by dalo 8 spojů a ve skutečnosti jich je 6.", "n·(n−1) počítá každý spoj dvakrát, z obou konců. Chybí vydělit dvěma."]
+  f04:
+    karty: [vf2]
+    proc: "Čtyři zařízení potřebují 6 spojů. Nakresli si čtverec i s úhlopříčkami: čtyři strany a dvě úhlopříčky, každá čára je jeden kabel. Z každého rohu vedou tři čáry, ale každá patří dvěma rohům, proto se dělí dvěma."
+    postup: ["Do vzorce n·(n−1)/2 dosaď n = 4.", "4 · 3 = 12 konců kabelu.", "12 / 2 = 6 spojů."]
+    omyly: ["4 spoje by měl kruh, tedy jen strany čtverce. Chybí dvě úhlopříčky.", "8 je dvojnásobek počtu zařízení. Tak se ale spoje ve full mesh nepočítají.", "12 je počet konců kabelu. Každý spoj má dva konce, takže se ještě dělí dvěma."]
+  f05:
+    karty: [vf2]
+    proc: "Pět zařízení potřebuje 10 spojů. Každé vede spoj ke čtyřem ostatním, ale každý kabel patří dvěma zařízením zároveň. Všimni si, že páté zařízení přidalo proti čtyřem hned čtyři nové spoje. Proto cena mesh roste tak rychle."
+    postup: ["Do vzorce n·(n−1)/2 dosaď n = 5.", "5 · 4 = 20 konců kabelu.", "20 / 2 = 10 spojů."]
+    omyly: ["5 spojů by měl kruh z pěti zařízení. Ve full mesh přibudou ještě spoje napříč.", "20 je počet konců kabelu. Chybí vydělit dvěma, protože každý spoj má konce dva.", "25 vyjde jako 5 · 5. Zařízení by muselo mít spoj i samo se sebou a každý kabel by se počítal dvakrát."]
+  f06:
+    karty: [vf3, vf4]
+    proc: "Hlavní výhodou mesh je maximální spolehlivost a redundance. Když vypadne linka, existuje alternativní cesta a síť jede dál. Redundance znamená, že je v síti něco navíc. V běžném dni to vypadá zbytečně, při poruše tě to zachrání."
+    omyly: ["Cena je naopak slabina. Full mesh je ve srovnání nejdražší.", "Kabelu spotřebuje full mesh ze všech topologií nejvíc, protože spojuje každou dvojici zvlášť.", "Nastavení je naopak složité. Zařízení mají na výběr víc cest a musí mezi nimi umět rozhodnout."]
+  f07:
+    karty: [vf4, vf3]
+    proc: "Mesh je extrémně drahá, spotřebuje hodně kabelů a má složitou konfiguraci. Spojů přibývá mnohem rychleji než zařízení a každý potřebuje kabel, dva porty a nastavení. Proto se staví jen tam, kde by výpadek stál ještě víc."
+    omyly: ["Porucha kabelu shodí celou sběrnici. V mesh data vadnou linku obejdou.", "CSMA/CD řeší kolize na společném kabelu sběrnice. V mesh má každá propojená dvojice vlastní spoj.", "Jedním směrem jdou data v kruhu. V mesh vede mezi dvěma místy víc cest."]
+  f08:
+    karty: [vf4]
+    proc: "Mesh se používá v páteřních sítích, ve WAN a u kritické infrastruktury. Výpadek by tam zasáhl spoustu lidí nebo ohrozil zdraví, takže se vysoká cena vyplatí. Stejný nápad, ale bez drahých kabelů, využívají i bezdrátové mesh sítě."
+    omyly: ["10Base2 byla sběrnice na koaxiálním kabelu a dnes je to historie.", "V jedné kanceláři stačí hvězda. Výpadek tam nezpůsobí takovou škodu, aby se mesh vyplatila.", "Učebna s jedním switchem je hvězda. Všechny kabely vedou do jednoho středu."]
+  f09:
+    karty: [vf5]
+    proc: "V bezdrátové mesh si uzly přeposílají data dál jako opakovače. Zpráva skáče od jednoho k druhému, až dojde k cíli, i když je mimo dosah hlavního routeru. Tak funguje Wi-Fi mesh i Zigbee. U Zigbee přeposílají jen trvale napájené prvky, čidla na baterku ne."
+    omyly: ["Koaxiální kabel používala stará sběrnice. Bezdrátové síti stačí rádio.", "Token řídí vysílání v kruhových sítích. Wi-Fi ani Zigbee na něm nestojí.", "Jediný centrální switch má hvězda. Tady si data předávají samotné uzly."]
+  f10:
+    karty: [vf3]
+    proc: "Maximální spolehlivost má mesh. Mezi zařízeními vede víc cest, takže jedna přerušená linka nikoho neodpojí. Platí se za to velmi vysokou cenou a vysokou náročností správy."
+    omyly: ["Hvězda má spolehlivost vysokou, ale ne maximální. Stačí porucha switche a stojí všechno.", "Kruh má spolehlivost střední. Jednoduchý kruh může zastavit jediný vadný uzel.", "Sběrnice je na tom ze všech nejhůř. Přerušený kabel zastaví celou síť."]
+  f11:
+    karty: [va4, va3]
+    proc: "Fyzická hvězda může logicky fungovat jako kruh, třeba v síti Token Ring s rozbočovačem MAU. Kabely vedou od všech počítačů do jednoho místa, proto vidíš hvězdu. Rozbočovač ale data předává postupně od jednoho počítače k dalšímu, dokud neoběhnou všechny."
+    omyly: ["Full mesh potřebuje přímý spoj mezi každou dvojicí. Ve hvězdě jde všechno přes střed.", "Strom bez kořene není žádná topologie. Právě od kořene se strom větví.", "Bezdrátová mesh se spojuje rádiem a data si předávají samy uzly. Tady vedou kabely do jednoho středu."]
+  f12:
+    karty: [vf4, vh2]
+    proc: "Nejvyšší cenu má mesh, ve srovnání je velmi vysoká. Platí se kabely, porty i práce s nastavením každého spoje. Pro představu: sběrnice má cenu nízkou, hvězda a kruh střední a strom o stupeň vyšší."
+    omyly: ["Sběrnice je naopak nejlevnější. Stačí jí jeden společný kabel a žádný switch.", "Hvězda má cenu střední. Potřebuje jeden switch a ke každému zařízení jeden kabel.", "Kruh má cenu střední. Spojů má jen tolik, kolik je zařízení."]
+  g01:
+    karty: [ve5]
+    proc: "Celek má hybridní topologii. Skládá se ze dvou různých základních tvarů, z hvězdy a z kruhu, a jejich propojením vznikla jedna smíšená síť. Každá budova si přitom nechala zapojení, které jí vyhovuje."
+    omyly: ["Full mesh by potřebovala přímý spoj mezi každou dvojicí zařízení v obou budovách.", "Sběrnice je jeden společný kabel pro všechny. Tady má každá budova své vlastní zapojení.", "Dvojitý kruh má dva kruhy vedle sebe jako zálohu. Tady je kruh jen jeden a druhá část je hvězda."]
+  g02:
+    karty: [ve1]
+    proc: "Taková topologie se jmenuje stromová. Hvězdy jsou jako větve a společná páteř jako kmen, který je drží pohromadě. V dnešních sítích páteřní kabel nahrazuje kořenový switch, tvar ale zůstal stejný."
+    omyly: ["Kruh hvězdy ani páteř nemá. Data v něm předává soused sousedovi dokola.", "Full mesh by vyžadovala přímý spoj mezi všemi. Tady jde provoz mezi hvězdami po společné páteři.", "Bezdrátová síť se spojuje rádiem. Tady drží hvězdy pohromadě společné páteřní vedení."]
+  g03:
+    karty: [vg2, vf5]
+    proc: "Trvale napájený prvek bývá v síti Zigbee opakovačem. Bere proud ze sítě, takže může pořád poslouchat a posílat zprávy ostatních dál. Čidla na baterku šetří energií a nepřeposílají. Když má čidlo slabý signál, často pomůže chytrá zásuvka na půl cesty."
+    omyly: ["Terminátor je odpor na konci kabelu sběrnice. Zigbee je bezdrátová síť a nic takového nemá.", "Jediný bod selhání by to byl, kdyby na něm závisela celá síť. V mesh si zprávy často najdou jinou cestu.", "Jen koncovým zařízením bývá čidlo na baterku. To šetří energií a cizí zprávy nepředává."]
+  g04:
+    karty: [vf5]
+    proc: "Příkladem bezdrátové mesh je Zigbee. Chytré žárovky, zásuvky a čidla se v ní spojují rádiem a zprávy putují přes napájené prvky dál. Na stejném principu stojí i domácí Wi-Fi mesh, jen přenáší mnohem víc dat."
+    omyly: ["Token Ring byla kabelová síť, ve které data obíhala v kruhu.", "10Base2 byla sběrnice, tedy všechna zařízení na jednom koaxiálním kabelu.", "Koaxiální kabel je druh vedení, ne bezdrátová technologie. Používal ho třeba tenký Ethernet."]
+  g05:
+    karty: [vf5]
+    proc: "Zařízení se propojují bezdrátově a dohromady tvoří síťovou strukturu. Každé se spojí rádiem s těmi, na která dosáhne, a z těch spojů vznikne pletivo jako v rybářské síti. Když jedno zařízení zmizí, ostatní si často najdou cestu jinudy."
+    omyly: ["Společný koaxiální kabel měla sběrnice. Tady kabel nahrazuje rádio.", "Do kruhu se zapojuje kruhová topologie. V bezdrátové mesh se zařízení spojují rádiem, jak na sebe dosáhnou.", "Přes jeden centrální switch jde provoz ve hvězdě. V mesh si zařízení předávají data mezi sebou."]
+  g06:
+    karty: [va4, va2, va3]
+    proc: "Dokazuje to, že se logická topologie nemusí shodovat s fyzickou. Kabely tvoří hvězdu, to je fyzická stránka. Data obíhají dokola, to je stránka logická. Obojí platí najednou a síť přitom funguje správně."
+    omyly: ["Síť je v pořádku. Takhle byla síť Token Ring s rozbočovačem MAU schválně navržená.", "Full mesh by musela mít přímý spoj mezi každou dvojicí. Tady vedou všechny kabely do jednoho středu.", "Kabely opravdu vedou do hvězdy, dá se to ověřit očima. Dokola obíhají jen data."]
+  g07:
+    karty: [vg3, va4]
+    proc: "Logický kruh vzniká uvnitř rozbočovače MAU, kabely k němu tvoří hvězdu. MAU data od jednoho počítače převezme a pošle hned dalšímu, až se vrátí tam, kde začala. Zvenku vidíš jen krabičku, do které vedou všechny kabely."
+    omyly: ["Od počítače k počítači tu žádné kabely nevedou. Každý má jeden kabel, a to do rozbočovače.", "Token Ring byla kabelová síť. Bezdrátové spojení mezi počítači v ní nehledej.", "Všem najednou posílá data obyčejný hub. MAU je předává postupně, jednomu po druhém."]
+  g08:
+    karty: [vg1, vf5]
+    proc: "Wi-Fi mesh pokryje celý dům, protože si jednotlivé stanice signál přeposílají jako opakovače. Každá obslouží svůj kousek domu a data předá další, takže zpráva „doskáče“ i do nejvzdálenějšího pokoje. Jediný router by musel prorazit všechny zdi sám."
+    omyly: ["Koaxiální kabel patří ke staré sběrnici. Stanice Wi-Fi mesh si data předávají vzduchem.", "Výkon Wi-Fi omezují předpisy u mesh stanic stejně jako u běžného routeru. Pomáhá počet stanic, ne větší síla.", "Kdyby všechno zajišťoval jediný router, síť by končila tam, kam dosáhne. Mesh má stanic víc."]
+  h01:
+    karty: [vh1]
+    proc: "Sběrnice má spolehlivost nízkou. Na jednom společném kabelu závisí všichni, takže jediné přerušení zastaví celou síť. Nízká je i její cena a náročnost správy, ale kvůli poruchám se dnes téměř nepoužívá."
+    omyly: ["Vysokou spolehlivost mají hvězda a strom. Vadný kabel tam odpojí jen část sítě.", "Maximální spolehlivost má mesh, protože vadnou linku umí obejít.", "Střední spolehlivost má kruh. Nevznikají v něm kolize a dá se zdvojit, takže je o stupeň lepší."]
+  h02:
+    karty: [vh4, vb4]
+    proc: "Nejrozšířenější v sítích LAN je dnes hvězda. Má vysokou spolehlivost, střední cenu a nízkou náročnost správy, a to je pro běžnou síť nejlepší kombinace. Proto ji doporučíš i na taxi dispečinku."
+    omyly: ["Sběrnice je levnější, ale jediná porucha kabelu ji celou zastaví. Dnes je historická.", "Kruh je v LAN okrajový. Porucha jednoho uzlu může zastavit všechny.", "Full mesh je spolehlivější, ale na běžnou síť zbytečně drahá a složitá."]
+  h03:
+    karty: [vh2]
+    proc: "Kruhová topologie má cenu střední. Nepotřebuje zdaleka tolik spojů jako mesh, ale na samotný jeden kabel jako sběrnice se nezmůže. Kruh je vůbec uprostřed tabulky, střední má i spolehlivost a náročnost správy."
+    omyly: ["Nízkou cenu má sběrnice, které stačí jeden kabel a žádné další prvky.", "Velmi vysokou cenu má mesh, protože se platí spoj mezi každou dvojicí.", "Slovem maximální srovnání označuje spolehlivost mesh. Cenu tak neoznačuje u žádné topologie."]
+  h04:
+    karty: [vh3]
+    proc: "Hvězda má náročnost správy nízkou. Každé zařízení má vlastní kabel a port, takže se závada rychle najde a nový počítač stačí zapojit. Jednoduchý switch se ani nemusí nastavovat."
+    omyly: ["Vysokou náročnost správy má mesh, kde se musí nastavit a hlídat spousta cest.", "Střední náročnost mají kruh a strom. Kruh kvůli tokenu, strom kvůli několika patrům switchů.", "Stupeň extrémní ve srovnání není. Nejnáročnější je mesh a ta má náročnost vysokou."]
+  h05:
+    karty: [vh4, ve3]
+    proc: "Strom se používá v podnikových sítích a kampusech, kde je hodně zařízení v několika patrech nebo budovách. Má vysokou spolehlivost a snadno roste s firmou. Platí se za to vyšší cenou a středně náročnou správou."
+    omyly: ["Téměř nikde se v LAN nepoužívá sběrnice. Strom je naopak ve velkých sítích běžný.", "Doma stačí hvězda kolem jednoho routeru. Strom by byl zbytečně drahý.", "Strom ze switchů je dnešní řešení. Historické jsou v LAN sběrnice a kruh."]
+  h06:
+    karty: [vc3, vc4]
+    proc: "Sběrnice zmizela hlavně proto, že porucha společného kabelu vyřadí celou síť. Při větším provozu ji navíc brzdí kolize, protože všichni vysílají do stejného vedení. Hvězda se switchem oba problémy vyřešila: každý má vlastní kabel."
+    omyly: ["Nejvíc kabelů potřebuje mesh. Sběrnici naopak stačí jediný.", "Sběrnice propojila víc počítačů. V síti 10Base2 jich na jednom úseku mohlo být až třicet.", "Připojit k internetu se dala, stačil router napojený na společný kabel. Problém byl v poruchách."]
+  h07:
+    karty: [vh3]
+    proc: "Vysokou náročnost správy má mesh. Má nejvíc spojů a ke každému patří nastavení, kontrola a rozhodování, kudy data poslat. Kruh a strom jsou středně náročné, hvězda a sběrnice mají náročnost nízkou."
+    omyly: ["Hvězda se spravuje snadno. Každé zařízení má jeden kabel do jednoho středu.", "Sběrnice má náročnost nízkou, není na ní skoro co nastavovat. Trápí ji ale poruchy.", "Kruh má náročnost střední. Hlídá se v něm oběh tokenu a hledá uzel, který ho přerušil."]
+  h08:
+    karty: [vh1]
+    proc: "Kruh má spolehlivost střední. Nevznikají v něm kolize a jako dvojitý kruh přežije i přerušený kabel. Jednoduchý kruh ale může zastavit jediný vadný uzel, proto na hvězdu nestačí. Dnes se v LAN používá jen okrajově."
+    omyly: ["Maximální spolehlivost má mesh se spoustou záložních cest.", "Nízkou spolehlivost má sběrnice. Proti ní má kruh výhodu, že v něm nevznikají kolize.", "Vysokou spolehlivost mají hvězda a strom, kde vadný kabel odpojí jen část sítě."]
+  h09:
+    karty: [vh4, vc3, vd3]
+    proc: "Převážně historické jsou v LAN sběrnice a kruh. Mají stejnou slabinu: jediná porucha může zastavit úplně všechny. Standardem se místo nich stala hvězda. Kruh se drží v optických sítích operátorů a princip sběrnice v autech, ale v běžné LAN je potkáš výjimečně."
+    omyly: ["Hvězda je dnes standard a strom z ní skládá velké podnikové sítě. Obě se běžně používají.", "Mesh drží páteřní sítě a hvězda je skoro v každé kanceláři. Historická není ani jedna.", "Strom mají podniky a kampusy, mesh páteřní sítě. Obě se používají dál."]
+  h10:
+    karty: [vh2, ve4]
+    proc: "Strom je dražší než hvězda, ale levnější než mesh. Proti jedné hvězdě potřebuje víc switchů a páteř, která je spojí. Nepropojuje ale každou dvojici zařízení, takže na cenu mesh nedosáhne. Za příplatek dostaneš vysokou spolehlivost."
+    omyly: ["Hvězda má cenu střední, stačí jí jeden switch. Strom jich má několik, takže vyjde dráž.", "Nejdražší ze všech je mesh, protože se platí spoj pro každou dvojici zařízení.", "Nejlevnější je sběrnice s jedním společným kabelem. Strom je ve srovnání druhý nejdražší."]

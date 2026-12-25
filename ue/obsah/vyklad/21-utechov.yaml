@@ -1,0 +1,189 @@
+karty:
+  va1:
+    nazev: "Tři části hromosvodu"
+    text: "Hromosvod blesk do domu nepřivolá, jen mu dá bezpečnou cestu. Nahoře ho zachytí <b>jímač</b>, kovová tyč nebo drát na nejvyšších místech střechy. Po zdi vede proud dolů <b>svod</b>. V zemi ho rozvede do okolí <b>uzemnění</b>, tedy kov uložený v půdě. S elektřinou v domě ani s vodou z okapu hromosvod nepracuje."
+  va2:
+    nazev: "Cesta blesku musí být celá"
+    text: "Bleskový proud má tisíce ampérů. Když ve <b>svodu</b> kus chybí, výboj přeskočí na nejbližší kov, třeba na okap nebo na dráty ve zdi. Cestou trhá zdivo a zapaluje. Zásah navíc umí natavit jímač a povolit svorky, a ze země to nemusí být vidět. Cestu pak má prověřit <b>revizní technik</b>, který na to má oprávnění a přístroje."
+  va3:
+    nazev: "Napětí na uzemnění"
+    text: "Uzemnění má vždycky nějaký odpor. Když jím teče proud blesku, vznikne na něm napětí <b>U = R · I</b>. Čím menší odpor, tím menší napětí, a proto projekt udává hodnotu, kterou měření <b>nesmí překročit</b>. Úplná nula v praxi neexistuje. Proud blesku se počítá v kiloampérech: 1 kA = 1 000 A. Stejně tak 1 kV = 1 000 V."
+    priklad: "Proud 20 kA, odpor 5 Ω: U = 5 Ω · 20 000 A = 100 000 V, to je 100 kV."
+  va4:
+    nazev: "Vlhká a suchá půda"
+    text: "Úkolem zemniče je předat proud hlíně. Půda ho vede hlavně díky <b>vodě</b>, ve které jsou rozpuštěné soli. Vyschlá hlína a led vedou mnohem hůř, takže odpor uzemnění stoupne. Povrch v létě vyschne a v zimě promrzne, ale o kus níž zůstává vlhko celý rok. Kov v zemi časem koroduje v každé hloubce."
+  va5:
+    nazev: "Přeskok a pospojování"
+    text: "Při úderu má svod proti okolním kovům napětí až stovky tisíc voltů. To prorazí i vzduch a výboj <b>přeskočí</b> na anténu nebo trubku. Pomáhá buď dostatečná <b>vzdálenost</b>, nebo <b>pospojování</b>. Propojené kovy mají stejný potenciál, není mezi nimi rozdíl napětí, a tak nic nepřeskočí."
+  va6:
+    nazev: "Metoda valící se koule"
+    text: "Projektant si představí, že po modelu domu ze všech stran válí velkou <b>kouli</b>. Kterých míst se dotkne, ta může zasáhnout blesk a potřebují jímač. Kam se nevejde, třeba těsně vedle vysoké tyče, tam je <b>chráněný prostor</b>. Poloměr koule, od 20 do 60 metrů, se volí podle požadované třídy ochrany."
+  va7:
+    nazev: "Kdo stavěl první hromosvody"
+    text: "Kolem roku 1750 zkoumalo blesk víc lidí najednou, v Americe <b>Benjamin Franklin</b>, u nás kněz <b>Prokop Diviš</b>. Ten v roce 1754 postavil na faře v Příměticích u Znojma vysoký uzemněný stroj se stovkami kovových hrotů. František Křižík se obloukovou lampou proslavil až o víc než sto let později a Josef Ressel je známý lodním šroubem."
+  vb1:
+    nazev: "Odkud se bere přepětí"
+    text: "<b>Přepětí</b> je krátká špička napětí, mnohem vyšší než obvyklých 230 V. Blesk kvůli ní nemusí trefit dům. Stačí úder do vedení nebo poblíž něj a vlna doběhne po silových i datových drátech daleko. Menší špičky vznikají mnohem častěji, když se vypne velký motor nebo transformátor. Jeho <b>cívka</b> se náhlé změně proudu brání vysokým napětím."
+  vb2:
+    nazev: "Co dělá přepěťová ochrana"
+    text: "Přepěťová ochrana, zkratkou <b>SPD</b>, za běžného napětí skoro nevede. Při špičce na zlomek sekundy propojí pracovní vodiče s <b>ochranným vodičem a zemí</b>, takže přepětí má kudy odejít. Pak se zase zavře. Jistič naproti tomu obvod rozpojí a na blesk je pomalý. Kontrolka na ochraně nic nesvádí, jen ukazuje stav."
+  vb3:
+    nazev: "Varistor"
+    text: "Uvnitř ochrany bývá <b>varistor</b>, součástka, jejíž odpor závisí na napětí. Při běžném napětí má odpor obrovský a skoro nic nepustí. Nad určitou hranicí se během nanosekund změní v dobrý vodič. <b>Fotorezistor</b> takhle reaguje na světlo a obyčejný rezistor má odpor pořád stejný."
+  vb4:
+    nazev: "Tři stupně ochrany"
+    text: "Jedna součástka neumí zároveň odvést obrovský proud a nechat za sebou jen malé napětí. Ochrany se proto řadí za sebe od hrubé po jemnou. <b>Typ 1</b> snese i část bleskového proudu a stojí tam, kudy přepětí do domu vstupuje. <b>Typ 2</b> je v rozvaděči. <b>Typ 3</b> je jemný a stojí až tam, kde by zbytek přepětí škodil elektronice."
+    priklad: "Špičku srazí postupně třeba na 4 kV, potom na 2,5 kV a nakonec na 1,5 kV."
+  vb5:
+    nazev: "Krátké přívody"
+    text: "Každý drát má trochu <b>indukčnosti</b>, jako malá cívka. Při klidném proudu to nepoznáš. Když ale proud roste bleskově, vznikne na drátu velké napětí, a čím delší drát, tím větší. Přičte se k tomu, co pustí dál samotná ochrana. Přívody k ní mají mít dohromady nejlépe do půl metru."
+    priklad: "Metr drátu má indukčnost asi 1 µH. Když proud za mikrosekundu vzroste o 1 000 A, vznikne na něm asi 1 000 V."
+  vb6:
+    nazev: "Okénko na ochraně"
+    text: "Varistor každým zásahem trochu zestárne. Když už nestačí, vestavěný <b>odpojovač</b> ho odpojí, aby se nepřehřál, a okénko obvykle změní barvu ze zelené na červenou. Elektřina v domě funguje dál, takže si toho nikdo nevšimne, jen chybí ochrana. Proto se okénko pravidelně kontroluje."
+  vc1:
+    nazev: "Hrom znamená hned do úkrytu"
+    text: "Blesk umí uhodit i několik kilometrů od místa, kde prší. Kdo slyší hrom, je v jeho dosahu. Úkryt proto hledej <b>hned při prvním zahřmění</b>, nečekej na déšť ani na poslední šroub. Počítání vteřin říká jen, jak je bouřka blízko, <b>není to povolení čekat</b>. Ven se vracej až <b>30 minut</b> po posledním zahřmění. S každým dalším začíná čekání znovu."
+  vc2:
+    nazev: "Jak daleko je bouřka"
+    text: "Blesk vidíš hned, hrom přijde později, protože zvuk letí jen asi <b>340 metrů za sekundu</b>. Vzdálenost je rychlost krát čas: <b>s = v · t</b>. Vyjde v metrech, na kilometry ji vyděl tisícem. Výsledek říká jen, jak je bouřka blízko. Do úkrytu jdi hned, jakmile hrom slyšíš, ať vyjde cokoli."
+    priklad: "Mezi bleskem a hromem je 12 sekund: s = 340 m/s · 12 s = 4 080 m, tedy asi 4 km. I to je na dosah blesku."
+  vc3:
+    nazev: "Kde blesk hrozí nejvíc"
+    text: "Blesk nejčastěji uhodí do toho, co <b>vyčnívá</b>: do osamělého stromu, do stožáru i do člověka na holé pláni. Ze stromu může přeskočit na toho, kdo stojí vedle, a kolem kořenů se proud rozlévá po zemi. Dobrý úkryt je dům s hromosvodem nebo auto. Když nejsou v dosahu, je lepší suchá prohlubeň než vyvýšené místo."
+  vc4:
+    nazev: "Auto jako klec"
+    text: "Plechová karoserie vede proud <b>po svém povrchu</b> a dovnitř ho nepustí. Takovému kovovému obalu se říká <b>Faradayova klec</b>. Na gumě ani na laku nezáleží, výboj předtím prorazil kilometry vzduchu. Zavři okna i dveře a nesahej na kovové části. Kabriolet s plátěnou střechou takhle nechrání."
+  vc5:
+    nazev: "Když není kam se schovat"
+    text: "Po úderu se proud rozlévá půdou a mezi dvěma místy na zemi je rozdíl napětí. Když se dotýkáš obou, máš ho na těle, říká se mu <b>krokové napětí</b>. Čím dál jsou od sebe, tím je větší. V nouzi proto buď <b>co nejníž</b> a dotýkej se země <b>na co nejmenší ploše</b>. Skupina se rozestoupí, aby jeden úder nezasáhl všechny. Dům nebo auto ale chrání mnohem lépe."
+  vc6:
+    nazev: "Odpoj přístroje včas"
+    text: "Přepětí přichází po drátech: ze zásuvky, po anténě i po datovém kabelu. Přístroj v <b>pohotovostním režimu</b> je k nim pořád připojený. Jistič je na tak rychlou špičku pomalý a prodlužka ji jen pustí dál. Spolehlivě pomůže vytáhnout kabely. Udělej to předem, <b>dokud ještě nehřmí</b>. Za bouřky se zásuvek a kabelů nedotýkej."
+  vc7:
+    nazev: "Když blesk někoho zasáhne"
+    text: "Blesk projde tělem za zlomek sekundy a <b>žádný náboj v něm nezůstane</b>. Zasaženému se ale může zastavit srdce i dech a pak rozhodují minuty, takže pomáhej hned. Volej <b>155</b>, zkontroluj dech, a když normálně nedýchá, začni s masáží srdce. Pozor i na sebe, bouřka může pokračovat."
+
+otazky:
+  a01:
+    karty: [va1]
+    proc: "Hromosvod tvoří jímač, svod a uzemnění. Jímač výboj zachytí, svod ho odvede po zdi dolů a uzemnění ho rozvede v zemi. Fungují jen společně, podobně jako články řetězu. Když jedna část chybí, proud si najde cestu domem."
+    omyly: ["Jistič sedí v rozvaděči a hlídá proud v elektroinstalaci. Blesk nezastaví, a hlavně tu chybí svod.", "Anténa chytá signál a pojistka hlídá proud v rozvodu. Chybí jímač, který výboj zachytí, i uzemnění, kam má odejít.", "Varistor je v přepěťové ochraně a chránič hlídá proud, který uniká mimo vodiče. Ani jeden nezachytí blesk na střeše."]
+  a02:
+    karty: [va1]
+    proc: "Svod vede proud od jímače dolů k uzemnění. Je to jediná připravená cesta mezi střechou a zemí, proto má být celý, dobře spojený a co nejpřímější. V ostré smyčce by proud mohl přeskočit zkratkou."
+    omyly: ["Proti větru drží jímač jeho stojan nebo držák na střeše. Svod je vodič a nic nenese.", "Vypínat umí jistič nebo chránič v rozvaděči. Svod je obyčejný vodič a nic neovládá.", "Vodu odvádí okap s dešťovým svodem. Jmenuje se podobně, s hromosvodem ale nemá nic společného."]
+  a03:
+    karty: [va2]
+    proc: "Proud může ze svodu přeskočit na okap, na zeď i na elektrické rozvody. Jímač totiž výboj zachytí, ale dva metry nad zemí připravená cesta končí. Proud tisíců ampérů se nezastaví, najde si náhradní cestu domem a může ho zapálit nebo někoho zranit. Přerušený hromosvod dům neochrání."
+    omyly: ["Mezeru výboj přeskočit může, ale ne bez následků. Je žhavý a nikdo neřekne předem, kam skočí.", "Když proud nemá kudy do země, není chráněné ani přízemí, ani střecha. Může projít kteroukoli částí domu.", "Vysoký jímač výboj jen zachytí. Bez svodu až do země ho nemá kam poslat."]
+  a04:
+    karty: [va3]
+    proc: "Na uzemnění vznikne napětí 300 kV. Uzemnění je odpor jako každý jiný a platí pro něj Ohmův zákon, jen proud je tu obrovský. Proto se odpor uzemnění drží co nejmenší a kovové části domu se s ním propojují, aby mezi nimi nebyl rozdíl napětí."
+    postup: ["Převod: 30 kA = 30 000 A.", "U = R · I = 10 Ω · 30 000 A = 300 000 V.", "Převod: 300 000 V = 300 kV."]
+    omyly: ["3 kV je stokrát méně, chyba je v převodu. Tolik by vyšlo při proudu jen 300 A.", "30 kV vyjde s odporem 1 Ω místo 10 Ω, jako by se jen opsalo číslo proudu.", "3 MV je desetkrát víc. Tolik by vyšlo při odporu 100 Ω."]
+  a05:
+    karty: [va3]
+    proc: "Uzemnění vyhovuje, protože 6 Ω je méně než dovolených 10 Ω, a menší odpor je lepší. Při stejném proudu na něm vznikne menší napětí. Rezerva se navíc hodí: v suchém létě odpor půdy stoupne a hodnota se k hranici přiblíží."
+    omyly: ["Deset ohmů je horní hranice, ne dolní. Větší odpor znamená větší napětí, a to je nebezpečnější.", "Nulový odpor žádné uzemnění nemá, protože půda není dokonalý vodič. Stačí vejít se pod hranici.", "V suchu vede půda naopak hůř a odpor stoupá. Vyhovovat musí uzemnění po celý rok."]
+  a06:
+    karty: [va4]
+    proc: "Vlhká půda vede proud lépe než vyschlá nebo zmrzlá. Proud v ní přenášejí soli rozpuštěné ve vodě, a ty se v suché hlíně ani v ledu pohybovat nemohou. Kdyby zemnič ležel těsně pod povrchem, fungovalo by uzemnění v létě a v zimě mnohem hůř než na jaře."
+    omyly: ["Suchá půda blesk nepřitahuje. O místě úderu rozhoduje hlavně to, co vyčnívá do výšky.", "Kov koroduje i v hloubce a vlhkost tomu ještě pomáhá. Proto se zemniče dělají z pozinkované nebo nerezové oceli.", "Zemnič nic nenese, takže na pevnosti uložení tolik nezáleží. Musí mít hlavně dobrý elektrický styk s půdou."]
+  a07:
+    karty: [va7]
+    proc: "Byl to kněz Prokop Diviš. Na faře v Příměticích vztyčil uzemněný „meteorologický stroj“ se stovkami hrotů a chtěl jím mírnit bouřky. Benjamin Franklin pracoval na hromosvodu ve stejné době v Americe, takže první nápady na ochranu před bleskem vznikaly na dvou místech světa."
+    omyly: ["František Křižík se narodil až v roce 1847. Proslavil se obloukovou lampou a elektrickými tramvajemi.", "Franklin na hromosvodu opravdu pracoval, ale v Americe, ne u Znojma.", "Josef Ressel se narodil až v roce 1793 a proslavil se hlavně lodním šroubem."]
+  a08:
+    karty: [va5]
+    proc: "Vzdálenost nebo propojení brání tomu, aby výboj přeskočil ze svodu na anténu a rozvody. Při úderu je na svodu obrovské napětí a malá vzduchová mezera ho neudrží. Když jsou kovy daleko, výboj na ně nedoskočí. Když jsou propojené, mají stejný potenciál a nemá co přeskočit."
+    omyly: ["O teplo tu nejde, svod se průchodem blesku ohřeje jen na chvilku. Nebezpečný je přeskok výboje.", "Na kvalitu příjmu se tu nemyslí. Jde o to, aby se blesk nedostal po kabelu od antény do domu.", "Koroze vzniká tam, kde se různé kovy ve vlhku dotýkají. Řeší se vhodnými svorkami, ne vzdáleností od antény."]
+  a09:
+    karty: [va6]
+    proc: "Projektant tím zjistí, kam na stavbě může blesk uhodit. Koule napodobuje výboj, který se blíží ze všech stran, nejen shora. Kde se stavby dotkne, třeba na hřebeni, na rohu nebo na komíně, musí být jímač. Kam se nedostane, tam je chráněný prostor."
+    omyly: ["Jaký proud svod snese, určuje jeho průřez a materiál. Koule pracuje jen s tvarem stavby.", "Odpor půdy se měří přístrojem přímo v zemi, na modelu domu ho nezjistíš.", "Počet bouřek za rok se bere z dlouhodobých pozorování počasí, ne z tvaru domu."]
+  a10:
+    karty: [va2]
+    proc: "Hromosvod má po úderu zkontrolovat revizní technik. To, že je v pořádku dům, ještě neznamená, že je v pořádku i hromosvod. Proud mohl natavit jímač nebo povolit svorky a při dalším úderu by cesta do země nemusela být celá."
+    omyly: ["Na zásah stavěný je, ale může ho při tom poškodit. Povolenou svorku ze země neuvidíš.", "Jističe s hromosvodem nesouvisí. Mění se jen tehdy, když jsou samy poškozené.", "V zemniči žádný náboj nezůstává, proud se hned rozejde do půdy. A dům by zůstal celý den bez ochrany."]
+  b01:
+    karty: [vb2]
+    proc: "Přepěťová ochrana na okamžik svede proud do země. Za běžného napětí skoro nevede, při špičce se otevře a nabídne přepětí snazší cestu, než je přes televizi. Napětí tak udrží na hodnotě, kterou spotřebiče snesou. Jakmile špička odezní, ochrana zase nevede."
+    omyly: ["Rozpojování je práce jističe a ten je na rychlou špičku pomalý. Ochrana naopak vodiče na okamžik propojí.", "Ochrana energii neukládá, svádí ji pryč. Kondenzátor by tolik energie z blesku ani nepojal.", "Záložní zdroj pomáhá při výpadku proudu. Špička trvá jen miliontiny sekundy a přepnout by se nestihlo."]
+  b02:
+    karty: [vb3]
+    proc: "Při velkém napětí odpor varistoru prudce klesne. Při běžných 230 V se chová skoro jako přerušený drát, nad svou hranicí se za pár nanosekund otevře. Díky tomu v klidu nepřekáží a při přepětí svede proud pryč. Proto je srdcem přepěťové ochrany."
+    omyly: ["Kdyby odpor při přepětí rostl, varistor by se zavřel právě ve chvíli, kdy má proud pustit.", "Světlem se řídí fotorezistor, používá se třeba ve spínači, který rozsvítí za soumraku.", "Stálý odpor má obyčejný rezistor. Ten by buď pořád zbytečně hřál, nebo by špičku nesvedl."]
+  b03:
+    karty: [vb4]
+    proc: "Typ 1 patří co nejblíž místu, kde vedení vstupuje do domu. Snese i část bleskového proudu, a proto ho má svést hned na začátku, dřív než se rozběhne po celé instalaci. Co projde dál, dočistí typ 2 a typ 3."
+    omyly: ["U počítače má místo jemný typ 3. Kdyby tam byl typ 1, bleskový proud by předtím proběhl celým domem.", "Vedle jímače by nic nechránila. Typ 1 hlídá vodiče, které vedou dovnitř do domu.", "Vypínač světla je až na konci rozvodu. Velký proud se musí svést dřív, než tam doběhne."]
+  b04:
+    karty: [vb4]
+    proc: "Typ 3 patří přímo k citlivému spotřebiči, třeba do zásuvky pro televizi. Je to jemná ochrana, která srazí poslední zbytek přepětí. Sama by velkou energii nevydržela, proto před ní musí být v rozvaděči typ 2 a někdy i typ 1."
+    omyly: ["Elektroměrový rozvaděč je na začátku rozvodu a tam patří hrubší stupně. Typ 3 by velkou energii nevydržel.", "Uzemněním hromosvodu teče celý bleskový proud. Jemnou ochranu by zničil a spotřebičům by to nepomohlo.", "Hlavní domovní skříň je na vstupu do domu. Na to je typ 3 příliš slabý a od elektroniky je daleko."]
+  b05:
+    karty: [vb4]
+    proc: "Každý stupeň srazí přepětí o další kus. Jedna součástka neumí zároveň odvést obrovský proud a nechat za sebou jen malé napětí. První stupeň proto zvládne sílu a další se postarají o zbytek, až zůstane hodnota, kterou elektronika snese."
+    omyly: ["Každý stupeň hlídá všechny vodiče najednou. Liší se tím, kolik proudu snese a na jaké napětí špičku srazí.", "Nic se nestřídá. Všechny stupně jsou připravené pořád a při špičce zabírají společně.", "Ochrany se nezapínají po sobě jako vypínače. Druhý stupeň čistí to, co první pustil dál."]
+  b06:
+    karty: [vb2]
+    proc: "Bude fungovat špatně, protože nemá kam přepětí svést. Ochrana je jako odtok, který se otevře, ale bez ochranného vodiče a uzemnění z něj nevede žádná trubka. Přepětí zůstane na vodičích a dostane se ke spotřebičům. Kontrolka přitom může klidně svítit zeleně."
+    omyly: ["Do sítě se špička sama nevrátí. Šíří se po vodičích a dostane se i do domu.", "Kontrolka jen ukazuje stav. Přepětí jí neodchází a zastavit ho neumí.", "Vodiče vedou do domu pořád stejně, nic se tím neodpojilo. Přepětí přijde až k zásuvkám."]
+  b07:
+    karty: [vb5]
+    proc: "Na dlouhých vodičích vznikne při rychlé špičce velké napětí. Každý drát má indukčnost, takže se brání rychlé změně proudu, a proud blesku roste v miliontinách sekundy. Toto napětí se přičte k tomu, které propustí ochrana, a spotřebič dostane součet. Metr drátu navíc tak dokáže dobrou ochranu pokazit."
+    omyly: ["Vodič sám ze sítě žádný proud neodebírá, jen ho vede. V klidu navíc ochranou skoro nic neteče.", "Chránič reaguje na proud, který uniká mimo pracovní vodiče, ne na délku přívodu.", "Jakou teplotu vodič snese, určuje hlavně jeho izolace. Délka na tom nic nemění."]
+  b08:
+    karty: [vb1]
+    proc: "Přepětí vzniká i spínáním velkých spotřebičů. Motor nebo transformátor má cívku a ta se brání náhlému přerušení proudu tím, že na okamžik vytvoří vysoké napětí. Špička je menší než od blesku, ale přichází mnohem častěji, takže i ona elektronice škodí."
+    omyly: ["Při malém odběru napětí trochu stoupne, ale obvykle zůstane v dovolených mezích. Špička má stovky až tisíce voltů.", "Na dlouhé prodlužce se napětí naopak ztrácí. Spotřebič dostane méně voltů, ne víc.", "Obrácená vidlice jen prohodí fázi a střední vodič. Velikost napětí se tím nezmění."]
+  b09:
+    karty: [vb6]
+    proc: "Modul dosloužil a musí se vyměnit. Varistor se každým zásahem trochu opotřebuje, a když už by mohl selhat, vestavěný odpojovač ho odpojí a okénko zčervená. Zásuvky fungují dál, jen bez ochrany. Výměnu dělá elektrikář na vypnutém a ověřeném rozvaděči."
+    omyly: ["Svádění trvá zlomek sekundy a okem ho nezachytíš. Červená barva zůstane, dokud se modul nevymění.", "Počasí ochrana předpovídat neumí, okénko ukazuje jen její vlastní stav.", "Velikost napětí ukáže voltmetr. Okénko říká jen to, jestli je varistor ještě připojený."]
+  b10:
+    karty: [vb1]
+    proc: "Přepětí přišlo po elektrickém nebo datovém vedení. Když blesk uhodí do vedení nebo poblíž něj, vznikne v drátech napěťová vlna a ta doběhne i kilometr daleko. Router je připojený hned dvakrát, na síť a na data. Pomůže přepěťová ochrana a včasné odpojení kabelů."
+    omyly: ["Slabé rádiové vlny blesk nepřitahují. Blesk navíc neuhodil do domu, ale kilometr od něj.", "Kmitočet určují elektrárny a blesk ho nezmění. Adaptér zničila krátká špička napětí.", "Hromosvod blesky nepřitahuje, jen svede ten, který by do domu stejně uhodil. Žádný druhý blesk tu nebyl potřeba."]
+  c01:
+    karty: [vc2]
+    proc: "Bouřka je asi 3 km daleko. Blesk vidíš prakticky hned, ale zvuk potřebuje na každý kilometr asi tři sekundy, takže devět sekund jsou tři kilometry. Na takovou vzdálenost může další blesk uhodit přímo u tebe. V úkrytu máš být už od prvního zahřmění, výpočet je jen pro představu."
+    postup: ["Známe rychlost 340 m/s a čas 9 s.", "s = v · t = 340 m/s · 9 s = 3 060 m.", "3 060 m je 3,06 km, zaokrouhleno asi 3 km."]
+    omyly: ["9 km by platilo, kdyby zvuk uletěl kilometr za jedinou sekundu. Potřebuje na něj asi tři.", "1 km odpovídá asi třem sekundám, tady jich uplynulo devět.", "30 km je desetkrát víc, chyba je v převodu metrů na kilometry. Z takové dálky už hrom obvykle ani neuslyšíš."]
+  c02:
+    karty: [vc1]
+    proc: "Práci ukončíš hned, jak hřmění uslyšíš. Slyšitelný hrom znamená, že na tebe další blesk dosáhne, i když nad střechou ještě svítí slunce. Na střeše je to dvojnásob nebezpečné, protože tam vyčníváš nejvýš. Počítání vteřin práci neprodlouží, říká jen, jak je bouřka blízko."
+    omyly: ["Blesk může uhodit i několik kilometrů od místa, kde prší. Až začne pršet, může být pozdě.", "Dokončení spoje zabere minuty a blesk na ně nepočká. Práce se dodělá, až bouřka přejde.", "To už je pozdě. Blesk z bouřky dosáhne i několik kilometrů do strany."]
+  c03:
+    karty: [vc3]
+    proc: "Nejhorší je stát pod osamělým stromem. Strom vyčnívá, takže do něj blesk uhodí snadno, a z kmene může přeskočit na člověka, který stojí vedle. Kolem kořenů se navíc proud rozlévá po zemi a mezi nohama vzniká krokové napětí."
+    omyly: ["Auto s plechovou střechou a zavřenými okny je dobrý úkryt. Karoserie vede proud kolem lidí uvnitř.", "Dům s hromosvodem svede úder do země. Stačí držet se dál od oken, zásuvek a vody.", "Úplně bezpečné to není, ale je to mnohem lepší než strom. Nevyčníváš a země se dotýkáš málo."]
+  c04:
+    karty: [vc4]
+    proc: "Plechová karoserie vede proud kolem lidí uvnitř. Proud se drží na vnějším povrchu kovu, do kabiny neproniká a z podvozku přeskočí do země. Takovému obalu se říká Faradayova klec. Zavři okna, ruce dej do klína a nedotýkej se kovových částí."
+    omyly: ["Pár centimetrů gumy pro blesk, který překonal kilometry vzduchu, žádnou překážkou není.", "Autobaterie energii blesku pohltit neumí a proud k ní ani nemíří. Teče po plechu karoserie.", "Lak je tenoučký a výboj ho snadno prorazí. Chrání kov pod ním, a to právě proto, že proud dobře vede."]
+  c05:
+    karty: [vc5, vc3]
+    proc: "Dřepneš si a nohy dáš těsně k sobě. V podřepu nevyčníváš a země se dotýkáš jen na malém místě, takže na těle bude jen malé krokové napětí. Je to ale nouzové řešení a jistotu nedává. Kdykoli je v dosahu dům nebo auto, běž tam."
+    omyly: ["Vleže jsi sice nízko, ale dotýkáš se země od hlavy k patám. Tělo tak přemostí velký rozdíl napětí.", "Vestoje vyčníváš a široký postoj znamená velké krokové napětí. To jsou dvě chyby najednou.", "Blesk ze stromu snadno přeskočí a kolem kořenů teče proud. Ke kmeni za bouřky nikdy nechoď."]
+  c06:
+    karty: [vc5]
+    proc: "S nohama u sebe je mezi nimi menší krokové napětí. Po úderu se proud rozlévá po zemi a napětí se s každým metrem mění. Když jsou chodidla skoro na jednom místě, je rozdíl mezi nimi malý a tělem projde jen malý proud. Dlouhý krok by rozdíl zvětšil."
+    omyly: ["Odpor těla se postojem téměř nemění. Mění se napětí, které na něj působí.", "Postoj od země neizoluje, obě nohy na ní pořád stojí. Jen mezi nimi není velký rozdíl napětí.", "Na půdu postoj žádný vliv nemá. Proud se v ní rozejde stejně, ať stojíš jakkoli."]
+  c07:
+    karty: [vc7]
+    proc: "Ano, dotknout se ho smíš hned, protože v těle žádný náboj nezůstává. Zavolej 155, zkontroluj dech, a když normálně nedýchá, začni s masáží srdce. Hlídej i vlastní bezpečí, bouřka může pokračovat. Jiné je to při úrazu ze sítě: dokud se člověk dotýká vodiče pod napětím, musí se nejdřív vypnout proud."
+    omyly: ["Tělo není baterie, nic se v něm neuložilo a nemá se co vybíjet. Čekání by jen ubralo čas na záchranu.", "Rukavice nejsou potřeba, zasažený není pod napětím. Jejich hledáním by se ztratily důležité minuty.", "Bez dechu se mozek poškozuje už po několika minutách a záchranka může jet déle. Do té doby pomáháš ty."]
+  c08:
+    karty: [vc6]
+    proc: "Nejlepší je vytáhnout je ze zásuvky a odpojit i anténu a datový kabel. Přepětí umí přijít každou z těchto cest a odpojenému přístroji neublíží. Udělej to včas, dokud ještě nehřmí. Za bouřky už se kabelů a zásuvek nedotýkej."
+    omyly: ["V pohotovostním režimu přístroj sice nehraje, ale zůstává připojený k síti i k anténě.", "Jistič hlídá příliš velký proud a na špičku z blesku je pomalý. Přepětí se dostane k přístroji dřív.", "Společná prodlužka nic neodpojí, jen přivede přepětí ke všem přístrojům najednou."]
+  c09:
+    karty: [vc1]
+    proc: "Ven se vrátíš asi 30 minut po posledním zahřmění. Blesky přicházejí i z okraje odcházející bouřky, klidně nad místa, kde už neprší. Každé nové zahřmění znamená, že je bouřka pořád v dosahu, a čekání začíná od začátku."
+    omyly: ["Déšť může přestat dřív než blesky. O bezpečí rozhoduje hrom, ne to, jestli prší.", "10 minut je málo, další blesk může přijít i po delší přestávce. A počítá se od hromu, protože blesk snadno přehlédneš.", "2 minuty mohou být jen obyčejná pauza mezi dvěma blesky. Bouřka zatím nikam neodešla."]
+  c10:
+    karty: [vc5]
+    proc: "Rozestoupí se a každý si dřepne zvlášť. U těsné skupiny by jediný úder mohl zasáhnout všechny, protože proud mezi lidmi snadno přeskočí. Když jsou dál od sebe, zůstane někdo, kdo zavolá 155 a začne s první pomocí."
+    omyly: ["Zima teď není hlavní nebezpečí. Mezi lidmi, kteří se dotýkají, proud snadno přejde z jednoho na druhého.", "Kdo se drží za ruce, ten tvoří řetěz a proud jím může projít od jednoho konce ke druhému.", "Nejvyšší člověk vyčnívá nejvíc a ostatní by byli hned vedle něj, kam výboj snadno přeskočí."]

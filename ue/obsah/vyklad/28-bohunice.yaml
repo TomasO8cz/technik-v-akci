@@ -1,0 +1,199 @@
+karty:
+  va1:
+    nazev: "Co je UPS"
+    text: "<b>UPS</b> je zdroj nepřerušovaného napájení. Stojí mezi sítí a přístroji a má v sobě baterii. Dokud síť běží, baterie se dobíjí. Když síť zmizí, UPS okamžitě sáhne do své zásoby. V baterii je ale stejnosměrný proud a přístroje chtějí střídavý. Převádí ho součástka jménem <b>střídač</b>."
+  va2:
+    nazev: "UPS, která nepřepíná"
+    text: "Jednodušší UPS pouští k přístrojům přímo síť a na baterii přepne, až když síť vypadne. Trvá to několik milisekund. <b>On-line</b> UPS je zapojená jinak. Přístroje pořád napájí střídač, síť mu jen dodává energii a dobíjí baterii. Když síť zmizí, střídač začne brát z baterie a na výstupu se nic nezmění."
+  va3:
+    nazev: "Energie baterie a doba zálohy"
+    text: "Energii baterie spočítáš <b>W = U · Q</b>. Q je kapacita v ampérhodinách (Ah). Volty krát ampérhodiny dají watthodiny a tisíc watthodin je jedna kilowatthodina. Dobu zálohy dostaneš, když energii vydělíš výkonem zátěže: <b>t = W / P</b>. Kilowatthodiny dělené kilowatty dají hodiny. Minuty z nich vyjdou krát šedesát."
+    priklad: "Baterie 6 V a 50 Ah: 6 V · 50 Ah = 300 Wh = 0,3 kWh. Zátěž 0,4 kW: 0,3 kWh / 0,4 kW = 0,75 h, tedy 45 minut."
+  va4:
+    nazev: "Baterie v sérii"
+    text: "Když spojíš plus jedné baterie s minusem další, jsou <b>v sérii</b> a jejich napětí se sčítají. Jedna dvanáctivoltová baterie tě dotykem neohrozí, dlouhá řada už má životu nebezpečné stejnosměrné napětí. Všemi teče stejný proud, takže celou řadu brzdí nejslabší kus. Staré a nové baterie se proto nemíchají."
+    priklad: "Osm baterií po 6 V: 8 · 6 V = 48 V."
+  va5:
+    nazev: "Proč nestačí měřit naprázdno"
+    text: "Naprázdno znamená bez odběru. Každá baterie má v sobě malý <b>vnitřní odpor</b> a ten stárnutím roste. Dokud proud neteče, nic se na něm neztratí a voltmetr ukáže skoro plné napětí. Jakmile připojíš zátěž, část napětí zůstane uvnitř baterie. Čím je baterie starší, tím větší část to je."
+    priklad: "Vnitřní odpor 0,05 Ω a proud 40 A: uvnitř se ztratí 0,05 Ω · 40 A = 2 V."
+  va6:
+    nazev: "Baterie se nedá vypnout"
+    text: "Baterie dodává proud, kdykoli je co napájet. Kovový prsten nebo klíč, který spojí oba póly, udělá <b>zkrat</b>: potečou i tisíce ampérů, vznikne oblouk a těžké popáleniny. Baterii má i UPS, takže u ní nestačí vypnout přívod. Před prací se odstaví podle návodu, odpojí se baterie i výstup a měřením se ověří, že je bez napětí."
+  va7:
+    nazev: "Teplo a plyn v bateriové místnosti"
+    text: "Olověná baterie v teple rychleji stárne. Trvale asi o 10 °C víc zkrátí její život zhruba <b>na polovinu</b>, proto se místnost chladí. Při nabíjení z ní navíc může unikat <b>vodík</b>. Ten se vzduchem tvoří výbušnou směs, která se nesmí nahromadit. Oheň ani cigareta tu nemají co dělat."
+    priklad: "Baterie, která by při 20 °C vydržela osm let, vydrží při 30 °C asi čtyři roky."
+  vb1:
+    nazev: "Dieselagregát"
+    text: "<b>Dieselagregát</b> je motor na naftu, který otáčí generátorem. Generátor vyrábí střídavé napětí. Dokud má motor palivo a chlazení, vydrží běžet hodiny i dny. Dobu běhu spočítáš, když objem nafty v litrech vydělíš spotřebou za hodinu."
+    priklad: "V nádrži je 400 litrů a motor spálí 25 litrů za hodinu: 400 / 25 = 16, tedy 16 hodin."
+  vb2:
+    nazev: "Kdo drží první vteřiny a kdo zbytek"
+    text: "UPS dodá proud hned, ale její zásoba vystačí jen na desítky minut. Agregát utáhne celé hodiny i dny, jenže po výpadku se musí nejdřív <b>nastartovat</b> a rozběhnout, a to trvá několik sekund. Některé přístroje přitom nesmějí zhasnout ani na okamžik. Každý zdroj má slabinu tam, kde je ten druhý silný."
+  vb3:
+    nazev: "Důležité a méně důležité obvody"
+    text: "Náhradní zdroj celou budovu neutáhne, proto se předem určí, co musí jet. <b>Důležité obvody</b> mívají v nemocnici <b>zelené</b> zásuvky a při výpadku je převezme agregát. <b>Méně důležité</b> mívají zásuvky bílé nebo hnědé, žádnou zálohu nemají a čekají na síť. Barvy si vždycky ověř v místním předpisu."
+  vb4:
+    nazev: "Síť a generátor se nesmějí potkat"
+    text: "Napětí v síti i z generátoru kmitá, ale každé ve svém rytmu. Říká se, že nejsou <b>sfázovaná</b>. Kdyby se zdroje spojily, rozdíl napětí by mezi nimi protlačil obrovský proud. Přepínač záskoku má proto <b>blokování</b> a připojí vždycky jen jeden. Do vypnuté sítě se tak nedostane napětí, které by mohlo zabít někoho při opravě."
+  vb5:
+    nazev: "Záběrový proud motorů"
+    text: "Motor si při rozběhu vezme několikanásobek běžného proudu. Je to <b>záběrový proud</b> a trvá jen chvilku. Velká síť to snadno unese, generátor je proti ní slabý. Když po něm odběr skočí příliš, klesne mu napětí i kmitočet a může se zastavit."
+    priklad: "Motor na 10 A si při rozběhu řekne třeba o 60 A. Tři takové naráz: 3 · 60 A = 180 A."
+  vb6:
+    nazev: "Kilovoltampéry a kilowatty"
+    text: "Generátor má na štítku <b>zdánlivý výkon S</b> v kilovoltampérech (kVA). Práci ale koná jen <b>činný výkon P</b> v kilowattech (kW). Spojuje je účiník cos φ: <b>P = S · cos φ</b>. Účiník je nejvýš 1, takže činný výkon nemůže být větší než zdánlivý."
+    priklad: "Generátor 50 kVA při účiníku 0,9: P = 50 kVA · 0,9 = 45 kW."
+  vb7:
+    nazev: "Zkouška agregátu a jeho spaliny"
+    text: "Motor naprázdno se skoro nenamáhá. Slabé palivové čerpadlo, vadný regulátor nebo přepínač se ukážou, až když má napájet <b>skutečný odběr</b>. Bez zátěže se motor navíc zanáší. A každý spalovací motor vypouští <b>oxid uhelnatý</b>. Není vidět ani cítit a v uzavřeném prostoru může zabít během minut."
+  vc1:
+    nazev: "Soustava, která není spojená se zemí"
+    text: "Běžná síť má jeden bod transformátoru spojený se zemí. Když se fáze dotkne kovové kostry, proud se má kudy vrátit a ochrana vypne. V <b>soustavě IT</b> tohle spojení chybí. Při dotyku jednoho vodiče s kostrou se obvod neuzavře a velký proud neteče. Kostry přístrojů jsou přitom na ochranný vodič připojené i tady."
+  vc2:
+    nazev: "Transformátor, který odděluje"
+    text: "V transformátoru jsou dvě vinutí a energie mezi nimi přechází <b>magnetickým polem</b>. Dráty obou stran se nikde nedotýkají. Když výstup záměrně nespojíš se zemí, začíná za transformátorem malá samostatná síť. Říká se mu <b>oddělovací</b> a na operačním sále z něj vychází zdravotnická soustava IT."
+  vc3:
+    nazev: "Proč se na sále nevypíná"
+    text: "Chránič člověka chrání tím, že při úniku proudu <b>vypne</b>. V bytě je to správně. Na sále by ale zhasl i přístroj, který za pacienta dýchá. Životně důležité přístroje proto napájí <b>zdravotnická soustava IT</b>. Když se v ní poprvé poruší izolace, nebezpečný proud neteče, přístroje jedou dál a sál jen dostane výstrahu."
+  vc4:
+    nazev: "Hlídač izolačního stavu"
+    text: "Vodiče v soustavě IT mají být od země dobře izolované. <b>Hlídač izolačního stavu</b> proto bez přestávky měří odpor mezi nimi a zemí. Když klesne pod nastavenou mez, rozsvítí se výstraha a zazní zvuk. Zvuk se smí ztišit, světlo svítí, dokud závada trvá."
+  vc5:
+    nazev: "Když na sále svítí výstraha"
+    text: "První porucha znamená, že se jeden vodič spojil se zemí. Nic se nevypnulo, ale kdyby se porušil <b>i druhý</b>, proud už má kudy téct. Závada se proto hledá co nejdřív. <b>Technik na sále nic neodpojuje sám.</b> Vždycky až po domluvě se zdravotníky, tady se sálovou sestrou. Na přístroji může viset život."
+  vc6:
+    nazev: "Barvy zásuvek na sále"
+    text: "<b>Žlutá</b> zásuvka patří zdravotnické izolované soustavě, tedy přístrojům, které se nesmějí vypnout při první závadě izolace. <b>Oranžová</b> je pro přístroje, které drží pacienta naživu. Je také izolovaná a navíc ji bez přerušení zálohuje UPS s omezeným výkonem. <b>Bílá</b> slouží pro úklid a běžné spotřebiče. Značení si ověř na místě."
+  vc7:
+    nazev: "Proud a pacient"
+    text: "Suchá kůže má velký odpor a proud omezí. Nástroj nebo katetr v těle ji ale obejde a srdci pak může ublížit i <b>méně než miliampér</b>. Proud teče jen mezi místy s různým napětím. Kovové části kolem pacienta se proto vodivě propojí, aby byly všechny na stejném potenciálu. Říká se tomu <b>pospojování</b>."
+
+otazky:
+  a01:
+    karty: [va1]
+    proc: "UPS začne při výpadku sítě hned napájet zátěž z baterie. Zkratka znamená zdroj nepřerušovaného napájení. V nemocnici takhle překlene krátký výpadek nebo dobu, než nastartuje dieselagregát. Přístroje na sále díky tomu ani nebliknou."
+    omyly: ["UPS spotřebu nesnižuje. Část energie se v ní naopak ztratí jako teplo při nabíjení a převodu.", "Ze sítě přichází proud střídavý. Na střídavý se převádí stejnosměrný proud z baterie, ne ze sítě.", "Výkon přístroje je daný jeho konstrukcí. UPS mu jen zajistí stejné napětí, jaké by měl ze sítě."]
+  a02:
+    karty: [va2]
+    proc: "On-line UPS napájí zátěž stále přes střídač, takže při výpadku nemá co přepínat. Síť jen dobíjí baterii a zásobuje střídač. Když vypadne, střídač bere dál z baterie a přístroj nic nepozná. Jednodušší UPS potřebuje na přepnutí několik milisekund, a to citlivému zařízení může vadit."
+    omyly: ["Slovo on-line tu nesouvisí s internetem. Znamená, že střídač je v cestě proudu zapojený pořád.", "Ruční připojení by trvalo minuty a přístroje by mezitím zhasly. UPS musí zareagovat sama.", "Ze střídače vychází střídavý proud, takže napájí běžné přístroje na 230 V."]
+  a03:
+    karty: [va3]
+    proc: "V baterii je přibližně 1,2 kWh energie. Každá ampérhodina při napětí 12 V znamená 12 watthodin a takových ampérhodin je sto. Při rychlém vybíjení se ale dá využít jen část, proto se záloha navrhuje s rezervou."
+    postup: ["Známe U = 12 V a Q = 100 Ah.", "W = U · Q = 12 V · 100 Ah = 1 200 Wh.", "Převod na kilowatthodiny: 1 200 Wh = 1,2 kWh."]
+    omyly: ["0,12 kWh je desetkrát méně. Watthodiny se dělily deseti tisíci místo tisícem.", "12 kWh je desetkrát víc. Watthodiny se dělily jen stem.", "8,3 vyjde, když kapacitu napětím vydělíš, 100 / 12. Energie se ale počítá násobením."]
+  a04:
+    karty: [va4]
+    proc: "Celá řada má 480 V. V sérii se napětí všech baterií sčítají a čtyřicet stejných kusů znamená čtyřicet krát 12 V. Je to stejnosměrné napětí nebezpečné životu, i když každá baterie zvlášť dotykem neohrozí. Proto Bohdan nechal řadu před prací rozpojit na čtyři části."
+    postup: ["Známe 40 baterií, každá má 12 V.", "V sérii se napětí sčítá: U = 40 · 12 V.", "U = 480 V, a to stejnosměrných."]
+    omyly: ["12 V má jedna baterie. Tolik by měla i celá sada, kdyby byly všechny zapojené paralelně.", "52 vyjde, když počet a napětí sečteš místo násobení.", "240 V by mělo jen 20 baterií, tedy polovina řady."]
+  a05:
+    karty: [va3]
+    proc: "Záloha vydrží 30 minut. Zátěž 24 kW by za celou hodinu spotřebovala 24 kWh, ale v bateriích je jen polovina. Vystačí tedy na půl hodiny. Za ten čas musí naběhnout agregát, nebo se provoz musí bezpečně ukončit."
+    postup: ["Známe W = 12 kWh a P = 24 kW.", "t = W / P = 12 kWh / 24 kW = 0,5 h.", "Převod na minuty: 0,5 · 60 = 30, tedy 30 minut."]
+    omyly: ["2 hodiny vyjdou, když dělíš obráceně, výkon energií. Větší zátěž by pak baterii vydržela déle.", "12 minut je jen opsané číslo kilowatthodin. Tak krátce by záloha vydržela při odběru 60 kW.", "50 minut vznikne, když 0,5 h přečteš jako 50 minut. Hodina má ale 60 minut, ne 100."]
+  a06:
+    karty: [va5]
+    proc: "Napětí staré baterie může při zátěži prudce klesnout, i když naprázdno vypadá zdravě. Stárnutím jí vzrostl vnitřní odpor. Bez proudu se to neprojeví, při odběru se na něm napětí ztratí. Viktor to viděl na vlastní oči: z 12,7 V zbylo 8 V. Proto se baterie zkouší pod zátěží nebo se měří její vnitřní odpor."
+    omyly: ["Dvanáctivoltová baterie má mít naprázdno kolem 12,7 V. Hodnotu 24 V by daly dvě v sérii.", "Voltmetr měří i stejnosměrné napětí, jen se přepne na správný rozsah.", "Voltmetr ukazuje právě napětí. Kapacitu z něj nepoznáš, ta se zjišťuje řízeným vybíjením."]
+  a07:
+    karty: [va7]
+    proc: "Při 35 °C vydrží baterie asi dva a půl roku. Chemické děje, které ji ničí, běží v teple rychleji. Přibližné pravidlo říká, že trvalé zvýšení teploty o 10 °C zkrátí život na polovinu. Proto se místnost s bateriemi chladí a hlídá se v ní teplota."
+    postup: ["Rozdíl teplot: 35 − 25 = 10 °C.", "Na každých 10 °C navíc klesne život na polovinu.", "5 / 2 = 2,5, tedy asi dva a půl roku."]
+    omyly: ["Deset let by odpovídalo ochlazení o 10 °C. Teplo život baterie zkracuje, neprodlužuje.", "Pět let platí pro 25 °C. Teplejší místnost stárnutí zrychlí.", "Čtyři a půl roku by znamenalo zkrácení jen o desetinu. Pravidlo mluví o polovině."]
+  a08:
+    karty: [va6]
+    proc: "Kovový předmět by mohl spojit póly baterie a udělat zkrat. Baterie do něj pošle i tisíce ampérů. Prsten se během okamžiku rozpálí, vznikne oblouk a roztavený kov. Vypnout se baterie nedá, takže tomu zabrání jen to, že kov ke svorkám vůbec nepřijde."
+    omyly: ["Dotyk kovu na jednom místě baterii nevybije. Nebezpečné je, když kov spojí oba póly.", "Indukcí ohřívá kov střídavé magnetické pole, třeba v indukční varné desce. Baterie dává stejnosměrný proud.", "Nářadí žádný signál neruší. Jeho izolace chrání člověka před zkratem a před dotykem svorek."]
+  a09:
+    karty: [va6]
+    proc: "Bezpečno tam není, výstup dál napájí baterie. Právě to je úkol UPS: když přívod zmizí, drží napětí sama. Před prací se proto musí odstavit podle návodu, odpojit baterie i výstup a napětí na výstupu ověřit zkoušečkou."
+    omyly: ["Dodávat má co, energii má uloženou v baterii. Přesně pro chvíli bez sítě se UPS pořizuje.", "Zhaslý displej nic nedokazuje, může být vadný nebo vypnutý. Napětí se ověřuje měřením.", "Baterie drží výstup minuty až hodiny, ne jednu sekundu. Po celou tu dobu je tam plné napětí."]
+  a10:
+    karty: [va7]
+    proc: "Místnost se větrá, protože při nabíjení může z olověných baterií unikat vodík. Vzniká, když nabíjecí proud rozkládá vodu v elektrolytu. Se vzduchem tvoří výbušnou směs a stačila by jedna jiskra. Větrání ho odvede dřív, než se nahromadí. Proto se tu také nekouří a nepoužívá otevřený oheň."
+    omyly: ["Nabíjení je chemický děj uvnitř baterie a kyslík ze vzduchu k němu potřeba není.", "Napětí určuje chemie článků a jejich nabití. Výměna vzduchu v místnosti ho nemění.", "Vlhkost napětí nezvyšuje. Mohla by jen časem škodit svorkám, které by zkorodovaly."]
+  b01:
+    karty: [vb1]
+    proc: "Dieselagregát tvoří naftový motor a generátor na společné hřídeli. Motor spaluje naftu a otáčí generátorem, ten mění pohyb na střídavé napětí. Dokud má soustrojí naftu a chlazení, může běžet hodiny i dny. Proto je to hlavní náhradní zdroj nemocnice."
+    omyly: ["Baterie a střídač jsou uvnitř UPS. Ta nic nevyrábí, jen vydává uloženou energii.", "Transformátor a usměrňovač najdeš v napájecím zdroji. Bez sítě ale napětí nevytvoří.", "Elektromotor s kompresorem pohání třeba chladničku. Elektřinu spotřebuje, nevyrobí."]
+  b02:
+    karty: [vb2]
+    proc: "Baterie překlenou dobu, než agregát naběhne. Agregát potřebuje několik sekund na start a některé přístroje nesmějí vypadnout ani na okamžik. Baterie by zase sama vydržela jen desítky minut. Teprve oba zdroje dohromady pokryjí celý výpadek od první chvíle až do konce."
+    omyly: ["Agregát je hlavní zdroj pro dlouhý výpadek a startuje i tehdy, když jsou baterie v pořádku.", "Startovací baterie je jiná, malá a patří k motoru. Tady jde o baterie UPS, které napájejí přístroje.", "Fáze se mezi ně nedělí. Liší se tím, kdy naskočí a jak dlouho vydrží."]
+  b03:
+    karty: [vb4]
+    proc: "Síť a generátor nejsou sfázované a proud mezi nimi by obojí poškodil. Ve chvíli, kdy je jedno napětí nahoře a druhé dole, je mezi zdroji velký rozdíl a skoro nic proud nebrzdí. Generátor by navíc mohl napájet vypnutou síť, na které právě někdo pracuje. Proto má přepínač blokování a pustí vždycky jen jeden zdroj."
+    omyly: ["Obě napětí jsou střídavá, stejnosměrné z nich spojením nevznikne. Škodí jejich okamžitý rozdíl.", "Síť by se snažila strhnout generátor na svůj kmitočet, ne na dvojnásobek. Nebezpečný je náraz proudu při tom.", "O měření spotřeby tu nejde. Nebezpečný je proud mezi zdroji a napětí ve vypnuté síti."]
+  b04:
+    karty: [vb3]
+    proc: "K obvodům s dieselagregátem patří zelená zásuvka. Označuje důležité obvody, které při výpadku převezme náhradní zdroj. Bílé a hnědé zásuvky jsou méně důležité a čekají na návrat sítě. Zdravotník tak i ve stresu hned vidí, kam přístroj zapojit."
+    omyly: ["Bílá patří méně důležitým obvodům, třeba pro úklid. Při výpadku zůstane bez napětí.", "Hnědá je také pro méně důležité obvody a čeká na návrat sítě.", "Šedá v tomhle značení zálohu neznamená. Obvody s agregátem mají barvu zelenou."]
+  b05:
+    karty: [vb3]
+    proc: "Méně důležité obvody zůstanou bez napětí, dokud se síť nevrátí. Náhradní zdroj má omezený výkon, a proto se předem rozhodne, co musí jet a co počká. Kdyby se k němu připojilo všechno, přetížil by se a zhasly by i přístroje, na kterých záleží."
+    omyly: ["Na UPS jsou jen zařízení, která nesmějí vypadnout ani na okamžik. Všechno ostatní by ji rychle vybilo.", "Agregát dodává napětí plné, ale jen důležitým obvodům. S polovičním by přístroje správně nefungovaly.", "Tyto obvody nemají žádnou zásobu energie. Když síť vypadne, zhasnou hned."]
+  b06:
+    karty: [vb1]
+    proc: "Nafta vydrží na 12 hodin běhu při plné zátěži. Každou hodinu ubude 50 litrů a do 600 litrů se takových dávek vejde dvanáct. Dlouhý výpadek může trvat déle, a proto se dopředu plánuje i doplňování paliva."
+    postup: ["Známe zásobu 600 litrů a spotřebu 50 litrů za hodinu.", "Doba běhu je zásoba dělená spotřebou.", "600 / 50 = 12, tedy 12 hodin."]
+    omyly: ["8,3 má číslice z obráceného dělení, 50 / 600 je asi 0,083. Desetinná čárka je navíc na špatném místě.", "30 hodin by nádrž vydržela při spotřebě 20 litrů za hodinu.", "6 hodin by vydržela při dvojnásobné spotřebě, tedy 100 litrech za hodinu."]
+  b07:
+    karty: [vb7]
+    proc: "Zkouška se zátěží ukáže, zda agregát odběr opravdu převezme. Při běhu naprázdno se slabé palivové čerpadlo, špatný regulátor ani vadný přepínač neprojeví. Zjistilo by se to až při skutečném výpadku, a to je pozdě. Motor bez zátěže se navíc zanáší nespáleným palivem a sazemi."
+    omyly: ["Výkon motoru je daný jeho konstrukcí. Zkouškou se nezvýší, jen se ověří.", "Startovací baterii dobíjí nabíječka i tehdy, když motor stojí.", "Magnetické pole v generátoru se vytváří při každém běhu znovu. Do zásoby na rok se nemagnetuje."]
+  b08:
+    karty: [vb7]
+    proc: "Spaliny motoru obsahují jedovatý oxid uhelnatý, který se v uzavřeném prostoru hromadí. Není vidět ani cítit, brání krvi přenášet kyslík a zabíjí během minut. Centrála proto patří ven a daleko od oken. K domu se smí připojit jen přes přepínač, aby její napětí nešlo do sítě."
+    omyly: ["Kmitočet závisí na otáčkách motoru, ne na místě, kde centrála stojí.", "Rušení rozvodu nikoho nezabije. Nebezpečné jsou spaliny, které nemají kudy odejít.", "Generátor vyrábí střídavý proud v teple i v zimě, stačí, že se točí."]
+  b09:
+    karty: [vb6]
+    proc: "Agregát dodá činný výkon 80 kW. Ze zdánlivého výkonu 100 kVA se při účiníku 0,8 mění v užitečnou práci jen osm desetin. Zbytek proudu jen kmitá mezi generátorem a spotřebiči, ale vodiče i generátor zatěžuje."
+    postup: ["Známe S = 100 kVA a cos φ = 0,8.", "Vzorec: P = S · cos φ.", "P = 100 kVA · 0,8 = 80 kW."]
+    omyly: ["100 kW by platilo jen při účiníku 1, kdy je činný výkon stejný jako zdánlivý.", "125 vyjde, když účiníkem dělíš místo násobení. Činný výkon by byl větší než zdánlivý, a to nejde.", "60 je jalový výkon v kilovarech, vyjde z √(100² − 80²). Ten užitečnou práci nekoná."]
+  b10:
+    karty: [vb5]
+    proc: "Součet záběrových proudů by agregát přetížil. Motor bere při rozběhu několikanásobek běžného proudu. Kdyby naskočily všechny naráz, napětí a kmitočet generátoru by se propadly a mohl by se zastavit. Když se připojují jeden po druhém, špička předchozího motoru už mezitím odezní."
+    omyly: ["Směr otáčení určuje pořadí fází, ne to, kolik motorů se rozbíhá zároveň.", "Agregát napájí i víc motorů najednou, jen se nesmějí rozbíhat ve stejnou chvíli.", "Nabíjení baterií může chvíli počkat. Problém je náraz proudu, který generátor neunese."]
+  c01:
+    karty: [vc1]
+    proc: "V soustavě IT nejsou živé vodiče přímo spojené se zemí. V domě je uzel transformátoru uzemněný, takže při dotyku fáze s kostrou teče velký proud a ochrana vypne. V soustavě IT se proud nemá kudy vrátit, a proto při první závadě velký proud neteče."
+    omyly: ["Ochranné pospojování má. Na sále je naopak velmi důležité, protože srovnává potenciál kovových částí.", "IT je tu označení druhu elektrické sítě, s informačními technologiemi nesouvisí. Vede obyčejný proud.", "Napětí je střídavé jako jinde. Stejnosměrný proud by oddělovacím transformátorem neprošel."]
+  c02:
+    karty: [vc3, vc5]
+    proc: "Soustava běží dál a hlídač ohlásí poruchu světlem a zvukem. Vodič se sice spojil s kostrou, ale síť sálu není uzemněná, takže se obvod neuzavřel. Personál může dokončit výkon. Vadný přístroj se pak najde a vyřadí, ale odpojuje se vždycky až po domluvě se sálovou sestrou, nikdy na vlastní pěst."
+    omyly: ["Vypnutí by mohlo ohrozit pacienta. Právě proto má sál soustavu, která první poruchu přečká.", "Na agregát se přechází při výpadku sítě. Porucha izolace v jednom přístroji síť nevypne.", "Napětí se nemění. Přístroje dál potřebují svých 230 V, na 24 V by přestaly fungovat."]
+  c03:
+    karty: [vc3]
+    proc: "Obyčejný chránič by při poruše vypnul i přístroj, na kterém závisí život. Chrání totiž tím, že přeruší napájení, a to je tady nebezpečné. Soustava IT dokáže obojí: při první poruše nedovolí, aby tekl nebezpečný proud, a přitom nechá přístroj běžet."
+    omyly: ["Chrániče se běžně vyrábějí i jednofázové, bývají v každém novějším bytě.", "Malý unikající proud má skoro každý přístroj, i lékařský. Chránič by kvůli němu mohl vypnout i zbytečně.", "Chránič jen porovnává proud tam a zpátky a měření srdce neruší. Vadí to, že vypíná."]
+  c04:
+    karty: [vc5]
+    proc: "Druhá porucha už může způsobit zkrat. Po té první je jeden vodič spojený se zemí a soustava přišla o svou hlavní výhodu. Když se poruší i druhý, obvod se uzavře a ochrany přístroje vypnou. Čas mezi oběma poruchami je potřeba využít. Co se odpojí a kdy, se ale vždycky nejdřív domluví se sálovou sestrou."
+    omyly: ["Hlídač se po hodině nevypíná a sál také ne. Světelná výstraha trvá, dokud trvá závada.", "Porucha izolace napětí mezi vodiči nezvýší. Jen spojí jeden z nich se zemí.", "Transformátor odděluje dál, první porucha ho nepoškodí. Ohrožuje až spojení druhého vodiče."]
+  c05:
+    karty: [vc2]
+    proc: "Soustavu oddělenou od země vytvoří oddělovací transformátor. Energie přes něj přejde magnetickým polem a vodiče obou stran nikde spojené nejsou. Výstup se se zemí záměrně nespojuje, takže za transformátorem vzniká samostatná síť jen pro sál."
+    omyly: ["Jistič vypíná při přetížení a zkratu. Dokud je zapnutý, je sál vodivě spojený se sítí.", "Přepěťová ochrana svádí krátké nárazy napětí do země. Síť od země neodděluje.", "Měnič mění kmitočet, třeba aby řídil otáčky motoru. K oddělení sálu od země neslouží."]
+  c06:
+    karty: [vc4]
+    proc: "Hlídač neustále měří izolační odpor vodičů proti zemi. Dokud je izolace zdravá, je odpor velký. Když ho prodřený kabel srazí pod nastavenou mez, rozsvítí se výstraha a zazní zvuk. Zvuk se smí ztišit, světlo svítí až do odstranění závady."
+    omyly: ["Spotřebu počítá elektroměr. O stavu izolace neříká nic.", "Délka operace s izolací nesouvisí. Hlídač měří pořád, i když se zrovna neoperuje.", "Přehřátí transformátoru se také sleduje, ale to je jiný úkol. Tenhle přístroj hlídá izolaci."]
+  c07:
+    karty: [vc6]
+    proc: "Nesmí, oranžová zásuvka patří přístrojům pro životní funkce. Jsou to velmi důležité obvody napájené bez přerušení ze zdroje, který má omezený výkon. Mycí stroj by z něj ukusoval zálohu a v nejhorší chvíli by ho mohl přetížit. Úklid patří do bílých zásuvek."
+    omyly: ["Akutní případ může přijít kdykoli a zapomenutý stroj by zásuvku blokoval. Zákaz proto platí pořád.", "Pro úklid slouží bílá zásuvka. Oranžová označuje velmi důležité obvody.", "Napětí je v ní střídavé jako jinde. Stroj tam nepatří kvůli účelu zásuvky a výkonu zálohy."]
+  c08:
+    karty: [vc7]
+    proc: "Propojují se proto, aby mezi nimi nebyl rozdíl napětí. Bez rozdílu napětí nemá co protlačit proud, ani když se pacient dotýká stolu i přístroje zároveň. I malé napětí by tu mohlo být nebezpečné, proto pospojování drží všechno na stejném potenciálu."
+    omyly: ["Magnetismus se propojením neodstraní a pacienta neohrožuje. Hlídá se rozdíl napětí.", "S teplem od světel vodivé propojení nepomůže, to řeší chlazení a vhodná svítidla.", "Pracovní proud vedou vodiče v kabelech. Pospojováním za běžného provozu skoro nic neteče."]
+  c09:
+    karty: [vc6]
+    proc: "Žlutá zásuvka označuje zdravotnickou izolovanou soustavu. Patří do ní přístroje, které se nesmějí vypnout při první závadě izolace. Úklid a běžné spotřebiče mají zásuvky bílé. Kdyby se barvy pletly, mohl by důležitý přístroj při závadě zhasnout."
+    omyly: ["Úklidové a údržbářské stroje patří do bílých zásuvek.", "Obvody bez zálohy mívají zásuvky bílé nebo hnědé. Žlutá ukazuje na izolovanou soustavu.", "Zásuvka mimo provoz se označuje štítkem a odpojí se. Barva zásuvky říká, ke které síti patří."]
+  c10:
+    karty: [vc7]
+    proc: "Nástroje v těle obcházejí kůži, která jinak proud brzdí. Suchá kůže má velký odpor a zdravého člověka částečně chrání. Přes katetr nebo nástroj se ale proud může dostat rovnou k srdci a tomu může ublížit i méně než miliampér. Proto mají sály přísnější pravidla než chodba."
+    omyly: ["Větší odpor kůže by pacienta chránil víc, ne méně. Nástroj v těle kůži úplně obejde.", "Stůl napětí nevyrábí ani nezesiluje. Je propojený s ostatním kovem, aby na něm žádné nebylo.", "Sterilní znamená bez mikrobů a s vodivostí to nesouvisí. Rozhoduje, že nástroj je uvnitř těla."]

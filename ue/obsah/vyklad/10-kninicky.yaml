@@ -1,0 +1,201 @@
+karty:
+  va1:
+    nazev: "Pole kolem vodiče s proudem"
+    text: "Kolem každého vodiče, kterým teče proud, vzniká magnetické pole. Kreslí se pomocí <b>siločar</b>, myšlených čar, které ukazují jeho směr. Siločára nikde nezačíná ani nekončí, je uzavřená. Pomůže <b>pravidlo pravé ruky</b>: natáhni palec ve směru proudu a prsty zahni kolem drátu. Ukazují, kudy pole vodič obíhá."
+  va2:
+    nazev: "Cívka a elektromagnet"
+    text: "Když drát navineš do cívky, míří pole všech závitů uvnitř <b>stejným směrem</b>. Každý další závit tak k poli něco přidá a větší proud taky. Ještě víc udělá <b>železné jádro</b>: železo se samo zmagnetizuje a pole zesílí třeba stokrát i víc. Plast, dřevo ani vzduch to neumí."
+  va3:
+    nazev: "Jak silné je pole"
+    text: "Sílu pole v jednom místě udává <b>magnetická indukce B</b>. Jejím měřítkem je <b>tesla</b> (T). Na obrázku ji poznáš podle hustoty siločar: kde jsou nejblíž u sebe, tam je pole nejsilnější. U tyčového magnetu vystupují siločáry ze severního <b>pólu</b> na jednom konci a vracejí se do jižního na druhém. U konců se tlačí k sobě."
+  va4:
+    nazev: "Síla na vodič v poli"
+    text: "Na vodič s proudem v cizím magnetickém poli působí síla. Když je vodič kolmo k poli, platí <b>F = B · I · l</b>. Dosaď indukci v teslech, proud v ampérech a délku v metrech, síla vyjde v <b>newtonech</b> (N). Směr síly určuje směr proudu a směr pole. Obrať jedno z nich a síla zamíří opačně. Na tom stojí elektromotory."
+    priklad: "B = 0,2 T, I = 10 A, l = 0,3 m: F = 0,2 · 10 · 0,3 = 0,6 N."
+  va5:
+    nazev: "Dva vodiče vedle sebe"
+    text: "Každý ze dvou souběžných vodičů leží v poli toho druhého, takže na něj působí síla. Ta vodič tlačí <b>ze silnějšího pole do slabšího</b>. Když proudy tečou stejným směrem, jejich pole se v mezeře mezi vodiči zeslabují a na vnějších stranách zesilují. U opačných proudů je to naopak."
+  va6:
+    nazev: "Proč se vinutí hřeje"
+    text: "Drát cívky má odpor a proud v něm mění elektrickou energii v teplo: <b>P = R · I²</b>. Děje se to i tehdy, když magnet jen klidně drží. Teplý drát má větší odpor, proud proto klesne a s ním i síla magnetu. Pomáhá silnější drát, chlazení a přestávky na vychladnutí."
+  va7:
+    nazev: "Nasycené jádro a vzduchová mezera"
+    text: "Železo umí pole zesílit jen do určité meze. Potom je <b>nasycené</b> a cívka ztratí velkou část své indukčnosti, tedy schopnosti bránit změnám proudu. <b>Vzduchová mezera</b> v jádře klade magnetickému toku mnohem větší odpor než železo. Pole v jádře při stejném proudu zeslabí, takže k mezi dojde až při větším proudu."
+  vb1:
+    nazev: "Magnetický tok a jeho změna"
+    text: "<b>Magnetický tok</b> říká, kolik pole prochází celou plochou cívky. Je to indukce krát plocha a měří se ve <b>weberech</b> (Wb). Tesla patří indukci, tedy toku na jeden metr čtvereční. V cívce se objeví napětí, jen když se tok <b>mění</b>, třeba když se magnet hýbe nebo když se mění proud, který pole vytváří. Klidný magnet v klidné cívce nedá nic."
+  vb2:
+    nazev: "Faradayův zákon"
+    text: "Napětí v cívce je tím větší, čím víc má závitů a čím <b>rychleji</b> se tok mění: <b>U = N · ΔΦ / Δt</b>. N je počet závitů, ΔΦ změna toku ve weberech a Δt doba té změny v sekundách. Když stejná změna proběhne za třetinu času, napětí je trojnásobné."
+    priklad: "100 závitů, změna 0,02 Wb za 0,1 s: U = 100 · 0,02 / 0,1 = 20 V."
+  vb3:
+    nazev: "Vodič, který se pohybuje"
+    text: "Napětí vznikne i v rovném vodiči, když se pohybuje v magnetickém poli a protíná siločáry. Při pohybu kolmo k poli platí <b>U = B · l · v</b>. B je indukce v teslech, l délka vodiče v metrech a v rychlost v metrech za sekundu. Když se vodič zastaví, napětí zmizí."
+    priklad: "B = 0,4 T, l = 0,5 m, v = 6 m/s: U = 0,4 · 0,5 · 6 = 1,2 V."
+  vb4:
+    nazev: "Lenzův zákon"
+    text: "Když je k cívce připojený spotřebič, teče jí indukovaný proud a ten má vlastní magnetické pole. To vždycky <b>brání změně</b>, která proud vyvolala. Přibližující se magnet cívka odpuzuje, vzdalující se přitahuje. Musíš ji proto přetlačit a tvoje práce se mění v elektrickou energii. Bez proudu nic nebrzdí."
+  vb5:
+    nazev: "Cívka brání změně proudu"
+    text: "Když se v cívce mění proud, mění se i její vlastní pole a indukuje v ní napětí. To se snaží proud udržet, jaký byl: <b>U = L · ΔI / Δt</b>. L je <b>indukčnost</b> v henry (H), ΔI změna proudu a Δt její doba. Při rychlém vypnutí je doba nepatrná, takže napětí vyskočí i na tisíce voltů a přeskočí mezi kontakty."
+    priklad: "L = 0,2 H, proud klesne o 3 A za 0,05 s: U = 0,2 · 3 / 0,05 = 12 V."
+  vb6:
+    nazev: "Kam s energií cívky"
+    text: "V magnetickém poli cívky je uložená energie a při vypnutí musí někam odejít. Když proudu nedáš jinou cestu, vznikne <b>napěťová špička</b>, která zničí tranzistor nebo opálí kontakt. Cestu nabídne <b>dioda</b> zapojená vedle cívky. Při provozu je obráceně, proto nevede. Pomáhá i zhášecí rezistor nebo varistor."
+  vb7:
+    nazev: "Kde indukce pracuje"
+    text: "Střídavý proud v cívce vytváří pole, které se pořád mění. Stačí dát do něj druhou cívku a objeví se v ní napětí, tak pracuje <b>transformátor</b>. Když do něj dáš kovové dno hrnce, vzniknou v něm proudy a zahřejí ho, tak pracuje <b>indukční deska</b>. Topidlo a žárovka jen hřejí odporem, akumulátor pracuje chemicky."
+  vc1:
+    nazev: "Otáčky, póly a kmitočet"
+    text: "Rotor má magnetické póly, vždy ve dvojicích severní a jižní. Jedna <b>pólová dvojice</b> udělá za otáčku jeden kmit napětí. Kmitočet je <b>f = p · n / 60</b>, kde p je počet dvojic a n otáčky za minutu. Šedesátkou se minuty převádějí na sekundy. Otočením vzorce: <b>n = 60 · f / p</b>. Dvakrát víc dvojic znamená poloviční otáčky."
+    priklad: "8 pólů je p = 4. Pro 50 Hz: n = 60 · 50 / 4 = 750 ot/min. Zpátky: 4 · 750 / 60 = 50 Hz."
+  vc2:
+    nazev: "Rotor a stator"
+    text: "<b>Rotor</b> je část generátoru, která se točí. Má na sobě póly a jeho magnetické pole se otáčí s ním. <b>Stator</b> stojí okolo a má vinutí, tedy cívky. Kolem nich střídavě procházejí severní a jižní póly, takže se v nich pole pořád mění. Jen kde se pole vůči vinutí mění, tam se indukuje střídavé napětí."
+  vc3:
+    nazev: "Budicí proud"
+    text: "Rotor většího generátoru je elektromagnet. Napájí ho <b>stejnosměrný budicí proud</b>, aby jeho póly zůstávaly pořád stejné. Větší budicí proud znamená silnější pole. U generátoru, který pracuje sám, se tím řídí napětí. Kmitočet se tak nezmění, ten určují otáčky a počet pólů."
+  vc4:
+    nazev: "Fázování k síti"
+    text: "Síť je jako rozjetý vlak: kdo chce nastoupit, musí jet stejně rychle a být ve správném místě. Vlna napětí generátoru musí být stejně vysoká jako vlna sítě, kmitat stejně rychle a procházet nulou ve stejný okamžik. Místu, kde vlna ve svém kmitu právě je, se říká <b>fáze</b>. Když něco nesedí, vznikne při připojení ráz proudu."
+  vc5:
+    nazev: "Účinnost soustrojí"
+    text: "Voda dodá soustrojí <b>příkon P₁</b>, generátor odevzdá <b>výkon P₂</b>. Účinnost η je jejich podíl, η = P₂ / P₁. Zbytek se ztratí třením, teplem a prouděním. Potřebný příkon spočítáš <b>P₁ = P₂ / η</b> a musí být vždycky větší než výkon. Účinnost dosazuj jako desetinné číslo, 80 % je 0,8."
+    priklad: "Výkon 270 kW, účinnost 90 %: P₁ = 270 kW / 0,9 = 300 kW."
+  vc6:
+    nazev: "Megawatty a vyrobená energie"
+    text: "<b>Megawatt</b> (MW) je milion wattů, tedy tisíc kilowattů. Výkon elektrárny říká, jak rychle umí energii dodávat, ne kolik jí už dodala. Vyrobená energie se počítá v kilowatthodinách a je to výkon krát čas. U vodní elektrárny závisí na tom, jak dlouho běží a kolik vody má."
+    priklad: "2 MW = 2 000 kW. Za 3 h plného výkonu: 2 000 kW · 3 h = 6 000 kWh."
+  vc7:
+    nazev: "Přečerpávací elektrárna"
+    text: "Zvednout těžkou věc stojí práci. Ta se neztratí, věc má nahoře <b>polohovou energii</b> a při cestě dolů ji vrátí. Přečerpávací elektrárna má dvě nádrže v různé výšce. Když je elektřiny přebytek, stroj čerpá vodu nahoru. Když chybí, voda teče dolů přes turbínu a tentýž stroj běží jako generátor."
+
+otazky:
+  a01:
+    karty: [va1]
+    proc: "Siločáry jsou kružnice kolem vodiče a všechny mají střed uprostřed drátu. Vodič vypadá ze všech stran stejně, takže i pole je kolem něj dokola stejné. S rostoucí vzdáleností slábne. Směr určíš pravou rukou: palec ukazuje proud, zahnuté prsty siločáry."
+    omyly: ["Rovnoběžně s osou míří pole uvnitř dlouhé cívky. Kolem rovného drátu pole obíhá.", "Paprskovitě od vodiče míří siločáry elektrického pole. Magnetické jsou uzavřené dokola.", "Spirála by na konci drátu začínala a někde končila. Magnetické siločáry ale začátek ani konec nemají."]
+  a02:
+    karty: [va2]
+    proc: "Elektromagnet zesílí víc závitů, větší proud a železné jádro. Pole jednotlivých závitů se sčítají a každý závit přispívá tím víc, čím větší proud jím teče. Železo se v poli samo zmagnetizuje a mnohonásobně ho zesílí. Větší proud ale vinutí víc hřeje, a to je potřeba hlídat."
+    omyly: ["Delší přívod má větší odpor, takže proud i síla magnetu spíš trochu klesnou.", "S vyšším kmitočtem klade cívka střídavému proudu větší odpor, proud klesne a pole zeslábne.", "Plast se nezmagnetizuje, pole by bylo skoro jako bez jádra."]
+  a03:
+    karty: [va3]
+    proc: "Magnetická indukce B se měří v teslech, značka je T. Říká, jak silné pole v daném místě je. Magnetka na lednici má jen tisíciny až setiny tesly, magnetická rezonance v nemocnici obvykle 1,5 až 3 T."
+    omyly: ["Henry je jednotka indukčnosti cívky, tedy toho, jak moc brání změnám proudu.", "Siemens je jednotka vodivosti, převrácená hodnota ohmu.", "Coulomb je jednotka elektrického náboje. Jeden coulomb proteče při proudu 1 A za sekundu."]
+  a04:
+    karty: [va4]
+    proc: "Na vodič působí síla 3 N, asi jako tíha předmětu o hmotnosti 300 g. Roste s indukcí, s proudem i s délkou vodiče v poli, protože se silou přidává každý kousek drátu. Na stejném principu pracují elektromotory, jen mají takových vodičů hodně vedle sebe."
+    postup: ["Známe B = 0,3 T, I = 20 A a l = 0,5 m.", "Vodič je kolmo k poli, platí F = B · I · l.", "F = 0,3 · 20 · 0,5 = 3 N."]
+    omyly: ["0,03 N je stokrát méně, chyba je v desetinných čárkách.", "30 N je desetkrát víc, ujela jedna desetinná čárka.", "10 vyjde, když vynásobíš jen proud a délku. Chybí indukce pole 0,3 T."]
+  a05:
+    karty: [va4]
+    proc: "Motor se začne točit na druhou stranu. Směr síly na vodiče rotoru závisí na směru proudu a na směru pole. Pole magnetů zůstalo stejné, proud se obrátil, a tak se obrátí i síla. Kdyby se obrátilo pole i proud zároveň, točil by se motor stejně jako předtím."
+    omyly: ["Zastavil by se bez proudu. Tady proud teče dál, jen opačným směrem, takže síla působí taky.", "Stejně by se točil, jen kdyby se s proudem obrátilo i pole. To ale permanentní magnety neumí.", "Teplo ve vinutí vzniká při obou směrech proudu stejně. Síla nezmizí, jen změní směr."]
+  a06:
+    karty: [va5]
+    proc: "Vodiče se přitahují. V mezeře mezi nimi míří pole prvního a druhého vodiče proti sobě, takže je tam pole slabší než venku. Síla oba tlačí do slabšího pole, tedy k sobě. Opačné proudy se odpuzují. Při zkratu jsou proudy a síly obrovské, proto se přípojnice v rozvaděčích pevně uchycují."
+    omyly: ["Odpuzují se vodiče s opačnými proudy, třeba dvě žíly jednoho kabelu ke spotřebiči.", "Každý vodič leží v poli toho druhého. U malých proudů je síla nepatrná, ale nulová není.", "Oblouk vzniká, když se rozpojí kontakt nebo vysoké napětí prorazí vzduch. Směr proudů ho nevyvolá."]
+  a07:
+    karty: [va6]
+    proc: "Přehřívá se proto, že proud v odporu vinutí mění energii v teplo. Ztráty jsou P = R · I², takže dvojnásobný proud hřeje čtyřikrát víc. Teplota navíc zvýší odpor drátu, proud klesne a magnet slábne. Proto zdvih na hrázi po pár minutách břemeno pustil."
+    omyly: ["Pole železo netaví, to by muselo mít přes 1 500 °C. Teplo vzniká v drátu vinutí.", "Jádro i vinutí stojí, nic se o sebe netře. Tření hřeje ložiska motorů, ne elektromagnet.", "Obyčejný zdroj drží napětí stálé. Zahřátému vinutí roste odpor, takže proud naopak klesá."]
+  a08:
+    karty: [va3]
+    proc: "Nejsilnější je pole na pólech, tedy na koncích magnetu. Siločáry tam z magnetu vystupují a zase se do něj vracejí, takže jsou nejhustší. Hustota siločar ukazuje sílu pole. Ověříš to na kancelářských sponkách: na koncích jich magnet udrží nejvíc, uprostřed skoro žádnou."
+    omyly: ["Uprostřed je pole venku u magnetu nejslabší, sponky se tam skoro nechytí.", "Stejné pole by mělo všude stejně husté siločáry. U konců jsou ale mnohem hustší než uprostřed.", "Se vzdáleností pole rychle slábne, pět centimetrů nad magnetem je mnohem slabší než u pólu."]
+  a09:
+    karty: [va7]
+    proc: "Vzduchová mezera omezí nasycení jádra při velkém proudu. Vzduch klade magnetickému toku mnohem větší odpor než železo, takže při stejném proudu je v jádře menší pole. Nasytí se tedy až při větším proudu a tlumivka zůstane tlumivkou. Cenou je menší indukčnost při malých proudech."
+    omyly: ["Pole zesiluje železo, vzduch ne. Mezera pole v jádře naopak zeslabí.", "Mezera bývá jen zlomek milimetru až pár milimetrů a chladit nemá. Teplo odvádí povrch jádra a vinutí.", "Proti korozi chrání lak. Mezera by naopak vlhkost pustila dovnitř."]
+  a10:
+    karty: [va2]
+    proc: "Pole uvnitř zesílí, protože se pole všech závitů sčítají. Proud v každém závitu obíhá stejným směrem, a tak i jeho pole míří uvnitř cívky na stejnou stranu. V dlouhé cívce je proto uvnitř silné a skoro stejnorodé pole, venku je slabé."
+    omyly: ["Vyrušilo by se, kdyby půlka závitů byla navinutá obráceně. Tady teče proud všude stejným směrem.", "Rovný drát má jen jedno slabé pole kolem sebe. V cívce se jich uvnitř sejde tolik, kolik je závitů.", "Proud vytváří magnetické pole a navinutím se jeho druh nezmění. Elektrické pole je hlavně mezi deskami kondenzátoru."]
+  b01:
+    karty: [vb1]
+    proc: "Napětí se v cívce indukuje, když se mění magnetický tok, který jí prochází. Rozhoduje změna, ne samotná přítomnost pole. Může se pohybovat magnet nebo cívka, nebo se mění proud, který pole vytváří. Klidný magnet nedá nic, i kdyby byl sebesilnější."
+    omyly: ["Klidný magnet má stálé pole. Tok se nemění, napětí je nula.", "Teplota napětí nevyrobí. Studené vinutí má jen o něco menší odpor.", "Stálý proud vytváří stálé pole. Napětí se indukuje jen ve chvíli, kdy proud zapneš nebo vypneš."]
+  b02:
+    karty: [vb2]
+    proc: "Indukuje se napětí 4 V. Jeden závit by při téhle změně dal jen 0,02 V. Cívka jich má 200, všechny jsou zapojené za sebou a jejich napětí se sčítají. Proto mají cívky generátorů a transformátorů tolik závitů."
+    postup: ["Známe N = 200, ΔΦ = 0,01 Wb a Δt = 0,5 s.", "U = N · ΔΦ / Δt.", "Jeden závit: 0,01 / 0,5 = 0,02 V.", "Celá cívka: 200 · 0,02 V = 4 V."]
+    omyly: ["0,04 V je stokrát méně, chyba je v desetinných čárkách.", "2 vyjde, když závity vynásobíš změnou toku, ale nevydělíš dobou 0,5 s.", "400 vyjde, když závity vydělíš časem a změnu toku 0,01 Wb vynecháš."]
+  b03:
+    karty: [vb3]
+    proc: "Ve vodiči se indukují 2 V. Elektrony v něm se pohybují s ním a magnetické pole je tlačí k jednomu konci, takže mezi konci vznikne napětí. Čím silnější pole, delší vodič a rychlejší pohyb, tím je větší. Z toho vychází generátor, jen se v něm pohyb nahradil otáčením."
+    postup: ["Známe B = 0,5 T, l = 0,4 m a v = 10 m/s.", "Pohyb je kolmo k poli, platí U = B · l · v.", "U = 0,5 · 0,4 · 10 = 2 V."]
+    omyly: ["0,2 vyjde, když zapomeneš na rychlost a vynásobíš jen pole a délku.", "20 V je desetkrát víc, ujela desetinná čárka.", "5 vyjde, když vynásobíš jen pole a rychlost a vynecháš délku 0,4 m."]
+  b04:
+    karty: [vb2]
+    proc: "Napětí se zdvojnásobí. Stejná změna magnetického toku proběhne za polovinu času a čas je ve vzorci U = N · ΔΦ / Δt pod zlomkovou čárou. Zároveň se zdvojnásobí i kmitočet, protože se póly u cívky střídají dvakrát rychleji."
+    omyly: ["Na polovinu by napětí kleslo při polovičních otáčkách.", "Nezměnilo by se, jen kdyby na rychlosti nezáleželo. Ta ale rozhoduje, v klidu je napětí nula.", "Čtyřnásobný by byl výkon na stejném odporu, protože roste s druhou mocninou napětí. Napětí samo jen dvakrát."]
+  b05:
+    karty: [vb4]
+    proc: "Hůř to jde proto, že indukovaný proud vytváří pole proti pohybu. Tak zní Lenzův zákon. Energie na svícení musí odněkud přijít a dodává ji ten, kdo točí klikou. Když žárovku odpojíš, napětí zůstane, ale proud neteče a klika jde lehce."
+    omyly: ["Ložiska jsou stále stejná a elektrický spotřebič do nich nezasahuje. Brzdí magnetické pole proudu.", "Hmotnost magnetu se nemění, i když žárovka svítí. Změnila se síla, která proti němu působí.", "Magnet svou sílu při běžném provozu neztrácí. Energii bere žárovka z práce tvé ruky."]
+  b06:
+    karty: [vb5]
+    proc: "Vznikne vysoké napětí a na kontaktu přeskočí oblouk. Cívka brání změně proudu a snaží se ho udržet. Když proud zmizí za tisícinu sekundy, je změna tak rychlá, že napětí vyskočí na stovky až tisíce voltů. Proto se používá dioda, zhášecí rezistor nebo varistor."
+    omyly: ["Energie z pole cívky nezmizí. Když nemá kudy odejít, udělá na rozpojeném kontaktu oblouk.", "Vypnutá cívka jen pomalu chladne na teplotu okolí. Pod ni se dostat nemůže.", "Napěťová špička má sice opačnou polaritu, ale trvá jen chvilku. Jakmile proud zanikne, je napětí nula."]
+  b07:
+    karty: [vb1]
+    proc: "Magnetický tok se měří ve weberech, značka je Wb. Tok je součin indukce a plochy, takže jeden weber je jedna tesla na ploše jednoho metru čtverečního. Říká tedy, kolik pole projde celou cívkou, ne jak silné je v jednom bodě."
+    omyly: ["V teslech se měří magnetická indukce, tedy hustota toku na jeden metr čtvereční.", "V henry se měří indukčnost cívky.", "Ve voltampérech se měří zdánlivý výkon, třeba u transformátorů."]
+  b08:
+    karty: [vb5]
+    proc: "Indukuje se napětí 100 V. Proud 2 A zmizí za setinu sekundy, a to odpovídá změně 200 A za sekundu. Polovina henry z toho udělá 100 V. Při rychlejším vypnutí by napětí bylo ještě vyšší, proto malé relé na 12 V dokáže zničit tranzistor."
+    postup: ["Známe L = 0,5 H, ΔI = 2 A a Δt = 0,01 s.", "U = L · ΔI / Δt.", "U = 0,5 · 2 / 0,01 = 100 V."]
+    omyly: ["1 vyjde, když vynásobíš indukčnost a změnu proudu, ale nevydělíš časem.", "25 vyjde, když změnou proudu dělíš místo násobení.", "0,01 vyjde, když časem násobíš místo dělení. Pomalejší vypnutí by pak dávalo větší napětí."]
+  b09:
+    karty: [vb6]
+    proc: "Dioda odvede proud při vypnutí a zabrání napěťové špičce. Cívka chce proud udržet a dioda mu nabídne okruh, ve kterém klidně dozní. Spínací tranzistor tak nedostane vysoké napětí. Za provozu je dioda zapojená v závěrném směru vůči napájení, takže jí proud neteče."
+    omyly: ["Na sepnutí dioda vliv nemá. Odpadnutí relé dokonce trochu zpomalí, protože proud doznívá déle.", "Dioda pouští proud jen jedním směrem, takže střídavý umí usměrnit. Opačně to s ní nejde.", "Napětí na cívce určuje zdroj. Dioda ho nezvyšuje, naopak při vypnutí nedovolí, aby vyskočilo."]
+  b10:
+    karty: [vb7]
+    proc: "Indukci využívá transformátor a indukční varná deska. V obou se střídavým proudem mění magnetické pole. V transformátoru tím vznikne napětí v druhé cívce, v desce proud přímo ve dně hrnce, a ten ho ohřeje. Proto deska potřebuje hrnec z magnetického kovu a sklo pod ním se hřeje jen od něj."
+    omyly: ["Vlákno žárovky svítí, protože ho proud na jeho odporu rozžhaví. Měnící se pole k tomu nepotřebuje.", "V akumulátoru vzniká napětí chemickou reakcí, bez magnetického pole a bez pohybu.", "Rezistor topidla hřeje stejně i na stejnosměrný proud. Teplo dělá jeho odpor, ne indukce."]
+  c01:
+    karty: [vc1]
+    proc: "Dvoupólový generátor musí mít 3 000 ot/min. Dva póly jsou jedna pólová dvojice a ta udělá za otáčku jeden kmit. Na 50 kmitů za sekundu je tedy potřeba 50 otáček za sekundu. Tak rychle se točí hlavně parní turbíny, vodní jsou mnohem pomalejší."
+    postup: ["Dva póly znamenají p = 1.", "n = 60 · f / p.", "n = 60 · 50 / 1 = 3 000 ot/min."]
+    omyly: ["1 500 vyjde, když dosadíš počet pólů místo dvojic. Tolik otáček má stroj se čtyřmi póly.", "50 je počet otáček za sekundu. Za minutu jich je šedesátkrát víc.", "300 ot/min stačí stroji s 20 póly, tedy s deseti dvojicemi."]
+  c02:
+    karty: [vc1]
+    proc: "Generátor dává 50 Hz. Za minutu udělá 500 otáček a při každé vznikne šest kmitů, dohromady 3 000 kmitů za minutu. Na sekundu jich připadá 50. Pomalé stroje mají proto hodně pólů, tenhle dvanáct."
+    postup: ["Známe p = 6 a n = 500 ot/min.", "f = p · n / 60.", "f = 6 · 500 / 60 = 50 Hz."]
+    omyly: ["25 vyjde, když šest dvojic spočítáš jako šest pólů, tedy s p = 3.", "100 vyjde, když místo šesti dvojic dosadíš dvanáct pólů.", "12 je počet pólů stroje, ne kmitočet."]
+  c03:
+    karty: [vc2]
+    proc: "Střídavé napětí se indukuje ve vinutí statoru, kterým prochází točivé pole rotoru. Stator stojí, ale póly rotoru kolem něj běží, takže se magnetický tok v jeho cívkách pořád mění. Velký proud se ze stojícího vinutí navíc snadno odvádí. U malých strojů může být uspořádání opačné."
+    omyly: ["Ložiska jen drží hřídel. Žádné vinutí v nich není.", "Turbína mění energii vody v otáčení. Elektřina vzniká až v generátoru na společné hřídeli.", "Budicí vinutí se točí spolu se svým polem, takže se pro něj pole nemění. Teče jím stejnosměrný proud."]
+  c04:
+    karty: [vc1]
+    proc: "Mnoho pólů mají proto, aby i při malých otáčkách dávaly 50 Hz. Kmitočet závisí na součinu pólových dvojic a otáček. Velké oběžné kolo ve vodě se rychle točit nemůže, a tak se málo otáček vyrovná větším počtem pólů. Za jednu otáčku pak vznikne víc kmitů."
+    omyly: ["Výšku napětí určují závity, síla pole a rychlost. Počet pólů se volí kvůli kmitočtu a transformátor zůstane potřeba.", "Otáčky udává voda a turbína na společné hřídeli. Póly rotor neurychlí.", "I mnohapólový rotor potřebuje magnetické pole. Když jsou jeho póly elektromagnety, musí se budit."]
+  c05:
+    karty: [vc4]
+    proc: "Souhlasit musí napětí, kmitočet a fáze. Teprve potom mají generátor a síť v každém okamžiku stejné napětí, takže po sepnutí mezi nimi skoro žádný proud neproteče. Při špatném úhlu by vznikl velký ráz proudu, který poškodí stroj i vedení. U trojfázového stroje musí sedět i sled fází."
+    omyly: ["Teplota ložisek je důležitá pro chod stroje, ale o rázu při připojení nerozhoduje.", "Počet závitů je daný výrobou a síť ho nezná. Výkon se nastaví až po připojení, přidáním vody.", "Stejné napětí nestačí, když se liší kmitočet nebo fáze. Barva izolace na elektrický děj nemá vliv."]
+  c06:
+    karty: [vc3]
+    proc: "Vzroste indukované napětí. Větší budicí proud vytvoří silnější pole rotoru a ve statoru se při stejných otáčkách mění větší magnetický tok. Kmitočet se nezmění, ten určují otáčky a počet pólů. U generátoru připojeného k velké síti se místo napětí změní hlavně jalový výkon."
+    omyly: ["Kmitočet řídí otáčky turbíny, tedy přívod vody. Budicí proud ho nenastavuje.", "Turbínu žene voda a budicí proud jí ji nezavře. Otáčky hlídá regulátor turbíny.", "Pokles napětí by znamenal slabší pole, tedy menší budicí proud. Ten se ale podle zadání zvyšuje."]
+  c07:
+    karty: [vc3]
+    proc: "Budicí proud vytváří magnetické pole rotoru. Rotor je elektromagnet a bez proudu by žádné póly neměl, takže by se ve statoru nic neindukovalo. Proti permanentním magnetům má výhodu: jeho sílu jde měnit, a tím držet napětí v povolených mezích."
+    omyly: ["Turbínu pohání voda. Budicí proud má proti výkonu stroje jen nepatrný příkon.", "Proud žádné vinutí nechladí, naopak ho hřeje. Stator se chladí vzduchem nebo vodou.", "Střídavé napětí na stejnosměrné mění usměrňovač. Budicí proud teče do rotoru, ne z generátoru ven."]
+  c08:
+    karty: [vc7]
+    proc: "Energie se ukládá ve zvýšené poloze vody. Čerpadlo vykoná práci, když vodu zvedne do horní nádrže, a ta tam čeká jako potenciální neboli polohová energie. Když je elektřiny málo, voda teče dolů a stroj běží jako generátor. Zpátky se vrátí asi tři čtvrtiny, zbytek jsou ztráty."
+    omyly: ["Pole generátoru drží jen malé množství energie a po odbuzení zmizí. Na celou noc nestačí.", "Akumulátor s takovou energií by musel být obrovský. Tady ho nahrazuje horní nádrž s vodou.", "Vedení energii jen přenáší. V jeho elektrickém poli jí je nepatrně."]
+  c09:
+    karty: [vc5]
+    proc: "Voda musí dodat 625 kW. Ztráty jsou 20 %, ale počítají se z toho, co dodá voda, ne z toho, co odevzdá generátor. Dodávka tedy musí být větší než výstup. Zkouška: 80 % z 625 kW je právě 500 kW. Zbylých 125 kW se ztratí třením, teplem a prouděním."
+    postup: ["Známe P₂ = 500 kW a η = 80 %, tedy 0,8.", "Ze vzorce η = P₂ / P₁ plyne P₁ = P₂ / η.", "P₁ = 500 kW / 0,8 = 625 kW."]
+    omyly: ["400 vyjde, když účinností násobíš. Voda by pak dodávala méně, než generátor vyrobí, a to nejde.", "580 vyjde, když k 500 přičteš číslo 80. Procenta ale nejsou kilowatty.", "500 kW by stačilo jen stroji beze ztrát, tedy s účinností 100 %."]
+  c10:
+    karty: [vc6]
+    proc: "Elektrárna dokáže dodávat 3 500 kW. Megawatt je milion wattů neboli tisíc kilowattů. Výkon je rychlost, jakou energii vyrábí, ne její množství. Kolik kilowatthodin nakonec vznikne, závisí na době provozu a na průtoku vody."
+    postup: ["1 MW = 1 000 kW.", "3,5 · 1 000 kW = 3 500 kW."]
+    omyly: ["3,5 kWh vyrobí při plném výkonu asi za čtyři sekundy, ne za rok.", "Napětí se měří ve voltech, ne ve wattech. A nejvyšší napětí v české přenosové síti je 400 kV, daleko pod milionem voltů.", "3 500 kWh vyrobí při plném výkonu za jedinou hodinu. Za celý den by to bylo 84 000 kWh."]
