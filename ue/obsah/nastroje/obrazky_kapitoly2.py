@@ -55,7 +55,7 @@ def c10_13():
         a.plot(t, [325 * math.sin(2 * math.pi * x / 20) for x in t], color=M, lw=2)
         for y, c, n in ((325, C, "vrchol 325 V"), (230, O, "efektivní 230 V")):
             a.axhline(y, color=c, ls="--", lw=1)
-            a.text(40.5, y, n, fontsize=8, color=c, va="center")
+            a.text(40.5, y + 8, n, fontsize=8, color=c, va="bottom", ha="right")
         a.annotate("", xy=(20, -370), xytext=(0, -370), arrowprops=dict(arrowstyle="<->"))
         a.text(10, -355, "T = 20 ms", fontsize=9, ha="center")
         a.set_ylim(-400, 380)
@@ -68,7 +68,8 @@ def c10_13():
         for o, fi, n in ((a, -90, "cívka: proud se zpožďuje"), (b, 90, "kondenzátor: proud předbíhá")):
             o.plot(x, [math.sin(math.radians(v)) for v in x], color=M, label="u")
             o.plot(x, [.7 * math.sin(math.radians(v + fi)) for v in x], color=C, label="i")
-            o.legend(fontsize=8, loc="upper right")
+            o.legend(fontsize=8, loc="upper center", ncol=2)
+            o.set_ylim(-1.15, 1.65)
             o.set_xticks([0, 90, 180, 270, 360])
             o.set_yticks([])
             graf(o, None, None, "úhel [°]", "", n)
@@ -91,7 +92,7 @@ def c10_13():
             a.plot(x, [325 * math.sin(math.radians(v - 120 * i)) for v in x], color=c, lw=2, label=f"L{i + 1}")
         a.legend(fontsize=8, ncol=3, loc="upper right")
         a.set_xticks(range(0, 361, 60))
-        a.set_ylim(-360, 460)
+        a.set_ylim(-360, 540)
         graf(a, None, None, "úhel [°]", "u [V]")
 
     @obrazek(("12", 1), "Zapojení do hvězdy a do trojúhelníku v síti 400/230 V.", 5.4)
@@ -110,7 +111,7 @@ def c10_13():
             cara(a, q, r)
             box(a, (q[0] + r[0]) / 2, (q[1] + r[1]) / 2, .6, .6, "Z", f="white", s=9)
             T(a, q[0] + (0 if i == 0 else (-.45 if i == 1 else .45)), q[1] + (.35 if i == 0 else -.2), n, 10, M, True)
-        T(a, 14.5, 3.6, "trojúhelník D\nna zátěži 400 V", 10, M, True)
+        T(a, 14, 3.6, "trojúhelník D\nna zátěži 400 V", 10, M, True)
 
     @obrazek(("12", 2), "Trojúhelník výkonů: S² = P² + Q², účiník cos φ = P / S.", 4.6)
     def f(a):
@@ -167,7 +168,9 @@ def c14_17():
         smycka(a, 1.6, 1, 6.4, 4)
         zdroj(a, 1.6, 2.5, "5 V")
         rez(a, 4, 4, "R = 150 Ω")
-        dioda(a, 6.4, 2.5, -90, led=False)
+        dioda(a, 6.4, 2.5, -90)
+        for d in (0, .35):
+            sipka(a, (6.0, 2.35 - d), (5.35, 2.05 - d), c=O, w=1.1)
         T(a, 6.9, 2.5, "LED\n2 V", 9, ha="left")
         T(a, 4, .4, "R = (5 − 2) V / 20 mA", 9, M)
         x = [-2 + i * .01 for i in range(276)]
@@ -175,7 +178,7 @@ def c14_17():
         b.set_ylim(-1, 10)
         b.axhline(0, color=K, lw=.8)
         b.axvline(0, color=K, lw=.8)
-        graf(b, None, None, "U [V]", "I", "křemíková dioda")
+        graf(b, None, None, "U [V]", "", "křemíková dioda: proud I")
 
     @obrazek(("14", 1), "Můstkový usměrňovač a vyhlazovací kondenzátor.", 5.0, True)
     def f(fig):
@@ -193,9 +196,9 @@ def c14_17():
             o.set_yticks([0])
             graf(o, None, None, "t [ms]", "", n)
 
-    @obrazek(("14", 2), "Spínaný zdroj: malé transformátorky a vysoký kmitočet.", 3.8)
+    @obrazek(("14", 2), "Spínaný zdroj: díky vysokému kmitočtu stačí malý transformátor.", 3.8)
     def f(a):
-        krok(a, ["síť 230 V\n50 Hz", "usměrnění a\nvyhlazení", "spínač\ndesítky kHz", "malý\ntransformátor", "usměrnění,\nfiltr", "např. 5 V"], 2.3, s=8.5, barvy=[C, C, C, O, Z, Z])
+        krok(a, ["síť 230 V\n50 Hz", "usměrnění a\nvyhlazení", "spínač\ndesítky kHz", "malé\ntrafo", "usměrnění,\nfiltr", "např. 5 V"], 2.3, s=8.5, barvy=[C, C, C, O, Z, Z])
         T(a, 4, .8, "nebezpečná strana", 10, C, True)
         T(a, 12.6, .8, "bezpečně oddělená strana", 10, Z, True)
 
@@ -222,7 +225,7 @@ def c14_17():
         T(a, 7.35, 5.7, "+12 V", 10, C, True)
         cara(a, (7.35, 1.2), (7.35, .8))
         zem(a, 7.35, .8)
-        T(a, 6.6, 2.75, "B", 10)
+        T(a, 6.05, 2.55, "B", 10)
         T(a, 7.7, 3.05, "C", 10)
         T(a, 7.7, 1.35, "E", 10)
         box(a, 13.4, 1.8, 4.6, 1.3, "$I_C$ ≈ β · $I_B$\nmalý proud řídí velký", s=10)
@@ -252,15 +255,15 @@ def c14_17():
             bod(a, x + 1.8, 3, c=K, r=.09)
             if inv:
                 cara(a, (x, 3), (x + 1.8, 3))
-                rez(a, x + .9, 3, "R₁", w=1)
+                rez(a, x + .9, 3, "R₁", w=.9)
                 cara(a, (x + 2.6, 1.8), (x + 2, 1.8), (x + 2, 1.3))
                 zem(a, x + 2, 1.3)
-                T(a, x, 3.4, "vstup", 9)
+                T(a, x, 2.6, "vstup", 9)
                 T(a, x + 3.2, .35, "A = − R₂ / R₁", 11, M, True)
             else:
                 cara(a, (x + 1.8, 3), (x + 1, 3), (x + 1, 2.6))
                 rez(a, x + 1, 2.1, "", w=1, svisle=True)
-                T(a, x + .55, 2.1, "R₁", 10)
+                T(a, x + .4, 2.1, "R₁", 10)
                 cara(a, (x + 1, 1.6), (x + 1, 1.4))
                 zem(a, x + 1, 1.4)
                 cara(a, (x + 2.6, 1.8), (x + 1.9, 1.8))
@@ -330,7 +333,7 @@ def c14_17():
         a.plot([0, 100], [4, 20], color=M, lw=2)
         for x, y in ((0, 4), (50, 12), (100, 20)):
             a.plot(x, y, "o", color=C)
-            a.annotate(f"{x} °C = {y} mA", (x, y), textcoords="offset points", xytext=(6 if x < 100 else -80, -10), fontsize=9)
+            a.annotate(f"{x} °C = {y} mA", (x, y), textcoords="offset points", xytext=(6 if x < 100 else -95, -10 if x < 100 else 2), fontsize=9)
         a.set_ylim(0, 22)
         a.axhspan(0, 3.6, color=C, alpha=.12)
         a.text(50, 1.5, "přerušená smyčka = závada", fontsize=9, color=C, ha="center")
@@ -351,16 +354,23 @@ def c14_17():
             box(a, x, .8, 2.4, 1, n, s=9)
             cara(a, (x - .3, 1.3), (x - .3, 3), c=M)
             cara(a, (x + .3, 1.3), (x + .3, 2.2), c=O)
+            bod(a, x - .3, 3, c=M, r=.1)
+            bod(a, x + .3, 2.2, c=O, r=.1)
+        bod(a, 2, 3, c=M, r=.1)
+        bod(a, 2.9, 2.2, c=O, r=.1)
 
 
 def c18_19():
     @obrazek(("18", 0), "Síť TN-C-S: vodič PEN se v domě rozdělí na PE a N a dál se už nespojuje.", 5.4)
     def f(a):
         box(a, 1.6, 3, 2, 3, "trafo", s=11)
-        for y, n, c, x0, x1 in ((4.3, "L1, L2, L3", "#6B3E26", 2.6, 15), (2.6, "PEN", Z, 2.6, 8), (3.1, "N", M, 8, 15), (1.7, "PE", Z, 8, 15)):
+        for y, n, c, x0, x1 in ((4.3, "L1, L2, L3", "#6B3E26", 2.6, 15), (2.6, "PEN", Z, 2.6, 8), (3.1, "N", "#4AA3E0", 8, 15), (1.7, "PE", Z, 8, 15)):
             cara(a, (x0, y), (x1, y), c=c, w=2.4)
             T(a, (x0 + x1) / 2, y + .28, n, 10, c, True)
-        cara(a, (8, 3.1), (8, 1.7), c=Z, w=2.4)
+        cara(a, (8, 3.1), (8, 2.6), c="#4AA3E0", w=2.4)
+        cara(a, (8, 2.6), (8, 1.7), c=Z, w=2.4)
+        for p, q in (((2.6, 2.6), (8, 2.6)), ((8, 2.6), (8, 1.7)), ((8, 1.7), (15, 1.7))):
+            cara(a, p, q, c="#F4D03F", w=2.4, ls=(0, (3, 3)))
         bod(a, 8, 2.6, c=Z, r=.14)
         T(a, 8, 1.2, "bod rozdělení", 9)
         cara(a, (1.6, 1.5), (1.6, 1))
@@ -392,7 +402,7 @@ def c18_19():
         a.add_patch(Polygon([(9.5, 2), (10.6, 3.1), (9.5, 4.2), (8.4, 3.1)], fc="white", ec=K, lw=1.8))
         T(a, 9.5, 3.1, "III", 13, b=True)
         T(a, 9.5, 1.3, "třída III\nbezpečné malé napětí", 9.5)
-        box(a, 13.7, 3, 3.8, 2.2, "IP 4 4\n1. číslice: tělesa, prach\n2. číslice: voda", s=10)
+        box(a, 13.4, 3, 4.8, 2.2, "IP 4 4\n1. číslice: tělesa, prach\n2. číslice: voda", s=10)
 
     @obrazek(("19", 0), "Vypínací charakteristiky: B vypne okamžitě od 3 až 5 násobku, C od 5 až 10 násobku jmenovitého proudu.", 4.6)
     def f(a):

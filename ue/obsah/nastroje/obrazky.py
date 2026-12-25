@@ -76,8 +76,14 @@ def rez(a, x, y, t="", w=1.4, h=0.55, svisle=False, c=K, pod=False):
 
 
 def zdroj(a, x, y, t="", st=False):
-    a.add_patch(Circle((x, y), 0.45, ec=K, fc="white", lw=1.6, zorder=2))
-    T(a, x, y, "~" if st else "+\n−", 14 if st else 9, zorder=4)
+    if st:
+        a.add_patch(Circle((x, y), 0.45, ec=K, fc="white", lw=1.6, zorder=2))
+        T(a, x, y, "~", 14, zorder=4)
+    else:  # značka článku: dlouhá čárka je plus
+        a.add_patch(Rectangle((x - .3, y - .13), .6, .26, fc="white", ec="none", zorder=2))
+        cara(a, (x - .42, y + .13), (x + .42, y + .13), w=1.6)
+        cara(a, (x - .2, y - .13), (x + .2, y - .13), w=4)
+        T(a, x + .55, y + .3, "+", 10, zorder=4)
     if t:
         T(a, x - 0.65, y, t, 10, ha="right")
 

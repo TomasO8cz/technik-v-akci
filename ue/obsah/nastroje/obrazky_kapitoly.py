@@ -77,7 +77,7 @@ def c01():
     def f(a):
         cara(a, (8, 4.3), (4, 2.6), c=M, w=2.5)
         cara(a, (8, 4.3), (12, 2.6), c=M, w=2.5)
-        box(a, 8, 4.3, 3.2, .7, "kořenový switch", O, "#FDF0E3", 10, b=True)
+        box(a, 8, 4.3, 4.2, .7, "kořenový switch", O, "#FDF0E3", 10, b=True)
         for x, n in ((4, "switch 1. patro"), (12, "switch 2. patro")):
             for d in (-2.2, 0, 2.2):
                 cara(a, (x, 2.6), (x + d, .7), c=M)
@@ -103,7 +103,7 @@ def c01():
         tabulka(a, [["topologie", "kabeláž", "při poruše kabelu", "kde se používá"],
                     ["hvězda", "hodně", "vypadne 1 zařízení", "dnešní sítě LAN"], ["sběrnice", "málo", "rozpadne se síť", "starší sítě, CAN"],
                     ["kruh", "středně", "bez zálohy stojí", "průmysl, páteře"], ["strom", "hodně", "vypadne celá větev", "budovy, školy"],
-                    ["full mesh", "nejvíc", "jede jinou cestou", "páteř internetu"]], .5, 4.2, (3, 2.6, 4.7, 4.7))
+                    ["mesh", "nejvíc", "jede jinou cestou", "páteřní sítě (částečný)"]], .5, 4.2, (3, 2.6, 4.7, 4.7))
 
 
 def c02_05():
@@ -199,13 +199,13 @@ def c02_05():
     def f(a):
         box(a, 2, 2.5, 2.4, 1, "tvůj\ntelefon")
         box(a, 8, 4, 4, .9, "pravá Wi-Fi", Z, "#E8F5EE")
-        box(a, 8, 1, 4, .9, "falešná Wi-Fi\nse stejným názvem", C, "#FBEAE8")
+        box(a, 8, 1.05, 4, .9, "falešná Wi-Fi\nse stejným názvem", C, "#FBEAE8")
         box(a, 14, 2.5, 2.4, 1, "web")
-        sipka(a, (3.2, 2.8), (6.3, 4), c=Z)
-        sipka(a, (9.7, 4), (12.8, 2.8), c=Z)
-        sipka(a, (3.2, 2.2), (6.3, 1), c=C, t="")
-        sipka(a, (9.7, 1), (12.8, 2.2), c=C)
-        T(a, 14, .9, "útočník vidí, kam\nse připojuješ", 9, C)
+        sipka(a, (3.2, 2.8), (6, 4), c=Z)
+        sipka(a, (10, 4), (12.8, 2.8), c=Z)
+        sipka(a, (3.2, 2.2), (6, 1), c=C)
+        sipka(a, (10, 1), (12.8, 2.2), c=C)
+        T(a, 8, .2, "útočník vidí, kam se připojuješ", 9, C)
 
     @obrazek(("05", 0), "Pět bezpečnostních pravidel. Po práci se postupuje v opačném pořadí.", 3.6)
     def f(a):
@@ -213,18 +213,23 @@ def c02_05():
 
     @obrazek(("05", 1), "O následcích rozhoduje velikost proudu, doba a cesta tělem. Nejhorší je cesta přes srdce.", 5.6)
     def f(a):
-        for x, n, p, c in ((4, "ruka – ruka přes hrudník", [(-1.7, 3.2), (0, 3.6), (1.7, 3.2)], C), (12, "dva prsty jedné ruky", [(1.5, 2.75), (1.85, 2.4), (1.95, 2.85)], O)):
+        for x, n, p, c in ((4, "ruka – ruka přes hrudník", [(-1.7, 3.2), (0, 3.6), (1.7, 3.2)], C),):
             a.add_patch(Circle((x, 4.6), .5, ec=K, fc="white", lw=1.6))
             cara(a, (x, 4.1), (x, 2), w=3)
             cara(a, (x - 1.8, 3.1), (x, 3.75), (x + 1.8, 3.1), w=3)
             cara(a, (x - .9, .8), (x, 2), (x + .9, .8), w=3)
-            T(a, x - .25, 2.7, "♥", 17, C)
+            T(a, x + .3, 2.7, "♥", 17, C)
             cara(a, *[(x + d, y) for d, y in p], c=c, w=4, ls=":")
             T(a, x, .35, n, 10, c, True)
+        box(a, 12, 2, 1.8, 1.6, "", K, "white")  # dlaň
+        for x in (11.35, 11.8, 12.25, 12.7):
+            box(a, x, 3.5, .36, 1.5, "", K, "white")
+        a.plot([11.35, 11.35, 11.8, 11.8], [4.0, 2.4, 2.4, 4.0], color=O, lw=4, ls=":", zorder=6)
+        T(a, 12, .35, "dva prsty jedné ruky", 10, O, True)
 
     @obrazek(("05", 2), "Postup u člověka zasaženého proudem.", 5.0)
     def f(a):
-        krok(a, ["vypni proud,\nsebe neohrozit", "osloví, zatřes:\nreaguje?", "volej 155\nnebo 112", "nedýchá\nnormálně: stlačuj", "AED: zapni\na poslouchej"], 3.3, h=1.7, s=8.5, barvy=[C, M, M, C, Z])
+        krok(a, ["vypni proud,\nsebe neohrozit", "oslov, zatřes:\nreaguje?", "volej 155\nnebo 112", "nedýchá\nnormálně:\nstlačuj", "AED: zapni\na poslouchej"], 3.3, h=1.7, s=8.5, barvy=[C, M, M, C, Z])
         box(a, 8, 1, 14, 1, "stlačování: střed hrudníku, 5 až 6 cm, 100 až 120 za minutu, 30 : 2", C, "#FBEAE8", 10)
 
 
@@ -278,7 +283,7 @@ def c06_09():
 
     @obrazek(("07", 1), "Paralelní zapojení: stejné napětí, proudy se sčítají.", 4.8)
     def f(a):
-        smycka(a, 2, 1.1, 13, 4)
+        cara(a, (10.5, 4), (2, 4), (2, 1.1), (10.5, 1.1))
         zdroj(a, 2, 2.55, "12 V")
         for x, r, i in ((7, "R₁ = 6 Ω", "I₁ = 2 A"), (10.5, "R₂ = 4 Ω", "I₂ = 3 A"), ):
             cara(a, (x, 1.1), (x, 4))
@@ -302,8 +307,9 @@ def c06_09():
         smycka(a, 9.5, 1.3, 14.5, 4.2)
         a.add_patch(Rectangle((8.6, 1.7), 1.9, 2.4, fc="none", ec=O, ls="--", lw=1.4))
         zdroj(a, 9.5, 2.3, "")
-        rez(a, 9.5, 3.4, "", svisle=True)
-        T(a, 9.9, 3.4, "Rᵢ", 10, ha="left")
+        rez(a, 9.5, 3.55, "", w=.8, h=.45, svisle=True)
+        T(a, 9.9, 3.55, "Rᵢ", 10, ha="left")
+        T(a, 8.95, 2.3, "Uₑ", 10, ha="right")
         rez(a, 14.5, 2.75, "", svisle=True)
         T(a, 14.0, 2.75, "R", 10, ha="right")
         T(a, 11.8, .5, "I = Uₑ / (R + Rᵢ)", 10, M)
@@ -386,7 +392,7 @@ def c06_09():
         a.set_ylim(3, 4.4)
         b.set_ylim(0, 1.3)
         a.axvline(1, color=K, ls="--", lw=1)
-        a.set_ylabel("napětí [V]", color=M, fontsize=9)
+        a.set_title("napětí [V] a proud", fontsize=9, color=M)
         b.set_ylabel("proud (poměrně)", color=C, fontsize=9)
         a.text(.5, 3.1, "stálý proud", ha="center", fontsize=9)
         a.text(2.1, 3.65, "stálé napětí 4,2 V", ha="center", fontsize=9)

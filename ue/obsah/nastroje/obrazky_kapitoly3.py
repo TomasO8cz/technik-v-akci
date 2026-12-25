@@ -57,10 +57,12 @@ def c20_23():
         T(a, 4.3, 5.3, "jímač", 10, C, ha="left")
         T(a, 6.4, 2.2, "svod", 10, C, ha="left")
         T(a, 6.4, .35, "uzemnění", 10, C, ha="left")
-        a.add_patch(Rectangle((11.3, .9), .3, 3.6, fc="#999", ec=K))
-        a.add_patch(Arc((14, 3.6), 5.4, 5.4, theta1=90, theta2=300, color=O, lw=2))
-        T(a, 13.9, 3.6, "valící se\nkoule", 10, O)
-        T(a, 12, 4.9, "tyč", 10)
+        a.add_patch(Rectangle((11.3, .9), .3, 1.8, fc="#999", ec=K))
+        a.add_patch(Circle((13.68, 3.0), 2.1, fc="none", ec=O, lw=2))  # dotýká se země a vrcholu tyče
+        bod(a, 11.6, 2.7, c=O, r=.09)
+        T(a, 10.4, 1.5, "chráněný\nprostor", 8.5, Z)
+        T(a, 13.68, 3.0, "valící se\nkoule", 10, O)
+        T(a, 11.0, 2.8, "tyč", 10)
 
     @obrazek(("21", 1), "Stupně přepěťové ochrany od hrubé po jemnou.", 4.0)
     def f(a):
@@ -103,7 +105,8 @@ def c20_23():
             cara(a, (9.7, 1.8 + i * .4), (11.3, 1.95 + i * .4), c=M, w=2.6)
         T(a, 2.6, 3, "primární\nN₁ = 1000 z\nU₁ = 230 V", 10.5, C)
         T(a, 13.4, 3, "sekundární\nN₂ = 100 z\nU₂ = 23 V", 10.5, M)
-        T(a, 8, 2.5, "Φ", 16, O, True)
+        sipka(a, (6.6, 3.9), (9.4, 3.9), c=O, w=2.4)
+        T(a, 8, 2.5, "magnetický tok Φ\nteče jádrem", 9, O, True)
 
     @obrazek(("23", 1), "Ztráty v transformátoru: v železe stálé, ve vinutí rostou s druhou mocninou proudu.", 5.0, True)
     def f(fig):
@@ -117,7 +120,7 @@ def c20_23():
 
     @obrazek(("23", 2), "Cesta elektřiny od elektrárny do zásuvky.", 3.8)
     def f(a):
-        krok(a, ["elektrárna\n~ 6 až 20 kV", "přenosová\nsoustava\n400 a 220 kV", "distribuce\n110 kV", "vedení\n22 kV", "trafostanice\n→ 400/230 V", "zásuvka"], 2.2, h=2, s=8.5, barvy=[Z, C, C, O, O, M])
+        krok(a, ["elektrárna\n~ 6 až 20 kV", "přenos\n400 a\n220 kV", "distribuce\n110 kV", "vedení\n22 kV", "trafostanice\n→ 400/230 V", "zásuvka"], 2.2, h=2, s=8.5, barvy=[Z, C, C, O, O, M])
 
 
 def c24_26():
@@ -136,14 +139,21 @@ def c24_26():
         cara(a, (1, 3.2), (14, 3.2))
         T(a, .6, 3.2, "L", 11, C, True)
         T(a, 14.5, 3.2, "N", 11, M, True)
-        for d in (-.5, .5):
-            bod(a, 3 + d, 3.2, c=K, r=.09)
+        a.add_patch(Rectangle((2.5, 3.05), 1, .3, fc="white", ec="none", zorder=2))
+        cara(a, (2.5, 3.2), (2.5, 3.55))  # rozpínací kontakt
+        cara(a, (3.5, 3.2), (2.4, 3.55), w=2)
+        for x, y in ((3, 3.4), (6.5, 3.45)):  # tlačítkové ovládání
+            cara(a, (x, y), (x, 3.85), ls="--", w=1.2)
+            cara(a, (x - .25, 3.75), (x - .25, 3.9), (x + .25, 3.9), (x + .25, 3.75), w=1.4)
         spinac(a, 6.5, 3.2, "")
-        T(a, 3, 4, "S0 STOP", 10)
-        T(a, 6.5, 4.1, "S1 START", 10)
+        T(a, 3, 4.3, "S0 STOP", 10)
+        T(a, 6.5, 4.3, "S1 START", 10)
         cara(a, (5, 3.2), (5, 1.6), (8, 1.6), (8, 3.2))
         spinac(a, 6.5, 1.6, "kontakt KM")
-        box(a, 11, 3.2, 1.6, .9, "KM\ncívka", K, "white", 10)
+        a.add_patch(Rectangle((10.4, 2.8), 1.2, .8, fc="white", ec=K, lw=1.6, zorder=2))
+        T(a, 11, 4, "cívka KM", 10)
+        T(a, 10.1, 3.45, "A1", 9)
+        T(a, 11.9, 3.45, "A2", 9)
 
     @obrazek(("24", 2), "PLC čte vstupy, spočítá program a zapíše výstupy, pořád dokola.", 4.0)
     def f(a):
@@ -190,9 +200,9 @@ def c24_26():
         cara(a, (9, 3.2), (8.4, 3.9), (9.4, 4.55))
         for x in (7.3, 10.7):
             a.add_patch(Circle((x, 1.35), .32, fc="white", ec=K, lw=1.8))
-        sipka(a, (3, 5), (6.5, 5), c=C, t="odběr")
+        sipka(a, (3, 4.95), (6.5, 4.95), c=C, t="odběr", dy=.22)
         sipka(a, (6.5, .5), (3, .5), c=M, t="zpět kolejí", dy=-.3)
-        sipka(a, (14.8, 4.2), (11.6, 4.2), c=Z, t="rekuperace")
+        sipka(a, (14.8, 3.8), (11.9, 3.8), c=Z, t="rekuperace", dy=-.35)
 
     @obrazek(("26", 0), "Články v sérii sčítají napětí. Přemosťovací dioda obejde zastíněnou část.", 4.8)
     def f(a):
@@ -202,11 +212,17 @@ def c24_26():
             for k in range(1, 4):
                 cara(a, (x - 1.6 + k * .8, 1.2), (x - 1.6 + k * .8, 3), c="white", w=1)
             cara(a, (x - 1.6, 3), (x - 1.6, 3.8), (x + 1.6, 3.8), (x + 1.6, 3))
-            dioda(a, x, 3.8, 180)
+            dioda(a, x, 3.8, 0)
             if i < 2:
                 cara(a, (x + 1.6, 2.1), (x + 2.9, 2.1), c=C, w=2.4)
         T(a, 7, .6, "stín", 11, M, True)
-        T(a, 8, 4.5, "proud obejde stín diodou", 10, M)
+        sipka(a, (6.0, 4.35), (8.0, 4.35), c=C, w=2)
+        sipka(a, (13.6, 1.8), (15.6, 1.8), c=C, w=2.4, t="proud", dy=-.35)
+        cara(a, (11.5 + 1.6, 2.1), (13.6, 2.1), c=C, w=2.4)
+        cara(a, (.3, 2.1), (.9, 2.1), c=C, w=2.4)
+        T(a, .45, 2.5, "−", 13, b=True)
+        T(a, 13.9, 2.5, "+", 13, b=True)
+        T(a, 11, 4.6, "proud obejde stín diodou", 10, M)
 
     @obrazek(("26", 1), "Výroba během dne podle orientace panelů (schematicky).", 5.0, True)
     def f(fig):
@@ -276,7 +292,7 @@ def c27_29():
             a.text((x0 + x1) / 2, y + .5, n, ha="center", fontsize=9)
         for x, n in ((2, "výpadek"), (8, "síť se vrátila")):
             a.axvline(x, color=C, ls="--", lw=1)
-            a.text(x, 3.95, n, ha="center", fontsize=8, color=C)
+            a.text(x + .1, 3.95, n, ha="left", fontsize=8, color=C)
         a.set_ylim(.4, 4.3)
         a.set_yticks([])
         a.set_xticks([])
