@@ -1,9 +1,9 @@
 // Minihry pro kroky misí a zkoušení z otázek kapitoly.
 import { el } from '../ui/hud.js';
+import { kartyOtazky, nejdrivVyklad, rozbor, cisty } from './vyklad.js';
 
 export const zamichej = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const ciste = (t) => String(t).replace(/<(?!\/?(b|i|br|sub|sup)\b)[^>]*>/g, '');
-export const html = (tag, t, cls) => el(tag, { class: cls, html: ciste(t) });
+export const html = (tag, t, cls) => el(tag, { class: cls, html: cisty(t) });
 
 // vybere otázku ke kroku: nejdřív stejné téma, každou nejvýš jednou
 export function vyberOtazku(kapitola, tema, filtr = () => true, pouzite = new Set()) {
@@ -15,21 +15,24 @@ export function vyberOtazku(kapitola, tema, filtr = () => true, pouzite = new Se
   return q;
 }
 
-// jedna otázka s možnostmi; vrací {spravne, telo}
-export function otazka(G, telo, q, poOdpovedi) {
-  telo.innerHTML = '';
-  const moznosti = zamichej(q.moznosti.map((m, i) => ({ m, ok: i === q.spravna })));
-  const vys = el('div', { class: 'vysvetleni', hidden: true });
-  const tl = moznosti.map(({ m, ok }) => el('button', { class: 'moznost', onclick: function () {
-    for (const b of tl) b.disabled = true;
-    this.classList.add(ok ? 'dobre' : 'spatne');
-    tl[moznosti.findIndex((x) => x.ok)].classList.add('dobre');
-    G.audio.pip(ok ? 1040 : 220, ok ? 0.12 : 0.3, ok ? 'triangle' : 'sawtooth', 0.15);
-    vys.hidden = false;
-    vys.append(html('p', `${ok ? '<b>Správně.</b> ' : '<b>Špatně.</b> '}${q.vysvetleni || ''}`));
-    poOdpovedi(ok, vys);
-  }, html: ciste(m) }));
-  telo.append(html('p', q.text, 'otazka'), el('div', { class: 'moznosti' }, tl), vys);
+// jedna otázka s možnostmi; před ní dosud neviděné karty, po odpovědi rozbor
+export function otazka(G, telo, kapitola, q, poOdpovedi) {
+  nejdrivVyklad(G, telo, kartyOtazky(kapitola, q), () => {
+    telo.innerHTML = '';
+    const moznosti = zamichej(q.moznosti.map((m, i) => ({ m, i, ok: i === q.spravna })));
+    const vys = el('div', { class: 'vysvetleni', hidden: true });
+    const tl = moznosti.map(({ m, i, ok }) => el('button', { class: 'moznost', onclick: function () {
+      for (const b of tl) b.disabled = true;
+      this.classList.add(ok ? 'dobre' : 'spatne');
+      tl[moznosti.findIndex((x) => x.ok)].classList.add('dobre');
+      G.audio.pip(ok ? 1040 : 220, ok ? 0.12 : 0.3, ok ? 'triangle' : 'sawtooth', 0.15);
+      vys.hidden = false;
+      vys.append(rozbor(G, kapitola, q, ok, i));
+      poOdpovedi(ok, vys);
+      if (!ok) vys.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }, html: cisty(m) }));
+    telo.append(html('p', q.text, 'otazka'), el('div', { class: 'moznosti' }, tl), vys);
+  });
 }
 
 export function zaznam(G, kapitola, q, ok, rezim) {
@@ -41,7 +44,7 @@ export function zaznam(G, kapitola, q, ok, rezim) {
 function mOtazka(G, o, ctx, hotovo) {
   const q = vyberOtazku(ctx.kapitola, ctx.krok.tema, () => true, ctx.pouzite);
   if (!q) return hotovo();
-  otazka(G, o.telo, q, (ok, vys) => {
+  otazka(G, o.telo, ctx.kapitola, q, (ok, vys) => {
     zaznam(G, ctx.kapitola, q, ok, 'mise');
     vys.append(el('button', { class: 'hlavni', onclick: () => (ok ? hotovo() : mOtazka(G, o, ctx, hotovo)) }, ok ? 'Pokračovat' : 'Zkusit jinou otázku'));
   });
@@ -55,6 +58,7 @@ function mVypocet(G, o, ctx, hotovo) {
   const jednotka = String(spravna).replace(/^[\s\d,.\-−+]+/, '').trim();
   if (!isFinite(cislo) || /[×x^]|10\^|:/.test(spravna)) return mOtazka(G, o, ctx, hotovo);
   let pokusy = 0;
+  nejdrivVyklad(G, o.telo, kartyOtazky(ctx.kapitola, q), () => {
   o.telo.innerHTML = '';
   const vstup = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'výsledek' });
   const odp = el('div', { class: 'vysvetleni', hidden: true });
@@ -67,14 +71,17 @@ function mVypocet(G, o, ctx, hotovo) {
     G.audio.pip(ok ? 1040 : 220, 0.2, ok ? 'triangle' : 'sawtooth', 0.15);
     odp.hidden = false;
     odp.innerHTML = '';
+    // když zadané číslo odpovídá některé typické chybě, řekne se rovnou která
+    const i = ok ? -1 : q.moznosti.findIndex((m, j) => j !== q.spravna && Math.abs(v - parseFloat(String(m).replace(/\s/g, '').replace(',', '.'))) <= Math.max(Math.abs(v) * 0.02, 0.005));
     if (ok || pokusy >= 3) {
-      odp.append(html('p', `${ok ? '<b>Správně.</b>' : `<b>Výsledek je ${spravna}.</b>`} ${q.vysvetleni || ''}`), el('button', { class: 'hlavni', onclick: hotovo }, 'Pokračovat'));
+      odp.append(rozbor(G, ctx.kapitola, q, ok, i < 0 ? null : i), el('button', { class: 'hlavni', onclick: hotovo }, 'Pokračovat'));
       vstup.disabled = true;
-    } else odp.append(html('p', `Zatím ne. Zbývá pokusů: ${3 - pokusy}. Zkontroluj převod jednotek.`));
+    } else odp.append(html('p', `Zatím ne. Zbývá pokusů: ${3 - pokusy}. ${q.omyly?.[i] || 'Zkontroluj vzorec a převod jednotek.'}`));
   };
   vstup.onkeydown = (e) => { if (e.key === 'Enter') zkontroluj(); e.stopPropagation(); };
   o.telo.append(html('p', q.text, 'otazka'), el('div', { class: 'vypocet' }, vstup, el('b', {}, jednotka), el('button', { class: 'hlavni', onclick: zkontroluj }, 'Zkontrolovat')), odp);
   vstup.focus();
+  });
 }
 
 const PRAVIDLA = ['Vypnout obvod', 'Zajistit proti opětovnému zapnutí', 'Ověřit beznapěťový stav', 'Uzemnit a zkratovat', 'Zakrýt nebo ohradit sousední živé části'];
@@ -91,7 +98,7 @@ function mPravidla(G, o, ctx, hotovo) {
       if (dalsi === PRAVIDLA.length) o.telo.append(el('button', { class: 'hlavni', onclick: hotovo }, 'Hotovo, je bezpečno'));
     } else {
       G.audio.pip(200, 0.3, 'sawtooth', 0.15);
-      info.textContent = `Ne, „${t.toLowerCase()}“ teď nejde. Co musí být předtím?`;
+      info.innerHTML = cisty(G.data.obsah.minihry.pravidla.chyby[t]);
     }
   } }, t));
   o.telo.append(el('p', { class: 'otazka' }, 'Pět základních pravidel pro práci bez napětí'), info, el('div', { class: 'moznosti' }, tl), seznam);
@@ -113,8 +120,9 @@ function mMultimetr(G, o, ctx, hotovo) {
   const tl = PREPINAC.map((p) => el('button', { class: 'poloha', onclick: function () { poloha = p; for (const b of tl) b.classList.toggle('vybrana', b === this); displej.textContent = p === 'OFF' ? '' : '0.00'; G.audio.pip(500, 0.04); } }, p.trim()));
   const napeti = bez ? el('label', { class: 'zaskrt' }, el('input', { type: 'checkbox', onchange: (e) => { vypnuto = e.target.checked; } }), ' Obvod je vypnutý a ověřený bez napětí') : null;
   const mer = el('button', { class: 'hlavni', onclick: () => {
-    if (!spravne.includes(poloha)) { G.audio.pip(200, 0.3, 'sawtooth'); info.textContent = poloha === 'OFF' ? 'Multimetr je vypnutý. Zvol rozsah.' : `Na ${co} tahle poloha není. Zkus jinou.`; return; }
-    if (bez && !vypnuto) { G.audio.pip(160, 0.6, 'square', 0.2); info.textContent = 'Stop! Odpor a celistvost se měří jen na obvodu bez napětí.'; return; }
+    const chyby = G.data.obsah.minihry.multimetr.chyby;
+    if (!spravne.includes(poloha)) { G.audio.pip(200, 0.3, 'sawtooth'); info.innerHTML = cisty(chyby[poloha === 'OFF' ? 'OFF' : co.replace(/ v zásuvce.*/, '')]); return; }
+    if (bez && !vypnuto) { G.audio.pip(160, 0.6, 'square', 0.2); info.innerHTML = cisty(chyby['obvod pod napětím']); return; }
     displej.textContent = hodnota;
     G.audio.pip(1040, 0.15, 'triangle');
     mer.replaceWith(el('button', { class: 'hlavni', onclick: hotovo }, 'Zapsat hodnotu a pokračovat'));
@@ -130,7 +138,7 @@ function mVodice(G, o, ctx, hotovo) {
   const levy = el('div', { class: 'sloupec' }, zamichej(vodice).map(([s, n, c]) => el('button', { class: `vodic ${c}`, 'data-s': s, onclick: function () { if (this.disabled) return; vybrany = this; for (const b of this.parentNode.children) b.classList.toggle('vybrana', b === this); } }, el('span', {}, `${n} vodič`))));
   const pravy = el('div', { class: 'sloupec' }, zamichej(vodice).map(([s]) => el('button', { class: 'svorka', onclick: function () {
     if (!vybrany) { info.textContent = 'Nejdřív vyber vodič.'; return; }
-    if (vybrany.dataset.s !== s) { G.audio.pip(200, 0.3, 'sawtooth'); info.textContent = `Pozor, to není svorka pro tenhle vodič. Ochranný patří na PE (⏚), fáze na L, nulový na N.`; return; }
+    if (vybrany.dataset.s !== s) { G.audio.pip(200, 0.3, 'sawtooth'); info.innerHTML = cisty(G.data.obsah.minihry.vodice.chyby[vybrany.dataset.s]); return; }
     vybrany.disabled = true; vybrany.classList.remove('vybrana'); this.disabled = true; this.classList.add('dobre');
     this.textContent = `${s} ✓`; vybrany = null; hotove++;
     G.audio.pip(600 + hotove * 150, 0.1, 'triangle');
@@ -151,14 +159,14 @@ function mKomponenta(G, o, ctx, hotovo) {
     const mista = zamichej([s, ...zamichej(Object.keys(MISTA).filter((k) => k !== s)).slice(0, 3)]);
     volby.innerHTML = '';
     volby.append(...mista.map((m) => el('button', { class: 'moznost', onclick: function () {
-      if (m !== s) { this.classList.add('spatne'); this.disabled = true; G.audio.pip(200, 0.3, 'sawtooth'); return; }
+      if (m !== s) { this.classList.add('spatne'); this.disabled = true; G.audio.pip(200, 0.3, 'sawtooth'); info.innerHTML = cisty(G.data.obsah.minihry.soucastky.chyby[s]); return; }
       this.classList.add('dobre'); G.audio.pip(1040, 0.15, 'triangle');
       for (const b of volby.children) b.disabled = true;
       o.telo.append(el('button', { class: 'hlavni', onclick: hotovo }, 'Namontováno, pokračovat'));
     } }, MISTA[m])));
   };
   const volby = el('div', { class: 'moznosti dily' }, dily.map((d) => el('button', { class: 'moznost', onclick: function () {
-    if (d !== s) { this.classList.add('spatne'); this.disabled = true; G.audio.pip(200, 0.3, 'sawtooth'); return; }
+    if (d !== s) { this.classList.add('spatne'); this.disabled = true; G.audio.pip(200, 0.3, 'sawtooth'); info.innerHTML = `Tohle teď nepotřebuješ. ${cisty(G.data.obsah.minihry.soucastky.chyby[d])}`; return; }
     G.audio.pip(880, 0.1, 'triangle'); krok2();
   } }, el('span', { class: 'ikona' }, DILY[d][0]), DILY[d][1])));
   o.telo.append(el('p', { class: 'otazka' }, ctx.krok.nazev), info, volby);
@@ -176,7 +184,11 @@ const stupne = (e, n) => { const d = new Array(n).fill(0); for (const [a, b] of 
 function souvisle(e, n) { const v = new Set([0]); let z = true; while (z) { z = false; for (const [a, b] of e) if (v.has(a) !== v.has(b)) { v.add(a); v.add(b); z = true; } } return v.size === n; }
 
 export function mTopologie(G, o, typ, hotovo) {
-  const t = TOPO[typ] || TOPO['Hvězda'];
+  const T = G.data.obsah.minihry.topologie, tvar = T[typ] ? typ : 'Hvězda';
+  nejdrivVyklad(G, o.telo, [T[tvar].karta], () => kresleni(G, o, tvar, T[tvar].chyba, hotovo), { konec: 'Rozumím, jdu zapojovat' });
+}
+function kresleni(G, o, typ, chyba, hotovo) {
+  const t = TOPO[typ];
   const n = t.strom ? 7 : typ === 'Mesh' ? 4 : typ === 'Hvězda' ? 6 : 5;
   const body = t.strom
     ? [[200, 40], [100, 130], [300, 130], [50, 240], [150, 240], [250, 240], [350, 240]]
@@ -221,7 +233,7 @@ export function mTopologie(G, o, typ, hotovo) {
         G.audio.pip(1040, 0.2, 'triangle');
         o.telo.innerHTML = '';
         o.telo.append(html('p', `<b>Síť běží.</b> Zapojil(a) jsi topologii ${typ.toLowerCase()}.`), el('button', { class: 'hlavni', onclick: hotovo }, 'Pokračovat'));
-      } else { G.audio.pip(200, 0.3, 'sawtooth'); info.textContent = `Takhle to není ${typ.toLowerCase()}. ${t.popis}`; }
+      } else { G.audio.pip(200, 0.3, 'sawtooth'); info.innerHTML = cisty(chyba); }
     } }, 'Otestovat síť')));
 }
 
@@ -242,8 +254,10 @@ export function hrajKrok(G, ctx) {
     const o = G.hud.okno(ctx.krok.nazev, { poZavreni: () => { G.audio.ztichni(); res(ok); } });
     // k čemu krok je, řekne technik nahlas
     if (ctx.krok.hlaska) o.telo.before(el('p', { class: 'pozn hlaska' }, ctx.krok.hlaska));
+    const hra = vyberHru(ctx), M = G.data.obsah.minihry;
+    const karta = hra === mPravidla ? M.pravidla.karta : hra === mMultimetr ? M.multimetr.karta : hra === mVodice ? M.vodice.karta : hra === mKomponenta ? M.soucastky.karta : null;
     G.audio.hlas(ctx.krok.hlas, `${ctx.krok.nazev}. ${ctx.krok.hlaska || ''}`);
-    vyberHru(ctx)(G, o, ctx, () => { ok = true; o.zavri(); });
+    nejdrivVyklad(G, o.telo, karta ? [karta] : [], () => hra(G, o, ctx, () => { ok = true; o.zavri(); }), { konec: 'Rozumím, jdu na to' });
   });
 }
 
@@ -264,13 +278,14 @@ export function zkouska(G, kapitola, { pocet = 10, nazev = 'Závěrečná zkouš
         return;
       }
       const q = otazky[i++];
-      otazka(G, o.telo, q, (ok, vys) => {
+      otazka(G, o.telo, kapitola, q, (ok, vys) => {
         zaznam(G, kapitola, q, ok, rezim);
         if (ok) body++;
         vys.append(el('button', { class: 'hlavni', onclick: dalsi }, i >= otazky.length ? 'Vyhodnotit' : 'Další otázka'));
       });
       o.telo.prepend(el('p', { class: 'pozn' }, `Otázka ${i} z ${otazky.length}`));
     };
-    dalsi();
+    const karty = (kapitola.vyklad || []).filter((k) => otazky.some((q) => q.vyklad?.includes(k.id)));
+    nejdrivVyklad(G, o.telo, karty, dalsi, { konec: 'Rozumím, začít' });
   });
 }

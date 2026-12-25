@@ -45,9 +45,13 @@ def pripoj(kapitoly):
     """Doplní klíče nahrávek do kapitol a zapíše nahrávky. Volá se z build_data.obsah()."""
     katalog = json.loads(git_text(VETEV, "ue/dabing/katalog.json"))["repliky"]
     podle = {k["id"]: mista(k) for k in kapitoly}
+    karty = {c["id"]: c["text"] for k in kapitoly for c in k.get("vyklad") or []}
     platne, zmenene = [], []
     for z in katalog:
         text, obj, klic = podle.get(z["kapitola"], {}).get((z["sekce"], z["index"]), (None, None, None))
+        if z["id"] in karty:                                # výklad: klíč nahrávky je id karty
+            (platne if cisty(karty[z["id"]]) == cisty(z["text"]) else zmenene).append(z["id"])
+            continue
         if text is None or cisty(text) != cisty(z["text"]):
             zmenene.append(z["id"])
             continue

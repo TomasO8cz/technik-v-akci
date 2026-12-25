@@ -2,7 +2,7 @@
 const KLIC = 'technik-v-akci-3d-v1';
 
 const vychozi = () => ({
-  penize: 0, skin: 'technik', skiny: ['technik', 'technicka'], hotovo: {}, kapitoly: {}, odpovedi: [],
+  penize: 0, skin: 'technik', skiny: ['technik', 'technicka'], hotovo: {}, kapitoly: {}, odpovedi: [], karty: {},
   nast: { kvalita: 1, hlasitost: 0.8, hlasy: true, lide: 1, doprava: 1, cas: 'skutecny', snih: true, citlivost: 1 },
   poloha: null, poznamky: [], jmeno: '',
 });
