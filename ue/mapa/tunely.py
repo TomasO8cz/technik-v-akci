@@ -104,11 +104,14 @@ class Terrain:
 
 
 class Tube:
-    """Jeden souvislý tubus: půdorys a výška podlahy z os, u portálů dorovnaná na povrch venku."""
+    """Jeden souvislý tubus: půdorys a výška podlahy z os, u portálů dorovnaná na povrch venku.
+
+    Dorovnává se po celé šířce (povrch před vjezdem mívá příčný sklon) a vytrácí se 8 m dovnitř.
+    """
 
     def __init__(self, kind, area, axes, half, portals):
         self.kind, self.area, self.half, self.portals = kind, area, half, portals
-        self.height, self.mode = VYSKA[kind], "tunel"
+        self.height, self.mode, self.wall = VYSKA[kind], "tunel", None
         segs, hs = [], []
         for xy, z in axes:
             for i in range(len(xy) - 1):
@@ -124,14 +127,36 @@ class Tube:
         t = np.clip(((pts - a) * d).sum(1) / np.maximum((d ** 2).sum(1), 1e-9), 0, 1)
         return i, t, d / np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]
 
-    def floor(self, pts):
+    def _level(self, pts, level=None):
+        """Výška z os: mezi větvemi ve stejném patře plynulý přechod, jiné patro (přes 2 m) se nemíchá."""
+        if level is None:
+            i, t, _d = self._nearest(pts)
+            near = self.hs[i, 0] + t * (self.hs[i, 1] - self.hs[i, 0])
+        else:
+            near = np.broadcast_to(level, len(pts))
+        q, s = self.tree.query(shapely.points(pts), predicate="dwithin", distance=8.0)
+        a, d = self.segs[s, 0], self.segs[s, 1] - self.segs[s, 0]
+        u = np.clip(((pts[q] - a) * d).sum(1) / np.maximum((d ** 2).sum(1), 1e-9), 0, 1)
+        dist = np.hypot(*(pts[q] - a - d * u[:, None]).T)
+        z = self.hs[s, 0] + u * (self.hs[s, 1] - self.hs[s, 0])
+        w = np.where(np.abs(z - near[q]) < 2.0, (1 - dist / 8.0).clip(0) ** 2 / (dist ** 2 + 0.05), 0.0)
+        if self.wall is not None:                            # za dělicí stěnou je jiná vozovka
+            sight = shapely.linestrings(np.stack([pts[q], a + d * u[:, None]], axis=1))
+            w = np.where(shapely.intersects(sight, self.wall), 0.0, w)
+        weight = np.bincount(q, w, len(pts))
+        return np.where(weight > 0, np.bincount(q, w * z, len(pts)) / np.where(weight > 0, weight, 1), near)
+
+    def floor(self, pts, level=None):
         pts = np.asarray(pts, float).reshape(-1, 2)
-        i, t, _d = self._nearest(pts)
-        z = self.hs[i, 0] + t * (self.hs[i, 1] - self.hs[i, 0])
+        z = self._level(pts, level)
+        total, weight = np.zeros(len(pts)), np.zeros(len(pts))
         for p in self.portals:
-            w = np.clip(1 - np.hypot(*(pts - p["xy"]).T) / 8.0, 0, 1)
-            z = z + w * p["step"]
-        return z
+            rel = pts - p["xy"]
+            along, across = rel @ p["dir"], rel @ np.array([-p["dir"][1], p["dir"][0]])
+            w = np.clip(1 - np.abs(along) / 8.0, 0, 1) * np.clip((self.half + 1.5 - np.abs(across)) / 1.5, 0, 1)
+            total += w * np.interp(across, *p["profile"])
+            weight += w
+        return z + total / np.maximum(weight, 1.0)
 
     def direction(self, pts):
         return self._nearest(np.asarray(pts, float).reshape(-1, 2))[2]
@@ -139,7 +164,7 @@ class Tube:
 
 def tunnel_ways(heights):
     net = heights.net
-    degree = [len(a) for a in net.adj]
+    degree = [sum(1 for _u, _l, wi in a if net.ways[wi].kind != "chodnik") for a in net.adj]   # bez chodníků
     out = {}
     for w in net.ways:
         if not w.tunnel or w.kind == "chodnik" or len(w.verts) < 2 or heights.outside[w.verts].any():
@@ -164,6 +189,40 @@ def portals_of(kind, ways, heights):
     return ends
 
 
+def dividers(ways, net, z):
+    """Dělicí stěny: tam, kde vedle sebe vedou dvě větve v různé výšce (5–11 m od sebe), se půdorys rozřízne."""
+    lines = [LineString(net.xy[w.verts]) for w in ways]
+    alongs = [np.r_[0, np.cumsum(np.hypot(*np.diff(net.xy[w.verts], axis=0).T))] for w in ways]
+    cuts = []
+    for i, a in enumerate(lines):
+        s = np.arange(0.0, a.length + 1.5, 1.5).clip(max=a.length)
+        pa = shapely.get_coordinates(shapely.line_interpolate_point(a, s))
+        za = np.interp(s, alongs[i], z[ways[i].verts])
+        for j in range(i + 1, len(lines)):
+            b = lines[j]
+            if a.distance(b) > 11.0:
+                continue
+            sb = shapely.line_locate_point(b, shapely.points(pa))
+            pb = shapely.get_coordinates(shapely.line_interpolate_point(b, sb))
+            dist = np.hypot(*(pa - pb).T)
+            split = ((np.abs(za - np.interp(sb, alongs[j], z[ways[j].verts])) > 0.6) & (dist > 5.0) & (dist < 11.0)
+                     & (sb > 0.5) & (sb < b.length - 0.5))
+            mid, run = (pa + pb) / 2, []
+            for k in range(len(s) + 1):
+                if k < len(s) and split[k]:
+                    run.append(mid[k])
+                    continue
+                if len(run) > 1:
+                    cuts.append(LineString(run).buffer(0.25))
+                run = []
+    if not cuts:
+        return None
+    lanes = shapely.union_all([line.buffer(max((road_width(w.tags) or 6) / 2 - 0.3, 2.0))   # jízdní pruhy zůstanou
+                               for w, line in zip(ways, lines)])
+    wall = shapely.union_all(cuts).difference(lanes)
+    return None if wall.is_empty else wall
+
+
 def tubes(heights, terrain, plocha):
     for kind, ways in tunnel_ways(heights).items():
         net = heights.net
@@ -177,7 +236,11 @@ def tubes(heights, terrain, plocha):
         parts = [shape.buffer(max(h for line, h in areas if line.distance(shape) < 0.1), cap_style="flat",
                               quad_segs=4) for shape in lines_of(merged)]
         ends = portals_of(kind, ways, heights)
-        for area in polygons_of(shapely.union_all(np.array(parts, dtype=object), grid_size=0.05)):
+        union = shapely.union_all(np.array(parts, dtype=object), grid_size=0.05)
+        wall = dividers(ways, net, heights.z)
+        if wall is not None:
+            union = union.difference(wall, grid_size=0.05)
+        for area in polygons_of(union):
             grown = area.buffer(0.3)
             mine = [w for w in ways if LineString(net.xy[w.verts]).intersection(grown).length > 1]
             length = sum(LineString(net.xy[w.verts]).length for w in mine)
@@ -188,12 +251,22 @@ def tubes(heights, terrain, plocha):
             portals = []
             for v, (xy, d) in ends.items():
                 if grown.distance(Point(xy)) < 0.5:
-                    step = 0.0
+                    across, diff = np.zeros(1), np.zeros(1)
                     raster = terrain.raster(*xy)
                     if raster is not None:                    # navázat na povrch před vjezdem
-                        step = float(plocha(xy + d * 0.2, raster)[0] - heights.z[v])
-                    portals.append({"xy": xy, "dir": d, "step": step if abs(step) < 1.0 else 0.0})
-            yield Tube(kind, area, axes, h, portals), mine, length, axes
+                        if kind == "silnice":
+                            across = np.linspace(-(h - 0.6), h - 0.6, max(3, int(2 * h) + 1))
+                        side = np.array([-d[1], d[0]])
+                        diff = plocha(xy + d * 0.2 + side * across[:, None], raster) - heights.z[v]
+                        middle = float(np.interp(0.0, across, diff))
+                        diff = (np.clip(diff, middle - 0.8, middle + 0.8) if abs(middle) < 1.0
+                                else np.zeros_like(diff))
+                    portals.append({"xy": xy, "dir": d, "profile": (across, diff)})
+            tube = Tube(kind, area, axes, h, portals)
+            if wall is not None and wall.distance(area) < 0.1:
+                tube.wall = wall.buffer(-0.05)
+                shapely.prepare(tube.wall)
+            yield tube, mine, length, axes
 
 
 class Over:
@@ -244,7 +317,70 @@ def classify(tube, ways, length, axes, terrain, over):
     return float(np.nanmax(cover))
 
 
-def shell(tube, terrain, mesh, axes):
+def portal_zones(heights, plocha, reach=9.0):
+    """Půdorysy hned za portály: tam leží jen podlaha tunelu, souvislá plocha se z nich vyřízne.
+
+    Konec silnice před vjezdem by jinak zakulaceným koncem pásu zasahoval dovnitř jako druhá
+    vrstva v trochu jiné výšce. Zóna nikdy nepřesahuje podlahu tubusu, s plochou venku se o 15 cm
+    překrývá a vynechá se, když v ní vede cesta v jiné výšce.
+    """
+    terrain, over, zones = Terrain(), Over(heights), []
+    for tube, _ways, _length, _axes in tubes(heights, terrain, plocha):
+        for p in tube.portals:
+            zone = LineString([p["xy"] - p["dir"] * 0.15, p["xy"] - p["dir"] * reach]).buffer(tube.half + 1.5,
+                                                                                               cap_style="flat")
+            zone = zone.intersection(tube.area)
+            floor = float(tube.floor([p["xy"]])[0])
+            other = False
+            for i in over.tree.query(zone, predicate="intersects"):
+                w, line = over.ways[i], over.lines[i]
+                pts = shapely.get_coordinates(shapely.segmentize(line.intersection(zone), 2.0))
+                if len(pts):
+                    along = np.r_[0, np.cumsum(np.hypot(*np.diff(heights.net.xy[w.verts], axis=0).T))]
+                    z = np.interp(shapely.line_locate_point(line, shapely.points(pts)), along, heights.z[w.verts])
+                    other = other or bool((np.abs(z - floor) > 1.5).any())
+            if not other and zone.area > 0.5:
+                zones.append(zone)
+    return zones
+
+
+def approaches(all_tubes):
+    """Kde nesmí stát cizí stěna: předpolí všech vjezdů a vnitřek všech tubusů.
+
+    [(půdorys, výška podlahy v bodě, bod portálu nebo None)]
+    """
+    out = []
+    for tube in all_tubes:
+        for p in tube.portals:
+            line = LineString([p["xy"] - p["dir"] * 0.3, p["xy"] + p["dir"] * 14])
+            floor = float(tube.floor([p["xy"]])[0])
+            out.append((line.buffer(max(tube.half - 0.3, 0.8), cap_style="flat"), lambda _q, floor=floor: floor,
+                        p["xy"]))
+        core = tube.area.buffer(-0.7)
+        if not core.is_empty:
+            out.append((core, lambda q, tube=tube: float(tube.floor([q])[0]), None))
+    return out
+
+
+def clear_of(a, b, z, blocked, own=None):
+    """Kusy úsečky a–b mimo zakázaná místa ve stejné výškové úrovni: [(od, do)] v poměru délky."""
+    line = LineString([a, b])
+    mid = (np.asarray(a) + np.asarray(b)) / 2
+    hit = [area for area, floor, xy in blocked
+           if (own is None or xy is None or np.hypot(*(xy - own)) > 0.1) and area.intersects(line)
+           and abs(floor(mid) - z) < 3.0]
+    if not hit:
+        return [(0.0, 1.0)]
+    rest = line.difference(shapely.union_all(hit))
+    out = []
+    for piece in getattr(rest, "geoms", [rest]):
+        if piece.length > 0.05:
+            s, t = sorted(line.project(Point(c)) / line.length for c in (piece.coords[0], piece.coords[-1]))
+            out.append((s, t))
+    return out
+
+
+def shell(tube, terrain, mesh, axes, blocked=()):
     """Podlaha, strop, stěny (na otevřené straně sloupy), koleje a světla."""
     h = tube.height
     tri = vozovka.triangles(tube.area, shapely.box(*tube.area.buffer(1).bounds))
@@ -252,6 +388,12 @@ def shell(tube, terrain, mesh, axes):
     if len(tri):
         flat = tri.reshape(-1, 2)
         z = tube.floor(flat)
+        torn = np.ptp(z.reshape(-1, 3), axis=1) > 1.0       # dvě patra nad sebou: trojúhelník patří jen jednomu,
+        if torn.any():                                      # jinak by mezi nimi stála šikmá stěna
+            middle = tube.floor(tri[torn].mean(1))
+            z = z.reshape(-1, 3)
+            z[torn] = tube.floor(tri[torn].reshape(-1, 2), np.repeat(middle, 3)).reshape(-1, 3)
+            z = z.ravel()
         floor = np.column_stack([flat, z]).reshape(-1, 3, 3)
         mesh.add(floor, "vozovka" if tube.kind == "silnice" else "koleje")
         if roofed:
@@ -277,13 +419,18 @@ def shell(tube, terrain, mesh, axes):
                 a, b, za, zb = b, a, zb, za
             if tube.mode == "tunel" and terrain.ground(mid + out * 2.5)[0] < (za + zb) / 2 + 1.0:
                 open_side += 1                               # sloupy a zídka, aby auto nevyjelo z tubusu
-                mesh.quad((*a, za), (*b, zb), (*b, zb + 0.9), (*a, za + 0.9), "portal", both=True)
-                if k % 2 == 0:
+                pieces = clear_of(a, b, za, blocked)
+                for s0, s1 in pieces:
+                    q, r, zq, zr = a + (b - a) * s0, a + (b - a) * s1, za + (zb - za) * s0, za + (zb - za) * s1
+                    mesh.quad((*q, zq), (*r, zr), (*r, zr + 0.9), (*q, zq + 0.9), "portal", both=True)
+                if k % 2 == 0 and pieces == [(0.0, 1.0)]:
                     pillar(mesh, mid, t, za, h)
                 continue
-            mesh.quad((*a, za), (*b, zb), (*b, zb + h), (*a, za + h), "stena")
-            if tube.mode == "galerie":
-                mesh.quad((*a, za), (*a, za + h + 0.3), (*b, zb + h + 0.3), (*b, zb), "portal")
+            for s0, s1 in clear_of(a, b, za, blocked):
+                q, r, zq, zr = a + (b - a) * s0, a + (b - a) * s1, za + (zb - za) * s0, za + (zb - za) * s1
+                mesh.quad((*q, zq), (*r, zr), (*r, zr + h), (*q, zq + h), "stena")
+                if tube.mode == "galerie":
+                    mesh.quad((*q, zq), (*q, zq + h + 0.3), (*r, zr + h + 0.3), (*r, zr), "portal")
     lights = []
     for xy, _z in axes:
         line = LineString(xy)
@@ -311,7 +458,7 @@ def pillar(mesh, xy, t, z, h, size=0.3):
         mesh.quad((*a, z), (*b, z), (*b, z + h), (*a, z + h), "portal")
 
 
-def headwalls(tube, terrain, mesh):
+def headwalls(tube, terrain, mesh, blocked=()):
     """Čelo portálu nad vjezdem a křídla po stranách."""
     for p in tube.portals:
         xy, d = p["xy"], p["dir"]
@@ -324,106 +471,171 @@ def headwalls(tube, terrain, mesh):
 
         def band(s0, s1, z0):
             a, b = front + side * s0, front + side * s1
-            mesh.quad((*a, z0), (*b, z0), (*b, top), (*a, top), "portal", both=True)
+            for u, v in clear_of(a, b, z, blocked if z0 < z + tube.height else (), own=xy):
+                q, r = a + (b - a) * u, a + (b - a) * v
+                mesh.quad((*q, z0), (*r, z0), (*r, top), (*q, top), "portal", both=True)
 
         band(-tube.half, tube.half, z + tube.height)
-        band(tube.half, tube.half + 1.2, z - 0.2)
-        band(-tube.half - 1.2, -tube.half, z - 0.2)
+        band(tube.half, tube.half + 1.2, z - 1.0)
+        band(-tube.half - 1.2, -tube.half, z - 1.0)
 
 
-def holes(tube, terrain, plocha, mesh):
-    """Vynechá trojúhelníky terénu v tubusu a před vjezdem a nahradí je záplatou."""
-    cut = [LineString([p["xy"], p["xy"] + p["dir"] * 14]).buffer(tube.half, cap_style="flat") for p in tube.portals]
-    cut = shapely.difference(shapely.union_all(cut), tube.area) if cut else Polygon()
-    both = shapely.union(tube.area, cut)
-    inner = tube.area                                        # část se záklopem nad tunelem
-    if tube.mode != "tunel":                                 # nahoře nic nezbývá, terén se jen ořízne
-        cut, inner = both, Polygon()
-    shapely.prepare(both)
-    x0, y0, x1, y1 = both.bounds
+class Tracks:
+    """Výška kolejí všech drah jednoho druhu (i mimo tunel)."""
+
+    def __init__(self, heights, kind):
+        segs, hs = [], []
+        for w in heights.net.ways:
+            if w.kind == kind and len(w.verts) > 1:
+                xy, z = heights.net.xy[w.verts], heights.z[w.verts]
+                segs += list(zip(xy[:-1], xy[1:]))
+                hs += list(zip(z[:-1], z[1:]))
+        self.segs, self.hs = np.array(segs), np.array(hs)
+        self.tree = shapely.STRtree(shapely.linestrings(self.segs))
+
+    def z(self, pts):
+        i = self.tree.nearest(shapely.points(pts))
+        a, b = self.segs[i, 0], self.segs[i, 1]
+        d = b - a
+        t = np.clip(((pts - a) * d).sum(1) / np.maximum((d ** 2).sum(1), 1e-9), 0, 1)
+        return self.hs[i, 0] + t * (self.hs[i, 1] - self.hs[i, 0])
+
+
+def holes(all_tubes, terrain, plocha, mesh, heights):
+    """Vynechá trojúhelníky terénu v tubusech a před vjezdy a nahradí je záplatou.
+
+    Všechny tubusy najednou: záplata jednoho nesmí zakrýt podlahu ani vjezd souseda.
+    """
+    parts, cells = [], {}
+    tracks = {kind: Tracks(heights, kind) for kind in {t.kind for t in all_tubes} - {"silnice"}}
+    for tube in all_tubes:
+        cut = [LineString([p["xy"], p["xy"] + p["dir"] * 14]).buffer(tube.half, cap_style="flat") for p in tube.portals]
+        cut = shapely.difference(shapely.union_all(cut), tube.area) if cut else Polygon()
+        both = shapely.union(tube.area, cut)
+        inner = tube.area                                    # část se záklopem nad tunelem
+        if tube.mode != "tunel":                             # nahoře nic nezbývá, terén se jen ořízne
+            cut, inner = both, Polygon()
+        shapely.prepare(both)
+        x0, y0, x1, y1 = both.bounds
+        for cx in np.arange(np.floor(x0 / 4) * 4, x1, 4):
+            for cy in np.arange(np.floor(y0 / 4) * 4, y1, 4):
+                if both.intersects(shapely.box(cx, cy, cx + 4, cy + 4)):
+                    cells.setdefault((float(cx), float(cy)), []).append(len(parts))
+        parts.append((tube, inner, cut, both))
+    outlines = {}
+
+    def outline(ids):
+        if ids not in outlines:                              # bez vlásečnic mezi částmi
+            area = shapely.union_all([parts[i][3] for i in ids])
+            outlines[ids] = area.buffer(0.2, join_style="mitre").buffer(-0.2, join_style="mitre").boundary
+        return outlines[ids]
+
     dropped = []
-    for cx in np.arange(np.floor(x0 / 4) * 4, x1, 4):
-        for cy in np.arange(np.floor(y0 / 4) * 4, y1, 4):
-            if not both.intersects(shapely.box(cx, cy, cx + 4, cy + 4)):
+    for (cx, cy), found in sorted(cells.items()):
+        sw, se, nw, ne = (cx, cy), (cx + 4, cy), (cx, cy + 4), (cx + 4, cy + 4)
+        for k, corners in enumerate(((nw, sw, se), (nw, se, ne))):
+            z = [terrain.node(*c) for c in corners]
+            if not np.isfinite(z).all():
                 continue
-            sw, se, nw, ne = (cx, cy), (cx + 4, cy), (cx, cy + 4), (cx + 4, cy + 4)
-            for k, corners in enumerate(((nw, sw, se), (nw, se, ne))):
-                z = [terrain.node(*c) for c in corners]
-                if not np.isfinite(z).all():
-                    continue
-                tri = Polygon(corners)
-                part = shapely.intersection(tri, both)
-                if part.area < 0.05:
-                    continue
-                m = np.column_stack([np.array(corners), np.ones(3)])
-                coef = np.linalg.solve(m, np.array(z))
+            tri = Polygon(corners)
+            ids = tuple(i for i in found if shapely.intersection(tri, parts[i][3]).area >= 0.05)
+            if not ids:
+                continue
+            m = np.column_stack([np.array(corners), np.ones(3)])
+            coef = np.linalg.solve(m, np.array(z))
 
-                def plane(q, coef=coef):
-                    return q[:, 0] * coef[0] + q[:, 1] * coef[1] + coef[2]
+            def plane(q, coef=coef):
+                return q[:, 0] * coef[0] + q[:, 1] * coef[1] + coef[2]
 
-                def road(q):
-                    raster = terrain.raster(*q[0])
-                    if tube.mode != "tunel" or raster is None:
-                        return tube.floor(q) - 0.08
-                    return plocha(q, raster) - vozovka.TEREN_POD
-
-                probe = np.array(shapely.segmentize(part, 1.5).exterior.coords if part.geom_type == "Polygon"
-                                 else max(polygons_of(part), key=lambda g: g.area).exterior.coords)[:, :2]
-                probe = np.vstack([probe, np.asarray(part.representative_point().coords)])
+            blocks = False
+            for i in ids:
+                tube, inner, _cut, both = parts[i]
+                probe = np.vstack([np.asarray(c, float)[:, :2]
+                                   for g in polygons_of(shapely.intersection(tri, both))    # i ten menší kus
+                                   for c in (shapely.segmentize(g, 1.5).exterior.coords,
+                                             g.representative_point().coords)])
                 inside = shapely.contains_xy(inner.buffer(0.01), probe[:, 0], probe[:, 1])
                 floor = tube.floor(probe)
                 zz = plane(probe)
-                blocks = ((inside & (zz > floor - 0.5) & (zz < floor + tube.height + 0.04))
-                          | (~inside & (zz > floor + (0.1 if tube.mode == "tunel" else -0.05))))
-                if not blocks.any():
-                    continue
-                dropped.append((int(round((cx - E0) / 4)), int(round((N0 - cy - 4) / 4)), k))
+                limit = floor + (0.1 if tube.mode == "tunel" else -0.05)
+                raster = terrain.raster(*probe[0])
+                if tube.kind == "silnice" and tube.mode == "tunel" and raster is not None:
+                    limit = np.minimum(limit, plocha(probe, raster) - 0.03)
+                blocks = blocks or bool(((inside & (zz > floor - 0.5) & (zz < floor + tube.height + 0.04))
+                                         | (~inside & (zz > limit))).any())
+            if not blocks:
+                continue
+            dropped.append((int(round((cx - E0) / 4)), int(round((N0 - cy - 4) / 4)), k))
 
-                def cap(q, coef=coef):
-                    return np.maximum(plane(q, coef), tube.floor(q) + tube.height + 0.05)
+            pieces = [(shapely.difference(tri, shapely.union_all([parts[i][3] for i in ids])), plane)]
+            taken = Polygon()
+            for i in ids:                                    # nejdřív záklopy nad tubusy, pak předpolí
+                tube, inner = parts[i][0], parts[i][1]
 
-                def low(q, coef=coef):
-                    return np.minimum(plane(q, coef), road(q))
+                def cap(q, tube=tube):
+                    return np.maximum(plane(q), tube.floor(q) + tube.height + 0.05)
 
-                for geom, height in ((shapely.difference(tri, both), plane), (shapely.intersection(tri, inner), cap),
-                                     (shapely.intersection(tri, cut), low)):
-                    for poly in polygons_of(geom):
-                        if poly.area < 0.02:
-                            continue
-                        poly = shapely.segmentize(shapely.geometry.polygon.orient(poly), 2.0)
-                        rings = [np.asarray(r.coords)[:-1, :2] for r in (poly.exterior, *poly.interiors)]
-                        pts = np.vstack(rings)
-                        idx = earcut.triangulate_float64(pts, np.cumsum([len(r) for r in rings]).astype(np.uint32))
-                        t3 = np.column_stack([pts, height(pts)])[np.asarray(idx, np.int64)].reshape(-1, 3, 3)
-                        nz = np.cross(t3[:, 1] - t3[:, 0], t3[:, 2] - t3[:, 0])[:, 2]
-                        t3[nz < 0] = t3[nz < 0][:, [0, 2, 1]]
-                        mesh.add(t3, "teren")
-                        if height is plane:
-                            continue
-                        # svislé stěny mezi záplatou a svahem okolo (hrana trojúhelníku se nepočítá)
-                        for ring in rings:
-                            for a, b in zip(ring, np.roll(ring, -1, axis=0)):
-                                mid = Point((a + b) / 2)
-                                if tri.exterior.distance(mid) < 0.02:
-                                    continue
-                                q = np.array([a, b])
-                                za, zb = height(q), plane(q)
-                                if np.abs(za - zb).max() > 0.03:
-                                    mesh.quad((*a, za[0]), (*b, za[1]), (*b, zb[1]), (*a, zb[0]), "portal", both=True)
+                piece = shapely.difference(shapely.intersection(tri, inner), taken)
+                taken = shapely.union(taken, piece)
+                pieces.append((piece, cap))
+            for i in ids:
+                tube, cut = parts[i][0], parts[i][2]
+
+                def low(q, tube=tube):
+                    raster = terrain.raster(*q[0])
+                    if tube.kind != "silnice":
+                        road = tracks[tube.kind].z(q) - 0.08
+                    elif tube.mode != "tunel" or raster is None:
+                        road = tube.floor(q) - 0.08
+                    else:
+                        road = plocha(q, raster) - vozovka.TEREN_POD
+                    return np.minimum(plane(q), road)
+
+                piece = shapely.difference(shapely.intersection(tri, cut), taken)
+                taken = shapely.union(taken, piece)
+                pieces.append((piece, low))
+
+            for geom, height in pieces:
+                # zahuštění umí z dotýkajícího se polygonu udělat dva, proto se rozpadá až po něm
+                for poly in polygons_of(shapely.segmentize(geom, 2.0)):
+                    if poly.area < 0.02:
+                        continue
+                    poly = shapely.geometry.polygon.orient(poly)
+                    rings = [np.asarray(r.coords)[:-1, :2] for r in (poly.exterior, *poly.interiors)]
+                    pts = np.vstack(rings)
+                    idx = earcut.triangulate_float64(pts, np.cumsum([len(r) for r in rings]).astype(np.uint32))
+                    t3 = np.column_stack([pts, height(pts)])[np.asarray(idx, np.int64)].reshape(-1, 3, 3)
+                    nz = np.cross(t3[:, 1] - t3[:, 0], t3[:, 2] - t3[:, 0])[:, 2]
+                    t3[nz < 0] = t3[nz < 0][:, [0, 2, 1]]
+                    mesh.add(t3, "teren")
+                    if height is plane:
+                        continue
+                    # svislé stěny mezi záplatou a svahem okolo: jen na vnějším obrysu výřezu, jinak by
+                    # stěna mezi záklopem a předpolím zavřela vjezd (hrana trojúhelníku se nepočítá)
+                    for ring in rings:
+                        for a, b in zip(ring, np.roll(ring, -1, axis=0)):
+                            mid = Point((a + b) / 2)
+                            if tri.exterior.distance(mid) < 0.02 or outline(ids).distance(mid) > 0.05:
+                                continue
+                            q = np.array([a, b])
+                            za, zb = height(q), plane(q)
+                            if np.abs(za - zb).max() > 0.03:
+                                mesh.quad((*a, za[0]), (*b, za[1]), (*b, zb[1]), (*a, zb[0]), "portal", both=True)
     return dropped
 
 
 def build(heights, plocha, outdir):
     plocha.workers = 1
     terrain, mesh = Terrain(), Mesh()
-    drop, lights, report = set(), [], []
+    lights, report = [], []
     over = Over(heights)
-    for tube, ways, length, axes in tubes(heights, terrain, plocha):
-        cover = classify(tube, ways, length, axes, terrain, over)
-        found, open_side = shell(tube, terrain, mesh, axes)
+    found_tubes = list(tubes(heights, terrain, plocha))
+    covers = [classify(tube, ways, length, axes, terrain, over) for tube, ways, length, axes in found_tubes]
+    blocked = approaches([tube for tube, *_ in found_tubes])
+    for (tube, ways, length, axes), cover in zip(found_tubes, covers):
+        found, open_side = shell(tube, terrain, mesh, axes, blocked)
         if tube.mode != "prujezd":
-            headwalls(tube, terrain, mesh)
-        drop.update(holes(tube, terrain, plocha, mesh))
+            headwalls(tube, terrain, mesh, blocked)
         lights += found
         name = next((w.tags.get("tunnel:name") or w.tags.get("name") for w in ways if w.tags.get("name")), None)
         flat = np.vstack([xy for xy, _z in axes])
@@ -433,6 +645,7 @@ def build(heights, plocha, outdir):
                        "otevrena_strana": bool(open_side > 3),
                        "stred": [round(float(v)) for v in flat.mean(0)],
                        "odhad": "šířka, výška a vzhled tubusu"})
+    drop = set(holes([tube for tube, *_ in found_tubes], terrain, plocha, mesh, heights))
     outdir.mkdir(parents=True, exist_ok=True)
     count = mesh.save(outdir / "tunely.npz") if mesh.tris else 0
     (outdir / "tunely.json").write_text(json.dumps({

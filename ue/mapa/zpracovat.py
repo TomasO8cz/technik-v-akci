@@ -64,7 +64,7 @@ def poles_in(block, data):
     return out
 
 
-def one_block(block, data, heights, plocha):
+def one_block(block, data, heights, plocha, portals=()):
     name = block_name(block)
     dmt = Raster.load(SRC / "dmt1m" / f"{name}.tif", block)
     dmp = Raster.load(SRC / "dmp1m" / f"{name}.tif", block)
@@ -72,7 +72,7 @@ def one_block(block, data, heights, plocha):
         return None
     parts = povrchy.build(block, data, RAW / "povrchy")
     s = {"povrchy": sum(len(v) for v in parts.values())}
-    areas = vozovka.plochy(block, data)
+    areas = vozovka.plochy(block, data, cut=portals)
     zem = vozovka.Zem(block, dmt, plocha, areas)                    # na zpevněné ploše její výška, jinde DMT
     s["vozovka"] = vozovka.build(block, data, areas, plocha, dmt, RAW / "vozovka")
     s["stromy"] = stromy.build(block, data, parts, zem, dmp, RAW / "stromy")
@@ -83,13 +83,13 @@ def one_block(block, data, heights, plocha):
     return s
 
 
-JOB = None          # (bloky, data, výšky, pole): procesy je zdědí při fork, nic se nepředává
+JOB = None          # (bloky, data, výšky, pole, vjezdy do tunelů): procesy je zdědí při fork, nic se nepředává
 
 
 def run_block(i):
-    blocks, data, heights, plocha = JOB
+    blocks, data, heights, plocha, portals = JOB
     try:
-        return i, one_block(blocks[i], data, heights, plocha), None
+        return i, one_block(blocks[i], data, heights, plocha, portals), None
     except Exception:
         return i, None, traceback.format_exc()
 
@@ -135,7 +135,7 @@ def main():
 
     stats = {}
     failed = []
-    JOB = (blocks, data, heights, plocha)
+    JOB = (blocks, data, heights, plocha, [] if args.jen_konec else tunely.portal_zones(heights, plocha))
     for done, (i, s, error) in enumerate([] if args.jen_konec else run_blocks(args.jader), 1):
         name = block_name(blocks[i])
         if error:

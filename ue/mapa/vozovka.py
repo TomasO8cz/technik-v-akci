@@ -220,7 +220,7 @@ def cross(a, b):
     return povrchy.only_polygons(shapely.intersection(a, b, grid_size=0.01))
 
 
-def plochy(block, data, margin=8):
+def plochy(block, data, margin=8, cut=()):
     """{materiál: plocha} tvrdých povrchů bloku; plochy se nepřekrývají a sousední sdílejí hranu."""
     raw = povrchy.collect(block, data, margin=30)
     area = block_box(block, margin)
@@ -256,6 +256,9 @@ def plochy(block, data, margin=8):
         g["vozovka"] = merge(g["vozovka"], *pieces[~side])
     g["koleje"] = cross(g["koleje"], hard.buffer(1.0, quad_segs=2))        # trať mimo ulice kreslí hra
     out, covered = {}, Polygon()
+    mine = [zone for zone in cut if zone.intersects(area)]      # vjezdy do tunelů: tam je jen podlaha tunelu
+    if mine:
+        covered = merge(*mine)
     for kind in PORADI:
         if g[kind].is_empty:
             continue
