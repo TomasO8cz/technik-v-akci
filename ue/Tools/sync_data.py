@@ -4,6 +4,8 @@ Spuštění:  .venv\\Scripts\\python Tools\\sync_data.py
 """
 import json
 import shutil
+import struct
+import sys
 import subprocess
 from pathlib import Path
 
@@ -39,7 +41,30 @@ def katalogy():
     copy(UE / "dpmb" / "dpmb.json", DATA / "dpmb" / "dpmb.json")
     copy(UE / "postavy" / "katalog.json", DATA / "postavy" / "katalog.json")
     copy(UE / "vozy" / "katalog.json", DATA / "vozy" / "katalog.json")
+    copy(UE / "vozy" / "linky.json", DATA / "vozy" / "linky.json")
     copy(UE / "doprava" / "koleje.json", DATA / "doprava" / "koleje.json")
+
+
+def silnice():
+    """Síť pro auta (jednosměrky, pruhy, odbočení, rychlosti) jako malý binární soubor pro hru."""
+    useky = json.loads((UE / "doprava" / "sit.json").read_text(encoding="utf-8"))["useky"]
+    smery = {"rovne": 0, "vlevo": 1, "vpravo": 2, "otocit": 3}
+    out = bytearray(b"TVAS" + struct.pack("<II", 1, len(useky)))
+    for u in useky:
+        priznaky = (bool(u.get("tunel")) * 1 | bool(u.get("jen_cil")) * 2 | bool(u.get("uzka")) * 4
+                    | (u.get("sit", 3) & 3) * 8 | bool(u.get("most")) * 32)
+        limit = int(u.get("limit", u["v"]))
+        out += struct.pack("<f6BH", u["sirka"], u["vpred"], u["vzad"], limit,
+                           int(u.get("limit_zpet", limit)), priznaky, int(u["v"]), len(u["body"]) // 2)
+        out += struct.pack("<%df" % len(u["body"]), *u["body"])
+        for klic in ("dal_b", "dal_a"):
+            dal = u.get(klic, [])[:255]
+            out += struct.pack("<B", len(dal))
+            for d in dal:
+                out += struct.pack("<iBB", d[0], int(d[1]), smery.get(d[2], 0))
+    (DATA / "map").mkdir(parents=True, exist_ok=True)
+    (DATA / "map" / "sit.bin").write_bytes(out)
+    print("úseků silnic:", len(useky))
 
 
 def zvuky():
@@ -78,5 +103,8 @@ def media():
 if __name__ == "__main__":
     obsah()
     katalogy()
+    silnice()
     zvuky()
     media()
+    # dabing doplní hlasy do právě zkopírovaných kapitol, proto až nakonec
+    subprocess.run([sys.executable, "-I", str(UE / "dabing" / "pripravit.py")], check=True)

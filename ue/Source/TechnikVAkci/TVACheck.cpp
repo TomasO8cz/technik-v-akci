@@ -1,5 +1,6 @@
 ﻿// Kontrolní režimy hry (parametr -TVACheck=vozy|fps|zvuk|most|mise|klepani|ovladani|texty|nad|auto|jizda|ridic). Výstupy jdou do Saved/Kontrola.
 #include "ProceduralMeshComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "TVAGame.h"
 #include "TVACity.h"
 #include "TVAPawns.h"
@@ -242,6 +243,183 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
     }
 
     // ------------------------------------------------------------ servisní dodávka hráče
+    // ------------------------------------------------------------ načítací obrazovka a záseky po ní
+    if (CheckMode == TEXT("nacteni"))
+    {
+        static float Longest = 0.f;
+        static int32 Frames = 0, Slow = 0;
+        if (Check.Step == 3 && Check.Time < 12.f) // měří se každý snímek
+        {
+            Longest = FMath::Max(Longest, DeltaSeconds);
+            Slow += DeltaSeconds > 0.05f;
+            ++Frames;
+            return;
+        }
+        switch (Check.Step)
+        {
+        case 0: StartChapter(0); Next(1.5f); break;
+        case 1: FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Kontrola/nacteni_1.png")), true, false); Next(0.5f); break;
+        case 2:
+            if (Screen == ETVAScreen::Loading) { break; }
+            Check.Report += FString::Printf(TEXT("%s  nacitani trvalo %.1f s, chybi dlazdic %d\r\n"),
+                                            LoadingTime > 0.f && LoadingTime < 59.f ? TEXT("OK   ") : TEXT("CHYBA"), LoadingTime, City->Missing(PlayerPos()));
+            Longest = 0.f;
+            Frames = Slow = 0;
+            Next(0.f);
+            break;
+        case 3:
+            Check.Report += FString::Printf(TEXT("      po nacteni 12 s: nejdelsi snimek %.0f ms, pres 50 ms %d z %d\r\n"), Longest * 1000.f, Slow, Frames);
+            Shot(TEXT("nacteni_2"));
+            Next(0.5f);
+            break;
+        default: Save(TEXT("nacteni.txt")); Quit(); Check.Step = 99; break;
+        }
+        return;
+    }
+
+    // ------------------------------------------------------------ povrch silnic: schody a zaseknutí auta
+    if (CheckMode == TEXT("povrch"))
+    {
+        static const TCHAR* Places[][2] = {{TEXT("Černovice"), TEXT("Ostravská")}, {TEXT("Černovice"), TEXT("Otakara Ševčíka")},
+                                           {TEXT("Židenice"), TEXT("Táborská")}, {TEXT("Slatina"), TEXT("Tuřanka")},
+                                           {TEXT("Líšeň"), TEXT("Jírova")}, {TEXT("Bystrc"), TEXT("Kubíčkova")}};
+        static ATVACar* Van = nullptr;
+        static TArray<FVector2D> Path;
+        static int32 Aim = 0;
+        static float Driven = 0.f, Stuck = 0.f, Worst = 0.f;
+        static FVector Last;
+        const int32 Count = UE_ARRAY_COUNT(Places);
+        if (Check.Step == 2 && Van && Check.Time < 30.f) // jízda po trase
+        {
+            const FVector2D Here(Van->GetActorLocation());
+            while (Aim + 1 < Path.Num() && FVector2D::Distance(Here, Path[Aim]) < 900.0) { ++Aim; }
+            const FVector2D To = Path[Aim] - Here;
+            const float Error = FMath::FindDeltaAngleDegrees(Van->GetActorRotation().Yaw, FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)));
+            Van->Drive(Van->SpeedKmh() < (FMath::Abs(Error) > 25.f ? 15.f : 40.f) ? 1.f : 0.f, FMath::Clamp(Error / 25.f, -1.f, 1.f), false);
+            const FVector Now = Van->GetActorLocation();
+            Driven += FVector::Dist2D(Now, Last) / 100.f;
+            Last = Now;
+            Stuck = Van->SpeedKmh() < 3.f && Check.Time > 3.f ? Stuck + DeltaSeconds : 0.f;
+            Worst = FMath::Max(Worst, Stuck);
+            if (Stuck > 3.f && Stuck - DeltaSeconds <= 3.f)
+            {
+                Check.Report += FString::Printf(TEXT("      auto stoji po %.0f m u %.1f/%.1f vysce %.0f cm, smer %.0f, cil %.1f/%.1f\r\n"), Driven,
+                                                Now.X / 100.0, Now.Y / 100.0, Now.Z, Van->GetActorRotation().Yaw, Path[Aim].X / 100.0, Path[Aim].Y / 100.0);
+            }
+            Hero->SetActorLocation(Now + FVector(0, 0, 3000.f), false, nullptr, ETeleportType::TeleportPhysics); // ať se kolem vozu načítá mapa
+            return;
+        }
+        if (Check.Step == 0) { StartChapter(0); Dialog = FTVADialog(); Show(ETVAScreen::Play); Next(2.f); return; }
+        if (Check.Index >= Count) { Save(TEXT("povrch.txt")); Quit(); Check.Step = 99; return; }
+        const FString District = Places[Check.Index][0], Street = Places[Check.Index][1];
+        int32 Only = -1; // -TVAStreet=N zkusí jen N-tou ulici a vypíše každý schod
+        FParse::Value(FCommandLine::Get(), TEXT("TVAStreet="), Only);
+        if (Check.Step == 1 && Only >= 0 && Check.Index != Only) { ++Check.Index; return; }
+        if (Check.Step == 1)
+        {
+            const FTVADistrict* D = GI->City.FindDistrict(District);
+            if (!D) { D = GI->City.FindDistrict(TEXT("Brno-") + District); }
+            FVector2D P, Dir;
+            FTVASpot Spot;
+            if (!D || !City->FindStreetPoint(Street, *D, 11, P, Dir) || !Streets.Nearest(P, Dir, 3000.0, true, Spot))
+            {
+                Check.Report += FString::Printf(TEXT("-     %s: ulice nenalezena\r\n"), *Street);
+                ++Check.Index;
+                return;
+            }
+            FVector2D Lane, Ahead;
+            Streets.LanePose(Spot, 0.0, Lane, Ahead);
+            City->LoadImmediate(FVector(Lane, 0), 60000.f);
+            float Z = 0.f;
+            City->HeightAt(Lane, Z);
+            Hero->SetActorLocation(FVector(Lane, Z + 3000.f), false, nullptr, ETeleportType::TeleportPhysics);
+            Hero->GetCharacterMovement()->SetMovementMode(MOVE_None);
+            if (!Streets.Route(Lane, Ahead, Lane + Ahead * 40000.0, Path) || Path.Num() < 2)
+            {
+                Check.Report += FString::Printf(TEXT("-     %s: bez trasy\r\n"), *Street);
+                ++Check.Index;
+                return;
+            }
+            // po trase po 1 m: skoky výšky v ose a 1,5 m vlevo a vpravo
+            TArray<FVector2D> Dense;
+            for (int32 I = 1; I < Path.Num() && Dense.Num() < 300; ++I)
+            {
+                const double Len = FVector2D::Distance(Path[I - 1], Path[I]);
+                for (double S = 0.0; S < Len && Dense.Num() < 300; S += 100.0) { Dense.Add(FMath::Lerp(Path[I - 1], Path[I], S / FMath::Max(1.0, Len))); }
+            }
+            int32 Steps = 0, Holes = 0, Cracks = 0;
+            float Max = 0.f;
+            FVector2D Where = Lane;
+            for (const float Side : {-150.f, 0.f, 150.f})
+            {
+                float Before = 0.f;
+                bool bHave = false;
+                for (int32 I = 0; I + 1 < Dense.Num(); ++I)
+                {
+                    const FVector2D T = (Dense[I + 1] - Dense[I]).GetSafeNormal();
+                    const FVector2D At = Dense[I] + FVector2D(-T.Y, T.X) * Side;
+                    float H = 0.f;
+                    City->HeightAt(At, H);
+                    FHitResult Hit;
+                    FCollisionQueryParams Q(SCENE_QUERY_STAT(TVASurf), true);
+                    const float Top = bHave ? Before + 150.f : RoadAt(At, Streets.Bridge(Spot)).Z + 150.f;
+                    if (!GetWorld()->LineTraceSingleByChannel(Hit, FVector(At, Top), FVector(At, Top - 1500.f), ECC_WorldStatic, Q))
+                    {
+                        ++Holes;
+                        bHave = false;
+                        continue;
+                    }
+                    if (bHave && Before - Hit.Location.Z > 100.f)
+                    {
+                        // úzká spára mezi dvěma pásy (auto i hráč ji přejdou): zkusit o 25 cm dál
+                        const FVector2D Near = At + T * 25.0;
+                        FHitResult Again;
+                        if (GetWorld()->LineTraceSingleByChannel(Again, FVector(Near, Top), FVector(Near, Top - 1500.f), ECC_WorldStatic, Q) &&
+                            Before - Again.Location.Z < 100.f)
+                        {
+                            ++Cracks;
+                            Hit = Again;
+                        }
+                    }
+                    if (bHave)
+                    {
+                        const float Step = FMath::Abs(Hit.Location.Z - Before);
+                        Steps += Step > 18.f;
+                        if (Step > 18.f && Only >= 0 && Steps <= 12)
+                        {
+                            Check.Report += FString::Printf(TEXT("      %d m, bok %.0f: %.0f -> %.0f cm u %.1f/%.1f na %s\r\n"), I, Side, Before,
+                                                            Hit.Location.Z, At.X / 100.0, At.Y / 100.0, *GetNameSafe(Hit.GetComponent()));
+                        }
+                        if (Step > Max) { Max = Step; Where = At; }
+                    }
+                    Before = Hit.Location.Z;
+                    bHave = true;
+                }
+            }
+            Check.Report += FString::Printf(TEXT("%s  %s: %d m trasy, schodu nad 18 cm %d, nejvyssi %.0f cm u %.0f/%.0f, der %d, uzkych spar %d\r\n"),
+                                            Steps <= 3 && !Holes ? TEXT("OK   ") : TEXT("CHYBA"), *Street, Dense.Num(), Steps, Max, Where.X / 100.0,
+                                            Where.Y / 100.0, Holes, Cracks);
+            if (!Van)
+            {
+                Van = GetWorld()->SpawnActor<ATVACar>(FVector(Lane, Z + 200.f), FRotator::ZeroRotator);
+            }
+            Van->Place(RoadAt(Lane, Streets.Bridge(Spot)), FMath::RadiansToDegrees(FMath::Atan2(Ahead.Y, Ahead.X)));
+            Last = Van->GetActorLocation();
+            Aim = 1;
+            Driven = Stuck = Worst = 0.f;
+            Next(0.f);
+            return;
+        }
+        Van->Drive(0.f, 0.f, true);
+        Check.Report += FString::Printf(TEXT("%s  %s: auto ujelo %.0f m za 30 s, nejdelsi stani %.1f s\r\n"),
+                                        Driven > 120.f && Worst < 4.f ? TEXT("OK   ") : TEXT("CHYBA"), *Street, Driven, Worst);
+        Shot(FString::Printf(TEXT("povrch_%d"), Check.Index + 1));
+        ++Check.Index;
+        Check.Step = 1;
+        Check.Wait = 1.f;
+        return;
+    }
+
     if (CheckMode == TEXT("auto"))
     {
         const FVector Base(Studio.X, Studio.Y, 0);
@@ -366,6 +544,41 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             Next(0.5f);
             break;
         case 11: Shot(TEXT("jizda_3_kola")); Next(0.5f); break;
+        // natočení kol vpravo za stání: shora bez karoserie, zepředu a z místa hráčovy kamery
+        case 12:
+            Start(0, 0, 0, 0.f, 1.f);
+            Van->Body->SetVisibility(false, true);
+            ViewCam->SetActorLocationAndRotation(Base + FVector(0, 0, 900), FRotator(-90, 0, 0));
+            Next(2.f);
+            break;
+        case 13:
+        {
+            TArray<UProceduralMeshComponent*> Parts;
+            Van->GetComponents(Parts);
+            for (const UProceduralMeshComponent* W : Parts)
+            {
+                if (W != Van->Body)
+                {
+                    const FVector Where = W->GetRelativeLocation();
+                    const FVector Axle = Van->GetActorTransform().InverseTransformVectorNoScale(W->GetRightVector());
+                    const float Turned = FMath::RadiansToDegrees(FMath::Atan2(-Axle.X, Axle.Y));
+                    const bool bOk = Where.X > 0 ? Turned > 20.f : FMath::Abs(Turned) < 1.f;
+                    Check.Report += FString::Printf(TEXT("%s  %s %s kolo natoceno o %.1f st.\r\n"), bOk ? TEXT("OK   ") : TEXT("CHYBA"),
+                                                    Where.X > 0 ? TEXT("predni") : TEXT("zadni"), Where.Y > 0 ? TEXT("prave") : TEXT("leve"), Turned);
+                }
+            }
+            Shot(TEXT("jizda_4_kola_shora"));
+            Next(0.5f);
+            break;
+        }
+        case 14:
+            Van->Body->SetVisibility(true, true);
+            ViewCam->SetActorLocationAndRotation(Base + FVector(750, 0, 130), FRotator(-4, 180, 0));
+            Next(0.5f);
+            break;
+        case 15: Shot(TEXT("jizda_5_kola_zepredu")); Next(0.5f); break;
+        case 16: ViewCam->SetActorLocationAndRotation(Base + FVector(-720, 0, 330), FRotator(-18, 0, 0)); Next(0.5f); break;
+        case 17: Shot(TEXT("jizda_6_kola_zezadu")); Next(0.5f); break;
         default: Save(TEXT("jizda.txt")); Quit(); Check.Step = 99; break;
         }
         return;
@@ -391,11 +604,17 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             // nejbližší zastávka, odkud za chvíli něco jede; přednostně šalina
             int32 Stop = -1;
             double Best = 1e18;
+            // od hlavního nádraží vede každá trasa přes výhybky
+            FVector2D Center(PlayerPos());
+            for (const auto& S : Transit->GetStops())
+            {
+                if (S.Name == TEXT("Hlavní nádraží")) { Center = S.Pos; break; }
+            }
             for (const TCHAR* Type : {TEXT("tram"), static_cast<const TCHAR*>(nullptr)})
             {
                 for (int32 I = 0; I < Transit->GetStops().Num(); ++I)
                 {
-                    const double D = FVector2D::Distance(Transit->GetStops()[I].Pos, FVector2D(PlayerPos()));
+                    const double D = FVector2D::Distance(Transit->GetStops()[I].Pos, Center);
                     const float Wait = Transit->SecondsToDeparture(I, GameSeconds, Type);
                     if (D < 300000.0 && D < Best && Wait > 25.f && Wait < 170.f)
                     {
@@ -445,10 +664,12 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             {
                 double Ahead = 0.0;
                 int32 Set = 0, Need = 0;
-                if (Transit->SwitchAhead(Ahead, Set, Need) && Set != Need && Ahead < 10000.0)
-                {
-                    Tap(Need < Set ? EKeys::A : EKeys::D);
-                }
+                // stisk a puštění ve střídavých snímcích: každý stisk posune výhybku o jednu polohu
+                static bool bHeld = false;
+                const bool bWrong = Transit->SwitchAhead(Ahead, Set, Need) && Set != Need && Ahead < 10000.0;
+                bHeld = bWrong && !bHeld;
+                SendKey(EKeys::A, bHeld && Need < Set);
+                SendKey(EKeys::D, bHeld && Need > Set);
             }
             if ((int32)(Check.Time / 10.f) != (int32)((Check.Time - DeltaSeconds) / 10.f))
             {
@@ -462,6 +683,8 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             {
                 SendKey(EKeys::W, false);
                 SendKey(EKeys::S, false);
+                SendKey(EKeys::A, false);
+                SendKey(EKeys::D, false);
                 Note(TEXT("dojet a zastavit v zastavce"), FMath::Abs(Off) < 1200.0 && V < 10.f, FString::Printf(TEXT("od sloupku %.1f m za %.0f s, V=%.0f"), Off / 100.0, Check.Time, V));
                 Next(0.5f);
             }
@@ -489,7 +712,7 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             double Ahead = 0.0;
             int32 Set = 0, Need = 0;
             // když výhybka stojí dobře, zkouška ji přehodí špatně
-            if (Transit->SwitchAhead(Ahead, Set, Need) && Set == Need) { Tap(Need > 0 ? EKeys::A : EKeys::D); }
+            if (Transit->SwitchAhead(Ahead, Set, Need) && Set == Need) { SendKey(Need > 0 ? EKeys::A : EKeys::D, true); }
             Check.Index = 0;
             Next(1.f);
             break;
@@ -498,6 +721,8 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             Show(ETVAScreen::Play);
             if (Check.Index == 0)
             {
+                SendKey(EKeys::A, false);
+                SendKey(EKeys::D, false);
                 Check.Index = 1;
                 double Ahead = 0.0;
                 int32 Set = 0, Need = 0;
@@ -516,14 +741,20 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
                 Next(1.f);
             }
             break;
-        case 10: Tap(EKeys::R); Next(0.7f); break;
+        case 10:
+            // stisk a puštění v jediném snímku nechá klávesu viset, proto se pouští ještě jednou
+            SendKey(EKeys::W, false);
+            SendKey(EKeys::S, false);
+            Tap(EKeys::R);
+            Next(0.7f);
+            break;
         case 11:
         {
             double Ahead = 0.0;
             int32 Set = 0, Need = 0;
             const bool bOk = !Transit->Driving().bOffRoute && Transit->SwitchAhead(Ahead, Set, Need);
             Note(TEXT("R = navrat pred vyhybku"), bOk && Ahead > 0.0, FString::Printf(TEXT("vyhybka za %.0f m"), Ahead / 100.0));
-            if (bOk && Set != Need) { Tap(Need < Set ? EKeys::A : EKeys::D); }
+            if (bOk && Set != Need) { SendKey(Need < Set ? EKeys::A : EKeys::D, true); }
             Next(0.7f);
             break;
         }
@@ -532,6 +763,8 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             double Ahead = 0.0;
             int32 Set = 0, Need = 0;
             const bool bOk = Transit->SwitchAhead(Ahead, Set, Need);
+            SendKey(EKeys::A, false);
+            SendKey(EKeys::D, false);
             Note(TEXT("A/D = prehozeni"), bOk && Set == Need, Transit->DriveStatus(GameSeconds));
             Shot(TEXT("ridic_5_vyhybka"));
             Next(1.f);
@@ -544,7 +777,9 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             if (Check.Time > 9.f)
             {
                 SendKey(EKeys::W, false);
-                Note(TEXT("po prehozeni zustava na trase"), !Transit->Driving().bOffRoute && Transit->Driving().Speed > 100.f, Transit->DriveStatus(GameSeconds));
+                Note(TEXT("po prehozeni zustava na trase"), !Transit->Driving().bOffRoute && Transit->Driving().Speed > 100.f,
+                     FString::Printf(TEXT("V=%.0f blok=%d dvere=%d obrazovka=%d jede=%d mimo=%d | %s"), Transit->Driving().Speed, Transit->Driving().bBlocked ? 1 : 0,
+                                     Transit->Driving().bDoors ? 1 : 0, (int32)Screen, IsRiding() ? 1 : 0, Transit->Driving().bOffRoute ? 1 : 0, *Transit->DriveStatus(GameSeconds)));
                 Next(1.f);
             }
             break;

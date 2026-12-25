@@ -633,14 +633,14 @@ void ATVACar::Tick(float DeltaSeconds)
     }
     const float DT = FMath::Min(DeltaSeconds, 0.05f);
     const float OldSpeed = Speed;
-    // zrychlení, brzdění a odpor; nejvýš 70 km/h dopředu, 20 km/h vzad
+    // zrychlení, brzdění a odpor; nejvýš 130 km/h dopředu, 20 km/h vzad
     if (bBrake)
     {
         Speed = FMath::FInterpConstantTo(Speed, 0.f, DT, 2200.f);
     }
     else if (Throttle > 0.f)
     {
-        Speed += (Speed < 0.f ? 1400.f : 560.f * (1.f - FMath::Square(FMath::Max(0.f, Speed) / 2300.f))) * DT;
+        Speed += (Speed < 0.f ? 1400.f : 600.f * (1.f - FMath::Square(FMath::Max(0.f, Speed) / 4000.f))) * DT;
     }
     else if (Throttle < 0.f)
     {
@@ -650,7 +650,7 @@ void ATVACar::Tick(float DeltaSeconds)
     {
         Speed = FMath::FInterpConstantTo(Speed, 0.f, DT, 90.f + FMath::Abs(Speed) * 0.12f);
     }
-    Speed = FMath::Clamp(Speed, -560.f, 1950.f);
+    Speed = FMath::Clamp(Speed, -560.f, 3611.f);
 
     // natočení předních kol: za rychlosti menší, ať auto neudělá smyk
     const float MaxSteer = 32.f / (1.f + FMath::Square(Speed / 700.f));

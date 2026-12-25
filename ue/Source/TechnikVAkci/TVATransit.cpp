@@ -128,6 +128,74 @@ void ATVATransit::LoadModels()
             Models.Add(MoveTemp(M));
         }
     }
+    LoadFleet();
+}
+
+void ATVATransit::LoadFleet()
+{
+    const TSharedPtr<FJsonValue> Root = Parse(TVAData::Dir() / TEXT("vozy/linky.json"));
+    const FObj* Lists = nullptr;
+    if (!Root.IsValid() || Root->Type != EJson::Object || !Root->AsObject()->TryGetObjectField(TEXT("linky"), Lists))
+    {
+        return;
+    }
+    double Coupling = 60.0;
+    Root->AsObject()->TryGetNumberField(TEXT("mezera_dvojice_cm"), Coupling);
+    const FDateTime Today = FDateTime::Now();
+    const bool bSunday = Today.GetDayOfWeek() == EDayOfWeek::Sunday || IsHoliday(Today);
+    for (const auto& Line : (*Lists)->Values)
+    {
+        const FObj O = Line.Value->AsObject();
+        FArr Sets = ArrayOf(O, bSunday ? TEXT("svatek") : TEXT("soupravy"));
+        if (!Sets.Num())
+        {
+            Sets = ArrayOf(O, TEXT("soupravy"));
+        }
+        TArray<TPair<int32, int32>> Choice;
+        for (const auto& V : Sets)
+        {
+            const FObj Set = V->AsObject();
+            int32 Weight = 1;
+            Set->TryGetNumberField(TEXT("vaha"), Weight);
+            TArray<int32> Cars;
+            FString Id;
+            for (const auto& Name : ArrayOf(Set, TEXT("vozy")))
+            {
+                const FString Wanted = Name->AsString();
+                const int32 At = Models.IndexOfByPredicate([&](const FTVAModel& M) { return M.Id == Wanted; });
+                if (At == INDEX_NONE)
+                {
+                    Cars.Reset();
+                    break;
+                }
+                Cars.Add(At);
+                Id += (Id.IsEmpty() ? TEXT("") : TEXT("+")) + Wanted;
+            }
+            if (!Cars.Num() || Weight <= 0)
+            {
+                continue;
+            }
+            int32 Model = Cars.Num() == 1 ? Cars[0] : Models.IndexOfByPredicate([&](const FTVAModel& M) { return M.Id == Id; });
+            if (Model == INDEX_NONE)
+            {
+                // spřažená souprava: články druhého vozu za první
+                FTVAModel Pair = Models[Cars[0]];
+                Pair.Id = Id;
+                Pair.Count = 0; // jen pro linky, ne do náhodného výběru
+                for (int32 K = 1; K < Cars.Num(); ++K)
+                {
+                    Pair.Parts.Last().Gap = static_cast<float>(Coupling);
+                    Pair.Parts.Append(Models[Cars[K]].Parts);
+                }
+                Model = Models.Add(MoveTemp(Pair));
+            }
+            Choice.Emplace(Model, Weight);
+        }
+        if (Choice.Num())
+        {
+            Fleet.Add(Line.Key, MoveTemp(Choice));
+        }
+    }
 }
 
 bool ATVATransit::Load(ATVACity* InCity)
@@ -582,23 +650,32 @@ void ATVATransit::Spawn(int32 Trip)
 {
     const FTVAPattern& P = Patterns[Trips[Trip].Pattern];
     const FString& Type = Lines[P.Line].Type;
-    TArray<int32> Fit;
-    int32 Total = 0;
-    for (int32 I = 0; I < Models.Num(); ++I)
+    // soupravy, které na lince opravdu jezdí; bez záznamu cokoli daného druhu podle počtu vozů v parku
+    TArray<TPair<int32, int32>> Choice;
+    if (const TArray<TPair<int32, int32>>* Known = Fleet.Find(Lines[P.Line].Number))
     {
-        if (Models[I].Type == Type || (Type != TEXT("tram") && Type != TEXT("trolejbus") && Models[I].Type == TEXT("bus")))
+        Choice = *Known;
+    }
+    else
+    {
+        for (int32 I = 0; I < Models.Num(); ++I)
         {
-            Fit.Add(I);
-            Total += Models[I].Count;
+            if (Models[I].Count > 0 &&
+                (Models[I].Type == Type || (Type != TEXT("tram") && Type != TEXT("trolejbus") && Models[I].Type == TEXT("bus"))))
+            {
+                Choice.Emplace(I, Models[I].Count);
+            }
         }
     }
-    // vážený výběr podle počtu vozů v parku, pro tentýž spoj vždy stejný
+    int32 Total = 0;
+    for (const TPair<int32, int32>& Entry : Choice) { Total += Entry.Value; }
+    // vážený výběr, pro tentýž spoj vždy stejný
     int32 Pick = Total > 0 ? static_cast<int32>((static_cast<uint32>(Trip) * 2654435761u >> 8) % static_cast<uint32>(Total)) : 0;
     int32 Model = 0;
-    for (int32 I : Fit)
+    for (const TPair<int32, int32>& Entry : Choice)
     {
-        Model = I;
-        Pick -= Models[I].Count;
+        Model = Entry.Key;
+        Pick -= Entry.Value;
         if (Pick < 0)
         {
             break;

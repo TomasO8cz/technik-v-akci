@@ -48,6 +48,7 @@ public:
     int32 Num() const { return Walkers.Num(); }
     int32 Boarded() const { return BoardedCount; }
     const class FTVARoads* Roads = nullptr;
+    const class FTVADrive* Streets = nullptr; // skutečné šířky vozovek
     int32 Limit = 30; // kolik chodců nanejvýš (podle městské části)
 
 private:
@@ -57,6 +58,8 @@ private:
     void Face(ATVAWalker& W);
     void Stand(ATVAWalker& W);
     FVector2D OffRoad(const FVector2D& Axis, const FVector2D& Out) const;
+    /** O kolik cm je bod mimo vozovku i koleje. */
+    double Clear(const FVector2D& P) const;
     FVector2D LastPlayer = FVector2D::ZeroVector;
     float PlayerSpeed = 0.f;
 

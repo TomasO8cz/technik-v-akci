@@ -534,40 +534,39 @@ def bridge_mesh(sp, terrain):
                    (int(127 * d[i][0]), int(127 * d[i][1]), 0))
 
 
-def tram_tracks(terrain):
-    """Osy tramvajových kolejí z doprava/koleje.json s plynulou výškou (m).
+def solve_profile(lines, bridges, under, terrain, slope, rounds):
+    """Plynulá výška (m) pro síť čar (seznam Nx2 po pár metrech, společné body = křižovatky).
 
-    Holý terén má na mostech, u náspů a mimo data skoky, po kterých šalina poskakovala.
-    Mosty, tunely a díry se proto proloží mezi okraji, příliš strmá místa se podsypou na
-    nejvýš 9 % a celá niveleta se vyhladí. Výsledek jde do mapy (kolejnice) i do hry."""
+    Body mostů a tunelů (bridges[i] je True), body pod cizími mosty (under: čáry mostů) a díry
+    ve výškopisu se proloží mezi okraji, co je strmější než slope, se podsype a niveleta se
+    vyhladí. Vrací seznam polí výšek ve stejném pořadí jako lines."""
     import heapq
-    data = json.loads((UE / "doprava" / "koleje.json").read_text(encoding="utf-8"))["koleje"]
-    index, xy, bad, tracks, edges = {}, [], [], [], {}
-    for k in data:
-        pts = np.array(k["body"], np.float64).reshape(-1, 2) / 100.0
-        dense = densify(pts, 2.0)
-        pts = dense if len(dense) >= 2 else pts
-        flag = bool(k.get("most")) or bool(k.get("tunel"))
-        ids = []
-        for i, p in enumerate(pts):
+    import shapely
+    index, xy, bad, ids, edges = {}, [], [], [], {}
+    for pts, bridge in zip(lines, bridges):
+        own = []
+        for p in pts:
             key = (int(round(p[0] * 10)), int(round(p[1] * 10)))
             n = index.get(key)
-            inner = 0 < i < len(pts) - 1
             if n is None:
                 n = index[key] = len(xy)
                 xy.append(p)
-                bad.append(flag and inner)
-            elif inner and flag:
-                bad[n] = True
-            ids.append(n)
-        for a, b in zip(ids, ids[1:]):
+                bad.append(bridge)
+            else:
+                bad[n] = bad[n] and bridge  # kde navazuje cesta po zemi, platí zem
+            own.append(n)
+        for a, b in zip(own, own[1:]):
             if a != b:
                 edges[(min(a, b), max(a, b))] = max(0.1, float(np.hypot(*(xy[a] - xy[b]))))
-        tracks.append((pts, np.array(ids), k))
+        ids.append(np.array(own))
     xy = np.array(xy)
     n = len(xy)
     z = np.asarray(terrain.at(xy[:, 0], xy[:, 1]), np.float64)
     unknown = np.array(bad) | ~terrain.has(xy[:, 0], xy[:, 1])
+    if under:
+        tree = shapely.STRtree([line.buffer(9.0) for line in under])
+        near_bridge = np.unique(tree.query(shapely.points(xy), predicate="intersects")[0])
+        unknown[near_bridge] = True
     a = np.array([e[0] for e in edges] + [e[1] for e in edges])
     b = np.array([e[1] for e in edges] + [e[0] for e in edges])
     ln = np.array(list(edges.values()) * 2)
@@ -587,13 +586,14 @@ def tram_tracks(terrain):
                 z[j] = h
                 heapq.heappush(heap, (dist + l, j, h))
     use = unknown[a]
-    ua, ub, uw = a[use], b[use], 1.0 / ln[use]
-    total = np.bincount(ua, uw, n)
-    free = total > 0
-    for _ in range(20000):
-        z[free] = np.bincount(ua, uw * z[ub], n)[free] / total[free]
+    if use.any():
+        ub, uw = b[use], 1.0 / ln[use]
+        free, ua = np.unique(a[use], return_inverse=True)
+        total = np.bincount(ua, uw)
+        for _ in range(6000):
+            z[free] = np.bincount(ua, uw * z[ub]) / total
 
-    # 2) sklon nejvýš 9 %: co je strmější, se podsype
+    # 2) co je strmější než slope, se podsype
     heap = [(-float(z[i]), i) for i in range(n)]
     heapq.heapify(heap)
     while heap:
@@ -601,27 +601,85 @@ def tram_tracks(terrain):
         if -h < z[i]:
             continue
         for j, l in near[i]:
-            if z[j] < z[i] - 0.09 * l:
-                z[j] = z[i] - 0.09 * l
+            if z[j] < z[i] - slope * l:
+                z[j] = z[i] - slope * l
                 heapq.heappush(heap, (-float(z[j]), j))
 
-    # 3) vyhlazení nivelety (okno asi 15 m)
+    # 3) vyhlazení nivelety
     w = 1.0 / ln
     total = np.maximum(np.bincount(a, w, n), 1e-9)
     single = np.bincount(a, minlength=n) < 2
-    for _ in range(80):
+    for _ in range(rounds):
         mean = np.bincount(a, w * z[b], n) / total
         z = np.where(single, z, z + 0.5 * (mean - z))
+    return [z[i] for i in ids]
 
-    out = [(pts, z[ids], k) for pts, ids, k in tracks]
+
+def flatten_roads(terrain, roads):
+    """Terén pod silnicemi srovná na jejich niveletu (i napříč), okraje plynule naváže.
+
+    roads = [(body Nx2, výšky N, polovina šířky)]. Bez toho vozovkou prorážela hlína a mezi
+    silnicí a chodníkem byly schody, o které se zasekávalo auto."""
+    core, edge = 5.5, 11.0  # m za krajem vozovky: úplně rovně, pak přechod do terénu
+    p0 = np.concatenate([p[:-1] for p, _, _ in roads])
+    p1 = np.concatenate([p[1:] for p, _, _ in roads])
+    z0 = np.concatenate([z[:-1] for _, z, _ in roads])
+    z1 = np.concatenate([z[1:] for _, z, _ in roads])
+    half = np.concatenate([np.full(len(p) - 1, w) for p, _, w in roads])
+    rows, cols = terrain.h.shape
+    best_d = np.full(rows * cols, np.inf, np.float32)
+    best_z = np.zeros(rows * cols, np.float32)
+    length = np.hypot(*(p1 - p0).T)
+    reach = np.ceil((half + edge + length / 2) / STEP).astype(int)
+    for k in np.unique(reach):
+        dr, dc = np.mgrid[-k:k + 1, -k:k + 1]
+        dr, dc = dr.ravel(), dc.ravel()
+        same = np.flatnonzero(reach == k)
+        step = max(1, 4_000_000 // len(dr))
+        for start in range(0, len(same), step):
+            s = same[start:start + step]
+            mid = (p0[s] + p1[s]) / 2
+            c = np.round(mid[:, 0] / STEP).astype(np.int64)[:, None] + dc
+            r = np.round(mid[:, 1] / STEP).astype(np.int64)[:, None] + dr
+            d = p1[s] - p0[s]
+            px, py = c * STEP - p0[s, 0][:, None], r * STEP - p0[s, 1][:, None]
+            t = np.clip((px * d[:, 0][:, None] + py * d[:, 1][:, None]) / np.maximum((d ** 2).sum(1), 1e-9)[:, None], 0, 1)
+            dist = np.hypot(px - t * d[:, 0][:, None], py - t * d[:, 1][:, None]) - half[s][:, None]
+            z = z0[s][:, None] + t * (z1[s] - z0[s])[:, None]
+            ci, ri = c - terrain.c0, r - terrain.r0
+            ok = (dist <= edge) & (ci >= 0) & (ci < cols) & (ri >= 0) & (ri < rows)
+            idx, dist, z = (ri * cols + ci)[ok], np.maximum(dist[ok], 0).astype(np.float32), z[ok].astype(np.float32)
+            better = dist < best_d[idx]
+            idx, dist, z = idx[better], dist[better], z[better]
+            order = np.argsort(-dist, kind="stable")  # nejbližší zapsat naposled
+            best_d[idx[order]] = dist[order]
+            best_z[idx[order]] = z[order]
+    h = terrain.h.ravel()
+    hit = np.flatnonzero(np.isfinite(best_d))
+    d, target = best_d[hit], best_z[hit] - 0.05
+    delta = target - h[hit]
+    fade = np.clip((d - core) / (edge - core), 0, 1)
+    h[hit] += np.where(d <= core, delta, np.clip(delta, -3.0, 3.0) * (1 - fade))
+    print(f"  srovnaných bodů terénu {len(hit)}", flush=True)
+
+
+def tram_tracks(terrain, under):
+    """Osy tramvajových kolejí z doprava/koleje.json s plynulou výškou (m), pro mapu i pro hru."""
+    data = json.loads((UE / "doprava" / "koleje.json").read_text(encoding="utf-8"))["koleje"]
+    lines = []
+    for k in data:
+        pts = np.array(k["body"], np.float64).reshape(-1, 2) / 100.0
+        dense = densify(pts, 2.0)
+        lines.append(dense if len(dense) >= 2 else pts)
+    heights = solve_profile(lines, [bool(k.get("most")) or bool(k.get("tunel")) for k in data], under,
+                            terrain, 0.09, 80)
+    out = list(zip(lines, heights, data))
     game = {"koleje": [np.round(np.column_stack([p * 100.0, h * 100.0])).astype(int).ravel().tolist() for p, h, _ in out]}
     target = UE / "Content" / "Data" / "map" / "koleje_vysky.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(game, separators=(",", ":")), encoding="utf-8")
-    steep = float(np.max(np.abs(z[a] - z[b]) / ln))
-    print(f"  tramvajových kolejí {len(out)}, bodů {n}, dopočtených {int(unknown.sum())}, nejvyšší sklon {steep:.0%}", flush=True)
+    print(f"  tramvajových kolejí {len(out)}", flush=True)
     return out
-
 
 def load_osm(terrain):
     from pyproj import Transformer
@@ -633,6 +691,8 @@ def load_osm(terrain):
     trees = defaultdict(list)     # dlaždice -> [(x, y, h, r)]
     all_streets = defaultdict(list)
 
+    rails = load_json(RAW / "osm" / "rails.json")["elements"]
+    ways = []  # (cesta, druh, šířka, barva, zdvih, body po 3 m, most)
     for w in load_json(RAW / "osm" / "roads.json")["elements"]:
         tags = w.get("tags", {})
         if w["type"] != "way" or "geometry" not in w or tags.get("tunnel") in ("yes", "culvert") \
@@ -647,26 +707,33 @@ def load_osm(terrain):
                 width = max(width, min(int(tags["lanes"]), 6) * 3.0)
             except ValueError:
                 pass
-        pts = way_xy(w, t)
+        pts = densify(way_xy(w, t), 3.0)
+        if len(pts) >= 2:
+            ways.append((w, kind, width, color, lift, pts, tags.get("bridge") not in (None, "no")))
+
+    rail_over = [LineString(way_xy(w, t)) for w in rails if len(w.get("geometry", [])) > 1
+                 and w.get("tags", {}).get("railway") == "rail" and w["tags"].get("bridge") not in (None, "no")]
+    drive = [i for i, way in enumerate(ways) if way[1] not in ("footway", "path", "steps", "track", "cycleway")]
+    road_over = [LineString(way[5]) for way in ways if way[6] and way[1] not in ("footway", "path", "steps")]
+    heights = dict(zip(drive, solve_profile([ways[i][5] for i in drive], [ways[i][6] for i in drive],
+                                            rail_over + road_over, terrain, 0.15, 40)))
+    flatten_roads(terrain, [(ways[i][5], heights[i], ways[i][2] / 2) for i in drive if not ways[i][6]])
+
+    for i, (w, kind, width, color, lift, pts, bridge) in enumerate(ways):
+        tags = w.get("tags", {})
         if "name" in tags:
-            all_streets[tags["name"]].append(pts.round(1).tolist())
-        pts = densify(pts, 3.0)
-        if len(pts) < 2:
-            continue
-        bridge = tags.get("bridge") not in (None, "no")
-        if bridge:
-            ends = terrain.at(pts[[0, -1], 0], pts[[0, -1], 1])
-            s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
-            deck = np.interp(s, [0, s[-1]], ends)
+            all_streets[tags["name"]].append(way_xy(w, t).round(1).tolist())
+        h = heights.get(i)
         for key, a, b in split_by_tile(pts):
             seg = pts[a:b]
             if len(seg) < 2:
                 continue
-            if bridge:
-                d = deck[a:b]
-                z = lambda side, _i, d=d, lift=lift: np.maximum(d, terrain.at(side[:, 0], side[:, 1])) + lift
-            else:
+            if h is None:
                 z = lambda side, _i, lift=lift: terrain.at(side[:, 0], side[:, 1]) + lift
+            elif bridge:
+                z = lambda side, _i, d=h[a:b], lift=lift: np.maximum(d, terrain.at(side[:, 0], side[:, 1])) + lift
+            else:
+                z = lambda side, _i, d=h[a:b], lift=lift: d + lift
             code = 255
             if kind in ("motorway", "trunk", "primary", "secondary", "tertiary"):
                 code = int(round(width * 10))
@@ -683,7 +750,6 @@ def load_osm(terrain):
                 for key, a, b in split_by_tile(d):
                     streets[key].append((tags["name"], d[a:b]))
 
-    rails = load_json(RAW / "osm" / "rails.json")["elements"]
     cars = [LineString(way_xy(w, t)) for w in load_json(RAW / "osm" / "roads.json")["elements"]
             if w["type"] == "way" and "geometry" in w and len(w["geometry"]) > 1
             and w.get("tags", {}).get("highway", "") not in ("footway", "path", "steps", "cycleway", "track", "")
@@ -694,7 +760,7 @@ def load_osm(terrain):
             flat[key].append((v, idx))
     print(f"  železničních mostů: {len(spans)}", flush=True)
     # tramvajové kolejnice leží na stejné ose a ve stejné výšce, po které hra vede šaliny
-    for pts, h, k in tram_tracks(terrain):
+    for pts, h, k in tram_tracks(terrain, rail_over):
         if k.get("tunel"):
             continue
         s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])

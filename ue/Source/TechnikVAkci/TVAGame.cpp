@@ -236,6 +236,7 @@ void ATVAPlayerController::BeginPlay()
     }
 
     Roads.Load(TVAData::Dir() / TEXT("map/roads.bin"));
+    Streets.Load(TVAData::Dir() / TEXT("map/sit.bin"));
     Transit->SnapTrams(Roads);
     const FTVADistrict* Slatina = GI->City.FindDistrict(TEXT("Slatina"));
     MapCenter = Slatina ? Slatina->Center : FVector2D(454500, 314000);
@@ -342,7 +343,7 @@ void ATVAPlayerController::Show(ETVAScreen S)
         MapCenter = FVector2D(PlayerPos());
         MapZoom = 6.f;
     }
-    if (S == ETVAScreen::Play)
+    if (S == ETVAScreen::Play || S == ETVAScreen::Loading)
     {
         SetInputMode(FInputModeGameOnly());
         bShowMouseCursor = false;
@@ -445,6 +446,22 @@ bool ATVAPlayerController::GroundAt(const FVector2D& P, FVector& Out) const
     const bool bOk = City->HeightAt(P, Z);
     Out = FVector(P.X, P.Y, Z);
     return bOk;
+}
+
+FVector ATVAPlayerController::RoadAt(const FVector2D& P, bool bBridge) const
+{
+    FCollisionQueryParams Q(SCENE_QUERY_STAT(TVARoad), true);
+    if (Hero) { Q.AddIgnoredActor(Hero); }
+    if (Car) { Q.AddIgnoredActor(Car); }
+    if (Client) { Q.AddIgnoredActor(Client); }
+    FVector G;
+    GroundAt(P, G);
+    FHitResult Hit;
+    if (GetWorld()->LineTraceSingleByChannel(Hit, G + FVector(0, 0, bBridge ? 4000 : 250), G - FVector(0, 0, 500), ECC_WorldStatic, Q))
+    {
+        G.Z = FMath::Max(G.Z, (double)Hit.Location.Z);
+    }
+    return G;
 }
 
 /** Místa zakázek: podle GPS z učiva, jinak ulice v městské části. */
@@ -665,8 +682,52 @@ void ATVAPlayerController::StartChapter(int32 Index)
     }
     SpawnPlayer(Start, Dir);
     SpawnClient();
-    Show(ETVAScreen::Play);
     MapCenter = Start;
+    // automatické zkoušky nečekají; "nacteni" zkouší právě čekání
+    if (!bAutotest && (CheckMode.IsEmpty() || CheckMode == TEXT("nacteni")))
+    {
+        BeginLoading([this]() { BeginChapter(); });
+    }
+    else
+    {
+        BeginChapter();
+    }
+}
+
+void ATVAPlayerController::BeginLoading(TFunction<void()> Then)
+{
+    AfterLoading = MoveTemp(Then);
+    LoadingShown = LoadingTime = LoadingStill = 0.f;
+    LoadingTotal = FMath::Max(1, City->Missing(PlayerPos()));
+    LoadingYaw = GetControlRotation().Yaw;
+    Show(ETVAScreen::Loading);
+}
+
+void ATVAPlayerController::TickLoading(float DeltaSeconds)
+{
+    const int32 Missing = City->Missing(PlayerPos());
+    LoadingTime += DeltaSeconds;
+    LoadingStill = Missing ? 0.f : LoadingStill + DeltaSeconds;
+    LoadingShown = FMath::Max(LoadingShown, FMath::Min(1.f - static_cast<float>(Missing) / LoadingTotal, LoadingTime / 4.f));
+    // kamera se za obrazovkou jednou otočí dokola, ať se materiály a modely připraví předem
+    SetControlRotation(FRotator(-10.f, LoadingYaw + FMath::Min(LoadingTime / 3.f, 1.f) * 360.f, 0));
+    if ((LoadingTime > 4.f && LoadingStill > 1.5f) || LoadingTime > 60.f)
+    {
+        SetControlRotation(FRotator(-10.f, LoadingYaw, 0));
+        Show(ETVAScreen::Play);
+        if (AfterLoading)
+        {
+            const TFunction<void()> Then = MoveTemp(AfterLoading);
+            AfterLoading = nullptr;
+            Then();
+        }
+    }
+}
+
+void ATVAPlayerController::BeginChapter()
+{
+    const FTVAChapter& C = GI->Chapters[ChapterIndex];
+    Show(ETVAScreen::Play);
 
     if (!C.bReady)
     {
@@ -1324,7 +1385,32 @@ void ATVAPlayerController::SummonCar()
     const float Look = GetControlRotation().Yaw;
     FCollisionQueryParams Q(SCENE_QUERY_STAT(TVACarSpot), true, Hero);
     Q.AddIgnoredActor(Car);
-    // nejdřív do pravého pruhu nejbližší silnice, ať se dá rovnou vyjet
+    // nejdřív do pravého pruhu nejbližší silnice po směru jízdy, ať se dá rovnou vyjet
+    FTVASpot Spot;
+    if (Streets.Nearest(FVector2D(Me), FVector2D(FRotator(0, Look, 0).Vector()), 8000.0, true, Spot))
+    {
+        for (const double Shift : {0.0, 700.0, -700.0, 1500.0, -1500.0, 2500.0, -2500.0})
+        {
+            FVector2D Lane, Ahead;
+            Streets.LanePose(Spot, Shift, Lane, Ahead);
+            const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Ahead.Y, Ahead.X));
+            const FVector G = RoadAt(Lane, Streets.Bridge(Spot));
+            // auto nesmí přistát na hráči ani o patro jinde (most nad hlavou)
+            if (FVector::Dist2D(Me, G) < 420.0 || FMath::Abs(G.Z - Me.Z) > 500.0 + 0.1 * FVector::Dist2D(Me, G))
+            {
+                continue;
+            }
+            if (!GetWorld()->OverlapBlockingTestByChannel(G + FVector(0, 0, 140), FRotator(0, Yaw, 0).Quaternion(),
+                                                          ECC_Pawn, FCollisionShape::MakeBox(FVector(230, 100, 60)), Q))
+            {
+                Car->Place(G, Yaw);
+                const int32 Meters = FMath::RoundToInt(FVector::Dist2D(Me, G) / 100.0);
+                Toast(Meters < 6 ? TEXT("Auto je přistavené. E = nastoupit.")
+                                 : *FString::Printf(TEXT("Auto čeká na silnici %d m od tebe. E u auta = nastoupit."), Meters));
+                return;
+            }
+        }
+    }
     FVector2D Road, Dir;
     if (City && City->NearestRoad(FVector2D(Me), 8000.0, Road, Dir))
     {
@@ -1529,12 +1615,23 @@ void ATVAPlayerController::MovePlayer(float DeltaSeconds)
     const float RX = GetInputAnalogKeyState(EKeys::Gamepad_RightX), RY = GetInputAnalogKeyState(EKeys::Gamepad_RightY);
     if (FMath::Abs(LX) > 0.2f) { Right = LX; }
     if (FMath::Abs(LY) > 0.2f) { Fwd = LY; }
-    if (FMath::Abs(RX) > 0.2f) { AddYawInput(RX * DeltaSeconds * 60.f); }
-    if (FMath::Abs(RY) > 0.2f) { AddPitchInput(-RY * DeltaSeconds * 40.f); }
+    if (FMath::Abs(RX) > 0.2f) { AddYawInput(RX * DeltaSeconds * 60.f); LastLook = GetWorld()->GetTimeSeconds(); }
+    if (FMath::Abs(RY) > 0.2f) { AddPitchInput(-RY * DeltaSeconds * 40.f); LastLook = GetWorld()->GetTimeSeconds(); }
+
+    // kamera se sama stáčí za směrem pohybu; myš má přednost a 2 s po ní se nic neděje
+    const bool bFollow = GetWorld()->GetTimeSeconds() - LastLook > 2.f;
+    auto Follow = [this, DeltaSeconds](float Yaw, float Pitch, float Rate)
+    {
+        SetControlRotation(FMath::RInterpTo(GetControlRotation(), FRotator(Pitch, Yaw, 0), DeltaSeconds, Rate));
+    };
 
     if (IsDriving())
     {
         Car->Drive(Fwd, Right, IsInputKeyDown(EKeys::SpaceBar));
+        if (bFollow && Car->SpeedKmh() > 4.f)
+        {
+            Follow(Car->GetActorRotation().Yaw, -12.f, 3.f);
+        }
         return;
     }
     if (Hero && IsRiding() && Transit->IsDriven())
@@ -1545,19 +1642,34 @@ void ATVAPlayerController::MovePlayer(float DeltaSeconds)
             Toast(Transit->Driving().Notice, 4.f);
             Transit->ClearNotice();
         }
-        // kamera se drží za vozem, dokud hráč sám nehýbá myší
         FVector Pos;
         float Yaw;
         int32 Dwell, Next;
-        if (GetWorld()->GetTimeSeconds() - LastLook > 2.f && Transit->State(RideTrip, GameSeconds, Pos, Yaw, Dwell, Next))
+        if (bFollow && Transit->State(RideTrip, GameSeconds, Pos, Yaw, Dwell, Next))
         {
-            SetControlRotation(FMath::RInterpTo(GetControlRotation(), FRotator(-14.f, Yaw, 0), DeltaSeconds, 2.5f));
+            Follow(Yaw, -14.f, 2.5f);
         }
         return;
     }
-    if (!Hero || IsRiding())
+    if (Hero && IsRiding())
+    {
+        FVector Pos;
+        float Yaw;
+        int32 Dwell, Next;
+        if (bFollow && Transit->State(RideTrip, GameSeconds, Pos, Yaw, Dwell, Next) && Dwell < 0)
+        {
+            Follow(Yaw, GetControlRotation().Pitch, 1.5f);
+        }
+        return;
+    }
+    if (!Hero)
     {
         return;
+    }
+    // při chůzi vpřed (i šikmo) se kamera pomalu dorovná do směru chůze
+    if (bFollow && Fwd > 0.1f && Hero->GetVelocity().SizeSquared2D() > FMath::Square(60.f))
+    {
+        Follow(Hero->GetVelocity().Rotation().Yaw, GetControlRotation().Pitch, 1.2f);
     }
     Hero->SetRunning(IsInputKeyDown(EKeys::LeftShift) || IsInputKeyDown(EKeys::RightShift) || IsInputKeyDown(EKeys::Gamepad_LeftShoulder));
     const FRotator Yaw(0, GetControlRotation().Yaw, 0);
@@ -1599,6 +1711,11 @@ int32 ATVAPlayerController::CrowdLimit() const
         }
     }
     return GI->Save->Quality <= 0 ? N / 2 : N;
+}
+
+float ATVAPlayerController::CarKmh() const
+{
+    return Car ? Car->SpeedKmh() : 0.f;
 }
 
 void ATVAPlayerController::UpdateRoute()
@@ -1657,7 +1774,10 @@ void ATVAPlayerController::UpdateRoute()
         NavRetry = Now + 1.5f;
         NavFor = Goal;
         bNavCar = bCar;
-        if (!Roads.Route(Me, Goal, bCar, NavRoute))
+        const bool bFound = bCar && Streets.Loaded() && Car
+                                ? Streets.Route(Me, FVector2D(Car->GetActorForwardVector()).GetSafeNormal(), Goal, NavRoute)
+                                : Roads.Route(Me, Goal, bCar, NavRoute);
+        if (!bFound)
         {
             NavRoute = {Me, Goal};
         }
@@ -1782,7 +1902,9 @@ void ATVAPlayerController::UpdateHud(float DeltaSeconds)
     }
     if (IsDriving())
     {
-        Prompt = FString::Printf(TEXT("%.0f km/h — E vystoupit"), Car->SpeedKmh());
+        FTVASpot Spot;
+        SpeedLimit = Streets.Nearest(Me2, FVector2D(Car->GetActorForwardVector()).GetSafeNormal(), 1500.0, false, Spot) ? Streets.Limit(Spot) : 0;
+        Prompt = TEXT("E — vystoupit");
         return;
     }
     if (!Hero)
@@ -1833,6 +1955,10 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
     {
         MovePlayer(DeltaSeconds);
     }
+    else if (Screen == ETVAScreen::Loading)
+    {
+        TickLoading(DeltaSeconds);
+    }
 
     if (Hero && IsRiding())
     {
@@ -1875,12 +2001,13 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
         Crowd = GetWorld()->SpawnActor<ATVACrowd>();
         Crowd->Init(City, Transit, GI->Skins);
         Crowd->Roads = &Roads;
+        Crowd->Streets = &Streets;
     }
     if (Crowd)
     {
         // chodci jen ve hře; v nabídce a mapě stojí, po odchodu do menu zmizí
         if (!Hero) { Crowd->Clear(); }
-        else if (Screen == ETVAScreen::Play) { Crowd->Limit = CrowdLimit(); Crowd->Update(FMath::Min(DeltaSeconds, 0.05f), PlayerPos(), GI->Save->Skin, Client); }
+        else if (Screen == ETVAScreen::Play || Screen == ETVAScreen::Loading) { Crowd->Limit = CrowdLimit(); Crowd->Update(FMath::Min(DeltaSeconds, 0.05f), PlayerPos(), GI->Save->Skin, Client); }
     }
     if (!Sounds)
     {

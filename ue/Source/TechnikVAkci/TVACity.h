@@ -53,6 +53,8 @@ public:
 
     /** Načte okolí bodu hned (při startu a teleportu). */
     void LoadImmediate(const FVector& Pos, float Radius);
+    /** Kolik dlaždic kolem místa ještě chybí načíst (pro načítací obrazovku). */
+    int32 Missing(const FVector& Pos) const;
 
     /** Výška terénu v cm; vrací false mimo mapu. */
     bool HeightAt(const FVector2D& Pos, float& OutZ) const;

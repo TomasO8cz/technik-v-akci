@@ -2,6 +2,7 @@
 #include "TVACrowd.h"
 #include "TVACity.h"
 #include "TVARoads.h"
+#include "TVADrive.h"
 #include "TVATransit.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -9,7 +10,7 @@
 
 namespace
 {
-    constexpr double Sidewalk = 560.0; // od osy ulice k chodníku
+    constexpr double Sidewalk = 420.0; // nejméně tolik od osy ulice k chodníku
 }
 
 ATVAWalker::ATVAWalker()
@@ -47,12 +48,19 @@ void ATVACrowd::Clear()
 /** Bod vedle ulice: od osy ven, dokud není mimo vozovku (široké ulice mají chodník dál). */
 FVector2D ATVACrowd::OffRoad(const FVector2D& Axis, const FVector2D& Out) const
 {
+    // první místo aspoň 1,3 m za obrubníkem (i širokých ulic)
     double Off = Sidewalk;
-    for (int32 I = 0; I < 5 && Roads && Roads->Clearance(Axis + Out * Off) < 70.0; ++I)
+    for (int32 I = 0; I < 14 && Clear(Axis + Out * Off) < 130.0; ++I)
     {
-        Off += 110.0;
+        Off += 90.0;
     }
     return Axis + Out * Off;
+}
+
+double ATVACrowd::Clear(const FVector2D& P) const
+{
+    const double Rails = Roads ? Roads->Clearance(P) : 2000.0;
+    return Streets && Streets->Loaded() ? FMath::Min(Rails, Streets->Clearance(P)) : Rails;
 }
 
 /** Volné místo na zemi: ne na střeše, ne v domě. */
@@ -324,7 +332,7 @@ void ATVACrowd::Update(float DeltaSeconds, const FVector& Player, const FString&
         const float Side = FMath::RandBool() ? 1.f : -1.f;
         if (FMath::RandBool()) { Along = -Along; }
         FVector G;
-        if (!Ground(OffRoad(Road, FVector2D(-Along.Y, Along.X) * Side), G) || (Roads && Roads->Clearance(FVector2D(G)) < 30.0) ||
+        if (!Ground(OffRoad(Road, FVector2D(-Along.Y, Along.X) * Side), G) || Clear(FVector2D(G)) < 80.0 ||
             (Keep && FVector::Dist2D(G, Keep->GetActorLocation()) < 700.0))
         {
             continue;

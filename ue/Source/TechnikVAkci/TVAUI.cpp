@@ -19,6 +19,7 @@
 #include "Widgets/SOverlay.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/Layout/SBox.h"
+#include "Widgets/Notifications/SProgressBar.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SDPIScaler.h"
 #include "Widgets/Layout/SScrollBox.h"
@@ -729,6 +730,7 @@ void STVARoot::Refresh()
     case ETVAScreen::Dialog: W = Dialog(); break;
     case ETVAScreen::Quiz: W = Quiz(); break;
     case ETVAScreen::Video: W = Video(); break;
+    case ETVAScreen::Loading: W = Loading(); break;
     default: break;
     }
     Content->SetContent(W);
@@ -736,6 +738,8 @@ void STVARoot::Refresh()
 
 TSharedRef<SWidget> STVARoot::Hud()
 {
+    // dopravní značka „nejvyšší dovolená rychlost“
+    static const FSlateRoundedBoxBrush SignBrush(FLinearColor::White, 46.f, FLinearColor(0.62f, 0.015f, 0.01f), 10.f);
     auto Shown = [this](TFunction<bool()> Extra)
     {
         return TAttribute<EVisibility>::Create([this, Extra]()
@@ -785,6 +789,35 @@ TSharedRef<SWidget> STVARoot::Hud()
                 return (Way.IsEmpty() ? FString() : TEXT("➤ ") + Way + TEXT("   ·   ")) + TEXT("M mapa");
             }, 15, TVAStyle::Gold, "Bold")]
         ]
+        + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 112)
+        [
+            SNew(SHorizontalBox).Visibility(Shown([this]() { return PC->DrivingCar(); }))
+            + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 18, 0)
+            [
+                SNew(SBorder).BorderImage(TVAStyle::PanelBrush()).Padding(FMargin(18, 8))
+                [
+                    SNew(STextBlock)
+                    .Text_Lambda([this]() { return T(FString::Printf(TEXT("%.0f km/h"), PC->CarKmh())); })
+                    .Font(TVAStyle::Font(30, "Bold"))
+                    .ColorAndOpacity_Lambda([this]()
+                    {
+                        return FSlateColor(PC->SpeedLimit > 0 && PC->CarKmh() > PC->SpeedLimit + 3.f ? FLinearColor(1.f, 0.16f, 0.1f) : FLinearColor(TVAStyle::Ink));
+                    })
+                ]
+            ]
+            + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+            [
+                SNew(SBox).WidthOverride(92).HeightOverride(92)
+                .Visibility_Lambda([this]() { return PC->SpeedLimit > 0 ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+                [
+                    SNew(SBorder).BorderImage(&SignBrush).HAlign(HAlign_Center).VAlign(VAlign_Center)
+                    [
+                        SNew(STextBlock).Text_Lambda([this]() { return T(FString::FromInt(PC->SpeedLimit)); })
+                        .Font(TVAStyle::Font(30, "Bold")).ColorAndOpacity(FLinearColor::Black)
+                    ]
+                ]
+            ]
+        ]
         + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 40)
         [
             SNew(SBorder).BorderImage(TVAStyle::CardBrush()).Padding(FMargin(22, 12))
@@ -797,6 +830,32 @@ TSharedRef<SWidget> STVARoot::Hud()
             .Visibility(Shown([this]() { return !PC->DepartureText.IsEmpty(); }))
             [Dyn([this]() { return PC->DepartureText; }, 14, TVAStyle::Ink, "Regular")]
         ];
+}
+
+TSharedRef<SWidget> STVARoot::Loading()
+{
+    static const FSlateColorBrush Dark(FLinearColor(0.008f, 0.01f, 0.016f, 1.f));
+    const FTVAChapter* C = PC->Chapter();
+    return SNew(SBorder).BorderImage(&Dark).HAlign(HAlign_Center).VAlign(VAlign_Center)
+    [
+        SNew(SBox).WidthOverride(760)
+        [
+            SNew(SVerticalBox)
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Line(TEXT("TECHNIK V AKCI"), 40, TVAStyle::Ink, "Bold")]
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 8, 0, 34)
+            [Label(C ? C->District + TEXT(" · ") + C->Name : FString(), 20, TVAStyle::Gold)]
+            + SVerticalBox::Slot().AutoHeight()
+            [
+                SNew(SBox).HeightOverride(14)
+                [
+                    SNew(SProgressBar).Percent_Lambda([this]() { return TOptional<float>(PC->LoadingShown); })
+                    .FillColorAndOpacity(TVAStyle::Gold)
+                ]
+            ]
+            + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 18, 0, 0)
+            [Label(TEXT("Načítám městskou část, chvilku to potrvá…"), 16, TVAStyle::Ink)]
+        ]
+    ];
 }
 
 TSharedRef<SWidget> STVARoot::Menu()

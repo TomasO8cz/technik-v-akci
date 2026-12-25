@@ -567,6 +567,29 @@ void ATVACity::Preview()
     LoadImmediate(GetActorLocation(), PreviewRadius);
 }
 
+int32 ATVACity::Missing(const FVector& Pos) const
+{
+    if (!Meta.bValid)
+    {
+        return 0;
+    }
+    const double S = Meta.TileSize * 100.0;
+    const FVector2D P(Pos);
+    const int32 R = FMath::CeilToInt(LoadRadius / S);
+    const FIntPoint C = KeyAt(P);
+    int32 Count = FarLeft > 0 ? 1 : 0;
+    for (int32 DY = -R; DY <= R; ++DY)
+    {
+        for (int32 DX = -R; DX <= R; ++DX)
+        {
+            const FIntPoint Key(C.X + DX, C.Y + DY);
+            const FVector2D Near(FMath::Clamp(P.X, Key.X * S, (Key.X + 1) * S), FMath::Clamp(P.Y, Key.Y * S, (Key.Y + 1) * S));
+            Count += Known.Contains(Key) && !Loaded.Contains(Key) && FVector2D::Distance(Near, P) <= LoadRadius;
+        }
+    }
+    return Count;
+}
+
 void ATVACity::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);

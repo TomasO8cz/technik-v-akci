@@ -33,6 +33,7 @@ private:
     TSharedRef<SWidget> Dialog();
     TSharedRef<SWidget> Quiz();
     TSharedRef<SWidget> Video();
+    TSharedRef<SWidget> Loading();
 
     ATVAPlayerController* PC = nullptr;
     TSharedPtr<SBox> Content;

@@ -188,6 +188,9 @@ private:
     void Destroy(FTVAVehicleActor& V);
     UPROPERTY() FTVAVehicleActor Shown;
     void LoadModels();
+    /** Které soupravy jezdí na které lince (vozy/linky.json): linka -> (model, váha). */
+    void LoadFleet();
+    TMap<FString, TArray<TPair<int32, int32>>> Fleet;
     bool Locate(const FTVATrip& T, float Time, double& S, int32& Dwell, int32& Next) const;
     void Spawn(int32 Trip);
     void Remove(int32 Trip);

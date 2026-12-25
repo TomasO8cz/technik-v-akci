@@ -7,6 +7,7 @@
 #include "GameFramework/SaveGame.h"
 #include "TVAData.h"
 #include "TVARoads.h"
+#include "TVADrive.h"
 #include "TVAGame.generated.h"
 
 class ATVACity;
@@ -95,7 +96,7 @@ public:
 
 enum class ETVAScreen : uint8
 {
-    Play, Menu, Chapters, Shop, Settings, Results, Sources, Help, Pause, Map, Notebook, Dialog, Quiz, Video
+    Play, Menu, Chapters, Shop, Settings, Results, Sources, Help, Pause, Map, Notebook, Dialog, Quiz, Video, Loading
 };
 
 struct FTVAQuiz
@@ -186,6 +187,19 @@ public:
 
     // navigace
     FTVARoads Roads;
+    FTVADrive Streets;        // síť pro auta: jednosměrky, pruhy, povolená rychlost
+    int32 SpeedLimit = 0;     // povolená rychlost tam, kde auto právě je
+    float CarKmh() const;
+    bool DrivingCar() const { return IsDriving(); }
+
+    // načítací obrazovka: hraje se, až je okolí celé načtené
+    void BeginLoading(TFunction<void()> Then);
+    void TickLoading(float DeltaSeconds);
+    void BeginChapter();
+    float LoadingShown = 0.f; // 0 až 1
+    float LoadingTime = 0.f, LoadingStill = 0.f, LoadingYaw = 0.f;
+    int32 LoadingTotal = 1;
+    TFunction<void()> AfterLoading;
     TArray<FVector2D> NavRoute; // od hráče k cíli
     double NavMeters = 0.0;
     bool bNavCar = false;
@@ -247,6 +261,8 @@ private:
     void TickAutotest(float DeltaSeconds);
     void TickCheck(float DeltaSeconds); // TVACheck.cpp
     bool GroundAt(const FVector2D& P, FVector& Out) const;
+    /** Povrch vozovky: na mostě nejvyšší plocha nad terénem, jinak u země. */
+    FVector RoadAt(const FVector2D& P, bool bBridge) const;
     FVector FreeSpot(const FVector2D& At, float Clearance) const;
 
     UPROPERTY() UTVAGameInstance* GI = nullptr;
