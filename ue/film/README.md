@@ -1,6 +1,6 @@
 # Filmové scény
 
-Krátké scény s postavami ze hry. První je **úvod k načítání**: žák se za 54 sekund dozví, kdo je, co ve hře dělá a co se naučí. Další kapitoly a finále se začnou dělat, až úvod schválí Tomáš.
+Krátké scény s postavami ze hry. **Úvod k načítání**: žák se za 54 sekund dozví, kdo je, co ve hře dělá a co se naučí (Tomáš ho schválil 25. 12.). **Úvody kapitol**: 20 až 30 sekund před každou kapitolou, s hlasy z hotového dabingu.
 
 | Cesta | Obsah |
 |---|---|
@@ -11,6 +11,10 @@ Krátké scény s postavami ze hry. První je **úvod k načítání**: žák se
 | `uvod/hlas/` | deset vět šéfové Marty zvlášť a jejich texty |
 | `uvod/scena.json` | střihový plán: záběry, prolnutí, hlasitosti, kde začíná která věta |
 | `web/` | totéž pro HTML hru v 854 × 480: scéna 4 MB, smyčka 0,5 MB, a přehrávač `uvod.js` |
+| `kapitoly/<id kapitoly>.mp4` | úvody kapitol pro UE: 1280 × 720, s hlasy; vedle `.json` a `.vtt` titulky, `.jpg` obrázek |
+| `web/kapitoly/` | totéž pro HTML hru v 640 × 360, asi 0,9 MB na film |
+| `klienti.json` | kdo je který zákazník: kapitola, klíč postavy, model z `ue/postavy` a barvy |
+| `zdroj/kapitoly/` | scénáře, zadání záběrů a sestřih úvodů kapitol |
 | `zdroj/sestrih.py` | sestřih z původních záběrů |
 | `zdroj/zadani.json` | zadání, podle kterých záběry vznikly |
 
@@ -25,6 +29,16 @@ V obraze není žádný text ani logo. Titulky kreslí hra, takže jdou opravit 
 5. Hrát nejde dřív, než je opravdu načteno všechno.
 6. Kdo scénu jednou viděl, dostane příště rovnou smyčku. Celá scéna patří i do menu.
 
+## Úvody kapitol
+
+Hotové jsou soubory, které ve složce `kapitoly/` leží. Ostatní kapitoly a finále přibývají postupně, takže **chybějící film není chyba**: hra v tom případě přehraje rozhovor jako dosud. Židenice (kapitola 1) mají místo filmu úvod k načítání a svůj rozhovor.
+
+1. Film **nahrazuje úvodní rozhovor kapitoly** (`uvod` v `ue/obsah/kapitoly/<id>.json`). Hlasy v něm jsou nahrávky právě z tohoto rozhovoru, proto ho hra po filmu ani po přeskočení znovu nepouští.
+2. Výjimka je **Slatina**: film používá jen první tři repliky, `01-uvod-0` až `01-uvod-2`. Zbytek původních nahrávek pokračuje po filmu jako dosud.
+3. Přeskočit jde kdykoli. Film nemá průběh načítání ani smyčku, po konci kapitola pokračuje.
+4. Titulky (`titulky` v JSON) mají u každé věty jméno mluvčího (`jmeno`). Kreslí je hra, v obraze nejsou. Pole `hlas` říká, které nahrávky z dabingu ve filmu zní.
+5. **Zákazník ve hře má vypadat jako ve filmu.** `klienti.json` říká, který model a barvy použít: `clovek` je id z `ue/postavy` a `barvy` jsou v pořadí vlasy, vrch, spodek, doplněk.
+
 ## HTML hra
 
 ```js
@@ -37,7 +51,16 @@ u.chyba('Hru se nepodařilo spustit.');
 
 `uvod.js` nemá závislosti a dělá všechno z předchozího seznamu, i titulky, klávesy Esc, Enter a mezerník a tlačítko zvuku. Do složky `cesta` patří `uvod.mp4`, `uvod_smycka.mp4`, `uvod.json` a `uvod.jpg`. Prohlížeč pustí zvuk jen po kliknutí; bez něj se scéna rozjede ztlumená a nabídne **Zapnout zvuk**. Nejlepší je proto spouštět načítání tlačítkem v menu. Když video nejde přehrát, zůstane obrázek a průběh a hra se normálně načte. `vzdy: true` přehraje scénu i tomu, kdo ji už viděl (tlačítko v menu).
 
-Vyzkoušeno v Chromiu: přeskočení, čekání ve smyčce, načtení během scény, načtení ve smyčce, konec scény bez načtení a šířka telefonu. V Safari a na skutečném telefonu ne.
+Úvod kapitoly:
+
+```js
+import { spustKapitolu } from './uvod.js';
+spustKapitolu({ cesta: 'film/kapitoly/', id: '05-bosonohy', nazev: 'Kapitola 2 · Bosonohy', onKonec: () => mise.start() });
+```
+
+`onKonec` přijde právě jednou: po dohrání, po přeskočení i tehdy, když film chybí nebo nejde přehrát. Hra v jednom HTML souboru předá místo `cesta` vložená data: `zdroje: { film, obrazek, titulky }`, u úvodu navíc `smycka`.
+
+Vyzkoušeno v Chromiu: přeskočení, čekání ve smyčce, načtení během scény, načtení ve smyčce, konec scény bez načtení a šířka telefonu; u kapitol titulky se jménem, konec, přeskočení a chybějící film. V Safari a na skutečném telefonu ne.
 
 ## UE hra
 
@@ -56,11 +79,15 @@ Záběry jsou z Higgsfieldu (Muse Video 2.0, 720p). Postavy drží podobu díky 
 python3 zdroj/sestrih.py uvod/scena.json <složka se záběry> <výstup>
 ```
 
-Hlas je Michaela z ElevenLabs, stejný jako u Marty v dabingu. Po změně věty nahradit mp3 a časy slov v `uvod/hlas/hlas.json` a znovu sestříhat.
+Úvody kapitol se skládají jinak, popis je na začátku skriptů v `zdroj/kapitoly/`: `scenare.py` říká, která replika z dabingu zazní v kterém záběru, `davka.py` z toho udělá zadání pro Higgsfield, `sestrih.py` spojí záběry s hlasy a `export.py` vyrobí obě velikosti a titulky. Nic se nenamlouvá znovu. V `opravy.json` jsou ruční zásahy do střihu.
+
+**Pozor na kredity.** Muse Video 2.0 je zdarma jen do denního přídělu, který patří k nákupu tarifu. Po jeho vyčerpání se bez varování účtuje 1 kredit za sekundu videa. Posílat proto malé dávky a po každé přečíst historii kreditů. Utraceno zatím: úvod k načítání 0, úvody kapitol 99.
+
+Hlas úvodu k načítání je Michaela z ElevenLabs, stejný jako u Marty v dabingu. Po změně věty nahradit mp3 a časy slov v `uvod/hlas/hlas.json` a znovu sestříhat.
 
 ## Práva
 
 - **Obraz**: Higgsfield si na výstupy nedělá nárok, jejich použití neomezuje a dovoluje je předávat dál, uvedení autora nechce ([nápověda](https://higgsfield.ai/creator-hub/help-center/account/who-owns-my-generations-and-can-i-use-them-commercially), [podmínky](https://higgsfield.ai/terms-of-use-agreement) z 16. 12. 2026, body 4.4 a 5.5). Nesmí se vydávat za dílo člověka.
-- **Označení**: původní záběry nesou značku původu C2PA. Střihem se z nového souboru ztratí, proto mají hotová videa údaj o původu v metadatech a **do titulků hry patří věta**: „Filmové scény a hlasy vytvořila umělá inteligence (Higgsfield, ElevenLabs).“ Původní záběry se značkami zůstávají v souborech projektu.
+- **Označení**: původní záběry nesou značku původu C2PA. Střihem se z nového souboru ztratí, proto mají hotová videa údaj o původu v metadatech a **do titulků hry patří věta**: „Filmové scény a hlasy vytvořila umělá inteligence (Higgsfield, ElevenLabs, Supertonic).“ Supertonic namlouvá karty výkladu a jeho licence (OpenRAIL-M) přiznání umělého hlasu vyžaduje. Původní záběry se značkami zůstávají v souborech projektu.
 - **Hlas**: ElevenLabs, placený tarif, stejně jako dabing v `ue/dabing`.
 - Všechny postavy jsou smyšlené, z našich vlastních modelů. Šalina je bez log a nápisů.

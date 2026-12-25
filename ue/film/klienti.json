@@ -1,0 +1,365 @@
+{
+ "popis": "Kdo ze zákazníků je který člověk z ue/postavy/lide.json a jaké má barvy (vlasy, vrch, spodek, doplněk), aby ve hře vypadal jako ve filmu. kapitola * = postava příběhu ve více kapitolách.",
+ "klienti": [
+  {
+   "kapitola": "05-bosonohy",
+   "klic": "mistr",
+   "jmeno": "Mistr Novotný",
+   "clovek": "Muz10",
+   "barvy": [
+    "5f432b",
+    "24406b",
+    "3b3f47",
+    "6b4a35"
+   ]
+  },
+  {
+   "kapitola": "07-lisen",
+   "klic": "ruza",
+   "jmeno": "Paní Růža",
+   "clovek": "Seniorka03",
+   "barvy": [
+    "c4c0ba",
+    "7a4a78",
+    "2c3038",
+    "7a6a9a"
+   ]
+  },
+  {
+   "kapitola": "08-kohoutovice",
+   "klic": "filip",
+   "jmeno": "Filip",
+   "clovek": "Muz16",
+   "barvy": [
+    "3b2a1e",
+    "4b6b4a",
+    "2c3038",
+    "2f5a8c"
+   ]
+  },
+  {
+   "kapitola": "09-bystrc",
+   "klic": "kapitan",
+   "jmeno": "Kapitánka Dana",
+   "clovek": "RidicMHD02",
+   "barvy": [
+    "b8925c",
+    "dfe6ec",
+    "20283a",
+    "20283a"
+   ]
+  },
+  {
+   "kapitola": "10-kninicky",
+   "klic": "elektrarnik",
+   "jmeno": "Ing. Hana",
+   "clovek": "Zena02",
+   "barvy": [
+    "4d3524",
+    "2f5a5f",
+    "2c3038",
+    "d9a43b"
+   ]
+  },
+  {
+   "kapitola": "11-malomerice-obrany",
+   "klic": "zdenek",
+   "jmeno": "Zdeněk",
+   "clovek": "Senior03",
+   "barvy": [
+    "a9a5a0",
+    "4b6b4a",
+    "4a4238",
+    "6b4a35"
+   ]
+  },
+  {
+   "kapitola": "12-brno-sever",
+   "klic": "pekar",
+   "jmeno": "Pekař Vojta",
+   "clovek": "Prodavac01",
+   "barvy": [
+    "7a5636",
+    "f0efea",
+    "39496b",
+    "b03a34"
+   ]
+  },
+  {
+   "kapitola": "13-zabovresky",
+   "klic": "igor",
+   "jmeno": "Igor",
+   "clovek": "Muz14",
+   "barvy": [
+    "1c1613",
+    "b04438",
+    "2b3a55",
+    "1f2227"
+   ]
+  },
+  {
+   "kapitola": "14-jundrov",
+   "klic": "lenka",
+   "jmeno": "Lenka",
+   "clovek": "Zena09",
+   "barvy": [
+    "9a7347",
+    "d48a94",
+    "4a6088",
+    "e6e0d2"
+   ]
+  },
+  {
+   "kapitola": "15-kralovo-pole",
+   "klic": "profesor",
+   "jmeno": "Profesor Brázda",
+   "clovek": "Muz12",
+   "barvy": [
+    "8d8983",
+    "5b4a3e",
+    "5b4a3e",
+    "6b4a35"
+   ]
+  },
+  {
+   "kapitola": "16-chrlice",
+   "klic": "jarda",
+   "jmeno": "Děda Jarda",
+   "clovek": "Senior04",
+   "barvy": [
+    "dad7d1",
+    "24304e",
+    "3b3f47",
+    "3a3630"
+   ]
+  },
+  {
+   "kapitola": "17-reckovice-mokra-hora",
+   "klic": "alena",
+   "jmeno": "Alena",
+   "clovek": "Prodavac02",
+   "barvy": [
+    "7d3b20",
+    "f0efea",
+    "39496b",
+    "3f7d4a"
+   ]
+  },
+  {
+   "kapitola": "02-cernovice",
+   "klic": "sklad",
+   "jmeno": "Paní Hrubá",
+   "clovek": "Zena15",
+   "barvy": [
+    "2a1d15",
+    "3d6e8c",
+    "39496b",
+    "d07a3a"
+   ]
+  },
+  {
+   "kapitola": "03-medlanky",
+   "klic": "alena",
+   "jmeno": "Alena Malá",
+   "clovek": "Zena16",
+   "barvy": [
+    "1c1613",
+    "7a4a78",
+    "23262d",
+    "2f5a8c"
+   ]
+  },
+  {
+   "kapitola": "04-vinohrady",
+   "klic": "dvorak",
+   "jmeno": "Pan Dvořák",
+   "clovek": "Senior02",
+   "barvy": [
+    "8d8983",
+    "a8662b",
+    "4a4238",
+    "1f2227"
+   ]
+  },
+  {
+   "kapitola": "18-stary-liskovec",
+   "klic": "dana",
+   "jmeno": "Dana",
+   "clovek": "Revizor02",
+   "barvy": [
+    "7d3b20",
+    "3a4048",
+    "1f2126",
+    "c23b3b"
+   ]
+  },
+  {
+   "kapitola": "19-novy-liskovec",
+   "klic": "iva",
+   "jmeno": "Iva",
+   "clovek": "Zena04",
+   "barvy": [
+    "5f432b",
+    "b98a3a",
+    "2b3a55",
+    "1f2227"
+   ]
+  },
+  {
+   "kapitola": "20-oresin",
+   "klic": "vojta",
+   "jmeno": "Vojta",
+   "clovek": "Delnik02",
+   "barvy": [
+    "7a5636",
+    "24304e",
+    "4a4238",
+    "d9a43b"
+   ]
+  },
+  {
+   "kapitola": "21-utechov",
+   "klic": "hana",
+   "jmeno": "Hana",
+   "clovek": "Zena03",
+   "barvy": [
+    "9a7347",
+    "6e2430",
+    "4a4238",
+    "6b4a35"
+   ]
+  },
+  {
+   "kapitola": "22-zebetin",
+   "klic": "iveta",
+   "jmeno": "Iveta",
+   "clovek": "Zena01",
+   "barvy": [
+    "4d3524",
+    "a34d63",
+    "39496b",
+    "e6e0d2"
+   ]
+  },
+  {
+   "kapitola": "23-brno-jih",
+   "klic": "radka",
+   "jmeno": "Radka",
+   "clovek": "Zena08",
+   "barvy": [
+    "14100f",
+    "5b5636",
+    "2b3a55",
+    "d9a43b"
+   ]
+  },
+  {
+   "kapitola": "24-jehnice",
+   "klic": "zdena",
+   "jmeno": "Zdena",
+   "clovek": "Zena11",
+   "barvy": [
+    "3b2a1e",
+    "d9a43b",
+    "2b3a55",
+    "8c2f2f"
+   ]
+  },
+  {
+   "kapitola": "25-komin",
+   "klic": "mila",
+   "jmeno": "Míla",
+   "clovek": "Delnik03",
+   "barvy": [
+    "2a1d15",
+    "24304e",
+    "2c3038",
+    "d07a3a"
+   ]
+  },
+  {
+   "kapitola": "26-turany",
+   "klic": "lojza",
+   "jmeno": "Lojza",
+   "clovek": "Senior01",
+   "barvy": [
+    "c4c0ba",
+    "5b5636",
+    "4a4238",
+    "5a5046"
+   ]
+  },
+  {
+   "kapitola": "27-ivanovice",
+   "klic": "kamila",
+   "jmeno": "Kamila",
+   "clovek": "Zena12",
+   "barvy": [
+    "b8925c",
+    "2a3350",
+    "2a3350",
+    "e6e0d2"
+   ]
+  },
+  {
+   "kapitola": "28-bohunice",
+   "klic": "bohdan",
+   "jmeno": "Bohdan",
+   "clovek": "Muz11",
+   "barvy": [
+    "5f432b",
+    "8fb0c4",
+    "2b3a55",
+    "1f2227"
+   ]
+  },
+  {
+   "kapitola": "29-brno-stred",
+   "klic": "zuzana",
+   "jmeno": "Zuzana",
+   "clovek": "Zena13",
+   "barvy": [
+    "14100f",
+    "2a2d33",
+    "1f2126",
+    "7a6a9a"
+   ]
+  },
+  {
+   "kapitola": "*",
+   "klic": "sidlo",
+   "jmeno": "Pan Šidlo",
+   "clovek": "Muz03",
+   "barvy": [
+    "1c1613",
+    "1e2126",
+    "1f2126",
+    "d9a43b"
+   ]
+  },
+  {
+   "kapitola": "*",
+   "klic": "inspektorka",
+   "jmeno": "Inspektorka Nováková",
+   "clovek": "Zena06",
+   "barvy": [
+    "3b2a1e",
+    "7c6a58",
+    "23262d",
+    "8c2f2f"
+   ]
+  },
+  {
+   "kapitola": "06-zidenice",
+   "klic": "vedouci",
+   "jmeno": "Kapitán Rys",
+   "clovek": "Muz04",
+   "barvy": [
+    "4a2f1e",
+    "d2691e",
+    "3b4252",
+    "84cc16"
+   ]
+  }
+ ]
+}

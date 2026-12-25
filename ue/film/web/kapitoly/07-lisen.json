@@ -1,0 +1,113 @@
+{
+ "id": "07-lisen",
+ "nazev": "Světla ve staré tramvaji",
+ "delka_s": 21.0,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 5.18,
+   "text": "V Líšni má technické muzeum depozitář\nhistorické městské dopravy.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 5.22,
+   "do": 7.4,
+   "text": "Restaurují tam starou tramvaj.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 7.45,
+   "do": 11.09,
+   "text": "Prý jim nesvítí. Vyměním\nžárovku a je hotovo.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 11.14,
+   "do": 13.07,
+   "text": "Tu žárovku ale nejdřív najdi.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 13.11,
+   "do": 15.78,
+   "text": "Je jich pět v řadě a zhasly všechny.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 15.83,
+   "do": 20.0,
+   "text": "Takže zapojení do série.\nTo bude pěkná detektivka.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "07-uvod-0",
+   "od": 0.7,
+   "delka": 6.4,
+   "kdo": "marta",
+   "text": "V Líšni má technické muzeum depozitář historické městské dopravy. Restaurují tam starou tramvaj."
+  },
+  {
+   "id": "07-uvod-1",
+   "od": 7.45,
+   "delka": 3.34,
+   "kdo": "viktor",
+   "text": "Prý jim nesvítí. Vyměním žárovku a je hotovo."
+  },
+  {
+   "id": "07-uvod-2",
+   "od": 11.14,
+   "delka": 4.34,
+   "kdo": "marta",
+   "text": "Tu žárovku ale nejdřív najdi. Je jich pět v řadě a zhasly všechny."
+  },
+  {
+   "id": "07-uvod-3",
+   "od": 15.83,
+   "delka": 3.87,
+   "kdo": "ty",
+   "text": "Takže zapojení do série. To bude pěkná detektivka."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "07-lisen_0.mp4",
+   "od": 0.0,
+   "delka": 3.625
+  },
+  {
+   "replika": "0b",
+   "soubor": "07-lisen_0.mp4",
+   "od": 4.042,
+   "delka": 3.667
+  },
+  {
+   "replika": "1",
+   "soubor": "07-lisen_0.mp4",
+   "od": 8.042,
+   "delka": 3.667
+  },
+  {
+   "replika": "2",
+   "soubor": "07-lisen_1.mp4",
+   "od": 0.0,
+   "delka": 4.708
+  },
+  {
+   "replika": "3",
+   "soubor": "07-lisen_1.mp4",
+   "od": 5.233,
+   "delka": 5.333
+  }
+ ]
+}
