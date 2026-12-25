@@ -565,6 +565,161 @@
    "text": "A to je u fotovoltaiky ten největší problém."
   }
  ],
+ "vyklad": [
+  {
+   "id": "25-va1",
+   "tema": "Výkonová elektronika",
+   "nazev": "Tyristor",
+   "kdo": "marta",
+   "text": "<b>Tyristor</b> je spínač pro velké proudy. Zapne ho krátký impulz do řídicí elektrody. Potom se drží sepnutý sám, dokud jím teče dost velký proud. Vypne, až když proud klesne pod malou <b>přídržnou hodnotu</b>. Ve střídavé síti klesá proud k nule pořád dokola, ve stejnosměrné se to samo nestane."
+  },
+  {
+   "id": "25-va2",
+   "tema": "Výkonová elektronika",
+   "nazev": "Tranzistor IGBT",
+   "kdo": "marta",
+   "text": "<b>IGBT</b> je výkonový tranzistor. Jeho řídicí elektroda se jmenuje <b>hradlo</b> a od zbytku čipu ji dělí tenká izolace. Trvalý proud do ní proto neteče, rozhoduje jen to, jestli je na ní napětí. S napětím spínač vede, bez napětí se zavře. Dá se tak zapnout i vypnout, kdykoli je potřeba, klidně tisíckrát za sekundu."
+  },
+  {
+   "id": "25-va3",
+   "tema": "Výkonová elektronika",
+   "nazev": "Střídač",
+   "kdo": "marta",
+   "text": "<b>Střídač</b> dělá ze stejnosměrného napětí střídavé. Každá fáze motoru v něm má vlastní dvojici spínačů: horní ji připojí na plus, dolní na minus. Z dvojice smí vést vždy jen jeden. Kdyby vedly oba, spojil by se plus s minusem přímo a proud by nic nebrzdilo. Mezi přepnutím proto řízení vkládá krátkou <b>mrtvou dobu</b>."
+  },
+  {
+   "id": "25-va4",
+   "tema": "Výkonová elektronika",
+   "nazev": "Střední napětí z pulzů",
+   "kdo": "marta",
+   "text": "Pulzní měnič napětí nesráží, jen ho velmi rychle zapíná a vypíná. Motor vnímá průměr a tomu se říká <b>střední napětí</b>. Spočítáš ho jako plné napětí krát <b>střída</b>, tedy podíl doby, po kterou je zapnuto. Čím kratší pulzy, tím menší střední napětí.",
+   "priklad": "Zdroj 400 V, zapnuto 80 % doby: střední napětí je 400 V · 0,8 = 320 V."
+  },
+  {
+   "id": "25-va5",
+   "tema": "Výkonová elektronika",
+   "nazev": "Proč spínač hřeje",
+   "kdo": "marta",
+   "text": "Ani sepnutý spínač není dokonalý, zůstává na něm malé napětí, u IGBT pár voltů. Když jím teče velký proud, mění se v teplo výkon <b>P = U · I</b>. Za U dosaď napětí <b>na spínači</b>, ne napětí troleje. Vypnutý spínač má napětí velké, ale proud skoro žádný, takže nehřeje.",
+   "priklad": "Úbytek 1,5 V, proud 80 A: P = 1,5 V · 80 A = 120 W."
+  },
+  {
+   "id": "25-va6",
+   "tema": "Výkonová elektronika",
+   "nazev": "Indukčnost nechce pustit proud",
+   "kdo": "marta",
+   "text": "Vinutí motoru má <b>indukčnost</b> a ta nedovolí, aby se proud zastavil skokem. Když spínač vypne, nabídne proudu cestu <b>dioda</b> vedle něj. I přívody mají trochu indukčnosti, a proto při vypnutí vyskočí na spínači krátká <b>napěťová špička</b>. Navíc trolej kolísá, místo 600 V v ní může být i 720 V. Součástka musí vydržet obojí."
+  },
+  {
+   "id": "25-va7",
+   "tema": "Výkonová elektronika",
+   "nazev": "Kondenzátor si napětí pamatuje",
+   "kdo": "marta",
+   "text": "V měniči je velký <b>kondenzátor</b>, který vyhlazuje napětí. Náboj si drží i po odpojení od troleje, někdy celé minuty, a displej přitom může být dávno zhasnutý. Výrobce proto v návodu píše, <b>jak dlouho čekat</b>. Potom ještě <b>měřením</b> ověříš, že napětí opravdu kleslo. Zkratovat ho je nebezpečné, vznikne oblouk."
+  },
+  {
+   "id": "25-vb1",
+   "tema": "Stejnosměrný motor",
+   "nazev": "Komutátor",
+   "kdo": "marta",
+   "text": "Na vodič s proudem působí v magnetickém poli síla. Kotva motoru se ale točí a po kousku otáčky by ji stejný proud tlačil zpátky. Proto je na hřídeli <b>komutátor</b>, prstenec z měděných lamel. Při otáčení prohazuje přívody k vinutí, takže se v něm proud včas obrátí a síla tlačí pořád stejným směrem otáčení."
+  },
+  {
+   "id": "25-vb2",
+   "tema": "Stejnosměrný motor",
+   "nazev": "Kartáče",
+   "kdo": "marta",
+   "text": "Proud na točící se komutátor přivádějí <b>kartáče</b>. Nejsou to štětiny, ale malé hranolky lisované z <b>uhlíku</b>. Uhlík vede proud, dobře klouže a je měkčí než měď. Obrušuje se tak levný kartáč, který se snadno vymění, a ne drahý komutátor."
+  },
+  {
+   "id": "25-vb3",
+   "tema": "Stejnosměrný motor",
+   "nazev": "Proč motor jiskří",
+   "kdo": "marta",
+   "text": "Kartáč musí na komutátor <b>pevně doléhat</b> a klouzat po hladké ploše. Když poskočí, přeruší proud a v mezeře přeskočí malý oblouk, který vidíš jako jiskru. Každá jiskra povrch trochu opálí, a jiskření pak sílí. Proto se hlídá pružina, která kartáč tlačí, správná směs uhlíku i stav lamel."
+  },
+  {
+   "id": "25-vb4",
+   "tema": "Stejnosměrný motor",
+   "nazev": "Protinapětí",
+   "kdo": "marta",
+   "text": "Kotva, která se točí v magnetickém poli, pracuje zároveň jako generátor. Vyrábí napětí, které míří proti síti, a říká se mu <b>protinapětí</b>. Čím rychleji se točí, tím je větší, a tím méně proudu síť motorem protlačí. Stojící motor protinapětí <b>nemá</b>. Proud v něm omezuje jen malý odpor vinutí, a proto je obrovský."
+  },
+  {
+   "id": "25-vb5",
+   "tema": "Stejnosměrný motor",
+   "nazev": "Rovnice stejnosměrného motoru",
+   "kdo": "marta",
+   "text": "Napětí sítě se v motoru rozdělí na protinapětí a na odpor vinutí: <b>U = Uᵢ + R · I</b>. U je napětí sítě, Uᵢ protinapětí a R odpor kotvy. Proud z toho vyjde <b>I = (U − Uᵢ) / R</b>. U stojícího motoru je Uᵢ nula a zbude obyčejný Ohmův zákon I = U / R.",
+   "priklad": "Síť 220 V, protinapětí 200 V, odpor 0,5 Ω: zbývá 20 V, I = 20 V / 0,5 Ω = 40 A."
+  },
+  {
+   "id": "25-vb6",
+   "tema": "Stejnosměrný motor",
+   "nazev": "Sériový motor",
+   "kdo": "marta",
+   "text": "V <b>sériovém motoru</b> teče stejný proud kotvou i budicím vinutím, které vyrábí magnetické pole. Velký proud při rozjezdu tak znamená silné pole, a proto i velkou sílu na hřídeli, <b>velký moment</b>. Bez zátěže je to naopak: proud klesne, pole zeslábne a ve slabém poli se motor točí čím dál <b>rychleji</b>."
+  },
+  {
+   "id": "25-vb7",
+   "tema": "Stejnosměrný motor",
+   "nazev": "Od odporů k měničům",
+   "kdo": "marta",
+   "text": "Při rozjezdu smí motor dostat jen část napětí. Dřív ho srážely <b>rozjezdové odpory</b> a přebytek měnily v teplo. <b>Pulzní měnič</b> napětí jen rychle spíná a skoro netopí. Novější měniče udělají z troleje i třífázové napětí pro <b>asynchronní motor</b>. Ten nemá komutátor ani kartáče, tedy díly, které se nejvíc opotřebují."
+  },
+  {
+   "id": "25-vc1",
+   "tema": "Trolej a rekuperace",
+   "nazev": "Kudy se proud vrací",
+   "kdo": "marta",
+   "text": "Obvod musí být uzavřený, proud potřebuje cestu k vozidlu i zpátky. Vůz s ocelovými koly může jeden pól vést přes kola do <b>kolejnic</b>. Gumové pneumatiky ale proud nevedou a od země vůz <b>izolují</b>. Takové vozidlo musí dostat oba póly, plus i minus, shora."
+  },
+  {
+   "id": "25-vc2",
+   "tema": "Trolej a rekuperace",
+   "nazev": "Karoserie pod napětím",
+   "kdo": "marta",
+   "text": "Trolejbus stojí na <b>gumě</b>, karoserie tedy není spojená se zemí. Od troleje, ke které ho připojují <b>sběrače</b> na střeše, ji dělí dvojitá izolace. Když se prorazí, může být celá karoserie pod napětím a na pohled to nepoznáš. Proud projde tím, kdo tělem spojí vůz se zemí. Nebezpečí skončí, až když se vůz <b>odpojí</b> od troleje."
+  },
+  {
+   "id": "25-vc3",
+   "tema": "Trolej a rekuperace",
+   "nazev": "Brzda, která vyrábí proud",
+   "kdo": "marta",
+   "text": "Stroj, který z otáčení vyrábí elektřinu, je <b>generátor</b>. Motor to umí taky, když ho při brzdění roztáčejí kola. Vůz tím zpomaluje a energii může vzít jiný vůz na troleji nebo baterie. Říká se tomu <b>rekuperace</b>. Když ji nikdo neodebírá, napětí by nebezpečně stouplo. Zbytek proto spálí <b>brzdový odporník</b> na střeše."
+  },
+  {
+   "id": "25-vc4",
+   "tema": "Trolej a rekuperace",
+   "nazev": "Pohybová energie",
+   "kdo": "marta",
+   "text": "Jedoucí vůz v sobě nese pohybovou energii <b>E = ½ · m · v²</b>. Hmotnost m dosaď v kilogramech, rychlost v v metrech za sekundu a energie vyjde v joulech. Rychlost je na druhou, takže dvakrát rychlejší vůz má čtyřikrát víc energie. Tuna je 1 000 kg a kilojoule je 1 000 J.",
+   "priklad": "Auto 1 500 kg, 20 m/s: E = 0,5 · 1 500 · 20² = 300 000 J, tedy 300 kJ."
+  },
+  {
+   "id": "25-vc5",
+   "tema": "Trolej a rekuperace",
+   "nazev": "Z kilojoulů na kilowatthodiny",
+   "kdo": "marta",
+   "text": "Energie se měří v joulech i v kilowatthodinách. Kilowatt je tisíc joulů za sekundu a hodina má 3 600 sekund. Jedna kilowatthodina je proto <b>3 600 kilojoulů</b>. Kilojouly na kilowatthodiny převedeš tak, že je <b>vydělíš číslem 3 600</b>.",
+   "priklad": "Energie 1 800 kJ: 1 800 / 3 600 = 0,5, tedy půl kilowatthodiny."
+  },
+  {
+   "id": "25-vc6",
+   "tema": "Trolej a rekuperace",
+   "nazev": "Příkon a úbytek v troleji",
+   "kdo": "marta",
+   "text": "Trolej je stejnosměrná, příkon je tu prostě <b>P = U · I</b>. Odmocnina ze tří ani účiník sem nepatří. Než proud k vozu doteče, ztratí se na odporu vedení napětí <b>R · I</b>. Říká se mu <b>úbytek</b>. Na sběračích zbude napětí ze začátku úseku minus tento úbytek.",
+   "priklad": "750 V a 100 A: P = 750 V · 100 A = 75 kW. Vedení 0,2 Ω: úbytek je 0,2 Ω · 100 A = 20 V, zbude 730 V."
+  },
+  {
+   "id": "25-vc7",
+   "tema": "Trolej a rekuperace",
+   "nazev": "Drát na zemi",
+   "kdo": "marta",
+   "text": "Spadlý drát může být pod napětím, i když leží klidně a nejiskří. Proud z něj může jít do země, a napětí je pak i <b>v zemi kolem něj</b>. Vypnout ho umí jen provozovatel. Pomůžeš tím, že zůstaneš <b>daleko</b>, nikoho k němu nepustíš a zavoláš na tísňovou linku <b>112</b>. Když stojíš blízko, odcházej drobnými krůčky."
+  }
+ ],
  "otazky": [
   {
    "id": "25-a01",
@@ -577,9 +732,18 @@
     "Světlem dopadajícím na čip"
    ],
    "spravna": 0,
-   "vysvetleni": "Hradlo je izolované, stačí mu napětí a skoro žádný trvalý proud. V tom se IGBT podobá tranzistoru MOSFET.",
+   "vysvetleni": "IGBT se řídí napětím na hradle. Hradlo je od čipu oddělené izolací, takže do něj neteče skoro žádný trvalý proud, jen krátký náboj při každém přepnutí. Stejně to má tranzistor MOSFET. Díky tomu stačí slabý řídicí obvod, budič, na spínání stovek ampérů.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-va2"
+   ],
+   "omyly": [
+    "",
+    "Proudem do báze se řídí obyčejný bipolární tranzistor. IGBT má místo ní izolované hradlo.",
+    "Teplota chladiče nic nespíná. Hlídá se jen proto, aby se čip nepřehřál.",
+    "Světlem se spíná třeba fototranzistor. Čip IGBT je zavřený v neprůhledném pouzdře."
+   ]
   },
   {
    "id": "25-a02",
@@ -592,9 +756,18 @@
     "Bude spínat s kmitočtem 50 Hz"
    ],
    "spravna": 0,
-   "vysvetleni": "Tyristor stačí zapnout krátkým impulzem. Vypne, až když proud klesne pod přídržnou hodnotu. Ve střídavé síti se to stane samo.",
+   "vysvetleni": "Tyristor povede dál. Impulz je potřeba jen k zapnutí, potom ho drží sepnutý samotný protékající proud. Vypne, až když proud klesne pod přídržnou hodnotu, a stejnosměrný proud sám neklesne. Ve střídavé síti by tyristor vypnul sám, protože tam proud klesá k nule v každé půlvlně.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-va1"
+   ],
+   "omyly": [
+    "",
+    "Hned vypne IGBT, když mu zmizí napětí z hradla. Tyristor čeká, až klesne proud.",
+    "Opačným směrem obyčejný tyristor nevede, chová se tam jako zavřená dioda.",
+    "Kmitočet 50 Hz patří střídavé síti. Tady je proud stejnosměrný a nic ho samo nepřerušuje."
+   ]
   },
   {
    "id": "25-a03",
@@ -607,9 +780,19 @@
     "Po zapnutí vede i bez napětí na hradle"
    ],
    "spravna": 0,
-   "vysvetleni": "Tyristor ve stejnosměrném obvodu potřebuje k vypnutí pomocné obvody. IGBT se vypíná hradlem a zvládne vyšší kmitočet.",
+   "vysvetleni": "IGBT se dá kdykoli vypnout hradlem. Pulzní měnič musí napětí mnohokrát za sekundu zapnout i vypnout, a trolej je stejnosměrná, takže proud v ní sám k nule neklesne. Tyristor by k vypnutí potřeboval pomocné obvody. IGBT je nepotřebuje a zvládne i vyšší kmitočet.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-va1",
+    "25-va2"
+   ],
+   "omyly": [
+    "",
+    "Nulový úbytek nemá žádný polovodičový spínač. Na sepnutém IGBT zůstává pár voltů a ty ho hřejí.",
+    "Právě tyristory se vyrábějí i na hodně vysoká napětí. Pro trolej 600 V stačí obojí, v tom rozdíl není.",
+    "Po zapnutí vede bez řízení právě tyristor. V pulzním měniči je to nevýhoda, protože se pak špatně vypíná."
+   ]
   },
   {
    "id": "25-a04",
@@ -622,9 +805,22 @@
     "Dvanáct"
    ],
    "spravna": 0,
-   "vysvetleni": "Každá ze tří fází má jeden spínač k plus pólu a jeden k minus pólu: 3 · 2 = 6.",
+   "vysvetleni": "Základní třífázový střídač má šest spínačů. Motor má tři fáze a každou je potřeba umět připojit jednou na plus a jednou na minus. Na to potřebuje dvojici spínačů, které se střídají. Proto je v měniči trolejbusu šest modulů IGBT.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-va3"
+   ],
+   "postup": [
+    "Na jednu fázi: horní a dolní spínač, tedy 2.",
+    "Tři fáze: 3 · 2 = 6 spínačů."
+   ],
+   "omyly": [
+    "",
+    "Tři spínače by každou fázi připojily jen na jeden pól. Proud by se v ní nemohl obracet a střídavé napětí by nevzniklo.",
+    "Čtyři spínače má jednofázový můstek, který dělá jen jedno střídavé napětí. Na tři fáze nestačí.",
+    "Dvanáct spínačů mívají složitější střídače, které skládají napětí z více stupňů. Základnímu stačí dva na fázi."
+   ]
   },
   {
    "id": "25-a05",
@@ -637,9 +833,18 @@
     "Přechod na rekuperaci"
    ],
    "spravna": 0,
-   "vysvetleni": "Proud by šel z plusu na minus přímo přes oba spínače. Proto se mezi přepnutím vkládá krátká mrtvá doba.",
+   "vysvetleni": "Vznikl by zkrat stejnosměrného napájení. Proud by šel z plusu na minus přímo přes oba spínače, motor by obešel a nic by ho neomezilo. Vybil by se do toho i kondenzátor a moduly by to zničilo během okamžiku. Proto se mezi přepnutím vkládá krátká mrtvá doba.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-va3"
+   ],
+   "omyly": [
+    "",
+    "Dva sepnuté spínače napětí nesčítají. Při zkratu mezi plusem a minusem napětí naopak prudce spadne.",
+    "Otáčky se řídí kmitočtem a napětím z měniče. Zkrat motor nezpomalí na polovinu, ale vyřadí celý měnič.",
+    "Při rekuperaci teče energie z motoru zpátky, ale horní a dolní spínač se střídají pořád stejně. Vést najednou nesmějí nikdy."
+   ]
   },
   {
    "id": "25-a06",
@@ -652,9 +857,18 @@
     "Protože vyšší číslo znamená menší ztráty"
    ],
    "spravna": 0,
-   "vysvetleni": "V troleji bývá i 720 V. Při rychlém vypnutí proudu navíc indukčnost obvodu vytvoří špičku, která se k napětí přičte.",
+   "vysvetleni": "Je to rezerva na kolísání troleje a na špičky při vypínání. V troleji se jmenovitým napětím 600 V bývá i 720 V. Při každém rychlém vypnutí proudu k tomu indukčnost obvodu přidá krátkou napěťovou špičku. Součástka musí vydržet nejhorší okamžik, protože k průrazu stačí jediný.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-va6"
+   ],
+   "omyly": [
+    "",
+    "Napětí fází se takhle nesčítá. Mezi výstupy střídače je nejvýš napětí, které do něj přichází z troleje.",
+    "Modul je jen jedna součástka. Na 1 200 V by musel být stavěný celý měnič, motor i izolace vozu.",
+    "Větší napěťová odolnost ztráty nesnižuje. Moduly na vyšší napětí mívají ztráty spíš o něco větší."
+   ]
   },
   {
    "id": "25-a07",
@@ -667,10 +881,24 @@
     "450 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Střední hodnota je napětí krát poměrná doba zapnutí: 600 V · 0,25 = 150 V.",
+   "vysvetleni": "Střední napětí je 150 V. Motor nestačí sledovat jednotlivé pulzy a chová se, jako by dostával jejich průměr. Čtvrtinu doby je zapnuto 600 V, zbytek doby nic, takže průměr je čtvrtinový. Měnič tak napětí sníží skoro bez ztrát.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "600 * 0.25"
+   "vypocet": "600 * 0.25",
+   "vyklad": [
+    "25-va4"
+   ],
+   "postup": [
+    "Známe U = 600 V a zapnuto je čtvrtinu doby, střída je 0,25.",
+    "Střední napětí je plné napětí krát střída.",
+    "600 V · 0,25 = 150 V."
+   ],
+   "omyly": [
+    "",
+    "600 V je napětí během pulzu. Průměr by byl takový, jen kdyby spínač nevypínal vůbec.",
+    "300 V by vyšlo při zapnutí na polovinu doby.",
+    "450 V vyjde, když počítáš s dobou vypnutí, 600 V · 0,75. Důležitá je ale doba zapnutí."
+   ]
   },
   {
    "id": "25-a08",
@@ -683,10 +911,24 @@
     "90 kW"
    ],
    "spravna": 0,
-   "vysvetleni": "P = U · I = 2 V · 150 A = 300 W. Proto má modul velký chladič. Vypnutý prvek má napětí, ale skoro žádný proud.",
+   "vysvetleni": "V modulu vzniká 300 W tepla. Úbytek 2 V vypadá nepatrně, jenže proud je velký a výkon je jejich součin. Všechno to teplo vzniká v čipu velkém jako nehet, proto má modul velký chladič. Vypnutý prvek má napětí velké, ale proud skoro žádný, takže nehřeje.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "2 * 150"
+   "vypocet": "2 * 150",
+   "vyklad": [
+    "25-va5"
+   ],
+   "postup": [
+    "Známe napětí na spínači U = 2 V a proud I = 150 A.",
+    "P = U · I.",
+    "P = 2 V · 150 A = 300 W."
+   ],
+   "omyly": [
+    "",
+    "75 vyjde, když proud napětím vydělíš. Výkon se ale počítá násobením.",
+    "150 W by vzniklo, kdyby na spínači zůstal jen 1 V. Jsou na něm ale 2 V.",
+    "90 kW vyjde s napětím troleje, 600 V · 150 A. To je příkon z troleje, ne teplo v jednom modulu."
+   ]
   },
   {
    "id": "25-a09",
@@ -699,9 +941,18 @@
     "Měří teplotu chladiče"
    ],
    "spravna": 0,
-   "vysvetleni": "Proud ve vinutí motoru se nemůže zastavit skokem. Dioda mu dá cestu, a při rekuperaci jí teče energie zpátky.",
+   "vysvetleni": "Dioda vede proud indukčnosti, když spínač vypne. Proud ve vinutí motoru se nemůže zastavit skokem. Kdyby neměl kudy téct, vyskočilo by na spínači obrovské napětí a prorazilo by ho. Dioda mu otevře cestu. Při rekuperaci jí navíc teče energie z motoru zpátky.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-va6"
+   ],
+   "omyly": [
+    "",
+    "Svítí svítivá dioda, LED. Tahle je výkonová, je schovaná v modulu a nic neukazuje.",
+    "Dioda napětí nevyrábí ani nezvyšuje, jen pouští proud jedním směrem.",
+    "Teplotu měří samostatné čidlo. Tahle dioda je tu kvůli velkým proudům motoru."
+   ]
   },
   {
    "id": "25-a10",
@@ -714,9 +965,18 @@
     "Po zkratování kondenzátoru šroubovákem"
    ],
    "spravna": 0,
-   "vysvetleni": "Kondenzátory drží nebezpečné napětí i minuty. Zkratovat je nástrojem je nebezpečné, vznikne oblouk.",
+   "vysvetleni": "Sáhnout dovnitř se smí, až uplyne doba z návodu a měření ukáže, že napětí zmizelo. Kondenzátor v měniči drží náboj i po stažení sběračů, klidně celé minuty. Samotné čekání nestačí, protože obvod, který ho má vybít, může být vadný. Proto se vždycky měří a dělá to jen člověk s kvalifikací.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-va7"
+   ],
+   "omyly": [
+    "",
+    "Stažené sběrače odpojí trolej, ale kondenzátor uvnitř zůstává nabitý.",
+    "Displej má vlastní napájení. Když zhasne, o náboji kondenzátoru to nic neříká.",
+    "Zkratování šroubovákem vyrobí prudký oblouk. Hrozí popáleniny, poranění očí a zničení kondenzátoru."
+   ]
   },
   {
    "id": "25-b01",
@@ -729,9 +989,18 @@
     "Chladí kotvu proudem vzduchu"
    ],
    "spravna": 0,
-   "vysvetleni": "Díky přepínání působí síla na vinutí stále ve stejném smyslu otáčení. Bez něj by se kotva po části otáčky zastavila.",
+   "vysvetleni": "Komutátor přepíná směr proudu ve vinutí kotvy. Lamely se při otáčení střídají pod kartáči, a tak se proud v cívce obrátí právě ve chvíli, kdy by ji začal tlačit zpátky. Síla pak působí stále ve stejném smyslu otáčení. Bez přepínání by se kotva po části otáčky zastavila.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vb1"
+   ],
+   "omyly": [
+    "",
+    "Střídavou síť na stejnosměrnou mění usměrňovač. Tenhle motor dostává stejnosměrný proud už z troleje.",
+    "Otáčky měří samostatný snímač. Komutátor vede proud do vinutí.",
+    "Vzduch žene ventilátor. Komutátor nechladí, sám se naopak třením a proudem zahřívá."
+   ]
   },
   {
    "id": "25-b02",
@@ -744,9 +1013,18 @@
     "Z keramiky"
    ],
    "spravna": 0,
-   "vysvetleni": "Uhlík vede proud, dobře klouže a je měkčí než měď. Opotřebí se tedy levný kartáč, a ne drahý komutátor.",
+   "vysvetleni": "Kartáče bývají z uhlíku. Potřebují vést proud, a přitom klouzat po rychle se točící mědi. Uhlík umí obojí a navíc je měkčí než měď, takže se opotřebí levný kartáč, a ne drahý komutátor. Záleží i na správné směsi, moc tvrdý kartáč dělá do komutátoru rýhy.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vb2"
+   ],
+   "omyly": [
+    "",
+    "Hliník po mědi dobře neklouže, zadíral by se. Na povrchu má navíc vrstvu oxidu, která proud nevede.",
+    "Tvrdá ocel by do měkčí mědi vybrousila rýhy a komutátor by brzy zničila.",
+    "Běžná keramika proud nevede, používá se naopak jako izolant."
+   ]
   },
   {
    "id": "25-b03",
@@ -759,10 +1037,25 @@
     "300 A"
    ],
    "spravna": 0,
-   "vysvetleni": "Motor ještě stojí, takže nemá protinapětí: I = 600 V / 0,2 Ω = 3 000 A. Proto se rozběhový proud musí omezit.",
+   "vysvetleni": "Kotvou by hned po připojení tekl proud 3 000 A. Motor ještě stojí, takže nevyrábí žádné protinapětí a proudu brání jen nepatrný odpor vinutí. Takový proud by poškodil vinutí i komutátor. Proto se napětí na kotvě při rozjezdu snižuje odporem nebo měničem.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "600 / 0.2"
+   "vypocet": "600 / 0.2",
+   "vyklad": [
+    "25-vb4",
+    "25-vb5"
+   ],
+   "postup": [
+    "Motor stojí, protinapětí je nula. Známe U = 600 V a R = 0,2 Ω.",
+    "Zůstane Ohmův zákon: I = U / R.",
+    "I = 600 V / 0,2 Ω = 3 000 A."
+   ],
+   "omyly": [
+    "",
+    "120 vyjde, když napětí a odpor vynásobíš. Proud se ale počítá dělením.",
+    "1 200 A by teklo při odporu 0,5 Ω. Kotva má jen 0,2 Ω.",
+    "300 A by teklo při odporu 2 Ω, ujela desetinná čárka."
+   ]
   },
   {
    "id": "25-b04",
@@ -775,10 +1068,26 @@
     "30 A"
    ],
    "spravna": 0,
-   "vysvetleni": "Na odpor zbývá 600 − 570 = 30 V. Proud je tedy 30 V / 0,2 Ω = 150 A.",
+   "vysvetleni": "Motor odebírá 150 A. Točí se a sám vyrábí 570 V proti síti, takže na protlačení proudu vinutím zbývá jen 30 V. Proto běžící motor bere mnohem menší proud než při rozjezdu, i když je připojený na stejné napětí.",
    "obtiznost": 3,
    "cas": 120,
-   "vypocet": "(600 - 570) / 0.2"
+   "vypocet": "(600 - 570) / 0.2",
+   "vyklad": [
+    "25-vb5",
+    "25-vb4"
+   ],
+   "postup": [
+    "Známe U = 600 V, Uᵢ = 570 V a R = 0,2 Ω.",
+    "Na odpor zbývá 600 V − 570 V = 30 V.",
+    "I = (U − Uᵢ) / R.",
+    "I = 30 V / 0,2 Ω = 150 A."
+   ],
+   "omyly": [
+    "",
+    "3 000 A by teklo stojícím motorem. Tady je potřeba nejdřív odečíst protinapětí.",
+    "2 850 vyjde, když odporem vydělíš protinapětí 570 V. Proud ale žene jen rozdíl napětí.",
+    "30 je rozdíl napětí ve voltech. Ještě ho musíš vydělit odporem."
+   ]
   },
   {
    "id": "25-b05",
@@ -791,9 +1100,18 @@
     "Zmenšuje se odpor vinutí kotvy"
    ],
    "spravna": 0,
-   "vysvetleni": "Otáčející se kotva pracuje zároveň jako generátor. Její napětí působí proti síti, takže na odporu zbývá menší rozdíl.",
+   "vysvetleni": "Proud klesne, protože s otáčkami roste protinapětí indukované v kotvě. Otáčející se kotva pracuje zároveň jako generátor a její napětí míří proti síti. Na odporu vinutí zbývá menší a menší rozdíl, a ten už tak velký proud neprotlačí.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vb4"
+   ],
+   "omyly": [
+    "",
+    "Napětí v troleji je nejnižší naopak při rozjezdu, kdy velký proud dělá velký úbytek. Po rozběhu se zase zvedne.",
+    "Kartáče musí na lamely doléhat pořád. Kdyby se odpojovaly, motor by silně jiskřil.",
+    "Vinutí se provozem zahřívá a jeho odpor spíš stoupá. Menší odpor by navíc proud zvětšil, ne zmenšil."
+   ]
   },
   {
    "id": "25-b06",
@@ -806,9 +1124,18 @@
     "Při brzdění se sám odpojí"
    ],
    "spravna": 0,
-   "vysvetleni": "Buzením teče stejný proud jako kotvou. Při rozjezdu je proud velký, takže je silné pole i moment.",
+   "vysvetleni": "Sériový motor má velký záběrový moment, tedy velkou sílu hned při rozjezdu. Buzením teče stejný proud jako kotvou, takže velký rozjezdový proud zesílí magnetické pole i sílu, která kotvu roztáčí. Přesně to plný trolejbus potřebuje, když se rozjíždí do kopce.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vb6"
+   ],
+   "omyly": [
+    "",
+    "Kartáče i komutátor má jako jiné stejnosměrné motory a musejí se udržovat.",
+    "Jeho otáčky se se zátěží naopak hodně mění. S velkou zátěží zpomalí, s malou zrychlí.",
+    "Sám se neodpojí. Při elektrickém brzdění naopak pracuje jako generátor a brzdit pomáhá."
+   ]
   },
   {
    "id": "25-b07",
@@ -821,9 +1148,19 @@
     "Vypadne jistič kvůli velkému proudu"
    ],
    "spravna": 0,
-   "vysvetleni": "Bez zátěže klesne proud, tím i buzení, a slabší pole znamená vyšší otáčky. Odstředivá síla může kotvu poškodit.",
+   "vysvetleni": "Může se roztočit nad dovolené otáčky. Bez zátěže teče malý proud a ten dělá jen slabé magnetické pole. Aby i ve slabém poli vzniklo dost velké protinapětí, musí se kotva točit mnohem rychleji. Odstředivá síla ji pak může poškodit. Proto se sériový motor naprázdno na plné napětí nepřipojuje.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vb6",
+    "25-vb4"
+   ],
+   "omyly": [
+    "",
+    "Směr otáčení určuje zapojení kotvy a buzení. To se samo nemění, takže motor směr nestřídá.",
+    "Bez zátěže motor skoro nic nebrzdí. Nezastaví se, naopak zrychluje.",
+    "Velký proud teče při rozjezdu nebo přetížení. Bez zátěže je proud malý, a jistič proto nezasáhne."
+   ]
   },
   {
    "id": "25-b08",
@@ -836,9 +1173,18 @@
     "Příliš nízké otáčky motoru"
    ],
    "spravna": 0,
-   "vysvetleni": "Kartáč, který poskakuje, přerušuje proud a při každém odskoku vznikne oblouk. Pomůže správná směs, přítlak a hladký povrch.",
+   "vysvetleni": "Pravděpodobnou příčinou je slabý přítlak nebo poškrábaný komutátor. V obou případech kartáč na lamelách poskakuje, při každém odskoku přeruší proud a v mezeře vznikne oblouk. Pomůže správná směs uhlíku, správný přítlak pružiny a hladký povrch. Pracuje se na odpojeném a zajištěném voze.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vb3"
+   ],
+   "omyly": [
+    "",
+    "Silnější kabel má jen menší odpor a méně hřeje. Na dotyk kartáče s komutátorem nemá vliv.",
+    "Nižší napětí motor zpomalí, ale kartáče kvůli němu poskakovat nezačnou.",
+    "V nízkých otáčkách kartáč poskakuje méně. Vadný povrch se projeví naopak při vyšších otáčkách."
+   ]
   },
   {
    "id": "25-b09",
@@ -851,9 +1197,18 @@
     "Motor má hned při rozjezdu plné protinapětí"
    ],
    "spravna": 0,
-   "vysvetleni": "Odpor sráží napětí a mění ho v teplo. Měnič napětí spíná v pulzech, takže ztráty jsou mnohem menší a rozjezd plynulejší.",
+   "vysvetleni": "Při rozjezdu se už neprotápí tolik energie. Odpor srážel napětí tak, že přebytek změnil v teplo. Měnič napětí místo toho zapíná a vypíná v pulzech, takže jeho ztráty jsou mnohem menší. Rozjezd je navíc plynulejší, protože napětí roste postupně, a ne po stupních.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vb7"
+   ],
+   "omyly": [
+    "",
+    "Rozjezdové odpory se po rozjezdu vyřadily, motor pak dostával plné napětí i dřív. Vyšší otáčky tedy měnič sám nepřinese.",
+    "Pulzní měnič pracuje ze stejnosměrného napětí a trolej zůstala stejnosměrná.",
+    "Protinapětí roste s otáčkami. Stojící motor ho nemá nikdy, ať ho napájí cokoli."
+   ]
   },
   {
    "id": "25-b10",
@@ -866,9 +1221,18 @@
     "Mají větší kartáče, které déle vydrží"
    ],
    "spravna": 0,
-   "vysvetleni": "Dříve je nešlo na stejnosměrné troleji dobře řídit. To změnily až výkonové měniče, které z ní udělají třífázové napětí.",
+   "vysvetleni": "Asynchronní motory nemají komutátor, takže stačí méně údržby. Nic se v nich nebrousí a nejiskří. Dřív je na stejnosměrné troleji nešlo dobře řídit. To změnily až výkonové měniče, které z ní udělají třífázové napětí s proměnným kmitočtem.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vb7"
+   ],
+   "omyly": [
+    "",
+    "Trolej je stejnosměrná a asynchronní motor potřebuje střídavé napětí. Bez měniče by se neroztočil.",
+    "Brzdí i elektricky. Při brzdění pracuje jako generátor a vrací energii.",
+    "Běžný asynchronní motor nemá kartáče vůbec žádné, ani velké, ani malé."
+   ]
   },
   {
    "id": "25-c01",
@@ -881,9 +1245,18 @@
     "Trolejbus potřebuje dvojnásobné napětí"
    ],
    "spravna": 0,
-   "vysvetleni": "Proud potřebuje cestu tam i zpátky. Trolejbus na pneumatikách se kolejnic nedotýká, takže má plus i minus nahoře.",
+   "vysvetleni": "Tramvaj má jako druhý pól kolejnice, trolejbus nic takového nemá. Proud potřebuje cestu tam i zpátky. U tramvaje se vrací ocelovými koly do kolejí. Trolejbus stojí na gumových pneumatikách, které ho od země izolují, takže musí mít plus i minus nahoře v troleji.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vc1"
+   ],
+   "omyly": [
+    "",
+    "Trolejbus jezdí na stejnosměrný proud, stejně jako tramvaj. Počet drátů s druhem proudu nesouvisí.",
+    "Bez druhého drátu by trolejbus nejel vůbec, protože by obvod nebyl uzavřený. Není to tedy záloha.",
+    "Druhý drát napětí nezdvojnásobí. Jeden je plus, druhý minus a mezi nimi je 600 V."
+   ]
   },
   {
    "id": "25-c02",
@@ -896,9 +1269,18 @@
     "Řidič odjede do nejbližší zastávky"
    ],
    "spravna": 0,
-   "vysvetleni": "Karoserie může být proti zemi pod napětím. Kdo by z vozu vystupoval, dotkl by se současně vozu i země. Odpojení je první krok.",
+   "vysvetleni": "Jako první se stáhnou a zajistí sběrače. Hlídač říká, že karoserie může být pod napětím, a to ohrožuje každého, kdo se dotkne vozu i země zároveň. Stažením sběračů se vůz od troleje odpojí a zajištění v hácích zabrání, aby se k ní vrátily. Dělá to řidič nebo mechanik, který je na to vyškolený.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vc2"
+   ],
+   "omyly": [
+    "",
+    "Kdo sáhne na karoserii ze země, může svým tělem uzavřít obvod. Rukou se napětí nezkouší nikdy.",
+    "Kdo vystupuje, dotýká se chvíli vozu i země současně. Nejdřív se proto vůz odpojí.",
+    "Jízdou závada nezmizí a na zastávce čekají další lidé, kteří by se vozu dotkli."
+   ]
   },
   {
    "id": "25-c03",
@@ -911,9 +1293,18 @@
     "Sběrače jiskří vždy směrem k chodníku"
    ],
    "spravna": 0,
-   "vysvetleni": "Pneumatiky karoserii izolují. Kdo stojí na zemi a sáhne na vůz, uzavře obvod svým tělem. Proto se používá dvojitá izolace.",
+   "vysvetleni": "Kdo stojí na chodníku a sáhne na vůz, dotkne se současně karoserie i země. Pneumatiky karoserii od země izolují, takže napětí na ní zůstává, dokud nenajde cestu. Tou by se stalo lidské tělo. Kdo je uvnitř, země se nedotýká. Proto má trolejbus dvojitou izolaci a její stav se hlídá.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vc2"
+   ],
+   "omyly": [
+    "",
+    "Chodník má napětí země, tedy skoro nulové. Nebezpečný je rozdíl mezi ním a karoserií.",
+    "Guma proud nevede. Právě proto se napětí z karoserie nemá kudy ztratit.",
+    "Sběrače mohou jiskřit nahoře u troleje. Tady ale úraz hrozí z dotyku karoserie, ne z jisker."
+   ]
   },
   {
    "id": "25-c04",
@@ -926,9 +1317,18 @@
     "Usměrňovačem"
    ],
    "spravna": 0,
-   "vysvetleni": "Setrvačnost vozu otáčí motorem a ten mění pohybovou energii na elektrickou. Vůz tím zároveň brzdí.",
+   "vysvetleni": "Motor se při rekuperačním brzdění stává generátorem. Setrvačnost vozu otáčí koly, ta otáčejí motorem a ten mění pohybovou energii na elektrickou. Výroba proudu motoru klade odpor, takže vůz zároveň brzdí. Energie, která by jinak skončila jako teplo v brzdách, se může znovu použít.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vc3"
+   ],
+   "omyly": [
+    "",
+    "Transformátor mění velikost střídavého napětí a nic se v něm netočí. Z pohybu elektřinu nevyrobí.",
+    "Akumulátor energii ukládá. Může ji od motoru přijmout, ale motor sám nic neuloží.",
+    "Usměrňovač mění střídavý proud na stejnosměrný. Energii z pohybu ale nevyrábí, to dělá motor."
+   ]
   },
   {
    "id": "25-c05",
@@ -941,10 +1341,25 @@
     "1 800 kJ"
    ],
    "spravna": 0,
-   "vysvetleni": "E = ½ · m · v² = 0,5 · 18 000 · 10² = 900 000 J, tedy 900 kJ. Kdo zapomene na polovinu, dostane dvojnásobek.",
+   "vysvetleni": "Trolejbus má pohybovou energii 900 kJ. Tolik práce dalo ho rozjet a tolik se musí při brzdění někam podít. Rychlost je ve vzorci na druhou, proto ovlivní energii víc než hmotnost. Při dvojnásobné rychlosti by energie byla čtyřnásobná.",
    "obtiznost": 2,
    "cas": 120,
-   "vypocet": "0.5 * 18000 * 10 ** 2 / 1000"
+   "vypocet": "0.5 * 18000 * 10 ** 2 / 1000",
+   "vyklad": [
+    "25-vc4"
+   ],
+   "postup": [
+    "Převod: 18 t je 18 000 kg. Rychlost je 10 m/s.",
+    "Vzorec: E = ½ · m · v².",
+    "E = 0,5 · 18 000 · 10² = 900 000 J.",
+    "900 000 J = 900 kJ."
+   ],
+   "omyly": [
+    "",
+    "90 kJ vyjde, když rychlost zapomeneš umocnit, 0,5 · 18 000 · 10.",
+    "180 kJ je jen hmotnost krát rychlost. Chybí polovina i druhá mocnina.",
+    "1 800 kJ vyjde, když zapomeneš na polovinu ve vzorci."
+   ]
   },
   {
    "id": "25-c06",
@@ -957,10 +1372,24 @@
     "4 kWh"
    ],
    "spravna": 0,
-   "vysvetleni": "Jedna kilowatthodina je 3 600 kJ. Když 900 vydělíš 3 600, vyjde čtvrtina, tedy 0,25 kWh. Část se ztratí v motoru a měniči.",
+   "vysvetleni": "Je to 0,25 kWh, tedy čtvrt kilowatthodiny. Celá kilowatthodina má 3 600 kJ a 900 kJ je její čtvrtina. Zní to málo, ale trolejbus za den zabrzdí i stokrát. Zpátky se vrátí o něco méně, protože část energie se ztratí v motoru a měniči.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "900 / 3600"
+   "vypocet": "900 / 3600",
+   "vyklad": [
+    "25-vc5"
+   ],
+   "postup": [
+    "1 kWh = 3 600 kJ.",
+    "Kilojouly děl číslem 3 600: 900 / 3 600 = 0,25.",
+    "Uvolní se 0,25 kWh."
+   ],
+   "omyly": [
+    "",
+    "0,9 vyjde, když dělíš jen tisícem. Tím dostaneš megajouly, ne kilowatthodiny.",
+    "2,5 kWh je desetkrát víc, ujela desetinná čárka.",
+    "4 vyjde, když dělíš obráceně, 3 600 / 900."
+   ]
   },
   {
    "id": "25-c07",
@@ -973,9 +1402,18 @@
     "Do uzemnění přes karoserii"
    ],
    "spravna": 0,
-   "vysvetleni": "Trolej energii přijme, jen když ji někdo odebírá. Jinak by napětí nebezpečně stoupalo, proto ji odporník bezpečně zmaří.",
+   "vysvetleni": "Energie jde do brzdového odporníku, kde se změní v teplo. Trolej ji přijme, jen když ji ve stejnou chvíli někdo odebírá, a plná baterie si už nic nevezme. Kdyby neměla kam jít, napětí by nebezpečně stoupalo. Odporník ji proto bezpečně zmaří a vůz může brzdit dál.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vc3"
+   ],
+   "omyly": [
+    "",
+    "Palubní síť 24 V napájí světla, displeje a řízení. Prudké brzdění dává mnohem větší výkon, než dokáže spotřebovat.",
+    "Kdyby se energie vrátila do motoru, vůz by zase zrychloval. Přitom má zastavit.",
+    "Karoserie je od trolejového napětí schválně izolovaná. Proud v ní by byl nebezpečná porucha, ne způsob brzdění."
+   ]
   },
   {
    "id": "25-c08",
@@ -988,10 +1426,24 @@
     "1 200 kW"
    ],
    "spravna": 0,
-   "vysvetleni": "P = U · I = 600 V · 200 A = 120 000 W = 120 kW. Trolej je stejnosměrná, proto se nenásobí √3 ani účiníkem.",
+   "vysvetleni": "Příkon trolejbusu je 120 kW. Trolej je stejnosměrná, takže stačí vynásobit napětí a proud. Odmocnina ze tří ani účiník se nepoužijí, ty patří ke střídavé síti. Pro představu, tolik odebere asi padesát rychlovarných konvic najednou.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "600 * 200 / 1000"
+   "vypocet": "600 * 200 / 1000",
+   "vyklad": [
+    "25-vc6"
+   ],
+   "postup": [
+    "Známe U = 600 V a I = 200 A.",
+    "P = U · I = 600 V · 200 A = 120 000 W.",
+    "120 000 W = 120 kW."
+   ],
+   "omyly": [
+    "",
+    "12 kW je desetkrát méně, ujela desetinná čárka při převodu na kilowatty.",
+    "208 vyjde, když součin ještě vynásobíš √3. To platí pro třífázovou síť, ne pro stejnosměrnou trolej.",
+    "1 200 kW je desetkrát víc, zase ujela desetinná čárka."
+   ]
   },
   {
    "id": "25-c09",
@@ -1004,10 +1456,23 @@
     "630 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Úbytek je 0,15 Ω · 200 A = 30 V. Na sběračích zbude 600 − 30 = 570 V.",
+   "vysvetleni": "Na sběračích zbude 570 V. Vedení má malý odpor, ale proud 200 A je velký, takže se na něm ztratí 30 V. Čím dál je vůz od napájení a čím větší proud bere, tím méně napětí dostane. Proto se trolej napájí na více místech.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "600 - 0.15 * 200"
+   "vypocet": "600 - 0.15 * 200",
+   "vyklad": [
+    "25-vc6"
+   ],
+   "postup": [
+    "Úbytek na vedení: 0,15 Ω · 200 A = 30 V.",
+    "Na sběračích zbude 600 V − 30 V = 570 V."
+   ],
+   "omyly": [
+    "",
+    "600 V by na sběračích bylo, jen kdyby vůz neodebíral žádný proud.",
+    "585 vyjde s polovičním úbytkem 15 V. Odpor 0,15 Ω je ale už celkový, nic se nepůlí.",
+    "630 vyjde, když úbytek přičteš. Vedení napětí jen ubírá, přidat ho nemůže."
+   ]
   },
   {
    "id": "25-c10",
@@ -1020,9 +1485,18 @@
     "Překročím ho, když se nehýbe"
    ],
    "spravna": 0,
-   "vysvetleni": "Drát může být pod napětím, i když nejiskří. Napětí je i v zemi kolem něj. Vypnout ho může jen provozovatel.",
+   "vysvetleni": "Zůstaneš daleko, varuješ ostatní a zavoláš 112. Drát může být pod napětím, i když nejiskří a nehýbe se. Napětí je i v zemi kolem něj, takže nebezpečné je už samotné přiblížení. Vypnout ho může jen provozovatel a toho přivolá tísňová linka. Drobné krůčky pomáhají, protože mezi nohama pak nevznikne velký rozdíl napětí.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "25-vc7"
+   ],
+   "omyly": [
+    "",
+    "Větev nemusí být uvnitř suchá a proud ti může projít tělem. Nebezpečné je už samotné přiblížení k drátu.",
+    "Obyčejná zkoušečka na trolej není určená a zkoušet znamená jít až k drátu. Ověřit a vypnout ho může jen provozovatel.",
+    "Při překročení má každá noha jiné místo u drátu a stačí o něj zavadit. Že se nehýbe, neznamená, že je bez napětí."
+   ]
   }
  ],
  "zdroje": [

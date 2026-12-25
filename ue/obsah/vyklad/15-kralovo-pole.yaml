@@ -22,10 +22,10 @@ karty:
     priklad: "Odpor 0,03 Ω, proud 5 A: 5² = 25, P = 0,03 · 25 = 0,75 W."
   va7:
     nazev: "Zapnuto, nebo vypnuto, nic mezi"
-    text: "Teplo v tranzistoru je napětí na něm krát proud, který jím teče. Naplno otevřený, říká se tomu <b>saturace</b>, má na sobě jen 0,1 až 0,3 V, takže málo hřeje. Vypnutým zase neteče proud. Nejvíc hřeje napůl otevřený. Výkon se proto řídí rychlým střídáním zapnuto a vypnuto, zkratkou <b>PWM</b>. Čím delší část času je zapnuto, tím větší výkon."
+    text: "Teplo v tranzistoru je napětí na něm krát proud, který jím teče. Naplno otevřený bipolární tranzistor je v <b>saturaci</b>: má na sobě jen 0,1 až 0,3 V a málo hřeje. Vypnutým zase neteče proud. Nejvíc hřeje napůl otevřený. Výkon se proto řídí rychlým střídáním zapnuto a vypnuto, zkratkou <b>PWM</b>. Čím delší část času je zapnuto, tím větší výkon."
   vb1:
     nazev: "Zesílení a decibely"
-    text: "<b>Zesílení napětí</b> říká, kolikrát je výstup větší než vstup: <b>A = U₂ / U₁</b>, obě napětí ve voltech, 1 mV = 0,001 V. Udává se i v <b>decibelech</b>: dvacet krát logaritmus zesílení. Logaritmus u čísel jako 10 nebo 1 000 prostě spočítá nuly, vyjde tedy 1 a 3."
+    text: "<b>Zesílení napětí</b> říká, kolikrát je výstup větší než vstup: <b>A = U₂ / U₁</b>, obě napětí ve voltech, 1 mV = 0,001 V. Udává se i v <b>decibelech</b>: dvacetkrát logaritmus zesílení. Logaritmus u čísel jako 10 nebo 1 000 prostě spočítá nuly, vyjde tedy 1 a 3."
     priklad: "Vstup 20 mV, výstup 20 V: A = 20 V / 0,02 V = 1 000. Logaritmus je 3 a 20 · 3 = 60 dB."
   vb2:
     nazev: "Pracovní bod a kraje rozsahu"
@@ -35,7 +35,7 @@ karty:
     text: "<b>Kondenzátor</b> má mezi deskami izolaci. Stálé napětí ho jen jednou nabije a dál už proud neteče. Střídavé napětí ho pořád nabíjí a vybíjí, takže se změny přenášejí na druhou stranu. Zvuk je střídavý, pracovní bod zesilovače je stálé napětí. Mezi přístroji a stupni proto bývá <b>vazební kondenzátor</b>."
   vb4:
     nazev: "Třídy zesilovačů A, B a AB"
-    text: "Ve třídě <b>A</b> teče tranzistorem velký proud pořád, i když nic nehraje. Ve třídě <b>B</b> se střídají dva tranzistory, každý má jednu půlvlnu a začne vést, až když má na bázi asi 0,7 V. Třída <b>AB</b> oba trochu pootevře předem malým <b>klidovým proudem</b>, takže na sebe hladce navážou. Proud bez signálu se celý mění v teplo."
+    text: "Ve třídě <b>A</b> teče tranzistorem velký proud pořád, i když nic nehraje. Ve třídě <b>B</b> se střídají dva tranzistory, každý má jednu půlvlnu a začne vést, až když má na bázi asi 0,7 V. Třída <b>AB</b> oba trochu pootevře předem malým <b>klidovým proudem</b>, takže na sebe hladce navážou. Bez něj vzniká kolem nuly <b>přechodové zkreslení</b>. Proud bez signálu se celý mění v teplo."
   vb5:
     nazev: "Jak horký je čip"
     text: "Tranzistor hřeje svým ztrátovým výkonem ve wattech. <b>Tepelný odpor</b> v kelvinech na watt říká, o kolik stupňů se čip ohřeje na každý watt. Vynásob je a dostaneš oteplení, tedy o kolik je čip teplejší než okolí. Potom ještě <b>přičti teplotu okolí</b>. Rozdíl jednoho kelvinu je stejný jako jednoho stupně Celsia."
@@ -141,7 +141,7 @@ otazky:
     omyly: ["Kdyby oba vedly pořád, navazovaly by na sebe hladce. Schod u nuly by nevznikl, jen by hodně hřály.", "Velký odpor reproduktoru zmenší proud a hlasitost, ale kousek signálu u nuly kvůli němu nezmizí.", "Napájecí napětí rozhoduje o tom, kde se ořežou vrcholy vlny. Se schodem kolem nuly nesouvisí."]
   b06:
     karty: [vb4]
-    proc: "Třída AB má mnohem menší ztráty v klidu a lepší účinnost. Ve třídě A teče velký proud i v úplném tichu a celý se mění v teplo. Třída AB nechá v klidu téct jen malý proud a větší si vezme, až když ho signál potřebuje. Proto se používá ve většině běžných zesilovačů, které nemají být velké a horké."
+    proc: "Třída AB má mnohem menší ztráty v klidu a lepší účinnost. Ve třídě A teče velký proud i v úplném tichu a celý se mění v teplo. Třída AB nechá v klidu téct jen malý proud a větší si vezme, až když ho signál potřebuje. Proto ji najdeš v mnoha zvukových zesilovačích, kde jde o čistý zvuk a rozumné teplo."
     omyly: ["Úplně bez zkreslení není žádný zesilovač. Nejčistší bývá právě třída A, jen za to platí teplem.", "Při plném výkonu hřeje i třída AB a chladič potřebuje. Ušetří hlavně v klidu a při tiché hudbě.", "S jediným tranzistorem vystačí třída A. Třída AB potřebuje dva, každý pro jednu půlvlnu."]
   b07:
     karty: [vb5]

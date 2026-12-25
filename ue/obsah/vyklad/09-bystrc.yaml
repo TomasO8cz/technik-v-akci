@@ -95,7 +95,7 @@ otazky:
   a06:
     karty: [va7]
     proc: "Dělá se to proto, aby klíč při dotyku karoserie nezkratoval baterii. Plech auta je spojený se záporným pólem. Klíč na kladné svorce a zároveň na plechu by tedy spojil plus s mínusem. Když mínus odpojíš jako první, karoserie už k baterii nepatří a dotyk nic neudělá. Při zapojování se mínus připojuje poslední."
-    omyly: ["Odpojená baterie se nenabíjí, chybí jí zdroj proudu. Pořadí svorek na tom nic nemění.", "Kyselina uvnitř neteče podle svorek. Hladina zůstane vodorovná, ať odpojíš cokoli.", "Alternátor vyrábí proud, jen když se motor točí. Baterie se odpojuje při vypnutém motoru, takže na pořadí svorek nezáleží jemu, ale klíči."]
+    omyly: ["Odpojená baterie se nenabíjí, chybí jí zdroj proudu. Pořadí svorek na tom nic nemění.", "Kyselina uvnitř neteče podle svorek. Hladina zůstane vodorovná, ať odpojíš cokoli.", "Alternátor vyrábí proud, jen když se motor točí. Baterie se odpojuje při vypnutém motoru, takže pořadí svorek se neřeší kvůli němu, ale kvůli klíči."]
   a07:
     karty: [va3]
     proc: "Nejvyšší napětí na článek má lithium-iontová baterie, 3,6 až 3,7 V. Olovo má asi 2 V, NiMH i NiCd 1,2 V. Vyšší napětí znamená víc energie na každou ampérhodinu, proto je lithium na stejnou energii lehčí. Na 12 V stačí tři nebo čtyři lithiové články místo šesti olověných."

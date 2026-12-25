@@ -1,0 +1,203 @@
+karty:
+  va1:
+    nazev: "Jak transformátor funguje"
+    text: "Na společném železném jádru jsou dvě cívky, říká se jim <b>vinutí</b>. Střídavý proud v první vytváří magnetické pole, které se pořád mění. Měnící se pole vyrobí napětí ve druhé, a to je <b>elektromagnetická indukce</b>. Stálé pole nevyrobí nic. Indukce zároveň brzdí proud v první cívce. Bez ní ho brzdí jen odpor drátu, a ten je malý."
+  va2:
+    nazev: "Převod transformátoru"
+    text: "<b>Převod</b> říká, kolikrát se napětí zmenší: <b>p = U₁ / U₂</b>. Obě napětí dosazuj ve stejných jednotkách. U jednofázového transformátoru jsou ve stejném poměru i počty závitů: <b>p = N₁ / N₂</b>. Kde je menší napětí, tam je tolikrát méně závitů."
+    priklad: "Z 6 000 V na 240 V: p = 6 000 / 240 = 25. Když má vstup 2 000 závitů, výstup jich má 2 000 / 25 = 80."
+  va3:
+    nazev: "Výkon, proudy a účinnost"
+    text: "Transformátor výkon nepřidá, jen ho předá dál a kousek ztratí v teple. Když ztráty vynecháš, platí <b>U₁ · I₁ = U₂ · I₂</b>. Takovému transformátoru se říká <b>ideální</b>. Kolikrát je na výstupu menší napětí, tolikrát větší proud dodá. U skutečného stroje počítáš <b>účinnost</b>, výkon na výstupu dělený výkonem na vstupu: <b>η = P₂ / P₁</b>."
+    priklad: "Vstup 400 V a 3 A, výstup 100 V: 1 200 VA / 100 V = 12 A. Vstup 20 kW, ztráty 2 kW: η = 18 / 20 = 0,9, tedy 90 %."
+  va4:
+    nazev: "Proč kilovoltampéry"
+    text: "<b>Zdánlivý výkon S</b> je součin napětí a proudu, jednotka je voltampér (VA). <b>Činný výkon</b> v kilowattech je jen ta část, která topí nebo koná práci. Jak velká část to je, říká <b>účiník</b> a ten určuje připojená zátěž. Samotný transformátor se ale hřeje podle napětí v jádře a podle proudu ve vinutí. Co k němu kdo připojí, výrobce předem neví."
+  va5:
+    nazev: "Proud třífázového transformátoru"
+    text: "Proud spočítáš <b>I = S / (√3 · U)</b>. Výkon S dosaď ve voltampérech, U je napětí mezi fázemi na té straně, kterou počítáš. Odmocnina ze tří je asi 1,732. Je tam proto, že výkon nesou tři fáze a napětí mezi nimi je 1,732krát větší než napětí jedné fáze proti střednímu vodiči."
+    priklad: "Transformátor 100 kVA, strana 400 V: I = 100 000 / (1,732 · 400), vyjde asi 144 A."
+  va6:
+    nazev: "Proud v železe jádra"
+    text: "Měnící se pole indukuje napětí i v samotném železe jádra. V plném kusu by se rozběhly velké <b>vířivé proudy</b>, které nic užitečného nedělají, jen železo hřejí. Jádro se proto skládá z tenkých plechů a mezi nimi je vrstvička izolace. Přes tu proud neprojde."
+  va7:
+    nazev: "Přepínač odboček"
+    text: "Na straně 22 kV bývá <b>přepínač odboček</b>. Ubere nebo přidá pár závitů, a tím změní převod, protože převod je poměr závitů na vstupu a výstupu. Výstupní napětí je vstupní napětí <b>dělené převodem</b>. Kmitočet zůstává stejný. Obyčejný přepínač se otáčí jen bez napětí, jinak by v oleji hořel oblouk."
+    priklad: "10 000 V a převod 25 dají 400 V. S převodem 26 je to už jen asi 385 V."
+  vb1:
+    nazev: "Olej a vzduch"
+    text: "Velký transformátor stojí v nádobě s <b>olejem</b>. Olej drží napětí, aby mezi vinutími nic nepřeskočilo, a bere jim teplo. Předá ho stěnám nádoby a z nich ho musí odnést <b>proudící vzduch</b>. Když vzduch stojí, teplota roste. Pohyblivé části transformátor nemá, a minerální olej je hořlavý."
+  vb2:
+    nazev: "Dvoje ztráty"
+    text: "Ztráty <b>v jádře</b> vznikají tím, že se železo pořád přemagnetovává. Jsou tam, kdykoli je transformátor pod napětím, i bez odběru. Ztráty <b>ve vinutí</b> dělá proud zátěže v odporu drátu. Rostou s <b>druhou mocninou proudu</b>, takže změnu proudu vždycky umocni na druhou."
+    priklad: "Třetinový proud: (1/3)² = 1/9. Z 18 kW ztrát ve vinutí zbudou 2 kW."
+  vb3:
+    nazev: "Proč transformátor bručí"
+    text: "Plechy jádra se v magnetickém poli nepatrně <b>roztahují a zase smršťují</b>. Záleží na tom, jak silné pole je, ne kterým směrem míří. Za jednu periodu je nejsilnější dvakrát, jednou v každém směru. Vyšší napětí na stejném vinutí znamená víc <b>magnetického toku</b>. Plechy se pak hýbou víc a hluk zesílí."
+    priklad: "V Americe má síť 60 Hz a transformátory tam bručí hlavně na 120 Hz."
+  vb4:
+    nazev: "Buchholzovo relé"
+    text: "Mezi nádobou a zásobníkem oleje bývá <b>Buchholzovo relé</b>, komora s plováky. Olej a papír se velkým horkem nebo elektrickými výboji rozkládají a uvolňují <b>plyn</b>. Bubliny stoupají do relé a to spustí výstrahu. Při prudké poruše transformátor samo vypne. Někdy je to jen vzduch, ale to pozná až rozbor. Výstraha se nevypíná, hledá se příčina."
+  vb5:
+    nazev: "Horko a stárnutí izolace"
+    text: "Dráty ve vinutí obaluje papír napuštěný olejem. V horku křehne a časem přestane izolovat. Přibližné pravidlo říká, že každých <b>7 °C</b> trvale navíc zkrátí jeho život <b>na polovinu</b>. Poloviny se přitom násobí mezi sebou, nesčítají."
+    priklad: "O 21 °C víc je třikrát 7 °C: 0,5 · 0,5 · 0,5 = 0,125, tedy osmina života."
+  vb6:
+    nazev: "Když olej vyteče"
+    text: "Ve větším transformátoru jsou stovky litrů až tuny oleje. Při netěsnosti nebo havárii může vytéct všechen. V zemi se vsákne, dostane se do podzemní vody a čistí se dlouho a draho. Pod transformátorem proto bývá nepropustná <b>záchytná jímka</b>. Za běžného provozu v ní olej není."
+  vb7:
+    nazev: "Když trafostanice hoří"
+    text: "Hořící olej může vybuchnout a kouř je jedovatý. Zařízení může být pořád pod napětím a voda vede proud. Otevřené dveře přidají ohni vzduch. Uvnitř proto na nic nesahej, <b>odejdi do bezpečí</b>, varuj ostatní a volej hasiče na <b>150</b>. Napětí musí vypnout provozovatel zařízení, teprve potom začnou hasiči hasit."
+  vc1:
+    nazev: "Proč tak vysoké napětí"
+    text: "Výkon je napětí krát proud. Stejný výkon tedy přeneseš buď velkým proudem, nebo <b>velkým napětím</b>. Vodiče hřeje jen proud a ztráty rostou s jeho <b>druhou mocninou</b>. Kolikrát zvedneš napětí, tolikrát klesne proud. Změnu proudu pak umocni na druhou a máš změnu ztrát. Vyšší napětí ale potřebuje delší izolátory."
+    priklad: "Pětkrát vyšší napětí: proud je pětina, ztráty (1/5)² = 1/25. Jsou tedy 25krát menší."
+  vc2:
+    nazev: "Cesta elektřiny k zásuvce"
+    text: "Velká elektrárna posílá elektřinu do přenosové soustavy s nejvyšším napětím <b>400 kV</b>. Blíž ke spotřebě se napětí jen snižuje, nikdy zpátky nezvyšuje. Kraj a velká města napájí vedení <b>110 kV</b>, čtvrti a vesnice <b>22 kV</b>. Poslední trafostanice z toho udělá <b>400/230 V</b> pro domy."
+  vc3:
+    nazev: "Vypínač, odpínač, odpojovač"
+    text: "Když se rozpojí obvod s proudem, hoří mezi kontakty <b>oblouk</b>. <b>Vypínač</b> má zhášecí komoru a zvládne i zkrat, jeho kontakty ale nejsou vidět. <b>Odpínač</b> zvládne jen běžný provozní proud. <b>Odpojovač</b> komoru nemá a proud přerušit neumí. Zato je na něm <b>vidět mezera</b>. <b>Uzemňovač</b> jen spojí vypnutou část se zemí."
+  vc4:
+    nazev: "Pořadí při odstavení"
+    text: "Transformátor se vypíná <b>od spotřeby ke zdroji</b>. Bez zátěže teče stranou vysokého napětí jen nepatrný proud a vypíná se snadno. Vypínač tam jde vždycky dřív než odpojovač. Pak se vše zajistí proti zapnutí, ověří se, že tam napětí není, a uzemnění přijde na řadu <b>až po ověření</b>. Zapíná se přesně obráceně."
+  vc5:
+    nazev: "Bez napětí ještě není bezpečno"
+    text: "Zkoušečka řekne jen to, že napětí není <b>v tuhle chvíli</b>. Někdo ho může omylem zapnout nebo se indukuje z vedení vedle. Proto se všechny fáze ještě před prací spojí se zemí a mezi sebou. Říká se tomu <b>uzemnění a zkratování</b> a zem se připojuje první. Zámky a tabulky zůstávají, dokud práce neskončí."
+  vc6:
+    nazev: "Transformátor umí i pozpátku"
+    text: "Transformátor pracuje <b>oběma směry</b>. Když se napětí objeví na straně nízkého napětí, třeba z generátoru nebo ze solárních panelů, převodem se vynásobí a na druhé straně je vysoké. Nebezpečí proto může přijít z obou stran."
+    priklad: "Převod 25 a záložní zdroj 400 V: 400 V · 25 = 10 000 V na druhé straně."
+  vc7:
+    nazev: "Pravidlo N − 1"
+    text: "Síť se staví tak, aby vydržela výpadek kteréhokoli jednoho prvku, vedení i transformátoru. Říká se tomu pravidlo <b>N − 1</b>. Důležité části jsou proto <b>zdvojené</b> a zapojené vedle sebe na stejném napětí. Každá z nich musí umět nést celou zátěž sama."
+
+otazky:
+  a01:
+    karty: [va1]
+    proc: "Transformátor je založený na elektromagnetické indukci. Střídavý proud v jednom vinutí vytváří v jádře magnetické pole, které se stále mění, a to ve druhém vinutí vyrobí napětí. Mezi vinutími přitom není žádné elektrické spojení, energii mezi nimi přenáší jen pole."
+    omyly: ["Tepelné účinky proudu využívá topidlo nebo pojistka. V transformátoru je teplo jen ztráta.", "Elektrostatický náboj přitáhne papírky, ale energii mezi vinutími nepřenáší. O to se stará magnetické pole.", "Chemická reakce vyrábí napětí v baterii. Olej v transformátoru jen izoluje a chladí."]
+  a02:
+    karty: [va2]
+    proc: "Převod je 55. Znamená to, že na straně 400 V je napětí pětapadesátkrát menší než na vstupu. Proud tam naopak může být zhruba pětapadesátkrát větší, protože výkon zůstává skoro stejný."
+    postup: ["Známe U₁ = 22 000 V a U₂ = 400 V.", "Vzorec: p = U₁ / U₂.", "p = 22 000 V / 400 V = 55."]
+    omyly: ["22 je jen vstupní napětí v kilovoltech. Ještě se musí porovnat s výstupním napětím.", "5,5 je desetkrát méně. S takovým převodem by na výstupu bylo 4 000 V.", "550 je desetkrát víc. S takovým převodem by na výstupu bylo jen 40 V."]
+  a03:
+    karty: [va2]
+    proc: "Na straně 12 V je 60 závitů. Všemi závity prochází stejné magnetické pole, takže se v každém indukuje stejný díl napětí. Tady připadá na jeden volt pět závitů, takže na 12 V jich stačí málo."
+    postup: ["Závity jsou ve stejném poměru jako napětí: N₂ = N₁ · U₂ / U₁.", "N₂ = 1 150 · 12 / 230.", "N₂ = 13 800 / 230 = 60 závitů."]
+    omyly: ["96 vyjde přibližně, když se 1 150 vydělí dvanácti a na 230 V se zapomene.", "120 je dvojnásobek. Tolik závitů by dalo 24 V.", "22 042 vyjde s obráceným poměrem napětí. Na straně s menším napětím by pak bylo víc závitů, a to nejde."]
+  a04:
+    karty: [va1]
+    proc: "Vinutím poteče velký proud a přehřeje se. Stejnosměrný proud vytvoří stálé magnetické pole a to nic neindukuje. Chybí tak napětí, které střídavý proud brzdí, a zbude jen malý odpor drátu. Vinutí se pak může za chvíli spálit."
+    omyly: ["Stálé pole ve druhém vinutí napětí nevyrobí. Na výstupu je po ustálení nula.", "Hučet opravdu nebude, ale teče jím proud, na který není stavěný, a hřeje se.", "Napětí na výstupu vzniká jen z měnícího se pole. Když se pole nemění, není co zdvojnásobit."]
+  a05:
+    karty: [va3]
+    proc: "Do zátěže dodává 20 A. Ideální transformátor předá celý výkon dál, a když je napětí desetkrát menší, musí být proud desetkrát větší. Proto mívá strana s nízkým napětím tlustší vodiče."
+    postup: ["Vstup: 230 V · 2 A = 460 VA.", "Na výstupu je výkon stejný, 460 VA.", "I₂ = 460 VA / 23 V = 20 A."]
+    omyly: ["0,2 A vyjde, když proud převodem dělíš místo násobení. Skoro celý výkon by se cestou ztratil.", "2 A teče jen na vstupu. Se stejným proudem při 23 V by výstup dával jen desetinu výkonu.", "10 je převod, tedy 230 V / 23 V. Proud dostaneš, až jím vynásobíš 2 A."]
+  a06:
+    karty: [va4]
+    proc: "Transformátor zahřívají napětí a proud, na účiníku zátěže nezáleží. Napětí určuje ztráty v jádře a proud ztráty ve vinutí. Motor i topidlo se stejným proudem ho tedy ohřejí stejně, i když motor využije méně kilowattů. Proto je na štítku součin napětí a proudu, zdánlivý výkon v kVA."
+    omyly: ["Činný výkon přenáší, jinak by za ním nic netopilo a nic se netočilo. Kolik ho bude, ale určuje zátěž.", "Kilovoltampéry mají smysl právě u střídavého proudu, kde se napětí a proud mohou v čase rozcházet.", "V kilowattech se udává činný výkon čehokoli. Tady jde o to, co transformátor opravdu zahřívá."]
+  a07:
+    karty: [va6]
+    proc: "Tenké izolované plechy omezí vířivé proudy. Měnící se pole indukuje napětí i v železe a plný kus by byl jako jeden závit nakrátko. Tekl by v něm velký proud a jádro by se silně hřálo. Izolace mezi plechy mu cestu přeruší."
+    omyly: ["Závity tvoří drát vinutí, ne plechy. Jejich počet jádro nezmění.", "Vinutí chladí olej nebo vzduch. Plechy pomáhají tím, že v jádře vznikne méně tepla.", "Pracovní napětí je na vinutí, ne na jádře. Izolace plechů je tenká vrstvička proti vířivým proudům."]
+  a08:
+    karty: [va5]
+    proc: "Jmenovitý proud je asi 577 A. Výkon se dělí mezi tři fáze a napětí mezi fázemi je √3krát větší než napětí jedné fáze, proto je ve vzorci odmocnina ze tří. Je to velký proud, takže na straně 400 V jsou silné kabely nebo přípojnice."
+    postup: ["S je 400 kVA, tedy 400 000 VA, a U je 400 V.", "Vzorec: I = S / (√3 · U).", "Jmenovatel: 1,732 · 400 V, vyjde asi 693 V.", "I = 400 000 VA / 693 V, vyjde asi 577 A."]
+    omyly: ["1 000 A vyjde, když se zapomene na √3. Tak by se počítal jednofázový transformátor.", "333 A vyjde, když místo √3 dělíš trojkou. S trojkou se počítá jen fázové napětí 230 V, ne 400 V.", "10,5 A teče na straně 22 kV. Na straně 400 V musí být proud pětapadesátkrát větší."]
+  a09:
+    karty: [va7]
+    proc: "Napětí na straně 400 V stoupne. Méně závitů na vstupu znamená menší převod a výstupní napětí je vstupní dělené převodem. Jinak řečeno, stejných 22 kV se rozdělí na méně závitů. Na každý závit pak připadne víc voltů, i na straně 400 V."
+    omyly: ["Kleslo by, kdyby se závity na straně 22 kV přidaly. Převod by pak vzrostl.", "Beze změny by zůstalo jen při stejném převodu. Právě ten ale odbočka mění.", "Kmitočet určuje síť a transformátor ho nemění. Na výstupu je pořád 50 Hz, jen s jiným napětím."]
+  a10:
+    karty: [va3]
+    proc: "Účinnost je 98 %. Z 50 kW odebraných ze sítě se 1 kW změní v teplo a 49 kW pokračuje do zátěže. Transformátor nemá pohyblivé části, které by se třely, proto patří k nejúčinnějším elektrickým strojům."
+    postup: ["Výkon do zátěže: 50 kW − 1 kW = 49 kW.", "η = P₂ / P₁ = 49 kW / 50 kW = 0,98.", "Na procenta: 0,98 je 98 %."]
+    omyly: ["102 % vyjde, když ztráty přičteš místo odečtení. Žádný stroj nedá víc, než dostal.", "99 % by odpovídalo ztrátám jen 0,5 kW. Tady je to dvakrát tolik.", "95 % by znamenalo ztráty 2,5 kW. Tady se ztratí jen 1 kW."]
+  b01:
+    karty: [vb1]
+    proc: "Olej izoluje vinutí a odvádí z něj teplo. Vyplní každou mezeru, kde by jinak mohlo přeskočit napětí. Ohřátý stoupá vzhůru a předává teplo stěnám nádoby. Minerální olej je ale hořlavý, proto se jeho teplota pořád hlídá."
+    omyly: ["V transformátoru se nic netočí, takže není co mazat ani co zadřít.", "Převod určuje poměr závitů. Olej na něj nemá žádný vliv.", "Minerální olej oheň neuhasí, sám hoří. Proto má transformátor teploměr s výstrahou."]
+  b02:
+    karty: [vb2]
+    proc: "I v noci zůstávají ztráty v jádře. Železo se přemagnetovává pořád dokola, dokud je transformátor pod napětím, a na odběru to nezávisí. Proto je teplý i transformátor, ze kterého nikdo nic neodebírá. Říká se tomu ztráty naprázdno."
+    omyly: ["Ztráty ve vinutí strany 400 V dělá proud zátěže. Bez odběru tam žádný neteče.", "Bez odběru zmizí jen ztráty od proudu zátěže. Jádro se magnetuje dál a hřeje.", "V kabelech se ztrácí energie, jen když jimi teče proud. A ke ztrátám transformátoru nepatří."]
+  b03:
+    karty: [vb2]
+    proc: "Ztráty ve vinutí klesnou na 1 kW. Rostou s druhou mocninou proudu, protože větší proud ztrácí na odporu drátu víc napětí a zároveň ho tam teče víc. Při polovičním proudu zbude polovina z poloviny, tedy čtvrtina."
+    postup: ["Proud klesl na polovinu, tedy na 0,5 původního.", "Ztráty klesnou na čtvrtinu, protože 0,5² = 0,25.", "4 kW · 0,25 = 1 kW."]
+    omyly: ["2 kW by platilo, kdyby ztráty klesaly stejně jako proud. Klesají ale s jeho druhou mocninou.", "4 kW jsou při plné zátěži. Beze změny zůstávají jen ztráty v jádře, ne ve vinutí.", "0,5 kW vyjde s třetí mocninou: 4 kW · 0,5³ = 0,5 kW. Proud je tu ale jen na druhou."]
+  b04:
+    karty: [vb3]
+    proc: "Jádro se mírně roztáhne v každé půlvlně, a ty jsou v jedné periodě dvě. Plechům nezáleží na směru pole, jen na jeho síle. Síť udělá za sekundu 50 period, takže se jádro stokrát roztáhne a zase smrští. To slyšíš jako bručení na 100 Hz."
+    omyly: ["Dva zvuky na 50 Hz dají zase 50 Hz, jen hlasitější. Kmitočty se nesčítají.", "Olej zvuk jen přenáší na stěny nádoby, kmitočet změnit neumí.", "Síť má 50 Hz. Dvojnásobek vzniká až v jádře, protože se roztahuje při obou směrech pole."]
+  b05:
+    karty: [vb3]
+    proc: "Při vyšším napětí je v jádře větší magnetický tok, proto víc hučí. Plechy se víc roztahují a smršťují, jádro se blíží nasycení a rostou i ztráty. Když transformátor zesílí, je to varování, že se něco změnilo, třeba napětí nebo převod."
+    omyly: ["Kmitočet určuje síť a vyšší napětí ho nezmění. Zvuk je silnější, ne vyšší.", "Odpor vinutí závisí na drátu a na teplotě, ne na napětí. A hluk nedělá.", "Var oleje by znamenal těžkou poruchu. Při trochu vyšším napětí se olej jen o něco víc ohřeje."]
+  b06:
+    karty: [vb4]
+    proc: "Plyn může znamenat, že se uvnitř něco přehřívá nebo jiskří. Horkem se olej a papírová izolace rozkládají a bubliny stoupají do relé. Někdy jde jen o vzduch, třeba po dolévání oleje, ale to se pozná až rozborem. Do té doby se s výstrahou zachází jako s poruchou."
+    omyly: ["Malý odběr znamená méně tepla, plyn při něm nevzniká.", "Ve studeném oleji plyn nevzniká. Rozkládá se tam, kde je naopak horko nebo výboj.", "Relé kmitočet neměří, reaguje jen na plyn a na prudký pohyb oleje."]
+  b07:
+    karty: [vb1, vb5]
+    proc: "Hrozí přehřátí a rychlejší stárnutí izolace. Olej teplo jen přenese z vinutí na stěny nádoby, odnést ho musí proudící vzduch. Když v uzavřené trafostanici vzduch stojí, teplota roste a papír ve vinutí křehne. Nakonec může dojít ke zkratu a požáru. Větrání se proto nikdy nezakrývá."
+    omyly: ["Napětí v celé síti 22 kV na větrání jedné trafostanice nezávisí. Ohrožený je tenhle transformátor.", "Olej umí teplo jen přenést. Když ho neodnese vzduch, je olej čím dál teplejší.", "Kmitočet je v celé síti stejný a teplota transformátoru ho nezmění."]
+  b08:
+    karty: [vb5]
+    proc: "Oteplení o 14 °C zkrátí život izolace na čtvrtinu. Je to dvakrát po sedmi stupních, takže se život dvakrát po sobě zkrátí na polovinu, a polovina z poloviny je čtvrtina. Pravidlo je přibližné, ale dobře ukazuje, proč se vyplatí chladit."
+    postup: ["14 °C je dvakrát 7 °C.", "0,5 · 0,5 = 0,25, tedy čtvrtina."]
+    omyly: ["Na polovinu stačí už 7 °C. Dalších 7 °C tu polovinu ještě jednou rozpůlí.", "Stupně nejsou procenta. Každých 7 °C život půlí, takže ubudou celé tři čtvrtiny.", "Desetina by přišla až při oteplení asi o 23 °C. Tady se půlí jen dvakrát."]
+  b09:
+    karty: [vb6]
+    proc: "Jímka zachytí olej, aby neunikl do půdy a vody. Ve velkém transformátoru ho jsou stovky litrů i tuny a při havárii může vytéct všechen. Do jímky se proto musí vejít. Olej v hlíně se odstraňuje těžko a draho a může znečistit i pitnou vodu."
+    omyly: ["Olej se chladí na stěnách nádoby. Do jímky se dostane jen při poruše a sám se nevrátí.", "Hučí jádro a jímka pod ním zvuk netlumí, je to jen nepropustná vana.", "Olej se každý rok nevypouští. Bere se z něj vzorek a teprve podle rozboru se čistí nebo mění."]
+  b10:
+    karty: [vb7]
+    proc: "Odejdeš do bezpečí a zavoláš 150. Hrozí zasažení proudem, výbuch oleje i jedovatý kouř, a nic z toho zvenku neovládneš. Do telefonu řekni, že hoří trafostanice, aby hasiči věděli o vysokém napětí. Zásah začnou, až provozovatel zařízení vypne."
+    omyly: ["Voda vede proud a hořící olej by rozstříkla. Hasit zařízení pod napětím vodou je smrtelně nebezpečné.", "Otevřením dveří přidáš ohni vzduch a kouř s plameny se vyvalí proti tobě.", "Odpojovač neumí přerušit proud, vznikl by oblouk. Navíc by se k páce muselo jít do kouře."]
+  c01:
+    karty: [vc1]
+    proc: "Při vysokém napětí teče menší proud a ztráty ve vedení klesnou. Výkon je napětí krát proud, takže stejný výkon přeneseš i malým proudem, když je napětí velké. Vodiče hřeje právě proud, a to s druhou mocninou. Proto se vyplatí napětí na začátku zvýšit a na konci zase snížit."
+    omyly: ["Elektřina se vedením šíří skoro rychlostí světla při každém napětí. Rychlost důvod není.", "Přesnost elektroměru s napětím dálkového vedení nesouvisí. Jde o ztráty cestou.", "Je to naopak. Čím vyšší napětí, tím delší izolátory jsou potřeba."]
+  c02:
+    karty: [vc2]
+    proc: "Elektřina prochází napětím 400 kV, 110 kV, 22 kV a nakonec 400/230 V. Nejvyšší napětí je tam, kde se přenáší nejvíc a nejdál. Blíž ke spotřebě stačí nižší, se kterým se snáz zachází, takže se po krocích snižuje, naposledy v trafostanici."
+    omyly: ["Po 110 kV by se napětí zase zvyšovalo a 22 kV by přišlo až za napětím pro zásuvky.", "Napětí by po cestě rostlo a z nejvyššího by se skočilo rovnou do domu. Postupuje se opačně, dolů.", "Po 22 kV by se napětí vracelo na 110 kV. Cestou ke spotřebě se ale už jen snižuje."]
+  c03:
+    karty: [vc1]
+    proc: "Ztráty budou 100krát menší. Desetkrát vyšší napětí znamená pro stejný výkon desetkrát menší proud. Ztráty rostou s druhou mocninou proudu, takže klesnou desetkrát a pak ještě jednou desetkrát."
+    postup: ["Proud klesne na desetinu, tedy na 0,1 původního.", "Ztráty jdou s druhou mocninou proudu: 0,1² = 0,01.", "Zbude setina, ztráty jsou 100krát menší."]
+    omyly: ["Desetkrát se zmenší proud. Ztráty jdou s jeho druhou mocninou, takže klesnou mnohem víc.", "Stejný zůstal výkon, ne proud. A ztráty ve vedení závisí na proudu.", "Větší by ztráty byly při větším proudu. Vyšší napětí ale proud pro stejný výkon zmenší."]
+  c04:
+    karty: [vc3]
+    proc: "Odpojovač se smí rozpojit, až když jím neteče proud zátěže. Nemá totiž zhášecí komoru, která by uhasila oblouk. Pod zátěží by mezi kontakty hořel dlouhý oblouk, popálil by obsluhu a zničil zařízení. Proud proto vždycky nejdřív přeruší vypínač."
+    omyly: ["Na vypínání proudu je stavěný vypínač. Odpojovač má obvod jen viditelně rozpojit.", "Při zkratu teče proud úplně největší. Rozpojit odpojovač právě tehdy by bylo to nejhorší.", "Plně zatížená síť znamená velký proud, a tedy i velký oblouk. Je to přesně naopak."]
+  c05:
+    karty: [vc3]
+    proc: "Zkratový proud umí bezpečně přerušit vypínač. Má zhášecí komoru, ve které oblouk během okamžiku uhasne, a vypíná sám na povel ochrany. Zkratový proud bývá mnohonásobně větší než provozní, takže obyčejné kontakty na něj nestačí."
+    omyly: ["Odpojovač nemá zhášecí komoru a nepřeruší ani běžný proud zátěže, natož zkrat.", "Uzemňovač jen spojí vypnuté zařízení se zemí, aby bylo bezpečné pro práci. Nic nevypíná.", "Odpínač vypne jen běžný provozní proud. Zkrat by za něj musely přerušit pojistky a ty tu chybí."]
+  c06:
+    karty: [vc3]
+    proc: "Odpojovač se rozpojí, aby bylo rozpojení spolehlivé a viditelné. Kontakty vypínače jsou schované v komoře, takže nepoznáš, jestli se opravdu rozpojily. Na odpojovači mezeru vidíš na vlastní oči a je dost velká, aby ji napětí nepřeskočilo. I potom se ale musí beznapětí ověřit."
+    omyly: ["Cívka vypínače odebírá málo a na odpojovači nezávisí. Jde o bezpečnost lidí, ne o úsporu.", "Odpojovač napětí nesnižuje, jen přeruší cestu. Napětí mění transformátor.", "Chladnutí vypínače odpojovač nijak nezrychlí. Mezera je tu kvůli lidem, kteří budou pracovat."]
+  c07:
+    karty: [vc4]
+    proc: "Začíná se odlehčením a vypnutím strany 400 V. Bez zátěže teče stranou 22 kV jen nepatrný proud, takže se vypíná snadno. Potom přijde vypínač 22 kV a po něm odpojovač. Vše se zajistí, ověří se beznapětí a teprve pak se zařízení uzemní."
+    omyly: ["Uzemnit zařízení pod napětím znamená zkrat a oblouk. Uzemňuje se až po vypnutí a ověření.", "Odpojovač pod zátěží se nesmí rozpojit nikdy, vznikl by dlouhý oblouk.", "Přepnutím odbočky se napětí jen změní, nevypne. A přepíná se až bez napětí."]
+  c08:
+    karty: [vc5]
+    proc: "Teď se zařízení uzemní a zkratuje. Zkoušečka řekla jen to, že napětí není v tuhle chvíli. Kdyby někdo omylem zapnul nebo se napětí indukovalo z okolí, uzemnění a zkrat ho svedou a ochrana vypne. Zem se připojuje jako první, aby byl člověk chráněný už při nasazování zkratů."
+    omyly: ["Zámky a tabulky hlídají, aby nikdo nezapnul. Sundají se až po skončení práce.", "Zkoušečka platí jen pro okamžik měření. Bez uzemnění a zkratování lidi nic nechrání před omylem druhých.", "Zapnout na zkoušku znamená vrátit napětí tam, kde mají pracovat lidé. To se nesmí."]
+  c09:
+    karty: [vc6]
+    proc: "Napětí ze strany 400 V by se v transformátoru změnilo zpět na 22 kV. Převod platí i pozpátku, takže by stačil zapnutý záložní zdroj v areálu a na vypnuté straně by se objevilo smrtelné vysoké napětí. Proto se odpojují a uzemňují obě strany."
+    omyly: ["Olej se ohřívá, jen když vinutím teče proud. A teplý olej by lidi neohrozil, napětí ano.", "Elektroměr s tím nesouvisí. Důležité je, odkud všude se může napětí vrátit.", "Vinutí není kondenzátor, který by si schoval velký náboj. Nebezpečí přijde z jiného zdroje v areálu."]
+  c10:
+    karty: [vc7]
+    proc: "Když má jedna větev poruchu, převezme zátěž druhá. Přívody i transformátory jsou zapojené vedle sebe a každý musí umět nést všechno sám. Říká se tomu pravidlo N − 1. Díky němu výpadek jednoho prvku nezhasne celé město a při opravě se dá dál svítit."
+    omyly: ["Transformátory vedle sebe pracují na stejném napětí, to se nesčítá. A tenčí vodiče by výpadek nezvládly.", "Podle hodin se nestřídají. Smysl mají jen tehdy, když může druhý kdykoli zaskočit.", "Každé vedení přenáší celou vlnu všech tří fází. Dělit si půlvlny nemůžou."]

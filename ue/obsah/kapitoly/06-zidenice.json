@@ -1031,7 +1031,7 @@
     "Klesne na čtvrtinu"
    ],
    "spravna": 0,
-   "vysvetleni": "Odpor klesne na polovinu. Ve vzorci R = ρ · l / S je průřez dole, takže odpor klesá tolikrát, kolikrát průřez vzroste. Je to, jako bys vedle sebe položil dva stejné dráty a proud si je rozdělil.",
+   "vysvetleni": "Odpor klesne na polovinu. Ve vzorci R = ρ · l / S je průřez dole, takže odpor klesá tolikrát, kolikrát průřez vzroste. Je to stejné, jako když vedle sebe vedou dva stejné dráty a proud se mezi ně rozdělí.",
    "obtiznost": 1,
    "cas": 60,
    "vyklad": [
@@ -1163,7 +1163,7 @@
     "6 W"
    ],
    "spravna": 0,
-   "vysvetleni": "V kabelu vzniká 288 W tepla. Větší proud ztrácí na kabelu víc napětí a zároveň ho tam teče víc, proto je ve vzorci na druhou. Je to výkon malého přímotopu, takový kabel se musí hřát.",
+   "vysvetleni": "V kabelu vzniká 288 W tepla. Proud je ve vzorci na druhou, protože větší proud znamená i větší úbytek napětí na kabelu a výkon je úbytek krát proud. Je to výkon malého přímotopu, takový kabel se musí hřát.",
    "obtiznost": 2,
    "cas": 90,
    "vypocet": "2*12**2",
@@ -1301,7 +1301,7 @@
     "3,3 W"
    ],
    "spravna": 0,
-   "vysvetleni": "Na rezistoru se mění v teplo 90 W. Napětí neznáš, proto se hodí vzorec s odporem a proudem. Proud je v něm na druhou, protože určuje jak sám sebe, tak i napětí na rezistoru.",
+   "vysvetleni": "Na rezistoru se mění v teplo 90 W. Napětí neznáš, proto se hodí vzorec s odporem a proudem. Proud je v něm na druhou, protože výkon je napětí krát proud a napětí na rezistoru je samo R · I.",
    "obtiznost": 1,
    "cas": 90,
    "vypocet": "10*3**2",

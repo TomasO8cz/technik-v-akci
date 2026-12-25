@@ -518,6 +518,160 @@
    "text": "Žabovřesky. Dílna tam ukazuje samé nesmyslné hodnoty a nikdo neví, komu věřit."
   }
  ],
+ "vyklad": [
+  {
+   "id": "12-va1",
+   "tema": "Napětí a zapojení",
+   "nazev": "Tři napětí posunutá v čase",
+   "kdo": "marta",
+   "text": "V generátoru jsou tři stejná vinutí rozmístěná dokola. Magnet kolem nich prochází postupně, takže každé dá napětí o kousek později než to předchozí. Celá perioda má <b>360°</b> a tři fáze si ji dělí <b>na stejné díly</b>. Díky tomu je součet všech tří napětí v každém okamžiku nula.",
+   "priklad": "Ciferník má dvanáct hodin, mezi sousedními je tedy 360° / 12 = 30°. Stejně spočítáš i posun fází."
+  },
+  {
+   "id": "12-va2",
+   "tema": "Napětí a zapojení",
+   "nazev": "Fázové a sdružené napětí",
+   "kdo": "marta",
+   "text": "Mezi fází a <b>středním vodičem</b> měříš <b>fázové napětí</b>. Mezi <b>dvěma fázemi</b> měříš <b>sdružené napětí</b> a to je vždy větší. V označení sítě stojí první sdružené a za lomítkem fázové. Obyčejná zásuvka je zapojená na fázové.",
+   "priklad": "Průmyslová síť 690/400 V: mezi dvěma fázemi 690 V, mezi fází a středním vodičem 400 V."
+  },
+  {
+   "id": "12-va3",
+   "tema": "Napětí a zapojení",
+   "nazev": "Odmocnina ze tří",
+   "kdo": "marta",
+   "text": "Fáze nejdou nahoru zároveň, jsou proti sobě posunuté. Proto sdružené napětí není dvojnásobek fázového, ale je jen <b>√3krát</b> větší, tedy asi 1,732krát. Sdružené z fázového dostaneš násobením, <b>fázové ze sdruženého dělením</b>.",
+   "priklad": "Sdružené napětí 380 V: fázové je 380 V / 1,732 = 219 V."
+  },
+  {
+   "id": "12-va4",
+   "tema": "Napětí a zapojení",
+   "nazev": "Když všechny fáze táhnou stejně",
+   "kdo": "marta",
+   "text": "Když tři fáze odebírají stejně, jejich proudy se ve středu <b>vyruší</b> a střední vodič nemá co vést. Třífázový motor je takový vždycky. Když jedna fáze odebírá víc, středním vodičem teče nevyrovnaný zbytek. Dokud je celý, drží napětí fází skoro stejná. <b>Ochranný vodič</b> pracovní proud nevede. Chrání lidi, a proto se nikdy nevynechává."
+  },
+  {
+   "id": "12-va5",
+   "tema": "Napětí a zapojení",
+   "nazev": "Přerušený střední vodič",
+   "kdo": "marta",
+   "text": "Střední vodič drží střed soustavy na místě. Když se přeruší, spotřebiče zůstanou viset mezi fázemi. <b>Sdružené napětí</b> se nezmění, ale rozdělí se mezi ně podle odporu. Kdo odebírá málo, má velký odpor a dostane <b>většinu voltů</b>. Kdo odebírá hodně, dostane málo.",
+   "priklad": "Spotřebiče 10 Ω a 90 Ω zůstanou za sebou na 400 V. První dostane 40 V, druhý 360 V."
+  },
+  {
+   "id": "12-va6",
+   "tema": "Napětí a zapojení",
+   "nazev": "Pořadí fází a točivé pole",
+   "kdo": "marta",
+   "text": "Tři posunuté proudy vytvoří v motoru magnetické pole, které <b>obíhá dokola</b> a rotor táhne s sebou. Kterým směrem obíhá, záleží na tom, v jakém pořadí fáze L1, L2 a L3 na motor přijdou. Když dvě z nich vyměníš, pole obíhá na druhou stranu. Rychlost ani napětí se tím nezmění."
+  },
+  {
+   "id": "12-va7",
+   "tema": "Napětí a zapojení",
+   "nazev": "Kde se používají tři fáze",
+   "kdo": "marta",
+   "text": "Třífázově se elektřina vyrábí, přenáší i rozvádí až k domu. Běžná zásuvka a světlo si vezmou jen jednu fázi. Všechny tři se zapojí tam, kde je potřeba <b>velký výkon</b> nebo <b>točivé pole</b>. Proud se rozdělí na tři vodiče, takže každým teče méně."
+  },
+  {
+   "id": "12-vb1",
+   "tema": "Hvězda a trojúhelník",
+   "nazev": "Zapojení do hvězdy",
+   "kdo": "marta",
+   "text": "Ve <b>hvězdě</b> mají tři spotřebiče jeden konec ve společném středu a druhý každý na své fázi. Na spotřebiči je proto <b>fázové napětí</b>. Vodič nemá žádnou odbočku, takže jím teče přesně <b>stejný proud jako spotřebičem</b>. Spočítáš ho Ohmovým zákonem I = U / R.",
+   "priklad": "Fázové napětí 120 V, těleso 40 Ω ve hvězdě: I = 120 V / 40 Ω = 3 A. Stejný proud teče i přívodem."
+  },
+  {
+   "id": "12-vb2",
+   "tema": "Hvězda a trojúhelník",
+   "nazev": "Zapojení do trojúhelníku",
+   "kdo": "marta",
+   "text": "V <b>trojúhelníku</b> je každý spotřebič připojený mezi <b>dvě fáze</b>. Dostane proto celé <b>sdružené napětí</b>. Každý fázový vodič napájí dva spotřebiče najednou a jejich proudy jsou posunuté, takže jím teče <b>√3krát větší</b> proud než jedním spotřebičem. Společný střed tu není.",
+   "priklad": "Sdružené napětí 208 V, těleso 52 Ω: I = 208 V / 52 Ω = 4 A. Fázovým vodičem teče 1,732 · 4 A = 6,9 A."
+  },
+  {
+   "id": "12-vb3",
+   "tema": "Hvězda a trojúhelník",
+   "nazev": "Napětí a výkon topného tělesa",
+   "kdo": "marta",
+   "text": "Topné těleso má pořád skoro stejný odpor, takže jeho výkon je <b>P = U² / R</b>. Napětí je na druhou, protože s ním roste i proud. Zjisti tedy, kolikrát se napětí změnilo, a to číslo <b>umocni na druhou</b>. Mezi hvězdou a trojúhelníkem se napětí na tělese liší <b>√3krát</b>.",
+   "priklad": "Napětí o pětinu vyšší: 1,2² = 1,44, výkon vzroste 1,44krát."
+  },
+  {
+   "id": "12-vb4",
+   "tema": "Hvězda a trojúhelník",
+   "nazev": "Rozběh silného motoru",
+   "kdo": "marta",
+   "text": "Motor si při rozběhu bere několikrát větší proud než za chodu. Silný by tím shodil jistič a světla v okolí by pohasla. <b>Přepínač hvězda-trojúhelník</b> ho proto nejdřív zapojí do hvězdy. Vinutí dostane √3krát menší napětí a <b>proud z vedení i záběrový moment</b>, tedy síla do otáčení, klesnou na třetinu. Roztočený se přepne do trojúhelníku."
+  },
+  {
+   "id": "12-vb5",
+   "tema": "Hvězda a trojúhelník",
+   "nazev": "Štítek motoru: Y, nebo D?",
+   "kdo": "marta",
+   "text": "Písmeno <b>Y</b> na štítku znamená hvězdu, <b>D</b> trojúhelník. Vinutí je stavěné na <b>menší z obou napětí</b>. Najdi na štítku sdružené napětí své sítě a zapoj motor podle písmene, které u něj stojí. Při záměně dostane vinutí buď moc voltů a spálí se, nebo málo a motor nemá sílu.",
+   "priklad": "Motor 690 V Y / 400 V D patří v síti 400 V do trojúhelníku. Jeho vinutí je na 400 V."
+  },
+  {
+   "id": "12-vb6",
+   "tema": "Hvězda a trojúhelník",
+   "nazev": "Ve hvězdě jedno těleso vypadne",
+   "kdo": "marta",
+   "text": "Se středním vodičem má každé těleso <b>vlastní cestu</b>: tam svou fází, zpátky středním vodičem. Když se jedno přeruší, napětí na ostatních se nezmění. Rovnováha tří proudů je ale pryč. Dva zbylé se navzájem <b>nevyruší</b> a jejich součet se vrací středním vodičem."
+  },
+  {
+   "id": "12-vc1",
+   "tema": "Výkon a účiník",
+   "nazev": "Tři druhy výkonu",
+   "kdo": "marta",
+   "text": "<b>Činný výkon P</b> dělá práci nebo teplo a měří se ve wattech (W). <b>Jalový výkon Q</b> jen kmitá mezi sítí a magnetickým polem. Jeho jednotka je var, celým jménem voltampér reaktanční. <b>Zdánlivý výkon S</b> je celek, na který musí stačit vedení, a udává se ve voltampérech (VA)."
+  },
+  {
+   "id": "12-vc2",
+   "tema": "Výkon a účiník",
+   "nazev": "Účiník",
+   "kdo": "marta",
+   "text": "<b>Účiník</b> říká, jaká část zdánlivého výkonu opravdu pracuje: <b>cos φ = P / S</b>. Nejlepší je 1, víc to být nemůže. Když je nízký, musí pro stejnou práci téct <b>větší proud</b>. A ztráty ve vodičích rostou s druhou mocninou proudu, takže se vedení zbytečně hřeje.",
+   "priklad": "Činný výkon 9 kW, zdánlivý 12 kVA: cos φ = 9 / 12 = 0,75."
+  },
+  {
+   "id": "12-vc3",
+   "tema": "Výkon a účiník",
+   "nazev": "Kdo potřebuje jalový výkon",
+   "kdo": "marta",
+   "text": "Jalový výkon potřebuje všechno, co má <b>vinutí</b> a magnetické pole: motor, transformátor nebo tlumivka. Nejhůř je na tom naprázdno. Pole udržuje, ale užitečného nedělá skoro nic. Spotřebič, který je jen <b>odpor</b>, mění všechnu energii v teplo a nic nevrací. Účiník má proto skoro 1."
+  },
+  {
+   "id": "12-vc4",
+   "tema": "Výkon a účiník",
+   "nazev": "Trojúhelník výkonů",
+   "kdo": "marta",
+   "text": "Činný a jalový výkon nesčítej přímo, jejich proudy nejdou nahoru zároveň. Nakresli je jako dvě <b>kolmé strany</b> trojúhelníku. Zdánlivý výkon je ta nejdelší strana a spočítáš ho Pythagorovou větou: <b>S = √(P² + Q²)</b>.",
+   "priklad": "P = 12 kW a Q = 5 kvar: √(12² + 5²) = 13, zdánlivý výkon je 13 kVA."
+  },
+  {
+   "id": "12-vc5",
+   "tema": "Výkon a účiník",
+   "nazev": "Výkon a proud na třech fázích",
+   "kdo": "marta",
+   "text": "Výkon třífázového spotřebiče je <b>P = √3 · U · I · cos φ</b>. U je sdružené napětí, I proud v jednom fázovém vodiči a √3 je asi 1,732. Otočením dostaneš proud: <b>I = P / (√3 · U · cos φ)</b>. Výkon dosazuj ve wattech, výsledek ve wattech vyděl tisícem a máš kilowatty.",
+   "priklad": "400 V, 5 A, cos φ = 0,8: P = 1,732 · 400 · 5 · 0,8 = 2 771 W, asi 2,8 kW."
+  },
+  {
+   "id": "12-vc6",
+   "tema": "Výkon a účiník",
+   "nazev": "Výkon na štítku motoru",
+   "kdo": "marta",
+   "text": "Výkon <b>P₂</b> na štítku motoru je to, co motor dává <b>na hřídeli</b>. Ze sítě odebere víc, protože část se ztratí v teple. Kolik, to říká účinnost η. Příkon je <b>P₁ = P₂ / η</b> a procenta dosadíš jako desetinné číslo. Proud pak počítej z příkonu, ne z výkonu na hřídeli.",
+   "priklad": "P₂ = 3 000 W, η = 80 %: P₁ = 3 000 W / 0,8 = 3 750 W."
+  },
+  {
+   "id": "12-vc7",
+   "tema": "Výkon a účiník",
+   "nazev": "Kompenzační kondenzátor",
+   "kdo": "marta",
+   "text": "Kondenzátor si s motorem vyměňuje jalový výkon přímo na místě. Když ho připojíš blízko motorů, ten výkon už <b>nemusí putovat celou sítí</b> a přívodu se uleví. Kondenzátor ale drží náboj <b>i po vypnutí</b>. Proto má vybíjecí rezistory a před prací se ještě ověří, že je opravdu bez napětí."
+  }
+ ],
  "otazky": [
   {
    "id": "12-a01",
@@ -530,9 +684,19 @@
     "115 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Mezi fází a středním vodičem je 230 V, mezi dvěma fázemi 400 V. Platí 400 V / √3 = 231 V, zaokrouhleně 230 V.",
+   "vysvetleni": "V síti 400/230 V je fázové napětí 230 V. Naměříš ho mezi jednou fází a středním vodičem, tedy i v každé běžné zásuvce. Mezi dvěma fázemi je 400 V, protože jsou proti sobě posunuté. Obě čísla k sobě patří: 400 V / 1,732 = 231 V, zaokrouhleně 230 V.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-va2",
+    "12-va3"
+   ],
+   "omyly": [
+    "",
+    "400 V je napětí sdružené. Naměříš ho mezi dvěma fázemi.",
+    "173 V by bylo fázové napětí sítě, která má mezi fázemi jen 300 V.",
+    "115 V je jen polovina z 230 V. Sdružené napětí se na fázové přepočítává odmocninou ze tří, ne půlením."
+   ]
   },
   {
    "id": "12-a02",
@@ -545,9 +709,22 @@
     "O 60°"
    ],
    "spravna": 0,
-   "vysvetleni": "Tři stejně velká napětí s posunem 120° dávají v každém okamžiku součet nula. Proto při souměrné zátěži středním vodičem nic neteče.",
+   "vysvetleni": "Fáze jsou posunuté o 120°, protože tři stejné díly musí vyplnit celou periodu, tedy 360°. V síti 50 Hz to znamená, že každá další fáze přijde na vrchol asi o 6,7 milisekundy později. Součet všech tří napětí je pak v každém okamžiku nula. Proto při souměrné zátěži středním vodičem nic neteče.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-va1"
+   ],
+   "postup": [
+    "Celá perioda má 360°.",
+    "Fáze jsou tři: 360° / 3 = 120°."
+   ],
+   "omyly": [
+    "",
+    "90° je čtvrtina periody. Tak by se dělila na čtyři díly, ne na tři.",
+    "180° je půl periody. Dvě takové fáze by šly přesně proti sobě a třetí by se do periody rovnoměrně nevešla.",
+    "60° je šestina periody. Tři fáze by pak nebyly rozložené rovnoměrně a jejich součet by nebyl nula."
+   ]
   },
   {
    "id": "12-a03",
@@ -560,9 +737,18 @@
     "Napětí se zvýší na 690 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Spotřebiče zůstanou zapojené mezi fázemi. Kdo má malý odběr, dostane skoro celé sdružené napětí.",
+   "vysvetleni": "Napětí se rozdělí nerovnoměrně a na některých spotřebičích vyskočí skoro na 400 V. Dokud je střední vodič celý, drží v každém bytě 230 V. Když se přeruší, byty zůstanou zapojené za sebou mezi fázemi a o napětí se podělí podle odporu. Byt s pouhou nabíječkou má velký odpor, a tak dostane skoro všechno. Proto při takové poruše shoří hlavně přístroje s malým odběrem.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-va5"
+   ],
+   "omyly": [
+    "",
+    "Jistič hlídá proud, ne napětí. Přerušený střední vodič sám nepozná, a proto je ta porucha tak nebezpečná.",
+    "Na nulu by napětí kleslo, kdyby zmizely všechny fáze. Ty ale zůstaly připojené.",
+    "Mezi fázemi je v téhle síti nejvýš 400 V, víc se nemá kde vzít. 690 V patří do průmyslových sítí."
+   ]
   },
   {
    "id": "12-a04",
@@ -575,9 +761,18 @@
     "Mezi začátkem a koncem fázového vodiče"
    ],
    "spravna": 0,
-   "vysvetleni": "Sdružené napětí je mezi dvěma fázemi a je √3krát větší.",
+   "vysvetleni": "Fázové napětí se měří mezi fází a středním vodičem. Jméno má podle toho, že patří jediné fázi: jeden hrot je na ní, druhý na společném středu soustavy. V domácí síti je to 230 V. Když se hroty dotknou dvou různých fází, ukáže přístroj napětí sdružené, které je √3krát větší.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-va2"
+   ],
+   "omyly": [
+    "",
+    "Mezi dvěma fázemi je napětí sdružené, v domácí síti 400 V.",
+    "Střední vodič je v síti spojený se zemí, takže mezi nimi bývá jen pár voltů nebo skoro nic.",
+    "Mezi oběma konci jednoho vodiče naměříš jen úbytek napětí na jeho odporu, obvykle pár voltů."
+   ]
   },
   {
    "id": "12-a05",
@@ -590,10 +785,25 @@
     "Asi 710 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Fázové napětí je √3krát menší: 410 V / 1,732 = 237 V. Hodnota 710 V vyjde, když odmocninou násobíš.",
+   "vysvetleni": "Fázové napětí je asi 237 V. Sdružené je vždy √3krát větší než fázové, protože jsou fáze navzájem posunuté. Když tedy jdeš od většího k menšímu, dělíš. Výsledek jde rychle zkontrolovat: ze 400 V vyjde 231 V, takže ze 410 V musí vyjít o trochu víc.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "410/sqrt(3)"
+   "vypocet": "410/sqrt(3)",
+   "vyklad": [
+    "12-va3",
+    "12-va2"
+   ],
+   "postup": [
+    "Známe sdružené napětí U = 410 V, hledáme fázové U_f.",
+    "Platí U = √3 · U_f, takže U_f = U / √3.",
+    "U_f = 410 V / 1,732 = 237 V."
+   ],
+   "omyly": [
+    "",
+    "290 vyjde, když dělíš odmocninou ze dvou. Ta patří k převodu mezi vrcholem a efektivní hodnotou.",
+    "205 je polovina ze 410. Fáze ale nejdou přesně proti sobě, takže se napětí nepůlí.",
+    "710 vyjde, když odmocninou ze tří násobíš. Fázové napětí musí být menší než sdružené."
+   ]
   },
   {
    "id": "12-a06",
@@ -606,9 +816,18 @@
     "Aby měl každý byt k dispozici 400 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Nerovnoměrné zatížení znamená velký proud středním vodičem a rozdílná napětí na konci vedení.",
+   "vysvetleni": "Byty se rozdělují proto, aby každá fáze nesla přibližně stejnou zátěž. Proudy se pak ve středním vodiči z velké části vyruší. Kdyby všechny byty visely na jedné fázi, tekl by jí i středním vodičem velký proud. Vodiče by se zbytečně hřály a na konci vedení by se napětí jednotlivých fází rozešla.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-va4"
+   ],
+   "omyly": [
+    "",
+    "Každý byt má mít napětí stejné, asi 230 V. Rozdílná napětí jsou naopak příznak špatně rozdělené zátěže.",
+    "Elektroměr má každý byt svůj, ať visí na kterékoli fázi.",
+    "Byt na jedné fázi má 230 V. Na 400 V by do něj musely vést aspoň dvě fáze."
+   ]
   },
   {
    "id": "12-a07",
@@ -621,9 +840,18 @@
     "Tři fázové a dva ochranné"
    ],
    "spravna": 0,
-   "vysvetleni": "Souměrný motor střední vodič nepotřebuje, proudy se v součtu vyruší. Ochranný vodič je vždy.",
+   "vysvetleni": "Stačí tři fázové vodiče a k nim ochranný. Proudy tří stejných částí spotřebiče jsou posunuté a v každém okamžiku dají dohromady nulu. Co jednou fází přitéká, jinou právě odtéká, takže zpáteční vodič není potřeba. Ochranný vodič s tím nesouvisí. Při poruše izolace odvede proud z krytu, aby jistič vypnul a nikoho nezranilo napětí.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-va4"
+   ],
+   "omyly": [
+    "",
+    "Se dvěma fázemi by třetí část spotřebiče zůstala bez napětí. V motoru by nevzniklo správné točivé pole.",
+    "Šest vodičů vede třeba od přepínače hvězda-trojúhelník k motoru. Ze sítě ale přicházejí jen tři fáze.",
+    "Ochranný vodič stačí jeden, musí ale být celý a pevně připojený."
+   ]
   },
   {
    "id": "12-a08",
@@ -636,9 +864,18 @@
     "Rozhoduje o velikosti napětí v síti"
    ],
    "spravna": 0,
-   "vysvetleni": "Prohozením dvou fází se změní směr točivého pole a motor se roztočí obráceně. U čerpadel nebo výtahů to může být nebezpečné.",
+   "vysvetleni": "Pořadí fází určuje, kterým směrem se motor točí. Magnetické pole v něm postupuje od jedné fáze k druhé, a když dvě prohodíš, postupuje obráceně. U čerpadla, výtahu nebo mísiče to může rozbít stroj nebo někoho zranit. Proto se pořadí fází ověřuje měřičem dřív, než se stroj poprvé rozjede.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-va6"
+   ],
+   "omyly": [
+    "",
+    "Zatížení fáze závisí na tom, co je k ní připojené, ne na jejím označení.",
+    "Všechny tři fáze mají stejné napětí. Liší se jen tím, kdy přijde vrchol.",
+    "Velikost napětí dává transformátor. Prohozením vodičů se nezmění ani o volt."
+   ]
   },
   {
    "id": "12-a09",
@@ -651,9 +888,18 @@
     "Jen u baterií a akumulátorů"
    ],
    "spravna": 0,
-   "vysvetleni": "Třífázově se rozvádí elektřina od elektrárny až do domu a použije se všude, kde je potřeba velký výkon nebo točivé pole.",
+   "vysvetleni": "Tři fáze potkáš u sporáku, tepelného čerpadla a motorů. Sporák i čerpadlo potřebují velký výkon a jediným fázovým vodičem by jim musel téct velký proud. Na třech fázích se rozdělí a vodiče mohou být tenčí. Motor navíc využije točivé pole, které ze tří posunutých proudů vznikne samo.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-va7"
+   ],
+   "omyly": [
+    "",
+    "V elektrárně to začíná, ale třífázový rozvod pokračuje až do domů a dílen.",
+    "Běžné zásuvky a svítidla v bytě používají jen jednu fázi a střední vodič.",
+    "Baterie a akumulátory dávají stejnosměrné napětí. To žádné fáze nemá."
+   ]
   },
   {
    "id": "12-a10",
@@ -666,9 +912,19 @@
     "Vysoký odpor zemniče"
    ],
    "spravna": 0,
-   "vysvetleni": "Rozdílná fázová napětí při normálním sdruženém znamenají posunutý střed, nejčastěji uvolněnou nebo přerušenou svorku.",
+   "vysvetleni": "Hledáš poruchu středního vodiče. Mezi fázemi je napětí v pořádku, přívod fází je tedy celý. Když se ale fázová napětí rozejdou, jedno nahoru a jiné dolů, posunul se střed soustavy, proti kterému je měříš. Nejčastěji je to uvolněná nebo upálená svorka. Vypni hlavní jistič, nesahej na kovové kryty a volej odborníka.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-va5",
+    "12-va2"
+   ],
+   "omyly": [
+    "",
+    "Nízký účiník znamená větší proud ve vedení. Fázová napětí ale takhle od sebe neroztáhne.",
+    "Prohozené pořadí fází obrátí směr motorů. Velikost napětí nezmění.",
+    "Dokud je střední vodič celý, drží fázová napětí on. Samotný odpor zemniče je takhle nerozhodí."
+   ]
   },
   {
    "id": "12-b01",
@@ -681,9 +937,19 @@
     "690 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Ve hvězdě je každý spotřebič mezi fází a společným středem, tedy na fázovém napětí.",
+   "vysvetleni": "Na tělese ve hvězdě je 230 V. Jedním koncem visí na fázi, druhým ve společném středu, a mezi fází a středem je právě fázové napětí. Proto se do hvězdy v síti 400/230 V zapojují tělesa stavěná na 230 V. Na štítku pece nebo těles si to vždycky ověř.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-vb1",
+    "12-va2"
+   ],
+   "omyly": [
+    "",
+    "400 V by na tělese bylo v trojúhelníku, kde je zapojené mezi dvě fáze.",
+    "173 V by na tělese ve hvězdě bylo, kdyby síť měla mezi fázemi jen 300 V.",
+    "690 V je sdružené napětí průmyslových sítí 690/400 V. V síti 400/230 V ho nikde nenaměříš."
+   ]
   },
   {
    "id": "12-b02",
@@ -696,9 +962,24 @@
     "Klesne na třetinu"
    ],
    "spravna": 0,
-   "vysvetleni": "Napětí stoupne √3krát a P = U² / R, takže výkon vzroste (√3)² = 3krát. Těleso to většinou nevydrží.",
+   "vysvetleni": "Výkon se ztrojnásobí. Těleso přejde z fázového napětí 230 V na sdružené 400 V, tedy na √3krát větší. S napětím vzroste √3krát i proud a výkon je jejich součin. Odmocnina ze tří krát odmocnina ze tří jsou přesně tři. Těleso stavěné na 230 V to většinou nevydrží a shoří.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-vb3",
+    "12-vb2"
+   ],
+   "postup": [
+    "Výkon tělesa je P = U² / R a odpor zůstává stejný.",
+    "Napětí vzroste √3krát.",
+    "Výkon vzroste (√3)² = 3krát."
+   ],
+   "omyly": [
+    "",
+    "Dvojnásobný výkon by chtěl napětí jen asi 1,41krát větší. Tady se ale zvětší asi 1,73krát.",
+    "Odpor tělesa zůstane, ale napětí na něm stoupne. Výkon se proto změnit musí.",
+    "Na třetinu klesne výkon při opačném přepojení, z trojúhelníku do hvězdy."
+   ]
   },
   {
    "id": "12-b03",
@@ -711,9 +992,19 @@
     "Fázovými, středním jejich trojnásobek"
    ],
    "spravna": 0,
-   "vysvetleni": "Tři stejné proudy posunuté o 120° se ve středu sečtou na nulu. Proto se u motorů střední vodič nepřipojuje.",
+   "vysvetleni": "Proud teče fázovými vodiči a středním prakticky nic. Tři stejné proudy posunuté o 120° dají ve společném středu v každém okamžiku nulu. Co jednou fází přitéká, jinou právě odtéká. Proto se u motorů střední vodič vůbec nepřipojuje a u pece se třemi stejnými tělesy má být studený. Když pálí, zátěž souměrná není a je čas hledat poruchu.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-va4",
+    "12-vb1"
+   ],
+   "omyly": [
+    "",
+    "Bez fázových vodičů by se ke spotřebiči žádná energie nedostala. Střední vodič odvádí jen to, co se nevyruší.",
+    "Stejný proud jako fází teče středním vodičem tehdy, když je zapojená jen jediná fáze.",
+    "Trojnásobek by vyšel, kdyby všechny tři proudy měly vrchol ve stejnou chvíli. Jsou ale posunuté o 120°."
+   ]
   },
   {
    "id": "12-b04",
@@ -726,9 +1017,18 @@
     "Trojúhelník nejde připojit k síti přímo"
    ],
    "spravna": 0,
-   "vysvetleni": "V rozběhu je na vinutí jen fázové napětí, takže proud i moment klesnou na třetinu. Po rozběhu se motor přepne do trojúhelníku.",
+   "vysvetleni": "Ve hvězdě je záběrový proud z vedení třikrát menší než v trojúhelníku. Na vinutí je √3krát nižší napětí, takže jím teče √3krát menší proud. Vodič navíc ve hvězdě napájí jen jedno vinutí, a tím se ušetří odmocnina ze tří ještě jednou. Cenou je třetinový moment. Hodí se to proto pro stroje, které se rozbíhají nalehko a jejichž vinutí je stavěné na 400 V.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-vb4"
+   ],
+   "omyly": [
+    "",
+    "Otáčky určuje kmitočet sítě a počet pólů motoru. Zapojení do hvězdy je nezdvojnásobí.",
+    "Záběrový moment je ve hvězdě naopak třikrát menší. To je nevýhoda, kterou se za malý proud platí.",
+    "Do trojúhelníku jde správně zvolený motor připojit i přímo. Jen si při rozběhu vezme několikanásobný proud."
+   ]
   },
   {
    "id": "12-b05",
@@ -741,9 +1041,19 @@
     "Jen na jednu fázi"
    ],
    "spravna": 0,
-   "vysvetleni": "Vinutí je stavěné na 230 V. Ve hvězdě na něj při 400 V v síti připadne právě fázových 230 V.",
+   "vysvetleni": "Motor patří do hvězdy. Na štítku stojí 400 V u písmene Y, a to je napětí naší sítě. Vinutí je stavěné na menší z obou čísel, tedy na 230 V. Ve hvězdě je zapojené mezi fází a středem a dostane právě těch 230 V. Štítek čti před každým připojením, dva podobné motory mohou mít zapojení opačné.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-vb5",
+    "12-vb1"
+   ],
+   "omyly": [
+    "",
+    "V trojúhelníku by vinutí stavěné na 230 V dostalo 400 V. Proud by prudce vzrostl a motor by shořel.",
+    "Třemi vinutími v sérii by tekl jeden společný proud a točivé pole by nevzniklo.",
+    "Na jediné fázi se třífázový motor sám neroztočí, jen bručí a zahřívá se."
+   ]
   },
   {
    "id": "12-b06",
@@ -756,10 +1066,25 @@
     "2,9 A"
    ],
    "spravna": 0,
-   "vysvetleni": "Na tělese je 230 V, takže I = 230 V / 46 Ω = 5 A. Ve hvězdě je to současně proud fázového vodiče.",
+   "vysvetleni": "Fázovým vodičem teče 5 A. Těleso je ve hvězdě mezi fází a středem, takže je na něm 230 V, a ne 400 V. Všechno, co projde vodičem, musí projít i tělesem, protože tam není žádná odbočka. Proto se ve hvězdě oba proudy rovnají a nic se nepřepočítává.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "230/46"
+   "vypocet": "230/46",
+   "vyklad": [
+    "12-vb1",
+    "12-va2"
+   ],
+   "postup": [
+    "Ve hvězdě je na tělese fázové napětí 230 V.",
+    "I = U / R = 230 V / 46 Ω = 5 A.",
+    "Vodičem teče stejný proud jako tělesem, tedy 5 A."
+   ],
+   "omyly": [
+    "",
+    "8,7 vyjde, když na těleso dosadíš 400 V. Tolik je na něm jen v trojúhelníku.",
+    "15 je součet proudů všech tří těles. Každý fázový vodič ale vede jen ten svůj.",
+    "2,9 vyjde, když správných 5 A ještě vydělíš odmocninou ze tří. Ve hvězdě se proud nepřepočítává."
+   ]
   },
   {
    "id": "12-b07",
@@ -772,10 +1097,24 @@
     "1,7 A"
    ],
    "spravna": 0,
-   "vysvetleni": "V trojúhelníku je na každém tělese sdružené napětí: I = 400 V / 80 Ω = 5 A. Fázový vodič vede √3krát víc, tedy 8,7 A.",
+   "vysvetleni": "Jedním tělesem teče 5 A. V trojúhelníku je těleso připojené přímo mezi dvě fáze, takže je na něm celých 400 V. Rozlišuj těleso a přívod: fázový vodič napájí dvě tělesa najednou a vede √3krát víc, tedy asi 8,7 A. Jistič i průřez přívodu se volí podle toho většího proudu.",
    "obtiznost": 3,
    "cas": 90,
-   "vypocet": "400/80"
+   "vypocet": "400/80",
+   "vyklad": [
+    "12-vb2"
+   ],
+   "postup": [
+    "V trojúhelníku je na tělese sdružené napětí 400 V.",
+    "Ohmův zákon: I = U / R.",
+    "I = 400 V / 80 Ω = 5 A."
+   ],
+   "omyly": [
+    "",
+    "2,9 vyjde, když dosadíš 230 V. Tolik je na tělese jen ve hvězdě.",
+    "8,7 A teče fázovým vodičem, který napájí dvě tělesa. Jedním tělesem teče méně.",
+    "1,7 vyjde, když správných 5 A ještě vydělíš třemi. Každé těleso má ale svůj vlastní proud."
+   ]
   },
   {
    "id": "12-b08",
@@ -788,9 +1127,18 @@
     "Nic, proudy ve fázích zůstanou stejné"
    ],
    "spravna": 0,
-   "vysvetleni": "Na zbylých tělesech je pořád 230 V. Jejich proudy se ale už nevyruší a středním vodičem teče stejně velký proud jako jednou fází.",
+   "vysvetleni": "Zbylá dvě tělesa topí dál a středním vodičem začne téct proud. Na každém z nich je pořád 230 V, protože střed soustavy drží střední vodič. Dva zbylé proudy se ale nevyruší a jejich součet je stejně velký jako proud jedné fáze. Teplý střední vodič u pece tak prozradí mrtvé těleso. A když je jeho svorka povolená, může se upálit.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-vb6"
+   ],
+   "omyly": [
+    "",
+    "Každé těleso má přes střední vodič vlastní okruh. Porucha jednoho ostatní nevypne.",
+    "Na 230 V je drží střední vodič. I kdyby chyběl, zůstala by dvě stejná tělesa za sebou na 400 V a každé by mělo jen 200 V.",
+    "Přerušenou fází přestane proud téct a středním vodičem naopak začne. Proudy tedy stejné nezůstanou."
+   ]
   },
   {
    "id": "12-b09",
@@ -803,9 +1151,18 @@
     "Spotřebuje polovinu proudu"
    ],
    "spravna": 0,
-   "vysvetleni": "Točivé pole změní směr. Před připojením stroje je dobré pořadí fází ověřit měřičem.",
+   "vysvetleni": "Motor se bude točit opačně. Rotor jde za točivým polem a to po výměně dvou fází obíhá na druhou stranu. Využívá se to i schválně, třeba u jeřábu pro pohyb nahoru a dolů. Nechtěné prohození ale může zničit čerpadlo nebo mísič. Proto se před připojením stroje měří pořadí fází.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-va6"
+   ],
+   "omyly": [
+    "",
+    "Rychlost určuje kmitočet sítě a počet pólů motoru. Ani jedno se prohozením nezmění.",
+    "Pole obíhá stejně rychle, jen na druhou stranu.",
+    "Proud závisí hlavně na tom, jak moc je motor zatížený. Prohozením dvou fází se nerozpůlí."
+   ]
   },
   {
    "id": "12-b10",
@@ -818,9 +1175,18 @@
     "Jen u motorů pod 1 kW"
    ],
    "spravna": 0,
-   "vysvetleni": "Součet proudů je nula, střední vodič by nic nevedl. Ochranný vodič ale zůstává vždy.",
+   "vysvetleni": "Střední vodič se u souměrného motoru nezapojuje, stačí tři fáze a ochranný vodič. Motor má tři stejná vinutí, takže jejich proudy dají v součtu nulu a střední vodič by neměl co vést. Ochranný vodič se ale vynechat nesmí. Když se porouchá izolace a kryt dostane napětí, odvede proud pryč, aby jistič vypnul.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-va4"
+   ],
+   "omyly": [
+    "",
+    "Motor pohánějí tři posunuté fáze. Střední vodič k točivému poli nic nepřidá.",
+    "V trojúhelníku žádný společný střed není, takže by střední vodič ani nebylo kam připojit.",
+    "Velikost motoru na tom nic nemění. Důležité je, že má tři stejná vinutí."
+   ]
   },
   {
    "id": "12-c01",
@@ -833,10 +1199,24 @@
     "Asi 2,3 kW"
    ],
    "spravna": 0,
-   "vysvetleni": "P = √3 · U · I · cos φ = 1,732 · 400 V · 10 A · 1 = 6 928 W, tedy asi 6,9 kW.",
+   "vysvetleni": "Spotřebič má výkon asi 6,9 kW. Ve vzorci je odmocnina ze tří, protože U je sdružené napětí, ale každá fáze pracuje s menším fázovým. Zkusit to můžeš i po jednotlivých fázích. Jedna má 230 V a 10 A, to je 2 300 W, a tři takové dají 6 900 W. Vyjde to skoro stejně.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "sqrt(3)*400*10/1000"
+   "vypocet": "sqrt(3)*400*10/1000",
+   "vyklad": [
+    "12-vc5"
+   ],
+   "postup": [
+    "Vzorec: P = √3 · U · I · cos φ.",
+    "P = 1,732 · 400 V · 10 A · 1 = 6 928 W.",
+    "V kilowattech je to asi 6,9 kW."
+   ],
+   "omyly": [
+    "",
+    "4 kW vyjde, když vynecháš odmocninu ze tří a násobíš jen 400 V a 10 A.",
+    "12 kW vyjde, když místo odmocniny ze tří násobíš třemi. Trojka patří k fázovému napětí 230 V.",
+    "2,3 kW je výkon jediné fáze, 230 V krát 10 A. Fáze jsou ale tři."
+   ]
   },
   {
    "id": "12-c02",
@@ -849,10 +1229,26 @@
     "Asi 6,3 A"
    ],
    "spravna": 0,
-   "vysvetleni": "Příkon je P₁ = 5 500 W / 0,88 = 6 250 W a I = P₁ / (√3 · U · cos φ) = 6 250 / (1,732 · 400 · 0,82) = 11 A.",
+   "vysvetleni": "Motor odebírá asi 11 A. Na štítku je výkon na hřídeli, ale ze sítě musí přijít i to, co se v motoru ztratí. Nejdřív se proto přes účinnost zjistí příkon a teprve z něj proud. Účiník 0,82 proud ještě zvětší, protože přívodem teče i jalová část pro magnetické pole. Podle takového proudu se motoru nastavuje ochrana.",
    "obtiznost": 3,
    "cas": 120,
-   "vypocet": "5500/0.88/(sqrt(3)*400*0.82)"
+   "vypocet": "5500/0.88/(sqrt(3)*400*0.82)",
+   "vyklad": [
+    "12-vc6",
+    "12-vc5"
+   ],
+   "postup": [
+    "Příkon: P₁ = P₂ / η = 5 500 W / 0,88 = 6 250 W.",
+    "Proud: I = P₁ / (√3 · U · cos φ).",
+    "Jmenovatel: 1,732 · 400 · 0,82 = 568.",
+    "I = 6 250 / 568 = 11 A."
+   ],
+   "omyly": [
+    "",
+    "19 vyjde, když vynecháš odmocninu ze tří a příkon dělíš jen 400 V a účiníkem.",
+    "5,5 je výkon na hřídeli v kilowattech, ne proud v ampérech.",
+    "6,3 je zaokrouhlený příkon v kilowattech. Proud z něj teprve musíš spočítat."
+   ]
   },
   {
    "id": "12-c03",
@@ -865,10 +1261,23 @@
     "0,2"
    ],
    "spravna": 0,
-   "vysvetleni": "cos φ = P / S = 8 kW / 10 kVA = 0,8. Účiník nemůže být větší než 1.",
+   "vysvetleni": "Účiník je 0,8. Z 10 kVA, které musí vedení unést, pracuje jen 8 kW. Zbylá část proudu kmitá mezi sítí a magnetickým polem spotřebičů. Distributor chce po velkých odběratelích účiník aspoň 0,95, takže tady by se vyplatila kompenzace.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "8/10"
+   "vypocet": "8/10",
+   "vyklad": [
+    "12-vc2"
+   ],
+   "postup": [
+    "Účiník: cos φ = P / S.",
+    "cos φ = 8 kW / 10 kVA = 0,8."
+   ],
+   "omyly": [
+    "",
+    "1,25 vyjde, když dělíš obráceně. Účiník větší než 1 být nemůže.",
+    "0,6 je podíl jalového výkonu, tedy 6 kvar z 10 kVA. Říká se mu sin φ a pracující část neukazuje.",
+    "0,2 je to, co účiníku chybí do jedničky. Neříká, jaká část výkonu pracuje."
+   ]
   },
   {
    "id": "12-c04",
@@ -881,9 +1290,18 @@
     "V hertzích (Hz)"
    ],
    "spravna": 0,
-   "vysvetleni": "Činný výkon je ve wattech, zdánlivý ve voltampérech a jalový ve varech. Dohromady tvoří pravoúhlý trojúhelník výkonů.",
+   "vysvetleni": "Jalový výkon se udává ve voltampérech reaktančních, zkráceně var. Vlastní jednotku má proto, aby se nepletl s činným výkonem, který dělá práci. Činný je ve wattech, zdánlivý ve voltampérech. Všechny tři vzniknou násobením voltů a ampérů, ale každý znamená něco jiného. Dohromady tvoří pravoúhlý trojúhelník výkonů.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-vc1"
+   ],
+   "omyly": [
+    "",
+    "Ve wattech se udává činný výkon, tedy ten, který pracuje nebo topí.",
+    "V joulech se měří energie, ne výkon.",
+    "V hertzích se měří kmitočet. V naší síti je to 50 Hz."
+   ]
   },
   {
    "id": "12-c05",
@@ -896,9 +1314,19 @@
     "Zvyšuje se napětí elektrárny"
    ],
    "spravna": 0,
-   "vysvetleni": "Pro stejný činný výkon je potřeba větší proud a ztráty rostou s druhou mocninou proudu. Velcí odběratelé proto při nízkém účiníku platí přirážku.",
+   "vysvetleni": "Při nízkém účiníku teče vedením větší proud a rostou v něm ztráty. Distributor musí pro stejnou práci poslat víc ampérů. Když proud stoupne na dvojnásobek, ztráty ve vodičích jsou čtyřnásobné. Zároveň musí mít silnější kabely a transformátory. Velcí odběratelé proto při nízkém účiníku platí přirážku.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-vc2",
+    "12-vc1"
+   ],
+   "omyly": [
+    "",
+    "Elektroměr činné energie počítá jen skutečnou práci. Jalový výkon ho nezpomalí ani nezrychlí.",
+    "Kmitočet závisí na rovnováze mezi výrobou a spotřebou v celé síti. Účiník jednoho odběratele ho nezmění.",
+    "Větší proud naopak zvětší úbytek ve vedení, takže napětí u odběratele spíš klesne."
+   ]
   },
   {
    "id": "12-c06",
@@ -911,9 +1339,19 @@
     "Výměnou jističů za silnější"
    ],
    "spravna": 0,
-   "vysvetleni": "Kondenzátor dodá motoru jalový výkon, který by jinak musel přijít ze sítě.",
+   "vysvetleni": "Účiník zlepší kompenzační kondenzátory. Motor potřebuje jalový výkon pro své magnetické pole, ať ho vezme odkudkoli. Kondenzátor mu ho dodá zblízka, takže ho nemusí dopravovat celá síť a přívodem teče menší proud. Velikost kondenzátorů navrhuje odborník, protože příliš velká kompenzace taky škodí.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-vc7",
+    "12-vc3"
+   ],
+   "omyly": [
+    "",
+    "Každý další motor chce svůj jalový výkon, takže by se účiník spíš zhoršil.",
+    "Vyšší napětí zesílí magnetické pole motorů a jalový výkon ještě naroste. Účiník tím nezlepšíš.",
+    "Jistič jen hlídá, aby netekl moc velký proud. Účiník neovlivní a silnější by navíc nechránil vodiče."
+   ]
   },
   {
    "id": "12-c07",
@@ -926,10 +1364,24 @@
     "7 kVA"
    ],
    "spravna": 0,
-   "vysvetleni": "S = √(P² + Q²), tedy √(6² + 8²) = 10 a výsledek je 10 kVA. Výkony se nesčítají přímo, ale podle Pythagorovy věty.",
+   "vysvetleni": "Zdánlivý výkon je 10 kVA. Činná a jalová složka proudu jsou vůči sobě posunuté o čtvrt periody. Proto se výkony kreslí kolmo na sebe a skládají Pythagorovou větou. Výsledek musí být větší než každý z nich, ale menší než jejich součet. Vedení tedy musí stačit na 10 kVA, i když pracuje jen 6 kW.",
    "obtiznost": 3,
    "cas": 90,
-   "vypocet": "sqrt(6**2+8**2)"
+   "vypocet": "sqrt(6**2+8**2)",
+   "vyklad": [
+    "12-vc4"
+   ],
+   "postup": [
+    "Vzorec: S = √(P² + Q²).",
+    "6² + 8² = 36 + 64 = 100.",
+    "√100 = 10, zdánlivý výkon je 10 kVA."
+   ],
+   "omyly": [
+    "",
+    "14 je obyčejný součet. Platil by jen tehdy, kdyby obě složky proudu měly vrchol ve stejnou chvíli.",
+    "2 je rozdíl obou čísel. Zdánlivý výkon ale nemůže být menší než činný ani jalový.",
+    "7 je průměr obou čísel. Zdánlivý výkon musí být větší než jalových 8 kvar."
+   ]
   },
   {
    "id": "12-c08",
@@ -942,9 +1394,19 @@
     "Transformátor naprázdno"
    ],
    "spravna": 0,
-   "vysvetleni": "Rezistor mění všechnu energii v teplo a žádnou nevrací do sítě. Motory naprázdno mají naopak účiník velmi nízký.",
+   "vysvetleni": "Účiník blízký jedné má topné těleso. Je to odporový drát a proud v něm jde nahoru a dolů přesně zároveň s napětím. Všechna odebraná energie se změní v teplo a nic se nevrací do sítě. Proto kompenzaci řeší truhlárna plná motorů, a ne majitel přímotopu.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-vc3",
+    "12-vc2"
+   ],
+   "omyly": [
+    "",
+    "Nezatížený motor odebírá hlavně jalový výkon pro magnetické pole a činného jen málo. Účiník má velmi nízký.",
+    "Stará tlumivka je cívka a potřebuje magnetické pole. Bez kompenzačního kondenzátoru má taková zářivka účiník nízký.",
+    "Transformátor naprázdno nic nenapájí, jen udržuje magnetické pole. Účiník má proto nízký."
+   ]
   },
   {
    "id": "12-c09",
@@ -957,10 +1419,24 @@
     "Asi 52 A"
    ],
    "spravna": 0,
-   "vysvetleni": "I = P / (√3 · U) = 12 000 W / (1,732 · 400 V) = 17,3 A.",
+   "vysvetleni": "Jednou fází teče asi 17,3 A. Výkon 12 kW se rozloží na tři fáze, na každou připadnou 4 kW. Při 230 V to dělá asi 17,4 A, takže rychlá kontrola souhlasí. Stejný proud teče všemi třemi fázovými vodiči a podle něj se volí průřez a jistič.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "12000/(sqrt(3)*400)"
+   "vypocet": "12000/(sqrt(3)*400)",
+   "vyklad": [
+    "12-vc5"
+   ],
+   "postup": [
+    "Výkon ve wattech: 12 kW = 12 000 W, účiník je 1.",
+    "Vzorec: I = P / (√3 · U · cos φ).",
+    "I = 12 000 W / (1,732 · 400 V) = 17,3 A."
+   ],
+   "omyly": [
+    "",
+    "30 vyjde, když výkon vydělíš jen 400 V a na odmocninu ze tří zapomeneš.",
+    "10 vyjde, když dělíš třemi a 400 V. Trojka patří k fázovému napětí 230 V.",
+    "52 A by teklo, kdyby celých 12 kW viselo na jediné fázi 230 V."
+   ]
   },
   {
    "id": "12-c10",
@@ -973,9 +1449,18 @@
     "Aby se zvýšila jejich kapacita"
    ],
    "spravna": 0,
-   "vysvetleni": "Kondenzátory drží náboj po dlouhou dobu. Vybíjecí rezistory sníží napětí na bezpečnou hodnotu nejpozději za několik minut a pracovník ho potom ještě ověří.",
+   "vysvetleni": "Vybíjejí se proto, aby na nich po vypnutí nezůstalo nebezpečné napětí. Kondenzátor je zásobník náboje a odpojením od sítě se sám rychle nevyprázdní. Rezistor dá náboji cestu, kterou během několika minut odteče. I tak se před prací čeká předepsanou dobu a napětí se vždycky ověří, protože vybíjecí rezistor může být přerušený.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "12-vc7"
+   ],
+   "omyly": [
+    "",
+    "Vypnuté zařízení ze sítě nic nebere, takže účiník nemá co zlepšovat.",
+    "Energie se do sítě nevrátí, kondenzátor je odpojený. V rezistorech se změní v trochu tepla.",
+    "Kapacitu určují rozměry desek a izolace mezi nimi. Vybíjením se nezmění."
+   ]
   }
  ],
  "zdroje": [

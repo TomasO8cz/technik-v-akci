@@ -529,6 +529,182 @@
    "text": "Tak vezmi nářadí. Brno na tebe <b>čeká</b>."
   }
  ],
+ "vyklad": [
+  {
+   "id": "29-va1",
+   "tema": "Světlo a osvětlení",
+   "nazev": "Lumeny patří ke zdroji",
+   "kdo": "marta",
+   "text": "<b>Světelný tok</b> je všechno světlo, které zdroj vydá do všech stran dohromady. Měří se v <b>lumenech</b> (lm). Nezáleží na tom, kam svítíš ani jak je to daleko. Neplést s příkonem ve wattech, ten říká, kolik elektřiny si zdroj bere. Barva světla má zase svoje číslo, udává se v kelvinech."
+  },
+  {
+   "id": "29-va2",
+   "tema": "Světlo a osvětlení",
+   "nazev": "Luxy patří k ploše",
+   "kdo": "marta",
+   "text": "<b>Osvětlenost</b> říká, jak hustě světlo dopadá na plochu. Spočítáš ji <b>E = Φ / S</b>, tedy dopadající lumeny dělené metry čtverečními. Jednotka je <b>lux</b> (lx) a znamená jeden lumen na jeden metr čtvereční. Skutečnou hodnotu změří <b>luxmetr</b>, když ho položíš přímo tam, kde světlo potřebuješ.",
+   "priklad": "Na plochu 4 m² dopadá 1 200 lm: E = 1 200 / 4 = 300, tedy 300 lx."
+  },
+  {
+   "id": "29-va3",
+   "tema": "Světlo a osvětlení",
+   "nazev": "Když světlo couvne",
+   "kdo": "marta",
+   "text": "Světlo z malého zdroje se se vzdáleností rozbíhá do <b>šířky i do výšky</b>. Stejné množství světla pak musí pokrýt mnohem větší plochu. Plocha roste s druhou mocninou vzdálenosti a osvětlenost stejně rychle klesá.",
+   "priklad": "Třikrát dál: plocha je 3 · 3 = 9krát větší, osvětlenost klesne na devítinu."
+  },
+  {
+   "id": "29-va4",
+   "tema": "Světlo a osvětlení",
+   "nazev": "Kolik světla je z jednoho wattu",
+   "kdo": "marta",
+   "text": "<b>Měrný výkon</b> je světelný tok dělený příkonem, jednotka je lumen na watt (lm/W). Klasická žárovka svítí tím, že má rozžhavené vlákno. Skoro všechnu energii přitom vyzáří jako <b>teplo</b> a na světlo zbude pár procent, jen něco přes deset lumenů na watt. LED dává 100 i víc.",
+   "priklad": "Zdroj 800 lm s příkonem 8 W: 800 lm / 8 W = 100 lm/W."
+  },
+  {
+   "id": "29-va5",
+   "tema": "Světlo a osvětlení",
+   "nazev": "Podání barev Ra",
+   "kdo": "marta",
+   "text": "Číslo <b>Ra</b> říká, jak věrně ve světle vypadají barvy. Nejvyšší hodnota je 100, tu má třeba žárovka. Čím je číslo nižší, tím víc odstínů ve světle chybí a věci vypadají jinak než na denním světle. S příkonem, účinností ani životností to nemá nic společného."
+  },
+  {
+   "id": "29-va6",
+   "tema": "Světlo a osvětlení",
+   "nazev": "Barva světla v kelvinech",
+   "kdo": "marta",
+   "text": "Odstín bílého světla se udává v <b>kelvinech</b> (K). Funguje to opačně, než by se čekalo. <b>Nízké</b> číslo je teplé, nažloutlé světlo, které uklidňuje. Kolem 4 000 K je bílá neutrální. <b>Vysoké</b> číslo je studené, namodralé světlo, které spíš probouzí.",
+   "priklad": "Svíčka má kolem 1 900 K, denní světlo v poledne kolem 6 000 K."
+  },
+  {
+   "id": "29-va7",
+   "tema": "Světlo a osvětlení",
+   "nazev": "Kolik ušetří nová svítidla",
+   "kdo": "marta",
+   "text": "Energie je výkon krát čas: <b>W = P · t</b>. Při výměně svítidel počítej s <b>rozdílem</b> příkonů, tedy o kolik wattů bere nový kus méně. Rozdíl vynásob počtem kusů, převeď na kilowatty dělením tisícem a vynásob hodinami.",
+   "priklad": "10 žárovek 60 W se vymění za LED 10 W: rozdíl 50 W, celkem 500 W, tedy 0,5 kW. Za 4 hodiny: 0,5 kW · 4 h = 2 kWh."
+  },
+  {
+   "id": "29-vb1",
+   "tema": "Stmívání a nouzové osvětlení",
+   "nazev": "Proč LED potřebuje hlídaný proud",
+   "kdo": "marta",
+   "text": "LED je dioda. Do určitého napětí jí neteče skoro nic, kousek nad ním proud prudce vyletí. Stačí proto <b>nepatrně vyšší napětí</b> a proud je mnohem větší, LED se přehřeje a zničí. Výkonovou LED proto napájí zdroj, který drží stálý <b>proud</b> a napětí mu sám přizpůsobí."
+  },
+  {
+   "id": "29-vb2",
+   "tema": "Stmívání a nouzové osvětlení",
+   "nazev": "Stmívání blikáním, které nevidíš",
+   "kdo": "marta",
+   "text": "<b>Pulzně šířková modulace</b>, zkratka PWM, LED mnohokrát za sekundu zapne a vypne. Oko tak rychlé změny nestíhá a vidí jen průměrný jas. Záleží na tom, jakou část času je LED zapnutá. Když svítí, teče jí pořád stejný proud, takže se barva skoro nemění.",
+   "priklad": "LED zapnutá polovinu času vydá v průměru 50 % světla."
+  },
+  {
+   "id": "29-vb3",
+   "tema": "Stmívání a nouzové osvětlení",
+   "nazev": "Stmívač, který krájí půlvlny",
+   "kdo": "marta",
+   "text": "Síťové napětí tvoří půlvlny. Fázový stmívač má součástku <b>triak</b>, která na začátku každé půlvlny chvíli čeká a sepne až potom. Čím déle čeká, tím méně energie projde. Vláknu žárovky to nevadí. LED žárovka má ale uvnitř vlastní zdroj a usekané půlvlny zvládne jen ta, která je <b>označená jako stmívatelná</b>."
+  },
+  {
+   "id": "29-vb4",
+   "tema": "Stmívání a nouzové osvětlení",
+   "nazev": "Stroboskopický jev",
+   "kdo": "marta",
+   "text": "V blikajícím světle vidíš věci jen při záblesku. Když se něco točí a každý záblesk to zastihne <b>ve stejné poloze</b>, oko žádný pohyb nezaznamená. Říká se tomu <b>stroboskopický jev</b>. U strojů je to past, protože ruka pak sáhne tam, kde se to ve skutečnosti točí."
+  },
+  {
+   "id": "29-vb5",
+   "tema": "Stmívání a nouzové osvětlení",
+   "nazev": "Nouzové osvětlení",
+   "kdo": "marta",
+   "text": "<b>Nouzové osvětlení</b> ukazuje cestu ven a rozsvítí se samo, když běžné světlo vypadne. Nesmí na něj dosáhnout žádný vypínač ani stmívač v sále. Mívá vlastní <b>baterii</b>, kterou síť průběžně dobíjí. Ta ale stárne a kontrolka její výdrž neukáže. Poctivá zkouška je nechat svítidlo svítit bez sítě a měřit čas."
+  },
+  {
+   "id": "29-vb6",
+   "tema": "Stmívání a nouzové osvětlení",
+   "nazev": "Kolik svítidel snese jeden obvod",
+   "kdo": "marta",
+   "text": "Trvale smí obvodem téct nejvýš tolik proudu, kolik je napsáno na jističi. Největší výkon je proto <b>P = U · I</b>, napětí krát proud jističe. Vyděl ho příkonem jednoho svítidla a zaokrouhli dolů. Platí to při účiníku 1, kdy je proud celý využitý. Trochu rezervy si vždycky nech.",
+   "priklad": "Jistič 10 A: 230 V · 10 A = 2 300 W. Svítidla po 500 W: 2 300 / 500 = 4,6, tedy nejvýš 4."
+  },
+  {
+   "id": "29-vb7",
+   "tema": "Stmívání a nouzové osvětlení",
+   "nazev": "Ozvěna v kabelu",
+   "kdo": "marta",
+   "text": "Pult posílá světlům povely po lince <b>DMX</b>. Rychlý signál běží kabelem jako vlna a na volném konci se odrazí zpátky jako ozvěna. Smíchá se s novými povely a světla poskakují. Na konec linky se proto dává <b>zakončovací odpor</b>. Má hodnotu, jakou má pro vlnu samotný kabel, a vlna se v něm pohltí."
+  },
+  {
+   "id": "29-vc1",
+   "tema": "Velká závěrečná zkouška",
+   "nazev": "Opakování: sítě a chytrý dům",
+   "kdo": "marta",
+   "text": "Ve <b>hvězdě</b> má každý počítač vlastní kabel k přepínači. Ve sběrnici, řetězu a jednosměrném kruhu sdílejí cestu, takže jedno přerušení postihne víc lidí. Měděný síťový kabel stačí do <b>100 m</b> a umí i napájet. Optické vlákno zvládne kilometry, ale jen světlem, a nesnáší ostré ohyby. Chytrý dům má běžné věci řídit <b>uvnitř</b>, ne přes internet."
+  },
+  {
+   "id": "29-vc2",
+   "tema": "Velká závěrečná zkouška",
+   "nazev": "Opakování: dvojková čísla a maska",
+   "kdo": "marta",
+   "text": "Dvojkové číslice mají zprava váhy 1, 2, 4, 8 a dál vždycky dvojnásobek. Číslo dostaneš součtem vah, kde je jednička. Adresa má 32 bitů a <b>maska</b> za lomítkem říká, kolik z nich patří síti. Každý zbylý bit počet adres zdvojnásobí. Zařízením zbude <b>o dvě méně</b>: jedna adresa označuje síť, jedna vysílání všem.",
+   "priklad": "Číslo 101 je 4 + 1 = 5. Maska /28: zbývají 4 bity, 2 · 2 · 2 · 2 = 16 adres, pro zařízení 16 − 2 = 14."
+  },
+  {
+   "id": "29-vc3",
+   "tema": "Velká závěrečná zkouška",
+   "nazev": "Opakování: bezpečnost",
+   "kdo": "marta",
+   "text": "Před prací platí pět kroků. <b>Vypnout. Zajistit</b>, aby to nikdo nezapnul. <b>Ověřit</b>, že tam není napětí. Teprve potom <b>uzemnit a zkratovat</b> a nakonec <b>zakrýt</b> živé části v okolí. U zpráv si dej pozor na spěch a výhrůžky, to jsou znaky podvodu. Zámek značí jen šifrování. Na odkaz neklikej a zavolej na číslo, které máš odjinud."
+  },
+  {
+   "id": "29-vc4",
+   "tema": "Velká závěrečná zkouška",
+   "nazev": "Opakování: Ohm, výkon a ampérmetr",
+   "kdo": "marta",
+   "text": "Ohmův zákon je <b>U = R · I</b>, výkon <b>P = U · I</b>. Z výkonu a napětí dostaneš proud, z něj odpor R = U / I. Stejně spočítáš i napětí, které se ztratí na odporu přívodu. Proud měří <b>ampérmetr</b>. Musí jím projít celý, proto se zařazuje za sebe se spotřebičem. Vlastní odpor má malý, aby proud nebrzdil.",
+   "priklad": "Spotřebič 460 W na 230 V: I = 460 W / 230 V = 2 A, R = 230 V / 2 A = 115 Ω. Přívod 0,2 Ω při 10 A: U = 0,2 Ω · 10 A = 2 V."
+  },
+  {
+   "id": "29-vc5",
+   "tema": "Velká závěrečná zkouška",
+   "nazev": "Opakování: řazení a výdrž baterie",
+   "kdo": "marta",
+   "text": "Odpory <b>v sérii</b> se sčítají, dva stejné <b>paralelně</b> dají polovinu jednoho. U kondenzátorů je to obráceně: paralelně se sčítají, dva stejné v sérii dají polovinu. Výdrž baterie dostaneš dělením: ampérhodiny ampéry, nebo kilowatthodiny kilowatty. Vyjdou hodiny, na minuty je vynásob šedesáti.",
+   "priklad": "Dva odpory 20 Ω paralelně jsou 10 Ω, s dalšími 20 Ω v sérii 30 Ω. Baterie 40 Ah při 4 A: 40 / 4 = 10 hodin. Zásoba 2 kWh při 4 kW: 2 / 4 = 0,5 hodiny, tedy 30 minut."
+  },
+  {
+   "id": "29-vc6",
+   "tema": "Velká závěrečná zkouška",
+   "nazev": "Opakování: cívka a kondenzátor",
+   "kdo": "marta",
+   "text": "V cívce se napětí indukuje, jen když se <b>mění magnetický tok</b>, který jí prochází. Čím rychlejší změna, tím větší napětí. Proud blesku se mění tak rychle, že napětí vznikne i na rovném drátu, a <b>delší drát ho má víc</b>. Kondenzátor brzdí střídavý proud <b>reaktancí</b>. Ta je nepřímo úměrná kmitočtu. U cívky s kmitočtem naopak roste.",
+   "priklad": "Třikrát vyšší kmitočet: reaktance kondenzátoru klesne na třetinu, reaktance cívky stoupne na trojnásobek."
+  },
+  {
+   "id": "29-vc7",
+   "tema": "Velká závěrečná zkouška",
+   "nazev": "Opakování: součástky v elektronice",
+   "kdo": "marta",
+   "text": "<b>Usměrňovač</b> z diod udělá ze střídavého napětí stejnosměrné, ale tepající. Kondenzátor za ním se ve špičce nabije a v mezerách proud dodává. <b>Tranzistoru</b> stačí do báze spínaný proud dělený zesilovacím činitelem. Nezapojený vstup mikrokontroléru čte náhodné hodnoty. <b>Pull-up</b> rezistor ho spojí s plusem, stisk tlačítka ho stáhne k nule.",
+   "priklad": "Tranzistor s činitelem 50 má sepnout 500 mA. Do báze potřebuje aspoň 500 mA / 50 = 10 mA."
+  },
+  {
+   "id": "29-vc8",
+   "tema": "Velká závěrečná zkouška",
+   "nazev": "Opakování: ochrany a oblouk",
+   "kdo": "marta",
+   "text": "<b>Chránič</b> porovnává proud, který odchází, s proudem, který se vrací. Jistič hlídá přetížení a zkrat. Když vypne jen jištění nejblíž poruše, je to <b>selektivita</b>. Svodič přepětí odvede náraz blesku do země. Oblouk na střídavém proudu zhasíná, když proud prochází nulou. <b>Stejnosměrný</b> nulou neprochází, proto se nejdřív vypne a až pak rozpojuje."
+  },
+  {
+   "id": "29-vc9",
+   "tema": "Velká závěrečná zkouška",
+   "nazev": "Opakování: fáze, trafo a motory",
+   "kdo": "marta",
+   "text": "Mezi dvěma fázemi je asi <b>1,73krát</b> vyšší napětí než mezi fází a středním vodičem. Transformátor mění napětí ve stejném poměru, v jakém má závity. Třífázový motor obrátí směr, když se prohodí právě <b>dvě fáze</b>. Motor, kterým točí kola, vyrábí proud a brzdí, to je <b>rekuperace</b>. Střídavý proud z wallboxu usměrňuje až palubní nabíječka v autě.",
+   "priklad": "Fáze proti střednímu vodiči 120 V: mezi fázemi 120 · 1,73, asi 208 V. Transformátor 600 a 200 závitů: ze 60 V bude 60 · 200 / 600 = 20 V."
+  }
+ ],
  "otazky": [
   {
    "id": "29-a01",
@@ -541,9 +717,18 @@
     "Jakou barvu má vydávané světlo"
    ],
    "spravna": 0,
-   "vysvetleni": "Lumen patří ke zdroji. Kolik světla dopadne na plochu, udává osvětlenost v luxech.",
+   "vysvetleni": "Světelný tok v lumenech říká, kolik světla zdroj celkem vydá. Sčítá se světlo do všech směrů, takže číslo patří ke zdroji a nezmění se, když svítidlo otočíš nebo posuneš. Kolik světla dopadne na plochu, udává až osvětlenost v luxech.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-va1"
+   ],
+   "omyly": [
+    "",
+    "To je osvětlenost v luxech. Závisí i na vzdálenosti a na velikosti plochy, lumeny ne.",
+    "Odebraný výkon udává příkon ve wattech a spotřebu kilowatthodiny. Ze stejného příkonu dají různé zdroje různě světla.",
+    "Odstín světla se udává teplotou v kelvinech, třeba 2 700 K pro teplou bílou."
+   ]
   },
   {
    "id": "29-a02",
@@ -556,9 +741,18 @@
     "Když na 1 cm² dopadá světelný tok 100 lm"
    ],
    "spravna": 0,
-   "vysvetleni": "E = Φ : S. Lux je lumen na metr čtvereční. Záleží tedy na světle i na ploše, na kterou se rozloží.",
+   "vysvetleni": "Jeden lux má plocha, když na každý její metr čtvereční dopadá světelný tok jeden lumen. Osvětlenost je totiž lumeny dělené metry čtverečními. Záleží tedy na světle i na ploše, na kterou se rozloží. Stejný lumen rozprostřený na dva metry čtvereční dá jen půl luxu.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-va2"
+   ],
+   "omyly": [
+    "",
+    "Watty říkají, kolik elektřiny zdroj bere. Z jednoho wattu dá každý zdroj jiné množství světla.",
+    "Záleží na tom, jak silná žárovka je. Metr od silné žárovky je mnohem víc než jeden lux.",
+    "To je milion luxů. Jeden metr čtvereční má 10 000 cm² a na každém by bylo 100 lm."
+   ]
   },
   {
    "id": "29-a03",
@@ -571,10 +765,24 @@
     "250 lx"
    ],
    "spravna": 0,
-   "vysvetleni": "E = Φ : S = 1 000 lm : 2 m² = 500 lx. To je hodnota běžná pro čtení a psaní.",
+   "vysvetleni": "Průměrná osvětlenost stolu je 500 lx. Tisíc lumenů se rozdělí na dva metry čtvereční, na každý tedy připadne 500 lm. Taková hodnota je běžná pro čtení a psaní.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "1000 / 2"
+   "vypocet": "1000 / 2",
+   "vyklad": [
+    "29-va2"
+   ],
+   "postup": [
+    "Známe Φ = 1 000 lm a S = 2 m².",
+    "Vzorec: E = Φ / S.",
+    "E = 1 000 / 2 = 500, tedy 500 lx."
+   ],
+   "omyly": [
+    "",
+    "2 000 vyjde, když plochou násobíš místo dělení. Větší stůl by pak byl osvětlený víc.",
+    "1 000 lx by bylo na ploše 1 m². Tady se světlo rozdělí na dvakrát větší.",
+    "250 lx by bylo na ploše 4 m²."
+   ]
   },
   {
    "id": "29-a04",
@@ -587,9 +795,18 @@
     "Teploměrem namířeným na zdroj světla"
    ],
    "spravna": 0,
-   "vysvetleni": "Luxmetr měří světlo, které na dané místo opravdu dopadá. Příkon svítidla o tom nic jistého neřekne.",
+   "vysvetleni": "Dost světla ověříš luxmetrem položeným na místo práce. Měří světlo, které na dané místo opravdu dopadá. Stejné svítidlo může dát na stole málo světla, protože visí vysoko, je zaprášené nebo ho něco stíní. Ze štítku ani z příkonu se to nepozná.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-va2"
+   ],
+   "omyly": [
+    "",
+    "Wattmetr ukáže odebraný výkon. Kolik světla z něj vznikne a kam dopadne, neříká.",
+    "Voltmetr ukáže jen to, jestli má svítidlo správné napětí. Množství světla nezměří.",
+    "Teploměr změří, jak je zdroj horký. Teplo s množstvím světla na stole nesouvisí."
+   ]
   },
   {
    "id": "29-a05",
@@ -602,10 +819,24 @@
     "0,008 lm/W"
    ],
    "spravna": 0,
-   "vysvetleni": "1 200 lm : 10 W = 120 lm/W. Klasická žárovka má jen něco přes deset lumenů na watt.",
+   "vysvetleni": "Žárovka má měrný výkon 120 lm/W. Z každého wattu elektřiny vyrobí 120 lumenů světla. Klasická žárovka má jen něco přes deset lumenů na watt, takže tahle LED dá ze stejné energie zhruba desetkrát víc světla.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "1200 / 10"
+   "vypocet": "1200 / 10",
+   "vyklad": [
+    "29-va4"
+   ],
+   "postup": [
+    "Známe světelný tok 1 200 lm a příkon 10 W.",
+    "Měrný výkon je světelný tok dělený příkonem.",
+    "1 200 lm / 10 W = 120 lm/W."
+   ],
+   "omyly": [
+    "",
+    "12 000 vyjde, když tok a příkon vynásobíš. Takový zdroj neexistuje, měrný výkon se počítá dělením.",
+    "12 lm/W je desetkrát méně. Tolik mívá klasická žárovka.",
+    "0,008 vyjde, když dělíš obráceně, watty lumeny."
+   ]
   },
   {
    "id": "29-a06",
@@ -618,9 +849,18 @@
     "Plyn v baňce uvnitř pomalu hoří"
    ],
    "spravna": 0,
-   "vysvetleni": "Vlákno svítí, protože je rozžhavené, a vyzařuje hlavně teplo. LED mění na světlo mnohem větší část energie.",
+   "vysvetleni": "Žárovka se hřeje, protože většinu energie mění na teplo, a ne na světlo. Vlákno svítí jen proto, že je rozžhavené na víc než dva tisíce stupňů, a takové těleso vyzařuje hlavně neviditelné teplo. LED světlo vyrábí jinak, přímo v polovodiči, a na světlo promění mnohem větší část energie.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-va4"
+   ],
+   "omyly": [
+    "",
+    "Sklo baňky světlo propouští. Kdyby ho vracelo dovnitř, žárovka by skoro nesvítila.",
+    "S nulovým odporem by vlákno nehřálo, byl by to zkrat. Rozžhaví se právě díky svému odporu.",
+    "V baňce nic nehoří. Plyn uvnitř naopak brání tomu, aby vlákno na vzduchu shořelo."
+   ]
   },
   {
    "id": "29-a07",
@@ -633,9 +873,18 @@
     "Mají účinnost jen 60 %"
    ],
    "spravna": 0,
-   "vysvetleni": "Čím blíž je Ra ke stovce, tím věrnější jsou barvy. Do obchodu, k lékaři nebo na jeviště se volí vysoké hodnoty.",
+   "vysvetleni": "Zboží bude mít zkreslené barvy. Číslo 60 je daleko od nejvyšší hodnoty 100, takže ve světle zářivek některé odstíny chybí. Co ve světle není, to se od věci nemá jak odrazit. Proto se do obchodu, k lékaři nebo na jeviště volí zdroje s vysokým Ra.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-va5"
+   ],
+   "omyly": [
+    "",
+    "Kam a jak široko svítidlo svítí, určuje jeho tvar a umístění. Ra popisuje jen věrnost barev.",
+    "Životnost se udává v hodinách a zářivky vydrží tisíce hodin. S číslem Ra nesouvisí.",
+    "Úspornost se udává v lumenech na watt. Zdroj s nízkým Ra může být docela úsporný."
+   ]
   },
   {
    "id": "29-a08",
@@ -648,9 +897,18 @@
     "10 000 K"
    ],
    "spravna": 0,
-   "vysvetleni": "Nižší číslo v kelvinech znamená teplejší, žlutější světlo. Hodnota 6 500 K je studená bílá podobná dennímu světlu.",
+   "vysvetleni": "Do ložnice se hodí 2 700 K, protože nižší číslo znamená teplejší, žlutější světlo. Podobá se žárovce a navečer uklidňuje. Číslo říká, na jakou teplotu by se muselo rozžhavit těleso, aby svítilo stejným odstínem. Rozžhavené málo svítí do žluta, rozžhavené hodně do modra.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-va6"
+   ],
+   "omyly": [
+    "",
+    "4 000 K je neutrální bílá. Hodí se do kuchyně nebo kanceláře, teplá není.",
+    "6 500 K je studená bílá podobná dennímu světlu. Spíš probouzí, než uklidňuje.",
+    "10 000 K je ještě studenější, výrazně namodralé světlo. Do ložnice se hodí nejméně."
+   ]
   },
   {
    "id": "29-a09",
@@ -663,9 +921,23 @@
     "Klesne asi na osminu"
    ],
    "spravna": 0,
-   "vysvetleni": "Světlo se rozloží na dvojnásobnou šířku i výšku, tedy na čtyřikrát větší plochu. Platí to pro zdroj malý proti vzdálenosti.",
+   "vysvetleni": "Osvětlenost klesne asi na čtvrtinu. Světlo se ve dvojnásobné vzdálenosti rozloží na dvojnásobnou šířku i dvojnásobnou výšku. Stejné lumeny tak pokryjí čtyřikrát větší plochu a na každý metr připadne čtvrtina. Platí to pro zdroj, který je proti vzdálenosti malý.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-va3"
+   ],
+   "postup": [
+    "Vzdálenost je 2krát větší.",
+    "Osvětlená plocha: 2 · 2 = 4krát větší.",
+    "Osvětlenost: 1 / 4 = 0,25, tedy čtvrtina."
+   ],
+   "omyly": [
+    "",
+    "Na polovinu by klesla, kdyby se světlo rozbíhalo jen do šířky. Rozbíhá se ale i do výšky.",
+    "Stejná by zůstala jen u svazku, který se nerozbíhá, třeba u laseru.",
+    "Osmina by znamenala rozložení do tří směrů. Stěna je plocha, má jen šířku a výšku."
+   ]
   },
   {
    "id": "29-a10",
@@ -678,10 +950,24 @@
     "32 kWh"
    ],
    "spravna": 0,
-   "vysvetleni": "Rozdíl je 800 W na reflektor, celkem 40 · 0,8 kW = 32 kW. Za 5 hodin to je 160 kWh.",
+   "vysvetleni": "Divadlo ušetří za pět hodin 160 kWh. Každý nový reflektor bere o 800 W méně a je jich čtyřicet, dohromady tedy odběr klesne o 32 kW. Stejně velká úspora běží každou hodinu, proto se nakonec násobí časem.",
    "obtiznost": 3,
    "cas": 120,
-   "vypocet": "40 * (1000 - 200) / 1000 * 5"
+   "vypocet": "40 * (1000 - 200) / 1000 * 5",
+   "vyklad": [
+    "29-va7"
+   ],
+   "postup": [
+    "Rozdíl na jednom kusu: 1 000 − 200 = 800 W, to je 0,8 kW.",
+    "Všech 40 kusů: 40 · 0,8 kW = 32 kW.",
+    "Za 5 hodin: 32 kW · 5 h = 160 kWh."
+   ],
+   "omyly": [
+    "",
+    "200 kWh spotřebovaly staré reflektory, 40 kW · 5 h. Nové ale taky něco odeberou.",
+    "40 kWh je spotřeba nových reflektorů, 8 kW · 5 h, ne úspora.",
+    "32 je úspora výkonu v kilowattech. Chybí ji vynásobit pěti hodinami."
+   ]
   },
   {
    "id": "29-b01",
@@ -694,9 +980,18 @@
     "Při stálém proudu má LED nulovou spotřebu"
    ],
    "spravna": 0,
-   "vysvetleni": "Dioda se od určitého napětí prudce otevře. Bez omezení proudu by se přehřála a zničila.",
+   "vysvetleni": "Stálý proud se používá, protože i malá změna napětí by proud mnohonásobně změnila. Dioda se od určitého napětí prudce otevře a skoro nic ji nebrzdí. Větší proud ji zahřeje, zahřátá propouští ještě víc a nakonec se zničí. Když zdroj hlídá přímo proud, nemá se to jak rozběhnout.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vb1"
+   ],
+   "omyly": [
+    "",
+    "LED propouští proud jen jedním směrem, potřebuje tedy stejnosměrný. Ze sítě jí ho připraví napájecí zdroj.",
+    "Věrnost barev určuje složení světla z LED. Stálý proud ji hlavně chrání před přehřátím.",
+    "Nulovou spotřebu nemá nic, co svítí. LED odebírá výkon napětí krát proud."
+   ]
   },
   {
    "id": "29-b02",
@@ -709,9 +1004,18 @@
     "Zařazuje k LED postupně další odpory"
    ],
    "spravna": 0,
-   "vysvetleni": "Když je LED zapnutá 30 % času, vydá v průměru 30 % světla. Oku se to zdá o něco víc. Kmitočet musí být tak vysoký, aby blikání nebylo znát.",
+   "vysvetleni": "PWM LED rychle vypíná a zapíná a oko vnímá průměr. Když je zapnutá 30 % času, vydá v průměru 30 % světla, i když se to oku zdá o něco víc. Kmitočet musí být tak vysoký, aby blikání nebylo znát. Výhoda je, že se při tom skoro žádná energie neztrácí v teplo.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vb2"
+   ],
+   "omyly": [
+    "",
+    "Napětí v domě zůstává stejné. Spíná se jen proud do téhle jedné LED.",
+    "V zapnutých chvílích teče LED stále stejný proud, takže barva zůstává skoro stejná.",
+    "Odpory by část energie měnily v teplo. PWM žádné nepřidává, jen spíná."
+   ]
   },
   {
    "id": "29-b03",
@@ -724,9 +1028,18 @@
     "Nastavit stmívač na nejnižší hodnotu"
    ],
    "spravna": 0,
-   "vysvetleni": "Zdroj uvnitř běžné LED si s usekanými půlvlnami neporadí. Na obalu musí být napsáno, že je stmívatelná.",
+   "vysvetleni": "Správně je použít stmívatelnou LED a k ní vhodný stmívač. Starý stmívač usekává kus každé půlvlny. Zdroj uvnitř obyčejné LED si s tím neporadí, chvílemi nemá dost energie a světlo bliká. Stmívatelná LED je na usekané napětí stavěná a má to napsané na obalu.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vb3"
+   ],
+   "omyly": [
+    "",
+    "Jistič chrání vedení před velkým proudem, tvar napětí nezmění. Silnější by navíc přestal vedení chránit.",
+    "Žárovka jde do závitu zašroubovat jen jedním způsobem. Na střídavém proudu by na otočení stejně nezáleželo.",
+    "Při nejnižší hodnotě je z půlvlny useknuto nejvíc, takže blikání bývá ještě horší."
+   ]
   },
   {
    "id": "29-b04",
@@ -739,9 +1052,18 @@
     "Odebírá proud z jiné fáze sítě"
    ],
    "spravna": 0,
-   "vysvetleni": "Triak sepne se zpožděním po průchodu nulou. Čím později, tím menší část půlvlny se k žárovce dostane.",
+   "vysvetleni": "Stmívač propustí jen část každé půlvlny. Triak po průchodu napětí nulou chvíli čeká a teprve pak sepne. Čím později, tím menší kus půlvlny se k žárovce dostane a tím méně energie za sekundu dostane vlákno. Vlákno nestihne mezi půlvlnami vychladnout, proto žárovka viditelně nebliká.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vb3"
+   ],
+   "omyly": [
+    "",
+    "Kmitočet zůstává 50 Hz jako v celé síti. Mění se jen to, jak velká část půlvlny projde.",
+    "Takhle pracoval starý odporový stmívač a hodně hřál. Triak jen spíná, tepla v něm vzniká málo.",
+    "Stmívač je pořád na stejné fázi. K žádné jiné se nepřipojuje."
+   ]
   },
   {
    "id": "29-b05",
@@ -754,9 +1076,18 @@
     "Světlo ruší činnost jističe"
    ],
    "spravna": 0,
-   "vysvetleni": "Je to stroboskopický jev. Když záblesky přijdou vždy ve stejné poloze obrobku, oko pohyb nevidí.",
+   "vysvetleni": "Točící se obrobek může v blikajícím světle vypadat, že stojí. Když záblesky přijdou vždycky ve stejné poloze obrobku, oko pohyb nevidí. Je to stroboskopický jev. Obsluha pak může sáhnout na něco, co se točí stovkami otáček za minutu. U strojů se proto používají svítidla, která neblikají.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vb4"
+   ],
+   "omyly": [
+    "",
+    "Otáčky motoru určuje jeho napájení a převody. Světlo na ně nemá vliv.",
+    "Světlo ze svítidla obrobek znatelně neohřeje. Teplo na soustruhu vzniká hlavně řezáním.",
+    "Jistič reaguje na proud, ne na světlo. Blikání jeho činnost neruší."
+   ]
   },
   {
    "id": "29-b06",
@@ -769,9 +1100,18 @@
     "Z jiné fáze, která ještě funguje"
    ],
    "spravna": 0,
-   "vysvetleni": "Baterie se dobíjí, dokud je síť v pořádku. Při výpadku se svítidlo samo rozsvítí a ukáže cestu ven.",
+   "vysvetleni": "Svítidlo svítí z baterie, kterou má v sobě. Dokud je síť v pořádku, baterie se dobíjí. Při výpadku se svítidlo samo rozsvítí a ukáže cestu ven. Nezávisí tak na žádném vedení, které by mohlo být při poruše nebo požáru přerušené.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vb5"
+   ],
+   "omyly": [
+    "",
+    "Bez proudu může být celá budova, i sousední obvod. Svítidlo proto má vlastní zásobu.",
+    "Kondenzátor ve stmívači uloží nepatrnou energii. Svítidlo by z ní nesvítilo ani vteřinu.",
+    "Na jinou fázi se spoléhat nedá, při výpadku může chybět celá síť."
+   ]
   },
   {
    "id": "29-b07",
@@ -784,9 +1124,18 @@
     "Stmívač by jim zkrátil záruku"
    ],
    "spravna": 0,
-   "vysvetleni": "Lidé musí vidět cestu ven kdykoli, i při tmě na jevišti. Proto mají vlastní obvod a zálohu.",
+   "vysvetleni": "Na stmívači by značky zhasly spolu se světly, i když je v sále plno. Lidé ale musí vidět cestu ven kdykoli, i při tmě na jevišti, a nejvíc právě tehdy, když se něco stane. Proto mají značky vlastní obvod mimo stmívač a k tomu zálohu.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vb5"
+   ],
+   "omyly": [
+    "",
+    "Malá značka obraz skoro neovlivní. A kdyby trochu rušila, bezpečný odchod má přednost.",
+    "Zelená LED se stmívat dá stejně jako jiná. Nesmí se to kvůli bezpečnosti, ne kvůli fyzice.",
+    "O záruku tu nejde. Vadí, že by značka zhasla ve chvíli, kdy ji lidé potřebují."
+   ]
   },
   {
    "id": "29-b08",
@@ -799,9 +1148,18 @@
     "Vymění se baterie a tím je hotovo"
    ],
    "spravna": 0,
-   "vysvetleni": "Jen skutečné svícení z baterie ukáže, zda vydrží předepsanou dobu. Výsledek se zapíše do provozního deníku.",
+   "vysvetleni": "Svítidlu se odpojí síť a měří se, jak dlouho svítí. Jen skutečné svícení z baterie ukáže, zda vydrží předepsanou dobu. Stará baterie se může tvářit jako nabitá, a přitom dojde po pár minutách. Zkouší se pravidelně a výsledek se zapíše do provozního deníku.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vb5"
+   ],
+   "omyly": [
+    "",
+    "Příkon ze sítě ukáže nanejvýš to, že se baterie dobíjí. Jak dlouho svítidlo vydrží bez sítě, neřekne.",
+    "Kontrolka hlásí, že je připojená síť a nabíječka pracuje. Slabou baterii neodhalí.",
+    "I nová baterie může být vadná nebo špatně připojená. Bez zkoušky to nikdo neví."
+   ]
   },
   {
    "id": "29-b09",
@@ -814,10 +1172,24 @@
     "Nejvýš 2"
    ],
    "spravna": 0,
-   "vysvetleni": "Obvod unese 16 A · 230 V = 3 680 W. To je 3 680 W : 460 W = 8 reflektorů. Rozumné je nechat si rezervu.",
+   "vysvetleni": "Na obvodu smí svítit nejvýš 8 reflektorů. Jistič 16 A dovolí při 230 V odebírat 3 680 W a jeden reflektor si z toho vezme 460 W, tedy 2 A. Osm kusů obvod vyčerpá přesně do posledního ampéru, takže je rozumné nechat si rezervu.",
    "obtiznost": 2,
    "cas": 120,
-   "vypocet": "16 * 230 / 460"
+   "vypocet": "16 * 230 / 460",
+   "vyklad": [
+    "29-vb6"
+   ],
+   "postup": [
+    "Obvod unese P = U · I = 230 V · 16 A = 3 680 W.",
+    "Jeden reflektor odebírá 460 W.",
+    "3 680 / 460 = 8, tedy nejvýš 8 reflektorů."
+   ],
+   "omyly": [
+    "",
+    "16 je proud jističe v ampérech, ne počet svítidel. Šestnáct reflektorů by bralo 32 A.",
+    "28 vyjde, když příkon reflektoru 460 vydělíš proudem 16. Tolik kusů by bralo 56 A.",
+    "2 je proud jednoho reflektoru v ampérech, 460 W / 230 V. Není to počet kusů."
+   ]
   },
   {
    "id": "29-b10",
@@ -830,9 +1202,18 @@
     "Aby pult poznal počet světel"
    ],
    "spravna": 0,
-   "vysvetleni": "Odražený signál se míchá s novým a světla pak poskakují. Odpor má stejnou hodnotu jako vlnová impedance kabelu.",
+   "vysvetleni": "Zakončovací odpor je na konci linky proto, aby se od něj signál neodrážel. Odražený signál by se míchal s novým a světla by poskakovala. Odpor 120 Ω má stejnou hodnotu jako vlnová impedance kabelu. Pro signál to vypadá, jako by kabel pokračoval dál, a energie vlny se v odporu změní v trochu tepla.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vb7"
+   ],
+   "omyly": [
+    "",
+    "Linka DMX světla nenapájí, jen jim posílá povely. Napětí pro svícení mají světla ze sítě.",
+    "Proud pro svícení teče silovým přívodem. Odpor na datové lince ho nijak neomezí.",
+    "Počet světel pult z odporu nepozná. Každé světlo má nastavenou adresu a čte si svoje povely."
+   ]
   },
   {
    "id": "29-c01",
@@ -845,9 +1226,18 @@
     "V jednosměrném kruhu"
    ],
    "spravna": 0,
-   "vysvetleni": "Ve hvězdě má každý vlastní kabel k přepínači. Zopakuj si Brno-Slatinu.",
+   "vysvetleni": "Jen jeden počítač ztratí spojení ve hvězdě s přepínačem uprostřed. Každý tam má k přepínači vlastní kabel, takže přerušení se ostatních netýká. Slabým místem je jen samotný přepínač, bez něj nejede nikdo. Zopakuj si Brno-Slatinu.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc1"
+   ],
+   "omyly": [
+    "",
+    "Společný kabel používají všichni. Přerušení ho rozdělí a bez zakončení se v něm signál odráží.",
+    "Počítač uprostřed řetězu předává data dál. Když se jeho kabel přeruší, řetěz se rozpadne na dvě části.",
+    "V jednosměrném kruhu jdou data stále dokola. Jedno přerušení zastaví oběh pro všechny."
+   ]
   },
   {
    "id": "29-c02",
@@ -860,9 +1250,18 @@
     "Tam, kde se kabel denně ostře ohýbá"
    ],
    "spravna": 0,
-   "vysvetleni": "Měděný síťový kabel se používá do 100 m. Světlo ve vlákně zvládne kilometry a neruší ho okolní elektřina. Zopakuj si Černovice.",
+   "vysvetleni": "Optika má jasnou výhodu na spoji dlouhém 2 km mezi budovami. Měděný síťový kabel se používá jen do 100 m, světlo ve vlákně zvládne kilometry. Sklo navíc nevede proud, takže ho neruší okolní elektřina a nepřenese přepětí z jedné budovy do druhé. Zopakuj si Černovice.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc1"
+   ],
+   "omyly": [
+    "",
+    "Vláknem jde světlo, ne napájecí proud. Kameru po datovém kabelu napájí měď.",
+    "Na pár metrů stačí levný měděný kabel, který jde rovnou do zásuvky a do počítače.",
+    "Ostré ohyby vlákno ničí nebo z něj světlo uniká. Na denně ohýbané místo se hodí ohebná měděná šňůra."
+   ]
   },
   {
    "id": "29-c03",
@@ -875,10 +1274,24 @@
     "126"
    ],
    "spravna": 0,
-   "vysvetleni": "Zbývá 6 bitů, tedy 64 adres. Adresa sítě a adresa všesměrového vysílání se zařízením nedávají. Zopakuj si Medlánky.",
+   "vysvetleni": "Podsíť s maskou /26 nabízí 62 adres pro zařízení. Z 32 bitů jich 26 patří síti a 6 zbývá, to je 64 adres. První označuje samotnou síť a poslední slouží k vysílání všem, takže se zařízením nedávají. Zopakuj si Medlánky.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "2 ** (32 - 26) - 2"
+   "vypocet": "2 ** (32 - 26) - 2",
+   "vyklad": [
+    "29-vc2"
+   ],
+   "postup": [
+    "Zbylé bity: 32 − 26 = 6.",
+    "Počet adres: 2 · 2 · 2 · 2 · 2 · 2 = 64.",
+    "Bez adresy sítě a vysílání všem: 64 − 2 = 62."
+   ],
+   "omyly": [
+    "",
+    "64 je počet všech adres. Dvě z nich se ale zařízením dát nesmějí.",
+    "30 adres nabízí maska /27, kde zbývá jen 5 bitů: 32 − 2 = 30.",
+    "126 adres nabízí maska /25, kde zbývá 7 bitů: 128 − 2 = 126."
+   ]
   },
   {
    "id": "29-c04",
@@ -891,9 +1304,18 @@
     "Odpovím a zeptám se, jestli je pravý"
    ],
    "spravna": 0,
-   "vysvetleni": "Spěch a výhrůžka jsou typické znaky podvodu. Volej na číslo ze své karty, ne z e-mailu. Zámek jen říká, že je spojení šifrované, ne s kým. Zopakuj si Vinohrady.",
+   "vysvetleni": "Na odkaz nekliknu a do banky zavolám. Spěch a výhrůžka jsou typické znaky podvodu, mají člověka donutit jednat bez přemýšlení. Volej na číslo ze své karty nebo smlouvy, ne na číslo z e-mailu, to může patřit podvodníkovi. Zopakuj si Vinohrady.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc3"
+   ],
+   "omyly": [
+    "",
+    "Zámek jen říká, že je spojení šifrované. Šifrované spojení může mít i podvodná stránka.",
+    "Heslo by podvodník dostal hned při přihlášení. Než ho změníš, může být v účtu.",
+    "Odpověď by přišla podvodníkovi a ten samozřejmě napíše, že je všechno pravé."
+   ]
   },
   {
    "id": "29-c05",
@@ -906,9 +1328,18 @@
     "Vypnout, uzemnit a zkratovat, ověřit, zajistit, zakrýt"
    ],
    "spravna": 0,
-   "vysvetleni": "Uzemnit před ověřením by znamenalo zkratovat obvod, který může být živý. Zopakuj si Bosonohy.",
+   "vysvetleni": "Správné pořadí je vypnout, zajistit, ověřit, uzemnit a zkratovat, zakrýt. Každý krok jistí ten další. Zajištění brání tomu, aby někdo zapnul během práce, a ověření odhalí, že se vypnulo něco jiného. Uzemnit před ověřením by znamenalo zkratovat obvod, který může být živý. Zopakuj si Bosonohy.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc3"
+   ],
+   "omyly": [
+    "",
+    "Zajistit až po ověření je pozdě. Mezitím mohl někdo zapnout a změřený stav už neplatí.",
+    "Ověřovat před vypnutím nemá smysl, napětí tam ještě je. A chybí ověření těsně před uzemněním.",
+    "Uzemnění přišlo před ověřením. Kdyby byl obvod živý, vznikl by zkrat a oblouk přímo u rukou."
+   ]
   },
   {
    "id": "29-c06",
@@ -921,10 +1352,24 @@
     "100 Ω"
    ],
    "spravna": 0,
-   "vysvetleni": "Proud je 2 300 W : 230 V = 10 A a odpor 230 V : 10 A = 23 Ω. Zopakuj si Židenice.",
+   "vysvetleni": "Topné těleso má odpor 23 Ω. Ze štítku víš výkon i napětí, z nich dostaneš proud a z Ohmova zákona odpor. Jde to i jedním krokem, protože R = U² / P. Menší odpor by znamenal větší proud a výkonnější konvici. Zopakuj si Židenice.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "230 ** 2 / 2300"
+   "vypocet": "230 ** 2 / 2300",
+   "vyklad": [
+    "29-vc4"
+   ],
+   "postup": [
+    "Proud: I = P / U = 2 300 W / 230 V = 10 A.",
+    "Odpor: R = U / I.",
+    "R = 230 V / 10 A = 23 Ω."
+   ],
+   "omyly": [
+    "",
+    "10 je proud konvice v ampérech, ne odpor. Odpor z něj teprve spočítáš.",
+    "2,3 Ω je desetkrát méně. Takový odpor by na 230 V táhl 100 A.",
+    "100 je druhá mocnina proudu. S odporem 100 Ω by konvice brala jen 2,3 A a sotva by hřála."
+   ]
   },
   {
    "id": "29-c07",
@@ -937,10 +1382,24 @@
     "40 Ω"
    ],
    "spravna": 0,
-   "vysvetleni": "Dva stejné paralelně dají polovinu, tedy 30 Ω. K tomu 60 Ω v sérii je 90 Ω. Zopakuj si Líšeň.",
+   "vysvetleni": "Celkový odpor je 90 Ω. Dva stejné rezistory vedle sebe nabídnou proudu dvě cesty, a mají proto dohromady poloviční odpor. Třetí je za nimi v sérii, takže jím musí projít celý proud a jeho odpor se přičte. Zopakuj si Líšeň.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "60 / 2 + 60"
+   "vypocet": "60 / 2 + 60",
+   "vyklad": [
+    "29-vc5"
+   ],
+   "postup": [
+    "Dva stejné paralelně: 60 / 2 = 30, tedy 30 Ω.",
+    "Třetí je v sérii, přičte se: 30 Ω + 60 Ω.",
+    "Celkem R = 90 Ω."
+   ],
+   "omyly": [
+    "",
+    "180 Ω by daly všechny tři v sérii. Dva z nich jsou ale paralelně.",
+    "20 Ω by daly všechny tři paralelně, 60 / 3.",
+    "40 Ω vyjde pro jiné zapojení: dva v sérii a třetí paralelně k nim."
+   ]
   },
   {
    "id": "29-c08",
@@ -953,10 +1412,24 @@
     "100 µF"
    ],
    "spravna": 0,
-   "vysvetleni": "U kondenzátorů je to obráceně než u rezistorů: v sérii kapacita klesá, paralelně se sčítá. Zopakuj si Kohoutovice.",
+   "vysvetleni": "Celková kapacita je 5 µF. U kondenzátorů je to obráceně než u rezistorů: v sérii kapacita klesá, paralelně se sčítá. V sérii je to, jako by se vzdálenost desek zdvojnásobila, a dvojnásobná mezera znamená poloviční kapacitu. Zopakuj si Kohoutovice.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "10 * 10 / (10 + 10)"
+   "vypocet": "10 * 10 / (10 + 10)",
+   "vyklad": [
+    "29-vc5"
+   ],
+   "postup": [
+    "Vzorec pro dva v sérii: C = C₁ · C₂ / (C₁ + C₂).",
+    "Dosazení: 10 · 10 / (10 + 10) = 100 / 20.",
+    "100 / 20 = 5, tedy 5 µF, polovina jednoho."
+   ],
+   "omyly": [
+    "",
+    "20 µF by měly dva kondenzátory paralelně, tam se kapacity sčítají.",
+    "10 µF má jeden sám. Druhý v sérii celkovou kapacitu zmenší.",
+    "100 vyjde, když kapacity vynásobíš a zapomeneš výsledek vydělit jejich součtem."
+   ]
   },
   {
    "id": "29-c09",
@@ -969,10 +1442,24 @@
     "55 hodin"
    ],
    "spravna": 0,
-   "vysvetleni": "Čas je 60 Ah : 5 A = 12 h. Ve skutečnosti méně, protože akumulátor se nemá vybíjet do nuly. Zopakuj si Bystrc.",
+   "vysvetleni": "Akumulátor v ideálním případě vydrží 12 hodin. Kapacita 60 Ah znamená, že by dodával 60 A hodinu, nebo 5 A dvanáctkrát déle. Ve skutečnosti to bude méně, protože se akumulátor nemá vybíjet do nuly a stářím kapacitu ztrácí. Zopakuj si Bystrc.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "60 / 5"
+   "vypocet": "60 / 5",
+   "vyklad": [
+    "29-vc5"
+   ],
+   "postup": [
+    "Známe Q = 60 Ah a I = 5 A.",
+    "Doba je kapacita dělená proudem: t = Q / I.",
+    "60 / 5 = 12, tedy 12 hodin."
+   ],
+   "omyly": [
+    "",
+    "300 vyjde, když kapacitu a proud vynásobíš. Větší odběr by pak akumulátor vydržel déle.",
+    "5 je proud v ampérech, ne čas. Pět hodin by akumulátor vydržel při odběru 12 A.",
+    "55 vyjde, když proud od kapacity odečteš. Ampérhodiny a ampéry odečítat nejde."
+   ]
   },
   {
    "id": "29-c10",
@@ -985,9 +1472,18 @@
     "Když se zahřeje nad teplotu okolí"
    ],
    "spravna": 0,
-   "vysvetleni": "Rozhoduje změna. Silný magnet v klidu nevyrobí nic, pohyblivý ano. Zopakuj si Kníničky.",
+   "vysvetleni": "Napětí se v cívce indukuje, když se mění magnetický tok, který jí prochází. Rozhoduje změna, ne velikost. Silný magnet v klidu nevyrobí nic, slabší, kterým pohybuješ, ano. Čím rychlejší změna a čím víc závitů, tím větší napětí. Na tom stojí generátory i transformátory. Zopakuj si Kníničky.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc6"
+   ],
+   "omyly": [
+    "",
+    "Magnet v klidu vytváří stálý tok. Bez změny nevznikne ani milivolt.",
+    "Víc závitů napětí jen zvětší, když se tok mění. Samotný počet závitů nic nevyrobí.",
+    "Ohřátím se změní odpor drátu. Napětí indukcí vzniká ze změny magnetického toku."
+   ]
   },
   {
    "id": "29-c11",
@@ -1000,9 +1496,18 @@
     "Klesne na čtvrtinu"
    ],
    "spravna": 0,
-   "vysvetleni": "Kondenzátor propouští vyšší kmitočty snáz, reaktance je kmitočtu nepřímo úměrná. U cívky je to naopak. Zopakuj si Maloměřice a Obřany.",
+   "vysvetleni": "Reaktance kondenzátoru klesne na polovinu. Je kmitočtu nepřímo úměrná: při vyšším kmitočtu se kondenzátor nabíjí a vybíjí častěji, za sekundu tak projde víc náboje a proud je větší. U cívky je to naopak, ta vyšší kmitočty brzdí víc. Zopakuj si Maloměřice a Obřany.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc6"
+   ],
+   "omyly": [
+    "",
+    "Na dvojnásobek by stoupla reaktance cívky. Kondenzátor se chová opačně.",
+    "Stejný zůstane odpor obyčejného rezistoru. Reaktance na kmitočtu závisí.",
+    "Na čtvrtinu by klesla, kdyby byl kmitočet čtyřikrát vyšší."
+   ]
   },
   {
    "id": "29-c12",
@@ -1015,9 +1520,23 @@
     "Asi 325 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Sdružené napětí je √3krát větší: 230 V · 1,73 je asi 400 V. Zopakuj si Brno-sever.",
+   "vysvetleni": "Mezi dvěma fázemi je asi 400 V. Říká se tomu sdružené napětí. Fáze nejsou nahoře ve stejnou chvíli, jsou proti sobě posunuté o třetinu periody. Napětí mezi nimi je proto větší než 230 V, ale ne dvojnásobné. Poměr je odmocnina ze tří, tedy asi 1,73. Zopakuj si Brno-sever.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc9"
+   ],
+   "postup": [
+    "Známe fázové napětí 230 V.",
+    "Sdružené napětí je asi 1,73krát větší.",
+    "230 · 1,73 je asi 398, zaokrouhleně 400 V."
+   ],
+   "omyly": [
+    "",
+    "460 V by vyšlo, kdyby obě fáze měly špičku ve stejnou chvíli proti sobě. Jsou ale posunuté jen o třetinu periody.",
+    "230 V je jen mezi fází a středním vodičem.",
+    "Asi 325 V je špičková hodnota napětí 230 V, ne napětí mezi fázemi."
+   ]
   },
   {
    "id": "29-c13",
@@ -1030,9 +1549,18 @@
     "Paralelně ke zdroji, má malý odpor"
    ],
    "spravna": 0,
-   "vysvetleni": "Musí jím projít celý měřený proud. Paralelně ke zdroji by ho zkratoval. Zopakuj si Žabovřesky.",
+   "vysvetleni": "Ampérmetr se zapojuje do série se spotřebičem a má malý odpor. Musí jím projít celý měřený proud, a zároveň ho nesmí brzdit, jinak by změřil méně, než teče bez něj. Právě kvůli malému odporu se nesmí připojit přímo ke zdroji, tam by udělal zkrat. Zopakuj si Žabovřesky.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc4"
+   ],
+   "omyly": [
+    "",
+    "Tak se zapojuje voltmetr. Ten má velký odpor, aby jím skoro žádný proud netekl.",
+    "Do série patří, ale velký odpor by proud zmenšil a naměřená hodnota by neplatila.",
+    "Malý odpor přímo na zdroji je zkrat. Poteče obrovský proud a přístroj se může zničit."
+   ]
   },
   {
    "id": "29-c14",
@@ -1045,9 +1573,18 @@
     "Odděluje výstup od sítě"
    ],
    "spravna": 0,
-   "vysvetleni": "Nabije se ve špičce a mezi půlvlnami dodává proud. Usměrňují diody, odděluje transformátor. Zopakuj si Jundrov.",
+   "vysvetleni": "Kondenzátor vyhlazuje pulzující napětí. Za diodami napětí stokrát za sekundu vystoupá a zase spadne k nule. Kondenzátor se ve špičce nabije a mezi půlvlnami dodává proud, takže napětí klesne jen trochu. Čím větší kapacita, tím menší zvlnění. Zopakuj si Jundrov.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc7"
+   ],
+   "omyly": [
+    "",
+    "Ze střídavého na stejnosměrné mění napětí diody v usměrňovači. Kondenzátor je až za nimi.",
+    "Napětí ze sítě snižuje transformátor nebo spínaný měnič.",
+    "Oddělení od sítě zajišťuje transformátor, protože jeho vinutí nejsou vodivě spojená."
+   ]
   },
   {
    "id": "29-c15",
@@ -1060,10 +1597,24 @@
     "100 mA"
    ],
    "spravna": 0,
-   "vysvetleni": "200 mA : 100 = 2 mA. V praxi se dává několikrát víc, aby sepnul spolehlivě. Zopakuj si Královo Pole.",
+   "vysvetleni": "Tranzistor potřebuje proud báze nejméně 2 mA. Zesilovací činitel 100 znamená, že proud spotřebičem může být stokrát větší než proud báze. V praxi se do báze dává několikrát víc, aby tranzistor sepnul spolehlivě a zbytečně se nehřál. Zopakuj si Královo Pole.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "200 / 100"
+   "vypocet": "200 / 100",
+   "vyklad": [
+    "29-vc7"
+   ],
+   "postup": [
+    "Známe spínaný proud 200 mA a činitel 100.",
+    "Proud báze je spínaný proud dělený činitelem.",
+    "200 mA / 100 = 2 mA."
+   ],
+   "omyly": [
+    "",
+    "0,5 vyjde, když dělíš obráceně, činitel proudem. S 0,5 mA by tranzistor pustil jen 50 mA.",
+    "20 mA je desetkrát víc, než je nejmenší potřebný proud. Dělilo se jen deseti.",
+    "100 je zesilovací činitel, ne proud. Je to číslo bez jednotky."
+   ]
   },
   {
    "id": "29-c16",
@@ -1076,10 +1627,24 @@
     "7"
    ],
    "spravna": 0,
-   "vysvetleni": "Sečteš váhy míst, kde je jednička: 8 + 4 + 1 = 13. Zopakuj si Chrlice.",
+   "vysvetleni": "Dvojkové 1101 je v desítkové soustavě 13. Každé místo má svou váhu, zprava 1, 2, 4 a 8. Sečteš jen ty, kde stojí jednička. Nula na druhém místě zprava znamená, že se dvojka nepočítá. Zopakuj si Chrlice.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "0b1101"
+   "vypocet": "0b1101",
+   "vyklad": [
+    "29-vc2"
+   ],
+   "postup": [
+    "Váhy zleva doprava: 8, 4, 2, 1.",
+    "Jedničky stojí na vahách 8, 4 a 1.",
+    "8 + 4 + 1 = 13."
+   ],
+   "omyly": [
+    "",
+    "11 je dvojkově 1011. Vyjde, když číslo čteš z opačné strany.",
+    "14 je dvojkově 1110. Nula by musela být úplně vpravo.",
+    "7 je dvojkově 0111. Vyjde, když zapomeneš na osmičku a místo ní počítáš dvojku."
+   ]
   },
   {
    "id": "29-c17",
@@ -1092,9 +1657,18 @@
     "Zrychluje program, který tlačítko čte"
    ],
    "spravna": 0,
-   "vysvetleni": "Bez něj by vstup „plaval“ a četl náhodné hodnoty. Zopakuj si Řečkovice a Mokrou Horu.",
+   "vysvetleni": "Pull-up rezistor drží na vstupu jedničku, dokud tlačítko nestiskneš. Spojuje vstup s kladným napájením. Stisk vstup spojí se zemí, protože ta cesta je mnohem snazší, a program přečte nulu. Bez rezistoru by vstup „plaval“ a četl náhodné hodnoty. Zopakuj si Řečkovice a Mokrou Horu.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc7"
+   ],
+   "omyly": [
+    "",
+    "Proud svítivou diodou omezuje jiný rezistor, předřadný, zapojený s ní do série.",
+    "Napětí na vstupu nepřekročí napájecí. Rezistor ho jen přitáhne k napájení.",
+    "Rychlost programu určuje procesor a kód. Rezistor dává vstupu jistou hodnotu."
+   ]
   },
   {
    "id": "29-c18",
@@ -1107,9 +1681,18 @@
     "Na napětí vyšší než 253 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Když část proudu uniká jinudy, třeba přes člověka, součet nesedí a chránič vypne. Zopakuj si Starý Lískovec.",
+   "vysvetleni": "Chránič reaguje na rozdíl proudu, který odchází, a proudu, který se vrací. Ve zdravém obvodu jsou stejné. Když část proudu uniká jinudy, třeba přes člověka do země, součet nesedí a chránič během zlomku sekundy vypne. Zopakuj si Starý Lískovec.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc8"
+   ],
+   "omyly": [
+    "",
+    "Na proud větší než jmenovitý reaguje jistič. Samotnému chrániči přetížení nevadí, pokud se všechen proud vrací.",
+    "Teplotu vodičů chránič neměří. Před přehřátím je chrání jistič.",
+    "Na příliš vysoké napětí reaguje napěťové relé. Chránič porovnává jen proudy."
+   ]
   },
   {
    "id": "29-c19",
@@ -1122,9 +1705,18 @@
     "Doplňkové pospojování"
    ],
    "spravna": 0,
-   "vysvetleni": "Jištění jsou odstupňovaná tak, aby vypnulo to nejbližší k poruše. Zopakuj si Nový Lískovec.",
+   "vysvetleni": "Říká se tomu selektivita jištění. Ochrany v rozvodu jsou odstupňované tak, aby vypnula ta nejbližší k poruše a ty před ní vydržely. Zhasne tak jen jeden okruh, zbytek domu svítí a závada se rychleji najde. Zopakuj si Nový Lískovec.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc8"
+   ],
+   "omyly": [
+    "",
+    "Symetrie zatížení znamená rozdělit spotřebiče rovnoměrně mezi tři fáze. S vypínáním poruch nesouvisí.",
+    "Zpětné napájení je, když zdroj v domě posílá napětí do vypnuté sítě. To je nebezpečí, ne ochrana.",
+    "Doplňkové pospojování vodivě propojuje kovové části, aby mezi nimi nebylo napětí. Nic nevypíná."
+   ]
   },
   {
    "id": "29-c20",
@@ -1137,10 +1729,24 @@
     "0,5 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Úbytek je 0,5 Ω · 16 A = 8 V. Silnější vodič má menší odpor a ztratí méně. Zopakuj si Ořešín.",
+   "vysvetleni": "Na přívodu se ztratí 8 V. Vodiče mají vlastní odpor a proud na nich podle Ohmova zákona nechá část napětí. Pila tak dostane místo 230 V jen 222 V a kabel se zahřívá. Silnější vodič má menší odpor a ztratí méně. Zopakuj si Ořešín.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "0.5 * 16"
+   "vypocet": "0.5 * 16",
+   "vyklad": [
+    "29-vc4"
+   ],
+   "postup": [
+    "Známe R = 0,5 Ω a I = 16 A.",
+    "Úbytek napětí: U = R · I.",
+    "U = 0,5 Ω · 16 A = 8 V."
+   ],
+   "omyly": [
+    "",
+    "32 vyjde, když proud odporem vydělíš. Úbytek se počítá násobením.",
+    "16,5 je součet proudu a odporu. Ampéry a ohmy sčítat nejde.",
+    "0,5 je odpor vodičů v ohmech. Tolik voltů by se ztratilo jen při proudu 1 A."
+   ]
   },
   {
    "id": "29-c21",
@@ -1153,9 +1759,19 @@
     "Dlouhý vodič snižuje napětí v zásuvkách"
    ],
    "spravna": 0,
-   "vysvetleni": "Proud blesku roste velmi rychle a i metr drátu se chová jako cívka. Napětí na něm se přičte. Zopakuj si Útěchov.",
+   "vysvetleni": "Na dlouhém vodiči při rázu vznikne další napětí, a proto mají být přívody co nejkratší. Proud blesku roste velmi rychle a i metr drátu se chová jako cívka. Napětí na něm se přičte k napětí svodiče a dostane se až na chráněné přístroje. I dobrý svodič s dlouhými přívody proto chrání špatně. Zopakuj si Útěchov.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc6",
+    "29-vc8"
+   ],
+   "omyly": [
+    "",
+    "Kam blesk udeří, délka drátu v rozvaděči neovlivní. Vadí napětí, které na něm vznikne při rázu.",
+    "V klidu svodičem skoro žádný proud neteče, takže jeho přívody nehřejí.",
+    "Svodič není v cestě proudu k zásuvkám, je připojený vedle. Běžné napětí v domě nesnižuje."
+   ]
   },
   {
    "id": "29-c22",
@@ -1168,9 +1784,18 @@
     "Jen ovládání z mobilu na dálku"
    ],
    "spravna": 0,
-   "vysvetleni": "Základní funkce mají běžet uvnitř domu a na cloudu nezávisí. Zopakuj si Žebětín.",
+   "vysvetleni": "Fungovat mají dál světla z tlačítek a topení. Jsou to základní věci, bez kterých se v domě nedá být, a proto má řízení běžet uvnitř domu a nezáviset na cloudu. Internet má přidávat jen pohodlí, třeba ovládání na dálku. Zopakuj si Žebětín.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc1"
+   ],
+   "omyly": [
+    "",
+    "Nouzové svítidlo je na výpadek elektřiny. Bez internetu jde proud dál, tak mají svítit i běžná světla.",
+    "Dům, který bez internetu jen čeká, je špatně navržený. Výpadek spojení není výpadek proudu.",
+    "Ovládání na dálku jde právě přes internet, takže to vypadne jako první."
+   ]
   },
   {
    "id": "29-c23",
@@ -1183,10 +1808,24 @@
     "130 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Závitů je desetkrát méně, napětí také: 230 V : 10 = 23 V. Zopakuj si Brno-jih.",
+   "vysvetleni": "Na výstupu je naprázdno 23 V. Každý závit má na sobě stejné napětí, na vstupu i na výstupu. Výstup má desetkrát méně závitů, takže má i desetkrát menší napětí. Zopakuj si Brno-jih.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "230 * 100 / 1000"
+   "vypocet": "230 * 100 / 1000",
+   "vyklad": [
+    "29-vc9"
+   ],
+   "postup": [
+    "Poměr závitů: 1 000 / 100 = 10.",
+    "Napětí klesne ve stejném poměru.",
+    "230 V / 10 = 23 V."
+   ],
+   "omyly": [
+    "",
+    "2 300 V by bylo při obráceném zapojení, kdyby výstup měl desetkrát víc závitů než vstup.",
+    "100 je počet závitů na výstupu, ne napětí.",
+    "130 vyjde, když od 230 odečteš 100. Závity se od voltů odečítat nedají."
+   ]
   },
   {
    "id": "29-c24",
@@ -1199,9 +1838,19 @@
     "Přepojit motor do hvězdy"
    ],
    "spravna": 0,
-   "vysvetleni": "Nejdřív vypnout, zajistit a ověřit. Prohozením dvou fází se obrátí točivé pole. Posun všech tří směr nezmění. Ochranný vodič se nepřehazuje nikdy. Zopakuj si Jehnice.",
+   "vysvetleni": "Prohodí se dva fázové vodiče. Tím se obrátí pořadí, ve kterém fáze přicházejí, a s ním i směr točivého pole v motoru. Rotor ho následuje. Nejdřív se ale vypne, zajistí a ověří. Ochranný vodič se nepřehazuje nikdy. Zopakuj si Jehnice.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc9",
+    "29-vc3"
+   ],
+   "omyly": [
+    "",
+    "Na kostře motoru by se objevilo napětí a dotyk by mohl zabít. Ochranný vodič musí zůstat na svém místě.",
+    "Posunem všech tří zůstane pořadí stejné, jen se začíná jinou fází. Směr se nezmění.",
+    "Zapojení do hvězdy mění napětí na vinutích, ne směr otáčení."
+   ]
   },
   {
    "id": "29-c25",
@@ -1214,9 +1863,18 @@
     "Indukce, motor je odpojený a volně se točí"
    ],
    "spravna": 0,
-   "vysvetleni": "Kola točí motorem, ten vyrábí elektřinu a tím brzdí. Zopakuj si Komín.",
+   "vysvetleni": "Říká se tomu rekuperace a motor při ní pracuje jako generátor. Rozjetá kola točí motorem a ten vyrábí elektřinu. Pohybová energie vozu se tak mění v elektrickou, a proto trolejbus zpomaluje. Energie se vrátí do troleje nebo do baterie. Zopakuj si Komín.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc9"
+   ],
+   "omyly": [
+    "",
+    "Generátor je to opravdu, ale komutace je něco jiného: přepínání proudu mezi vinutími nebo součástkami.",
+    "Motor při rekuperaci netopí, vyrábí proud. V teplo se energie mění až v brzdovém odporníku, když ji nemá kdo odebrat.",
+    "Odpojený motor, který se volně točí, nebrzdí a žádnou energii nevrací."
+   ]
   },
   {
    "id": "29-c26",
@@ -1229,9 +1887,18 @@
     "Střídač by obrátil směr proudu"
    ],
    "spravna": 0,
-   "vysvetleni": "Stejnosměrný proud neprochází nulou, oblouk hoří dál a pálí. Nejdřív se proud vypne. Zopakuj si Tuřany.",
+   "vysvetleni": "Při rozpojení by vznikl stejnosměrný oblouk, který sám snadno nezhasne. Střídavý proud prochází stokrát za sekundu nulou a oblouk při tom často zanikne. Proud z panelů nulou neprochází, oblouk hoří dál, taví konektor a může popálit nebo zapálit. Proto se nejdřív proud vypne a až pak se rozpojuje. Zopakuj si Tuřany.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc8"
+   ],
+   "omyly": [
+    "",
+    "Odpojený panel jen přestane dodávat proud. Prasknutí mu kvůli tomu nehrozí.",
+    "Osvětlený panel má naprázdno naopak nejvyšší napětí. Rozpojením ho neztratí.",
+    "Směr proudu určují panely a střídač ho neobrací. Nebezpečí je v oblouku na konektoru."
+   ]
   },
   {
    "id": "29-c27",
@@ -1244,9 +1911,18 @@
     "Přímo v článcích baterie"
    ],
    "spravna": 0,
-   "vysvetleni": "Wallbox proud jen bezpečně připojí a řídí. Usměrnění mimo auto dělá až rychlá stejnosměrná stanice. Zopakuj si Ivanovice.",
+   "vysvetleni": "Proud se mění na stejnosměrný v palubní nabíječce auta. Baterie umí přijmout jen stejnosměrný proud, ze sítě ale přichází střídavý. Wallbox ho jen bezpečně připojí a řídí, usměrnění je až v autě. Mimo auto usměrňuje až rychlá stejnosměrná stanice. Zopakuj si Ivanovice.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "29-vc9"
+   ],
+   "omyly": [
+    "",
+    "Ve wallboxu jsou ochrany, stykač a řízení. Domluví s autem proud a sepne, ale neusměrňuje.",
+    "Zástrčka a kabel proud jen vedou. Usměrňovač na takový výkon by se do nich nevešel.",
+    "Články proud jen ukládají a potřebují ho už stejnosměrný. Střídavý by je nenabil."
+   ]
   },
   {
    "id": "29-c28",
@@ -1259,10 +1935,24 @@
     "Na 25 minut"
    ],
    "spravna": 0,
-   "vysvetleni": "Doba je 3 kWh / 12 kW = 0,25 h, tedy 15 minut. Dost na to, aby naběhl agregát. Zopakuj si Bohunice.",
+   "vysvetleni": "Záloha stačí na 15 minut. Zátěž 12 kW by za hodinu potřebovala 12 kWh, k dispozici je ale jen čtvrtina, tedy 3 kWh. Vystačí proto na čtvrt hodiny. Je to dost na to, aby naběhl agregát. Zopakuj si Bohunice.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "3 / 12 * 60"
+   "vypocet": "3 / 12 * 60",
+   "vyklad": [
+    "29-vc5"
+   ],
+   "postup": [
+    "Známe W = 3 kWh a P = 12 kW.",
+    "t = W / P = 3 kWh / 12 kW = 0,25 h.",
+    "Převod na minuty: 0,25 · 60 = 15, tedy 15 minut."
+   ],
+   "omyly": [
+    "",
+    "4 hodiny vyjdou, když dělíš obráceně, 12 / 3. Větší zátěž by pak vydržela déle.",
+    "36 vyjde, když energii a výkon vynásobíš. Doba se počítá dělením.",
+    "25 minut vznikne, když 0,25 h přečteš jako 25 minut. Hodina má ale 60 minut, ne 100."
+   ]
   }
  ],
  "zdroje": [

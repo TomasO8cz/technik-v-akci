@@ -7,7 +7,7 @@ karty:
     text: "Když drát navineš do cívky, míří pole všech závitů uvnitř <b>stejným směrem</b>. Každý další závit tak k poli něco přidá a větší proud taky. Ještě víc udělá <b>železné jádro</b>: železo se samo zmagnetizuje a pole zesílí třeba stokrát i víc. Plast, dřevo ani vzduch to neumí."
   va3:
     nazev: "Jak silné je pole"
-    text: "Sílu pole v jednom místě udává <b>magnetická indukce B</b>. Jejím měřítkem je <b>tesla</b> (T). Na obrázku ji poznáš podle hustoty siločar: kde jsou nejblíž u sebe, tam je pole nejsilnější. U tyčového magnetu vystupují siločáry ze severního <b>pólu</b> na jednom konci a vracejí se do jižního na druhém. U konců se tlačí k sobě."
+    text: "Sílu pole v jednom místě udává <b>magnetická indukce B</b>. Její jednotkou je <b>tesla</b> (T). Na obrázku ji poznáš podle hustoty siločar: kde jsou nejblíž u sebe, tam je pole nejsilnější. U tyčového magnetu vystupují siločáry ze severního <b>pólu</b> na jednom konci a vracejí se do jižního na druhém. U konců se tlačí k sobě."
   va4:
     nazev: "Síla na vodič v poli"
     text: "Na vodič s proudem v cizím magnetickém poli působí síla. Když je vodič kolmo k poli, platí <b>F = B · I · l</b>. Dosaď indukci v teslech, proud v ampérech a délku v metrech, síla vyjde v <b>newtonech</b> (N). Směr síly určuje směr proudu a směr pole. Obrať jedno z nich a síla zamíří opačně. Na tom stojí elektromotory."
@@ -41,7 +41,7 @@ karty:
     priklad: "L = 0,2 H, proud klesne o 3 A za 0,05 s: U = 0,2 · 3 / 0,05 = 12 V."
   vb6:
     nazev: "Kam s energií cívky"
-    text: "V magnetickém poli cívky je uložená energie a při vypnutí musí někam odejít. Když proudu nedáš jinou cestu, vznikne <b>napěťová špička</b>, která zničí tranzistor nebo opálí kontakt. Cestu nabídne <b>dioda</b> zapojená vedle cívky. Při provozu je obráceně, proto nevede. Pomáhá i zhášecí rezistor nebo varistor."
+    text: "V magnetickém poli cívky je uložená energie a při vypnutí musí někam odejít. Když proudu nedáš jinou cestu, vznikne <b>napěťová špička</b>, která zničí tranzistor nebo opálí kontakt. U stejnosměrné cívky nabídne cestu <b>dioda</b> vedle ní. Za provozu je v závěrném směru, proto nevede. Pomáhá i zhášecí rezistor nebo varistor."
   vb7:
     nazev: "Kde indukce pracuje"
     text: "Střídavý proud v cívce vytváří pole, které se pořád mění. Stačí dát do něj druhou cívku a objeví se v ní napětí, tak pracuje <b>transformátor</b>. Když do něj dáš kovové dno hrnce, vzniknou v něm proudy a zahřejí ho, tak pracuje <b>indukční deska</b>. Topidlo a žárovka jen hřejí odporem, akumulátor pracuje chemicky."
@@ -57,7 +57,7 @@ karty:
     text: "Rotor většího generátoru je elektromagnet. Napájí ho <b>stejnosměrný budicí proud</b>, aby jeho póly zůstávaly pořád stejné. Větší budicí proud znamená silnější pole. U generátoru, který pracuje sám, se tím řídí napětí. Kmitočet se tak nezmění, ten určují otáčky a počet pólů."
   vc4:
     nazev: "Fázování k síti"
-    text: "Síť je jako rozjetý vlak: kdo chce nastoupit, musí jet stejně rychle a být ve správném místě. Vlna napětí generátoru musí být stejně vysoká jako vlna sítě, kmitat stejně rychle a procházet nulou ve stejný okamžik. Místu, kde vlna ve svém kmitu právě je, se říká <b>fáze</b>. Když něco nesedí, vznikne při připojení ráz proudu."
+    text: "Síť je jako rozjetý vlak: kdo chce nastoupit, musí jet stejně rychle a být ve správném místě. Vlna napětí generátoru musí být stejně vysoká jako vlna sítě, kmitat stejně rychle a procházet nulou ve stejný okamžik a stejným směrem. Místu, kde vlna ve svém kmitu právě je, se říká <b>fáze</b>. Když něco nesedí, vznikne při připojení ráz proudu."
   vc5:
     nazev: "Účinnost soustrojí"
     text: "Voda dodá soustrojí <b>příkon P₁</b>, generátor odevzdá <b>výkon P₂</b>. Účinnost η je jejich podíl, η = P₂ / P₁. Zbytek se ztratí třením, teplem a prouděním. Potřebný příkon spočítáš <b>P₁ = P₂ / η</b> a musí být vždycky větší než výkon. Účinnost dosazuj jako desetinné číslo, 80 % je 0,8."
@@ -99,7 +99,7 @@ otazky:
   a07:
     karty: [va6]
     proc: "Přehřívá se proto, že proud v odporu vinutí mění energii v teplo. Ztráty jsou P = R · I², takže dvojnásobný proud hřeje čtyřikrát víc. Teplota navíc zvýší odpor drátu, proud klesne a magnet slábne. Proto zdvih na hrázi po pár minutách břemeno pustil."
-    omyly: ["Pole železo netaví, to by muselo mít přes 1 500 °C. Teplo vzniká v drátu vinutí.", "Jádro i vinutí stojí, nic se o sebe netře. Tření hřeje ložiska motorů, ne elektromagnet.", "Obyčejný zdroj drží napětí stálé. Zahřátému vinutí roste odpor, takže proud naopak klesá."]
+    omyly: ["Pole samo železo netaví, to taje až kolem 1 500 °C. Teplo vzniká v drátu vinutí.", "Jádro i vinutí stojí, nic se o sebe netře. Tření hřeje ložiska motorů, ne elektromagnet.", "Obyčejný zdroj drží napětí stálé. Zahřátému vinutí roste odpor, takže proud naopak klesá."]
   a08:
     karty: [va3]
     proc: "Nejsilnější je pole na pólech, tedy na koncích magnetu. Siločáry tam z magnetu vystupují a zase se do něj vracejí, takže jsou nejhustší. Hustota siločar ukazuje sílu pole. Ověříš to na kancelářských sponkách: na koncích jich magnet udrží nejvíc, uprostřed skoro žádnou."

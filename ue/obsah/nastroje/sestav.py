@@ -343,6 +343,13 @@ def minihry():
     return out
 
 
+def dabing(mini, kapitoly):
+    """Seznam karet k namluvení v pořadí, v jakém je hráč potká. Klíč nahrávky je id karty, čte se jen text, ne příklad."""
+    karty = [y for x in mini.values() for y in ([x["karta"]] if "karta" in x else [t["karta"] for t in x.values()])]
+    karty += [y for k in kapitoly for y in k.get("vyklad", [])]
+    return [{"klic": x["id"], "kdo": x["kdo"], "nazev": x["nazev"], "text": re.sub(r"</?b>", "", x["text"])} for x in karty]
+
+
 def vyklad_ok(t, druh, kde):
     text_ok(t, druh, kde)
     m = re.search(r"\b(jsi \w+l|\w+l jsi|bys \w+l|\w+l bys|(první|druhá|třetí|čtvrtá|poslední) (možnost|odpověď)|správná odpověď|odpověď [A-D])\b", t)
@@ -497,7 +504,8 @@ def main():
         CHYBY.append("osnova nemá 29 různých městských částí")
     vystup = {os.path.join(KOREN, "kapitoly", k["id"] + ".json"): k for k in hotove.values()}
     vystup[os.path.join(KOREN, "index.json")] = index
-    vystup[os.path.join(KOREN, "minihry.json")] = minihry()
+    mini = vystup[os.path.join(KOREN, "minihry.json")] = minihry()
+    vystup[os.path.join(KOREN, "dabing_vyklad.json")] = dabing(mini, sorted(hotove.values(), key=lambda k: k["poradi"]))
     for cesta, data in vystup.items():
         novy = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
         stary = open(cesta, encoding="utf-8").read() if os.path.exists(cesta) else ""

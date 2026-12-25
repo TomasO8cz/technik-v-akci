@@ -44,7 +44,7 @@ karty:
     nazev: "Kde sběrnice žila a kde žije dál"
     text: "Kolem roku 1990 se počítače běžně propojovaly tenkým koaxiálním kabelem. Síť se jmenovala <b>10Base2</b> neboli tenký Ethernet. Pak switche zlevnily a z počítačových sítí sběrnici skoro úplně vytlačila hvězda. Princip společného vedení přežil jinde: v autech se jmenuje CAN a najdeš ho i v chytrých domech."
   vd1:
-    nazev: "Kruh"
+    nazev: "Kruhová topologie"
     text: "V <b>kruhu</b> nemá síť začátek ani konec. Každý počítač zná jen souseda před sebou a souseda za sebou. Od jednoho zprávu dostane a druhému ji předá, takže data obíhají pořád <b>stejným směrem</b> a projdou každým počítačem. Příjemce si je zkopíruje a odesílatel je po celém oběhu odstraní."
   vd2:
     nazev: "Token, povolení vysílat"
@@ -79,7 +79,7 @@ karty:
     priklad: "Sedm zařízení: 7 · 6 = 42 konců kabelu, 42 / 2 = 21 spojů."
   vf3:
     nazev: "Když jedna cesta nestačí"
-    text: "V mesh vede mezi dvěma místy víc cest. Když se jedna linka přeruší, zařízení pošlou data jinudy a uživatel to skoro nepozná. Takové rezervě navíc se říká <b>redundance</b>. Čím víc nezávislých cest, tím těžší je síť položit. Žádná jiná topologie jich nemá tolik."
+    text: "V mesh vede mezi dvěma místy víc cest. Když se jedna linka přeruší, zařízení pošlou data jinudy a uživatel to skoro nepozná. Takové rezervě navíc se říká <b>redundance</b>. Čím víc nezávislých cest, tím hůř se dá síť vyřadit. Žádná jiná topologie jich nemá tolik, proto má mesh spolehlivost <b>maximální</b>."
   vf4:
     nazev: "Komu se mesh vyplatí"
     text: "Každý spoj v mesh znamená kabel, dva porty a nastavení. Spojů přibývá mnohem rychleji než zařízení, proto je mesh ze všech topologií <b>nejdražší a nejsložitější</b>. Vyplatí se tam, kde by výpadek stál ještě víc: v páteři velkých sítí, ve <b>WAN</b>, tedy síti mezi městy, nebo v energetice a u záchranářů."
@@ -106,7 +106,7 @@ karty:
     text: "Náročnost správy říká, kolik práce dá síť nastavit a udržet v chodu. <b>Sběrnice a hvězda</b> ji mají nízkou, není tam skoro co nastavovat. <b>Kruh a strom</b> střední, hlídáš oběh tokenu nebo několik pater switchů. <b>Mesh</b> vysokou, protože má spoustu spojů a cest."
   vh4:
     nazev: "Co se používá dnes"
-    text: "V běžné LAN vyhrála <b>hvězda</b>. Podniky a kampusy, tedy areály s víc budovami, skládají hvězdy do <b>stromu</b>. <b>Mesh</b> drží páteře a sítě, které nesmějí vypadnout. Topologie, které může zastavit jediná porucha kabelu nebo uzlu, z LAN skoro zmizely a potkáš je spíš v muzeu."
+    text: "V běžné LAN vyhrála <b>hvězda</b>. Podniky a kampusy, tedy areály s víc budovami, skládají hvězdy do <b>stromu</b>. <b>Mesh</b> drží páteře a sítě, které nesmějí vypadnout. Sběrnice a kruh, které zastaví porucha kabelu kdekoli v síti, z LAN skoro zmizely a potkáš je spíš v muzeu."
 
 otazky:
   a01:
@@ -350,7 +350,7 @@ otazky:
     omyly: ["Sběrnice je levnější, ale jediná porucha kabelu ji celou zastaví. Dnes je historická.", "Kruh je v LAN okrajový. Porucha jednoho uzlu může zastavit všechny.", "Full mesh je spolehlivější, ale na běžnou síť zbytečně drahá a složitá."]
   h03:
     karty: [vh2]
-    proc: "Kruhová topologie má cenu střední. Nepotřebuje zdaleka tolik spojů jako mesh, ale na samotný jeden kabel jako sběrnice se nezmůže. Kruh je vůbec uprostřed tabulky, střední má i spolehlivost a náročnost správy."
+    proc: "Kruhová topologie má cenu střední. Nepotřebuje zdaleka tolik spojů jako mesh, ale s jedním společným kabelem jako sběrnice si nevystačí. Kruh je vůbec uprostřed tabulky, střední má i spolehlivost a náročnost správy."
     omyly: ["Nízkou cenu má sběrnice, které stačí jeden kabel a žádné další prvky.", "Velmi vysokou cenu má mesh, protože se platí spoj mezi každou dvojicí.", "Slovem maximální srovnání označuje spolehlivost mesh. Cenu tak neoznačuje u žádné topologie."]
   h04:
     karty: [vh3]
@@ -374,7 +374,7 @@ otazky:
     omyly: ["Maximální spolehlivost má mesh se spoustou záložních cest.", "Nízkou spolehlivost má sběrnice. Proti ní má kruh výhodu, že v něm nevznikají kolize.", "Vysokou spolehlivost mají hvězda a strom, kde vadný kabel odpojí jen část sítě."]
   h09:
     karty: [vh4, vc3, vd3]
-    proc: "Převážně historické jsou v LAN sběrnice a kruh. Mají stejnou slabinu: jediná porucha může zastavit úplně všechny. Standardem se místo nich stala hvězda. Kruh se drží v optických sítích operátorů a princip sběrnice v autech, ale v běžné LAN je potkáš výjimečně."
+    proc: "Převážně historické jsou v LAN sběrnice a kruh. Mají stejnou slabinu: jeden vadný kabel může zastavit úplně všechny. Standardem se místo nich stala hvězda, kde vadný kabel odpojí jen jeden počítač. Kruh se drží v optických sítích operátorů a princip sběrnice v autech, ale v běžné LAN je potkáš výjimečně."
     omyly: ["Hvězda je dnes standard a strom z ní skládá velké podnikové sítě. Obě se běžně používají.", "Mesh drží páteřní sítě a hvězda je skoro v každé kanceláři. Historická není ani jedna.", "Strom mají podniky a kampusy, mesh páteřní sítě. Obě se používají dál."]
   h10:
     karty: [vh2, ve4]

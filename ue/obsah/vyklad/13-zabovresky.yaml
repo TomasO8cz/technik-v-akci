@@ -55,7 +55,7 @@ karty:
     priklad: "Výška 4 dílky po 5 V je 20 V, amplituda 10 V. Vlna dlouhá 8 dílků po 0,5 ms trvá 4 ms: f = 1 / 0,004 s = 250 Hz."
   vc2:
     nazev: "Kam vede zem sondy"
-    text: "Černá svorka sondy se jmenuje <b>zem</b>. Uvnitř osciloskopu je spojená s kostrou a přes vidlici s <b>ochranným vodičem</b>. Čeho se dotkne, to spojí se zemí. Spotřebič ze sítě proto napájej přes <b>oddělovací transformátor</b>, nebo měř <b>diferenciální sondou</b>, která tuhle svorku nepotřebuje. Osciloskop zůstává vždy uzemněný."
+    text: "Černá svorka sondy se jmenuje <b>zem</b>. Uvnitř osciloskopu je spojená s kostrou a přes vidlici s <b>ochranným vodičem</b>. Čeho se dotkne, to spojí se zemí. Spotřebič ze sítě proto napájej přes <b>oddělovací transformátor</b>, nebo měř <b>diferenciální sondou</b>, která tuhle svorku nepotřebuje. Osciloskop zůstává uzemněný a pod napětím měří jen odborník."
   vc3:
     nazev: "Sonda 10 : 1"
     text: "V sondě s označením <b>10 : 1</b> je dělič napětí. Do osciloskopu pustí jen <b>desetinu</b>, takže zvládneš i vyšší napětí. Má taky větší odpor než obyčejný kabel, a proto si z obvodu bere méně proudu. Stejný poměr nastav na osciloskopu, ať číslo přepočítá zpátky."
@@ -177,7 +177,7 @@ otazky:
   c04:
     karty: [vc2]
     proc: "Zem sondy je spojená s ochranným vodičem, takže na fázi vznikne zkrat. Proud by tekl z fáze přes svorku a kostru osciloskopu do ochranného kolíku zásuvky. Zničil by sondu, možná i přístroj, a oblouk může popálit. Měřený spotřebič se proto napájí přes oddělovací transformátor, nebo se použije diferenciální sonda. Osciloskop se od ochranného vodiče nikdy neodpojuje."
-    omyly: ["Místo měření by přišel zkrat. Žádné napětí, ani dvojnásobné, bys nepřečetl nebo nepřečetla.", "Kmitočet sítě určují elektrárny. Sonda ho změnit nemůže.", "Co osciloskop zobrazí, určuje nastavení vstupu. Svorka na fázi by udělala zkrat bez ohledu na něj."]
+    omyly: ["Místo měření by přišel zkrat, takže z obrazovky žádné napětí nepřečteš, ani dvojnásobné.", "Kmitočet sítě určují elektrárny. Sonda ho změnit nemůže.", "Co osciloskop zobrazí, určuje nastavení vstupu. Svorka na fázi by udělala zkrat bez ohledu na něj."]
   c05:
     karty: [vc3]
     proc: "Sonda 10 : 1 zmenší napětí desetkrát a méně zatíží obvod. Do osciloskopu tak přivedeš i signál, který by na něj byl moc velký. Její velký odpor si z obvodu bere jen nepatrný proud, takže měření nezmění to, co chceš vidět. Nezapomeň nastavit stejný poměr i na osciloskopu, jinak uvidíš hodnoty desetkrát menší."

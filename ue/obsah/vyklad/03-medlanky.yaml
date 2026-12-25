@@ -105,7 +105,7 @@ otazky:
   a07:
     karty: [va7]
     proc: "Soukromá je adresa 172.20.5.1. Prostřední rozsah jde od 172.16 do 172.31 a dvacítka leží uvnitř. V internetu se taková adresa nepoužívá, proto ji může mít tisíc firem najednou a ven je všechny pustí až NAT v routeru."
-    omyly: ["Začátek 172 klame. Soukromé je jen druhé číslo 16 až 31, čtyřicítka je už mimo.", "8.8.8.8 je veřejná adresa známého DNS serveru v internetu.", "Číslem 193 žádný soukromý rozsah nezačíná. Tahle adresa je veřejná, jen začátek 192.168 je podobný."]
+    omyly: ["Začátek 172 klame. Soukromé jsou jen adresy s druhým číslem 16 až 31, čtyřicítka je už mimo.", "8.8.8.8 je veřejná adresa známého DNS serveru v internetu.", "Číslem 193 žádný soukromý rozsah nezačíná. Tahle adresa je veřejná, jen začátek 192.168 je podobný."]
   a08:
     karty: [va5]
     proc: "DHCP přidělí IP adresu, masku, výchozí bránu a adresu DNS. Tyhle čtyři věci počítač potřebuje, aby věděl, kdo je, kdo jsou sousedé, kudy se jde ven a kdo mu přeloží jména. Proto stačí zapojit kabel a síť jede bez psaní čísel."
@@ -189,7 +189,7 @@ otazky:
     omyly: ["Začínat jménem je začínat od konce. Když nejde, může za to kterýkoli článek před ním.", "Bez kabelu neodpoví ani brána, kabel proto patří na začátek. A monitor na připojení vliv nemá.", "Adresa v internetu je skoro na konci řetězu. Tiskárna mezi tebou a internetem vůbec není."]
   c06:
     karty: [vc5]
-    proc: "Nastavení počítače vypíše příkaz ipconfig. Ukáže IP adresu, masku i bránu a s dodatkem /all také DNS a adresu MAC. Hodí se jako první krok: hned je vidět třeba adresa 169.254, tedy že se neozvalo DHCP. V Linuxu slouží příkaz ip addr."
+    proc: "Nastavení počítače vypíše příkaz ipconfig. Ukáže IP adresu, masku i bránu a s dodatkem /all také DNS a adresu MAC. Hodí se jako první krok: hned je vidět třeba adresa 169.254, tedy že se neozvalo DHCP. V Linuxu ukáže adresu a masku příkaz ip addr, bránu příkaz ip route."
     omyly: ["ping jen zkouší, jestli cíl odpovídá. Nastavení tvého počítače nevypíše.", "tracert ukáže routery na cestě k cíli, ne masku a bránu v počítači.", "format smaže disk nebo flešku. Se sítí nemá nic společného, na zkoušku ho nikdy nespouštěj."]
   c07:
     karty: [vc5]
@@ -206,4 +206,4 @@ otazky:
   c10:
     karty: [vc4]
     proc: "Router vybírá cestu podle cílové IP adresy a směrovací tabulky. Potřebuje vědět jen to, kam paket jde. V tabulce najde nejpřesnější odpovídající síť a pošle ho příslušným směrem. Když žádná nesedí, použije výchozí cestu."
-    omyly: ["Adresa MAC platí jen na jednom úseku. Vzdálený router ji cílovému počítači vůbec nevidí.", "Zdrojová adresa říká, odkud paket přišel. Hodí se pro odpověď, ale cestu k cíli neurčí.", "Router obsah nečte. Jestli se přenáší obrázek, nebo film, je mu jedno."]
+    omyly: ["Adresa MAC platí jen na jednom úseku. Vzdálený router MAC adresu cílového počítače vůbec nezná.", "Zdrojová adresa říká, odkud paket přišel. Hodí se pro odpověď, ale cestu k cíli neurčí.", "Router obsah nečte. Jestli se přenáší obrázek, nebo film, je mu jedno."]

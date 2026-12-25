@@ -8,7 +8,7 @@ karty:
     priklad: "Na plochu 4 m² dopadá 1 200 lm: E = 1 200 / 4 = 300, tedy 300 lx."
   va3:
     nazev: "Když světlo couvne"
-    text: "Světlo z malého zdroje se s vzdáleností rozbíhá do <b>šířky i do výšky</b>. Stejné množství světla pak musí pokrýt mnohem větší plochu. Plocha roste s druhou mocninou vzdálenosti a osvětlenost stejně rychle klesá."
+    text: "Světlo z malého zdroje se se vzdáleností rozbíhá do <b>šířky i do výšky</b>. Stejné množství světla pak musí pokrýt mnohem větší plochu. Plocha roste s druhou mocninou vzdálenosti a osvětlenost stejně rychle klesá."
     priklad: "Třikrát dál: plocha je 3 · 3 = 9krát větší, osvětlenost klesne na devítinu."
   va4:
     nazev: "Kolik světla je z jednoho wattu"
@@ -19,7 +19,7 @@ karty:
     text: "Číslo <b>Ra</b> říká, jak věrně ve světle vypadají barvy. Nejvyšší hodnota je 100, tu má třeba žárovka. Čím je číslo nižší, tím víc odstínů ve světle chybí a věci vypadají jinak než na denním světle. S příkonem, účinností ani životností to nemá nic společného."
   va6:
     nazev: "Barva světla v kelvinech"
-    text: "Odstín bílého světla se udává v <b>kelvinech</b> (K). Funguje to opačně, než by ses čekalo. <b>Nízké</b> číslo je teplé, nažloutlé světlo, které uklidňuje. Kolem 4 000 K je bílá neutrální. <b>Vysoké</b> číslo je studené, namodralé světlo, které spíš probouzí."
+    text: "Odstín bílého světla se udává v <b>kelvinech</b> (K). Funguje to opačně, než by se čekalo. <b>Nízké</b> číslo je teplé, nažloutlé světlo, které uklidňuje. Kolem 4 000 K je bílá neutrální. <b>Vysoké</b> číslo je studené, namodralé světlo, které spíš probouzí."
     priklad: "Svíčka má kolem 1 900 K, denní světlo v poledne kolem 6 000 K."
   va7:
     nazev: "Kolik ušetří nová svítidla"
@@ -65,10 +65,10 @@ karty:
   vc5:
     nazev: "Opakování: řazení a výdrž baterie"
     text: "Odpory <b>v sérii</b> se sčítají, dva stejné <b>paralelně</b> dají polovinu jednoho. U kondenzátorů je to obráceně: paralelně se sčítají, dva stejné v sérii dají polovinu. Výdrž baterie dostaneš dělením: ampérhodiny ampéry, nebo kilowatthodiny kilowatty. Vyjdou hodiny, na minuty je vynásob šedesáti."
-    priklad: "Dva odpory 20 Ω paralelně jsou 10 Ω, s dalšími 20 Ω v sérii 30 Ω. Baterie 40 Ah při 4 A: 40 / 4 = 10 hodin. Zásoba 2 kWh při 4 kW: 2 / 4 = 0,5 h, tedy 30 minut."
+    priklad: "Dva odpory 20 Ω paralelně jsou 10 Ω, s dalšími 20 Ω v sérii 30 Ω. Baterie 40 Ah při 4 A: 40 / 4 = 10 hodin. Zásoba 2 kWh při 4 kW: 2 / 4 = 0,5 hodiny, tedy 30 minut."
   vc6:
     nazev: "Opakování: cívka a kondenzátor"
-    text: "V cívce vzniká napětí, jen když se <b>mění magnetický tok</b>, který jí prochází. Čím rychlejší změna, tím větší napětí. Proud blesku se mění tak rychle, že napětí vznikne i na rovném drátu, a <b>delší drát ho má víc</b>. Kondenzátor brzdí střídavý proud <b>reaktancí</b>. Ta je nepřímo úměrná kmitočtu. U cívky s kmitočtem naopak roste."
+    text: "V cívce se napětí indukuje, jen když se <b>mění magnetický tok</b>, který jí prochází. Čím rychlejší změna, tím větší napětí. Proud blesku se mění tak rychle, že napětí vznikne i na rovném drátu, a <b>delší drát ho má víc</b>. Kondenzátor brzdí střídavý proud <b>reaktancí</b>. Ta je nepřímo úměrná kmitočtu. U cívky s kmitočtem naopak roste."
     priklad: "Třikrát vyšší kmitočet: reaktance kondenzátoru klesne na třetinu, reaktance cívky stoupne na trojnásobek."
   vc7:
     nazev: "Opakování: součástky v elektronice"
@@ -219,7 +219,7 @@ otazky:
     omyly: ["Na dvojnásobek by stoupla reaktance cívky. Kondenzátor se chová opačně.", "Stejný zůstane odpor obyčejného rezistoru. Reaktance na kmitočtu závisí.", "Na čtvrtinu by klesla, kdyby byl kmitočet čtyřikrát vyšší."]
   c12:
     karty: [vc9]
-    proc: "Mezi dvěma fázemi je asi 400 V. Říká se tomu sdružené napětí. Fáze nejsou nahoře ve stejnou chvíli, jsou proti sobě posunuté o třetinu periody. Napětí mezi nimi je proto větší než 230 V, ale ne dvojnásobné. Vychází odmocnina ze tří krát, tedy asi 1,73krát. Zopakuj si Brno-sever."
+    proc: "Mezi dvěma fázemi je asi 400 V. Říká se tomu sdružené napětí. Fáze nejsou nahoře ve stejnou chvíli, jsou proti sobě posunuté o třetinu periody. Napětí mezi nimi je proto větší než 230 V, ale ne dvojnásobné. Poměr je odmocnina ze tří, tedy asi 1,73. Zopakuj si Brno-sever."
     postup: ["Známe fázové napětí 230 V.", "Sdružené napětí je asi 1,73krát větší.", "230 · 1,73 je asi 398, zaokrouhleně 400 V."]
     omyly: ["460 V by vyšlo, kdyby obě fáze měly špičku ve stejnou chvíli proti sobě. Jsou ale posunuté jen o třetinu periody.", "230 V je jen mezi fází a středním vodičem.", "Asi 325 V je špičková hodnota napětí 230 V, ne napětí mezi fázemi."]
   c13:

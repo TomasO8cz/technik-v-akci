@@ -125,7 +125,7 @@ otazky:
     omyly: ["4,45 vyjde, když průřez násobíš místo dělení. Tlustší vodič by pak vedl hůř.", "7,1 Ω je desetkrát víc, chyba je v desetinné čárce.", "0,07 Ω je desetkrát méně, zase ujela desetinná čárka."]
   b02:
     karty: [vb2, vb1]
-    proc: "Odpor klesne na polovinu. Ve vzorci R = ρ · l / S je průřez dole, takže odpor klesá tolikrát, kolikrát průřez vzroste. Je to, jako bys vedle sebe položil dva stejné dráty a proud si je rozdělil."
+    proc: "Odpor klesne na polovinu. Ve vzorci R = ρ · l / S je průřez dole, takže odpor klesá tolikrát, kolikrát průřez vzroste. Je to stejné, jako když vedle sebe vedou dva stejné dráty a proud se mezi ně rozdělí."
     omyly: ["Dvojnásobný odpor by měl vodič dvakrát delší, ne dvakrát tlustší.", "Na průřezu záleží vždycky. Proto se na velké proudy používají tlusté kabely.", "Na čtvrtinu by odpor klesl při dvojnásobném průměru, protože ten dává čtyřnásobný průřez."]
   b03:
     karty: [vb3]
@@ -147,7 +147,7 @@ otazky:
     omyly: ["6 vyjde, když proud dělíš odporem. Úbytek se počítá násobením.", "14 je součet odporu a proudu, a ty se sčítat nedají.", "2,4 V je desetkrát méně, ujela desetinná čárka."]
   b07:
     karty: [vb4]
-    proc: "V kabelu vzniká 288 W tepla. Větší proud ztrácí na kabelu víc napětí a zároveň ho tam teče víc, proto je ve vzorci na druhou. Je to výkon malého přímotopu, takový kabel se musí hřát."
+    proc: "V kabelu vzniká 288 W tepla. Proud je ve vzorci na druhou, protože větší proud znamená i větší úbytek napětí na kabelu a výkon je úbytek krát proud. Je to výkon malého přímotopu, takový kabel se musí hřát."
     postup: ["P = R · I².", "Nejdřív mocnina: 12² = 144.", "P = 2 · 144 = 288 W."]
     omyly: ["24 je úbytek napětí ve voltech, 2 Ω · 12 A. Výkon dostaneš, až ho ještě jednou vynásobíš proudem.", "576 vyjde, když dvojku umocníš taky. Na druhou je ale jen proud.", "6 vyjde, když proud dělíš odporem. Výkon tak nespočítáš."]
   b08:
@@ -170,7 +170,7 @@ otazky:
     omyly: ["375 vyjde, když watty dělíš hodinami. Energie se ale počítá násobením.", "0,375 vyjde, když kilowatty dělíš hodinami místo násobení.", "60 kWh je desetkrát víc, ujela desetinná čárka při převodu na kilowatty."]
   c02:
     karty: [vc1]
-    proc: "Na rezistoru se mění v teplo 90 W. Napětí neznáš, proto se hodí vzorec s odporem a proudem. Proud je v něm na druhou, protože určuje jak sám sebe, tak i napětí na rezistoru."
+    proc: "Na rezistoru se mění v teplo 90 W. Napětí neznáš, proto se hodí vzorec s odporem a proudem. Proud je v něm na druhou, protože výkon je napětí krát proud a napětí na rezistoru je samo R · I."
     postup: ["P = R · I².", "3² = 9.", "P = 10 · 9 = 90 W."]
     omyly: ["30 je napětí na rezistoru ve voltech, 10 Ω · 3 A. Chybí druhá mocnina proudu.", "300 vyjde, když umocníš odpor místo proudu.", "3,3 vyjde, když odpor dělíš proudem. Výkon tak nespočítáš."]
   c03:

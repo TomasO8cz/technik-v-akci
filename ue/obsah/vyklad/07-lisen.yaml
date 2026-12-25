@@ -16,11 +16,11 @@ karty:
     priklad: "10 Ω a 20 Ω na 6 V: celkem 30 Ω, I = 6 V / 30 Ω = 0,2 A. Na 20 Ω je U = 20 Ω · 0,2 A = 4 V."
   va5:
     nazev: "Svorka, která topí"
-    text: "Uvolněná nebo zoxidovaná svorka je <b>odpor navíc v sérii</b>. Říká se mu přechodový. Změříš na ní úbytek napětí, změříš proud a vydělíš: <b>R = U / I</b>. Vyjdou setiny ohmu, a přesto při velkém proudu topí, protože teplo je <b>P = R · I²</b>. Dotahuje a čistí se vždy na vypnutém zařízení."
+    text: "Uvolněná nebo zoxidovaná svorka je <b>odpor navíc v sérii</b>. Říká se mu přechodový. Změříš na ní úbytek napětí, změříš proud a vydělíš: <b>R = U / I</b>. Vyjde jen zlomek ohmu, a přesto při velkém proudu topí, protože teplo je <b>P = R · I²</b>. Dotahuje a čistí se vždy na vypnutém zařízení."
     priklad: "Úbytek 2 V při 10 A: R = 2 V / 10 A = 0,2 Ω. Teplo P = 0,2 · 10² = 20 W."
   va6:
     nazev: "Žárovka je taky rezistor"
-    text: "Odpor žárovky zjistíš ze štítku: <b>R = U² / P</b>. Výkon je dole, takže na stejné napětí má <b>větší výkon menší odpor</b>. V sérii ale na štítek nehleď. Všemi žárovkami teče stejný proud a výkon je <b>P = R · I²</b>, takže rozhoduje odpor. Kdo má větší výkon, ten víc svítí."
+    text: "Odpor žárovky zjistíš ze štítku: <b>R = U² / P</b>. Výkon je dole, takže na stejné napětí má <b>větší výkon menší odpor</b>. V sérii ale na štítek nehleď. Všemi žárovkami teče stejný proud a výkon je <b>P = R · I²</b>, takže rozhoduje odpor. Kdo při tom proudu bere větší výkon, ten víc svítí, i když má na štítku méně."
     priklad: "Žárovka 25 W na 230 V: R = 230² / 25 = 2 116 Ω. Rezistory 10 Ω a 30 Ω v sérii při 2 A: 40 W a 120 W."
   va7:
     nazev: "Hledání přerušeného vlákna"
@@ -73,11 +73,11 @@ karty:
     priklad: "Dole 1 kΩ a k němu spotřebič 1 kΩ: společně 0,5 kΩ. Dělič 1 kΩ a 1 kΩ na 12 V tak dá místo 6 V jen 4 V."
   vc6:
     nazev: "Články za sebou a vedle sebe"
-    text: "V <b>sérii</b> se sčítají <b>napětí</b> článků a kapacita zůstane jako u jednoho. <b>Paralelně</b> se sčítají <b>kapacity</b> a napětí zůstane jako u jednoho. Kapacita v ampérhodinách říká, jak dlouho baterie vydrží. Spojuj jen stejné a stejně nabité kusy, jinak se začnou nabíjet navzájem velkým proudem."
+    text: "V <b>sérii</b> se sčítají <b>napětí</b> článků a kapacita zůstane jako u jednoho. <b>Paralelně</b> se sčítají <b>kapacity</b> a napětí zůstane jako u jednoho. Kapacita v ampérhodinách říká, jak dlouho baterie vydrží. Vedle sebe spojuj jen stejné a stejně nabité kusy, jinak se začnou nabíjet navzájem velkým proudem."
     priklad: "Dvě baterie 6 V a 10 Ah: v sérii 12 V a 10 Ah, paralelně 6 V a 20 Ah."
   vc7:
     nazev: "Voltmetr a ampérmetr"
-    text: "Napětí je rozdíl <b>mezi dvěma body</b>, proto voltmetr přiložíš dvěma hroty ke koncům měřené součástky a obvod nerozpojuješ. Má velký odpor, takže mu skoro žádný proud neteče. Ampérmetr počítá proud, který jím <b>projde</b>, a proto se vkládá přímo do cesty. Na živém obvodu měří jen člověk s kvalifikací."
+    text: "Napětí je rozdíl <b>mezi dvěma body</b>, proto voltmetr přiložíš dvěma hroty ke koncům měřené součástky a obvod nerozpojuješ. Má velký odpor, takže mu skoro žádný proud neteče. Ampérmetr měří proud, který jím <b>projde</b>, a proto se vkládá přímo do cesty, a to při vypnutém napájení. Vedle zdroje ho nepřipojuj, byl by to zkrat. Na živém obvodu měří jen člověk s kvalifikací."
 
 otazky:
   a01:

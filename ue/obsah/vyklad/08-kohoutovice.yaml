@@ -4,21 +4,21 @@ karty:
     text: "V každé látce je kladný i záporný náboj, obvykle stejně. Když se dva materiály <b>třou a pak se od sebe oddělí</b>, část elektronů zůstane na tom druhém. Kdo elektrony získal, je záporný, kdo o ně přišel, je kladný. Pokud náboj nemá kudy odtéct, sedí na místě a s každým dalším třením přibývá."
   va2:
     nazev: "Síla mezi náboji"
-    text: "Stejná znaménka se od sebe <b>odstrkují</b>, opačná se k sobě <b>táhnou</b>. Jak silně, říká Coulombův zákon: síla klesá s <b>druhou mocninou vzdálenosti</b>. Když jsou náboje dál, síla rychle slábne, a když se přiblíží, stejně rychle roste. Kolikrát se změní vzdálenost, tolikrát změnu ještě jednou vynásob."
+    text: "Stejná znaménka se od sebe <b>odstrkují</b>, opačná se k sobě <b>táhnou</b>. Jak silně, říká Coulombův zákon: síla klesá s <b>druhou mocninou vzdálenosti</b>. Když jsou náboje dál, síla rychle slábne, a když se přiblíží, stejně rychle roste. To, kolikrát se změní vzdálenost, vynásob samo sebou a tolikrát se změní síla."
     priklad: "Třikrát větší vzdálenost: síla je 3² = 9krát menší. Třikrát menší vzdálenost: síla je 9krát větší."
   va3:
     nazev: "Rána, o které nevíš"
     text: "Výboj z prstu ucítíš, až když máš na sobě <b>několik tisíc voltů</b>. Izolační vrstvy v čipu jsou ale tisíckrát tenčí než vlas a prorazí je i <b>pár stovek voltů</b>, u citlivých součástek ještě míň. Čip navíc nemusí odejít hned. Někdy ho výboj jen naruší a deska selže až za týdny."
   va4:
     nazev: "Náramek a jeho odpor"
-    text: "Antistatický náramek spojuje tělo se zemí, takže náboj průběžně odtéká. V přívodu je schválně odpor asi <b>1 MΩ</b>, tedy milion ohmů. Statického náboje je málo, odteče i přes něj. Představ si ale, že se s náramkem na ruce dotkneš fáze. Bez odporu by tělem tekl do země velký proud. S ním ho Ohmův zákon omezí."
+    text: "Antistatický náramek spojuje tělo se zemí, takže náboj průběžně odtéká. V přívodu je schválně odpor asi <b>1 MΩ</b>, tedy milion ohmů. Statického náboje je málo, odteče i přes něj. Představ si ale, že se s náramkem na ruce dotkneš fáze. Bez odporu by tělem tekl do země velký proud. S ním ho Ohmův zákon omezí. Před úrazem tě ale neochrání, na zařízení pod napětím se nenosí."
     priklad: "Napětí 100 V a odpor 1 MΩ: I = 100 V / 1 000 000 Ω = 0,0001 A, tedy 0,1 mA. To skoro neucítíš."
   va5:
     nazev: "Kudy může náboj odtéct"
     text: "Igelit, vlna a běžné plasty náboj drží a samy se snadno nabíjejí. <b>Antistatické</b> materiály ho pomalu odvedou, stříbrný sáček navíc obsah stíní. Pomáhá i <b>vlhký vzduch</b>, protože na všem vytvoří tenoučkou vodivou vrstvu vody. V zimě topení vzduch vysuší a vrstva zmizí. Ve výrobě se proto drží vlhkost kolem 50 %."
   va6:
     nazev: "Kdy vzduch praskne"
-    text: "Vzduch je izolant, ale jen do určité meze. Té se říká <b>elektrická pevnost</b> a u vzduchu je asi <b>3 kV na milimetr</b>. Když je napětí na každý milimetr větší, přeskočí jiskra. Mezeru, kterou jiskra překoná, spočítáš <b>d = U / E</b>, kde E je elektrická pevnost. Hroty ji zmenšují, proto se vždy nechává velká rezerva."
+    text: "Vzduch je izolant, ale jen do určité meze. Té se říká <b>elektrická pevnost</b> a u vzduchu je asi <b>3 kV na milimetr</b>. Když je napětí na každý milimetr větší, přeskočí jiskra. Mezeru, kterou jiskra překoná, spočítáš <b>d = U / E</b>, kde E je elektrická pevnost. Od hrotů přeskočí ještě dál, proto se vždy nechává velká rezerva."
     priklad: "Napětí 12 kV: d = 12 kV / 3 kV/mm = 4 mm."
   va7:
     nazev: "Náboj na kovu a kovová klec"
@@ -33,21 +33,21 @@ karty:
     priklad: "0,33 µF = 330 nF. A 50 µF = 0,00005 F."
   vb3:
     nazev: "Energie v kondenzátoru"
-    text: "Nabitý kondenzátor má v sobě uloženou energii: <b>W = ½ · C · U²</b>. Polovina je ve vzorci proto, že napětí při nabíjení roste od nuly. Napětí je <b>na druhou</b>, a tak na něm záleží víc než na kapacitě. Kolikrát ho zvětšíš, tolikrát krát tolikrát vzroste energie. Kapacitu dosaď ve faradech, vyjdou jouly."
+    text: "Nabitý kondenzátor má v sobě uloženou energii: <b>W = ½ · C · U²</b>. Polovina je ve vzorci proto, že napětí při nabíjení roste od nuly. Napětí je <b>na druhou</b>, a tak na něm záleží víc než na kapacitě. To, kolikrát ho zvětšíš, vynásob samo sebou a tolikrát vzroste energie. Kapacitu dosaď ve faradech, vyjdou jouly."
     priklad: "200 µF na 100 V: W = 0,5 · 0,0002 · 100² = 1 J. Na trojnásobném napětí je energie devětkrát větší, 9 J."
   vb4:
     nazev: "Nebezpečný i bez zásuvky"
     text: "Izolant mezi deskami náboj nepustí, a tak kondenzátor zůstane nabitý, i když přístroj odpojíš. Klidně hodiny. Vybíjí se <b>přes rezistor</b>, který proud omezí a energii v klidu promění v teplo. Musí mít dost velký výkon. Kovový předmět proud neomezí a vznikne oblouk. Nakonec vždycky <b>změř</b>, že napětí je opravdu nulové."
   vb5:
     nazev: "Co čteš na pouzdře"
-    text: "Na pouzdře je kapacita a <b>nejvyšší dovolené napětí</b>. To není napětí, které kondenzátor dává, ale mez, kterou jeho izolace ještě snese. Elektrolytický kondenzátor má navíc <b>polaritu</b>, pruh značí mínus. Jeho izolací je tenká vrstva oxidu. Obrácené napětí ji rozkládá, uvnitř vzniká teplo a plyn a v uzavřeném pouzdře roste tlak."
+    text: "Na pouzdře je kapacita a <b>nejvyšší dovolené napětí</b>. To není napětí, které kondenzátor dává, ale mez, kterou jeho izolace ještě snese. Elektrolytický kondenzátor má navíc <b>polaritu</b>, u hliníkového pruh značí mínus, u tantalového plus. Jeho izolací je tenká vrstva oxidu. Obrácené napětí ji rozkládá, uvnitř vzniká teplo a plyn a v uzavřeném pouzdře roste tlak."
   vb6:
     nazev: "Desky, mezera a materiál"
     text: "Kapacitu určuje stavba kondenzátoru: <b>C = ε₀ · εᵣ · S / d</b>. S je plocha desek, d vzdálenost mezi nimi a ε říká, jak pomáhá materiál uprostřed. Co je ve zlomku nahoře, kapacitu zvětšuje, co je dole, zmenšuje. Napětí ve vzorci vůbec není. Proto se do kondenzátorů balí dlouhé fólie s tenoučkou izolací."
   vb7:
     nazev: "Kondenzátory vedle sebe a za sebou"
-    text: "S kondenzátory je to obráceně než s rezistory. <b>Paralelně</b> se kapacity <b>sčítají</b>, jako by se spojily plochy desek. V <b>sérii</b> platí součin lomeno součet: <b>C = C₁ · C₂ / (C₁ + C₂)</b>. Výsledek je menší než menší z nich, ale rozdělí si mezi sebe napětí."
-    priklad: "6 µF a 3 µF v sérii: C = 6 · 3 / (6 + 3) = 2 µF. Paralelně by to bylo 9 µF."
+    text: "S kondenzátory je to obráceně než s rezistory. <b>Paralelně</b> se kapacity <b>sčítají</b>, jako by se spojily plochy desek. V <b>sérii</b> platí součin lomeno součet: <b>C = C₁ · C₂ / (C₁ + C₂)</b>. Výsledek je menší než menší z nich, zato si kondenzátory rozdělí napětí."
+    priklad: "6 µF a 3 µF v sérii: 6 · 3 / (6 + 3) = 2, tedy C je 2 µF. Paralelně by to bylo 9 µF."
   vc1:
     nazev: "Časová konstanta"
     text: "Kondenzátor se přes rezistor plní jako sud přes hadici. Úzká hadice je velký odpor, velký sud velká kapacita. Rychlost udává časová konstanta <b>τ = R · C</b>, písmeno se čte tau. Ohmy krát farady dají sekundy. Napětí zdroje ve vzorci není: s vyšším se sice plní rychleji, ale má se také naplnit výš."
@@ -79,7 +79,7 @@ otazky:
   a02:
     karty: [va2]
     proc: "Souhlasně nabitá tělesa se odpuzují. Dva kladné náboje se od sebe tlačí a dva záporné také, přitahují se jen opačné. Uvidíš to na vlasech po sundání čepice: každý má stejný náboj, proto se rozestoupí a naježí."
-    omyly: ["Přitahují se náboje s opačnými znaménky, třeba kladný a záporný.", "Síla mezi náboji působí i na dálku přes vzduch. Nepůsobila by jen na těleso bez náboje.", "Teplota se vyrovnává vedením tepla, to s nábojem nesouvisí."]
+    omyly: ["Přitahují se náboje s opačnými znaménky, třeba kladný a záporný.", "Síla mezi náboji působí i na dálku přes vzduch. Nabitý hřeben dokonce přitáhne i papírky bez náboje.", "Teplota se vyrovnává vedením tepla, to s nábojem nesouvisí."]
   a03:
     karty: [va3]
     proc: "Čipu ublíží i napětí, které člověk vůbec nevnímá. Kůže reaguje až na několik tisíc voltů, ale tenké izolační vrstvy v čipu prorazí už stovky a někdy i desítky voltů. Technik tedy zničí desku a nic nepozná. Poškození se navíc může projevit až za čas, a proto se tak špatně hledá."
@@ -147,7 +147,7 @@ otazky:
   b08:
     karty: [vb7]
     proc: "Výsledná kapacita je 5 µF. V sérii je to, jako by se sečetly mezery mezi deskami, a větší mezera znamená menší kapacitu. Dva stejné kusy dají přesně polovinu. Vyplatí se to, když je potřeba vyšší napětí, protože se rozdělí mezi oba. U rezistorů je to obráceně."
-    postup: ["Vzorec pro sérii: C = C₁ · C₂ / (C₁ + C₂).", "C = 10 µF · 10 µF / 20 µF.", "C = 100 / 20 = 5 µF."]
+    postup: ["Vzorec pro sérii: C = C₁ · C₂ / (C₁ + C₂).", "Dosazeno v mikrofaradech: 10 · 10 / (10 + 10) = 100 / 20 = 5.", "C = 5 µF."]
     omyly: ["20 µF je součet, ten platí pro paralelní zapojení.", "10 µF má jeden sám. V sérii musí výsledek vyjít menší.", "100 je jen součin kapacit. Ještě se musí vydělit součtem 20."]
   b09:
     karty: [vb3]
@@ -161,7 +161,7 @@ otazky:
     omyly: ["47 vyjde, když násobíš jen stem. Čárka se posouvá o tři místa.", "4,7 vyjde, když násobíš jen deseti.", "4 700 vyjde, když násobíš deseti tisíci, čárka je o místo dál."]
   c01:
     karty: [vc1, vb2]
-    proc: "Časová konstanta je 1 s. Rezistor pouští do kondenzátoru jen malý proud a ten má poměrně velkou kapacitu, takže se plní pomalu, že by to šlo sledovat na voltmetru. Za jednu sekundu dosáhne asi 63 % napětí zdroje."
+    proc: "Časová konstanta je 1 s. Rezistor pouští do kondenzátoru jen malý proud a ten má poměrně velkou kapacitu, takže se plní tak pomalu, že to jde sledovat na voltmetru. Za jednu sekundu dosáhne asi 63 % napětí zdroje."
     postup: ["Převod: 10 kΩ = 10 000 Ω, 100 µF = 0,0001 F.", "Vzorec: τ = R · C.", "τ = 10 000 Ω · 0,0001 F = 1 s."]
     omyly: ["10 s je desetkrát víc. Vyšlo by pro rezistor 100 kΩ.", "0,1 s je desetkrát méně. Vyšlo by pro rezistor 1 kΩ.", "100 s je stokrát víc, chyba je v převodu mikrofaradů na farady."]
   c02:

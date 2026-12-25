@@ -4,7 +4,7 @@ karty:
     text: "Wi-Fi je rádio. <b>Kanál</b> je úsek pásma, na kterém síť vysílá. V jednu chvíli tam smí mluvit jen <b>jedno zařízení</b>, ostatní ho slyší a čekají, až domluví. Čím víc sítí je na kanálu, tím méně času na každou zbude. Silnější vysílač kanál neuvolní, jen je ho slyšet dál."
   va2:
     nazev: "Které kanály se překrývají"
-    text: "V pásmu 2,4 GHz jsou středy sousedních kanálů od sebe jen <b>5 MHz</b>. Jeden kanál je ale široký asi <b>20 MHz</b>, takže zasahuje i do těch vedlejších. Aby se dvě sítě nerušily, musí se čísla jejich kanálů lišit aspoň <b>o pět</b>."
+    text: "V pásmu 2,4 GHz jsou středy sousedních kanálů od sebe jen <b>5 MHz</b>. Jeden kanál je ale široký asi <b>20 MHz</b>, takže zasahuje i do těch vedlejších. Spolehlivě se nepřekrývají kanály, jejichž čísla se liší aspoň <b>o pět</b>."
     priklad: "Kanály 2 a 7: rozdíl 5 · 5 MHz = 25 MHz, to stačí. Kanály 2 a 4: 2 · 5 MHz = 10 MHz, ty se překrývají."
   va3:
     nazev: "Pásma 2,4, 5 a 6 GHz"
@@ -56,7 +56,7 @@ karty:
     text: "Název Wi-Fi si každý nastaví, jak chce. Útočník tak může postavit vlastní vysílač se <b>stejným názvem</b>, jaký má kavárna, a lidem podstrčit falešnou přihlašovací stránku. Silný signál ani vyšší rychlost pravost nedokazují. Jistotu má jen ten, komu síť patří. A heslo k tvému e-mailu žádná Wi-Fi nepotřebuje."
   vc4:
     nazev: "Když se heslo dostane ven"
-    text: "Ukradené heslo zkouší útočník hned a na všech službách, které ho napadnou. Zastaví ho jen to, že <b>přestane platit</b>, a rozhoduje rychlost. Druhá pojistka je <b>dvoufázové ověření</b>. Kromě hesla, které znáš, chce i něco, co <b>máš u sebe</b>: potvrzení v telefonu nebo bezpečnostní klíč."
+    text: "Ukradené heslo zkouší útočník hned a na všech službách, které ho napadnou. Nejjistěji ho zastaví to, že heslo <b>přestane platit</b>, a rozhoduje rychlost. Druhá pojistka je <b>dvoufázové ověření</b>. Kromě hesla, které znáš, chce i něco, co <b>máš u sebe</b>: potvrzení v telefonu nebo bezpečnostní klíč."
   vc5:
     nazev: "Ransomware a zálohy"
     text: "<b>Ransomware</b> je škodlivý program. Soubory zašifruje a za klíč k nim chce <b>výkupné</b>. Dostane se na všechno, k čemu má počítač právě přístup: do všech složek, na druhý oddíl disku i na připojenou flešku. Pomůže jen <b>záloha</b>, na kterou v tu chvíli nedosáhne."
@@ -133,7 +133,7 @@ otazky:
     karty: [vb2]
     proc: "Možností bude 26krát víc. Ke každému dosavadnímu heslu můžeš na konec připsat kterékoli z 26 písmen, takže z jednoho hesla je jich 26. U dvou znaků navíc už je to 26 · 26 = 676krát. Proto délka pomáhá tolik."
     postup: ["Osm náhodných znaků má 26⁸ možností.", "Devět znaků má 26 · 26⁸ možností.", "Poměr je 26, tedy 26krát víc."]
-    omyly: ["2krát víc by jich bylo, kdyby se vybíralo jen ze dvou znaků, třeba z nuly a jedničky.", "10krát víc by jich bylo u číslic 0 až 9. Tady se vybírá z písmen.", "52krát by platilo, kdyby se střídala malá i velká písmena, 2 · 26 = 52."]
+    omyly: ["2krát víc by jich bylo, kdyby se vybíralo jen ze dvou znaků, třeba z nuly a jedničky.", "10krát víc by jich bylo u číslic 0 až 9. Tady se vybírá z písmen.", "52krát by platilo, kdyby se vybíralo z malých i velkých písmen, tedy z 2 · 26 = 52 znaků."]
   b07:
     karty: [vb5]
     proc: "Host má v takové síti internet, ale nevidí domácí zařízení. Jeho telefon může být zavirovaný, a on o tom ani neví. Když zůstane oddělený, nemá se virus jak dostat k tvým počítačům, tiskárně ani fotkám na úložišti. A heslo k hlavní síti nemusíš nikomu říkat."

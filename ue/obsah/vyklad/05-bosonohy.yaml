@@ -47,7 +47,7 @@ karty:
     text: "Kdo svírá živý vodič, je kusem obvodu. Když ho chytíš, staneš se jím taky. První krok je proto vždycky <b>přerušit přívod</b>. Když to hned nejde a jde o nízké napětí, odsuň vodič něčím dlouhým, co <b>nevede proud a je suché</b>, a stůj na suchém místě. Kov, voda ani vlhká látka se na to nehodí."
   vc2:
     nazev: "Vysoké napětí: drž se dál"
-    text: "Vysoké napětí přeskočí i vzduchem a dřevěná tyč ho nezadrží. Kolem drátu na zemi se napětí rozlévá půdou, takže ho můžeš mít mezi oběma chodidly. To je <b>krokové napětí</b>. Vedení se navíc může samo znovu zapnout. Zůstaň <b>aspoň 20 metrů</b> daleko, nepouštěj blíž ani ostatní a volej tísňovou linku. K drátu smí jen energetici."
+    text: "Vysoké napětí přeskočí i vzduchem a dřevěná tyč ho nezadrží. Kolem drátu na zemi se napětí rozlévá půdou, takže ho můžeš mít mezi oběma chodidly. To je <b>krokové napětí</b>. Vedení se navíc může samo znovu zapnout. Zůstaň <b>aspoň 20 metrů</b> daleko, nepouštěj blíž ani ostatní a volej tísňovou linku. K drátu smí jen energetici. Když už stojíš blízko, odcházej drobnými krůčky."
   vc3:
     nazev: "Nereaguje? Volej"
     text: "Oslov ho a zatřes mu ramenem. Když nereaguje, hned volej a mobil dej na <b>hlasitý odposlech</b>, ať máš volné ruce. Záchranka má číslo <b>155</b>, hasiči 150, policie 158 a městská policie 156. Jednotné evropské číslo 112 přijme všechno. Operátor zůstane na lince a povede tě."
@@ -80,7 +80,7 @@ otazky:
   a04:
     karty: [va5]
     proc: "Uzemnit a zkratovat se musí vždy na vysokém napětí a na venkovním vedení. Dlouhé dráty venku chytí napětí indukcí od souběžného vedení a někdo ho může omylem pustit i z druhého konce. Když jsou vodiče spojené navzájem a se zemí, proud jde zkratovací soupravou, a ne přes člověka."
-    omyly: ["Krátký vypnutý obvod v bytě napětí odjinud většinou nedostane, proto to u svítidel nutné nebývá.", "Kvůli žárovce se zkratovací souprava nenasazuje. Stačí vypnout, počkat, až žárovka vychladne, a nesahat dovnitř objímky.", "Zkratovat baterii je naopak nebezpečné, tekl by obrovský proud. U ní se odpojují póly."]
+    omyly: ["Krátký vypnutý obvod v bytě napětí odjinud většinou nedostane, proto to u svítidel nutné nebývá.", "Kvůli žárovce se zkratovací souprava nenasazuje. Stačí vypnout, nejlíp i jistič, počkat, až žárovka vychladne, a nesahat do objímky.", "Zkratovat baterii je naopak nebezpečné, tekl by obrovský proud. U ní se odpojují póly."]
   a05:
     karty: [va6]
     proc: "Živé části v okolí zakryješ izolačním krytem, nebo k nim ohrazením zamezíš přístup. Je to páté pravidlo. Ruka se šroubovákem jednou sklouzne, i když dáváš pozor, a pak musí narazit na plast, ne na svorku pod napětím. Pozornost sama o sobě ochrana není."
@@ -137,7 +137,7 @@ otazky:
   b08:
     karty: [vb5]
     proc: "Chránič u běžných zásuvek smí mít vybavovací proud nejvýš 30 mA. Vypne tak většinou dřív, než proud unikající přes tělo do země ohrozí život. Je to ale jen doplňková ochrana. Když se někdo dotkne fáze a středního vodiče současně, proud se vrací celý a chránič nic nepozná. Proto se i s ním pracuje na vypnutém."
-    omyly: ["Proud 300 mA už může člověka zabít. Takové chrániče hlídají hlavně požár od vadné izolace.", "3 A je stonásobek dovolené hodnoty. Tělem jich ze zásuvky tolik ani neproteče, takže by chránič nevypnul ani při smrtelném úrazu.", "16 A je běžná hodnota jističe. Ten chrání vodiče před přehřátím, ne člověka před úrazem."]
+    omyly: ["Proud 300 mA už může člověka zabít. Takové chrániče hlídají hlavně požár od vadné izolace.", "3 A je stonásobek dovolené hodnoty. Tělem jich ze zásuvky tolik ani neproteče, takže by chránič nevypnul ani při smrtelném úrazu.", "16 A je běžná hodnota jističe. Hlídá přetížení a zkrat, ale proud v desítkách miliampérů, který teče tělem do země, vůbec nepozná."]
   b09:
     karty: [vb6]
     proc: "Prodlužku odpojíš, vyřadíš z používání a označíš, aby ji nikdo omylem nevzal. Prasklinou se dá dostat přímo k vodiči pod napětím a páska pevnou izolaci nenahradí. Technik může vidlici už odpojené prodlužky ustřihnout, potom ji do zásuvky nikdo nezastrčí."

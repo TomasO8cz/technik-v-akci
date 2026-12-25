@@ -1,0 +1,206 @@
+karty:
+  va1:
+    nazev: "Kam se ztratí napětí"
+    text: "I dobrý vodič má odpor. Když jím teče proud, vznikne na něm podle Ohmova zákona <b>úbytek napětí ΔU = R · I</b>. O ten má spotřebič na konci méně. Ztrácí se jen napětí, <b>proud</b> je na začátku i na konci stejný. Bez odběru proud neteče, úbytek je nulový a voltmetr na konci ukáže plné napětí."
+  va2:
+    nazev: "Úbytek na jednofázovém vedení"
+    text: "Počítá se <b>ΔU = 2 · ρ · l · I / S</b>. Písmeno ρ (ró) je měrný odpor, u mědi 0,0178, l je délka kabelu v metrech, I proud v ampérech a S průřez v mm². Proud jde ke spotřebiči fází a <b>vrací se</b> středním vodičem. Napětí se ztrácí na obou, proto se délka kabelu počítá dvakrát."
+    priklad: "Měď, 20 m, 1,5 mm², 6 A: ΔU = 2 · 0,0178 · 20 · 6 / 1,5 = 2,85 V."
+  va3:
+    nazev: "Úbytek v procentech"
+    text: "Jestli je úbytek velký, poznáš, až ho porovnáš s napětím sítě. <b>Vyděl</b> úbytek jmenovitým napětím a výsledek vynásob stem. Pro světla se doporučují nejvýš tři procenta, protože na nízké napětí jsou citlivá."
+    priklad: "6,9 V / 230 V = 0,03, tedy 3 %."
+  va4:
+    nazev: "Úbytek na trojfázovém vedení"
+    text: "U trojfázového motoru platí <b>ΔU = √3 · I · R · cos φ</b>. R je odpor jedné žíly a I proud v ní. Odmocnina ze tří, asi 1,732, převádí úbytek na <b>sdružené napětí</b>, tedy mezi dvěma fázemi. <b>Cos φ</b> je účiník ze štítku motoru. Dvojka tu není, protože při stejné zátěži všech fází středním vodičem nic neteče."
+    priklad: "10 A, žíla 0,5 Ω, cos φ 0,8: 1,732 · 10 · 0,5 · 0,8 = 6,93 V."
+  va5:
+    nazev: "Rozběh motoru"
+    text: "Motor při rozběhu bere krátce <b>několikanásobek</b> běžného proudu, třeba šestkrát víc. Jeho síla při otáčení se jmenuje <b>moment</b> a klesá s <b>druhou mocninou</b> napětí. Zbylou část napětí tedy vynásob samu sebou. Když se motor neroztočí, bere velký proud pořád a přehřívá se. Hned ho vypni."
+    priklad: "Na 70 % napětí: 0,7 · 0,7 = 0,49, tedy moment jen 49 %."
+  va6:
+    nazev: "Jak úbytek zmenšit"
+    text: "Úbytek je odpor krát proud, takže pomůže jen <b>menší odpor</b> nebo <b>menší proud</b>. Odpor vodiče roste s délkou a klesá s průřezem. Kolikrát zvětšíš <b>průřez</b>, tolikrát se odpor zmenší. Silnější spotřebič si vezme větší proud. Jistič ani tloušťka izolace na odporu mědi nic nezmění."
+    priklad: "Místo 1,5 mm² dáš 4,5 mm², tedy trojnásobek. Odpor i úbytek budou třetinové."
+  va7:
+    nazev: "Teplo ve vodičích"
+    text: "Ztracená energie se změní v teplo. Jeho výkon spočítáš <b>P = R · I²</b> a vyjde ve wattech. Na druhou je <b>jen proud</b>. Samotné R · I je úbytek ve voltech, ne výkon. Když teče proud několika žilami, spočítej jednu a výsledek <b>vynásob jejich počtem</b>."
+    priklad: "Žíla 0,8 Ω a proud 5 A: P = 0,8 · 5² = 20 W. Dvě takové žíly topí 40 W."
+  vb1:
+    nazev: "Průřez z průměru"
+    text: "Žíla je kulatá a její průřez je <b>plocha kruhu</b>: <b>S = π · d² / 4</b>. Písmeno d je průměr v milimetrech, naměříš ho posuvkou na holé mědi vypnutého kabelu. Nejdřív umocni průměr na druhou, potom násob π, tedy asi 3,14, a nakonec děl čtyřmi. Výsledek je v mm²."
+    priklad: "Průměr 2,26 mm: S = 3,14 · 2,26² / 4 = 4,01, tedy asi 4 mm²."
+  vb2:
+    nazev: "Odpor jedné žíly"
+    text: "Odpor žíly je <b>R = ρ · l / S</b>. Písmeno ρ (ró) je měrný odpor, tedy kolik ohmů má metr vodiče o průřezu 1 mm². Délka l je v metrech a průřez S v mm². Delší žíla má odpor větší, tlustší menší. Počítáš-li jen <b>jednu žílu</b>, dosaď její délku jen jednou."
+    priklad: "Měď 100 m, 4 mm²: R = 0,0178 · 100 / 4 = 0,445 Ω."
+  vb3:
+    nazev: "Hliník místo mědi"
+    text: "Hliník je lehčí a levnější, ale má větší měrný odpor. Aby měl vodič <b>stejný odpor</b>, musí být jeho průřez větší ve stejném poměru, v jakém jsou oba měrné odpory. Výsledek pak srovnej s <b>řadou průřezů</b>, které se vyrábějí: 1,5, 2,5, 4, 6, 10, 16, 25, 35 mm²."
+    priklad: "0,028 / 0,0178 = 1,57. Místo mědi 2,5 mm² je potřeba 2,5 · 1,57 = 3,9, zvolíš hliník 4 mm²."
+  vb4:
+    nazev: "Jak vybrat průřez a jistič"
+    text: "Vedení musí splnit tři věci. Nesmí se přehřát, a to záleží na <b>proudu</b> i na tom, <b>kde a jak leží</b>. Musí ho ochránit jistič. A na konci musí zbýt <b>dost napětí</b>, o tom často rozhodne délka. Pro proudy platí pravidlo: <b>proud spotřebiče ≤ jistič ≤ dovolený proud vedení</b>."
+    priklad: "Spotřebič bere 8 A, vedení snese 14 A. Mezi ně se vejde jistič 10 A."
+  vb5:
+    nazev: "Kabel se musí chladit"
+    text: "Každý kabel průchodem proudu trochu hřeje a teplo musí odejít do okolí. Volně ležící kabel ho předá vzduchu. Když je <b>smotaný</b>, ve svazku nebo obalený <b>tepelnou izolací</b>, teplo zůstane uvnitř, i když proud, napětí i průřez jsou stejné. Proto tabulky dovolených proudů rozlišují <b>způsob uložení</b>."
+  vb6:
+    nazev: "Měď a hliník v jednom spoji"
+    text: "Dva různé kovy a trocha vlhkosti vytvoří malý <b>elektrochemický článek</b> a hliník se začne rozrušovat. Hliník navíc pod tlakem pomalu povoluje. Spoj se tak časem zhoršuje a proudu klade čím dál větší překážku. Měď s hliníkem proto patří jen do svorek, které jsou pro ně <b>určené</b>."
+  vb7:
+    nazev: "Jak poznat ošizený kabel"
+    text: "Potisk může napsat kdokoli, důležité je, <b>kolik mědi</b> je uvnitř. To prozradí rozměr samotné žíly. Prozradí to i její odpor, protože tenčí žíla ho má při stejné délce větší. Plášť ani barvy o mědi nic neřeknou. Naprázdno neteče proud, takže i špatný kabel ukáže plné napětí. Měří se jen na vypnutém a ověřeném."
+  vc1:
+    nazev: "Kde končí přípojka"
+    text: "<b>Přípojka</b> spojuje dům s distribuční sítí. Kabelová přípojka nízkého napětí končí <b>hlavní domovní skříní</b> na domě nebo na hranici pozemku. Skříň k ní ještě patří, všechno za ní už je věc domu. <b>Pojistky</b> v ní chrání před velkým proudem vedení, které jde dál dovnitř, a dovolí ho odpojit. Sahat na ně smí jen oprávněná osoba."
+  vc2:
+    nazev: "Čí je přípojka"
+    text: "Energetický zákon neřeší, komu patří dům nebo na čí půdě přípojka leží. Rozhoduje, <b>kdo zaplatil její zřízení</b>. Může to být distribuční společnost i zákazník. Vlastník se pak musí postarat o provoz, údržbu a opravy. O tu práci může za úplatu požádat provozovatele distribuční soustavy."
+  vc3:
+    nazev: "Pásmo vedení ve vzduchu"
+    text: "Kolem venkovního vedení je <b>ochranné pásmo</b>. Měří se vodorovně od <b>krajního vodiče</b> na obě strany. U vodičů bez izolace má <b>7 metrů</b> při napětí nad 1 kV do 35 kV, <b>12 metrů</b> do 110 kV a u vyšších napětí ještě víc. Starší vedení mohou mít pásmo širší, proto se ptej provozovatele."
+  vc4:
+    nazev: "Pásmo kabelu v zemi"
+    text: "I podzemní kabel má ochranné pásmo. Je užší než u drátů ve vzduchu, protože kabel má izolaci. Měří se od krajního kabelu na obě strany: do 110 kV včetně <b>jeden metr</b>, nad 110 kV <b>tři metry</b>. Bez souhlasu vlastníka vedení se v něm nekope ani nestaví. Se souhlasem se kope ručně."
+  vc5:
+    nazev: "Než se začne kopat"
+    text: "V zemi bývají kabely, plyn i voda a na povrchu to nepoznáš. Přesně to vědí jen <b>správci sítí</b>. Vydají vyjádření a trasu vytyčí na místě. Domovní jistič cizí kabel nevypne. Nad kabel se do výkopu dává barevná <b>výstražná fólie</b>, kterou lžíce nebo lopata najde dřív než kabel. Kabel nijak nechrání, je to vzkaz pro toho, kdo kope."
+  vc6:
+    nazev: "Výboj bez dotyku"
+    text: "Vzduch izoluje jen do určitého napětí. Když je napětí <b>vysoké</b> a mezera malá, vznikne <b>výboj</b> i bez dotyku. Kovový výložník, žebřík nebo člověk pak proudu poslouží jako cesta do země. Proto se k takovému vedení nesmí nic přiblížit a platí kolem něj ochranné pásmo."
+  vc7:
+    nazev: "Napětí v zemi kolem drátu"
+    text: "Kde proud vtéká do země, třeba u spadlého drátu, má povrch <b>na každém místě jiné napětí</b>. Nejvyšší je u drátu. Každá noha pak stojí na jiném napětí a čím jsou dál od sebe, tím větší je <b>rozdíl</b> mezi nimi. K drátu se nikdo nepřibližuje ani po něm ničím nesahá. Odpojí ho jen provozovatel, tísňová linka je 112."
+
+otazky:
+  a01:
+    karty: [va1]
+    proc: "Na konci je napětí menší, protože jeho část zůstane na odporu vodičů. Vodič se chová jako další rezistor zapojený před spotřebičem. Čím větší proud teče a čím je vedení delší nebo tenčí, tím víc napětí si vezme. Ztracená energie se změní v teplo, proto přetížený kabel hřeje."
+    omyly: ["Proud se nespotřebovává. Kolik ampérů do vedení vteče, tolik se jich zase vrátí. Ubývá napětí.", "Kmitočet je v celé síti stejný, 50 Hz, na začátku i na konci vedení.", "Jistič napětí neomezuje. Jen vypne, když teče moc velký proud."]
+  a02:
+    karty: [va2]
+    proc: "Úbytek je asi 7,1 V. Padesátimetrový kabel znamená sto metrů mědi, padesát tam a padesát zpátky, a na celé té cestě se napětí ztrácí. Z 230 V dorazí k topení asi 223 V, takže bude hřát o něco méně."
+    postup: ["Známe l = 50 m, S = 2,5 mm², I = 10 A, ρ = 0,0178.", "ΔU = 2 · ρ · l · I / S.", "ΔU = 2 · 0,0178 · 50 · 10 / 2,5.", "ΔU = 17,8 / 2,5 = 7,12 V, zaokrouhleno asi 7,1 V."]
+    omyly: ["3,6 V vyjde, když zapomeneš na cestu zpátky, tedy na dvojku ve vzorci.", "14,2 V vyjde, když dvojku započítáš dvakrát, třeba když dosadíš 100 m a ještě násobíš dvěma.", "0,7 V je desetkrát méně, ujela desetinná čárka."]
+  a03:
+    karty: [va2]
+    proc: "Dvojka je tam proto, že proud teče dvěma vodiči, tam a zpátky. Úbytek vznikne na fázovém i na středním vodiči a oba se sečtou. U souměrné trojfázové zátěže středním vodičem proud neteče, proto tam dvojka není. Úbytek na jedné žíle se ve sdruženém napětí projeví √3krát víc."
+    omyly: ["Střídavé napětí během periody opravdu dvakrát projde nulou, ale na odpor vedení to vliv nemá.", "Vzorec počítá skutečný úbytek, ne rezervu. Ta se přidává až při volbě průřezu.", "Je to naopak, měď má úbytek menší než hliník. Materiál je ve vzorci schovaný v písmenu ρ."]
+  a04:
+    karty: [va3]
+    proc: "Je to 5 %. Procenta říkají, jak velká část napětí se cestou ztratila. Z 230 V na konci zbylo 218,5 V. Pro světla by to bylo moc, doporučují se nejvýš tři procenta, takže by pomohl větší průřez."
+    postup: ["Známe ΔU = 11,5 V a U = 230 V.", "11,5 V / 230 V = 0,05.", "0,05 = 5 %."]
+    omyly: ["2 % z 230 V by bylo jen 4,6 V, a tady chybí 11,5 V.", "11,5 jsou volty, ne procenta. Nejdřív je musíš porovnat s napětím 230 V.", "20 vyjde, když dělíš obráceně, 230 V / 11,5 V = 20. Úbytek 20 % by byl 46 V."]
+  a05:
+    karty: [va4]
+    proc: "Sdružené napětí klesne asi o 13,2 V. Na jedné žíle se ztratí 9 V, jenže motor je připojený mezi fáze a tam se úbytek projeví √3krát víc. Účiník výsledek trochu zmenší, protože proud motoru není s napětím úplně v kroku. Indukčnost kabelu se u malých průřezů zanedbává."
+    postup: ["Známe I = 15 A, R = 0,6 Ω, cos φ = 0,85.", "ΔU = √3 · I · R · cos φ.", "Nejdřív jedna žíla: 15 A · 0,6 Ω = 9 V.", "1,732 · 9 · 0,85 = 13,2 V."]
+    omyly: ["7,7 vyjde, když vynecháš √3. Úbytek sdruženého napětí je ale 1,732krát větší než na jedné žíle.", "15,6 vyjde, když vynecháš cos φ.", "9 V je jen součin proudu a odporu jedné žíly. Chybí √3 i cos φ."]
+  a06:
+    karty: [va6]
+    proc: "Úbytek klesne na polovinu. V dvakrát tlustším vodiči má proud dvakrát víc místa, odpor je proto poloviční. Proud se nemění, takže stejně klesne i součin odporu a proudu. Zároveň se kabel i méně zahřívá."
+    omyly: ["Na čtvrtinu by úbytek klesl při dvojnásobném průměru žíly, protože ten dává čtyřnásobný průřez.", "Stejný by zůstal, jen kdyby se nezměnil průřez, délka, materiál ani proud.", "Na dvojnásobek by vzrostl s dvojnásobnou délkou nebo proudem. Větší průřez ho naopak zmenší."]
+  a07:
+    karty: [va5]
+    proc: "Zbude asi 64 % momentu. Síla motoru závisí na magnetickém poli i na proudu v rotoru a nižší napětí oslabí obojí naráz, proto je tam druhá mocnina. Napětí se tak zdá skoro v pořádku, ale motor přišel o víc než třetinu síly a těžký kotouč se nemusí vůbec roztočit."
+    postup: ["Napětí je 80 %, tedy 0,8.", "Moment: 0,8 · 0,8 = 0,64.", "0,64 = 64 %."]
+    omyly: ["80 % zbylo z napětí. Moment klesá rychleji, s druhou mocninou.", "90 vyjde zhruba tehdy, když z 0,8 uděláš odmocninu místo druhé mocniny.", "20 % je to, o co kleslo napětí, ne zbylý moment."]
+  a08:
+    karty: [va5, va1]
+    proc: "Největší úbytek je při rozběhu. Stojící motor odebírá několikanásobek jmenovitého proudu a úbytek roste stejně jako proud. Proto se napětí na dlouhém přívodu měří právě při rozběhu. Měření naprázdno by ukázalo plné napětí a kabel by vypadal v pořádku."
+    omyly: ["Naprázdno motor nic netáhne a bere menší proud než při práci, úbytek je proto taky menší.", "Vypnutý motor žádný proud nebere, takže je úbytek nulový.", "Při jmenovitém zatížení teče jmenovitý proud. Při rozběhu je ale třeba šestkrát větší."]
+  a09:
+    karty: [va7]
+    proc: "Ve vodičích vzniká 140 W tepla. Větší proud ztratí na odporu víc napětí a zároveň ho tam víc teče, proto se počítá na druhou. Vodiče topí jako několik starých žárovek a tahle energie se platí, i když k ničemu není."
+    postup: ["Známe R = 1,4 Ω a I = 10 A.", "P = R · I².", "Mocnina: 10² = 100.", "P = 1,4 · 100 = 140 W."]
+    omyly: ["14 je úbytek napětí ve voltech, 1,4 Ω · 10 A. Výkon dostaneš, až ho ještě jednou vynásobíš proudem.", "70 W by vyšlo jen pro jeden ze dvou vodičů. Odpor 1,4 Ω ale platí pro oba dohromady.", "1 400 W je desetkrát víc, vyjde třeba, když proud umocníš na třetí."]
+  a10:
+    karty: [va6]
+    proc: "Pomůže prodlužka s větším průřezem. Tlustší žíly mají menší odpor, cestou se ztratí méně napětí a reflektor dostane skoro celých 230 V. Pomohla by i kratší prodlužka, protože odpor roste s délkou. Kabel na bubnu se přitom vždycky celý rozvine."
+    omyly: ["Větší jistič napětí nezvýší, odpor prodlužky zůstane stejný. Vedení by navíc přišlo o správnou ochranu.", "Reflektor s větším příkonem si vezme větší proud, takže úbytek ještě vzroste.", "Izolace proud nevede. Na odporu má vliv jen měď uvnitř."]
+  b01:
+    karty: [vb1]
+    proc: "Žíla má průřez asi 2,5 mm². Průřez je plocha kruhu, který uvidíš, když se na uříznutý drát podíváš z čela. Na kabelu přitom bylo napsáno 6 mm², takže mědi je uvnitř méně než polovina. Právě proto se vyplatí změřit žílu a nevěřit jen potisku."
+    postup: ["S = π · d² / 4, kde d = 1,78 mm.", "Mocnina: 1,78² = 3,17.", "Krát π: 3,14 · 3,17 = 9,95.", "Děleno čtyřmi: 9,95 / 4 = 2,49, zaokrouhleno asi 2,5 mm²."]
+    omyly: ["5,6 je obvod kruhu v milimetrech, π krát průměr. Průřez je plocha.", "10 vyjde, když zapomeneš dělit čtyřmi. Ve vzorci je průměr, ne poloměr.", "1,4 vyjde, když průměr zapomeneš umocnit na druhou."]
+  b02:
+    karty: [vb2]
+    proc: "Žíla má odpor asi 0,59 Ω. Dvě stě metrů odpor zvětší dvěstěkrát, průřez 6 mm² ho šestkrát zmenší. S touhle hodnotou se pak dá porovnat měření: když ohmmetr ukáže třeba dvojnásobek, je ve žíle jen polovina mědi."
+    postup: ["Známe l = 200 m, S = 6 mm², ρ = 0,0178.", "R = ρ · l / S.", "R = 0,0178 · 200 / 6 = 3,56 / 6 = 0,59 Ω."]
+    omyly: ["5,9 Ω je desetkrát víc, ujela desetinná čárka.", "1,2 vyjde, když délku započítáš dvakrát. To platí pro cestu tam i zpátky, tady jde o jednu žílu.", "0,06 Ω je desetkrát méně, zase chyba v desetinné čárce."]
+  b03:
+    karty: [vb5]
+    proc: "Smotaný kabel se nemá jak chladit a může se roztavit. Vnitřní závity ohřívají jeden druhý a teplo neodejde. Odpor kabelu se smotáním nezmění, zhorší se jen chlazení. Na bubnu proto bývají dva výkony: menší platí pro navinutý kabel, větší pro celý rozvinutý."
+    omyly: ["Cívka proud nezesílí. Fází teče proud tam a středním vodičem zpátky, takže se jejich magnetická pole skoro vyruší.", "Napětí na spotřebiči určuje síť a úbytek v kabelu. Smotáním se nezvýší.", "Chránič reaguje na rozdíl proudů tam a zpátky. Navinutím kabelu žádný rozdíl nevznikne."]
+  b04:
+    karty: [vb3]
+    proc: "Stejný odpor bude mít hliník s průřezem asi 16 mm². Jeho měrný odpor je asi 1,6krát větší než u mědi, a to se musí vyrovnat stejně větším průřezem. Přesně vyjde 15,7 mm², v řadě vyráběných průřezů je nejblíž 16. I tak bude hliníkový vodič lehčí než měděný."
+    postup: ["Stejný odpor znamená S₂ = S₁ · ρ₂ / ρ₁.", "Poměr měrných odporů: 0,028 / 0,0178 = 1,57.", "S₂ = 10 · 1,57 = 15,7.", "Nejbližší v řadě průřezů je 16 mm²."]
+    omyly: ["6 vyjde, když poměr otočíš. Hliník vede hůř, musí být tlustší, ne tenčí.", "Hliník 10 mm² by měl odpor asi 1,6krát větší než stejně tlustá měď.", "28 jsou jen číslice z měrného odporu hliníku 0,028. Správný poměr k mědi je asi 1,6, ne 2,8."]
+  b05:
+    karty: [vb4]
+    proc: "Průřez se volí podle proudu, způsobu uložení a úbytku napětí. Proud a uložení rozhodnou, jestli se vodič nepřehřeje, úbytek zase, jestli na konci zbude dost napětí. U krátkého vedení bývá přísnější proud, u dlouhého často úbytek. Vybere se vždycky ten větší průřez."
+    omyly: ["Na 230 V se používají vodiče 1,5 i 10 mm². Podle napětí se volí hlavně izolace.", "Délka rozhoduje o úbytku, ale jestli se vodič přehřeje, záleží na proudu a uložení.", "Chránič reaguje na únik v miliampérech a s průřezem nesouvisí. Vedení chrání jistič."]
+  b06:
+    karty: [vb7, vb1]
+    proc: "Změříš průměr žíly, nebo odpor známé délky. Obojí ukáže, kolik mědi v kabelu opravdu je: z průměru spočítáš průřez a z odporu poznáš, jestli odpovídá popisu. Potisk ani vzhled pláště nic nedokazují. Kabel musí být při měření vypnutý, zajištěný a ověřený zkoušečkou."
+    omyly: ["Barvy jen říkají, ke které svorce žíla patří. Správné je mívá i ošizený kabel.", "Naprázdno neteče proud, úbytek je nulový a i tenký kabel ukáže plné napětí.", "Tlustý plášť může zakrýt tenké žíly. Proud vede měď, ne plášť."]
+  b07:
+    karty: [vb5]
+    proc: "Kabel v tepelné izolaci snese menší proud než na povrchu stěny. Izolace, která drží teplo v domě, ho drží i kolem kabelu, takže se vodič při stejném proudu zahřeje víc. Projektant proto podle způsobu uložení vybere větší průřez nebo menší jistič."
+    omyly: ["Tepelná izolace kabel nechrání, naopak mu brání v chlazení.", "Na průřezu záleží, ale nestačí. Stejný kabel může na vzduchu být v pořádku a v izolaci se přehřívat.", "Teplejší měď má odpor o něco větší, ne menší. Kabel pak topí ještě víc."]
+  b08:
+    karty: [vb6]
+    proc: "Zkroucený spoj mědi s hliníkem koroduje, jeho odpor roste a spoj hřeje. Větší odpor znamená víc tepla, teplo spoj dál poškozuje a nakonec může začít hořet. Zvenku to v krabici nikdo nevidí. Proto se používají jen svorky určené pro spojení mědi s hliníkem."
+    omyly: ["Proud se tu nemá mezi co dělit. Teče z jednoho vodiče do druhého a v obou je stejný.", "Fázi poznáš podle barvy izolace a hlavně zkoušečkou, ne podle barvy kovu.", "Hliník vede jen asi o třetinu hůř než měď. Jsou z něj i velká venkovní vedení."]
+  b09:
+    karty: [vb4]
+    proc: "Hodí se jistič 16 A. Musí pustit 15 A, které motor potřebuje, a zároveň nesmí dovolit víc než 21 A, které snese vedení. Z nabízených hodnot leží mezi nimi jen šestnáctka. U motoru se ještě vybírá charakteristika podle záběrového proudu, často C."
+    postup: ["Pravidlo: proud spotřebiče ≤ jistič ≤ dovolený proud vedení.", "Dosazení: 15 A ≤ jistič ≤ 21 A.", "Vyhovuje 16 A."]
+    omyly: ["10 A je méně, než motor bere. Jistič by při práci pořád vypínal.", "25 A je víc, než vedení trvale snese. Při proudu 24 A by se přehřívalo a jistič by to nechal být.", "32 A je ještě horší. Vedení na 21 A by mohlo hořet dřív, než jistič vypne."]
+  b10:
+    karty: [va7]
+    proc: "V kabelu vzniká asi 960 W tepla. Každá ze tří žil topí 320 W a teplo se sčítá, protože jsou všechny v jednom plášti. Je to výkon malého přímotopu, proto kabel hřeje i při běžném chodu. Smotaný na bubnu by takové teplo vůbec nestačil odvést."
+    postup: ["Mocnina proudu: 15² = 225.", "Jedna žíla: P = 1,42 · 225 = 319,5 W.", "Tři žíly: 3 · 319,5 W = 958,5 W, zaokrouhleno asi 960 W."]
+    omyly: ["320 W platí jen pro jednu žílu. Proud ale teče třemi.", "64 vyjde, když proud zapomeneš umocnit na druhou.", "2 900 vyjde zhruba tehdy, když proudy žil sečteš na 45 A a teprve pak umocníš. Každá žíla se počítá zvlášť."]
+  c01:
+    karty: [vc1]
+    proc: "Kabelová přípojka nízkého napětí končí v hlavní domovní kabelové skříni. Skříň je její poslední součástí. Vedení, které jde ze skříně dál do domu, už patří k odběrnému zařízení zákazníka. Podle téhle hranice se pozná, kdo má co opravovat."
+    omyly: ["Bytový rozvaděč je až hluboko uvnitř domu, dávno za koncem přípojky.", "U transformátoru distribuční síť nízkého napětí začíná. Přípojka je až poslední úsek k domu.", "Zásuvka patří k vnitřní instalaci. Mezi ní a přípojkou je ještě elektroměr a rozvaděč."]
+  c02:
+    karty: [vc3]
+    proc: "Holé vedení 22 kV má ochranné pásmo 7 m od krajního vodiče na obě strany. Patří mezi napětí nad 1 kV do 35 kV. Vodiče nemají izolaci a vysoké napětí umí přeskočit i vzduchem, proto takový odstup. Některá starší vedení mají pásmo ještě širší, takže se vždycky ptej provozovatele."
+    omyly: ["1 m mají podzemní kabely do 110 kV. Holé dráty ve vzduchu potřebují mnohem víc.", "20 m platí až pro vedení nad 220 kV do 400 kV.", "Ochranné pásmo mají holá vedení už nad 1 kV. Vedení 22 kV je vysoké napětí a pásmo má."]
+  c03:
+    karty: [vc4]
+    proc: "Podzemní kabel 22 kV má ochranné pásmo 1 m po obou stranách krajního kabelu. Spadá do skupiny do 110 kV. Stačí méně než u holých drátů, protože žíly mají izolaci a leží v zemi. V pásmu se kope jen se souhlasem vlastníka vedení a ručně, lžíce bagru by kabel přesekla dřív, než ho někdo uvidí."
+    omyly: ["7 m platí pro holé dráty ve vzduchu nad 1 kV do 35 kV, ne pro kabel v zemi.", "3 m mají podzemní kabely nad 110 kV. Kabel 22 kV je hluboko pod touto hranicí.", "10 cm je desetkrát méně, než žádá zákon. Vytyčení i lžíce bagru mají větší nepřesnost."]
+  c04:
+    karty: [vc5]
+    proc: "Nejdřív zjistíš u správců sítí, co na místě vede. Teprve podle jejich vyjádření a vytyčené trasy se dá naplánovat, kde kopat strojem a kde jen ručně. Přeseknutý kabel může zabít obsluhu a nechat bez proudu celou obec, u plynu hrozí výbuch."
+    omyly: ["Opatrnost nestačí. Lžíce kabel přesekne dřív, než ho obsluha uvidí.", "Sousedé si pamatují leccos, ale o všech kabelech vědět nemusí. Závazné je jen vyjádření správců.", "Domovní jistič vypne jen dům. Cizí kabel v zemi zůstane pod napětím."]
+  c05:
+    karty: [vc5]
+    proc: "Výstražná fólie varuje toho, kdo kope, že pod ní leží kabel. Je barevná a leží nad kabelem, takže na ni lopata nebo lžíce narazí jako první. Kdo ji uvidí, má hned přestat a zjistit, co je pod ní. Nespoléhej ale jen na ni, u starých kabelů nemusí být."
+    omyly: ["Fólie vodu od kabelu nezadrží. Proti vlhkosti ho chrání jeho vlastní plášť.", "Teplo odvádí půda a písek kolem kabelu. Fólie s chlazením nepomáhá.", "Plastová fólie rušení nestíní. Na to by musela být kovová a obalovat celý kabel."]
+  c06:
+    karty: [vc6]
+    proc: "Proud může přeskočit vzduchem, proto výložník nesmí ani do blízkosti vedení. Čím vyšší napětí, tím delší mezeru výboj překoná. Jeřáb se pak dostane pod napětí a ohrozí obsluhu i každého, kdo stojí vedle. Proto platí bezpečné vzdálenosti a ochranné pásmo."
+    omyly: ["Vypnutí v rozvodně by přišlo až po výboji. Nebezpečný je samotný výboj, který projde strojem a lidmi.", "Dotyk potřeba není, výboj překoná i mezeru ve vzduchu. Odstup proto není jen pro jistotu.", "Motor jeřábu s vedením nijak spojený není. Zkrat by způsobil až výboj přes kovový výložník."]
+  c07:
+    karty: [vc7]
+    proc: "Odejdeš malými krůčky a zavoláš 112. V zemi kolem vodiče je na každém místě jiné napětí, a když máš nohy blízko u sebe, je rozdíl mezi nimi malý. Varuj i ostatní, ať se nepřibližují. K vodiči se smí jít, až ho provozovatel vypne a potvrdí to."
+    omyly: ["Při skoku a běhu jsou nohy daleko od sebe, takže je mezi nimi mnohem větší napětí.", "Vysoké napětí může projít i větví, dřevo tě neochrání. A k vodiči by se musel někdo přiblížit.", "K živému vodiči se nikdo nepřibližuje, ani s dobrým úmyslem. Vypnout a uzemnit ho smí jen provozovatel."]
+  c08:
+    karty: [vc1]
+    proc: "Pojistky v hlavní domovní skříni jistí přívod do domu a dovolí ho odpojit. Při přetížení nebo zkratu se přepálí a vedení se nepřehřeje. Když je potřeba pracovat na hlavním rozvodu, oprávněná osoba je vyjme. Nikdo jiný na ně sahat nesmí, protože svorky od sítě jsou pod napětím, i když jsou pojistky venku."
+    omyly: ["Spotřebu měří elektroměr. Pojistka nic nepočítá, jen se při velkém proudu přepálí.", "Proud nebezpečný pro člověka je mnohem menší než ten, na který pojistka reaguje. Lidi chrání jiná opatření.", "Vysoké napětí na nízké mění transformátor v trafostanici. Do domovní skříně už přijde nízké."]
+  c09:
+    karty: [vc2]
+    proc: "Vlastníkem přípojky je ten, kdo zaplatil její zřízení. Často je to distribuční společnost, u delších nebo zvláštních přípojek i zákazník. Vlastník odpovídá za provoz a údržbu. Může ale požádat provozovatele distribuční soustavy, aby se o přípojku za úplatu staral za něj."
+    omyly: ["Majitel domu ji vlastní jen tehdy, když ji zaplatil. Vždycky to tak není.", "Obec přípojku nezíská tím, že leží na jejím území. Rozhoduje, kdo ji zaplatil.", "Výrobce dodává elektřinu do sítě. Přípojky jednotlivých domů s jeho elektrárnou nesouvisí."]
+  c10:
+    karty: [vc7]
+    proc: "Krokové napětí je rozdíl napětí mezi nohama na zemi. Vzniká kolem místa, kde proud vtéká do země, třeba u spadlého vodiče nebo při úderu blesku. Délka kroku rozhoduje, kolik voltů mezi nohama bude. Proto pomáhá mít nohy u sebe a odcházet malými krůčky."
+    omyly: ["To je napětí vodiče proti zemi. Krokové napětí je mezi dvěma místy na povrchu země.", "Napětí mezi rukou a nohou vzniká při dotyku něčeho živého a říká se mu dotykové.", "Krokový motor je motor, který se otáčí po malých krocích. S napětím v zemi má společné jen slovo."]

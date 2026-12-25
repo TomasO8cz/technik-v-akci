@@ -13,7 +13,7 @@ karty:
     priklad: "Sdružené napětí 380 V: fázové je 380 V / 1,732 = 219 V."
   va4:
     nazev: "Když všechny fáze táhnou stejně"
-    text: "Když tři fáze odebírají stejně, jejich proudy se ve středu <b>vyruší</b> a střední vodič nemá co vést. Třífázový motor je takový vždycky. Když jedna fáze odebírá víc, středním vodičem teče nevyrovnaný zbytek a napětí fází se rozcházejí. <b>Ochranný vodič</b> pracovní proud nevede. Chrání lidi, a proto se nikdy nevynechává."
+    text: "Když tři fáze odebírají stejně, jejich proudy se ve středu <b>vyruší</b> a střední vodič nemá co vést. Třífázový motor je takový vždycky. Když jedna fáze odebírá víc, středním vodičem teče nevyrovnaný zbytek. Dokud je celý, drží napětí fází skoro stejná. <b>Ochranný vodič</b> pracovní proud nevede. Chrání lidi, a proto se nikdy nevynechává."
   va5:
     nazev: "Přerušený střední vodič"
     text: "Střední vodič drží střed soustavy na místě. Když se přeruší, spotřebiče zůstanou viset mezi fázemi. <b>Sdružené napětí</b> se nezmění, ale rozdělí se mezi ně podle odporu. Kdo odebírá málo, má velký odpor a dostane <b>většinu voltů</b>. Kdo odebírá hodně, dostane málo."
@@ -84,7 +84,7 @@ otazky:
     omyly: ["90° je čtvrtina periody. Tak by se dělila na čtyři díly, ne na tři.", "180° je půl periody. Dvě takové fáze by šly přesně proti sobě a třetí by se do periody rovnoměrně nevešla.", "60° je šestina periody. Tři fáze by pak nebyly rozložené rovnoměrně a jejich součet by nebyl nula."]
   a03:
     karty: [va5]
-    proc: "Napětí se rozdělí nerovnoměrně a na některých spotřebičích vyskočí skoro na 400 V. Celý střední vodič drží v každém bytě 230 V. Když se přeruší, byty zůstanou zapojené za sebou mezi fázemi a o napětí se podělí podle odporu. Byt s pouhou nabíječkou má velký odpor, a tak dostane skoro všechno. Proto při takové poruše shoří hlavně přístroje s malým odběrem."
+    proc: "Napětí se rozdělí nerovnoměrně a na některých spotřebičích vyskočí skoro na 400 V. Dokud je střední vodič celý, drží v každém bytě 230 V. Když se přeruší, byty zůstanou zapojené za sebou mezi fázemi a o napětí se podělí podle odporu. Byt s pouhou nabíječkou má velký odpor, a tak dostane skoro všechno. Proto při takové poruše shoří hlavně přístroje s malým odběrem."
     omyly: ["Jistič hlídá proud, ne napětí. Přerušený střední vodič sám nepozná, a proto je ta porucha tak nebezpečná.", "Na nulu by napětí kleslo, kdyby zmizely všechny fáze. Ty ale zůstaly připojené.", "Mezi fázemi je v téhle síti nejvýš 400 V, víc se nemá kde vzít. 690 V patří do průmyslových sítí."]
   a04:
     karty: [va2]
@@ -113,7 +113,7 @@ otazky:
     omyly: ["V elektrárně to začíná, ale třífázový rozvod pokračuje až do domů a dílen.", "Běžné zásuvky a svítidla v bytě používají jen jednu fázi a střední vodič.", "Baterie a akumulátory dávají stejnosměrné napětí. To žádné fáze nemá."]
   a10:
     karty: [va5, va2]
-    proc: "Hledáš poruchu středního vodiče. Mezi fázemi je napětí v pořádku, přívod fází je tedy celý. Když se ale fázová napětí rozejdou, jedno nahoru a jiné dolů, posunul se střed soustavy, proti kterému je měříš. Nejčastěji je to uvolněná nebo upálená svorka. Přívod hned vypni, ať neshoří další spotřebiče."
+    proc: "Hledáš poruchu středního vodiče. Mezi fázemi je napětí v pořádku, přívod fází je tedy celý. Když se ale fázová napětí rozejdou, jedno nahoru a jiné dolů, posunul se střed soustavy, proti kterému je měříš. Nejčastěji je to uvolněná nebo upálená svorka. Vypni hlavní jistič, nesahej na kovové kryty a volej odborníka."
     omyly: ["Nízký účiník znamená větší proud ve vedení. Fázová napětí ale takhle od sebe neroztáhne.", "Prohozené pořadí fází obrátí směr motorů. Velikost napětí nezmění.", "Dokud je střední vodič celý, drží fázová napětí on. Samotný odpor zemniče je takhle nerozhodí."]
   b01:
     karty: [vb1, va2]

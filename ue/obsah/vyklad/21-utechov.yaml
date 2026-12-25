@@ -1,7 +1,7 @@
 karty:
   va1:
     nazev: "Tři části hromosvodu"
-    text: "Hromosvod blesk do domu nepřivolá, jen mu dá bezpečnou cestu. Nahoře ho zachytí <b>jímač</b>, kovová tyč nebo drát na nejvyšších místech střechy. Po zdi vede proud dolů <b>svod</b>. V zemi ho rozvede do okolí <b>uzemnění</b>, tedy kov uložený v půdě. S elektřinou v domě ani s vodou z okapu hromosvod nepracuje."
+    text: "Hromosvod blesk do domu nepřivolá, jen mu dá bezpečnou cestu. Nahoře ho zachytí <b>jímač</b>, kovová tyč nebo drát na nejvyšších místech střechy. Po zdi vede proud dolů <b>svod</b>. V zemi ho rozvede do okolí <b>uzemnění</b>, tedy kov uložený v půdě. Elektřinu v domě nevypíná ani nevyrábí a vodu z okapu neodvádí."
   va2:
     nazev: "Cesta blesku musí být celá"
     text: "Bleskový proud má tisíce ampérů. Když ve <b>svodu</b> kus chybí, výboj přeskočí na nejbližší kov, třeba na okap nebo na dráty ve zdi. Cestou trhá zdivo a zapaluje. Zásah navíc umí natavit jímač a povolit svorky, a ze země to nemusí být vidět. Cestu pak má prověřit <b>revizní technik</b>, který na to má oprávnění a přístroje."
@@ -40,7 +40,7 @@ karty:
     priklad: "Metr drátu má indukčnost asi 1 µH. Když proud za mikrosekundu vzroste o 1 000 A, vznikne na něm asi 1 000 V."
   vb6:
     nazev: "Okénko na ochraně"
-    text: "Varistor každým zásahem trochu zestárne. Když už nestačí, vestavěný <b>odpojovač</b> ho odpojí, aby se nepřehřál, a okénko obvykle změní barvu ze zelené na červenou. Elektřina v domě funguje dál, takže si toho nikdo nevšimne, jen chybí ochrana. Proto se okénko pravidelně kontroluje."
+    text: "Varistor každým zásahem trochu zestárne. Když už nestačí, vestavěný <b>odpojovač</b> ho odpojí, aby se nepřehřál, a okénko obvykle změní barvu ze zelené na červenou. Elektřina v domě funguje dál, takže si toho nikdo nevšimne, jen chybí ochrana. Proto se okénko kontroluje a po zčervenání se modul mění."
   vc1:
     nazev: "Hrom znamená hned do úkrytu"
     text: "Blesk umí uhodit i několik kilometrů od místa, kde prší. Kdo slyší hrom, je v jeho dosahu. Úkryt proto hledej <b>hned při prvním zahřmění</b>, nečekej na déšť ani na poslední šroub. Počítání vteřin říká jen, jak je bouřka blízko, <b>není to povolení čekat</b>. Ven se vracej až <b>30 minut</b> po posledním zahřmění. S každým dalším začíná čekání znovu."
@@ -56,10 +56,10 @@ karty:
     text: "Plechová karoserie vede proud <b>po svém povrchu</b> a dovnitř ho nepustí. Takovému kovovému obalu se říká <b>Faradayova klec</b>. Na gumě ani na laku nezáleží, výboj předtím prorazil kilometry vzduchu. Zavři okna i dveře a nesahej na kovové části. Kabriolet s plátěnou střechou takhle nechrání."
   vc5:
     nazev: "Když není kam se schovat"
-    text: "Po úderu se proud rozlévá půdou a mezi dvěma místy na zemi je rozdíl napětí. Když se dotýkáš obou, máš ho na těle, říká se mu <b>krokové napětí</b>. Čím dál jsou od sebe, tím je větší. V nouzi proto buď <b>co nejníž</b> a dotýkej se země <b>na co nejmenší ploše</b>. Skupina se rozestoupí, aby jeden úder nezasáhl všechny. Dům nebo auto ale chrání mnohem lépe."
+    text: "Po úderu se proud rozlévá půdou a mezi dvěma místy na zemi je rozdíl napětí. Když se dotýkáš obou, máš ho na těle, říká se mu <b>krokové napětí</b>. Čím dál jsou od sebe, tím je větší. V nouzi se proto drž <b>co nejníž</b> a země se dotýkej <b>na co nejmenší ploše</b>. Skupina se rozestoupí, aby jeden úder nezasáhl všechny. Dům nebo auto ale chrání mnohem lépe."
   vc6:
     nazev: "Odpoj přístroje včas"
-    text: "Přepětí přichází po drátech: ze zásuvky, po anténě i po datovém kabelu. Přístroj v <b>pohotovostním režimu</b> je k nim pořád připojený. Jistič je na tak rychlou špičku pomalý a prodlužka ji jen pustí dál. Spolehlivě pomůže vytáhnout kabely. Udělej to předem, <b>dokud ještě nehřmí</b>. Za bouřky se zásuvek a kabelů nedotýkej."
+    text: "Přepětí přichází po drátech: ze zásuvky, po anténě i po datovém kabelu. Přístroj v <b>pohotovostním režimu</b> je k nim pořád připojený. Jistič je na tak rychlou špičku pomalý a obyčejná prodlužka ji jen pustí dál. Spolehlivě pomůže vytáhnout kabely. Udělej to předem, <b>dokud ještě nehřmí</b>. Za bouřky se zásuvek a kabelů nedotýkej."
   vc7:
     nazev: "Když blesk někoho zasáhne"
     text: "Blesk projde tělem za zlomek sekundy a <b>žádný náboj v něm nezůstane</b>. Zasaženému se ale může zastavit srdce i dech a pak rozhodují minuty, takže pomáhej hned. Volej <b>155</b>, zkontroluj dech, a když normálně nedýchá, začni s masáží srdce. Pozor i na sebe, bouřka může pokračovat."
@@ -89,7 +89,7 @@ otazky:
   a06:
     karty: [va4]
     proc: "Vlhká půda vede proud lépe než vyschlá nebo zmrzlá. Proud v ní přenášejí soli rozpuštěné ve vodě, a ty se v suché hlíně ani v ledu pohybovat nemohou. Kdyby zemnič ležel těsně pod povrchem, fungovalo by uzemnění v létě a v zimě mnohem hůř než na jaře."
-    omyly: ["Suchá půda blesk nepřitahuje. O místě úderu rozhoduje hlavně to, co vyčnívá do výšky.", "Kov koroduje i v hloubce a vlhkost tomu ještě pomáhá. Proto se zemniče dělají z pozinkované nebo nerezové oceli.", "Zemnič nic nenese, takže na pevnosti uložení tolik nezáleží. Musí mít hlavně dobrý elektrický styk s půdou."]
+    omyly: ["Suchá půda blesk nepřitahuje. O místě úderu rozhoduje hlavně to, co vyčnívá do výšky.", "Kov koroduje i v hloubce a vlhkost tomu ještě pomáhá. Proto se zemniče dělají třeba z pozinkované nebo nerezové oceli či z mědi.", "Zemnič nic nenese, takže na pevnosti uložení tolik nezáleží. Musí mít hlavně dobrý elektrický styk s půdou."]
   a07:
     karty: [va7]
     proc: "Byl to kněz Prokop Diviš. Na faře v Příměticích vztyčil uzemněný „meteorologický stroj“ se stovkami hrotů a chtěl jím mírnit bouřky. Benjamin Franklin pracoval na hromosvodu ve stejné době v Americe, takže první nápady na ochranu před bleskem vznikaly na dvou místech světa."
@@ -162,7 +162,7 @@ otazky:
   c04:
     karty: [vc4]
     proc: "Plechová karoserie vede proud kolem lidí uvnitř. Proud se drží na vnějším povrchu kovu, do kabiny neproniká a z podvozku přeskočí do země. Takovému obalu se říká Faradayova klec. Zavři okna, ruce dej do klína a nedotýkej se kovových částí."
-    omyly: ["Pár centimetrů gumy pro blesk, který překonal kilometry vzduchu, žádnou překážkou není.", "Autobaterie energii blesku pohltit neumí a proud k ní ani nemíří. Teče po plechu karoserie.", "Lak je tenoučký a výboj ho snadno prorazí. Chrání kov pod ním, a to právě proto, že proud dobře vede."]
+    omyly: ["Pár centimetrů gumy pro blesk, který překonal kilometry vzduchu, žádnou překážkou není.", "Autobaterie energii blesku pohltit neumí a proud k ní ani nemíří. Teče po plechu karoserie.", "Lak je tenoučký a výboj ho snadno prorazí. Ochranu dává až kov pod ním, a to právě proto, že proud dobře vede."]
   c05:
     karty: [vc5, vc3]
     proc: "Dřepneš si a nohy dáš těsně k sobě. V podřepu nevyčníváš a země se dotýkáš jen na malém místě, takže na těle bude jen malé krokové napětí. Je to ale nouzové řešení a jistotu nedává. Kdykoli je v dosahu dům nebo auto, běž tam."

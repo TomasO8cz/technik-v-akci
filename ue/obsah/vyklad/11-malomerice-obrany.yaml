@@ -19,7 +19,7 @@ karty:
     text: "V elektrárně se točí rotor s magnetickým polem a okolo stojí cívky. Napětí v cívce závisí na tom, jak rychle se v ní pole právě mění. Při <b>rovnoměrném otáčení</b> to plynule roste, klesá a mění znaménko přesně podle funkce sinus. Takový průběh se dobře transformuje a neobsahuje rušivé vyšší kmitočty."
   va6:
     nazev: "Úhlový kmitočet"
-    text: "Jeden kmit odpovídá jedné celé otáčce generátoru. Celá otáčka je v radiánech 2π, asi 6,28. <b>Úhlový kmitočet</b> ω (omega) říká, kolik radiánů proběhne za sekundu: <b>ω = 2π · f</b>. Jednotkou je radián za sekundu. Hodí se do vzorců pro cívku a kondenzátor."
+    text: "Jeden kmit odpovídá jedné celé otáčce dvoupólového generátoru. Celá otáčka je v radiánech 2π, asi 6,28. <b>Úhlový kmitočet</b> ω (omega) říká, kolik radiánů proběhne za sekundu: <b>ω = 2π · f</b>. Jednotkou je radián za sekundu. Hodí se do vzorců pro cívku a kondenzátor."
     priklad: "f = 10 Hz: ω = 2 · 3,14 · 10 = 62,8 rad/s."
   va7:
     nazev: "Dvě vlny a jejich fáze"
@@ -78,21 +78,21 @@ karty:
 otazky:
   a01:
     karty: [va2]
-    proc: "Maximální hodnota je asi 325 V. Číslo 230 V je efektivní, vrchol sinusovky je √2krát výš. Napětí ho dosáhne stokrát za sekundu, jednou v kladné a jednou v záporné půlvlně. Součástky na síti proto musí mít větší dovolené napětí než 230 V. Kondenzátor na 250 V DC praskl právě kvůli tomu."
+    proc: "Maximální hodnota je asi 325 V. Číslo 230 V je efektivní, vrchol sinusovky je √2krát výš. Napětí ho dosáhne stokrát za sekundu, jednou v kladné a jednou v záporné půlvlně. Součástky na síti proto musí mít větší dovolené napětí než 230 V. Proto praskl kondenzátor na 250 V DC. Přímo na síť patří jen typ, který je k tomu určený."
     postup: ["Známe efektivní napětí U = 230 V.", "Uₘ = √2 · U.", "Uₘ = 1,414 · 230 V = 325 V."]
     omyly: ["163 vyjde, když odmocninou ze dvou dělíš místo násobení. Vrchol nemůže být níž než efektivní hodnota.", "230 V je efektivní hodnota, tedy ta, kterou ukáže voltmetr.", "460 vyjde, když násobíš dvěma. Správně se násobí odmocninou ze dvou, tedy 1,414."]
   a02:
     karty: [va3]
     proc: "Perioda je 20 ms. Za sekundu proběhne padesát celých kmitů, takže na jeden zbude padesátina sekundy. Každá půlvlna pak trvá 10 ms. Na osciloskopu poznáš síť právě podle téhle délky kmitu."
     postup: ["Známe f = 50 Hz.", "T = 1 / f.", "T = 1 / 50 Hz = 0,02 s.", "Převod: 0,02 s = 20 ms."]
-    omyly: ["50 je kmitočet v hertzech. Perioda je jeho převrácená hodnota.", "2 ms vyjde, když se 0,02 s špatně převede na milisekundy. Tisícem násobeno je to 20.", "5 ms je jen čtvrtina kmitu, tedy cesta z nuly na vrchol."]
+    omyly: ["50 je kmitočet v hertzech. Perioda je jeho převrácená hodnota.", "2 ms vyjde, když se 0,02 s špatně převede na milisekundy. Po vynásobení tisícem vyjde 20 ms.", "5 ms je jen čtvrtina kmitu, tedy cesta z nuly na vrchol."]
   a03:
     karty: [va1]
     proc: "Efektivní hodnota je hodnota stejnosměrného proudu, který na odporu vyvine za stejnou dobu stejné teplo. Průměr sinusovky by vyšel nula, přesto proud hřeje, protože ohřev nezávisí na směru proudu. Pro praxi je to nejužitečnější číslo, proto ho ukazují přístroje a stojí na štítcích."
     omyly: ["To je maximální hodnota neboli amplituda. U sinusovky je √2krát větší než efektivní.", "Kladná a záporná půlvlna jsou stejně velké, takže jejich průměr je nula.", "Jen polovinu času teče proud za jednou diodou, která druhou půlvlnu zadrží. S efektivní hodnotou to nesouvisí."]
   a04:
     karty: [va3]
-    proc: "Napětí má kmitočet 1 000 Hz, tedy 1 kHz. Když jeden kmit trvá tisícinu sekundy, vejde se jich do sekundy tisíc. Kmitočet a perioda jsou převrácené hodnoty, takže krátká perioda vždycky znamená vysoký kmitočet. Takový tón bys v reproduktoru slyšel jako pískání."
+    proc: "Napětí má kmitočet 1 000 Hz, tedy 1 kHz. Když jeden kmit trvá tisícinu sekundy, vejde se jich do sekundy tisíc. Kmitočet a perioda jsou převrácené hodnoty, takže krátká perioda vždycky znamená vysoký kmitočet. Takový tón z reproduktoru zní jako pískání."
     postup: ["Převod: 1 ms = 0,001 s.", "f = 1 / T.", "f = 1 / 0,001 s = 1 000 Hz."]
     omyly: ["100 Hz má napětí s periodou 10 ms, tedy desetkrát delší.", "1 Hz vyjde, když milisekundu dosadíš jako celou sekundu.", "10 000 Hz má napětí s periodou 0,1 ms, tedy desetkrát kratší."]
   a05:
@@ -102,7 +102,7 @@ otazky:
     omyly: ["50 je počet celých kmitů. V každém z nich jsou ale průchody dva.", "25 vyjde, když padesátku dělíš dvěma místo násobení.", "200 průchodů za sekundu má napětí s kmitočtem 100 Hz."]
   a06:
     karty: [va4, va3]
-    proc: "Kmitočet je 50 Hz, na obrazovce je tedy napětí ze sítě nebo z transformátoru. Osciloskop ukazuje čas, ne kmitočet. Nejdřív proto přečteš, jak dlouho trvá jeden celý kmit, a teprve potom spočítáš, kolik se jich vejde do sekundy."
+    proc: "Kmitočet je 50 Hz, na obrazovce je tedy nejspíš napětí ze sítě nebo z transformátoru. Osciloskop ukazuje čas, ne kmitočet. Nejdřív proto přečteš, jak dlouho trvá jeden celý kmit, a teprve potom spočítáš, kolik se jich vejde do sekundy."
     postup: ["Perioda: T = 4 · 5 ms = 20 ms.", "Převod: 20 ms = 0,02 s.", "f = 1 / T = 1 / 0,02 s = 50 Hz."]
     omyly: ["20 je perioda v milisekundách, ne kmitočet v hertzech.", "200 vyjde, když za periodu vezmeš jediný dílek, tedy 5 ms.", "25 Hz by odpovídalo kmitu přes 8 dílků, tedy periodě 40 ms."]
   a07:
@@ -180,7 +180,7 @@ otazky:
     karty: [vc3]
     proc: "Rezonanční kmitočet klesne na polovinu. Kapacita je ve vzorci pod odmocninou a odmocnina ze čtyř jsou dvě. Dvojka je dole ve zlomku, takže se kmitočet dělí dvěma. Obráceně, na dvojnásobný kmitočet potřebuješ kapacitu čtvrtinovou."
     postup: ["f₀ = 1 / (2π · √(L · C)).", "Kapacita je čtyřnásobná: √4 = 2.", "Jmenovatel vzroste dvakrát, kmitočet klesne na polovinu."]
-    omyly: ["Na čtvrtinu by klesl, kdyby ve vzorci nebyla odmocnina.", "Zdvojnásobil by se při čtvrtinové kapacitě. Větší kapacita kmitočet vždycky snižuje.", "Nezměnil by se, kdybys zároveň čtyřikrát zmenšíš indukčnost. Ta ale zůstala stejná."]
+    omyly: ["Na čtvrtinu by klesl, kdyby ve vzorci nebyla odmocnina.", "Zdvojnásobil by se při čtvrtinové kapacitě. Větší kapacita kmitočet vždycky snižuje.", "Nezměnil by se, jen kdyby se zároveň čtyřikrát zmenšila indukčnost. Ta ale zůstala stejná."]
   c04:
     karty: [vc4]
     proc: "V rezonanci teče velký proud a napětí na kondenzátoru je U = X_C · I. Reaktance se navenek vyruší, takže proud omezuje jen malý odpor obvodu. Ten velký proud ale prochází i kondenzátorem a vytvoří na něm napětí třeba mnohonásobně vyšší. Na cívce je stejné, jen opačné. Proto pozor na dotyk."
@@ -199,7 +199,7 @@ otazky:
     omyly: ["Všechny kmitočty podobně propouští obvod s nízkou jakostí a plochou rezonancí.", "Jakost neurčuje velikost součástek sama o sobě, ale poměr reaktance a ztrátového odporu.", "Zahřívání jsou ztráty. Vysoká jakost znamená právě to, že jsou malé."]
   c08:
     karty: [vc4, vc5]
-    proc: "Prorazit ho může při sériové rezonanci. Teče tehdy velký proud a napětí na kondenzátoru je U = X_C · I, klidně mnohokrát vyšší než 10 V ze zdroje. Stačí, aby reaktance byla víc než pětkrát větší než odpor obvodu, a 50 V je překročeno. V ostatních případech na něm zůstane zhruba napětí zdroje."
+    proc: "Prorazit ho může při sériové rezonanci. Teče tehdy velký proud a napětí na kondenzátoru je U = X_C · I, klidně mnohokrát vyšší než 10 V ze zdroje. Stačí, aby reaktance byla víc než pětkrát větší než odpor obvodu, a 50 V je překročeno. V ostatních nabízených případech na něm tak velké napětí nevznikne."
     omyly: ["Hluboko pod rezonancí teče malý proud a na kondenzátoru je skoro přesně napětí zdroje, tady 10 V.", "Při paralelní rezonanci je kondenzátor připojený přímo na zdroj, takže má jeho 10 V.", "Po ustálení se nabije na 10 V a proud přestane téct. Padesát voltů se tam nevezme."]
   c09:
     karty: [vc2]

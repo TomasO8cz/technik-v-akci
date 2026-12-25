@@ -28,7 +28,7 @@ karty:
     text: "Klasický vypínač přerušuje fázi ke světlu. V <b>sběrnicové instalaci</b> vedou k tlačítku jen dva tenké vodiče s malým napětím, <b>sběrnice</b>. Přístroje si po ní posílají krátké zprávy. Světlo na 230 V sepne až akční člen v rozvaděči. Co které tlačítko ovládá, určuje <b>program</b>. Silové kabely, jističe a chrániče zůstávají."
   vb2:
     nazev: "Tvar sběrnice KNX"
-    text: "Kabel sběrnice KNX se dá větvit skoro libovolně: v jedné dlouhé linii, jako paprsky z jednoho bodu nebo jako větve stromu. Platí jediný zákaz. Každá větev musí mít <b>konec</b>, který se nikam nevrací. Jinak by zprávy mohly obíhat pořád dokola a sběrnici zahltit."
+    text: "Kabel sběrnice KNX se dá větvit skoro libovolně: v jedné dlouhé linii, jako paprsky z jednoho bodu nebo jako větve stromu. Platí jediný zákaz. Každá větev musí mít <b>konec</b>, který se nikam nevrací. Pravidla KNX smyčku nedovolují. Ztěžuje hledání závad a přes spojky mezi liniemi by v ní zprávy mohly obíhat dokola."
   vb3:
     nazev: "Kolik přístrojů zdroj utáhne"
     text: "Přístroje na sběrnici berou napájení přímo z ní. <b>Zdroj sběrnice</b> dá jen omezený proud a každý přístroj si kousek vezme. Kolik jich utáhne, zjistíš tak, že proud zdroje <b>vydělíš</b> odběrem jednoho přístroje. Obě čísla musí být ve stejných jednotkách, třeba v miliampérech."
@@ -41,7 +41,7 @@ karty:
     text: "Sběrnice KNX má malé napětí asi <b>30 V</b> a její přístroje na víc stavěné nejsou. V krabicích ale často vedou kousek vedle vodiče na <b>230 V</b>. Izolace se může prodřít nebo vodič vyklouznout ze svorky. Obě napětí proto musí být spolehlivě <b>oddělená</b>, třeba přepážkou nebo vlastní krabicí."
   vb6:
     nazev: "Kabel, nebo rádio"
-    text: "Bezdrátový ovladač jen přilepíš na zeď, kabel žádný nepotřebuje. Signál ale slábne se vzdáleností a v <b>železobetonu</b> a baterie se jednou vybije. Kabel je spolehlivější, jen se musí dostat do zdi. Rádio navíc samo neví, jestli ho druhá strana slyšela. Příjemce proto pošle zpátky krátkou zprávu, že povel <b>dorazil</b>."
+    text: "Bezdrátový ovladač jen přilepíš na zeď, kabel žádný nepotřebuje. Signál ale slábne se vzdáleností a v <b>železobetonu</b>, a baterie se jednou vybije. Kabel je spolehlivější, jen se musí dostat do zdi. Rádio navíc samo neví, jestli ho druhá strana slyšela. Příjemce proto pošle zpátky krátkou zprávu, že povel <b>dorazil</b>."
   vb7:
     nazev: "Centrální jednotka"
     text: "Sběrnice, Wi-Fi a bezdrátová čidla mluví každé jinou řečí. <b>Centrální jednotka</b> neboli brána je mezi nimi tlumočník. Zároveň si pamatuje, co se má kdy stát, třeba že za tmy a při pohybu se rozsvítí. Silovou část domu neřeší. Jistič, zdroje a záložní baterie jsou jiné přístroje."
@@ -85,7 +85,7 @@ otazky:
   a04:
     karty: [va2]
     proc: "Sklo tepelné záření téměř nepropustí. Ty člověka za oknem vidíš, protože viditelné světlo sklem projde. Čidlo ale pracuje s dlouhými tepelnými vlnami a ty okno zadrží. Na hlídání venku proto potřebuješ venkovní čidlo namontované venku."
-    omyly: ["Zvuk s tím nesouvisí, PIR neposlouchá. Sleduje jen tepelné záření.", "Viditelné světlo venku nevadí. V noci by čidlo člověka za sklem neviděl o nic lépe.", "Je to naopak. PIR potřebuje změnu, a tak člověka úplně v klidu spíš přehlédne."]
+    omyly: ["Zvuk s tím nesouvisí, PIR neposlouchá. Sleduje jen tepelné záření.", "Viditelné světlo venku nevadí. V noci by čidlo člověka za sklem nevidělo o nic lépe.", "Je to naopak. PIR potřebuje změnu, a tak člověka úplně v klidu spíš přehlédne."]
   a05:
     karty: [va3]
     proc: "Uvnitř je jazýčkový kontakt, který spíná magnet. Dva pružné plíšky ve skleněné trubičce se v magnetickém poli přitáhnou a obvod se spojí. Když se dveře otevřou nebo magnet chybí, plíšky odskočí a dům si myslí, že je otevřeno."
@@ -110,7 +110,7 @@ otazky:
   a10:
     karty: [va6]
     proc: "Při silném větru má čidlo vytáhnout žaluzie nahoru. Spuštěné lamely mají velkou plochu a vítr by je vytrhl z vodicích lišt. V pouzdru jsou složené a nic se jim nestane. Proto má vítr přednost i před sluncem, stín jednou počká."
-    omyly: ["Stažené dolů nastaví větru celou plochu. To je ta nejhorší poloha.", "I naplocho natočené lamely vítr rozkmitá a ohne. V pouzdru být nepotřebují jen za klidu.", "Bez pohybu zůstanou viset ve větru. Motor je naopak potřeba, aby je včas vytáhl."]
+    omyly: ["Stažené dolů nastaví větru celou plochu. To je ta nejhorší poloha.", "I naplocho natočené lamely vítr rozkmitá a ohne. Mimo pouzdro mohou zůstat jen za klidu.", "Bez pohybu zůstanou viset ve větru. Motor je naopak potřeba, aby je včas vytáhl."]
   b01:
     karty: [vb1]
     proc: "Tlačítko pošle zprávu po sběrnici. Světlo pak sepne až akční člen v rozvaděči, který tu zprávu dostane. Tlačítko je tedy spíš klávesnice než vypínač. Proto k němu stačí dva tenké vodiče a žádných 230 V v něm nenajdeš."
@@ -121,7 +121,7 @@ otazky:
     omyly: ["Jističe a chrániče chrání vodiče a lidi. Potřebuje je každý dům, i ten chytrý.", "Spotřeba závisí na žárovce. Samotná sběrnice naopak trochu elektřiny odebírá navíc.", "Světla i zásuvky pořád potřebují 230 V, takže silové kabely ve zdech zůstanou."]
   b03:
     karty: [vb2]
-    proc: "Zakázaný je kruh. Vznikne, když se konec vedení spojí zpátky s jeho začátkem. Zprávy by v něm mohly obíhat dokola a zahltit sběrnici, takže se povely opakují nebo ztrácejí. Oprava je jednoduchá: smyčku v jednom místě rozpojit."
+    proc: "Zakázaný je kruh. Vznikne, když se konec vedení spojí zpátky s jeho začátkem. Pravidla KNX ho nedovolují, protože se v něm hůř hledá závada. Kdyby smyčka vedla přes spojky mezi liniemi, zprávy by mohly obíhat dokola a zahltit sběrnici. Oprava je jednoduchá: smyčku v jednom místě rozpojit."
     omyly: ["Hvězda je dovolená. Paprsky z jednoho bodu mají každý svůj konec.", "Strom je dovolený a v domech velmi častý. Větve se rozbíhají a nikde se nespojí.", "Linie je základní tvar sběrnice. Má začátek i konec, takže nic neobíhá."]
   b04:
     karty: [vb3]
@@ -174,7 +174,7 @@ otazky:
     omyly: ["Dům by se změnil v past. Při požáru by z něj nikdo neutekl.", "Kód se v kouři a ve strachu zadává těžko a klávesnice bez proudu nemusí svítit.", "Pak by stačilo vypnout proud a zloděj je uvnitř. Zvenku má dveře otevřít klíč."]
   c06:
     karty: [vc4]
-    proc: "Hlásič kouře houká sám, i bez centrály a sítě. Má vlastní čidlo, sirénu i baterii, takže spící lidi probudí za každých okolností. Zpráva do telefonu je dobrý doplněk, když nikdo není doma, ale poplach na ní stát nesmí. Baterii a houkačku pravidelně zkoušej tlačítkem."
+    proc: "Hlásič kouře houká sám, i bez centrály a sítě. Má vlastní čidlo, sirénu i baterii, takže může spící probudit i při výpadku proudu a sítě. Zpráva do telefonu je dobrý doplněk, když nikdo není doma, ale poplach na ní stát nesmí. Baterii a houkačku pravidelně zkoušej tlačítkem."
     omyly: ["Server může být vypnutý nebo bez spojení. Na jeho svolení se při požáru čekat nesmí.", "Telefon bývá v noci ztlumený nebo vybitý. Spícího člověka musí probudit siréna v bytě.", "Alarm proti zlodějům se zapíná při odchodu. Hořet ale může, i když jsou všichni doma a spí."]
   c07:
     karty: [vc5]

@@ -495,6 +495,162 @@
    "text": "Kousek od nás je hráz a v ní elektrárna. Kníničky. Tam se elektřina rodí z vody."
   }
  ],
+ "vyklad": [
+  {
+   "id": "09-va1",
+   "tema": "Články a chemie",
+   "nazev": "Co je uvnitř článku",
+   "kdo": "marta",
+   "text": "Článek má dvě <b>elektrody</b> z různých materiálů a v prostoru mezi nimi <b>elektrolyt</b>. Kde se elektroda elektrolytu dotýká, běží chemická reakce, která tlačí elektrony z jedné elektrody na druhou. Elektrolytem přitom putují nabité částice zvané ionty. Elektrony musí jít venkem, přes spotřebič."
+  },
+  {
+   "id": "09-va2",
+   "tema": "Články a chemie",
+   "nazev": "Jednorázový článek a akumulátor",
+   "kdo": "marta",
+   "text": "V <b>primárním</b> článku, třeba v obyčejné tužkové baterii, běží reakce jen jedním směrem. V <b>sekundárním</b> článku, tedy v akumulátoru, ji jde proudem otočit zpátky. Když proud pustíš do článku, kde se reakce otočit nedá, vzniká v něm jen teplo a plyn. Elektrolyt mají oba a oba dávají stejnosměrné napětí."
+  },
+  {
+   "id": "09-va3",
+   "tema": "Články a chemie",
+   "nazev": "Napětí podle chemie",
+   "kdo": "marta",
+   "text": "Napětí jednoho článku určují látky uvnitř, ne jeho velikost. <b>Olověný</b> má jmenovitě asi 2 V, niklmetalhydridový (NiMH) i niklkadmiový (NiCd) 1,2 V a <b>lithium-iontový</b> (Li-ion) 3,6 až 3,7 V. Lithiový typ LFP má 3,2 V. Jmenovité napětí je to ze štítku. Nabitý článek má o něco víc, vybitý o něco míň."
+  },
+  {
+   "id": "09-va4",
+   "tema": "Články a chemie",
+   "nazev": "Články zapojené za sebou",
+   "kdo": "marta",
+   "text": "Když spojíš plus jednoho článku s mínusem dalšího, jsou v <b>sérii</b> a jejich <b>napětí se sčítají</b>. Napětí baterie je tedy počet článků krát napětí jednoho. Obráceně počet článků zjistíš, když napětí celé baterie vydělíš napětím jednoho článku.",
+   "priklad": "Pět článků NiMH: 5 · 1,2 V = 6 V. Baterie LFP na 25,6 V: 25,6 V / 3,2 V = 8 článků."
+  },
+  {
+   "id": "09-va5",
+   "tema": "Články a chemie",
+   "nazev": "Nabíjení olova rozkládá vodu",
+   "kdo": "marta",
+   "text": "Při nabíjení olověného akumulátoru se část vody z elektrolytu rozkládá na kyslík a <b>vodík</b>. Vodík je hořlavý a ve směsi se vzduchem vybuchuje. Voda tak ubývá, ale kyselina zůstává. U baterií se zátkami se proto hlídá hladina a dolévá jen voda. Musí být <b>destilovaná</b>, protože minerály z kohoutkové vody elektrodám škodí."
+  },
+  {
+   "id": "09-va6",
+   "tema": "Články a chemie",
+   "nazev": "Kyselina a voda",
+   "kdo": "marta",
+   "text": "Elektrolyt olověné baterie je zředěná <b>kyselina sírová</b>. Při míchání s vodou vzniká hodně tepla. Trocha kyseliny ve velkém množství vody se ohřeje jen mírně, když ji přiléváš pomalu a mícháš. Trocha vody na kyselině se ale hned vaří a prská ven. Pravidlo proto zní: <b>kyselina do vody</b>. A vždycky brýle a rukavice."
+  },
+  {
+   "id": "09-va7",
+   "tema": "Články a chemie",
+   "nazev": "Klíč a svorky baterie",
+   "kdo": "marta",
+   "text": "Akumulátor umí dát do <b>zkratu</b> stovky ampérů. Kovový klíč mezi plusem a mínusem jiskří, rozžhaví se a popálí tě. V autě je s mínusem spojená <b>celá karoserie</b>. Kdo povoluje kladnou svorku a klíčem se dotkne plechu, udělá zkrat. Když je záporná svorka už odpojená, karoserie k baterii nepatří."
+  },
+  {
+   "id": "09-vb1",
+   "tema": "Kapacita a energie",
+   "nazev": "Kapacita a ampérhodiny",
+   "kdo": "marta",
+   "text": "<b>Kapacita</b> říká, kolik náboje akumulátor vydá. Je to proud krát čas: <b>Q = I · t</b>. Z ampérů a hodin vyjdou <b>ampérhodiny</b> (Ah). Otočením vzorce dostaneš dobu: <b>t = Q / I</b>. Větší proud baterii vyprázdní dřív. Stejně se počítá i doba nabíjení. Tisíc miliampérhodin je jedna ampérhodina.",
+   "priklad": "Proud 6 A po dobu 5 h: 6 A · 5 h = 30 Ah. Stejná baterie při 10 A vydrží 30 Ah / 10 A = 3 h."
+  },
+  {
+   "id": "09-vb2",
+   "tema": "Kapacita a energie",
+   "nazev": "Energie ve watthodinách",
+   "kdo": "marta",
+   "text": "Ampérhodiny samy neříkají, kolik práce baterie udělá. Záleží i na napětí: <b>W = U · Q</b>. Z voltů a ampérhodin vyjdou <b>watthodiny</b> (Wh). Když znáš energii a napětí, kapacitu dostaneš dělením: <b>Q = W / U</b>. Tisíc watthodin je jedna kilowatthodina.",
+   "priklad": "36 V · 10 Ah = 360 Wh. A zpátky: 360 Wh / 36 V = 10 Ah."
+  },
+  {
+   "id": "09-vb3",
+   "tema": "Kapacita a energie",
+   "nazev": "Výkon, doba a energie",
+   "kdo": "marta",
+   "text": "Výkon ve wattech říká, jak rychle spotřebič odebírá energii. Za dobu t spotřebuje <b>W = P · t</b>. Když víš, kolik energie máš, doba provozu je <b>t = W / P</b>. Předpony musí být stejné: watty patří k watthodinám, kilowatty ke kilowatthodinám. Tisíc wattů je jeden kilowatt.",
+   "priklad": "Motor 200 W a baterie 1 kWh: 200 W = 0,2 kW, doba 1 kWh / 0,2 kW = 5 h."
+  },
+  {
+   "id": "09-vb4",
+   "tema": "Kapacita a energie",
+   "nazev": "Proud z výkonu a napětí",
+   "kdo": "marta",
+   "text": "Výkon je napětí krát proud, <b>P = U · I</b>. Proud spotřebiče proto zjistíš dělením: <b>I = P / U</b>. Stejný výkon z nižšího napětí znamená větší proud, a ten potřebuje silnější vodiče.",
+   "priklad": "Čerpadlo 96 W na 24 V: I = 96 W / 24 V = 4 A."
+  },
+  {
+   "id": "09-vb5",
+   "tema": "Kapacita a energie",
+   "nazev": "Dvě baterie spolu",
+   "kdo": "marta",
+   "text": "V <b>sérii</b> se sčítají napětí a ampérhodiny zůstanou stejné. Vedle sebe, tedy <b>paralelně</b>, se sčítají ampérhodiny a napětí zůstane stejné. Nikdy se nezvětší obojí naráz. Celková energie je v obou zapojeních stejná, protože dvě baterie nevydají víc, než v nich je.",
+   "priklad": "Dvě baterie 6 V a 10 Ah v sérii: 12 V · 10 Ah = 120 Wh. Paralelně: 6 V · 20 Ah = 120 Wh."
+  },
+  {
+   "id": "09-vb6",
+   "tema": "Kapacita a energie",
+   "nazev": "Proč se počítá s rezervou",
+   "kdo": "marta",
+   "text": "Údaj na štítku platí pro novou baterii při pokojové teplotě. V <b>chladu</b> se chemická reakce zpomalí a baterie vydá méně. Ubírá jí i stáří a velký proud. Proto se kapacita volí s <b>rezervou</b>. Rezerva 20 % znamená, že spočítané ampérhodiny vynásobíš číslem 1,2.",
+   "priklad": "Potřebuješ 30 Ah a chceš rezervu 20 %: 30 Ah · 1,2 = 36 Ah."
+  },
+  {
+   "id": "09-vb7",
+   "tema": "Kapacita a energie",
+   "nazev": "Kolik se do článku vejde",
+   "kdo": "marta",
+   "text": "Kapacita závisí na <b>množství látek uvnitř</b>, a tedy na velikosti článku. Dobrá nabíjecí tužková baterie má kolem 2 500 mAh. Lithiový váleček 18650 je větší než tužková baterie, a přesto mívá v dobrém provedení asi 3 500 mAh. Kdo ve stejném obalu slibuje několikrát víc, prodává nejspíš padělek."
+  },
+  {
+   "id": "09-vc1",
+   "tema": "Nabíjení a bezpečnost",
+   "nazev": "Jak se nabíjí lithium",
+   "kdo": "marta",
+   "text": "Článek Li-ion se nabíjí stálým proudem, dokud jeho napětí nedojde k mezi <b>4,2 V</b>. Potom nabíječka drží stálé napětí, proud klesá a na konci se vypne. Lithiové články LFP mají mez 3,65 V. Nabíječka na olovo pracuje s jiným napětím a na konci nevypíná, jen dobíjí dál. Lithium by dostalo víc, než snese."
+  },
+  {
+   "id": "09-vc2",
+   "tema": "Nabíjení a bezpečnost",
+   "nazev": "BMS, hlídač baterie",
+   "kdo": "marta",
+   "text": "Lithiová baterie má mít uvnitř elektroniku zvanou <b>BMS</b>. Měří napětí každého článku, proud a teplotu. Když je některá hodnota mimo dovolené meze, proud přeruší. Také vyrovnává rozdíly mezi články, aby se žádný nepřebil. Kapacitu nepřidá a správnou nabíječku nenahradí."
+  },
+  {
+   "id": "09-vc3",
+   "tema": "Nabíjení a bezpečnost",
+   "nazev": "Tepelný únik a požár",
+   "kdo": "marta",
+   "text": "Poškozený nebo přebitý lithiový článek se začne <b>sám ohřívat</b>. Uvolňuje hořlavé plyny i kyslík, takže ho přikrytím neudusíš. Teplo zapálí sousední články a oheň zesílí za desítky sekund. Nejdřív jsou lidé: pryč z dosahu a volat <b>150</b>. Nabíječku vypínej, jen když je to bezpečné. Hašení patří hasičům."
+  },
+  {
+   "id": "09-vc4",
+   "tema": "Nabíjení a bezpečnost",
+   "nazev": "Kde se nabíjí",
+   "kdo": "marta",
+   "text": "Místo vybírej podle toho, co se stane, kdyby baterie vzplanula. Podklad nesmí hořet, vhodný je beton nebo dlažba. Vzduch má odvádět teplo i plyny a nabíječka nesmí být přikrytá. Někdo má být poblízku a u baterií má být <b>hlásič kouře</b>. Oheň nesmí odříznout <b>únikovou cestu</b>, tedy chodbu a schody."
+  },
+  {
+   "id": "09-vc5",
+   "tema": "Nabíjení a bezpečnost",
+   "nazev": "Nafouklá nebo pomačkaná baterie",
+   "kdo": "marta",
+   "text": "Po pádu, promáčknutí nebo přebití se v článku může rozkládat elektrolyt. Vzniká <b>plyn</b> a obal se vyboulí. Takový článek je poškozený natrvalo a další nabíjení ho může zapálit. Stlačením nebo propíchnutím v něm uděláš zkrat. Dokud je studený, dá se v klidu odnést tam, kde nemá co zapálit. Když hřeje nebo syčí, nesahej na něj."
+  },
+  {
+   "id": "09-vc6",
+   "tema": "Nabíjení a bezpečnost",
+   "nazev": "Když se lithium vybije do dna",
+   "kdo": "marta",
+   "text": "Li-ion článek má i <b>spodní mez napětí</b>, podle výrobce obvykle 2,5 až 3 V. Hluboko pod ní se začne rozpouštět <b>měděná fólie</b>, která uvnitř sbírá proud z elektrody. Při dalším nabíjení se měď usadí jinde a může mezi elektrodami vytvořit vodivý můstek. Proto BMS vybíjení včas zastaví."
+  },
+  {
+   "id": "09-vc7",
+   "tema": "Nabíjení a bezpečnost",
+   "nazev": "Kam se starou baterií",
+   "kdo": "marta",
+   "text": "Akumulátory obsahují olovo, lithium, nikl nebo kobalt. V přírodě tyto látky znečišťují půdu a vodu, ale dají se získat zpátky a znovu použít. V popelnici navíc může pomačkaná baterie zapálit odpad. Staré baterie proto zdarma berou <b>sběrné dvory</b> a obchody, které baterie prodávají."
+  }
+ ],
  "otazky": [
   {
    "id": "09-a01",
@@ -507,9 +663,18 @@
     "12 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Olověný článek má asi 2 V, proto se do autobaterie zapojuje šest článků do série.",
+   "vysvetleni": "Olověný článek má jmenovitě asi 2 V. Napětí určují látky na elektrodách, tady olovo a oxid olovičitý v kyselině sírové. Větší článek dá větší kapacitu, ale napětí zůstane stejné. Proto se do autobaterie zapojuje šest článků do série.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-va3"
+   ],
+   "omyly": [
+    "",
+    "1,2 V má článek niklmetalhydridový nebo niklkadmiový, třeba nabíjecí tužková baterie.",
+    "3,7 V je jmenovité napětí lithium-iontového článku, skoro dvojnásobek olova.",
+    "12 V má celá autobaterie, tedy šest článků v sérii. Jeden článek dá jen šestinu."
+   ]
   },
   {
    "id": "09-a02",
@@ -522,10 +687,25 @@
     "10"
    ],
    "spravna": 0,
-   "vysvetleni": "Každý článek má jmenovitě 2 V, takže 12 V / 2 V = 6 článků zapojených do série.",
+   "vysvetleni": "Olověný akumulátor 12 V má 6 článků. Jeden olověný článek dá jmenovitě 2 V a v sérii se napětí sčítají, takže jich musí být šest za sebou. Na starších autobateriích to poznáš i podle šesti zátek, každý článek má svou.",
    "obtiznost": 1,
    "cas": 60,
-   "vypocet": "12/2"
+   "vypocet": "12/2",
+   "vyklad": [
+    "09-va3",
+    "09-va4"
+   ],
+   "postup": [
+    "Jeden olověný článek má 2 V.",
+    "Počet článků je napětí baterie dělené napětím článku.",
+    "12 V / 2 V = 6 článků."
+   ],
+   "omyly": [
+    "",
+    "Tři olověné články by daly jen 6 V. Takové baterie mívaly staré motocykly.",
+    "Dvanáct článků by dalo 24 V. Na každý článek připadají 2 V, ne 1 V.",
+    "Deset olověných článků by dalo 20 V. Deset by jich bylo u článků NiMH po 1,2 V."
+   ]
   },
   {
    "id": "09-a03",
@@ -538,9 +718,18 @@
     "Primární dává střídavý proud"
    ],
    "spravna": 0,
-   "vysvetleni": "V primárním článku je reakce nevratná. Pokus o jeho nabíjení může způsobit vytečení nebo výbuch.",
+   "vysvetleni": "Primární článek se nabíjet nesmí, akumulátor ano. V primárním je reakce nevratná, takže nabíjecí proud látky neobnoví, jen ho zahřívá a tvoří v něm plyn. Může vytéct nebo i vybuchnout. V akumulátoru proud reakci otočí a článek slouží znovu.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-va2"
+   ],
+   "omyly": [
+    "",
+    "Napětí o tom nerozhoduje. Tužková alkalická baterie má 1,5 V, ale nabíjecí Li-ion článek 3,6 až 3,7 V.",
+    "Bez elektrolytu by nefungoval žádný článek, ionty by neměly kudy putovat. Má ho i akumulátor.",
+    "Každý článek má pevné plus a mínus, takže dává stejnosměrný proud. Střídavý vyrábí generátor nebo měnič."
+   ]
   },
   {
    "id": "09-a04",
@@ -553,9 +742,18 @@
     "Helium"
    ],
    "spravna": 0,
-   "vysvetleni": "Přebytečný proud rozkládá vodu na vodík a kyslík. Vodík se vzduchem vybuchuje, proto se nabíjí ve větraném prostoru.",
+   "vysvetleni": "Při nabíjení vzniká vodík. Hlavně ke konci nabíjení už proud nemá co přeměňovat na elektrodách a rozkládá vodu v elektrolytu na vodík a kyslík. Vodík se vzduchem vybuchuje, stačí jiskra. Proto se nabíjí ve větraném prostoru, nekouří se tam a nejiskří.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-va5"
+   ],
+   "omyly": [
+    "",
+    "Dusík tvoří většinu vzduchu, nehoří a při nabíjení nevzniká.",
+    "Oxid uhličitý nehoří, naopak se jím hasí. Voda v elektrolytu navíc žádný uhlík neobsahuje.",
+    "Helium nehoří a chemicky se neslučuje. Z vody ani z kyseliny vzniknout nemůže."
+   ]
   },
   {
    "id": "09-a05",
@@ -568,9 +766,18 @@
     "Kyselinu ředím lihem"
    ],
    "spravna": 0,
-   "vysvetleni": "Při ředění vzniká hodně tepla. Voda nalitá do kyseliny se začne vařit a kyselina vystříkne. Patří k tomu brýle a rukavice.",
+   "vysvetleni": "Kyselina se lije do vody, pomalu a za míchání. Při ředění vzniká hodně tepla. Velké množství vody ho pojme a míchání ho rozvede, takže se roztok jen ohřeje. Voda nalitá do kyseliny by se na jejím povrchu začala vařit a kyselina by vystříkla. Patří k tomu brýle a rukavice.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-va6"
+   ],
+   "omyly": [
+    "",
+    "Voda je lehčí, zůstala by nahoře, hned by se vařila a vystříkla by i s kyselinou. Rychlost to ještě zhorší.",
+    "V uzavřené láhvi vznikne teplo a tlak najednou. Láhev může prasknout.",
+    "Líh do akumulátoru nepatří. Je hořlavý a s koncentrovanou kyselinou prudce reaguje a hřeje."
+   ]
   },
   {
    "id": "09-a06",
@@ -583,9 +790,18 @@
     "Aby se nevybil alternátor"
    ],
    "spravna": 0,
-   "vysvetleni": "Karoserie je spojená se záporným pólem. Když se klíčem na kladném pólu dotkneš karoserie, vznikne zkrat. Po odpojení mínusu už ne.",
+   "vysvetleni": "Dělá se to proto, aby klíč při dotyku karoserie nezkratoval baterii. Plech auta je spojený se záporným pólem. Klíč na kladné svorce a zároveň na plechu by tedy spojil plus s mínusem. Když mínus odpojíš jako první, karoserie už k baterii nepatří a dotyk nic neudělá. Při zapojování se mínus připojuje poslední.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-va7"
+   ],
+   "omyly": [
+    "",
+    "Odpojená baterie se nenabíjí, chybí jí zdroj proudu. Pořadí svorek na tom nic nemění.",
+    "Kyselina uvnitř neteče podle svorek. Hladina zůstane vodorovná, ať odpojíš cokoli.",
+    "Alternátor vyrábí proud, jen když se motor točí. Baterie se odpojuje při vypnutém motoru, takže pořadí svorek se neřeší kvůli němu, ale kvůli klíči."
+   ]
   },
   {
    "id": "09-a07",
@@ -598,9 +814,18 @@
     "Niklkadmiová"
    ],
    "spravna": 0,
-   "vysvetleni": "Li-ion má 3,6 až 3,7 V, olovo 2 V a NiMH i NiCd 1,2 V. Proto je lithium lehčí na stejnou energii.",
+   "vysvetleni": "Nejvyšší napětí na článek má lithium-iontová baterie, 3,6 až 3,7 V. Olovo má asi 2 V, NiMH i NiCd 1,2 V. Vyšší napětí znamená víc energie na každou ampérhodinu, proto je lithium na stejnou energii lehčí. Na 12 V stačí tři nebo čtyři lithiové články místo šesti olověných.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-va3"
+   ],
+   "omyly": [
+    "",
+    "Olověný článek má asi 2 V. Autobaterie má 12 V jen proto, že je v ní šest článků.",
+    "Niklmetalhydridový článek má 1,2 V, asi třetinu proti lithiu.",
+    "Niklkadmiový článek má 1,2 V, stejně jako niklmetalhydridový."
+   ]
   },
   {
    "id": "09-a08",
@@ -613,10 +838,24 @@
     "7,2 V"
    ],
    "spravna": 0,
-   "vysvetleni": "V sérii se napětí sčítají: 3 · 3,6 V = 10,8 V. Takové baterie najdeš v noteboocích.",
+   "vysvetleni": "Tři články v sérii dají 10,8 V. Plus jednoho je spojené s mínusem dalšího, takže každý článek přidá svých 3,6 V. Takové baterie najdeš v noteboocích. Kapacita se sériovým zapojením nezvětší, ta zůstane jako u jednoho článku.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "3*3.6"
+   "vypocet": "3*3.6",
+   "vyklad": [
+    "09-va4"
+   ],
+   "postup": [
+    "Jeden článek má 3,6 V, články jsou 3.",
+    "V sérii se napětí sčítají.",
+    "3 · 3,6 V = 10,8 V."
+   ],
+   "omyly": [
+    "",
+    "3,6 V by zůstalo, kdyby byly články spojené paralelně, tedy vedle sebe.",
+    "1,2 V vyjde, když napětí článku dělíš třemi místo násobení.",
+    "7,2 V dají jen dva články v sérii, ty máš ale tři."
+   ]
   },
   {
    "id": "09-a09",
@@ -629,9 +868,18 @@
     "Hustota olova, dosypává se prášek"
    ],
    "spravna": 0,
-   "vysvetleni": "Voda se při nabíjení rozkládá, kyselina zůstává. Bezúdržbové baterie se neotvírají a voda se do nich nedolévá.",
+   "vysvetleni": "Kontroluje se hladina elektrolytu a dolévá se destilovaná voda. Při nabíjení se rozkládá jen voda, kyselina zůstává uvnitř. Vrací se proto jen to, co ubylo. Destilovaná voda nemá minerály, které by elektrodám škodily. Bezúdržbové baterie se neotvírají a nic se do nich nedolévá.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-va5"
+   ],
+   "omyly": [
+    "",
+    "Voda z kohoutku obsahuje minerály a chlor. Ty elektrody poškozují a zkracují baterii život.",
+    "Kyselina neubyla. Dolitím další by byl elektrolyt moc silný a ničil by elektrody.",
+    "Olovo je v pevných deskách, hustota se měří u elektrolytu. Žádný prášek se do baterie nesype."
+   ]
   },
   {
    "id": "09-a10",
@@ -644,9 +892,18 @@
     "Ve vzduchu nad článkem"
    ],
    "spravna": 0,
-   "vysvetleni": "Elektrody jsou z různých materiálů a elektrolyt mezi nimi přenáší ionty. Elektrony mezitím projdou spotřebičem.",
+   "vysvetleni": "Reakce probíhá mezi elektrodami a elektrolytem, tam, kde se spolu stýkají. Elektrody jsou z různých materiálů, takže jedna elektrony uvolňuje a druhá je přijímá. Elektrolyt mezi nimi přenáší ionty. Elektrony jím neprojdou, musí jít vnějším obvodem, a tak cestou projdou i spotřebičem.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-va1"
+   ],
+   "omyly": [
+    "",
+    "Kabelem jen tečou elektrony. Chemicky se v něm nic nemění, jinak by se brzy rozpadl.",
+    "Obal články jen drží a izoluje. Kdyby reagoval s elektrolytem, baterie by vytekla.",
+    "Do vzduchu mohou unikat jen plyny z nabíjení. Napětí vzniká dole v článku, ne nad ním."
+   ]
   },
   {
    "id": "09-b01",
@@ -659,10 +916,24 @@
     "55 h"
    ],
    "spravna": 0,
-   "vysvetleni": "t = Q / I = 60 Ah / 5 A = 12 h. V praxi méně, protože kapacita s proudem a stářím klesá.",
+   "vysvetleni": "Akumulátor vydrží 12 hodin. Kapacita 60 Ah znamená, že umí dávat třeba 1 A po 60 hodin. Při pětkrát větším proudu se vyprázdní pětkrát dřív. V praxi to bude méně, protože kapacita s velkým proudem a stářím klesá.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "60/5"
+   "vypocet": "60/5",
+   "vyklad": [
+    "09-vb1"
+   ],
+   "postup": [
+    "Známe Q = 60 Ah a I = 5 A.",
+    "Ze vzorce Q = I · t plyne t = Q / I.",
+    "t = 60 Ah / 5 A = 12 h."
+   ],
+   "omyly": [
+    "",
+    "300 vyjde, když kapacitu a proud násobíš. Větší proud ale baterii vybije dřív, ne později.",
+    "0,08 vyjde, když dělíš obráceně, proud kapacitou.",
+    "55 je rozdíl obou čísel. Ampérhodiny a ampéry odečítat nejde."
+   ]
   },
   {
    "id": "09-b02",
@@ -675,10 +946,24 @@
     "240 Ah"
    ],
    "spravna": 0,
-   "vysvetleni": "Q = I · t = 8 A · 3 h = 24 Ah.",
+   "vysvetleni": "Baterie má kapacitu 24 Ah. Každou hodinu z ní oteklo 8 ampérhodin a trvalo to tři hodiny. Takhle se kapacita opravdu zkouší: baterie se vybíjí známým proudem a měří se čas. Odhalí to i falešný údaj na štítku.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "8*3"
+   "vypocet": "8*3",
+   "vyklad": [
+    "09-vb1"
+   ],
+   "postup": [
+    "Známe I = 8 A a t = 3 h.",
+    "Q = I · t.",
+    "Q = 8 A · 3 h = 24 Ah."
+   ],
+   "omyly": [
+    "",
+    "2,7 vyjde, když proud dělíš časem. Kapacita se ale počítá násobením.",
+    "11 je součet proudu a času. Ampéry a hodiny sčítat nejde.",
+    "240 Ah je desetkrát víc, ujela desetinná čárka."
+   ]
   },
   {
    "id": "09-b03",
@@ -691,10 +976,24 @@
     "9 600 Wh"
    ],
    "spravna": 0,
-   "vysvetleni": "W = U · Q = 48 V · 20 Ah = 960 Wh, tedy skoro jedna kilowatthodina.",
+   "vysvetleni": "Baterie obsahuje 960 Wh, tedy skoro jednu kilowatthodinu. Ampérhodiny říkají, kolik náboje proteče, a napětí říká, kolik práce každý náboj vykoná. Energie je proto součin obou. Podle watthodin poznáš, která ze dvou baterií s různým napětím uloží víc.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "48*20"
+   "vypocet": "48*20",
+   "vyklad": [
+    "09-vb2"
+   ],
+   "postup": [
+    "Známe U = 48 V a Q = 20 Ah.",
+    "W = U · Q.",
+    "W = 48 V · 20 Ah = 960 Wh."
+   ],
+   "omyly": [
+    "",
+    "2,4 vyjde, když napětí dělíš kapacitou místo násobení.",
+    "68 je součet voltů a ampérhodin, a ty se sčítat nedají.",
+    "9 600 Wh je desetkrát víc, nejspíš se násobilo 200 Ah."
+   ]
   },
   {
    "id": "09-b04",
@@ -707,10 +1006,24 @@
     "45 Ah"
    ],
    "spravna": 0,
-   "vysvetleni": "Q = W / U = 60 Wh / 15 V = 4 Ah, tedy 4 000 mAh.",
+   "vysvetleni": "Baterie notebooku má kapacitu 4 Ah, tedy 4 000 mAh. Watthodiny vznikly vynásobením napětí a kapacity, takže kapacitu dostaneš zpátky dělením. Proto na štítku notebooku bývají obě hodnoty a jedna jde z druhé vždycky ověřit.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "60/15"
+   "vypocet": "60/15",
+   "vyklad": [
+    "09-vb2"
+   ],
+   "postup": [
+    "Známe W = 60 Wh a U = 15 V.",
+    "Ze vzorce W = U · Q plyne Q = W / U.",
+    "Q = 60 Wh / 15 V = 4 Ah."
+   ],
+   "omyly": [
+    "",
+    "900 vyjde, když energii a napětí násobíš místo dělení.",
+    "0,25 vyjde, když dělíš obráceně, napětí energií.",
+    "45 je rozdíl obou čísel. Watthodiny a volty odečítat nejde."
+   ]
   },
   {
    "id": "09-b05",
@@ -723,10 +1036,24 @@
     "33 h"
    ],
    "spravna": 0,
-   "vysvetleni": "t = W / P = 1,5 kWh / 0,5 kW = 3 h.",
+   "vysvetleni": "Energie vystačí motoru na 3 hodiny. Motor o příkonu 500 W spotřebuje každou hodinu půl kilowatthodiny a ty máš jeden a půl. Stačí spočítat, kolikrát se půlka do zásoby vejde. Nejdřív ale musí být obojí v kilowattech.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "1.5/0.5"
+   "vypocet": "1.5/0.5",
+   "vyklad": [
+    "09-vb3"
+   ],
+   "postup": [
+    "Převod: 500 W = 0,5 kW.",
+    "Ze vzorce W = P · t plyne t = W / P.",
+    "t = 1,5 kWh / 0,5 kW = 3 h."
+   ],
+   "omyly": [
+    "",
+    "0,33 vyjde, když dělíš obráceně, výkon energií.",
+    "Na 7,5 h by stejná energie stačila motoru, který bere jen 200 W.",
+    "33 vyjde z obráceného podílu 0,33 a posunuté desetinné čárky. Motor by musel brát jen asi 45 W."
+   ]
   },
   {
    "id": "09-b06",
@@ -739,9 +1066,18 @@
     "Článek vydrží dvakrát tolik nabití"
    ],
    "spravna": 0,
-   "vysvetleni": "Kapacita souvisí s objemem. I větší článek 18650 má v dobrém provedení zhruba třetinu téhle hodnoty. Přehnaný údaj je znak padělku.",
+   "vysvetleni": "Údaj je nesmyslný, tak velká kapacita se do malého článku nevejde. Kapacita závisí na množství látek uvnitř, a tedy na objemu. I větší váleček 18650 má v dobrém provedení asi třetinu téhle hodnoty. Přehnané číslo za málo peněz je znak padělku. Jistotu dá zkušební vybití.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-vb7"
+   ],
+   "omyly": [
+    "",
+    "Běžné to není ani u lithia. Skoro 10 Ah mívají až mnohem větší články.",
+    "Napětí určuje chemie článku, s kapacitou nesouvisí. Větší číslo mAh voltů nepřidá.",
+    "Počet nabití je životnost, ne kapacita. Miliampérhodiny o něm nic neříkají."
+   ]
   },
   {
    "id": "09-b07",
@@ -754,9 +1090,18 @@
     "Změní se na střídavou"
    ],
    "spravna": 0,
-   "vysvetleni": "Proto zimou špatně startují auta a kratší dojezd mají i elektromobily. Li-ion se navíc pod nulou obvykle nesmí nabíjet.",
+   "vysvetleni": "Kapacita v mrazu klesne, protože chemická reakce běží pomaleji. Ionty se v elektrolytu hůř pohybují, roste vnitřní odpor a napětí dřív spadne na dolní mez. Proto v zimě špatně startují auta a elektromobily mají kratší dojezd. Li-ion se navíc pod nulou obvykle nesmí nabíjet.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-vb6"
+   ],
+   "omyly": [
+    "",
+    "Vlhkost vzduchu na uzavřený článek nemá vliv. Rozhoduje teplota a ta kapacitu snižuje.",
+    "Nezměnila by se, jen kdyby reakce nezávisela na teplotě. Každá chemická reakce v chladu zpomalí.",
+    "Kapacita je množství náboje, nemůže být střídavá. Baterie dává pořád stejnosměrné napětí."
+   ]
   },
   {
    "id": "09-b08",
@@ -769,10 +1114,25 @@
     "4 800 Wh"
    ],
    "spravna": 0,
-   "vysvetleni": "V sérii je 24 V a stále 100 Ah: 24 V · 100 Ah = 2 400 Wh. Energie je součet obou, ať je zapojíš jakkoli.",
+   "vysvetleni": "Dohromady mají 2 400 Wh. V sérii se sečtou napětí na 24 V, ale kapacita zůstane 100 Ah, protože stejný proud teče oběma. Energie je vždy součet obou baterií. Paralelně by to bylo 12 V a 200 Ah, a to je zase 2 400 Wh.",
    "obtiznost": 3,
    "cas": 90,
-   "vypocet": "2*12*100"
+   "vypocet": "2*12*100",
+   "vyklad": [
+    "09-vb5",
+    "09-vb2"
+   ],
+   "postup": [
+    "Napětí v sérii: 2 · 12 V = 24 V.",
+    "Kapacita zůstává 100 Ah.",
+    "W = 24 V · 100 Ah = 2 400 Wh."
+   ],
+   "omyly": [
+    "",
+    "1 200 Wh má jen jedna baterie, 12 V · 100 Ah. Chybí ta druhá.",
+    "24 je napětí obou baterií ve voltech, ne energie. Ještě ho vynásob kapacitou.",
+    "4 800 vyjde, když zdvojnásobíš napětí i kapacitu. V sérii se ale zvětší jen napětí."
+   ]
   },
   {
    "id": "09-b09",
@@ -785,10 +1145,24 @@
     "42 A"
    ],
    "spravna": 0,
-   "vysvetleni": "I = P / U = 30 W / 12 V = 2,5 A.",
+   "vysvetleni": "Spotřebičem teče 2,5 A. Výkon je součin napětí a proudu, takže proud zjistíš, když výkon vydělíš napětím. Stejných 30 W ze sítě 230 V by znamenalo jen asi 0,13 A. Proto malé napětí potřebuje silnější vodiče.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "30/12"
+   "vypocet": "30/12",
+   "vyklad": [
+    "09-vb4"
+   ],
+   "postup": [
+    "Známe P = 30 W a U = 12 V.",
+    "Ze vzorce P = U · I plyne I = P / U.",
+    "I = 30 W / 12 V = 2,5 A."
+   ],
+   "omyly": [
+    "",
+    "0,4 vyjde, když dělíš obráceně, napětí výkonem.",
+    "360 vyjde, když výkon a napětí násobíš místo dělení.",
+    "42 je součet wattů a voltů, a ty se sčítat nedají."
+   ]
   },
   {
    "id": "09-b10",
@@ -801,10 +1175,27 @@
     "5 Ah"
    ],
    "spravna": 0,
-   "vysvetleni": "Potřeba je 24 W · 10 h = 240 Wh a 240 Wh / 24 V = 10 Ah. S padesátiprocentní rezervou 10 Ah · 1,5 = 15 Ah.",
+   "vysvetleni": "Zvolíš 15 Ah. Zařízení za deset hodin spotřebuje 240 Wh a z 24 V to dělá 10 Ah. Tolik by stačilo jen nové baterii v teple. S padesátiprocentní rezervou ji nevybiješ až do dna a zbude i na chlad a stárnutí.",
    "obtiznost": 3,
    "cas": 120,
-   "vypocet": "24*10/24*1.5"
+   "vypocet": "24*10/24*1.5",
+   "vyklad": [
+    "09-vb3",
+    "09-vb2",
+    "09-vb6"
+   ],
+   "postup": [
+    "Energie: W = P · t = 24 W · 10 h = 240 Wh.",
+    "Kapacita: Q = W / U = 240 Wh / 24 V = 10 Ah.",
+    "Rezerva 50 % znamená krát 1,5.",
+    "10 Ah · 1,5 = 15 Ah."
+   ],
+   "omyly": [
+    "",
+    "10 Ah je přesně to, co zařízení spotřebuje. Chybí požadovaná rezerva.",
+    "240 je potřebná energie ve watthodinách. Ještě ji musíš vydělit napětím.",
+    "5 Ah je jen samotná rezerva, tedy polovina z 10 Ah. Musí se k nim přičíst."
+   ]
   },
   {
    "id": "09-c01",
@@ -817,9 +1208,18 @@
     "12 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Přebití nad 4,2 V vede k zahřívání a požáru. Články LFP se nabíjejí na 3,65 V.",
+   "vysvetleni": "Běžný Li-ion článek se nabíjí nejvýš na 4,2 V. Nad touto mezí se rozkládá elektrolyt, na elektrodě se usazuje kovové lithium a článek se zahřívá. Může to skončit požárem. Články LFP mají jinou chemii, a proto i nižší mez 3,65 V. Nabíječka proto musí odpovídat typu baterie.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-vc1"
+   ],
+   "omyly": [
+    "",
+    "3,2 V je jmenovité napětí článku LFP. Li-ion by na něm zůstal skoro prázdný.",
+    "5 V dává nabíječka s USB. Elektronika v telefonu ho ale pro článek nejdřív sníží.",
+    "12 V je jmenovité napětí autobaterie. Jeden lithiový článek by takové napětí zničilo a zapálilo."
+   ]
   },
   {
    "id": "09-c02",
@@ -832,9 +1232,18 @@
     "Ohřívá baterii v zimě přes síť"
    ],
    "spravna": 0,
-   "vysvetleni": "BMS měří napětí každého článku, proud a teplotu. Chrání proti přebití, vybití, zkratu a vyrovnává články.",
+   "vysvetleni": "BMS hlídá články a při nebezpečí baterii odpojí. Měří napětí každého článku zvlášť, proud i teplotu, protože stačí jeden přebitý článek a zahoří celá baterie. Chrání tak před přebitím, úplným vybitím a zkratem. Navíc články vyrovnává, aby byly nabité stejně.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-vc2"
+   ],
+   "omyly": [
+    "",
+    "Střídavé napětí ze stejnosměrného dělá měnič neboli střídač. BMS nechává baterii stejnosměrnou.",
+    "Kapacitu určuje množství látek v článcích. Elektronika ji nezvětší, jen pomáhá ji bezpečně využít.",
+    "Některé velké baterie ohřev mají, ale to je samostatné topení. BMS teplotu měří a při chybě odpojí proud."
+   ]
   },
   {
    "id": "09-c03",
@@ -847,9 +1256,19 @@
     "Na chodbě je chladno"
    ],
    "spravna": 0,
-   "vysvetleni": "Hasiči doporučují nabíjet pod dohledem, na nehořlavém podkladu a mimo únikové cesty. Požár lithiové baterie zesílí během desítek sekund.",
+   "vysvetleni": "Lithiová baterie hoří prudce a chodba je úniková cesta. Oheň zesílí během desítek sekund a zaplní chodbu kouřem, takže by se spící lidé nedostali ven. Hasiči proto doporučují nabíjet pod dohledem, na nehořlavém podkladu a mimo únikové cesty.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-vc4",
+    "09-vc3"
+   ],
+   "omyly": [
+    "",
+    "V zásuvce je i v noci kolem 230 V. Navíc si nabíječka napětí sama upraví.",
+    "Baterie se nabíjí proudem ze zásuvky, světlo k tomu nepotřebuje. To by platilo pro solární panel.",
+    "Běžný chlad na chodbě nevadí, nabíjet se nesmí hlavně pod nulou. Problém je oheň a kouř na cestě ven."
+   ]
   },
   {
    "id": "09-c04",
@@ -862,9 +1281,19 @@
     "Propíchnu ji, ať vyfoukne"
    ],
    "spravna": 0,
-   "vysvetleni": "Vyboulení je plyn z rozkladu elektrolytu. Každé další nabití může spustit požár. Když hřeje, syčí nebo kouří, nesahej na ni, jdi pryč a volej 150.",
+   "vysvetleni": "Baterii nenabíjej, dej ji na nehořlavé místo a odevzdej do sběru. Vyboulení je plyn z rozkladu elektrolytu, článek je tedy uvnitř poškozený a každé další nabití může spustit požár. Ve sběru obsluze řekni, že je poškozená. Když hřeje, syčí nebo kouří, nesahej na ni, jdi pryč a volej 150.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-vc5",
+    "09-vc7"
+   ],
+   "omyly": [
+    "",
+    "Tlakem se uvnitř mohou dotknout elektrody a vznikne zkrat. Nabíjení by pak článek zapálilo.",
+    "V zásuvce je dřevo a papír. Kdyby baterie v noci vzplanula, měla by co zapálit a nikdo by to neviděl.",
+    "Propíchnutí spojí elektrody a pustí dovnitř vzduch. Plyn uvnitř je hořlavý a článek může hned vzplanout."
+   ]
   },
   {
    "id": "09-c05",
@@ -877,9 +1306,18 @@
     "Odejdu a počkám, až se baterie sama vybije"
    ],
    "spravna": 0,
-   "vysvetleni": "Lithiové články při rozkladu samy uvolňují teplo i kyslík a plameny vystřelují. Hasiči je chladí velkým množstvím vody. Pryč s lidmi a volat pomoc.",
+   "vysvetleni": "Když to jde bezpečně, vypni nabíjení, volej 150 a drž odstup. Lithiové články při rozkladu samy uvolňují teplo i kyslík a vystřelují z nich plameny, takže je sám neuhasíš. Hasiči je chladí velkým množstvím vody, aby se nezapálily další. Kouř je jedovatý, proto odveď pryč i ostatní.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-vc3"
+   ],
+   "omyly": [
+    "",
+    "Deka ho neudusí, protože si článek dělá kyslík sám. Navíc může chytnout a ty u ní stojíš moc blízko.",
+    "Hořící baterie má stovky stupňů a může vystřelit. Na chodbě by navíc zahradila všem cestu ven.",
+    "Hořící baterie se klidně nevybije, teplo zapaluje další články. Odejít je správně, ale musíš hned volat 150."
+   ]
   },
   {
    "id": "09-c06",
@@ -892,9 +1330,18 @@
     "Má vždy obrácenou polaritu"
    ],
    "spravna": 0,
-   "vysvetleni": "Lithium se nabíjí stálým proudem a pak stálým napětím a na konci se vypne. Nabíječka na olovo ho drží na příliš vysokém napětí.",
+   "vysvetleni": "Nabíječka na olovo má jiné napětí i průběh nabíjení a lithiovou baterii přebije. Lithium se nabíjí stálým proudem, pak stálým napětím a na konci se vypne. Olověná nabíječka drží článek na příliš vysokém napětí a pouští do něj proud dál. BMS může selhat, proto se na ni nespoléhej.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-vc1"
+   ],
+   "omyly": [
+    "",
+    "Každá nabíječka baterií dává stejnosměrné napětí. Střídavým by se nenabila ani baterie olověná.",
+    "Proud může být malý i velký, podle typu nabíječky. Lithiu škodí hlavně příliš vysoké napětí.",
+    "Plus a mínus mají nabíječky na olovo i na lithium stejně. Nebezpečné je napětí, ne pořadí pólů."
+   ]
   },
   {
    "id": "09-c07",
@@ -907,9 +1354,18 @@
     "Kapacita se zdvojnásobí a přetíží vodiče"
    ],
    "spravna": 0,
-   "vysvetleni": "Pod minimálním napětím se rozpouští měděný proudový sběrač. Při dalším nabíjení může vzniknout vnitřní zkrat. Proto BMS vybíjení včas zastaví.",
+   "vysvetleni": "Měď z elektrody se rozpustí a článek pak může zkratovat. Hluboko pod nejnižším dovoleným napětím se rozpouští měděná fólie, která sbírá proud. Při dalším nabíjení se měď usadí jinde a může elektrody propojit. Vnitřní zkrat článek zahřívá. Proto BMS vybíjení včas zastaví.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-vc6"
+   ],
+   "omyly": [
+    "",
+    "Vybíjením napětí klesá, nikdy neroste. A přes 5 V se Li-ion článek nedostane ani plně nabitý.",
+    "Barva ani hustota elektrolytu nerozhoduje. Nebezpečná je rozpuštěná měď, která může udělat zkrat.",
+    "Hluboké vybití kapacitu natrvalo zmenší, nikdy nezvětší."
+   ]
   },
   {
    "id": "09-c08",
@@ -922,9 +1378,18 @@
     "Do kontejneru na plasty"
    ],
    "spravna": 0,
-   "vysvetleni": "Obsahuje olovo, lithium, nikl nebo kobalt. Tyto látky znečišťují vodu a dají se recyklovat. Sběr je povinný a bezplatný.",
+   "vysvetleni": "Vysloužilý akumulátor patří do sběru baterií. Obsahuje olovo, lithium, nikl nebo kobalt. Tyto látky znečišťují vodu a zároveň se dají recyklovat do nových baterií. Sběr je povinný a bezplatný. Lithiové baterii před cestou do sběru přelep póly páskou, aby se nezkratovala.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-vc7"
+   ],
+   "omyly": [
+    "",
+    "V popelnici ji slisuje auto. Pomačkaný článek může odpad zapálit a látky z něj uniknou do okolí.",
+    "Za domem z ní časem vyteče elektrolyt do půdy. Kovy z baterie umí bezpečně oddělit jen recyklace.",
+    "Plastový je jen obal. Při třídění plastů se může článek proříznout a zahořet."
+   ]
   },
   {
    "id": "09-c09",
@@ -937,10 +1402,24 @@
     "20 h"
    ],
    "spravna": 0,
-   "vysvetleni": "t = Q / I = 100 Ah / 20 A = 5 h. Ve skutečnosti déle, protože se na konci proud snižuje a část energie se ztratí.",
+   "vysvetleni": "Nabíjení trvá 5 hodin. Každou hodinu přiteče 20 ampérhodin a celkem jich je potřeba 100. Ve skutečnosti to bude déle, protože nabíječka na konci proud snižuje a část energie se změní v teplo.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "100/20"
+   "vypocet": "100/20",
+   "vyklad": [
+    "09-vb1"
+   ],
+   "postup": [
+    "Známe Q = 100 Ah a I = 20 A.",
+    "Ze vzorce Q = I · t plyne t = Q / I.",
+    "t = 100 Ah / 20 A = 5 h."
+   ],
+   "omyly": [
+    "",
+    "0,2 vyjde, když dělíš obráceně, proud kapacitou.",
+    "Za 2 h by proudem 20 A přiteklo jen 40 Ah. Na to by byl potřeba proud 50 A.",
+    "20 je nabíjecí proud v ampérech, ne doba. Za 20 h by přiteklo čtyřikrát víc, než se do baterie vejde."
+   ]
   },
   {
    "id": "09-c10",
@@ -953,9 +1432,18 @@
     "Zavřená skříň na chodbě"
    ],
    "spravna": 0,
-   "vysvetleni": "Beton nebo dlažba nechytí a větrání odvede teplo i plyny. Nabíječky nesmí být přikryté a místo má mít hlásič kouře.",
+   "vysvetleni": "Nejbezpečnější je nehořlavý podklad s větráním a dohledem. Beton nebo dlažba nechytí, větrání odvede teplo i plyny a člověk poblízku včas zasáhne. Čím víc baterií se nabíjí naráz, tím víc tepla vzniká. Nabíječky proto nesmí být přikryté a místo má mít hlásič kouře.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "09-vc4"
+   ],
+   "omyly": [
+    "",
+    "Dřevo hoří a nad postelí by oheň zastihl spícího člověka.",
+    "Karton chytne hned a nepustí teplo ven. Schody jsou navíc úniková cesta.",
+    "V zavřené skříni se hromadí teplo a plyny a kouř nikdo neuvidí. Chodba musí zůstat volná pro únik."
+   ]
   }
  ],
  "zdroje": [

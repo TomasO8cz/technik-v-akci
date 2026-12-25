@@ -95,7 +95,7 @@ otazky:
     omyly: ["255 je největší číslo, které se do osmi bitů vejde. Hodnot je o jednu víc, protože se počítá i nula.", "128 je váha nejvyššího bitu. Tolik možností by mělo jen sedm bitů.", "16 vyjde, když osm násobíš dvěma. Dvojka se ale musí osmkrát násobit sama sebou."]
   a04:
     karty: [va4]
-    proc: "Šestnáctkové číslo 2F je desítkově 47. Levá číslice má váhu 16, dvojka tedy znamená dvě šestnáctky. Písmeno F je prostě číslice s hodnotou 15. Je to poslední číslo, které dvojkou začíná, hned po něm následuje 30, tedy desítkově 48."
+    proc: "Šestnáctkové číslo 2F je desítkově 47. Levá číslice má váhu 16, dvojka tedy znamená dvě šestnáctky. Písmeno F je prostě číslice s hodnotou 15. Číslo 2F je poslední dvoumístné s dvojkou na začátku, hned po něm následuje 30, tedy desítkově 48."
     postup: ["F má hodnotu 15, dvojka má váhu 16.", "2 · 16 = 32.", "32 + 15 = 47."]
     omyly: ["215 vznikne, když dvojku a patnáctku jen napíšeš vedle sebe. Dvojka se ale musí násobit šestnácti.", "32 je jen levá číslice, dvě šestnáctky. Chybí přičíst F, tedy 15.", "62 se šestnáctkově píše 3E. S dvojkou na začátku se výš než na 47 nedostaneš."]
   a05:
@@ -123,7 +123,7 @@ otazky:
     omyly: ["0111 vyjde, když na každý sloupec použiješ OR. Přenos do vyššího řádu se ztratil.", "0101 vyjde, když na každý sloupec použiješ XOR. Ten sečte bity bez přenosu.", "1010 je deset, o jednu víc, než je správně. Poslední bit musí být 1, protože vpravo se sčítá 0 a 1."]
   a10:
     karty: [va3]
-    proc: "Stačí 9 bitů. Osm bitů dá jen 256 čísel, a to je pro 500 krabic málo. Devátý bit počet zdvojnásobí na 512, takže vyjde každá krabice a ještě dvanáct čísel zbude. Bity jsou celé kusy, proto se bere nejbližší vyšší počet, který stačí."
+    proc: "Stačí 9 bitů. Osm bitů dá jen 256 čísel, a to je pro 500 krabic málo. Devátý bit počet zdvojnásobí na 512, takže se dostane na každou krabici a ještě dvanáct čísel zbude. Bity jsou celé kusy, proto se bere nejbližší vyšší počet, který stačí."
     postup: ["2⁸ = 256, to je méně než 500.", "2⁹ = 512, to už stačí.", "Potřebuješ tedy 9 bitů."]
     omyly: ["S 8 bity očísluješ jen 256 krabic. Na zbylých 244 by čísla nezbyla.", "10 bitů dá 1 024 čísel. Stačilo by to také, ale otázka chce nejmenší počet.", "50 vyjde dělením desíti. Bity ale počet možností nepřidávají po deseti, každý ho zdvojnásobí."]
   b01:
@@ -145,7 +145,7 @@ otazky:
     omyly: ["Při samých nulách má AND nulu, takže NAND dá jedničku. Nulu by tu dalo obyčejné AND nebo OR.", "Jediná nula na vstupu stačí, aby NAND dalo jedničku. Je to přesně obráceně.", "Když se vstupy liší, je jeden z nich v nule a NAND dá jedničku. Rozdíl hlídá XOR."]
   b05:
     karty: [vb4]
-    proc: "NOT (A AND B) je totéž co (NOT A) OR (NOT B). Neplatí-li, že jsou v jedničce oba, je aspoň jeden z nich v nule. Proto se negace rozdělí na oba členy a z AND se stane OR. Zkus dosadit všechny čtyři kombinace, vyjde to vždycky stejně. Technik díky tomu nahradí jedno hradlo jinými, která má po ruce."
+    proc: "NOT (A AND B) je totéž co (NOT A) OR (NOT B). Když neplatí, že jsou v jedničce oba, je aspoň jeden z nich v nule. Proto se negace rozdělí na oba členy a z AND se stane OR. Zkus dosadit všechny čtyři kombinace, vyjde to vždycky stejně. Technik díky tomu nahradí jedno hradlo jinými, která má po ruce."
     omyly: ["Tady se zapomnělo vyměnit AND za OR. Tenhle výraz platí, jen když jsou oba vstupy v nule, a to je NOR.", "Tady se ztratila negace. Pro A i B v jedničce dá OR jedničku, ale NOT (A AND B) dá nulu.", "To je hradlo NOR. Pro A v jedničce a B v nule dá nulu, kdežto NOT (A AND B) dá jedničku."]
   b06:
     karty: [vb5]
@@ -212,4 +212,4 @@ otazky:
     karty: [vc5]
     proc: "Kmitočet se musí vydělit dvěma 15krát za sebou. Číslo 32 768 nebylo vybrané náhodou, je to přesně 2¹⁵, takže po patnácti půleních vyjde rovná jednička. Patnáct klopných obvodů se vejde na maličký čip a hodinky dostanou jeden pulz za sekundu."
     postup: ["Hledáme, kolikrát se dvojka násobí sama sebou, aby vyšlo 32 768.", "2¹⁰ = 1 024 a 2⁵ = 32.", "1 024 · 32 = 32 768, exponenty se sečtou: 10 + 5 = 15.", "Dělit se musí 15krát."]
-    omyly: ["Šestnácté dělení už je navíc, kmitočet by klesl na půl hertzu, jeden pulz za dvě sekundy.", "Po osmi děleních je na výstupu ještě 128 Hz: 32 768 / 256 = 128.", "Třicet dva je jen začátek čísla 32 768, ne počet dělení. Tolik půlení by kmitočet zmenšilo miliardkrát."]
+    omyly: ["Šestnácté dělení už je navíc, kmitočet by klesl na půl hertzu, jeden pulz za dvě sekundy.", "Po osmi děleních je na výstupu ještě 128 Hz: 32 768 / 256 = 128.", "Třicet dva je jen začátek čísla 32 768, ne počet dělení. Tolik půlení by kmitočet zmenšilo víc než miliardkrát."]

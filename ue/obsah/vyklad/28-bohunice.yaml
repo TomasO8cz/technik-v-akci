@@ -1,13 +1,13 @@
 karty:
   va1:
     nazev: "Co je UPS"
-    text: "<b>UPS</b> je zdroj nepřerušovaného napájení. Stojí mezi sítí a přístroji a má v sobě baterii. Dokud síť běží, baterie se dobíjí. Když síť zmizí, UPS okamžitě sáhne do své zásoby. V baterii je ale stejnosměrný proud a přístroje chtějí střídavý. Převádí ho součástka jménem <b>střídač</b>."
+    text: "<b>UPS</b> je zdroj nepřerušovaného napájení. Stojí mezi sítí a přístroji a má v sobě baterii. Dokud síť běží, baterie se dobíjí. Když síť zmizí, UPS okamžitě sáhne do své zásoby. V baterii je ale stejnosměrný proud a přístroje chtějí střídavý. Převádí ho zařízení jménem <b>střídač</b>."
   va2:
     nazev: "UPS, která nepřepíná"
     text: "Jednodušší UPS pouští k přístrojům přímo síť a na baterii přepne, až když síť vypadne. Trvá to několik milisekund. <b>On-line</b> UPS je zapojená jinak. Přístroje pořád napájí střídač, síť mu jen dodává energii a dobíjí baterii. Když síť zmizí, střídač začne brát z baterie a na výstupu se nic nezmění."
   va3:
     nazev: "Energie baterie a doba zálohy"
-    text: "Energii baterie spočítáš <b>W = U · Q</b>. Q je kapacita v ampérhodinách (Ah). Volty krát ampérhodiny dají watthodiny a tisíc watthodin je jedna kilowatthodina. Dobu zálohy dostaneš, když energii vydělíš výkonem zátěže: <b>t = W / P</b>. Kilowatthodiny dělené kilowatty dají hodiny. Minuty z nich vyjdou krát šedesát."
+    text: "Energii baterie spočítáš <b>W = U · Q</b>. Q je kapacita v ampérhodinách (Ah). Volty krát ampérhodiny dají watthodiny a tisíc watthodin je jedna kilowatthodina. Dobu zálohy dostaneš, když energii vydělíš výkonem zátěže: <b>t = W / P</b>. Kilowatthodiny dělené kilowatty dají hodiny. Na minuty je vynásobíš šedesáti."
     priklad: "Baterie 6 V a 50 Ah: 6 V · 50 Ah = 300 Wh = 0,3 kWh. Zátěž 0,4 kW: 0,3 kWh / 0,4 kW = 0,75 h, tedy 45 minut."
   va4:
     nazev: "Baterie v sérii"
@@ -19,7 +19,7 @@ karty:
     priklad: "Vnitřní odpor 0,05 Ω a proud 40 A: uvnitř se ztratí 0,05 Ω · 40 A = 2 V."
   va6:
     nazev: "Baterie se nedá vypnout"
-    text: "Baterie dodává proud, kdykoli je co napájet. Kovový prsten nebo klíč, který spojí oba póly, udělá <b>zkrat</b>: potečou i tisíce ampérů, vznikne oblouk a těžké popáleniny. Baterii má i UPS, takže u ní nestačí vypnout přívod. Před prací se odstaví podle návodu, odpojí se baterie i výstup a měřením se ověří, že je bez napětí."
+    text: "Baterie dodává proud, kdykoli je co napájet. Kovový prsten nebo klíč, který spojí oba póly, udělá <b>zkrat</b>: potečou i tisíce ampérů, vznikne oblouk a těžké popáleniny. Baterii má i UPS, takže u ní nestačí vypnout přívod. Před prací se odstaví podle návodu, odpojí se baterie i výstup a měřením se ověří stav. Svorky baterií ale pod napětím zůstávají."
   va7:
     nazev: "Teplo a plyn v bateriové místnosti"
     text: "Olověná baterie v teple rychleji stárne. Trvale asi o 10 °C víc zkrátí její život zhruba <b>na polovinu</b>, proto se místnost chladí. Při nabíjení z ní navíc může unikat <b>vodík</b>. Ten se vzduchem tvoří výbušnou směs, která se nesmí nahromadit. Oheň ani cigareta tu nemají co dělat."
@@ -53,7 +53,7 @@ karty:
     text: "Běžná síť má jeden bod transformátoru spojený se zemí. Když se fáze dotkne kovové kostry, proud se má kudy vrátit a ochrana vypne. V <b>soustavě IT</b> tohle spojení chybí. Při dotyku jednoho vodiče s kostrou se obvod neuzavře a velký proud neteče. Kostry přístrojů jsou přitom na ochranný vodič připojené i tady."
   vc2:
     nazev: "Transformátor, který odděluje"
-    text: "V transformátoru jsou dvě vinutí a energie mezi nimi přechází <b>magnetickým polem</b>. Dráty obou stran se nikde nedotýkají. Když výstup záměrně nespojíš se zemí, začíná za transformátorem malá samostatná síť. Říká se mu <b>oddělovací</b> a na operačním sále z něj vychází zdravotnická soustava IT."
+    text: "V transformátoru jsou dvě vinutí a energie mezi nimi přechází <b>magnetickým polem</b>. Dráty obou stran se nikde nedotýkají. Když výstup záměrně nespojíš se zemí, začíná za transformátorem malá samostatná síť. Takovému transformátoru se říká <b>oddělovací</b> a na operačním sále z něj vychází zdravotnická soustava IT."
   vc3:
     nazev: "Proč se na sále nevypíná"
     text: "Chránič člověka chrání tím, že při úniku proudu <b>vypne</b>. V bytě je to správně. Na sále by ale zhasl i přístroj, který za pacienta dýchá. Životně důležité přístroje proto napájí <b>zdravotnická soustava IT</b>. Když se v ní poprvé poruší izolace, nebezpečný proud neteče, přístroje jedou dál a sál jen dostane výstrahu."
@@ -86,7 +86,7 @@ otazky:
     omyly: ["0,12 kWh je desetkrát méně. Watthodiny se dělily deseti tisíci místo tisícem.", "12 kWh je desetkrát víc. Watthodiny se dělily jen stem.", "8,3 vyjde, když kapacitu napětím vydělíš, 100 / 12. Energie se ale počítá násobením."]
   a04:
     karty: [va4]
-    proc: "Celá řada má 480 V. V sérii se napětí všech baterií sčítají a čtyřicet stejných kusů znamená čtyřicet krát 12 V. Je to stejnosměrné napětí nebezpečné životu, i když každá baterie zvlášť dotykem neohrozí. Proto Bohdan nechal řadu před prací rozpojit na čtyři části."
+    proc: "Celá řada má 480 V. V sérii se napětí všech baterií sčítají a čtyřicet stejných kusů znamená čtyřicet krát 12 V. Je to stejnosměrné napětí nebezpečné životu, i když každá baterie zvlášť dotykem neohrozí. Proto se řada před prací rozpojuje na čtyři části."
     postup: ["Známe 40 baterií, každá má 12 V.", "V sérii se napětí sčítá: U = 40 · 12 V.", "U = 480 V, a to stejnosměrných."]
     omyly: ["12 V má jedna baterie. Tolik by měla i celá sada, kdyby byly všechny zapojené paralelně.", "52 vyjde, když počet a napětí sečteš místo násobení.", "240 V by mělo jen 20 baterií, tedy polovina řady."]
   a05:
@@ -150,7 +150,7 @@ otazky:
     omyly: ["Kmitočet závisí na otáčkách motoru, ne na místě, kde centrála stojí.", "Rušení rozvodu nikoho nezabije. Nebezpečné jsou spaliny, které nemají kudy odejít.", "Generátor vyrábí střídavý proud v teple i v zimě, stačí, že se točí."]
   b09:
     karty: [vb6]
-    proc: "Agregát dodá činný výkon 80 kW. Ze zdánlivého výkonu 100 kVA se při účiníku 0,8 mění v užitečnou práci jen osm desetin. Zbytek proudu jen kmitá mezi generátorem a spotřebiči, ale vodiče i generátor zatěžuje."
+    proc: "Agregát dodá činný výkon 80 kW. Ze zdánlivého výkonu 100 kVA se při účiníku 0,8 mění v užitečnou práci jen osm desetin. Část energie se jen přelévá mezi generátorem a spotřebiči, práci nekoná, ale vodiče i generátor zatěžuje."
     postup: ["Známe S = 100 kVA a cos φ = 0,8.", "Vzorec: P = S · cos φ.", "P = 100 kVA · 0,8 = 80 kW."]
     omyly: ["100 kW by platilo jen při účiníku 1, kdy je činný výkon stejný jako zdánlivý.", "125 vyjde, když účiníkem dělíš místo násobení. Činný výkon by byl větší než zdánlivý, a to nejde.", "60 je jalový výkon v kilovarech, vyjde z √(100² − 80²). Ten užitečnou práci nekoná."]
   b10:

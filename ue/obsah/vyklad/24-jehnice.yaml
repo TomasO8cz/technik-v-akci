@@ -1,0 +1,200 @@
+karty:
+  va1:
+    nazev: "Jak se točí asynchronní motor"
+    text: "Tři fáze vytvoří ve <b>statoru</b> točivé magnetické pole. V <b>rotoru</b> je jen klec z tyčí spojených na koncích, proto se jí říká <b>kotva nakrátko</b>. Pole v ní indukuje proud a ten rotor roztočí. Stejnosměrný motor vede proud do rotoru přes <b>kartáče a komutátor</b>, které se o sebe otírají. Tady do rotoru žádný drát nevede."
+  va2:
+    nazev: "Synchronní otáčky"
+    text: "Jak rychle se točí pole, určuje kmitočet sítě a počet pólů: <b>n = 60 · f / p</b>. Těmto otáčkám se říká <b>synchronní</b>. Pozor na p, je to počet <b>pólových dvojic</b>, takže počet pólů nejdřív vyděl dvěma. Rotor asynchronního motoru se točí vždycky o trochu pomaleji než pole."
+    priklad: "Šestipólový motor, 50 Hz: p = 3, n = 60 · 50 / 3 = 1 000 otáček za minutu. Rotor běží asi 960."
+  va3:
+    nazev: "Skluz"
+    text: "Proud se v rotoru indukuje, jen když kolem něj pole <b>ubíhá</b>. A bez proudu v rotoru není síla, která by ho točila. O kolik rotor zaostává, říká <b>skluz</b>: rozdíl otáček pole a rotoru dělený otáčkami pole, <b>s = (n₁ − n₂) / n₁</b>. Bývá to jen pár procent."
+    priklad: "Pole 3 000 otáček, rotor 2 910: s = (3 000 − 2 910) / 3 000 = 0,03, tedy 3 %."
+  va4:
+    nazev: "Směr otáčení"
+    text: "Pole se točí podle toho, v jakém <b>pořadí</b> jdou fáze po sobě. Pořadí L1, L2, L3 je stejné jako L2, L3, L1, jen začíná jinde. Opačné pořadí vznikne, když si místo vymění <b>právě dvě</b>. Zapojení do hvězdy nebo trojúhelníku směr nemění. Na svorky se sahá jen po vypnutí a ověření."
+  va5:
+    nazev: "Hvězda a trojúhelník"
+    text: "V naší síti je mezi fázemi 400 V. V <b>trojúhelníku</b> je každé vinutí zapojené mezi dvě fáze a dostane celých 400 V. Ve <b>hvězdě</b> dostane √3krát méně, asi 230 V. Menší napětí na štítku je to, které vinutí snese. Patří k trojúhelníku, větší patří k hvězdě."
+    priklad: "Štítek 400/690 V, trojúhelník/hvězda: vinutí snese 400 V, takže v síti 400 V patří do trojúhelníku."
+  va6:
+    nazev: "Když chybí jedna fáze"
+    text: "Bez jedné fáze se pole ve stojícím motoru netočí, jen <b>pulzuje</b> na místě. Motor vrčí a nerozběhne se. Když fáze vypadne za chodu, motor se obvykle točí dál stejným směrem, ale zátěž po něm chce pořád stejnou práci. Energii mu musí dodat <b>méně vodičů</b>. A větší proud ve vinutí znamená víc tepla."
+  va7:
+    nazev: "Příkon a výkon motoru"
+    text: "Výkon na štítku motoru je to, co <b>odevzdá na hřídeli</b>. Ze sítě odebere víc, protože část se změní v teplo. Účinnost je výkon dělený příkonem: <b>η = P₂ / P₁</b>. Příkon proto dostaneš obráceně: <b>P₁ = P₂ / η</b>. Procenta nejdřív převeď na desetinné číslo."
+    priklad: "Výkon 9 kW, účinnost 90 %: P₁ = 9 kW / 0,9 = 10 kW."
+  vb1:
+    nazev: "Jak pracuje stykač"
+    text: "<b>Stykač</b> je spínač ovládaný na dálku. Proud v jeho <b>cívce</b> z ní udělá elektromagnet, ten přitáhne kovovou kotvu a kotva spojí hlavní kontakty pro motor. Bez proudu v cívce je pružina zase rozpojí. Nepovede se jí to jen tehdy, když elektrický oblouk kontakty <b>roztaví a slije k sobě</b>."
+  vb2:
+    nazev: "Záběrový proud a AC-3"
+    text: "Motor s kotvou nakrátko bere při přímém rozběhu asi <b>pětkrát až osmkrát</b> větší proud, než má na štítku. Tomu na štítku se říká <b>jmenovitý</b>. Kontakty stykače ten náraz musí snést. Výrobce proto udává dva proudy: kategorie <b>AC-1</b> platí pro topení bez nárazu a bývá vyšší, <b>AC-3</b> platí pro motory s kotvou nakrátko."
+    priklad: "Motor se jmenovitým proudem 10 A vezme při rozběhu třeba 60 A."
+  vb3:
+    nazev: "Samodržné zapojení"
+    text: "Vedle tlačítka START je zapojený <b>pomocný kontakt</b> stykače. Sepne zároveň s hlavními kontakty a proud do cívky pak teče přes něj, i když tlačítko pustíš. Říká se tomu <b>samodržné zapojení</b>. Když cívka přijde o napětí, stykač odpadne a pomocný kontakt se rozpojí. Cestu k cívce pak znovu otevře jen START."
+  vb4:
+    nazev: "Tepelné relé"
+    text: "<b>Tepelné relé</b> má dvojkov, který proud motoru ohřívá. Když motor delší dobu bere víc, než má na štítku, dvojkov se ohne a relé vypne stykač. Ohřátí chvíli trvá. Krátký rozběh proto relé nevypne, ale na <b>zkrat</b> je pomalé. Ten musí vypnout jistič nebo pojistky."
+  vb5:
+    nazev: "Rozběh hvězda–trojúhelník"
+    text: "Velký motor by přímým rozběhem na chvíli stáhl napětí v celé hale. Rozbíhá se proto ve <b>hvězdě</b> a pak se přepne do trojúhelníku, kde už běží naplno. Ve hvězdě má vinutí menší napětí. Proud ze sítě klesne na <b>třetinu</b>, ale na třetinu klesne i <b>záběrový moment</b>, tedy síla, kterou se motor roztáčí."
+    priklad: "V trojúhelníku by motor vzal 150 A, ve hvězdě vezme 150 A / 3 = 50 A."
+  vb6:
+    nazev: "Chod vpřed a vzad"
+    text: "Směr motoru obrací druhý stykač, který <b>prohodí dvě fáze</b>. Na stejnou svorku motoru tedy každý stykač přivede jinou fázi. Dvě fáze spojené přímo k sobě jsou <b>zkrat</b>. Proto má každý stykač v cestě ke své cívce rozpínací kontakt toho druhého a mezi nimi je ještě mechanická zábrana."
+  vc1:
+    nazev: "Frekvenční měnič"
+    text: "Otáčky motoru závisí na <b>kmitočtu</b> napětí, které ho napájí. <b>Frekvenční měnič</b> proto motoru vyrábí vlastní třífázové napětí s takovým kmitočtem, jaký nastavíš. Zároveň mění i <b>napětí</b> a drží stejný poměr <b>U / f</b>, tedy stejně voltů na každý hertz. Jinak by se jádro motoru přesytilo. Počet pólů je daný vinutím."
+    priklad: "Motor na 230 V při 50 Hz: 230 / 50 = 4,6 V na hertz. Při 10 Hz dostane 4,6 · 10 = 46 V."
+  vc2:
+    nazev: "Čerpadlo a třetí mocnina"
+    text: "U čerpadel a ventilátorů roste příkon zhruba s <b>třetí mocninou otáček</b>. Rychlejší čerpadlo totiž dodá víc vody a ještě ji tlačí větším tlakem. Otáčky napiš jako část plných otáček, desetinným číslem, a vynásob mezi sebou <b>tři stejná čísla</b>. I malé zpomalení proto ušetří hodně energie."
+    priklad: "Poloviční otáčky: 0,5 · 0,5 · 0,5 = 0,125. Čerpadlo bere asi 12,5 % plného příkonu."
+  vc3:
+    nazev: "Co v měniči zůstane po vypnutí"
+    text: "Měnič napětí ze sítě usměrní, <b>kondenzátory</b> ho vyhladí a střídač z něj poskládá nové třífázové. Kondenzátory drží náboj i po vypnutí a v měniči na 400 V je to přes <b>500 V</b> stejnosměrných. Vybíjejí se několik minut a vybíjecí obvod se může porouchat. Počkej dobu z návodu a pak napětí <b>změř</b>."
+  vc4:
+    nazev: "Jak pracuje PLC"
+    text: "<b>PLC</b> je průmyslový počítač, který řídí stroj. <b>Vstupy</b> jsou signály z tlačítek a čidel, <b>výstupy</b> ovládají třeba cívky stykačů nebo kontrolky. PLC pracuje pořád dokola: nejdřív zjistí, co se děje, pak podle programu rozhodne a nakonec to udělá. Jeden cyklus trvá jen pár milisekund."
+  vc5:
+    nazev: "AND, OR a NOT"
+    text: "Program skládá podmínky ze signálů, které buď platí, nebo neplatí. <b>AND</b> znamená „a zároveň“, platit musí obě strany. <b>OR</b> znamená „nebo“, stačí aspoň jedna. <b>NOT</b> signál obrátí: platí, když ten původní neplatí. Podmínku si nejdřív řekni česky a potom ji přepiš."
+    priklad: "Světlo svítí při pohybu nebo po stisku: pohyb OR tlačítko. Výstraha svítí, když dveře nejsou zavřené: NOT zavřeno."
+  vc6:
+    nazev: "Když se utrhne drát"
+    text: "<b>Spínací</b> kontakt pustí proud až po stisku. <b>Rozpínací</b> ho vede pořád a stiskem ho přeruší. Utržený drát proud nevede nikdy. Stroj se má při poruše dostat do bezpečného stavu, tedy zastavit. Proto si u každého tlačítka rozmysli, jak bude obvod vypadat, když se jeho drát utrhne."
+  vc7:
+    nazev: "Nouzové zastavení"
+    text: "Běžné PLC se může zaseknout, mít chybu v programu nebo výstup, který zůstal sepnutý. <b>Nouzové zastavení</b> proto vede přes <b>bezpečnostní relé</b>, které samo hlídá poruchy. Když se hřib odblokuje, <b>nic se nesmí samo pohnout</b>, protože někdo může mít ruce ve stroji. Rozběh musí vždycky vědomě povolit člověk."
+
+otazky:
+  a01:
+    karty: [va2]
+    proc: "Synchronní otáčky jsou 1 500 ot/min. Čtyři póly tvoří dvě pólové dvojice a za jednu periodu sítě se pole posune o jednu dvojici, tedy o půl otáčky. Za sekundu je period 50, takže pole udělá 25 otáček, a za minutu šedesátkrát víc."
+    postup: ["4 póly jsou 2 pólové dvojice, tedy p = 2.", "Vzorec: n = 60 · f / p.", "n = 60 · 50 / 2 = 1 500 ot/min."]
+    omyly: ["3 000 ot/min má pole dvoupólového motoru, ten má jen jednu pólovou dvojici.", "1 000 ot/min vyjde pro tři pólové dvojice, tedy pro šestipólový motor.", "750 ot/min vyjde, když místo dvou pólových dvojic dosadíš čtyři póly."]
+  a02:
+    karty: [va3]
+    proc: "Skluz je 4 %. Rotor zaostává za polem o 60 otáček za minutu a to jsou čtyři setiny z 1 500. Tohle malé zpoždění stačí, aby se v rotoru indukoval proud a motor měl sílu. Při větší zátěži se skluz trochu zvětší."
+    postup: ["Rozdíl: 1 500 − 1 440 = 60 otáček za minutu.", "s = 60 / 1 500 = 0,04.", "Na procenta: 0,04 je 4 %."]
+    omyly: ["6 % by byl rozdíl 90 otáček. Tady rotor zaostává jen o 60.", "2,5 % by byl rozdíl jen 37,5 otáčky. Tady je 60.", "96 % je poměr otáček rotoru a pole. Skluz je to, co do sta procent chybí."]
+  a03:
+    karty: [va3]
+    proc: "Bez skluzu by se v rotoru nic neindukovalo. Proud v něm vzniká jen tehdy, když kolem jeho tyčí pole ubíhá. Kdyby se rotor točil stejně rychle, pole by se vůči němu nehýbalo, proud by zmizel a s ním i síla, která ho točí. Rotor by zpomalil a skluz by se zase objevil."
+    omyly: ["Rozdíl otáček je jen pár procent, ložiska by ho snadno vydržela.", "Klec v rotoru žádné pevné póly nemá, přizpůsobí se poli statoru. Počtem pólů to není.", "Napětí sítě stačí. Do rotoru navíc ze sítě nic nevede, proud se v něm jen indukuje."]
+  a04:
+    karty: [va4]
+    proc: "Po vypnutí a ověření prohodíš dvě fáze. Obrátí se tím pořadí, v jakém jdou fáze po sobě, a s ním i směr točivého pole. Je jedno, které dvě to budou. Špatný směr se pozná třeba na čerpadle, které se točí, ale vodu skoro nedává."
+    omyly: ["Po posunutí všech tří o jednu zůstane pořadí stejné, jen začíná jinou fází. Motor se točí pořád obráceně.", "Hvězda a trojúhelník mění napětí na vinutí, ne směr. Špatné zapojení může motor spálit.", "Motor by místo jedné fáze dostal střední vodič. Neměl by správné točivé pole a přehříval by se."]
+  a05:
+    karty: [va1]
+    proc: "Nemá kartáče ani komutátor, tedy nic, co by se otíralo o točící se rotor. Proud v kleci vzniká indukcí, takže do rotoru nevede žádný drát. Opotřebují se hlavně ložiska, a proto takový motor běží roky skoro bez údržby."
+    omyly: ["Trvalý magnet v rotoru má jiný druh motoru. Tady je jen klec z tyčí a proud do ní se indukuje.", "Synchronně se právě netočí, vždycky má skluz. Proto se mu říká asynchronní.", "Chlazení potřebuje. Na hřídeli mívá ventilátor a na kostře žebra."]
+  a06:
+    karty: [va5]
+    proc: "V síti 3 × 400 V ho zapojíš do hvězdy. Jedno vinutí snese jen 230 V a právě tolik ve hvězdě dostane, protože napětí mezi fázemi se na něm vydělí odmocninou ze tří. V trojúhelníku by na něm bylo celých 400 V a motor by shořel."
+    omyly: ["V trojúhelníku by vinutí dostalo 400 V, ale snese jen 230 V. Motor by shořel.", "Se dvěma fázemi nevznikne točivé pole. Motor by se nerozběhl, jen by vrčel a přehříval se.", "Do naší sítě patří. Údaj 400 V na štítku říká, že v ní motor pracuje ve hvězdě."]
+  a07:
+    karty: [va6]
+    proc: "Motor bere větší proud a přehřívá se. Zátěž po něm chce pořád stejnou práci, ale energie přichází už jen dvěma vodiči místo tří, a tak v nich proud výrazně stoupne. Vypnout ho má správně nastavená ochrana motoru. Po zastavení se už sám nerozběhne, jen vrčí."
+    omyly: ["Směr se obrátí jen prohozením dvou fází. Výpadek jedné fáze běžící motor neotočí.", "Nezrychlí, spíš trochu zpomalí, protože má menší sílu. Odpor vinutí se výpadkem nezmenšil.", "Obvykle naopak víc vrčí a chvěje se. Točí se sice dál, ale přitom se přehřívá."]
+  a08:
+    karty: [va7]
+    proc: "Ze sítě bere činný příkon 5 kW. Výkon 4 kW je to, co motor odevzdá na hřídeli, a to je jen 80 % toho, co odebral. Zbylý 1 kW se změní v teplo, proto má motor chladicí žebra a ventilátor."
+    postup: ["Známe výkon 4 kW a účinnost 80 %, tedy 0,8.", "Vzorec: P₁ = P₂ / η.", "P₁ = 4 kW / 0,8 = 5 kW."]
+    omyly: ["3,2 kW vyjde, když výkon účinností násobíš. Motor by pak odebíral méně, než sám dává.", "4 kW by bral jen motor beze ztrát, a takový neexistuje.", "4,8 kW vyjde, když k výkonu přičteš jeho pětinu. Ztráty jsou ale 20 % z příkonu, ne z výkonu."]
+  a09:
+    karty: [vb2]
+    proc: "Při přímém rozběhu bere několikanásobek jmenovitého proudu, obvykle asi pětkrát až osmkrát víc. Dokud rotor stojí, pole kolem něj ubíhá plnou rychlostí a indukuje v něm velký proud, podobně jako v transformátoru se zkratovaným výstupem. Jak se motor roztáčí, proud klesá."
+    omyly: ["Jmenovitý proud bere až rozběhnutý motor při plné zátěži. Při rozběhu je proud mnohem větší.", "Méně než jmenovitý proud bere rozběhnutý motor s malou zátěží, ne motor, který se teprve rozjíždí.", "Je to naopak. Největší proud teče právě tehdy, když rotor ještě stojí."]
+  a10:
+    karty: [va2]
+    proc: "Čtyři póly znamenají otáčky pod 1 500, ne 2 900. Pole čtyřpólového motoru se v síti 50 Hz točí 1 500krát za minutu a rotor za ním ještě trochu zaostává, běží tedy asi 1 440. Otáčky kolem 2 900 má dvoupólový motor. Štítek si odporuje a nedá se mu věřit."
+    postup: ["4 póly jsou 2 pólové dvojice.", "Pole: n = 60 · 50 / 2 = 1 500 ot/min.", "Rotor musí být pomalejší než 1 500, údaj 2 900 je skoro dvojnásobný."]
+    omyly: ["Počet pólů s počtem fází nesouvisí. Čtyřpólový motor běží normálně na tři fáze.", "Přesně 3 000 otáček nemá ani dvoupólový asynchronní motor, vždycky má skluz. A tady mají být póly čtyři.", "S počtem pólů otáčky klesají, nerostou. V síti 50 Hz je nejvyšší rychlost pole 3 000 otáček."]
+  b01:
+    karty: [vb1]
+    proc: "Hlavní kontakty sepne elektromagnet. Proud v cívce vytvoří magnetické pole, to přitáhne kotvu a ta spojí kontakty. Bez proudu je pružina zase rozpojí. Díky tomu slabý ovládací proud z tlačítka spíná velký proud motoru na dálku."
+    omyly: ["Dvojkov je v tepelném relé. Ohřívá se pomalu a slouží k vypnutí při přetížení.", "Stlačený vzduch pohání třeba pneumatické válce. Běžný stykač ho nepotřebuje.", "Páčku má ruční vypínač. Ve stykači pružina kontakty naopak rozpojuje."]
+  b02:
+    karty: [vb3]
+    proc: "Cívku drží pomocný kontakt stykače. Je zapojený vedle tlačítka START, a jakmile stykač sepne, vede proud do cívky místo tlačítka. Stykač se tak drží sám, proto samodržné zapojení. Skončí to, až STOP nebo výpadek napětí proud do cívky přeruší."
+    omyly: ["Tlačítko se po puštění vrátí samo. Kdyby se zaseklo, byla by to závada, ne způsob řízení.", "Proud pro cívku jde z ovládacího obvodu, motor ho nevyrábí.", "Tepelné relé kontakty nedrží. Při přetížení naopak proud do cívky přeruší a motor vypne."]
+  b03:
+    karty: [vb3]
+    proc: "Stykač při výpadku odpadl a čeká na nový START. Bez napětí pružina rozpojila hlavní kontakty i pomocný kontakt, který cívku držel. Po návratu proudu se tedy cívka nemá odkud napájet. Je to záměr, protože nečekaný rozběh by mohl někoho zranit."
+    omyly: ["Pojistky se přepálí při zkratu nebo velkém přetížení. Obyčejný výpadek proudu je nechá v pořádku.", "Tepelné relé vypíná při dlouhém přetížení. Výpadek proudu ho nijak neohřeje.", "Asynchronní motor trvalý magnet nemá. Pole vznikne znovu, jakmile dostane proud."]
+  b04:
+    karty: [vb2]
+    proc: "Rozhoduje proud v kategorii AC-3. Ta počítá s tím, že motor s kotvou nakrátko bere při rozběhu několikanásobek jmenovitého proudu a kontakty to musí vydržet. Stykač, který má v AC-1 třeba 25 A, může mít v AC-3 jen 9 A. Záměna těch dvou čísel končí svařenými kontakty."
+    omyly: ["AC-1 platí pro topení, které nemá záběrový proud. Číslo bývá vyšší a u motoru by klamalo.", "Největší číslo na krytu bývá právě AC-1. Bez kategorie proud o motoru nic neříká.", "Napětí cívky musí jen souhlasit s ovládacím obvodem. Proud, který snesou kontakty, z něj ani z rozměrů nepoznáš."]
+  b05:
+    karty: [vb1]
+    proc: "Nejspíš se svařily hlavní kontakty. Cívka už kotvu nedrží a pružina by měla kontakty rozpojit, jenže oblouk je roztavil a slil k sobě. STOP ani nouzový hřib na stejné cívce pak nepomůžou. Stroj zastaví jen nadřazený vypínač, který se potom musí zamknout."
+    omyly: ["Přepálená cívka kotvu nepřitáhne, takže by motor stál.", "Relé nastavené nízko vypíná zbytečně brzy. Motor by se zastavil, neběžel by dál.", "Skluz říká, o kolik rotor zaostává za polem. Bez proudu se motor zastaví při jakémkoli."]
+  b06:
+    karty: [vb4]
+    proc: "Tepelné relé chrání motor před přetížením. Hlídá proud, který je jen o něco větší než jmenovitý, ale trvá dlouho a vinutí by pomalu přehřál. Dvojkov se tímto proudem ohřívá podobně jako motor, a když je tepla moc, relé vypne stykač."
+    omyly: ["Zkrat se musí vypnout okamžitě a na to je relé pomalé. Stará se o něj jistič nebo pojistky.", "Obsluhu chrání ochranný vodič, rychlé odpojení a proudový chránič. Relé sleduje jen proud motoru.", "Přepětí z bouřky zachytí přepěťová ochrana. Na tak krátkou špičku relé nestačí zareagovat."]
+  b07:
+    karty: [vb4, vb2]
+    proc: "Relé nastavíš na jmenovitý proud motoru, tedy na hodnotu ze štítku. Tolik smí motor brát trvale. Krátký záběrový proud relé nevypne, protože dvojkov se tak rychle neohřeje. Vyšší nastavení by dovolilo vinutí pomalu spálit."
+    omyly: ["Záběrový proud je několikrát větší než jmenovitý. S takovým nastavením by relé přetížený motor nevypnulo.", "Hlavní jistič chrání celý rozvaděč a má jinou hodnotu. Relé hlídá motor, proto rozhoduje jeho štítek.", "Dvojnásobný proud znamená ve vinutí čtyřnásobné teplo. Motor by shořel dřív, než relé zasáhne."]
+  b08:
+    karty: [vb5]
+    proc: "Ve hvězdě vezme ze sítě 30 A, tedy třetinu. Vinutí tam má √3krát menší napětí, takže jím teče √3krát menší proud. V trojúhelníku se navíc v přívodu skládají proudy dvou vinutí, takže je √3krát větší než proud vinutí. Ve hvězdě ne. Dohromady je rozdíl trojnásobný."
+    postup: ["V trojúhelníku bere motor 90 A.", "Ve hvězdě je proud ze sítě třetinový.", "90 A / 3 = 30 A."]
+    omyly: ["45 A je polovina. Rozdíl mezi trojúhelníkem a hvězdou je ale trojnásobný, ne dvojnásobný.", "52 A vyjde, když 90 A vydělíš jen √3. Tolikrát klesne proud vinutí, proud ze sítě klesne třikrát.", "90 A bere při rozběhu v trojúhelníku. Kdyby se proud nezměnil, nemělo by přepínání smysl."]
+  b09:
+    karty: [vb5]
+    proc: "Nevýhodou je, že záběrový moment klesne na třetinu. Moment závisí na druhé mocnině napětí na vinutí, a to je ve hvězdě √3krát menší. Motor má při rozjezdu málo síly, proto se takhle rozbíhají stroje bez zátěže nebo s malou zátěží, třeba odlehčený kompresor."
+    omyly: ["Směr určuje pořadí fází a to je v obou zapojeních stejné.", "Proud ze sítě se naopak zmenší na třetinu. Právě kvůli tomu se tento rozběh používá.", "Po přepnutí do trojúhelníku má motor plné napětí i plný výkon. Slabý je jen při rozběhu ve hvězdě."]
+  b10:
+    karty: [vb6]
+    proc: "Kdyby sepnuly oba, zkratovaly by dvě fáze. Stykač pro opačný chod totiž dvě fáze prohazuje, takže by se na svorkách motoru setkaly bez jakékoli zátěže. Vznikl by obrovský proud a oblouk. Proto se stykače blokují kontakty i mechanicky, aby jedna porucha nestačila."
+    omyly: ["Napůl by se netočil. Zkrat mezi fázemi by okamžitě vyhodil jistič nebo pojistky.", "Rychlost určuje kmitočet a počet pólů, dva sepnuté stykače ji nezvýší.", "Cívky na sebe takhle nepůsobí. Nebezpečí je u hlavních kontaktů, kde by se setkaly dvě fáze."]
+  c01:
+    karty: [vc1]
+    proc: "Měnič řídí otáčky změnou kmitočtu a napětí. Kmitočet určuje, jak rychle se točí pole, a rotor ho s malým skluzem následuje. Napětí musí jít s kmitočtem nahoru i dolů, aby v jádře zůstal stejný magnetický tok. Díky tomu má motor sílu i při nízkých otáčkách."
+    omyly: ["Počet pólů je daný vinutím a měnič ho nezmění. Přepínat ho umí jen zvláštní motory, a to jen skokem.", "Odpor v přívodu by jen hřál a motor by zeslábl. Rychlost pole by zůstala stejná.", "Hvězda a trojúhelník slouží k rozběhu. Kmitočet se jejich přepínáním nemění."]
+  c02:
+    karty: [va2, vc1]
+    proc: "Synchronní otáčky jsou 900 ot/min. Měnič dává jen 30 Hz místo 50 Hz, takže se pole točí pomaleji ve stejném poměru. Počet pólů se nemění, pořád jsou to dvě pólové dvojice. Rotor poběží kvůli skluzu ještě o trochu pomaleji."
+    postup: ["4 póly jsou 2 pólové dvojice, tedy p = 2.", "Vzorec: n = 60 · f / p.", "n = 60 · 30 / 2 = 900 ot/min."]
+    omyly: ["450 ot/min vyjde, když dosadíš čtyři póly místo dvou pólových dvojic.", "1 500 ot/min platí pro 50 Hz ze sítě. Měnič ale dává jen 30 Hz.", "1 800 ot/min vyjde, když se zapomene dělit počtem pólových dvojic."]
+  c03:
+    karty: [vc1]
+    proc: "Měnič mu dá 200 V. Kmitočet klesl na polovinu, takže na polovinu musí klesnout i napětí, aby na každý hertz připadalo pořád 8 V. Magnetický tok v motoru pak zůstane stejný a motor má sílu i v nižších otáčkách."
+    postup: ["Poměr: 400 V / 50 Hz = 8 V na hertz.", "Při 25 Hz: 8 · 25 = 200.", "Motor dostane 200 V."]
+    omyly: ["100 V je čtvrtina. Napětí klesá stejně jako kmitočet, ne s jeho druhou mocninou.", "S plnými 400 V při 25 Hz by se jádro přesytilo. Motor by bral velký proud a přehříval by se.", "800 V je dvojnásobek. Když kmitočet klesá, napětí musí klesat taky, ne růst."]
+  c04:
+    karty: [vc2]
+    proc: "Čerpadlo bere asi 51 % plného příkonu. Příkon jde se třetí mocninou otáček, takže zpomalení o pětinu ušetří skoro polovinu. Proto je řízení otáček měničem úspornější než pustit čerpadlo naplno a škrtit ho ventilem. Je to přibližný vztah, skutečné číslo závisí i na potrubí."
+    postup: ["80 % otáček je 0,8 plných otáček.", "Třetí mocnina: 0,8 · 0,8 · 0,8 = 0,512.", "Na procenta: 0,512 je 51,2 %, tedy asi 51 %."]
+    omyly: ["80 % jsou otáčky. Příkon by takhle klesal, jen kdyby šel s otáčkami rovnoměrně.", "64 % vyjde s druhou mocninou: 0,8 · 0,8 = 0,64. U čerpadla je potřeba násobit ještě jednou.", "20 % je to, oč klesly otáčky. Otázka se ptá na příkon, který zbyl."]
+  c05:
+    karty: [vc3]
+    proc: "V kondenzátorech měniče zůstává nebezpečné napětí i po vypnutí. U měniče na 400 V je to přes 500 V stejnosměrných a to dokáže zabít. Počkej dobu z návodu, ale nespoléhej jen na ni. Vybíjecí obvod se může porouchat, proto výsledek vždycky ověř měřením."
+    omyly: ["Procesor bez napájení prostě zhasne a nikoho neohrozí. Čeká se kvůli náboji v kondenzátorech.", "Vypnutý měnič motor opačným směrem neroztočí. Nebezpečné je napětí uvnitř.", "Ventilátor doběhne za pár sekund a napětí v měniči přitom může zůstat. Čekat jen na něj nestačí."]
+  c06:
+    karty: [vc4]
+    proc: "PLC přečte vstupy, provede program a zapíše výstupy. Dává to smysl: nejdřív musí vědět, co se děje, pak rozhodne a nakonec jedná. Cyklus se pořád opakuje a trvá obvykle jen několik milisekund. Když se vstup změní uprostřed programu, projeví se to až v dalším cyklu."
+    omyly: ["Zapsat výstupy dřív, než se přečtou vstupy, by znamenalo jednat naslepo. A program se nemaže.", "PLC se po programu nevypíná, běží pořád dokola. Stroj by jinak zůstal bez řízení.", "Vstupy a výstupy jsou tu prohozené. Čtou se tlačítka a čidla, zapisují se cívky a kontrolky."]
+  c07:
+    karty: [vc6]
+    proc: "Když se vodič přetrhne, stroj se zastaví. Rozpínacím kontaktem v klidu pořád teče proud a pro PLC to znamená, že je vše v pořádku. Stisk tlačítka, ulomený drát i uvolněná svorka udělají totéž: signál zmizí a stroj stojí. Se spínacím kontaktem by se o ulomeném drátu nikdo nedozvěděl."
+    omyly: ["Spínací a rozpínací kontakt snesou v ovládání podobný proud. Rozhoduje, co udělá porucha.", "PLC přečte oba stejně dobře. Rozdíl je v tom, jestli se pozná utržený drát.", "Rychlost zastavení na druhu kontaktu nezávisí. Jde o to, aby se stroj zastavil i při poruše vodiče."]
+  c08:
+    karty: [vc7]
+    proc: "Chyba programu nebo výstupu by nouzové zastavení vyřadila. Běžné PLC je počítač, který se může zaseknout, a jeho výstup může zůstat sepnutý. Nouzové zastavení ale musí fungovat právě tehdy, když se něco porouchá. Proto vede přes bezpečnostní relé nebo bezpečnostní PLC, které poruchy hlídá."
+    omyly: ["Pár řádků programu spotřebu prakticky nezmění. Jde o spolehlivost, ne o energii.", "PLC čte tlačítka i čidla, obojí jsou vstupy. Potíž je v tom, co se stane při jeho poruše.", "Nouzové tlačítko bývá na malém ovládacím napětí, třeba 24 V, a PLC ho přečte bez potíží."]
+  c09:
+    karty: [vc7]
+    proc: "Stroj má stát a čekat na nový povel START. Odblokování říká jen to, že se smí znovu spustit, ne že se má rozjet. Kdyby vyjel sám, mohl by zranit toho, kdo právě vytahuje zaseknutou lahev. Kdo dává START, ten se předtím podívá, jestli je u stroje volno."
+    omyly: ["Někdo může mít ruce ještě uvnitř. Okamžitý rozběh by ho mohl vtáhnout do stroje.", "Bezpečný není ani pomalý rozběh po odpočtu. Nikdo neví, jestli bude za 10 sekund u stroje volno.", "I návrat do výchozí polohy je pohyb a může někoho přimáčknout. Bez povelu se nesmí hýbat nic."]
+  c10:
+    karty: [vc5]
+    proc: "Správný zápis je voda AND NOT porucha. Obě podmínky musí platit zároveň, proto je mezi nimi AND. Porucha ale platit nesmí, a tak se její signál otočí pomocí NOT. Čerpadlo se zastaví, když dojde voda, i když se ohlásí porucha."
+    omyly: ["S OR by čerpadlo běželo i bez vody, stačila by mu porucha. To je opak toho, co má dělat.", "Takhle by čerpadlo běželo, jen když je voda a zároveň porucha. Bez poruchy by stálo.", "Tohle čerpadlo spustí, když voda chybí nebo když je porucha, tedy právě tehdy, kdy běžet nesmí."]
