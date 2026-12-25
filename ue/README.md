@@ -14,6 +14,8 @@ Učivo připravila umělá inteligence a **před použitím ve výuce ho musí z
 | E | promluvit, nastoupit, vystoupit |
 | V | přivolat auto |
 | F | převzít řízení šaliny, trolejbusu nebo autobusu, znovu F předat |
+| A / D | při řízení šaliny přehazuje výhybku před vozem |
+| R | po špatné výhybce vrátí stojící šalinu před ni |
 | G | zatancovat |
 | B | klakson (v dodávce) |
 | M | mapa Brna: kliknutím cíl (zakázka, zastávka, parkoviště), trasa se ukáže na mapě i na minimapě |
