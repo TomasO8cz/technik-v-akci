@@ -1,6 +1,21 @@
 """Scénáře záběrů úvodů kapitol. Klíč záběru: číslo repliky, za ním a/b/c = díl dlouhé repliky, + = více replik v jednom záběru.
 Jména velkými písmeny se nahradí postavou s předlohou."""
 S = {}
+# Židenice: druhá replika (06-uvod-1, představení Viktora) ve filmu není, totéž řekla Marta v úvodu k načítání.
+S["06-zidenice"] = [
+ ("0a", "First-person view: snowy winter morning in front of a small brick workshop with a wooden door. MARTA comes out of the door with a warm smile and hands an orange toolbox straight to the camera, two hands in work gloves take it."),
+ ("0b", "Aerial view of a snowy city district with rows of old tenement houses, small gardens and a green hill behind them, early sun. One plain white service van without any markings drives along a cleared street. The camera slowly flies after it."),
+ ("0c", "The plain white service van parks in front of an old tenement house, a snowy sidewalk. MARTA gets out and points at the ground floor windows of the house, the windows are dark."),
+ ("1", "Inside the parked van: VIKTOR sits on the passenger seat with a toolbox on his knees, puts one hand on his heart, looks up like an innocent angel, then turns to the camera with a mischievous closed-mouth smile."),
+ ("2", "A cold dim clubroom with wooden walls, coiled climbing ropes and hiking backpacks. RYS sits on a bench wrapped in a sleeping bag up to his chin, shivers, his breath is visible. In front of him stands a small electric heater, it is switched off, completely dark and cold."),
+ ("3", "VIKTOR in the clubroom proudly holds up one small loose white circuit breaker between two fingers, not connected anywhere, and raises his eyebrows."),
+ ("4a", "A cutaway view of a wooden wall: one thin electric cable inside the wall heats up from grey to glowing orange along its whole length, its insulation melts and thin smoke rises from the wood around it. No people."),
+ ("4b", "MARTA calmly takes the small white circuit breaker out of the fingers of VIKTOR, puts it into her pocket and shakes her head. VIKTOR looks sheepish."),
+ ("5", "First-person view: two hands in work gloves turn a small electric heater around on a wooden table, it is switched off and dark. On its back is one blank silver metal plate, a gloved finger points at the plate. The heater's cable lies on the table in front with the PLUG at its end, clearly not plugged in anywhere."),
+ ("6a", "VIKTOR sits at the wooden table with a yellow pencil above a blank sheet of squared paper and scratches his head. MARTA stands behind him, smiles and pats his shoulder, RYS puts a steaming mug of tea on the table."),
+ ("6b", "Close-up first-person view: the unplugged PLUG of the heater lies on the wooden table, far from any socket. One gloved hand holds a red test probe and the other gloved hand a black test probe, each probe touches a different one of the two metal pins. Next to it lies a yellow multimeter, its display turned away from us."),
+ ("6c", "A corridor with a closed grey metal electrical cabinet on the wall. VIKTOR reaches out to open its door, MARTA stops him with her outstretched arm in front of his chest and shakes her head, he pulls his hand back and puts both hands behind his back. The cabinet stays closed."),
+]
 S["05-bosonohy"] = [
  ("0", "Winter morning in a quiet village-like district at the edge of a city, light snow. A plain white service van without any markings pulls up in front of a school workshop building with big windows and a snowy roof. MARTA gets out of the driver's door and VIKTOR hops out on the other side. The camera glides slowly sideways."),
  ("1", "Medium shot in the doorway of the bright school workshop. VIKTOR rolls up his sleeves with a confident closed-mouth grin, spins a screwdriver on his fingers, drops it and quickly looks around whether anyone noticed."),

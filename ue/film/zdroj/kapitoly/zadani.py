@@ -5,6 +5,7 @@ from scenare import S
 MEZ, ZAC, KON = .35, .7, 1.3
 IDS = {"marta": ["b3e1498f-7d3b-4fa4-97a9-2ee68e33df4d", "d1d1abbc-e1c3-4f63-a8db-8c86386c25f7"], "viktor": ["0156bc02-124e-408f-b983-08204d747f3a", "a1541270-bb23-404e-a026-b8a24727b1d3"]}
 IDS.update({k: [v] for k, v in json.load(open(D + "/media.json")).items()})
+IDS["rys"] = [IDS["rys_cely"][0], IDS["rys_tvar"][0]]
 P = {  # jméno ve scénáři: (předloha, popis)
 "MARTA": ("marta", "a woman, long auburn hair, green eyes, purple ribbed sweater, yellow lanyard with a blank badge, dark trousers"),
 "VIKTOR": ("viktor", "a young man, messy black hair, dark grey-blue ribbed sweater with one plain red stripe on the chest, dark trousers, white sneakers"),
@@ -37,7 +38,8 @@ P = {  # jméno ve scénáři: (předloha, popis)
 "ZUZANA": ("zuzana_29", "a young woman, black hair tied back tightly, plain black T-shirt, black leggings, white sneakers"),
 "SIDLO": ("sidlo_si", "a man, short black hair, thin smile, long black coat with a high collar, black trousers, black shoulder bag"),
 "NOVAKOVA": ("inspektorka_in", "a woman, dark brown hood on her head, brown coat, dark leggings, black shoulder strap with a dark red bag"),
-"TROLLEYBUS": ("trolejbus", None), "SYMBOL": ("symbol", None)}
+"RYS": ("rys", "a man, lime green knitted hat, bright orange fleece jacket, dark trousers"),
+"PLUG": ("vidlice", None), "TROLLEYBUS": ("trolejbus", None), "SYMBOL": ("symbol", None)}
 PREJ = {"20-oresin": {"VOJTA": "VOJTA20"}, "21-utechov": {"HANA": "HANA21"}}
 UVOD = ("In-game cinematic of a stylized 3D video game, clean rendered game characters exactly like the reference images, richly lit and detailed environments, soft cinematic light, shallow depth of field "
         "(not photorealistic, not live action, no cartoon caricatures).")
@@ -85,6 +87,7 @@ def zadani(kid, dil):
         kl, op = P[pr.get(n, n)]; ids = IDS[kl]; a = len(refs) + 1; refs += ids
         img = f"images {a} and {a+1}" if len(ids) == 2 else f"image {a}"
         if n == "SYMBOL": popis.append(f"SYMBOL is a round dark sticker with a yellow ring and one yellow lightning bolt, exactly like {img}, without any letters")
+        elif n == "PLUG": popis.append(f"PLUG is the European power plug from {img}: a round plug body with exactly two round metal pins")
         elif n == "TROLLEYBUS": popis.append(f"TROLLEYBUS is the red and white articulated trolleybus from {img}, without any numbers or letters")
         else: popis.append(f"{n} is the person from {img}: {op}")
     t, r = 0, []

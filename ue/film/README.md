@@ -1,6 +1,6 @@
 # Filmové scény
 
-Krátké scény s postavami ze hry. **Úvod k načítání**: žák se za 54 sekund dozví, kdo je, co ve hře dělá a co se naučí (Tomáš ho schválil 25. 12.). **Úvody kapitol**: asi půl minuty před každou kapitolou kromě první, s hlasy z hotového dabingu. **Finále**: závěrečný film po poslední kapitole.
+Krátké scény s postavami ze hry. **Úvod k načítání**: žák se za 54 sekund dozví, kdo je, co ve hře dělá a co se naučí (Tomáš ho schválil 25. 12.). **Úvody kapitol**: asi půl minuty před každou kapitolou, s hlasy z hotového dabingu. **Finále**: závěrečný film po poslední kapitole.
 
 | Cesta | Obsah |
 |---|---|
@@ -12,7 +12,7 @@ Krátké scény s postavami ze hry. **Úvod k načítání**: žák se za 54 sek
 | `uvod/scena.json` | střihový plán: záběry, prolnutí, hlasitosti, kde začíná která věta |
 | `web/` | totéž pro HTML hru v 854 × 480: scéna 4 MB, smyčka 0,5 MB, a přehrávač `uvod.js` |
 | `kapitoly/<id kapitoly>.mp4` | úvody kapitol pro UE: 1280 × 720, s hlasy; vedle `.json` a `.vtt` titulky, `.jpg` obrázek |
-| `web/kapitoly/` | totéž pro HTML hru v 640 × 360, asi 1,1 MB na film, dohromady 32 MB |
+| `web/kapitoly/` | totéž pro HTML hru v 640 × 360, asi 1,1 MB na film, dohromady 34 MB |
 | `kapitoly/finale.mp4`, `web/kapitoly/finale.*` | finále, stejné formáty jako úvody |
 | `klienti.json` | kdo je který zákazník: kapitola, klíč postavy, model z `ue/postavy` a barvy |
 | `zdroj/kapitoly/` | scénáře, zadání záběrů a sestřih úvodů kapitol |
@@ -32,7 +32,7 @@ V obraze není žádný text ani logo. Titulky kreslí hra, takže jdou opravit 
 
 ## Úvody kapitol
 
-Hotové jsou všechny: 28 úvodů a finále, dohromady 14 minut. Židenice (kapitola 1) film nemají, úvodem do nich je scéna k načítání a po ní jejich rozhovor. **Chybějící film není chyba**: hra v tom případě přehraje rozhovor.
+Hotové jsou všechny: 29 úvodů a finále, dohromady 15 minut. **Židenice** (kapitola 1, 42 s) se pouští po scéně k načítání, až když hráč kapitolu začne. Nahrazují celý její rozhovor; druhá replika (`06-uvod-1`, představení Viktora) ve filmu záměrně není, totéž už řekla Marta při načítání. **Chybějící film není chyba**: hra v tom případě přehraje rozhovor.
 
 1. Film **nahrazuje úvodní rozhovor kapitoly** (`uvod` v `ue/obsah/kapitoly/<id>.json`). Hlasy v něm jsou nahrávky právě z tohoto rozhovoru, proto ho hra po filmu ani po přeskočení znovu nepouští.
 2. Výjimka je **Slatina**: film používá jen první tři repliky, `01-uvod-0` až `01-uvod-2`. Zbytek původních nahrávek pokračuje po filmu jako dosud.
@@ -81,9 +81,9 @@ Záběry jsou z Higgsfieldu (Muse Video 2.0, 720p). Postavy drží podobu díky 
 python3 zdroj/sestrih.py uvod/scena.json <složka se záběry> <výstup>
 ```
 
-Úvody kapitol se skládají jinak, popis je na začátku skriptů v `zdroj/kapitoly/`: `scenare.py` říká, která replika z dabingu zazní v kterém záběru, `davka.py` z toho udělá zadání pro Higgsfield, `sestrih.py` spojí záběry s hlasy a `export.py` vyrobí obě velikosti a titulky. Nic se nenamlouvá znovu. V `opravy.json` jsou ruční zásahy do střihu. `blik.py` kontroluje, že obraz nikde neblikne víc než třikrát za sekundu (kvůli fotosenzitivní epilepsii); všech 29 filmů má nejvýš 2 záblesky za sekundu.
+Úvody kapitol se skládají jinak, popis je na začátku skriptů v `zdroj/kapitoly/`: `scenare.py` říká, která replika z dabingu zazní v kterém záběru, `davka.py` z toho udělá zadání pro Higgsfield, `sestrih.py` spojí záběry s hlasy a `export.py` vyrobí obě velikosti a titulky. Nic se nenamlouvá znovu. V `opravy.json` jsou ruční zásahy do střihu. `blik.py` kontroluje, že obraz nikde neblikne víc než třikrát za sekundu (kvůli fotosenzitivní epilepsii); všech 30 filmů má nejvýš 2 záblesky za sekundu.
 
-**Pozor na kredity.** Muse Video 2.0 je zdarma jen do denního přídělu, který patří k nákupu tarifu. Po jeho vyčerpání se bez varování účtuje 1 kredit za sekundu videa. Posílat proto malé dávky a po každé přečíst historii kreditů. Denní příděl byl v prosinci 2026 asi 318 sekund. Utraceno: úvod k načítání 0, úvody kapitol a finále 502.
+**Pozor na kredity.** Muse Video 2.0 je zdarma jen do denního přídělu, který patří k nákupu tarifu. Po jeho vyčerpání se bez varování účtuje 1 kredit za sekundu videa. Posílat proto malé dávky a po každé přečíst historii kreditů. Denní příděl byl v prosinci 2026 asi 318 sekund. Utraceno: úvod k načítání 0, úvody kapitol a finále 552.
 
 Hlas úvodu k načítání je Michaela z ElevenLabs, stejný jako u Marty v dabingu. Po změně věty nahradit mp3 a časy slov v `uvod/hlas/hlas.json` a znovu sestříhat.
 
