@@ -14,6 +14,11 @@ async function surova(jmeno) {
     return u;
   }
 }
+// namluvené repliky se rozbalují až po jedné, když zazní
+function hlasy() {
+  const text = (id) => { const el = document.getElementById(id); const t = el.textContent; el.textContent = ''; return t; };
+  return { idx: JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(text('d-hlasyidx')), (c) => c.charCodeAt(0)))), b64: text('d-hlasy') };
+}
 const json = async (j) => JSON.parse(new TextDecoder().decode(await gunzip(await surova(j))));
 
 export async function nactiData(prubeh) {
@@ -37,6 +42,6 @@ export async function nactiData(prubeh) {
   return {
     city, tiles, tilesIdx,
     vozy: hlavickaData(vozy, true), auta: hlavickaData(auta), postavy: hlavickaData(postavy), dav: hlavickaData(dav),
-    mhd, obsah, zast, media: hlavickaData(media), zvuky: hlavickaData(zvuky), sit,
+    mhd, obsah, zast, hlasy: hlasy(), media: hlavickaData(media), zvuky: hlavickaData(zvuky), sit,
   };
 }

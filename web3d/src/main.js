@@ -184,7 +184,7 @@ async function start() {
   const workerURL = URL.createObjectURL(new Blob([WORKER], { type: 'text/javascript' }));
   G.world = new World(scene, { tiles: data.tiles, index: data.tilesIdx, meta: G.mesto.meta, koleje, workerURL });
   G.sky = new Sky(scene);
-  G.audio = new Audio2(data.zvuky, data.media);
+  G.audio = new Audio2(data.zvuky, data.media, data.hlasy);
   G.postavy = new Postavy(data.postavy);
   await G.postavy.animace();
   G.auta = new Auta(data.auta);

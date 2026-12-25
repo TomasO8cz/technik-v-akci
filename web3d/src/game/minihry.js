@@ -239,7 +239,10 @@ function vyberHru(ctx) {
 export function hrajKrok(G, ctx) {
   return new Promise((res) => {
     let ok = false;
-    const o = G.hud.okno(ctx.krok.nazev, { poZavreni: () => res(ok) });
+    const o = G.hud.okno(ctx.krok.nazev, { poZavreni: () => { G.audio.ztichni(); res(ok); } });
+    // k čemu krok je, řekne technik nahlas
+    if (ctx.krok.hlaska) o.telo.before(el('p', { class: 'pozn hlaska' }, ctx.krok.hlaska));
+    G.audio.hlas(ctx.krok.hlas, `${ctx.krok.nazev}. ${ctx.krok.hlaska || ''}`);
     vyberHru(ctx)(G, o, ctx, () => { ok = true; o.zavri(); });
   });
 }

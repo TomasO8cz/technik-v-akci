@@ -171,14 +171,18 @@ export class Mise {
       const klient = this.klienti.get(m.id);
       this.aktivni = m.id;
       klient?.postava?.hraj('Talk');
-      await new Promise((res) => this.dialog(k, m.rozhovor || [], res));
+      // zadání zakázky řekne klient, pak jde rozhovor
+      const rozhovor = m.rozhovor || [];
+      const klientKdo = (rozhovor.find((r) => !['ty', 'viktor', 'marta', 'sefova'].includes(r.kdo)) || {}).kdo;
+      const zadani = m.problem && klientKdo ? [{ kdo: klientKdo, text: m.problem, hlas: m.hlasProblem }] : [];
+      await new Promise((res) => this.dialog(k, [...zadani, ...rozhovor], res));
       const ctx = { kapitola: k, mise: m, pouzite: new Set(), pravidlaHotova: false };
       for (const krok of m.kroky) {
         G.hrac.animuj(/měř|zkouš|ověř/i.test(krok.nazev) ? 'MeterHold' : /spočít|porovn|navrh|sepsat|nastav/i.test(krok.nazev) ? 'Tablet' : 'Repair', 1.5);
         const ok = await hrajKrok(G, { ...ctx, krok });
         ctx.pravidlaHotova ||= /^(vypnout|zamknout|zajistit)/i.test(krok.nazev);
         if (!ok) { G.hud.zprava('Misi jsi přerušil(a). Vrať se za klientem, až budeš chtít.', 4); return; }
-        G.hud.zprava(`✓ ${krok.hlaska || krok.nazev}`, 3);
+        G.hud.zprava(`✓ ${krok.nazev}`, 3);
       }
       const topo = (m.temata || []).find((t) => TOPOLOGIE.includes(t));
       if (topo) {
@@ -209,7 +213,8 @@ export class Mise {
 
   shrnuti(k, m) {
     return new Promise((res) => {
-      const o = this.G.hud.okno('Mise splněna', { poZavreni: res });
+      const o = this.G.hud.okno('Mise splněna', { poZavreni: () => { this.G.audio.ztichni(); res(); } });
+      if (typeof m.dokonceno === 'string') this.G.audio.hlas(m.hlasDokonceno, m.dokonceno);
       o.telo.append(
         html('p', m.dokonceno || 'Hotovo.'),
         el('p', { class: 'penize' }, `+ ${(m.odmena || 1000).toLocaleString('cs-CZ')} Kč`),

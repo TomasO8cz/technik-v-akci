@@ -2,8 +2,9 @@
 import { save } from './save.js';
 
 export class Audio2 {
-  constructor(zvuky, media) {
+  constructor(zvuky, media, hlasy) {
     this.z = zvuky;
+    this.hlasy = hlasy;
     this.media = new Map(media.json.map((m) => [m.jmeno, media.data.subarray(m.off, m.off + m.len)]));
     this.mediaMime = new Map(media.json.map((m) => [m.jmeno, m.mime]));
     this.ctx = null;
@@ -104,13 +105,24 @@ export class Audio2 {
     this.hlaseniKonec = t + 0.3;
   }
 
-  // dabing rozhovoru; vrací funkci pro zastavení
+  nahravka(klic) {
+    const d = this.media.get('hlas/' + klic);
+    if (d) return new Blob([d], { type: 'audio/mpeg' });
+    const e = this.hlasy.idx[klic];
+    if (!e) return null;
+    const od = Math.floor(e[0] / 3), s = atob(this.hlasy.b64.substring(od * 4, Math.ceil((e[0] + e[1]) / 3) * 4));
+    const u = new Uint8Array(e[1]);
+    for (let i = 0, p = e[0] - od * 3; i < e[1]; i++) u[i] = s.charCodeAt(p + i);
+    return new Blob([u], { type: 'audio/webm' });
+  }
+
+  // dabing rozhovoru
   hlas(klic, text) {
     this.ztichni();
     if (!save.nast.hlasy) return;
-    const d = klic && this.media.get('hlas/' + klic);
+    const d = klic && this.nahravka(klic);
     if (d) {
-      const a = new window.Audio(URL.createObjectURL(new Blob([d], { type: 'audio/mpeg' })));
+      const a = new window.Audio(URL.createObjectURL(d));
       a.volume = save.nast.hlasitost;
       a.play().catch(() => {});
       this.rec = a;

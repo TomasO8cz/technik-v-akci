@@ -16,6 +16,7 @@ from pyproj import Transformer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spolecne import BUILD, E0, N0, git, git_text  # noqa: E402
+import dabing  # noqa: E402
 import koleje_trasy  # noqa: E402
 
 TR = Transformer.from_crs("EPSG:4326", "EPSG:5514", always_xy=True)
@@ -151,6 +152,7 @@ def obsah():
             if "lat" in mi:
                 mi["x"], mi["z"] = lokal(mi["lat"], mi["lon"])
         kapitoly.append(d)
+    dabing.pripoj(kapitoly)
     gz("obsah.bin", {"hra": index.get("hra"), "kapitoly": kapitoly})
 
 
