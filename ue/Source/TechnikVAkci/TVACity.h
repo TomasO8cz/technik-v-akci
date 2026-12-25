@@ -85,6 +85,18 @@ public:
 private:
     bool EnsureMeta();
     void ApplyTile(const TSharedPtr<FTVATileData>& Data, bool bSyncCollision);
+    bool BeginTile(const TSharedPtr<FTVATileData>& Data, bool bSyncCollision);
+    void StepTile();                   // jeden kus rozestavěné dlaždice
+    void FinishTile();
+
+    /** Dlaždice se skládá po kusech přes víc snímků, ať se hra nezadrhává. */
+    TSharedPtr<FTVATileData> Building;
+    int32 BuildStep = 0;
+    bool bBuildSync = false;
+    UPROPERTY(Transient)
+    UProceduralMeshComponent* BuildRoot = nullptr;
+    UPROPERTY(Transient)
+    UTexture2D* BuildTexture = nullptr;
     void UnloadTile(const FIntPoint& Key);
     void LoadFar();
     void BuildFarSome(int32 Count);

@@ -690,7 +690,7 @@ void ATVAPlayerController::StartChapter(int32 Index)
     SpawnClient();
     MapCenter = Start;
     // automatické zkoušky nečekají; "nacteni" zkouší právě čekání
-    if (!bAutotest && (CheckMode.IsEmpty() || CheckMode == TEXT("nacteni") || CheckMode == TEXT("film")))
+    if (!bAutotest && (CheckMode.IsEmpty() || CheckMode == TEXT("nacteni") || CheckMode == TEXT("film") || CheckMode == TEXT("vykon")))
     {
         BeginLoading([this]() { BeginChapter(); });
     }

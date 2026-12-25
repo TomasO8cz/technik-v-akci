@@ -365,6 +365,44 @@ UTexture2D* ATVACity::GetTileTexture(const FIntPoint& Key) const
     return T ? *T : nullptr;
 }
 
+/** Rozdělí velké vrstvy na kusy nejvýš po MaxTris trojúhelnících. */
+static void SplitSections(TArray<FTVASection>& Sections, int32 MaxTris)
+{
+    TArray<FTVASection> Out;
+    for (FTVASection& Sec : Sections)
+    {
+        if (Sec.I.Num() <= MaxTris * 3)
+        {
+            if (Sec.I.Num()) { Out.Add(MoveTemp(Sec)); }
+            continue;
+        }
+        TArray<int32> Map;
+        Map.Init(INDEX_NONE, Sec.V.Num());
+        for (int32 First = 0; First < Sec.I.Num(); First += MaxTris * 3)
+        {
+            FTVASection& Part = Out.AddDefaulted_GetRef();
+            Part.Mat = Sec.Mat;
+            TArray<int32> Used;
+            const int32 End = FMath::Min(First + MaxTris * 3, Sec.I.Num());
+            for (int32 J = First; J < End; ++J)
+            {
+                const int32 V = Sec.I[J];
+                if (Map[V] == INDEX_NONE)
+                {
+                    Map[V] = Part.V.Add(Sec.V[V]);
+                    Part.N.Add(Sec.N[V]);
+                    Part.UV.Add(Sec.UV[V]);
+                    Part.C.Add(Sec.C[V]);
+                    Used.Add(V);
+                }
+                Part.I.Add(Map[V]);
+            }
+            for (int32 V : Used) { Map[V] = INDEX_NONE; }
+        }
+    }
+    Sections = MoveTemp(Out);
+}
+
 TSharedPtr<FTVATileData> ATVACity::ReadTile(const FString& Dir, FIntPoint Key, double TileSize, double Margin, bool bTexture)
 {
     TSharedPtr<FTVATileData> D = MakeShared<FTVATileData>();
@@ -464,6 +502,7 @@ TSharedPtr<FTVATileData> ATVACity::ReadTile(const FString& Dir, FIntPoint Key, d
             S.Pts.Add(FVector2D(X0 + X, Y0 + Y));
         }
     }
+    SplitSections(D->Sections, 8000);
     D->bValid = R.bOk;
     if (!R.bOk)
     {
@@ -472,61 +511,106 @@ TSharedPtr<FTVATileData> ATVACity::ReadTile(const FString& Dir, FIntPoint Key, d
     return D;
 }
 
-void ATVACity::ApplyTile(const TSharedPtr<FTVATileData>& Data, bool bSyncCollision)
+bool ATVACity::BeginTile(const TSharedPtr<FTVATileData>& Data, bool bSyncCollision)
 {
     if (!Data.IsValid() || !Data->bValid || Loaded.Contains(Data->Key))
     {
-        return;
+        return false;
     }
-    const FIntPoint Key = Data->Key;
-    const double S = Meta.TileSize * 100.0;
-    UProceduralMeshComponent* Mesh = NewObject<UProceduralMeshComponent>(this, NAME_None, RF_Transient);
-    Mesh->SetupAttachment(RootComponent);
-    Mesh->SetMobility(EComponentMobility::Movable);
-    Mesh->bUseAsyncCooking = !bSyncCollision;
-    Mesh->SetRelativeLocation(FVector(Key.X * S, Key.Y * S, 0));
-    Mesh->SetCollisionProfileName(TEXT("BlockAll"));
-    Mesh->RegisterComponent();
+    Building = Data;
+    BuildStep = 0;
+    bBuildSync = bSyncCollision;
+    BuildRoot = nullptr;
+    BuildTexture = MakeTexture(Data->TexSize, Data->Mips);
+    return true;
+}
 
-    UTexture2D* Tex = MakeTexture(Data->TexSize, Data->Mips);
-    if (Tex)
+void ATVACity::StepTile()
+{
+    const FIntPoint Key = Building->Key;
+    const double S = Meta.TileSize * 100.0;
+    const FTVASection& Sec = Building->Sections[BuildStep];
+
+    UProceduralMeshComponent* Mesh = NewObject<UProceduralMeshComponent>(this, NAME_None, RF_Transient);
+    Mesh->SetupAttachment(BuildRoot ? static_cast<USceneComponent*>(BuildRoot) : RootComponent);
+    Mesh->SetMobility(EComponentMobility::Movable);
+    Mesh->bUseAsyncCooking = !bBuildSync;
+    Mesh->SetRelativeLocation(BuildRoot ? FVector::ZeroVector : FVector(Key.X * S, Key.Y * S, 0));
+    Mesh->SetCollisionProfileName(TEXT("BlockAll"));
+    Mesh->SetVisibility(false); // ukáže se až celá dlaždice, do té doby je vidět vzdálený model
+    Mesh->RegisterComponent();
+    if (!BuildRoot)
     {
-        Textures.Add(Key, Tex);
+        BuildRoot = Mesh;
     }
+
     auto Textured = [&](UMaterialInterface* Base) -> UMaterialInterface*
     {
-        if (!Base || !Tex)
+        if (!Base || !BuildTexture)
         {
             return Base;
         }
         UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(Base, Mesh);
-        M->SetTextureParameterValue(TEXT("Ortho"), Tex);
+        M->SetTextureParameterValue(TEXT("Ortho"), BuildTexture);
         return M;
     };
-    UMaterialInterface* Mats[8] = {Textured(MatTerrain), MatWall, Textured(MatRoof), MatRoad ? MatRoad : MatFlat, MatWater,
+    // 7 = kmeny stromů // i silnice a chodníky, ať se po nich chodí a jezdí, ne skrz ně
+    const bool bCollide = Sec.Mat <= 3 || Sec.Mat == 7;
+    Mesh->CreateMeshSection(0, Sec.V, Sec.I, Sec.N, Sec.UV, Sec.C, TArray<FProcMeshTangent>(), bCollide);
+    UMaterialInterface* Mats[8] = {MatTerrain, MatWall, MatRoof, MatRoad ? MatRoad : MatFlat, MatWater,
                                    MatFlat, MatLeaf ? MatLeaf : MatFlat, MatFlat};
-    int32 Index = 0;
-    for (const FTVASection& Sec : Data->Sections)
+    if (Sec.Mat >= 0 && Sec.Mat < 8 && Mats[Sec.Mat])
     {
-        const bool bCollide = Sec.Mat <= 3 || Sec.Mat == 7; // 7 = kmeny stromů // i silnice a chodníky, ať se po nich chodí a jezdí, ne skrz ně
-        Mesh->CreateMeshSection(Index, Sec.V, Sec.I, Sec.N, Sec.UV, Sec.C, TArray<FProcMeshTangent>(), bCollide);
-        if (Sec.Mat >= 0 && Sec.Mat < 8 && Mats[Sec.Mat])
-        {
-            Mesh->SetMaterial(Index, Mats[Sec.Mat]);
-        }
-        ++Index;
+        Mesh->SetMaterial(0, Sec.Mat == 0 || Sec.Mat == 2 ? Textured(Mats[Sec.Mat]) : Mats[Sec.Mat]);
     }
-    Loaded.Add(Key, Mesh);
-    Data->Sections.Empty();
-    Data->Mips.Empty();
-    Info.Add(Key, Data);
-    SetFarVisible(Key, false);
+    ++BuildStep;
+}
+
+void ATVACity::FinishTile()
+{
+    const FIntPoint Key = Building->Key;
+    if (BuildRoot)
+    {
+        BuildRoot->SetVisibility(true, true);
+        Loaded.Add(Key, BuildRoot);
+        if (BuildTexture)
+        {
+            Textures.Add(Key, BuildTexture);
+        }
+        Building->Sections.Empty();
+        Building->Mips.Empty();
+        Info.Add(Key, Building);
+        SetFarVisible(Key, false);
+    }
+    Building.Reset();
+    BuildRoot = nullptr;
+    BuildTexture = nullptr;
+}
+
+void ATVACity::ApplyTile(const TSharedPtr<FTVATileData>& Data, bool bSyncCollision)
+{
+    // rozestavěná dlaždice se nejdřív dokončí
+    while (Building.IsValid())
+    {
+        if (BuildStep < Building->Sections.Num()) { StepTile(); } else { FinishTile(); }
+    }
+    if (BeginTile(Data, bSyncCollision))
+    {
+        while (BuildStep < Building->Sections.Num()) { StepTile(); }
+        FinishTile();
+    }
 }
 
 void ATVACity::UnloadTile(const FIntPoint& Key)
 {
     if (UProceduralMeshComponent** M = Loaded.Find(Key))
     {
+        TArray<USceneComponent*> Parts;
+        (*M)->GetChildrenComponents(true, Parts);
+        for (USceneComponent* Child : Parts)
+        {
+            Child->DestroyComponent();
+        }
         (*M)->DestroyComponent();
         Loaded.Remove(Key);
     }
@@ -620,14 +704,36 @@ void ATVACity::Tick(float DeltaSeconds)
         return FVector2D::Distance(Near, P);
     };
 
-    TSharedPtr<FTVATileData> Data;
-    if (Ready.Dequeue(Data))
+    // skládání po kusech: za snímek jen tolik, kolik se vejde do 3 ms
+    if (!Building.IsValid())
     {
-        Pending.Remove(Data->Key);
-        if (Dist(Data->Key) <= LoadRadius + S * 0.5)
+        TSharedPtr<FTVATileData> Data;
+        if (Ready.Dequeue(Data))
         {
-            FTVAPerfScope Perf(FTVAPerf::Tiles);
-            ApplyTile(Data, false);
+            if (Dist(Data->Key) <= LoadRadius + S * 0.5)
+            {
+                FTVAPerfScope Perf(FTVAPerf::Tiles);
+                BeginTile(Data, false);
+            }
+            if (!Building.IsValid())
+            {
+                Pending.Remove(Data->Key);
+            }
+        }
+    }
+    else
+    {
+        FTVAPerfScope Perf(FTVAPerf::Tiles);
+        const double Until = FPlatformTime::Seconds() + 0.003;
+        while (BuildStep < Building->Sections.Num())
+        {
+            StepTile();
+            if (FPlatformTime::Seconds() > Until) { break; }
+        }
+        if (BuildStep >= Building->Sections.Num())
+        {
+            Pending.Remove(Building->Key);
+            FinishTile();
         }
     }
 
