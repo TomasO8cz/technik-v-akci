@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Technik v akci 3D</title>
+<style>
+:root { --bg: #101722; --panel: rgba(17, 24, 36, .94); --linka: #2c3a4f; --text: #eef3f9; --slabe: #9fb0c6; --oranz: #ff9f1c; --modra: #2f9bff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+[hidden] { display: none !important; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+button, select, input { font: inherit; color: inherit; }
+button { background: #223049; border: 1px solid var(--linka); border-radius: 10px; padding: 9px 16px; cursor: pointer; }
+button:hover { background: #2b3d5c; }
+button:disabled { opacity: .45; cursor: default; }
+button.hlavni { background: var(--oranz); border-color: var(--oranz); color: #1b1206; font-weight: 700; }
+kbd { display: inline-block; min-width: 1.6em; padding: 0 6px; border: 1px solid #5a6d8c; border-bottom-width: 3px; border-radius: 6px; font: 600 13px/1.6 ui-monospace, monospace; text-align: center; background: #1a2434; }
+.panel { background: var(--panel); border: 1px solid var(--linka); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.5); max-width: min(560px, 94vw); max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
+.panel.siroky { max-width: min(980px, 96vw); width: 980px; }
+.panel header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--linka); }
+.panel header h2 { margin: 0; font-size: 18px; }
+.panel .x { padding: 4px 10px; }
+.panel .telo { padding: 16px 18px; overflow: auto; user-select: text; -webkit-user-select: text; touch-action: pan-y; }
+.panel > .hlaska { margin: 0; padding: 10px 18px 0; }
+.karta { display: flex; gap: 14px; align-items: flex-start; }
+.karta img { width: 72px; height: 72px; border-radius: 12px; flex: none; }
+.karta .kdo { color: #ffb14a; }
+.karta-text h3 { margin: 2px 0 6px; font-size: 17px; }
+.karta-text p { margin: 6px 0; line-height: 1.5; }
+.karta-text .priklad { background: #1a2434; border-radius: 8px; padding: 8px 10px; }
+.spravna-je { color: #6fe3a1; }
+.postup li { margin: 4px 0; }
+details.znovu summary, details.vyklad summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
+#okno, #uvod { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 30; background: rgba(5, 9, 16, .45); }
+#uvod { z-index: 25; background: linear-gradient(180deg, rgba(6,11,20,.2), rgba(6,11,20,.75)); }
+.uvodni { padding: 26px 30px; text-align: center; overflow: auto; }
+.uvodni h1 { margin: 0; font-size: clamp(30px, 6vw, 48px); letter-spacing: -.02em; color: var(--oranz); }
+.uvodni .pod { margin: 4px 0 18px; color: var(--slabe); }
+.postavy { display: flex; gap: 12px; justify-content: center; margin-bottom: 18px; }
+.postava { padding: 8px; width: 132px; }
+.postava img { width: 100%; height: 150px; object-fit: contain; display: block; }
+.vybrana { outline: 3px solid var(--oranz); }
+.tlacitka { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pozn { color: var(--slabe); font-size: 13px; }
+.sloupec { display: flex; flex-direction: column; gap: 8px; min-width: min(320px, 80vw); }
+table { border-collapse: collapse; width: 100%; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--linka); vertical-align: top; }
+.skiny { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.skin { border: 1px solid var(--linka); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; text-align: center; background: #16202f; }
+.skin img { height: 170px; object-fit: contain; }
+.skin small { color: var(--slabe); flex: 1; }
+.skin.vzacny { border-color: #3d7edb; } .skin.epicky { border-color: #9b5de5; } .skin.legendarni { border-color: var(--oranz); }
+.nastaveni { display: flex; flex-direction: column; gap: 10px; min-width: min(380px, 82vw); }
+.nastaveni label { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.nastaveni select, .nastaveni input { background: #1a2434; border: 1px solid var(--linka); border-radius: 8px; padding: 6px 8px; min-width: 190px; }
+
+#dialog { position: fixed; left: 0; right: 0; bottom: 14px; z-index: 28; display: flex; justify-content: center; }
+#dialog .panel { width: min(760px, 96vw); max-width: none; }
+#dialog p { margin: 6px 0 0; font-size: 17px; }
+#dialog .telo { display: flex; gap: 14px; align-items: flex-start; }
+#dialog-portret { width: 84px; height: 84px; flex: none; border-radius: 50%; background: rgba(255,255,255,0.1); }
+@media (max-height: 480px) { #dialog-portret { width: 52px; height: 52px; } #dialog p { font-size: 15px; } }
+.dialog-tl { display: flex; justify-content: flex-end; gap: 8px; padding: 0 18px 14px; }
+.otazka { font-size: 17px; font-weight: 600; margin-top: 0; }
+.moznosti { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.moznost { text-align: left; }
+.moznost.dobre, .svorka.dobre { background: #17603a; border-color: #2fbf71; opacity: 1; }
+.moznost.spatne { background: #6b2230; border-color: #e5484d; }
+.vysvetleni { border-top: 1px solid var(--linka); margin-top: 10px; }
+.poradi { padding-left: 22px; }
+.vypocet { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.vypocet input, .denik-hlava input { background: #1a2434; border: 1px solid var(--linka); border-radius: 8px; padding: 8px 10px; }
+.multimetr { display: flex; flex-direction: column; align-items: center; gap: 12px; background: #c9a227; border-radius: 18px; padding: 16px; max-width: 340px; margin: 0 auto 8px; }
+.displej { width: 100%; text-align: right; background: #9fb89a; color: #15230f; border-radius: 8px; padding: 10px 14px; font: 700 26px/1.2 ui-monospace, monospace; min-height: 52px; }
+.prepinac { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.poloha { min-width: 58px; background: #222; }
+.zaskrt { display: block; margin: 8px 0; }
+.svorkovnice { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 12px; }
+.svorkovnice .sloupec { min-width: 0; flex: 1; }
+.vodic { border-width: 0 0 0 26px; border-style: solid; text-align: left; }
+.vodic.hneda { border-left-color: #8b5a2b; } .vodic.modra { border-left-color: #2f7bd8; }
+.vodic.zz { border-image: repeating-linear-gradient(45deg, #3fae3f 0 8px, #ffe04a 8px 16px) 1; }
+.svorka { font: 700 18px ui-monospace, monospace; }
+.dily { flex-direction: row; flex-wrap: wrap; } .dily .ikona { font-size: 30px; display: block; text-align: center; }
+.topologie { width: 100%; max-height: 46vh; background: #0f1622; border-radius: 12px; touch-action: none; }
+.topologie line { stroke: #2f9bff; stroke-width: 5; cursor: pointer; }
+.topologie circle { fill: #223049; stroke: #6c7f9e; stroke-width: 2; cursor: pointer; }
+.topologie circle.vybrany { stroke: var(--oranz); stroke-width: 5; }
+.topologie text { font-size: 20px; text-anchor: middle; pointer-events: none; }
+.video { width: 100%; max-height: 62vh; background: #000; border-radius: 10px; margin-bottom: 10px; }
+.denik-hlava { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.kapitola { border: 1px solid var(--linka); border-radius: 10px; padding: 8px 12px; margin-bottom: 6px; }
+.kapitola summary { cursor: pointer; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.kapitola summary span { color: var(--slabe); font-size: 13px; }
+.tlacitka.vlevo { justify-content: flex-start; }
+a { color: var(--modra); }
+
+#nacitani { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 35%, #1b2840, #0a0f18 70%); text-align: center; padding: 20px; }
+#nacitani h1 { margin: 0; color: var(--oranz); font-size: clamp(30px, 7vw, 52px); }
+#postup { width: min(420px, 80vw); height: 10px; border-radius: 6px; background: #1d2839; overflow: hidden; }
+#postup div { height: 100%; width: 4%; background: var(--oranz); transition: width .3s; }
+#cekani { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: rgba(8, 13, 22, .88); font-size: 20px; }
+
+#hud > * { position: fixed; z-index: 10; }
+.stitek { background: rgba(12, 18, 28, .72); border-radius: 10px; padding: 6px 12px; backdrop-filter: blur(4px); }
+#ukol { top: 10px; left: 10px; max-width: min(360px, 60vw); border-left: 4px solid var(--oranz); }
+#ukol b { display: block; } #ukol small { color: var(--slabe); display: block; }
+#rohP { top: 10px; right: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+#rohP .rada { display: flex; gap: 6px; }
+#penize { color: #7dff9a; font-weight: 700; }
+#misto { top: 10px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 13px; }
+#navi { top: 46px; left: 50%; transform: translateX(-50%); white-space: nowrap; border-bottom: 3px solid var(--modra); }
+#minimapa { left: 10px; bottom: 10px; width: 210px; height: 210px; border-radius: 16px; border: 2px solid rgba(255,255,255,.25); cursor: pointer; background: #1b222b; }
+#tacho { right: 12px; bottom: 12px; font: 700 28px/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 10px; }
+#limit { width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 5px solid #d8232a; color: #111; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+#tacho.pres #rychl { color: #ff6b6b; }
+#akce { bottom: 86px; left: 50%; transform: translateX(-50%); background: var(--panel); border-color: var(--oranz); white-space: nowrap; font-weight: 600; }
+#akce2 { bottom: 40px; left: 50%; transform: translateX(-50%); background: var(--panel); white-space: nowrap; }
+#odjezdy { right: 10px; top: 110px; min-width: 250px; max-width: 340px; font-size: 13px; }
+#odjezdy b { display: block; margin-bottom: 4px; }
+#odjezdy > div { display: grid; grid-template-columns: 40px 1fr auto; gap: 8px; align-items: center; padding: 2px 0; }
+.cislo { display: inline-block; text-align: center; border-radius: 5px; font-weight: 700; color: #fff; padding: 0 4px; }
+.vyh { display: flex; justify-content: center; gap: 8px; margin: 4px 0; }
+.vyh span { font-size: 28px; line-height: 1.3; width: 40px; border-radius: 8px; background: #1a2434; border: 2px solid transparent; }
+.vyh span.na { border-color: var(--oranz); color: var(--oranz); }
+.vyh span.linka { background: #14406b; }
+#zpravy { bottom: 136px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none; width: min(640px, 92vw); }
+#zpravy div { background: rgba(12, 18, 28, .85); border-radius: 10px; padding: 7px 14px; text-align: center; }
+#vyhybka { bottom: 140px; right: 12px; text-align: center; min-width: 150px; }
+
+#mapa { position: fixed; inset: 0; z-index: 22; background: var(--bg); }
+#mapa-platno { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.mapa-tl { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.mapa-tl button { min-width: 44px; min-height: 44px; }
+#mapa-legenda { position: absolute; left: 12px; top: 12px; font-size: 13px; max-width: min(300px, 60vw); }
+#mapa-info { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--linka); border-radius: 14px; padding: 12px 16px; width: min(460px, 94vw); }
+#mapa-info p { margin: 4px 0 10px; color: var(--slabe); }
+#mapa-info div { display: flex; flex-wrap: wrap; gap: 8px; }
+
+#joy, #tl-dotyk { display: none; }
+.dotyk #joy { display: flex; position: fixed; left: 20px; bottom: 20px; width: 130px; height: 130px; border-radius: 50%; background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.3); z-index: 12; align-items: center; justify-content: center; touch-action: none; }
+.dotyk #joy div { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.55); pointer-events: none; }
+.dotyk #tl-dotyk { display: grid; position: fixed; right: 12px; bottom: 66px; grid-template-columns: repeat(2, 56px); gap: 8px; z-index: 12; }
+/* jen tlačítka, která v dané chvíli něco dělají */
+.dotyk #tl-dotyk[data-rezim="pesky"] button:not([data-r~="pesky"]), .dotyk #tl-dotyk[data-rezim="auto"] button:not([data-r~="auto"]),
+.dotyk #tl-dotyk[data-rezim="ridim"] button:not([data-r~="ridim"]), .dotyk #tl-dotyk[data-rezim="jedu"] button:not([data-r~="jedu"]) { display: none; }
+.dotyk #vyhybka { right: 146px; bottom: 90px; }
+.dotyk #ukol { max-width: 240px; font-size: 13px; }
+.dotyk #navi { font-size: 13px; }
+.dotyk #odjezdy { right: 146px; top: 62px; min-width: 0; font-size: 12px; }
+.dotyk #odjezdy > div:nth-child(n+5) { display: none; }
+.dotyk #tl-dotyk button { height: 56px; border-radius: 50%; padding: 0; font-size: 13px; background: rgba(20, 30, 46, .7); touch-action: none; }
+.dotyk #minimapa { top: 74px; bottom: auto; width: 130px; height: 130px; }
+.dotyk #akce { bottom: 170px; }
+.dotyk #zpravy { bottom: 225px; }
+@media (max-width: 700px) {
+  #misto { display: none; }
+  #navi { top: auto; bottom: 200px; font-size: 13px; }
+  #ukol { font-size: 13px; max-width: 52vw; }
+}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0"></canvas>
+
+<div id="hud" hidden>
+  <div id="ukol" class="stitek" hidden></div>
+  <div id="rohP">
+    <div class="rada"><span id="hodiny" class="stitek"></span><span id="penize" class="stitek"></span></div>
+    <div class="rada"><button id="b-denik" title="Zápisník a mise (J)">📒</button><button id="b-mapa" title="Mapa (M)">🗺️</button><button id="b-menu" title="Nabídka (Esc)">☰</button></div>
+  </div>
+  <div id="misto" class="stitek" hidden></div>
+  <div id="navi" class="stitek" hidden></div>
+  <canvas id="minimapa" width="420" height="420"></canvas>
+  <div id="tacho" class="stitek" hidden><span id="limit" title="Povolená rychlost"></span><span id="rychl"></span></div>
+  <div id="vyhybka" class="stitek" hidden></div>
+  <button id="akce" hidden></button>
+  <button id="akce2" hidden></button>
+  <div id="odjezdy" class="stitek" hidden></div>
+  <div id="zpravy"></div>
+  <div id="joy"><div></div></div>
+  <div id="tl-dotyk">
+    <button data-k="shift" data-r="pesky">běh</button><button data-k="space" data-r="pesky auto ridim">skok / brzda</button>
+    <button data-k="e" data-r="pesky auto ridim jedu">použít</button><button data-k="h" data-r="auto ridim">zvonek</button>
+    <button data-k="q" data-r="ridim">◀ výh.</button><button data-k="r" data-r="ridim">výh. ▶</button>
+    <button data-k="o" data-r="ridim">dveře</button><button data-k="v" data-r="pesky auto ridim jedu">pohled</button>
+  </div>
+</div>
+
+<div id="dialog" hidden>
+  <div class="panel">
+    <div class="telo"><img id="dialog-portret" alt="" hidden><div><b id="dialog-kdo"></b><p id="dialog-text"></p></div></div>
+    <div class="dialog-tl"><button id="dialog-preskoc">Přeskočit</button><button id="dialog-dal" class="hlavni">Dál ▶</button></div>
+  </div>
+</div>
+
+<div id="mapa" hidden>
+  <canvas id="mapa-platno"></canvas>
+  <div id="mapa-legenda" class="stitek">Klikni na místo, zastávku nebo misi. Táhni a kolečkem přibližuj.</div>
+  <div class="mapa-tl"><button id="mapa-zavrit" title="Zavřít">✕</button><button id="mapa-plus">+</button><button id="mapa-minus">−</button><button id="mapa-ja" title="Kde jsem">◎</button></div>
+  <div id="mapa-info" hidden></div>
+</div>
+
+<div id="cekani" hidden>Načítám okolí…</div>
+<div id="uvod" hidden></div>
+<div id="okno" hidden></div>
+
+<div id="nacitani">
+  <h1>Technik v akci</h1>
+  <div id="postup"><div></div></div>
+  <div id="postup-popis">Rozbaluji Brno…</div>
+  <div class="pozn">Celé Brno je uvnitř jednoho souboru, první spuštění chvilku trvá.</div>
+  <noscript>Hra potřebuje JavaScript.</noscript>
+</div>
+
+<!--DATA-->
+<script>/*APP*/</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+// Uložený postup v prohlížeči (podle id, ne podle pořadí).
+const KLIC = 'technik-v-akci-3d-v1';
+
+const vychozi = () => ({
+  penize: 0, skin: 'technik', skiny: ['technik', 'technicka'], hotovo: {}, kapitoly: {}, odpovedi: [], karty: {},
+  nast: { kvalita: 1, hlasitost: 0.8, hlasy: true, lide: 1, doprava: 1, cas: 'skutecny', snih: true, citlivost: 1 },
+  poloha: null, poznamky: [], jmeno: '',
+});
+
+export const save = vychozi();
+try {
+  const s = JSON.parse(localStorage.getItem(KLIC) || 'null');
+  if (s) {
+    Object.assign(save, s);
+    save.nast = { ...vychozi().nast, ...s.nast };
+  }
+} catch { /* bez uložení */ }
+
+let cas = 0;
+export function uloz(hned = false) {
+  const zapis = () => { try { localStorage.setItem(KLIC, JSON.stringify(save)); } catch { /* plno */ } };
+  clearTimeout(cas);
+  if (hned) zapis(); else cas = setTimeout(zapis, 500);
+}
+export function smaz() { try { localStorage.removeItem(KLIC); } catch { /* nic */ } location.reload(); }
+addEventListener('pagehide', () => uloz(true));
