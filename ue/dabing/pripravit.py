@@ -4,6 +4,7 @@
 
 - master/*.mp3 převede na WAV (mono, 16 bit) do Content/Data/voice/, odkud hra přehrává.
 - Do kapitol v Content/Data/obsah doplní k replikám klíč "hlas". Učivo v obsah/ nemění.
+- Karty výkladu převede také; klíč nahrávky je id karty, do JSON se nic nedoplňuje.
 
 Když se text repliky od nahrání změnil, nahrávka se do hry nedostane a skript ji vypíše.
 Repliky "problem" a "krok" nemají v JSON místo pro "hlas", klíč si hra musí složit v kódu (README.md).
@@ -74,12 +75,47 @@ def dopln_hlasy(katalog):
     return platne, zmenene
 
 
+def karty_ve_hre():
+    """id karty -> text, jaký má hra teď (výklad v kapitolách a karty miniher)."""
+    out = {}
+    obsah = DATA / "obsah"
+    index = json.loads((obsah / "index.json").read_text(encoding="utf-8"))
+    for k in index["kapitoly"]:
+        cesta = obsah / k["soubor"] if k.get("soubor") else None
+        if cesta is not None and cesta.exists():
+            for karta in json.loads(cesta.read_text(encoding="utf-8")).get("vyklad") or []:
+                out[karta["id"]] = karta["text"]
+    minihry = obsah / "minihry.json"
+    if not minihry.exists():
+        minihry = DABING.parent / "obsah" / "minihry.json"
+
+    def projdi(o):
+        if isinstance(o, dict):
+            karta = o.get("karta")
+            if isinstance(karta, dict):
+                out[karta["id"]] = karta["text"]
+            for v in o.values():
+                projdi(v)
+        elif isinstance(o, list):
+            for v in o:
+                projdi(v)
+
+    if minihry.exists():
+        projdi(json.loads(minihry.read_text(encoding="utf-8")))
+    return out
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--rate", type=int, default=22050, help="vzorkovací kmitočet WAV (výchozí 22050)")
     rate = p.parse_args().rate
-    katalog = json.loads((DABING / "katalog.json").read_text(encoding="utf-8"))["repliky"]
-    platne, zmenene = dopln_hlasy(katalog)
+    katalog = json.loads((DABING / "katalog.json").read_text(encoding="utf-8"))
+    platne, zmenene = dopln_hlasy(katalog["repliky"])
+    ve_hre = karty_ve_hre()
+    for z in katalog.get("karty", []):
+        text = ve_hre.get(z["id"])
+        # karta, která v datech hry ještě není, se převede; změněný text do hry nesmí
+        (zmenene if text is not None and cisty(text) != cisty(z["text"]) else platne).append(z["id"])
     try:
         import imageio_ffmpeg
 
@@ -102,7 +138,7 @@ def main():
     with ThreadPoolExecutor(8) as pool:
         print("převedeno WAV:", sum(pool.map(preved, platne)), "z", len(platne))
     if zmenene:
-        print(f"POZOR: u {len(zmenene)} replik se změnil text, znovu nahrát:", ", ".join(zmenene[:50]))
+        print(f"POZOR: u {len(zmenene)} replik a karet se změnil text, znovu nahrát:", ", ".join(zmenene[:50]))
 
 
 if __name__ == "__main__":
