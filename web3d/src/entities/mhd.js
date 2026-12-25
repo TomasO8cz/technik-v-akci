@@ -52,6 +52,8 @@ function vyhlad(pts) {
   return Float64Array.from(out);
 }
 
+const VPREDU = 3.3;          // tak blízko kabině [m od přídě] jde převzít řízení
+
 export class MHD {
   constructor(G) {
     this.G = G;
@@ -298,15 +300,10 @@ export class MHD {
     if (h.rezim === 'pesky') {
       for (const s of this.spoje.values()) {
         if (!s.vuz || s.d > 45 || !(s.dvereOtevrene || s.odstaven) || s.rych > 0.3) continue;
-        let i = 0;
         for (const d of s.vuz.dvere) {
           const p = s.vuz.doSveta(d.clanek, d.x, 0, d.y + 0.5);
           const vzd = Math.hypot(p.x - h.x, p.z - h.z);
-          if (vzd < 2.6) {
-            G.hud.nabidni(vzd, `Nastoupit: ${s.linka.cislo} → ${s.v[2]}`, () => this.nastoupit(s, d));
-            if (d.clanek === 0 && i >= 0) G.hud.nabidni2(`Převzít řízení ${s.linka.cislo}`, () => { this.nastoupit(s, d, true); this.prevzit(); });
-          }
-          i++;
+          if (vzd < 2.6) G.hud.nabidni(vzd, `Nastoupit: ${s.linka.cislo} → ${s.v[2]}`, () => this.nastoupit(s, d));
         }
       }
     } else if (this.ridim) {
@@ -314,17 +311,87 @@ export class MHD {
       G.hud.nabidni2(s.dvereOtevrene ? 'Zavřít dveře' : 'Otevřít dveře', () => this.prepniDvere(), 'o');
       if (Math.abs(this.ridim.v) < 0.3) G.hud.nabidni(1, 'Předat řízení a vystoupit', () => this.vystoupit());
     } else if (this.cestujici) {
-      const s = this.cestujici.spoj;
-      if (s.dvereOtevrene) G.hud.nabidni(1, 'Vystoupit', () => this.vystoupit());
-      else G.hud.nabidni(1, this.cestujici.chciVen ? 'Vystoupíš na příští zastávce ✓' : 'Vystoupit na příští zastávce', () => { this.cestujici.chciVen = !this.cestujici.chciVen; });
-      if (s.rych < 0.3) G.hud.nabidni2('Převzít řízení', () => this.prevzit());
+      const c = this.cestujici, s = c.spoj;
+      const venku = c.chciVen ? 'Vystoupíš na příští zastávce ✓' : 'Vystoupit na příští zastávce';
+      const prepni = () => { c.chciVen = !c.chciVen; };
+      if (c.sed) {
+        if (c.sed.faze === 'sedi') G.hud.nabidni(1, 'Vstát', () => this.vstat());
+        if (s.dvereOtevrene) G.hud.nabidni2('Vystoupit', () => this.vystoupit());
+        else G.hud.nabidni2(venku, prepni);
+        return;
+      }
+      if (!s.vuz) return;
+      const sedadlo = this.volneSedadlo();
+      if (sedadlo) G.hud.nabidni(sedadlo.vzd, 'Sednout si', () => this.sednout(sedadlo));
+      const doDveri = Math.min(...s.vuz.dvere.map((d) => Math.abs(s.vuz.clanky[d.clanek].stred - d.x - c.d)));
+      if (s.dvereOtevrene) G.hud.nabidni(doDveri < 1.2 ? 0.1 : 3, 'Vystoupit', () => this.vystoupit());
+      else G.hud.nabidni(5, venku, prepni);
+      // řízení jde převzít jen vepředu u kabiny
+      if (s.rych < 0.3 && c.d < VPREDU) G.hud.nabidni2('Převzít řízení', () => this.prevzit());
     }
+  }
+
+  // ------------------------------------------------------------ sedání
+  clanekHrace() {
+    const c = this.cestujici, vz = c.spoj.vuz;
+    let i = 0;
+    while (i + 1 < vz.clanky.length && c.d > vz.clanky[i].stred + vz.clanky[i].delka / 2) i++;
+    return i;
+  }
+  volneSedadlo() {
+    const c = this.cestujici, s = c.spoj, vz = s.vuz, i = this.clanekHrace(), cl = vz.clanky[i];
+    const x = cl.stred - c.d;
+    let nej = null;
+    for (const m of cl.s.sedadla) {
+      const vzd = Math.hypot(m[0] - 0.27 - x, Math.max(0, Math.abs(m[2] - c.z) - 0.3));
+      if (vzd > 0.9 || (nej && vzd >= nej.vzd)) continue;
+      if (s.pas.some((q) => q.sedi && q.i === i && q.x === m[0] && q.z === m[2])) continue;
+      nej = { vzd, i, m };
+    }
+    return nej;
+  }
+  sednout({ i, m }) {
+    const c = this.cestujici;
+    c.sed = { i, m, faze: 'jde', t: 0 };
+  }
+  vstat() { const c = this.cestujici; if (c.sed?.faze === 'sedi') Object.assign(c.sed, { faze: 'vstava', t: 0 }); }
+
+  // fáze: dojít uličkou k řadě, úkrok na místo, dosednout; zpátky opačně
+  sezeni(dt) {
+    const c = this.cestujici, q = c.sed, vz = c.spoj.vuz, cl = vz.clanky[q.i], p = this.G.hrac.p;
+    const [mx, , mz] = q.m;
+    const ulicka = Math.max(cl.s.ulicka[0], Math.min(cl.s.ulicka[1], mz));
+    q.t += dt;
+    let anim = 'SitRide', volby = {};
+    if (q.faze === 'jde') {
+      const cilD = cl.stred - mx, dd = cilD - c.d, dz = ulicka - c.z, d = Math.hypot(dd, dz), krok = 1.1 * dt;
+      anim = 'RideWalk';
+      if (d <= krok) { c.d = cilD; c.z = ulicka; c.yaw = 0; q.faze = 'ukrok'; }
+      else { c.d += (dd / d) * krok; c.z += (dz / d) * krok; c.yaw = Math.atan2(dz, -dd); }
+    } else if (q.faze === 'ukrok' || q.faze === 'zpet') {
+      const cil = q.faze === 'ukrok' ? mz : ulicka, dz = cil - c.z, krok = 0.4 * dt;
+      anim = dz > 0 ? 'SideStepR' : 'SideStepL';
+      c.yaw = 0;
+      if (Math.abs(dz) <= krok) {
+        c.z = cil;
+        if (q.faze === 'ukrok') Object.assign(q, { faze: 'dosedne', t: 0 });
+        else c.sed = null;
+      } else c.z += Math.sign(dz) * krok;
+    } else if (q.faze === 'dosedne') {
+      anim = 'SitDown'; volby = { jednou: true };
+      if (q.t > (p?.trvani('SitDown') || 1.2) - 0.1) q.faze = 'sedi';
+    } else if (q.faze === 'vstava') {
+      anim = 'StandUp'; volby = { jednou: true };
+      if (q.t > (p?.trvani('StandUp') || 1.2) - 0.1) q.faze = 'zpet';
+    }
+    return { anim, volby };
   }
 
   nastoupit(s, dv, tichy = false) {
     const G = this.G, h = G.hrac;
     const od = s.vuz.clanky[dv.clanek].stred - dv.x;
-    this.cestujici = { spoj: s, d: od, z: 0.2, yaw: Math.PI, zast: s.zast, hlaseno: -1, chciVen: false };
+    const ulicka = s.vuz.clanky[dv.clanek].s.ulicka;
+    this.cestujici = { spoj: s, d: od, z: Math.max(ulicka[0], Math.min(ulicka[1], 0.3)), yaw: Math.PI, zast: s.zast, hlaseno: -1, chciVen: false, sed: null };
     h.rezim = 'mhd';
     G.kamera.pohled = 0;
     G.kamera.yaw = s.vuz.clanky[0].yaw - 0.55;
@@ -332,7 +399,7 @@ export class MHD {
     this.yawMinuly = s.vuz.clanky[0].yaw;
     if (!tichy) {
       G.audio.hlaseni([['spolecne', 'gong'], ['linky', s.linka.cislo], ['smery', s.v[2]]]);
-      G.hud.zprava(input.dotyk ? 'Tlačítko V mění pohled.' : 'V: pohled zvenku / zevnitř. WASD: chodíš po voze.', 4);
+      G.hud.zprava(input.dotyk ? 'U sedadla se dá sednout. Vepředu u kabiny jde převzít řízení.' : 'WASD: chodíš po voze, u sedadla si sedneš (E). V: pohled. Řízení jde převzít vepředu.', 5);
     }
   }
 
@@ -345,29 +412,41 @@ export class MHD {
     let dy = Math.atan2(Math.sin(yaw0 - this.yawMinuly), Math.cos(yaw0 - this.yawMinuly));
     this.yawMinuly = yaw0;
     kam.yaw += dy;
-    let i = 0;
-    while (i + 1 < vz.clanky.length && c.d > vz.clanky[i].stred + vz.clanky[i].delka / 2) i++;
-    const cl = vz.clanky[i];
     const mx = osaX(), my = osaY();
-    const chodi = Math.hypot(mx, my) > 0.1 && !this.ridim;
+    const tlaci = Math.hypot(mx, my) > 0.1 && !this.ridim;
+    let anim = null, volby = {};
+    if (c.sed && this.ridim) c.sed = null;
+    if (c.sed) {
+      if (tlaci) this.vstat();                // pohyb páčkou nebo klávesami postaví ze sedadla
+      ({ anim, volby } = this.sezeni(dt));
+    }
+    let i = this.clanekHrace();
+    let cl = vz.clanky[i];
+    const chodi = tlaci && !c.sed;
     if (chodi) {
       const rel = kam.yaw + Math.atan2(mx, my) - cl.yaw;
       c.d -= Math.cos(rel) * 1.4 * dt;
       c.z += Math.sin(rel) * 1.4 * dt;
       c.yaw = rel;
       c.d = Math.max(1.9, Math.min(delka - 0.8, c.d));
-      c.z = Math.max(-cl.s.sirka + 0.5, Math.min(cl.s.sirka - 0.5, c.z));
+      i = this.clanekHrace(); cl = vz.clanky[i];
+      // chodí se uličkou; u dveří se dá dojít až ke křídlům
+      const x = cl.stred - c.d, uDveri = cl.s.dvereX.some(([dx, w]) => Math.abs(x - dx) < w / 2);
+      c.z = Math.max(cl.s.ulicka[0], Math.min(uDveri ? cl.s.sirka - 0.45 : cl.s.ulicka[1], c.z));
     }
     const p = h.p;
     const r = vz.clanky[0].s.ridic;
-    const poz = this.ridim && r ? vz.doSveta(0, r[0], r[1], r[2]) : vz.doSveta(i, cl.stred - c.d, cl.s.podlaha, c.z);
+    const patro = cl.s.podlaha + (c.sed && c.sed.faze !== 'jde' ? 0.015 : 0);
+    const poz = this.ridim && r ? vz.doSveta(0, r[0], r[1], r[2]) : vz.doSveta(i, cl.stred - c.d, patro, c.z);
     h.x = poz.x; h.y = poz.y; h.z = poz.z;
     h.yaw = this.ridim ? cl.yaw : cl.yaw + c.yaw;
     if (p) {
       p.root.position.set(h.x, h.y, h.z);
       p.yaw = h.yaw;
       p.root.visible = kam.pohled === 0;
-      p.hraj(this.ridim ? (s.linka.typ === 'tram' ? 'DriveTram' : 'DriveBus') : chodi ? 'Walk' : 'HoldPole');
+      if (this.ridim) p.hraj(s.linka.typ === 'tram' ? 'DriveTram' : 'DriveBus');
+      else if (anim) p.hraj(anim, 0.2, volby);
+      else p.hraj(chodi ? (s.rych > 0.5 ? 'RideWalk' : 'Walk') : s.rych > 0.5 ? 'HoldPoleL' : 'Idle');
     }
     if (!this.ridim && c.chciVen && s.dvereOtevrene) this.vystoupit();
     // konečná: spoj skončil
@@ -410,15 +489,20 @@ export class MHD {
     const G = this.G, kam = G.kamera, s = this.cestujici?.spoj, h = G.hrac;
     if (!s?.vuz) return;
     const vz = s.vuz, cl = vz.clanky[0];
+    const sedi = this.cestujici.sed && this.cestujici.sed.faze !== 'jde';
+    // po přepnutí pohledu z očí a po dosednutí se dívá, kam míří postava
+    const oci1 = kam.pohled === 1 && !this.ridim ? (sedi ? 'sed' : 'stoj') : null;
+    if (oci1 && oci1 !== this.ociMinule) { kam.yaw = h.yaw; kam.pitch = 0.2; }
+    this.ociMinule = oci1;
     if (kam.pohled === 1) {
       const r = cl.s.ridic;
-      const oci = this.ridim && r ? vz.doSveta(0, r[0] + 0.25, r[1] + 1.25, r[2]) : { x: h.x, y: h.y + 1.6, z: h.z };
+      const oci = this.ridim && r ? vz.doSveta(0, r[0] + 0.25, r[1] + 1.25, r[2]) : { x: h.x, y: h.y + (sedi ? 1.18 : 1.6), z: h.z };
       kam.sleduj(dt, oci.x, oci.y, oci.z, 1, undefined, 0, oci);
     } else {
       const delka = Math.min(30, vz.delka);
       const st = this.ridim ? vz.doSveta(0, 0, 0, 0) : { x: h.x, y: h.y - 0.5, z: h.z };
       const v = this.ridim ? this.ridim.v : s.rych;
-      const jde = !this.ridim && Math.hypot(osaX(), osaY()) > 0.1;      // uvnitř při chůzi kameru neotáčet
+      const jde = !this.ridim && (this.cestujici.sed || Math.hypot(osaX(), osaY()) > 0.1);      // uvnitř při chůzi kameru neotáčet
       kam.sleduj(dt, st.x, st.y + 3.2, st.z, 7 + delka * 0.45, jde ? undefined : cl.yaw, v);
     }
   }

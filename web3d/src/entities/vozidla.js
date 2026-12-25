@@ -104,7 +104,8 @@ function interier(v, cl, ci) {
   const prvni = ci === 0, posledni = ci === v.clanky.length - 1;
   const dvere = cl.model.dvere.filter((d) => d[4] > 0);
   const uDveri = (x, o = 0.3) => dvere.some((d) => Math.abs(x - d[0]) < d[1] / 2 + o);
-  const x0 = -L / 2 + 0.1, x1 = L / 2 - (prvni ? 1.85 : 0.1);
+  // vzadu za kloubem se nesedí s nosem v měchu
+  const x0 = -L / 2 + 0.1, x1 = L / 2 - (prvni ? 1.85 : 0.55);
   kvadr(L - 0.2, 0.06, sirka * 2, 0, podlaha - 0.03, 0, '#4a4d52');
   kvadr(L - 0.5, 0.05, 0.5, 0, 2.52, 0, '#eef1f4');
   // madla končí před kabinou řidiče
@@ -117,7 +118,7 @@ function interier(v, cl, ci) {
       kvadr(0.42, 0.09, 0.4, x, podlaha + 0.42, z, '#2c4b86');
       kvadr(0.09, 0.52, 0.4, x - 0.22, podlaha + 0.72, z, '#2c4b86');
       kvadr(0.1, 0.4, 0.06, x, podlaha + 0.2, z, '#555a62');
-      sedadla.push([x - 0.02, podlaha - 0.02, z]);
+      sedadla.push([x + 0.27, podlaha + 0.015, z]);   // kořen sedící postavy patří 27 cm před střed sedáku
     }
   }
   for (const d of dvere) {
@@ -138,7 +139,10 @@ function interier(v, cl, ci) {
     ridic = [xr - 0.08, podlaha, -0.55];
   }
   if (posledni && !tram) kvadr(0.5, 1.1, sirka * 2, -L / 2 + 0.3, podlaha + 0.55, 0, '#3a3f47');
-  return { interier: mergeGeometries(kusy), sedadla, stani, ridic, podlaha, delka: L, sirka };
+  // ulička mezi sedadly, po které se dá chodit
+  const ulicka = [-sirka + 0.45, sirka - 0.45];
+  for (const [, , z] of sedadla) { if (z < 0) ulicka[0] = Math.max(ulicka[0], z + 0.28); else ulicka[1] = Math.min(ulicka[1], z - 0.28); }
+  return { interier: mergeGeometries(kusy), sedadla, stani, ridic, podlaha, delka: L, sirka, ulicka, dvereX: dvere.map((d) => [d[0], d[1]]) };
 }
 
 // ---------------------------------------------------------------- jeden vůz ve světě

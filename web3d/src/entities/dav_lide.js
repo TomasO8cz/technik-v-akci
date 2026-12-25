@@ -1,4 +1,3 @@
-// Převzato beze změny z ue/postavy/gltf/lide.js (vlákno postav); upravovat tam, ne tady.
 // Náhodní lidé do města pro three.js (vyzkoušeno s r188): stovky různých lidí, jeden materiál, jedna textura.
 // Všichni mají stejnou kostru, takže stačí jedna malá textura s pohyby kostí pro celý dav. Každý kreslený člověk
 // má svůj pohyb, fázi, výšku a čtyři barvy (vlasy, vršek, spodek, doplněk). Popis použití je v ../README.md.
@@ -86,7 +85,7 @@ export class Lide {
   }
 
   #potrebne() {
-    const D = this.data, s = new Set(['Idle', 'Talk', 'Listen', 'Run', 'Walk', 'SitRide', 'SitPhone', 'HoldPole', 'Tablet', 'DriveBus', 'DriveTram', 'HoldBrake', 'Validate']);
+    const D = this.data, s = new Set(['Idle', 'Talk', 'Listen', 'Run', 'Walk', 'SitRide', 'SitPhone', 'HoldPole', 'Tablet', 'DriveBus', 'DriveTram', 'HoldBrake', 'Validate', 'RideWalk', 'StairsUp', 'StairsDown']);
     for (const t of Object.values(D.typy)) t.chuze.forEach((c) => s.add(c.pohyb));
     for (const m of Object.values(D.mista)) for (const k of ['stoji', 'sedi', 'prijezd']) (m[k] || []).forEach((c) => s.add(c.pohyb));
     return [...s];
@@ -163,7 +162,7 @@ export class Lide {
     const m = new THREE.InstancedMesh(g, this.materialy[d.uroven], kap);
     if (stary) { m.instanceMatrix.array.set(stary.instanceMatrix.array); stary.removeFromParent(); stary.geometry.attributes.aAnim = null; delete stary.geometry.attributes.aAnim; stary.dispose(); }
     m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; m.visible = false; m.name = 'lide';
-    if (this.hloubka) { m.customDepthMaterial = this.hloubka; m.castShadow = d.uroven > 0; }
+    if (this.hloubka) { m.customDepthMaterial = this.hloubka; m.castShadow = true; }
     d.mesh = m; d.kap = kap; this.scena.add(m);
   }
 
