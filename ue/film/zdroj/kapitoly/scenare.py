@@ -82,9 +82,9 @@ S["15-kralovo-pole"] = [
 ]
 S["16-chrlice"] = [
  ("0a", "A small training railway level crossing on a sunny meadow with two red and white barriers pointing straight up. A small old red railcar rolls slowly through the crossing and the barriers stay up the whole time. No cars and no people on the road."),
- ("0b", "JARDA stands on the grass at a safe distance from the track, looks at the raised barriers and grabs his cap with both hands in despair. MARTA and VIKTOR walk up to him."),
- ("1", "VIKTOR squats in front of an open grey control box at the crossing, holds one loose wire in each hand, crosses his hands to swap them and grins at the camera."),
- ("2a", "MARTA gently takes the two wires from the hands of VIKTOR, shakes her head and closes the door of the grey control box."),
+ ("0b", "JARDA stands on the grass at a safe distance from the track, looks at the raised barriers and holds his cap with one hand and looks worried. MARTA and VIKTOR walk up to him."),
+ ("1", "VIKTOR stands at a small grey control box next to the crossing, two thin coloured signal cables are unplugged from it. He holds one cable in each hand, swaps them and smiles confidently."),
+ ("2a", "MARTA stands next to VIKTOR, takes the two signal cables from him, patiently shakes her head and closes the door of the grey control box."),
  ("2b", "Inside a railway clubhouse: a large model railway landscape on a table. A small model train approaches a model crossing and the tiny red and white barriers go down just in time. JARDA watches it happily with his chin on his hands."),
  ("3", "First-person view of a simple wooden practice board with two toggle switches and one round lamp. A gloved finger flips the first switch and the lamp stays dark, then it flips the second switch and the lamp lights up warm yellow."),
  ("4", "Dusk at a row of plain warehouses. Two men seen from behind load brown cardboard boxes into a dark van, there is the SYMBOL on every box. MARTA watches them from behind a corner in the foreground."),
@@ -112,7 +112,7 @@ S["02-cernovice"] = [
  ("1", "VIKTOR in the warehouse holds a cardboard box with a coil of grey cable in it. There is the SYMBOL on the side of the box. He points at it with a shocked face and shows it to MARTA."),
  ("2", "The camera slowly follows one single blue network cable from a computer along the wall up to a tidy network cabinet, where many blue cables meet in one network switch with small green lights."),
  ("3a", "Top view of a clean table: two hands in work gloves lay down one after another a coil of blue network cable, a transparent network plug and a white wall network socket in one neat row."),
- ("3b", "On the same table stand a small black network switch, a router and a round white wireless access point, all dark. A gloved hand plugs in the power plug and the tiny green lights on all of them light up."),
+ ("3b", "On a clean table stand a small black network switch, a black router with two antennas and a round white wireless access point, all dark, connected with each other only by blue network cables. No hands and no people in the picture, nobody touches anything, no power plugs are visible. The tiny green lights on the switch light up one after another, then on the router, then on the access point."),
  ("4", "Light comedy: MARTA points two fingers at her own eyes and then at VIKTOR. VIKTOR stands next to the network cabinet with crimping pliers in his hand and smiles innocently. HRUBA in the background shakes her head."),
 ]
 S["03-medlanky"] = [
@@ -138,7 +138,7 @@ S["18-stary-liskovec"] = [
  ("0b", "A corridor of the apartment building, an open grey electrical cabinet with several rows of completely identical white modular devices, each with one small button. A gloved finger presses the button on one of them, then on the next one, and nothing happens."),
  ("1", "VIKTOR holds one of the small white modular devices, not connected anywhere, knocks on it with his knuckle, holds it to his ear, opens it and it is completely empty inside. He looks at the camera with big eyes."),
  ("2", "DANA walks down the corridor straight towards the camera with a black measuring case in her hand, serious and confident. VIKTOR quickly stands up straight like a soldier, MARTA smiles."),
- ("3", "Macro shot in a switched off electrical cabinet: a screwdriver with an orange insulated handle tightens a screw on a brass bar that holds a row of wires with green and yellow striped insulation. The hand wears a work glove."),
+ ("3", "Macro shot in a switched off electrical cabinet: a brass protective earth bar with a row of screws. Every single wire on the bar and in the whole picture has the same green and yellow striped insulation, there are no blue, no black, no brown and no grey wires anywhere. A hand in a work glove tightens one screw on the bar with a screwdriver with an orange insulated handle."),
  ("4", "DANA turns the main switch of the grey cabinet to the off position, hangs a red padlock on it and puts the key in her pocket. The corridor becomes darker, only soft daylight from the window remains. VIKTOR slowly puts his hands in his pockets."),
 ]
 S["19-novy-liskovec"] = [
@@ -194,7 +194,7 @@ S["24-jehnice"] = [
  ("2", "At the end of the conveyor the bottles crowd together and one of them tips over and rolls. ZDENA pulls her sleeves up above her elbows and keeps a safe distance from the moving belt."),
  ("3a", "An open electrical cabinet with a tidy row of black and grey contactors and one frequency converter with a dark display. On an empty cardboard box next to it is the SYMBOL. MARTA shines a flashlight on it."),
  ("3b", "A new green pump motor in the brewery machine room vibrates, its fan does not turn and a thin wisp of smoke rises from it."),
- ("4a", "Close-up: a gloved hand turns the red main switch of the line on a grey cabinet to the off position and hangs a red padlock on it. The bottles on the conveyor behind slow down and stop."),
+ ("4a", "Extreme close-up of one big red rotary main switch handle on a yellow plate on a grey cabinet, already turned to the horizontal off position. A gloved hand pushes the steel shackle of a red padlock through the hole in the red handle itself and clicks it shut. The closed padlock stays hanging directly on the red switch handle, so the handle cannot be turned any more. In the blurred background a conveyor belt with yellow lemonade bottles stands completely still."),
  ("4b", "The conveyor stands still. MARTA, ZDENA and VIKTOR breathe out with relief, VIKTOR hugs a pile of bottles in his arms and does not dare to move."),
 ]
 S["25-komin"] = [
@@ -222,7 +222,7 @@ S["27-ivanovice"] = [
  ("2a", "Close-up: a charging plug in the socket of a car, the air above it shimmers with heat and the plastic starts to bend. A gloved hand moves close, feels the heat and pulls back."),
  ("2b", "In a small café all the lamps and the big coffee machine suddenly go dark. The waiter with an empty cup in his hand looks up at the ceiling."),
  ("3", "Dusk: a generic white electric car charges in front of a family house with all windows lit. Golden pulses of light run along the charging cable into the car, just as strong as the light of the whole house."),
- ("4a", "A market stall on the parking lot with a big pile of black cables, there is the SYMBOL on its cloth. A young salesman hands one cable to a customer."),
+ ("4a", "A market stall on a sunny autumn parking lot with a big pile of black charging cables, there is the SYMBOL on its cloth. The salesman behind the stall is a stranger: a blond man with a moustache, a flat grey cap and a checked green jacket. He hands one coiled black cable to a customer, a grey-haired man in a beige coat seen from behind."),
  ("4b", "MARTA and KAMILA walk quickly between the cars towards the stall, VIKTOR hurries behind them with an orange toolbox and still balances the cup of coffee."),
 ]
 S["28-bohunice"] = [

@@ -1,0 +1,152 @@
+{
+ "id": "22-zebetin",
+ "nazev": "Chytrý dům na omylu",
+ "delka_s": 29.375,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 1.78,
+   "text": "Žebětín.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 1.82,
+   "do": 7.95,
+   "text": "Dům má chytrou domácnost od SidiVoltu a Iveta\nstojí už dvě hodiny před vlastními dveřmi.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 8.0,
+   "do": 11.88,
+   "text": "Tak přepíšeme heslo v telefonu\na otevřeme na dálku.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 11.93,
+   "do": 14.27,
+   "text": "Server firmy od rána neodpovídá.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 14.31,
+   "do": 18.71,
+   "text": "A bez něj neběží scény, časy\nani ovládání telefonem.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 18.76,
+   "do": 21.96,
+   "text": "Dobrý chytrý dům musí\numět být i obyčejný dům.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 22.0,
+   "do": 25.09,
+   "text": "S klíčem, vypínačem a bez internetu.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 25.14,
+   "do": 28.37,
+   "text": "Přesně to jim vysvětlete.\nA pak to zařiďte.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "22-uvod-0",
+   "od": 0.7,
+   "delka": 6.95,
+   "kdo": "marta",
+   "text": "Žebětín. Dům má chytrou domácnost od SidiVoltu a Iveta stojí už dvě hodiny před vlastními dveřmi."
+  },
+  {
+   "id": "22-uvod-1",
+   "od": 8.0,
+   "delka": 3.58,
+   "kdo": "viktor",
+   "text": "Tak přepíšeme heslo v telefonu a otevřeme na dálku."
+  },
+  {
+   "id": "22-uvod-2",
+   "od": 11.93,
+   "delka": 6.48,
+   "kdo": "marta",
+   "text": "Server firmy od rána neodpovídá. A bez něj neběží scény, časy ani ovládání telefonem."
+  },
+  {
+   "id": "22-uvod-3",
+   "od": 18.76,
+   "delka": 6.03,
+   "kdo": "ty",
+   "text": "Dobrý chytrý dům musí umět být i obyčejný dům. S klíčem, vypínačem a bez internetu."
+  },
+  {
+   "id": "22-uvod-4",
+   "od": 25.14,
+   "delka": 2.93,
+   "kdo": "marta",
+   "text": "Přesně to jim vysvětlete. A pak to zařiďte."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "22-zebetin_0.mp4",
+   "od": 0.15,
+   "delka": 3.917
+  },
+  {
+   "replika": "0b",
+   "soubor": "22-zebetin_0.mp4",
+   "od": 5.525,
+   "delka": 3.917
+  },
+  {
+   "replika": "1",
+   "soubor": "22-zebetin_1.mp4",
+   "od": 0.15,
+   "delka": 3.917
+  },
+  {
+   "replika": "2a",
+   "soubor": "22-zebetin_1.mp4",
+   "od": 4.775,
+   "delka": 3.417
+  },
+  {
+   "replika": "2b",
+   "soubor": "22-zebetin_1.mp4",
+   "od": 8.692,
+   "delka": 3.417
+  },
+  {
+   "replika": "3a",
+   "soubor": "22-zebetin_2.mp4",
+   "od": 0.15,
+   "delka": 3.208
+  },
+  {
+   "replika": "3b",
+   "soubor": "22-zebetin_2.mp4",
+   "od": 4.875,
+   "delka": 3.167
+  },
+  {
+   "replika": "4",
+   "soubor": "22-zebetin_2.mp4",
+   "od": 8.317,
+   "delka": 4.417
+  }
+ ]
+}
