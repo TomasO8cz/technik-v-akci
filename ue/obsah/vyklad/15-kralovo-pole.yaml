@@ -35,7 +35,7 @@ karty:
     text: "<b>Kondenzátor</b> má mezi deskami izolaci. Stálé napětí ho jen jednou nabije a dál už proud neteče. Střídavé napětí ho pořád nabíjí a vybíjí, takže se změny přenášejí na druhou stranu. Zvuk je střídavý, pracovní bod zesilovače je stálé napětí. Mezi přístroji a stupni proto bývá <b>vazební kondenzátor</b>."
   vb4:
     nazev: "Třídy zesilovačů A, B a AB"
-    text: "Ve třídě <b>A</b> teče tranzistorem velký proud pořád, i když nic nehraje. Ve třídě <b>B</b> se střídají dva tranzistory, každý má jednu půlvlnu a začne vést, až když má na bázi asi 0,7 V. Třída <b>AB</b> oba trochu pootevře předem malým <b>klidovým proudem</b>, takže na sebe hladce navážou. Bez něj vzniká kolem nuly <b>přechodové zkreslení</b>. Proud bez signálu se celý mění v teplo."
+    text: "Ve třídě <b>A</b> teče tranzistorem velký proud pořád, i když nic nehraje. Ve třídě <b>B</b> se střídají dva tranzistory, každý má jednu půlvlnu. Pod asi 0,7 V na bázi ale tranzistor nevede, a tak kolem nuly vzniká mezera, <b>přechodové zkreslení</b>. Třída <b>AB</b> oba předem trochu pootevře malým <b>klidovým proudem</b> a mezera zmizí. Proud bez signálu se celý mění v teplo."
   vb5:
     nazev: "Jak horký je čip"
     text: "Tranzistor hřeje svým ztrátovým výkonem ve wattech. <b>Tepelný odpor</b> v kelvinech na watt říká, o kolik stupňů se čip ohřeje na každý watt. Vynásob je a dostaneš oteplení, tedy o kolik je čip teplejší než okolí. Potom ještě <b>přičti teplotu okolí</b>. Rozdíl jednoho kelvinu je stejný jako jednoho stupně Celsia."

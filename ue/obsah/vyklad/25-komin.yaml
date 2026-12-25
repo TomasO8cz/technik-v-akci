@@ -18,7 +18,7 @@ karty:
     priklad: "Úbytek 1,5 V, proud 80 A: P = 1,5 V · 80 A = 120 W."
   va6:
     nazev: "Indukčnost nechce pustit proud"
-    text: "Vinutí motoru má <b>indukčnost</b> a ta nedovolí, aby se proud zastavil skokem. Když spínač vypne, nabídne proudu cestu <b>dioda</b> vedle něj. I přívody mají trochu indukčnosti, a proto při vypnutí vyskočí na spínači krátká <b>napěťová špička</b>. Navíc trolej kolísá, místo 600 V v ní může být i 720 V. Součástka musí vydržet obojí."
+    text: "Vinutí motoru má <b>indukčnost</b> a ta nedovolí, aby se proud zastavil skokem. Když spínač vypne, proud převezme <b>dioda</b> u druhého spínače téže dvojice. I přívody mají trochu indukčnosti, a proto při vypnutí vyskočí na spínači krátká <b>napěťová špička</b>. Navíc trolej kolísá, místo 600 V v ní může být i 720 V. Součástka musí vydržet obojí."
   va7:
     nazev: "Kondenzátor si napětí pamatuje"
     text: "V měniči je velký <b>kondenzátor</b>, který vyhlazuje napětí. Náboj si drží i po odpojení od troleje, někdy celé minuty, a displej přitom může být dávno zhasnutý. Výrobce proto v návodu píše, <b>jak dlouho čekat</b>. Potom ještě <b>měřením</b> ověříš, že napětí opravdu kleslo. Zkratovat ho je nebezpečné, vznikne oblouk."
@@ -107,7 +107,7 @@ otazky:
     omyly: ["75 vyjde, když proud napětím vydělíš. Výkon se ale počítá násobením.", "150 W by vzniklo, kdyby na spínači zůstal jen 1 V. Jsou na něm ale 2 V.", "90 kW vyjde s napětím troleje, 600 V · 150 A. To je příkon z troleje, ne teplo v jednom modulu."]
   a09:
     karty: [va6]
-    proc: "Dioda vede proud indukčnosti, když spínač vypne. Proud ve vinutí motoru se nemůže zastavit skokem. Kdyby neměl kudy téct, vyskočilo by na spínači obrovské napětí a prorazilo by ho. Dioda mu otevře cestu. Při rekuperaci jí navíc teče energie z motoru zpátky."
+    proc: "Dioda vede proud indukčnosti, když spínač vypne. Proud ve vinutí motoru se nemůže zastavit skokem. Kdyby neměl kudy téct, vyskočilo by na spínači obrovské napětí a prorazilo by ho. Cestu mu otevře dioda u druhého spínače téže větve. Při rekuperaci diodami navíc teče energie z motoru zpátky."
     omyly: ["Svítí svítivá dioda, LED. Tahle je výkonová, je schovaná v modulu a nic neukazuje.", "Dioda napětí nevyrábí ani nezvyšuje, jen pouští proud jedním směrem.", "Teplotu měří samostatné čidlo. Tahle dioda je tu kvůli velkým proudům motoru."]
   a10:
     karty: [va7]
@@ -165,7 +165,7 @@ otazky:
     omyly: ["Kdo sáhne na karoserii ze země, může svým tělem uzavřít obvod. Rukou se napětí nezkouší nikdy.", "Kdo vystupuje, dotýká se chvíli vozu i země současně. Nejdřív se proto vůz odpojí.", "Jízdou závada nezmizí a na zastávce čekají další lidé, kteří by se vozu dotkli."]
   c03:
     karty: [vc2]
-    proc: "Kdo stojí na chodníku a sáhne na vůz, dotkne se současně karoserie i země. Pneumatiky karoserii od země izolují, takže napětí na ní zůstává, dokud nenajde cestu. Tou by se stalo lidské tělo. Kdo je uvnitř, země se nedotýká. Proto má trolejbus dvojitou izolaci a její stav se hlídá."
+    proc: "Kdo stojí na chodníku a sáhne na vůz, dotkne se současně karoserie i země. Pneumatiky karoserii od země izolují, takže napětí na ní zůstává, dokud nenajde cestu. Tou by se stalo lidské tělo. Kdo je uvnitř, země se nedotýká. Aby k tomu nedošlo, má trolejbus dvojitou izolaci a její stav se hlídá."
     omyly: ["Chodník má napětí země, tedy skoro nulové. Nebezpečný je rozdíl mezi ním a karoserií.", "Guma proud nevede. Právě proto se napětí z karoserie nemá kudy ztratit.", "Sběrače mohou jiskřit nahoře u troleje. Tady ale úraz hrozí z dotyku karoserie, ne z jisker."]
   c04:
     karty: [vc3]

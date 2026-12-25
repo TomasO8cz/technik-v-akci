@@ -526,7 +526,7 @@
    "tema": "Asynchronní motor",
    "nazev": "Jak se točí asynchronní motor",
    "kdo": "marta",
-   "text": "Tři fáze vytvoří ve <b>statoru</b> točivé magnetické pole. V <b>rotoru</b> je jen klec z tyčí spojených na koncích, proto se jí říká <b>kotva nakrátko</b>. Pole v ní indukuje proud a ten rotor roztočí. Stejnosměrný motor vede proud do rotoru přes <b>kartáče a komutátor</b>, které se o sebe otírají. Tady do rotoru žádný drát nevede."
+   "text": "Tři fáze vytvoří ve <b>statoru</b> točivé magnetické pole. V <b>rotoru</b> je jen klec z tyčí spojených na koncích, proto se jí říká <b>kotva nakrátko</b>. Pole v ní indukuje proud a ten rotor roztočí. Stejnosměrný motor vede proud do rotoru přes <b>kartáče a komutátor</b>, které se o sebe otírají a opotřebovávají. Tady do rotoru žádný drát nevede, opotřebují se jen ložiska."
   },
   {
    "id": "24-va2",
@@ -579,7 +579,7 @@
    "tema": "Stykače a rozběh",
    "nazev": "Jak pracuje stykač",
    "kdo": "marta",
-   "text": "<b>Stykač</b> je spínač ovládaný na dálku. Proud v jeho <b>cívce</b> z ní udělá elektromagnet, ten přitáhne kovovou kotvu a kotva spojí hlavní kontakty pro motor. Bez proudu v cívce je pružina zase rozpojí. Nepovede se jí to jen tehdy, když elektrický oblouk kontakty <b>roztaví a slije k sobě</b>."
+   "text": "<b>Stykač</b> je spínač ovládaný na dálku. Proud v jeho <b>cívce</b> z ní udělá elektromagnet, ten přitáhne kovovou kotvu a kotva spojí hlavní kontakty pro motor. Bez proudu v cívce je pružina zase rozpojí. Nepovede se jí to třeba tehdy, když elektrický oblouk kontakty <b>roztaví a slije k sobě</b>."
   },
   {
    "id": "24-vb2",
@@ -594,14 +594,14 @@
    "tema": "Stykače a rozběh",
    "nazev": "Samodržné zapojení",
    "kdo": "marta",
-   "text": "Vedle tlačítka START je zapojený <b>pomocný kontakt</b> stykače. Sepne zároveň s hlavními kontakty a proud do cívky pak teče přes něj, i když tlačítko pustíš. Říká se tomu <b>samodržné zapojení</b>. Když cívka přijde o napětí, stykač odpadne a pomocný kontakt se rozpojí. Cestu k cívce pak znovu otevře jen START."
+   "text": "Vedle tlačítka START je zapojený <b>pomocný kontakt</b> stykače. Sepne zároveň s hlavními kontakty a proud do cívky pak teče přes něj, i když tlačítko pustíš. Říká se tomu <b>samodržné zapojení</b>. Když cívka přijde o napětí, stykač odpadne a pomocný kontakt se rozpojí. Proud do cívky pak znovu pustí jen START."
   },
   {
    "id": "24-vb4",
    "tema": "Stykače a rozběh",
    "nazev": "Tepelné relé",
    "kdo": "marta",
-   "text": "<b>Tepelné relé</b> má dvojkov, který proud motoru ohřívá. Když motor delší dobu bere víc, než má na štítku, dvojkov se ohne a relé vypne stykač. Ohřátí chvíli trvá. Krátký rozběh proto relé nevypne, ale na <b>zkrat</b> je pomalé. Ten musí vypnout jistič nebo pojistky."
+   "text": "<b>Tepelné relé</b> má dvojkov, který se ohřívá proudem motoru. Když motor delší dobu bere víc, než má na štítku, dvojkov se ohne a relé vypne stykač. Ohřátí chvíli trvá. Krátký rozběh proto relé nevypne, ale na <b>zkrat</b> je pomalé. Ten musí vypnout jistič nebo pojistky."
   },
   {
    "id": "24-vb5",
@@ -616,14 +616,14 @@
    "tema": "Stykače a rozběh",
    "nazev": "Chod vpřed a vzad",
    "kdo": "marta",
-   "text": "Směr motoru obrací druhý stykač, který <b>prohodí dvě fáze</b>. Na stejnou svorku motoru tedy každý stykač přivede jinou fázi. Dvě fáze spojené přímo k sobě jsou <b>zkrat</b>. Proto má každý stykač v cestě ke své cívce rozpínací kontakt toho druhého a mezi nimi je ještě mechanická zábrana."
+   "text": "Směr motoru obrací druhý stykač, který <b>prohodí dvě fáze</b>. Na dvě svorky motoru tak každý stykač přivede jiné fáze. Dvě fáze spojené přímo k sobě jsou <b>zkrat</b>. Proto má každý stykač v cestě ke své cívce rozpínací kontakt toho druhého a mezi nimi je ještě mechanická zábrana."
   },
   {
    "id": "24-vc1",
    "tema": "Měniče a PLC",
    "nazev": "Frekvenční měnič",
    "kdo": "marta",
-   "text": "Otáčky motoru závisí na <b>kmitočtu</b> napětí, které ho napájí. <b>Frekvenční měnič</b> proto motoru vyrábí vlastní třífázové napětí s takovým kmitočtem, jaký nastavíš. Zároveň mění i <b>napětí</b> a drží stejný poměr <b>U / f</b>, tedy stejně voltů na každý hertz. Jinak by se jádro motoru přesytilo. Počet pólů je daný vinutím.",
+   "text": "Otáčky motoru závisí na <b>kmitočtu</b> napětí, které ho napájí. <b>Frekvenční měnič</b> proto motoru vyrábí vlastní třífázové napětí s takovým kmitočtem, jaký nastavíš. Do 50 Hz mění i <b>napětí</b> a drží poměr <b>U / f</b>, tedy stejně voltů na hertz. Kdyby kmitočet klesl a napětí ne, jádro motoru by se přesytilo. Počet pólů je daný vinutím.",
    "priklad": "Motor na 230 V při 50 Hz: 230 / 50 = 4,6 V na hertz. Při 10 Hz dostane 4,6 · 10 = 46 V."
   },
   {

@@ -608,7 +608,7 @@
    "tema": "Výkonová elektronika",
    "nazev": "Indukčnost nechce pustit proud",
    "kdo": "marta",
-   "text": "Vinutí motoru má <b>indukčnost</b> a ta nedovolí, aby se proud zastavil skokem. Když spínač vypne, nabídne proudu cestu <b>dioda</b> vedle něj. I přívody mají trochu indukčnosti, a proto při vypnutí vyskočí na spínači krátká <b>napěťová špička</b>. Navíc trolej kolísá, místo 600 V v ní může být i 720 V. Součástka musí vydržet obojí."
+   "text": "Vinutí motoru má <b>indukčnost</b> a ta nedovolí, aby se proud zastavil skokem. Když spínač vypne, proud převezme <b>dioda</b> u druhého spínače téže dvojice. I přívody mají trochu indukčnosti, a proto při vypnutí vyskočí na spínači krátká <b>napěťová špička</b>. Navíc trolej kolísá, místo 600 V v ní může být i 720 V. Součástka musí vydržet obojí."
   },
   {
    "id": "25-va7",
@@ -941,7 +941,7 @@
     "Měří teplotu chladiče"
    ],
    "spravna": 0,
-   "vysvetleni": "Dioda vede proud indukčnosti, když spínač vypne. Proud ve vinutí motoru se nemůže zastavit skokem. Kdyby neměl kudy téct, vyskočilo by na spínači obrovské napětí a prorazilo by ho. Dioda mu otevře cestu. Při rekuperaci jí navíc teče energie z motoru zpátky.",
+   "vysvetleni": "Dioda vede proud indukčnosti, když spínač vypne. Proud ve vinutí motoru se nemůže zastavit skokem. Kdyby neměl kudy téct, vyskočilo by na spínači obrovské napětí a prorazilo by ho. Cestu mu otevře dioda u druhého spínače téže větve. Při rekuperaci diodami navíc teče energie z motoru zpátky.",
    "obtiznost": 3,
    "cas": 60,
    "vyklad": [
@@ -1293,7 +1293,7 @@
     "Sběrače jiskří vždy směrem k chodníku"
    ],
    "spravna": 0,
-   "vysvetleni": "Kdo stojí na chodníku a sáhne na vůz, dotkne se současně karoserie i země. Pneumatiky karoserii od země izolují, takže napětí na ní zůstává, dokud nenajde cestu. Tou by se stalo lidské tělo. Kdo je uvnitř, země se nedotýká. Proto má trolejbus dvojitou izolaci a její stav se hlídá.",
+   "vysvetleni": "Kdo stojí na chodníku a sáhne na vůz, dotkne se současně karoserie i země. Pneumatiky karoserii od země izolují, takže napětí na ní zůstává, dokud nenajde cestu. Tou by se stalo lidské tělo. Kdo je uvnitř, země se nedotýká. Aby k tomu nedošlo, má trolejbus dvojitou izolaci a její stav se hlídá.",
    "obtiznost": 2,
    "cas": 60,
    "vyklad": [

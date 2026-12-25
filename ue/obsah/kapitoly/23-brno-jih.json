@@ -599,7 +599,7 @@
    "tema": "Transformátor",
    "nazev": "Přepínač odboček",
    "kdo": "marta",
-   "text": "Na straně 22 kV bývá <b>přepínač odboček</b>. Ubere nebo přidá pár závitů, a tím změní převod, protože převod je poměr závitů na vstupu a výstupu. Výstupní napětí je vstupní napětí <b>dělené převodem</b>. Kmitočet zůstává stejný. Obyčejný přepínač se otáčí jen bez napětí, jinak by v oleji hořel oblouk.",
+   "text": "Na straně 22 kV bývá <b>přepínač odboček</b>. Ubere nebo přidá pár závitů, a tím změní převod, protože ten závisí na poměru závitů na vstupu a výstupu. Výstupní napětí je vstupní napětí <b>dělené převodem</b>. Kmitočet zůstává stejný. Obyčejný přepínač se otáčí jen bez napětí, jinak by v oleji hořel oblouk.",
    "priklad": "10 000 V a převod 25 dají 400 V. S převodem 26 je to už jen asi 385 V."
   },
   {
@@ -1091,7 +1091,7 @@
     "Olej se začne vařit"
    ],
    "spravna": 0,
-   "vysvetleni": "Při vyšším napětí je v jádře větší magnetický tok, proto víc hučí. Plechy se víc roztahují a smršťují, jádro se blíží nasycení a rostou i ztráty. Když transformátor zesílí, je to varování, že se něco změnilo, třeba napětí nebo převod.",
+   "vysvetleni": "Při vyšším napětí je v jádře větší magnetický tok, proto víc hučí. Plechy se víc roztahují a smršťují, jádro se blíží nasycení a rostou i ztráty. Když začne hučet hlasitěji, je to varování, že se něco změnilo, třeba napětí nebo převod.",
    "obtiznost": 2,
    "cas": 60,
    "vyklad": [
@@ -1125,7 +1125,7 @@
     "",
     "Malý odběr znamená méně tepla, plyn při něm nevzniká.",
     "Ve studeném oleji plyn nevzniká. Rozkládá se tam, kde je naopak horko nebo výboj.",
-    "Relé kmitočet neměří, reaguje jen na plyn a na prudký pohyb oleje."
+    "Relé kmitočet neměří, reaguje na plyn, pokles oleje a jeho prudký pohyb."
    ]
   },
   {
@@ -1414,7 +1414,7 @@
     "Zkusmo znovu zapnout"
    ],
    "spravna": 0,
-   "vysvetleni": "Teď se zařízení uzemní a zkratuje. Zkoušečka řekla jen to, že napětí není v tuhle chvíli. Kdyby někdo omylem zapnul nebo se napětí indukovalo z okolí, uzemnění a zkrat ho svedou a ochrana vypne. Zem se připojuje jako první, aby byl člověk chráněný už při nasazování zkratů.",
+   "vysvetleni": "Teď se zařízení uzemní a zkratuje. Zkoušečka řekla jen to, že napětí není v tuhle chvíli. Kdyby někdo omylem zapnul nebo se napětí indukovalo z okolí, uzemnění a zkrat ho svedou a ochrana vypne. Zem se připojuje jako první, aby byl člověk chráněný už při nasazování zkratovací soupravy.",
    "obtiznost": 1,
    "cas": 60,
    "vyklad": [

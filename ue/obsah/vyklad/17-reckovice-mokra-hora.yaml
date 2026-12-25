@@ -126,7 +126,7 @@ otazky:
     omyly: ["S teplotou roste odpor čidlu PTC nebo platinovému Pt100. Písmeno N znamená negativní, tedy opačný směr.", "Stálý odpor mají mít obyčejné přesné rezistory. Termistor je vyrobený právě proto, aby se jeho odpor měnil.", "Napětí při zahřátí vyrábí termočlánek ze dvou různých kovů. Termistor mění jen odpor."]
   b02:
     karty: [vb1]
-    proc: "Pt100 má při 0 °C odpor 100 Ω. Říká to přímo jeho název: Pt je značka platiny a číslo je odpor v ohmech při nule. S teplotou odpor roste, při 100 °C je to asi 138,5 Ω. Platina se používá proto, že se mění velmi pravidelně a časem skoro nestárne, takže se jednotlivé kusy dají snadno vyměnit."
+    proc: "Pt100 má při 0 °C odpor 100 Ω. Říká to přímo jeho název: Pt je značka platiny a číslo je odpor v ohmech při nule. S teplotou odpor roste, při 100 °C je to asi 138,5 Ω. Platina se používá proto, že se mění velmi pravidelně a časem skoro nestárne. Průběh odporu je daný normou, takže se kusy dají snadno vyměnit."
     omyly: ["Nula patří k teplotě, ne k odporu. S nulovým odporem by se žádná změna nedala změřit.", "1 000 Ω má při 0 °C čidlo Pt1000. Je ze stejného materiálu, jen má desetkrát větší odpor.", "138,5 Ω má Pt100 až při 100 °C."]
   b03:
     karty: [vb2]
@@ -175,7 +175,7 @@ otazky:
     omyly: ["TX a RX má linka UART. Ta hodinový vodič nepoužívá.", "MOSI a MISO jsou datové vodiče sběrnice SPI, každý pro jeden směr.", "VCC a GND jsou napájení a zem. Potřebuje je každý čip, ale žádná data nepřenášejí."]
   c03:
     karty: [vc2, vc3]
-    proc: "Odpoví obě čidla najednou a data se pomíchají. Každé pozná svou adresu a začne posílat, o druhém neví. Stačí, aby jedno poslalo nulu, a na vodiči je nula. Čip tak přečte číslo, které neposlalo ani jedno z nich. Pomůže propojka pro změnu adresy, druhá sběrnice nebo přepínač sběrnice."
+    proc: "Odpoví obě čidla najednou a data se pomíchají. Každé pozná svou adresu a začne posílat, o druhém neví. Stačí, aby jedno poslalo nulu, a na vodiči je nula. Čip pak může přečíst číslo, které neposlalo ani jedno z nich. Pomůže propojka pro změnu adresy, druhá sběrnice nebo přepínač sběrnice."
     omyly: ["Signál doběhne ke všem zařízením prakticky zároveň. Vzdálenost o ničem nerozhoduje.", "Čip adresy nerozdává. Každé zařízení ji má nastavenou samo, u některých ji změníš propojkou.", "Aby se střídala, musela by o sobě vědět. Ona ale slyší tutéž adresu a odpoví ve stejnou chvíli."]
   c04:
     karty: [vc3]

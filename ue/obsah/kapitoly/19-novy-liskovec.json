@@ -675,7 +675,7 @@
    "tema": "Koupelna a revize",
    "nazev": "Zóny v koupelně",
    "kdo": "marta",
-   "text": "Koupelna se dělí na zóny podle blízkosti vody. <b>Zóna 0</b> je uvnitř vany nebo vaničky. <b>Zóna 1</b> je prostor nad ní do výšky 225 cm. <b>Zóna 2</b> je pás dalších 60 cm do stran. Čím nižší číslo, tím přísnější pravidla. Běžná zásuvka 230 V nesmí být v <b>žádné</b> z nich a krytí proti vodě na tom nic nemění."
+   "text": "Koupelna se dělí na zóny podle blízkosti vody. <b>Zóna 0</b> je uvnitř vany nebo vaničky. <b>Zóna 1</b> je prostor nad ní do výšky 225 cm od podlahy. <b>Zóna 2</b> je pás dalších 60 cm do stran. Čím nižší číslo, tím přísnější pravidla. Běžná zásuvka 230 V nesmí být v <b>žádné</b> z nich a krytí proti vodě na tom nic nemění."
   },
   {
    "id": "19-vc2",

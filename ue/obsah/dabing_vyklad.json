@@ -1167,7 +1167,7 @@
   "klic": "14-va1",
   "kdo": "marta",
   "nazev": "Dioda je jednosměrka",
-  "text": "Dioda má dva vývody, anodu a katodu. Vede, jen když je anoda kladnější, a tomu se říká propustný směr. Obráceně je to závěrný směr a neteče skoro nic. Katodu na pouzdru značí proužek. Když diodu vložíš do přívodu, pustí dál jen napájení připojené správně, tedy plus na plus."
+  "text": "Dioda má dva vývody, anodu a katodu. Proud teče od plusu k mínusu, takže dioda vede, jen když je anoda kladnější. To je propustný směr. Obráceně je to závěrný směr a neteče skoro nic. Katodu na pouzdru značí proužek. Když diodu vložíš do přívodu, pustí dál jen napájení připojené správně, tedy plus na plus."
  },
  {
   "klic": "14-va2",
@@ -1179,7 +1179,7 @@
   "klic": "14-va3",
   "kdo": "marta",
   "nazev": "Zkouška diody multimetrem",
-  "text": "V testu diody pustí multimetr do součástky malý proud a ukáže její úbytek ve voltech. Bývá o kousek menší než při běžném provozu. Když proud neprojde, uvidíš OL. Vyzkoušej oba směry. Nula na obě strany znamená zkrat, tedy proraženou diodu. OL na obě strany znamená přerušenou. Měří se jen bez napětí."
+  "text": "V testu diody pustí multimetr do součástky malý proud a ukáže její úbytek ve voltech. Bývá o kousek menší než při běžném provozu. OL znamená, že proud neprošel. Vyzkoušej oba směry, zdravá dioda pustí proud jen jedním. Nula v obou směrech je zkrat, tedy proražená dioda. OL v obou znamená přerušenou. Měří se jen bez napětí."
  },
  {
   "klic": "14-va4",
@@ -1209,7 +1209,7 @@
   "klic": "14-vb1",
   "kdo": "marta",
   "nazev": "Jedna dioda, nebo můstek",
-  "text": "Střídavý proud mění směr, ale přístroj potřebuje jen jeden. Jednocestný usměrňovač má jedinou diodu. Pustí jednu půlvlnu a druhá propadne. Graetzův můstek má dva páry diod. V jedné půlvlně vede první pár, ve druhé druhý, a zátěží teče proud pořád stejně. Jedna dioda z páru proud přivede, druhá ho vrátí."
+  "text": "Střídavý proud mění směr, ale přístroj potřebuje jen jeden. Jednocestný usměrňovač má jedinou diodu. Pustí jednu půlvlnu a druhá propadne. Graetzův můstek má dva páry diod. V jedné půlvlně vede první pár, ve druhé druhý, a zátěží teče proud pořád stejným směrem. Jedna dioda z páru proud přivede, druhá ho vrátí."
  },
  {
   "klic": "14-vb2",
@@ -1227,7 +1227,7 @@
   "klic": "14-vb4",
   "kdo": "marta",
   "nazev": "Na kolik voltů se kondenzátor nabije",
-  "text": "Transformátor má na štítku efektivní napětí, ale kondenzátor se nabije až na vrchol. Ten je √2krát vyšší, tedy asi 1,414krát. Potom odečti úbytek diod, u můstku jsou to dvě za sebou, dohromady asi 1,4 V. Platí to naprázdno, tedy bez zátěže. Kondenzátor musí tohle napětí vydržet s rezervou."
+  "text": "Transformátor má na štítku efektivní napětí, ale kondenzátor se nabije až na vrchol. Ten je √2krát vyšší, tedy asi 1,414krát. Potom odečti úbytek diod, u můstku jsou to dvě za sebou, dohromady asi 1,4 V. Platí to naprázdno, tedy bez zátěže. Malý transformátor dá naprázdno i víc, než má na štítku, proto kondenzátor vyber s rezervou."
  },
  {
   "klic": "14-vb5",
@@ -1239,13 +1239,13 @@
   "klic": "14-vb6",
   "kdo": "marta",
   "nazev": "Proudový náraz při zapnutí",
-  "text": "Prázdný kondenzátor se v první chvíli po zapnutí chová skoro jako zkrat. Nabíjí se velkým proudem a ten celý teče přes diody. Čím větší kapacita, tím déle náraz trvá a tím víc se diody zahřejí. Velké zdroje proto mívají omezovač nárazového proudu."
+  "text": "Prázdný kondenzátor se v první chvíli po zapnutí chová skoro jako zkrat. Nabíjí se velkým proudem a ten celý teče přes diody. Čím větší kapacita, tím déle náraz trvá a tím víc se diody zahřejí, slabé se i zničí. Velké zdroje proto mívají omezovač nárazového proudu."
  },
  {
   "klic": "14-vb7",
   "kdo": "marta",
   "nazev": "Když v můstku odejde dioda",
-  "text": "Dioda se může pokazit dvěma způsoby. Přerušená nepustí nikdy nic, takže její pár přestane pracovat a druhý jede dál. Proražená vede oběma směry a s dobrou diodou pak udělá transformátoru zkrat. Hledá se testem diody, při vypnutém zdroji a vybitém kondenzátoru."
+  "text": "Dioda se může pokazit dvěma způsoby. Přerušená nepustí nikdy nic, takže její pár přestane pracovat a druhý jede dál. Proražená vede oběma směry a s dobrou diodou pak udělá transformátoru zkrat. Hledá se testem diody, při zdroji odpojeném ze sítě a s vybitým kondenzátorem."
  },
  {
   "klic": "14-vc1",
@@ -1287,7 +1287,7 @@
   "klic": "14-vc7",
   "kdo": "marta",
   "nazev": "Kdo hlídá bezpečnost výrobků",
-  "text": "Na bezpečnost běžného zboží v obchodech dohlíží Česká obchodní inspekce, zkráceně ČOI. Může ho nechat vyzkoušet a nařídit stažení z prodeje. Když tě výrobek zraní, vypni ho a už ho nepoužívej. Schovej ho jako důkaz i s obalem a účtenkou. A po ráně proudem se nech prohlédnout u lékaře."
+  "text": "Na bezpečnost běžného zboží v obchodech dohlíží Česká obchodní inspekce, zkráceně ČOI. Může ho nechat vyzkoušet a nařídit stažení z prodeje. Když ti výrobek dá ránu, nesahej na něj, nejdřív vypni jistič. A už ho nepoužívej. Schovej ho jako důkaz i s obalem a účtenkou. A po ráně proudem se nech prohlédnout u lékaře."
  },
  {
   "klic": "15-va1",
@@ -1353,7 +1353,7 @@
   "klic": "15-vb4",
   "kdo": "marta",
   "nazev": "Třídy zesilovačů A, B a AB",
-  "text": "Ve třídě A teče tranzistorem velký proud pořád, i když nic nehraje. Ve třídě B se střídají dva tranzistory, každý má jednu půlvlnu a začne vést, až když má na bázi asi 0,7 V. Třída AB oba trochu pootevře předem malým klidovým proudem, takže na sebe hladce navážou. Bez něj vzniká kolem nuly přechodové zkreslení. Proud bez signálu se celý mění v teplo."
+  "text": "Ve třídě A teče tranzistorem velký proud pořád, i když nic nehraje. Ve třídě B se střídají dva tranzistory, každý má jednu půlvlnu. Pod asi 0,7 V na bázi ale tranzistor nevede, a tak kolem nuly vzniká mezera, přechodové zkreslení. Třída AB oba předem trochu pootevře malým klidovým proudem a mezera zmizí. Proud bez signálu se celý mění v teplo."
  },
  {
   "klic": "15-vb5",
@@ -1893,7 +1893,7 @@
   "klic": "02-va3",
   "kdo": "marta",
   "nazev": "Kategorie kabelu",
-  "text": "Kategorie říká, jak rychlý signál kabel přenese. Cat 5e má šířku pásma 100 MHz a stačí na gigabit, starší Cat 5 není lepší. Cat 6 má 250 MHz a 10 Gb/s zvládne jen na kratší trase, nejvýš asi 55 m. Cat 6A má 500 MHz, je proti rušení odolnější a s 10 Gb/s se počítá na celých 100 m."
+  "text": "Kategorie říká, jak rychlý signál kabel přenese. Cat 5e má šířku pásma 100 MHz a stačí na gigabit, starší Cat 5 má také jen 100 MHz. Cat 6 má 250 MHz a 10 Gb/s zvládne jen na kratší trase, nejvýš asi 55 m. Cat 6A má 500 MHz, je proti rušení odolnější a s 10 Gb/s se počítá na celých 100 m."
  },
  {
   "klic": "02-va4",
@@ -1929,7 +1929,7 @@
   "klic": "02-vb2",
   "kdo": "marta",
   "nazev": "Úplný odraz",
-  "text": "Když se pod vodou podíváš šikmo vzhůru, hladina se leskne jako zrcadlo. Světlo jde z vody s větším indexem lomu k vzduchu s menším, a když dopadne dost šikmo, celé se odrazí zpátky. To je úplný odraz. Vlákno ho využívá na rozhraní jádra, kterým světlo vedeš, a pláště okolo."
+  "text": "Když se pod vodou podíváš šikmo vzhůru, hladina se leskne jako zrcadlo. Světlo jde z vody s větším indexem lomu k vzduchu s menším, a když dopadne dost šikmo, celé se odrazí zpátky. To je úplný odraz. Ve vlákně letí světlo jádrem. Jádro proto musí mít větší index lomu než plášť okolo."
  },
  {
   "klic": "02-vb3",
@@ -2469,7 +2469,7 @@
   "klic": "19-vc1",
   "kdo": "marta",
   "nazev": "Zóny v koupelně",
-  "text": "Koupelna se dělí na zóny podle blízkosti vody. Zóna 0 je uvnitř vany nebo vaničky. Zóna 1 je prostor nad ní do výšky 225 cm. Zóna 2 je pás dalších 60 cm do stran. Čím nižší číslo, tím přísnější pravidla. Běžná zásuvka 230 V nesmí být v žádné z nich a krytí proti vodě na tom nic nemění."
+  "text": "Koupelna se dělí na zóny podle blízkosti vody. Zóna 0 je uvnitř vany nebo vaničky. Zóna 1 je prostor nad ní do výšky 225 cm od podlahy. Zóna 2 je pás dalších 60 cm do stran. Čím nižší číslo, tím přísnější pravidla. Běžná zásuvka 230 V nesmí být v žádné z nich a krytí proti vodě na tom nic nemění."
  },
  {
   "klic": "19-vc2",
@@ -2553,7 +2553,7 @@
   "klic": "20-vb1",
   "kdo": "marta",
   "nazev": "Průřez z průměru",
-  "text": "Žíla je kulatá a její průřez je plocha kruhu: S = π · d² / 4. Písmeno d je průměr v milimetrech, naměříš ho posuvkou na holé mědi vypnutého kabelu. Nejdřív umocni průměr na druhou, potom násob π, tedy asi 3,14, a nakonec děl čtyřmi. Výsledek je v mm²."
+  "text": "Žíla je kulatá a její průřez je plocha kruhu: S = π · d² / 4. Písmeno d je průměr v milimetrech, naměříš ho posuvkou na holé mědi kabelu, který je vypnutý a ověřený. Nejdřív umocni průměr na druhou, potom násob π, tedy asi 3,14, a nakonec děl čtyřmi. Výsledek je v mm²."
  },
  {
   "klic": "20-vb2",
@@ -2589,7 +2589,7 @@
   "klic": "20-vb7",
   "kdo": "marta",
   "nazev": "Jak poznat ošizený kabel",
-  "text": "Potisk může napsat kdokoli, důležité je, kolik mědi je uvnitř. To prozradí rozměr samotné žíly. Prozradí to i její odpor, protože tenčí žíla ho má při stejné délce větší. Plášť ani barvy o mědi nic neřeknou. Naprázdno neteče proud, takže i špatný kabel ukáže plné napětí. Měří se jen na vypnutém a ověřeném."
+  "text": "Potisk může napsat kdokoli, důležité je, kolik mědi je uvnitř. To prozradí rozměr samotné žíly. Prozradí to i její odpor, protože tenčí žíla ho má při stejné délce větší. Plášť ani barvy o mědi nic neřeknou. Naprázdno neteče proud, takže i špatný kabel ukáže plné napětí. Měří se jen na vypnutém a ověřeném kabelu."
  },
  {
   "klic": "20-vc1",
@@ -2601,7 +2601,7 @@
   "klic": "20-vc2",
   "kdo": "marta",
   "nazev": "Čí je přípojka",
-  "text": "Energetický zákon neřeší, komu patří dům nebo na čí půdě přípojka leží. Rozhoduje, kdo zaplatil její zřízení. Může to být distribuční společnost i zákazník. Vlastník se pak musí postarat o provoz, údržbu a opravy. O tu práci může za úplatu požádat provozovatele distribuční soustavy."
+  "text": "Podle energetického zákona nerozhoduje, komu patří dům nebo na čí půdě přípojka leží. Rozhoduje, kdo zaplatil její zřízení. Může to být distribuční společnost i zákazník. Vlastník se pak musí postarat o provoz, údržbu a opravy. O tu práci může za úplatu požádat provozovatele distribuční soustavy."
  },
  {
   "klic": "20-vc3",
@@ -2631,7 +2631,7 @@
   "klic": "20-vc7",
   "kdo": "marta",
   "nazev": "Napětí v zemi kolem drátu",
-  "text": "Kde proud vtéká do země, třeba u spadlého drátu, má povrch na každém místě jiné napětí. Nejvyšší je u drátu. Každá noha pak stojí na jiném napětí a čím jsou dál od sebe, tím větší je rozdíl mezi nimi. K drátu se nikdo nepřibližuje ani po něm ničím nesahá. Odpojí ho jen provozovatel, tísňová linka je 112."
+  "text": "Kde proud vtéká do země, třeba u spadlého drátu, má povrch na každém místě jiné napětí. Nejvyšší je u drátu. Každá noha pak stojí na jiném napětí. Rozdílu mezi nimi se říká krokové napětí a s délkou kroku roste, proto se odchází drobnými krůčky. K drátu se nepřibližuj a ničím na něj nesahej. Odpojí ho jen provozovatel, tísňová linka je 112."
  },
  {
   "klic": "21-va1",
@@ -2919,7 +2919,7 @@
   "klic": "23-va7",
   "kdo": "marta",
   "nazev": "Přepínač odboček",
-  "text": "Na straně 22 kV bývá přepínač odboček. Ubere nebo přidá pár závitů, a tím změní převod, protože převod je poměr závitů na vstupu a výstupu. Výstupní napětí je vstupní napětí dělené převodem. Kmitočet zůstává stejný. Obyčejný přepínač se otáčí jen bez napětí, jinak by v oleji hořel oblouk."
+  "text": "Na straně 22 kV bývá přepínač odboček. Ubere nebo přidá pár závitů, a tím změní převod, protože ten závisí na poměru závitů na vstupu a výstupu. Výstupní napětí je vstupní napětí dělené převodem. Kmitočet zůstává stejný. Obyčejný přepínač se otáčí jen bez napětí, jinak by v oleji hořel oblouk."
  },
  {
   "klic": "23-vb1",
@@ -3009,7 +3009,7 @@
   "klic": "24-va1",
   "kdo": "marta",
   "nazev": "Jak se točí asynchronní motor",
-  "text": "Tři fáze vytvoří ve statoru točivé magnetické pole. V rotoru je jen klec z tyčí spojených na koncích, proto se jí říká kotva nakrátko. Pole v ní indukuje proud a ten rotor roztočí. Stejnosměrný motor vede proud do rotoru přes kartáče a komutátor, které se o sebe otírají. Tady do rotoru žádný drát nevede."
+  "text": "Tři fáze vytvoří ve statoru točivé magnetické pole. V rotoru je jen klec z tyčí spojených na koncích, proto se jí říká kotva nakrátko. Pole v ní indukuje proud a ten rotor roztočí. Stejnosměrný motor vede proud do rotoru přes kartáče a komutátor, které se o sebe otírají a opotřebovávají. Tady do rotoru žádný drát nevede, opotřebují se jen ložiska."
  },
  {
   "klic": "24-va2",
@@ -3051,7 +3051,7 @@
   "klic": "24-vb1",
   "kdo": "marta",
   "nazev": "Jak pracuje stykač",
-  "text": "Stykač je spínač ovládaný na dálku. Proud v jeho cívce z ní udělá elektromagnet, ten přitáhne kovovou kotvu a kotva spojí hlavní kontakty pro motor. Bez proudu v cívce je pružina zase rozpojí. Nepovede se jí to jen tehdy, když elektrický oblouk kontakty roztaví a slije k sobě."
+  "text": "Stykač je spínač ovládaný na dálku. Proud v jeho cívce z ní udělá elektromagnet, ten přitáhne kovovou kotvu a kotva spojí hlavní kontakty pro motor. Bez proudu v cívce je pružina zase rozpojí. Nepovede se jí to třeba tehdy, když elektrický oblouk kontakty roztaví a slije k sobě."
  },
  {
   "klic": "24-vb2",
@@ -3063,13 +3063,13 @@
   "klic": "24-vb3",
   "kdo": "marta",
   "nazev": "Samodržné zapojení",
-  "text": "Vedle tlačítka START je zapojený pomocný kontakt stykače. Sepne zároveň s hlavními kontakty a proud do cívky pak teče přes něj, i když tlačítko pustíš. Říká se tomu samodržné zapojení. Když cívka přijde o napětí, stykač odpadne a pomocný kontakt se rozpojí. Cestu k cívce pak znovu otevře jen START."
+  "text": "Vedle tlačítka START je zapojený pomocný kontakt stykače. Sepne zároveň s hlavními kontakty a proud do cívky pak teče přes něj, i když tlačítko pustíš. Říká se tomu samodržné zapojení. Když cívka přijde o napětí, stykač odpadne a pomocný kontakt se rozpojí. Proud do cívky pak znovu pustí jen START."
  },
  {
   "klic": "24-vb4",
   "kdo": "marta",
   "nazev": "Tepelné relé",
-  "text": "Tepelné relé má dvojkov, který proud motoru ohřívá. Když motor delší dobu bere víc, než má na štítku, dvojkov se ohne a relé vypne stykač. Ohřátí chvíli trvá. Krátký rozběh proto relé nevypne, ale na zkrat je pomalé. Ten musí vypnout jistič nebo pojistky."
+  "text": "Tepelné relé má dvojkov, který se ohřívá proudem motoru. Když motor delší dobu bere víc, než má na štítku, dvojkov se ohne a relé vypne stykač. Ohřátí chvíli trvá. Krátký rozběh proto relé nevypne, ale na zkrat je pomalé. Ten musí vypnout jistič nebo pojistky."
  },
  {
   "klic": "24-vb5",
@@ -3081,13 +3081,13 @@
   "klic": "24-vb6",
   "kdo": "marta",
   "nazev": "Chod vpřed a vzad",
-  "text": "Směr motoru obrací druhý stykač, který prohodí dvě fáze. Na stejnou svorku motoru tedy každý stykač přivede jinou fázi. Dvě fáze spojené přímo k sobě jsou zkrat. Proto má každý stykač v cestě ke své cívce rozpínací kontakt toho druhého a mezi nimi je ještě mechanická zábrana."
+  "text": "Směr motoru obrací druhý stykač, který prohodí dvě fáze. Na dvě svorky motoru tak každý stykač přivede jiné fáze. Dvě fáze spojené přímo k sobě jsou zkrat. Proto má každý stykač v cestě ke své cívce rozpínací kontakt toho druhého a mezi nimi je ještě mechanická zábrana."
  },
  {
   "klic": "24-vc1",
   "kdo": "marta",
   "nazev": "Frekvenční měnič",
-  "text": "Otáčky motoru závisí na kmitočtu napětí, které ho napájí. Frekvenční měnič proto motoru vyrábí vlastní třífázové napětí s takovým kmitočtem, jaký nastavíš. Zároveň mění i napětí a drží stejný poměr U / f, tedy stejně voltů na každý hertz. Jinak by se jádro motoru přesytilo. Počet pólů je daný vinutím."
+  "text": "Otáčky motoru závisí na kmitočtu napětí, které ho napájí. Frekvenční měnič proto motoru vyrábí vlastní třífázové napětí s takovým kmitočtem, jaký nastavíš. Do 50 Hz mění i napětí a drží poměr U / f, tedy stejně voltů na hertz. Kdyby kmitočet klesl a napětí ne, jádro motoru by se přesytilo. Počet pólů je daný vinutím."
  },
  {
   "klic": "24-vc2",
@@ -3159,7 +3159,7 @@
   "klic": "25-va6",
   "kdo": "marta",
   "nazev": "Indukčnost nechce pustit proud",
-  "text": "Vinutí motoru má indukčnost a ta nedovolí, aby se proud zastavil skokem. Když spínač vypne, nabídne proudu cestu dioda vedle něj. I přívody mají trochu indukčnosti, a proto při vypnutí vyskočí na spínači krátká napěťová špička. Navíc trolej kolísá, místo 600 V v ní může být i 720 V. Součástka musí vydržet obojí."
+  "text": "Vinutí motoru má indukčnost a ta nedovolí, aby se proud zastavil skokem. Když spínač vypne, proud převezme dioda u druhého spínače téže dvojice. I přívody mají trochu indukčnosti, a proto při vypnutí vyskočí na spínači krátká napěťová špička. Navíc trolej kolísá, místo 600 V v ní může být i 720 V. Součástka musí vydržet obojí."
  },
  {
   "klic": "25-va7",

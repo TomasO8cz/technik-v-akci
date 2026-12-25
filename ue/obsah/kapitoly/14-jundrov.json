@@ -542,7 +542,7 @@
    "tema": "Diody a přechod PN",
    "nazev": "Dioda je jednosměrka",
    "kdo": "marta",
-   "text": "Dioda má dva vývody, <b>anodu</b> a <b>katodu</b>. Vede, jen když je anoda kladnější, a tomu se říká <b>propustný směr</b>. Obráceně je to <b>závěrný směr</b> a neteče skoro nic. Katodu na pouzdru značí proužek. Když diodu vložíš do přívodu, pustí dál jen napájení připojené správně, tedy plus na plus."
+   "text": "Dioda má dva vývody, <b>anodu</b> a <b>katodu</b>. Proud teče od plusu k mínusu, takže dioda vede, jen když je anoda kladnější. To je <b>propustný směr</b>. Obráceně je to <b>závěrný směr</b> a neteče skoro nic. Katodu na pouzdru značí proužek. Když diodu vložíš do přívodu, pustí dál jen napájení připojené správně, tedy plus na plus."
   },
   {
    "id": "14-va2",
@@ -557,7 +557,7 @@
    "tema": "Diody a přechod PN",
    "nazev": "Zkouška diody multimetrem",
    "kdo": "marta",
-   "text": "V testu diody pustí multimetr do součástky malý proud a ukáže její <b>úbytek ve voltech</b>. Bývá o kousek menší než při běžném provozu. Když proud neprojde, uvidíš <b>OL</b>. Vyzkoušej oba směry. Nula na obě strany znamená zkrat, tedy proraženou diodu. OL na obě strany znamená přerušenou. Měří se jen bez napětí."
+   "text": "V testu diody pustí multimetr do součástky malý proud a ukáže její <b>úbytek ve voltech</b>. Bývá o kousek menší než při běžném provozu. <b>OL</b> znamená, že proud neprošel. Vyzkoušej oba směry, zdravá dioda pustí proud jen jedním. Nula v obou směrech je zkrat, tedy proražená dioda. OL v obou znamená přerušenou. Měří se jen bez napětí."
   },
   {
    "id": "14-va4",
@@ -594,7 +594,7 @@
    "tema": "Usměrnění a vyhlazení",
    "nazev": "Jedna dioda, nebo můstek",
    "kdo": "marta",
-   "text": "Střídavý proud mění směr, ale přístroj potřebuje jen jeden. <b>Jednocestný</b> usměrňovač má jedinou diodu. Pustí jednu půlvlnu a druhá propadne. <b>Graetzův můstek</b> má <b>dva páry</b> diod. V jedné půlvlně vede první pár, ve druhé druhý, a zátěží teče proud pořád stejně. Jedna dioda z páru proud přivede, druhá ho vrátí."
+   "text": "Střídavý proud mění směr, ale přístroj potřebuje jen jeden. <b>Jednocestný</b> usměrňovač má jedinou diodu. Pustí jednu půlvlnu a druhá propadne. <b>Graetzův můstek</b> má <b>dva páry</b> diod. V jedné půlvlně vede první pár, ve druhé druhý, a zátěží teče proud pořád stejným směrem. Jedna dioda z páru proud přivede, druhá ho vrátí."
   },
   {
    "id": "14-vb2",
@@ -616,7 +616,7 @@
    "tema": "Usměrnění a vyhlazení",
    "nazev": "Na kolik voltů se kondenzátor nabije",
    "kdo": "marta",
-   "text": "Transformátor má na štítku <b>efektivní</b> napětí, ale kondenzátor se nabije až na <b>vrchol</b>. Ten je √2krát vyšší, tedy asi 1,414krát. Potom odečti úbytek diod, u můstku jsou to dvě za sebou, dohromady asi 1,4 V. Platí to naprázdno, tedy bez zátěže. Kondenzátor musí tohle napětí vydržet s rezervou.",
+   "text": "Transformátor má na štítku <b>efektivní</b> napětí, ale kondenzátor se nabije až na <b>vrchol</b>. Ten je √2krát vyšší, tedy asi 1,414krát. Potom odečti úbytek diod, u můstku jsou to dvě za sebou, dohromady asi 1,4 V. Platí to naprázdno, tedy bez zátěže. Malý transformátor dá naprázdno i víc, než má na štítku, proto kondenzátor vyber s rezervou.",
    "priklad": "Transformátor 15 V a můstek: 1,414 · 15 V − 1,4 V = 19,8 V. Zvolíš kondenzátor aspoň na 25 V."
   },
   {
@@ -632,14 +632,14 @@
    "tema": "Usměrnění a vyhlazení",
    "nazev": "Proudový náraz při zapnutí",
    "kdo": "marta",
-   "text": "Prázdný kondenzátor se v první chvíli po zapnutí chová skoro jako <b>zkrat</b>. Nabíjí se velkým proudem a ten celý teče <b>přes diody</b>. Čím větší kapacita, tím déle náraz trvá a tím víc se diody zahřejí. Velké zdroje proto mívají omezovač nárazového proudu."
+   "text": "Prázdný kondenzátor se v první chvíli po zapnutí chová skoro jako <b>zkrat</b>. Nabíjí se velkým proudem a ten celý teče <b>přes diody</b>. Čím větší kapacita, tím déle náraz trvá a tím víc se diody zahřejí, slabé se i zničí. Velké zdroje proto mívají omezovač nárazového proudu."
   },
   {
    "id": "14-vb7",
    "tema": "Usměrnění a vyhlazení",
    "nazev": "Když v můstku odejde dioda",
    "kdo": "marta",
-   "text": "Dioda se může pokazit dvěma způsoby. <b>Přerušená</b> nepustí nikdy nic, takže její pár přestane pracovat a druhý jede dál. <b>Proražená</b> vede oběma směry a s dobrou diodou pak udělá transformátoru <b>zkrat</b>. Hledá se testem diody, při vypnutém zdroji a vybitém kondenzátoru."
+   "text": "Dioda se může pokazit dvěma způsoby. <b>Přerušená</b> nepustí nikdy nic, takže její pár přestane pracovat a druhý jede dál. <b>Proražená</b> vede oběma směry a s dobrou diodou pak udělá transformátoru <b>zkrat</b>. Hledá se testem diody, při zdroji odpojeném ze sítě a s vybitým kondenzátorem."
   },
   {
    "id": "14-vc1",
@@ -690,7 +690,7 @@
    "tema": "Zdroje a bezpečnost",
    "nazev": "Kdo hlídá bezpečnost výrobků",
    "kdo": "marta",
-   "text": "Na bezpečnost běžného zboží v obchodech dohlíží <b>Česká obchodní inspekce</b>, zkráceně ČOI. Může ho nechat vyzkoušet a nařídit stažení z prodeje. Když tě výrobek zraní, vypni ho a už ho nepoužívej. Schovej ho <b>jako důkaz</b> i s obalem a účtenkou. A po ráně proudem se nech prohlédnout u lékaře."
+   "text": "Na bezpečnost běžného zboží v obchodech dohlíží <b>Česká obchodní inspekce</b>, zkráceně ČOI. Může ho nechat vyzkoušet a nařídit stažení z prodeje. Když ti výrobek dá ránu, nesahej na něj, nejdřív vypni jistič. A už ho nepoužívej. Schovej ho <b>jako důkaz</b> i s obalem a účtenkou. A po ráně proudem se nech prohlédnout u lékaře."
   }
  ],
  "otazky": [

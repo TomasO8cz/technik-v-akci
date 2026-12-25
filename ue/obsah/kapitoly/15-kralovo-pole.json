@@ -638,7 +638,7 @@
    "tema": "Tranzistor jako zesilovač",
    "nazev": "Třídy zesilovačů A, B a AB",
    "kdo": "marta",
-   "text": "Ve třídě <b>A</b> teče tranzistorem velký proud pořád, i když nic nehraje. Ve třídě <b>B</b> se střídají dva tranzistory, každý má jednu půlvlnu a začne vést, až když má na bázi asi 0,7 V. Třída <b>AB</b> oba trochu pootevře předem malým <b>klidovým proudem</b>, takže na sebe hladce navážou. Bez něj vzniká kolem nuly <b>přechodové zkreslení</b>. Proud bez signálu se celý mění v teplo."
+   "text": "Ve třídě <b>A</b> teče tranzistorem velký proud pořád, i když nic nehraje. Ve třídě <b>B</b> se střídají dva tranzistory, každý má jednu půlvlnu. Pod asi 0,7 V na bázi ale tranzistor nevede, a tak kolem nuly vzniká mezera, <b>přechodové zkreslení</b>. Třída <b>AB</b> oba předem trochu pootevře malým <b>klidovým proudem</b> a mezera zmizí. Proud bez signálu se celý mění v teplo."
   },
   {
    "id": "15-vb5",

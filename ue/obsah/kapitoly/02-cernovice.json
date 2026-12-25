@@ -585,7 +585,7 @@
    "tema": "Kroucená dvojlinka",
    "nazev": "Kategorie kabelu",
    "kdo": "marta",
-   "text": "Kategorie říká, jak rychlý signál kabel přenese. <b>Cat 5e</b> má šířku pásma 100 MHz a stačí na gigabit, starší Cat 5 není lepší. <b>Cat 6</b> má 250 MHz a 10 Gb/s zvládne jen na kratší trase, nejvýš asi 55 m. <b>Cat 6A</b> má 500 MHz, je proti rušení odolnější a s 10 Gb/s se počítá na celých 100 m."
+   "text": "Kategorie říká, jak rychlý signál kabel přenese. <b>Cat 5e</b> má šířku pásma 100 MHz a stačí na gigabit, starší Cat 5 má také jen 100 MHz. <b>Cat 6</b> má 250 MHz a 10 Gb/s zvládne jen na kratší trase, nejvýš asi 55 m. <b>Cat 6A</b> má 500 MHz, je proti rušení odolnější a s 10 Gb/s se počítá na celých 100 m."
   },
   {
    "id": "02-va4",
@@ -628,7 +628,7 @@
    "tema": "Optická vlákna",
    "nazev": "Úplný odraz",
    "kdo": "marta",
-   "text": "Když se pod vodou podíváš šikmo vzhůru, hladina se leskne jako zrcadlo. Světlo jde z vody s <b>větším indexem lomu</b> k vzduchu s menším, a když dopadne dost šikmo, celé se odrazí zpátky. To je <b>úplný odraz</b>. Vlákno ho využívá na rozhraní <b>jádra</b>, kterým světlo vedeš, a <b>pláště</b> okolo."
+   "text": "Když se pod vodou podíváš šikmo vzhůru, hladina se leskne jako zrcadlo. Světlo jde z vody s <b>větším indexem lomu</b> k vzduchu s menším, a když dopadne dost šikmo, celé se odrazí zpátky. To je <b>úplný odraz</b>. Ve vlákně letí světlo <b>jádrem</b>. Jádro proto musí mít větší index lomu než <b>plášť</b> okolo."
   },
   {
    "id": "02-vb3",

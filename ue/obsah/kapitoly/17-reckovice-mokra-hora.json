@@ -1036,7 +1036,7 @@
     "138,5 Ω"
    ],
    "spravna": 0,
-   "vysvetleni": "Pt100 má při 0 °C odpor 100 Ω. Říká to přímo jeho název: Pt je značka platiny a číslo je odpor v ohmech při nule. S teplotou odpor roste, při 100 °C je to asi 138,5 Ω. Platina se používá proto, že se mění velmi pravidelně a časem skoro nestárne, takže se jednotlivé kusy dají snadno vyměnit.",
+   "vysvetleni": "Pt100 má při 0 °C odpor 100 Ω. Říká to přímo jeho název: Pt je značka platiny a číslo je odpor v ohmech při nule. S teplotou odpor roste, při 100 °C je to asi 138,5 Ω. Platina se používá proto, že se mění velmi pravidelně a časem skoro nestárne. Průběh odporu je daný normou, takže se kusy dají snadno vyměnit.",
    "obtiznost": 2,
    "cas": 60,
    "vyklad": [
@@ -1330,7 +1330,7 @@
     "Čidla se při odpovídání pravidelně střídají"
    ],
    "spravna": 0,
-   "vysvetleni": "Odpoví obě čidla najednou a data se pomíchají. Každé pozná svou adresu a začne posílat, o druhém neví. Stačí, aby jedno poslalo nulu, a na vodiči je nula. Čip tak přečte číslo, které neposlalo ani jedno z nich. Pomůže propojka pro změnu adresy, druhá sběrnice nebo přepínač sběrnice.",
+   "vysvetleni": "Odpoví obě čidla najednou a data se pomíchají. Každé pozná svou adresu a začne posílat, o druhém neví. Stačí, aby jedno poslalo nulu, a na vodiči je nula. Čip pak může přečíst číslo, které neposlalo ani jedno z nich. Pomůže propojka pro změnu adresy, druhá sběrnice nebo přepínač sběrnice.",
    "obtiznost": 2,
    "cas": 60,
    "vyklad": [

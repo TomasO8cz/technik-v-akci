@@ -105,24 +105,27 @@ Klíč nahrávky je id karty. Namlouvá se jen `text`, ne příklad ani vysvětl
 
 ## Stav kapitol
 
-Stav k 24. 12. 2026: všech 29 kapitol, 120 misí, 925 otázek.
+Stav k 25. 12. 2026: všech 29 kapitol, 120 misí, 925 otázek s výkladem a vysvětlením.
 
-| Id kapitol | Napsáno | Výpočty (skript) | Otázky naslepo | Odborná korektura |
+| Id kapitol | Výpočty (skript) | Otázky naslepo (24. 12.) | Otázky naslepo jen podle karet (25. 12.) | Odborná korektura |
 |---|---|---|---|---|
-| 01 Slatina | převzato z webové hry (v2), opravené | ano | 67 z 67 | ano, připomínky zapracované |
-| 02 až 10 | ano | ano | 270 z 270 | ano, připomínky zapracované |
-| 11 až 14 | ano | ano | 120 ze 120 | ano, připomínky zapracované |
-| 15 až 18 | ano | ano | 120 ze 120 | ano, připomínky zapracované |
-| 19 až 22 | ano | ano | 119 ze 120 | ano, připomínky zapracované |
-| 23 až 26 | ano | ano | 119 ze 120 | ano, připomínky zapracované |
-| 27 až 29 | ano | ano | 108 ze 108 | ano, připomínky zapracované |
+| 01 Slatina (z webové hry v2, opravená) | ano | 67 z 67 | 66 z 67 | ano, připomínky zapracované |
+| 02 až 10 | ano | 270 z 270 | 270 z 270 | ano, připomínky zapracované |
+| 11 až 14 | ano | 120 ze 120 | 120 ze 120 | ano, připomínky zapracované |
+| 15 až 18 | ano | 120 ze 120 | 120 ze 120 | ano, připomínky zapracované |
+| 19 až 22 | ano | 119 ze 120 | 120 ze 120 | ano, připomínky zapracované |
+| 23 až 26 | ano | 119 ze 120 | 120 ze 120 | ano, připomínky zapracované |
+| 27 až 29 | ano | 108 ze 108 | 108 ze 108 | ano, připomínky zapracované |
 
 „Otázky naslepo“: nezávislá kontrola odpověděla na všechny otázky bez klíče a výsledek se porovnal s klíčem.
-Obě neshody se prověřily: u 20-b03 se přeformulovala matoucí možnost, u 23-c03 se spletl řešitel (desetkrát vyšší napětí znamená stokrát menší ztráty).
+Podruhé měla k ruce karty výkladu a u každé otázky posoudila, jestli odpověď plyne z karet i pro toho, kdo o tématu nikdy neslyšel.
+U čtyř otázek (14-a06, 15-b05, 20-c10, 24-a05) karta nestačila úplně, doplnila se. U 01-h06 se řešitel spletl a karta se upřesnila.
+Kapitola 14 se podle karet řešila dvakrát, první řešitel měl 9 chyb i v příkladech přímo podle karty, druhý žádnou.
+Neshody z 24. 12. se prověřily: u 20-b03 se přeformulovala matoucí možnost, u 23-c03 se spletl řešitel (desetkrát vyšší napětí znamená stokrát menší ztráty).
 
 Co kontroly nepokrývají:
 
-- Po kontrolách se část možností, otázek a rozhovorů přeformulovala, nové znění už podruhé naslepo neprošlo.
+- Po kontrolách se část možností, otázek, rozhovorů a karet přeformulovala, nové znění už podruhé naslepo neprošlo (kromě pěti otázek výše).
 - Kontroly i korekturu dělala AI podle zdrojů uvedených u kapitol. Placené normy ČSN nebyly k dispozici v plném znění.
 - Namluvené rozhovory kapitoly Slatina jsou společné s webovou hrou a mají pár známých nepřesností. Oprava znamená nahrát hlasy znovu.
 - V kapitolách 02, 04, 15 a 18 je správná odpověď častěji nejdelší, než by odpovídalo náhodě.

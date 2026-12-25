@@ -28,7 +28,7 @@ karty:
     priklad: "Žíla 0,8 Ω a proud 5 A: P = 0,8 · 5² = 20 W. Dvě takové žíly topí 40 W."
   vb1:
     nazev: "Průřez z průměru"
-    text: "Žíla je kulatá a její průřez je <b>plocha kruhu</b>: <b>S = π · d² / 4</b>. Písmeno d je průměr v milimetrech, naměříš ho posuvkou na holé mědi vypnutého kabelu. Nejdřív umocni průměr na druhou, potom násob π, tedy asi 3,14, a nakonec děl čtyřmi. Výsledek je v mm²."
+    text: "Žíla je kulatá a její průřez je <b>plocha kruhu</b>: <b>S = π · d² / 4</b>. Písmeno d je průměr v milimetrech, naměříš ho posuvkou na holé mědi kabelu, který je vypnutý a ověřený. Nejdřív umocni průměr na druhou, potom násob π, tedy asi 3,14, a nakonec děl čtyřmi. Výsledek je v mm²."
     priklad: "Průměr 2,26 mm: S = 3,14 · 2,26² / 4 = 4,01, tedy asi 4 mm²."
   vb2:
     nazev: "Odpor jedné žíly"
@@ -50,13 +50,13 @@ karty:
     text: "Dva různé kovy a trocha vlhkosti vytvoří malý <b>elektrochemický článek</b> a hliník se začne rozrušovat. Hliník navíc pod tlakem pomalu povoluje. Spoj se tak časem zhoršuje a proudu klade čím dál větší překážku. Měď s hliníkem proto patří jen do svorek, které jsou pro ně <b>určené</b>."
   vb7:
     nazev: "Jak poznat ošizený kabel"
-    text: "Potisk může napsat kdokoli, důležité je, <b>kolik mědi</b> je uvnitř. To prozradí rozměr samotné žíly. Prozradí to i její odpor, protože tenčí žíla ho má při stejné délce větší. Plášť ani barvy o mědi nic neřeknou. Naprázdno neteče proud, takže i špatný kabel ukáže plné napětí. Měří se jen na vypnutém a ověřeném."
+    text: "Potisk může napsat kdokoli, důležité je, <b>kolik mědi</b> je uvnitř. To prozradí rozměr samotné žíly. Prozradí to i její odpor, protože tenčí žíla ho má při stejné délce větší. Plášť ani barvy o mědi nic neřeknou. Naprázdno neteče proud, takže i špatný kabel ukáže plné napětí. Měří se jen na vypnutém a ověřeném kabelu."
   vc1:
     nazev: "Kde končí přípojka"
     text: "<b>Přípojka</b> spojuje dům s distribuční sítí. Kabelová přípojka nízkého napětí končí <b>hlavní domovní skříní</b> na domě nebo na hranici pozemku. Skříň k ní ještě patří, všechno za ní už je věc domu. <b>Pojistky</b> v ní chrání před velkým proudem vedení, které jde dál dovnitř, a dovolí ho odpojit. Sahat na ně smí jen oprávněná osoba."
   vc2:
     nazev: "Čí je přípojka"
-    text: "Energetický zákon neřeší, komu patří dům nebo na čí půdě přípojka leží. Rozhoduje, <b>kdo zaplatil její zřízení</b>. Může to být distribuční společnost i zákazník. Vlastník se pak musí postarat o provoz, údržbu a opravy. O tu práci může za úplatu požádat provozovatele distribuční soustavy."
+    text: "Podle energetického zákona nerozhoduje, komu patří dům nebo na čí půdě přípojka leží. Rozhoduje, <b>kdo zaplatil její zřízení</b>. Může to být distribuční společnost i zákazník. Vlastník se pak musí postarat o provoz, údržbu a opravy. O tu práci může za úplatu požádat provozovatele distribuční soustavy."
   vc3:
     nazev: "Pásmo vedení ve vzduchu"
     text: "Kolem venkovního vedení je <b>ochranné pásmo</b>. Měří se vodorovně od <b>krajního vodiče</b> na obě strany. U vodičů bez izolace má <b>7 metrů</b> při napětí nad 1 kV do 35 kV, <b>12 metrů</b> do 110 kV a u vyšších napětí ještě víc. Starší vedení mohou mít pásmo širší, proto se ptej provozovatele."
@@ -71,7 +71,7 @@ karty:
     text: "Vzduch izoluje jen do určitého napětí. Když je napětí <b>vysoké</b> a mezera malá, vznikne <b>výboj</b> i bez dotyku. Kovový výložník, žebřík nebo člověk pak proudu poslouží jako cesta do země. Proto se k takovému vedení nesmí nic přiblížit a platí kolem něj ochranné pásmo."
   vc7:
     nazev: "Napětí v zemi kolem drátu"
-    text: "Kde proud vtéká do země, třeba u spadlého drátu, má povrch <b>na každém místě jiné napětí</b>. Nejvyšší je u drátu. Každá noha pak stojí na jiném napětí a čím jsou dál od sebe, tím větší je <b>rozdíl</b> mezi nimi. K drátu se nikdo nepřibližuje ani po něm ničím nesahá. Odpojí ho jen provozovatel, tísňová linka je 112."
+    text: "Kde proud vtéká do země, třeba u spadlého drátu, má povrch <b>na každém místě jiné napětí</b>. Nejvyšší je u drátu. Každá noha pak stojí na jiném napětí. Rozdílu mezi nimi se říká <b>krokové napětí</b> a s délkou kroku roste, proto se odchází drobnými krůčky. K drátu se nepřibližuj a ničím na něj nesahej. Odpojí ho jen provozovatel, tísňová linka je 112."
 
 otazky:
   a01:

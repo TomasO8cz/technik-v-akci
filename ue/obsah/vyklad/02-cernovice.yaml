@@ -7,7 +7,7 @@ karty:
     text: "Signál v mědi s délkou slábne, proto má trasa Ethernetu pevnou hranici. Kabel natažený napevno ve zdi smí mít nejvýš <b>90 m</b>. K němu smíš přidat <b>10 m</b> propojovacích kabelů, na obou koncích dohromady. Víc už ne. Delší trasu rozděl switchem, nebo použij optiku."
   va3:
     nazev: "Kategorie kabelu"
-    text: "Kategorie říká, jak rychlý signál kabel přenese. <b>Cat 5e</b> má šířku pásma 100 MHz a stačí na gigabit, starší Cat 5 není lepší. <b>Cat 6</b> má 250 MHz a 10 Gb/s zvládne jen na kratší trase, nejvýš asi 55 m. <b>Cat 6A</b> má 500 MHz, je proti rušení odolnější a s 10 Gb/s se počítá na celých 100 m."
+    text: "Kategorie říká, jak rychlý signál kabel přenese. <b>Cat 5e</b> má šířku pásma 100 MHz a stačí na gigabit, starší Cat 5 má také jen 100 MHz. <b>Cat 6</b> má 250 MHz a 10 Gb/s zvládne jen na kratší trase, nejvýš asi 55 m. <b>Cat 6A</b> má 500 MHz, je proti rušení odolnější a s 10 Gb/s se počítá na celých 100 m."
   va4:
     nazev: "Pořadí barev T568B"
     text: "Konektor <b>RJ-45</b> má osm pinů. Podle <b>T568B</b> jdou barvy od pinu 1 takhle: bílooranžová, oranžová, bílozelená, modrá, bílomodrá, zelená, bílohnědá, hnědá. Druhá varianta, T568A, má prohozený oranžový pár se zeleným. Na obou koncích kabelu použij stejnou variantu."
@@ -26,7 +26,7 @@ karty:
     text: "Optické vlákno je ze skla. Na začátku do něj bliká <b>laser nebo LED</b>, na konci záblesky zachytí fotodioda. Sklo je izolant a má to dvě výhody. Elektromagnetické pole motorů a svářeček signál nepokazí. A zařízení na obou koncích nejsou vodivě spojená, tomu se říká <b>galvanické oddělení</b>."
   vb2:
     nazev: "Úplný odraz"
-    text: "Když se pod vodou podíváš šikmo vzhůru, hladina se leskne jako zrcadlo. Světlo jde z vody s <b>větším indexem lomu</b> k vzduchu s menším, a když dopadne dost šikmo, celé se odrazí zpátky. To je <b>úplný odraz</b>. Vlákno ho využívá na rozhraní <b>jádra</b>, kterým světlo vedeš, a <b>pláště</b> okolo."
+    text: "Když se pod vodou podíváš šikmo vzhůru, hladina se leskne jako zrcadlo. Světlo jde z vody s <b>větším indexem lomu</b> k vzduchu s menším, a když dopadne dost šikmo, celé se odrazí zpátky. To je <b>úplný odraz</b>. Ve vlákně letí světlo <b>jádrem</b>. Jádro proto musí mít větší index lomu než <b>plášť</b> okolo."
   vb3:
     nazev: "Jednovidové a mnohovidové vlákno"
     text: "<b>Jednovidové</b> vlákno má jádro asi 9 µm, tak tenké, že jím světlo projde jedinou cestou. <b>Mnohovidové</b> má jádro 50 µm, starší 62,5 µm, a světlo v něm jde mnoha různě dlouhými cestami naráz. Proto se hodí na stovky metrů v budovách a areálech. Jednovidové zvládne i desítky kilometrů."

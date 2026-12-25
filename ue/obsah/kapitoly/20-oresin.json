@@ -578,7 +578,7 @@
    "tema": "Průřezy a kabely",
    "nazev": "Průřez z průměru",
    "kdo": "marta",
-   "text": "Žíla je kulatá a její průřez je <b>plocha kruhu</b>: <b>S = π · d² / 4</b>. Písmeno d je průměr v milimetrech, naměříš ho posuvkou na holé mědi vypnutého kabelu. Nejdřív umocni průměr na druhou, potom násob π, tedy asi 3,14, a nakonec děl čtyřmi. Výsledek je v mm².",
+   "text": "Žíla je kulatá a její průřez je <b>plocha kruhu</b>: <b>S = π · d² / 4</b>. Písmeno d je průměr v milimetrech, naměříš ho posuvkou na holé mědi kabelu, který je vypnutý a ověřený. Nejdřív umocni průměr na druhou, potom násob π, tedy asi 3,14, a nakonec děl čtyřmi. Výsledek je v mm².",
    "priklad": "Průměr 2,26 mm: S = 3,14 · 2,26² / 4 = 4,01, tedy asi 4 mm²."
   },
   {
@@ -624,7 +624,7 @@
    "tema": "Průřezy a kabely",
    "nazev": "Jak poznat ošizený kabel",
    "kdo": "marta",
-   "text": "Potisk může napsat kdokoli, důležité je, <b>kolik mědi</b> je uvnitř. To prozradí rozměr samotné žíly. Prozradí to i její odpor, protože tenčí žíla ho má při stejné délce větší. Plášť ani barvy o mědi nic neřeknou. Naprázdno neteče proud, takže i špatný kabel ukáže plné napětí. Měří se jen na vypnutém a ověřeném."
+   "text": "Potisk může napsat kdokoli, důležité je, <b>kolik mědi</b> je uvnitř. To prozradí rozměr samotné žíly. Prozradí to i její odpor, protože tenčí žíla ho má při stejné délce větší. Plášť ani barvy o mědi nic neřeknou. Naprázdno neteče proud, takže i špatný kabel ukáže plné napětí. Měří se jen na vypnutém a ověřeném kabelu."
   },
   {
    "id": "20-vc1",
@@ -638,7 +638,7 @@
    "tema": "Přípojka a ochranná pásma",
    "nazev": "Čí je přípojka",
    "kdo": "marta",
-   "text": "Energetický zákon neřeší, komu patří dům nebo na čí půdě přípojka leží. Rozhoduje, <b>kdo zaplatil její zřízení</b>. Může to být distribuční společnost i zákazník. Vlastník se pak musí postarat o provoz, údržbu a opravy. O tu práci může za úplatu požádat provozovatele distribuční soustavy."
+   "text": "Podle energetického zákona nerozhoduje, komu patří dům nebo na čí půdě přípojka leží. Rozhoduje, <b>kdo zaplatil její zřízení</b>. Může to být distribuční společnost i zákazník. Vlastník se pak musí postarat o provoz, údržbu a opravy. O tu práci může za úplatu požádat provozovatele distribuční soustavy."
   },
   {
    "id": "20-vc3",
@@ -673,7 +673,7 @@
    "tema": "Přípojka a ochranná pásma",
    "nazev": "Napětí v zemi kolem drátu",
    "kdo": "marta",
-   "text": "Kde proud vtéká do země, třeba u spadlého drátu, má povrch <b>na každém místě jiné napětí</b>. Nejvyšší je u drátu. Každá noha pak stojí na jiném napětí a čím jsou dál od sebe, tím větší je <b>rozdíl</b> mezi nimi. K drátu se nikdo nepřibližuje ani po něm ničím nesahá. Odpojí ho jen provozovatel, tísňová linka je 112."
+   "text": "Kde proud vtéká do země, třeba u spadlého drátu, má povrch <b>na každém místě jiné napětí</b>. Nejvyšší je u drátu. Každá noha pak stojí na jiném napětí. Rozdílu mezi nimi se říká <b>krokové napětí</b> a s délkou kroku roste, proto se odchází drobnými krůčky. K drátu se nepřibližuj a ničím na něj nesahej. Odpojí ho jen provozovatel, tísňová linka je 112."
   }
  ],
  "otazky": [
