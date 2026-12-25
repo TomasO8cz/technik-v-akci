@@ -142,100 +142,80 @@ otazky:
   - o: "Jaké jmenovité napětí má olověný článek?"
     s: "Asi 2 V"
     n: ["1,2 V", "3,7 V", "12 V"]
-    v: "Olověný článek má asi 2 V, proto se do autobaterie zapojuje šest článků do série."
   - o: "Kolik článků má olověný akumulátor 12 V?"
     s: "6"
     n: ["3", "12", "10"]
-    v: "Každý článek má jmenovitě 2 V, takže 12 V / 2 V = 6 článků zapojených do série."
     vyp: "12/2"
     cas: 60
   - o: "Čím se liší primární článek od akumulátoru?"
     s: "Primární se nesmí nabíjet, akumulátor ano"
     n: ["Primární má vždy vyšší napětí", "Akumulátor nemá elektrolyt", "Primární dává střídavý proud"]
-    v: "V primárním článku je reakce nevratná. Pokus o jeho nabíjení může způsobit vytečení nebo výbuch."
   - o: "Který plyn vzniká při nabíjení olověného akumulátoru a hrozí výbuchem?"
     s: "Vodík"
     n: ["Dusík", "Oxid uhličitý", "Helium"]
-    v: "Přebytečný proud rozkládá vodu na vodík a kyslík. Vodík se vzduchem vybuchuje, proto se nabíjí ve větraném prostoru."
   - o: "Jak správně ředíš kyselinu sírovou?"
     s: "Kyselinu liju do vody, pomalu a za míchání"
     n: ["Vodu liju do kyseliny, co nejrychleji", "Obojí smíchám naráz v uzavřené láhvi", "Kyselinu ředím lihem"]
-    v: "Při ředění vzniká hodně tepla. Voda nalitá do kyseliny se začne vařit a kyselina vystříkne. Patří k tomu brýle a rukavice."
     d: 2
   - o: "Proč se klemy autobaterie odpojují nejdřív od záporného pólu?"
     s: "Aby klíč při dotyku karoserie nezkratoval baterii"
     n: ["Aby se baterie mezitím nabila", "Aby kyselina stekla na jednu stranu", "Aby se nevybil alternátor"]
-    v: "Karoserie je spojená se záporným pólem. Když se klíčem na kladném pólu dotkneš karoserie, vznikne zkrat. Po odpojení mínusu už ne."
     d: 2
   - o: "Která baterie má v běžném provedení nejvyšší napětí na jeden článek?"
     s: "Lithium-iontová"
     n: ["Olověná", "Niklmetalhydridová", "Niklkadmiová"]
-    v: "Li-ion má 3,6 až 3,7 V, olovo 2 V a NiMH i NiCd 1,2 V. Proto je lithium lehčí na stejnou energii."
     d: 2
   - o: "Tři články Li-ion 3,6 V zapojíš do série. Jaké dostaneš napětí?"
     s: "10,8 V"
     n: ["3,6 V", "1,2 V", "7,2 V"]
-    v: "V sérii se napětí sčítají: 3 · 3,6 V = 10,8 V. Takové baterie najdeš v noteboocích."
     vyp: "3*3.6"
   - o: "Co se kontroluje a doplňuje v olověném akumulátoru s odšroubovatelnými zátkami?"
     s: "Hladina elektrolytu, dolévá se destilovaná voda"
     n: ["Hladina elektrolytu, dolévá se voda z kohoutku", "Hladina elektrolytu, dolévá se koncentrovaná kyselina", "Hustota olova, dosypává se prášek"]
-    v: "Voda se při nabíjení rozkládá, kyselina zůstává. Bezúdržbové baterie se neotvírají a voda se do nich nedolévá."
   - o: "Kde v akumulátoru probíhá chemická reakce?"
     s: "Mezi elektrodami a elektrolytem"
     n: ["Jen v kabelu mezi svorkami", "V plastovém obalu", "Ve vzduchu nad článkem"]
-    v: "Elektrody jsou z různých materiálů a elektrolyt mezi nimi přenáší ionty. Elektrony mezitím projdou spotřebičem."
   "Kapacita a energie":
   - o: "Akumulátor 60 Ah napájí spotřebič proudem 5 A. Jak dlouho vydrží?"
     s: "12 h"
     n: ["300 h", "0,08 h", "55 h"]
-    v: "t = Q / I = 60 Ah / 5 A = 12 h. V praxi méně, protože kapacita s proudem a stářím klesá."
     vyp: "60/5"
   - o: "Baterie dodávala 8 A po dobu 3 hodin, než se vybila. Jaká je její kapacita?"
     s: "24 Ah"
     n: ["2,7 Ah", "11 Ah", "240 Ah"]
-    v: "Q = I · t = 8 A · 3 h = 24 Ah."
     vyp: "8*3"
   - o: "Baterie má 48 V a 20 Ah. Kolik energie obsahuje?"
     s: "960 Wh"
     n: ["2,4 Wh", "68 Wh", "9 600 Wh"]
-    v: "W = U · Q = 48 V · 20 Ah = 960 Wh, tedy skoro jedna kilowatthodina."
     vyp: "48*20"
   - o: "Notebook má baterii 15 V a 60 Wh. Jaká je její kapacita?"
     s: "4 Ah"
     n: ["900 Ah", "0,25 Ah", "45 Ah"]
-    v: "Q = W / U = 60 Wh / 15 V = 4 Ah, tedy 4 000 mAh."
     vyp: "60/15"
     d: 2
   - o: "Elektromotor loďky má příkon 500 W. Na kolik hodin jí vystačí 1,5 kWh?"
     s: "3 h"
     n: ["0,33 h", "7,5 h", "33 h"]
-    v: "t = W / P = 1,5 kWh / 0,5 kW = 3 h."
     vyp: "1.5/0.5"
   - o: "Článek o velikosti tužkové baterie má prý kapacitu 9 900 mAh. Co si o tom myslíš?"
     s: "Údaj je nesmyslný, takový článek neexistuje"
     n: ["Je to běžná hodnota pro lithium", "Článek bude mít dvojnásobné napětí", "Článek vydrží dvakrát tolik nabití"]
-    v: "Kapacita souvisí s objemem. I větší článek 18650 má v dobrém provedení zhruba třetinu téhle hodnoty. Přehnaný údaj je znak padělku."
     d: 2
   - o: "Co se stane s kapacitou akumulátoru v mrazu?"
     s: "Klesne, reakce běží pomaleji"
     n: ["Vzroste, protože je sucho", "Zůstane úplně stejná", "Změní se na střídavou"]
-    v: "Proto zimou špatně startují auta a kratší dojezd mají i elektromobily. Li-ion se navíc pod nulou obvykle nesmí nabíjet."
   - o: "Dva akumulátory 12 V a 100 Ah zapojíš do série. Kolik energie mají dohromady?"
     s: "2 400 Wh"
     n: ["1 200 Wh", "24 Wh", "4 800 Wh"]
-    v: "V sérii je 24 V a stále 100 Ah: 24 V · 100 Ah = 2 400 Wh. Energie je součet obou, ať je zapojíš jakkoli."
     vyp: "2*12*100"
     d: 3
   - o: "Spotřebič bere 30 W z baterie 12 V. Jaký proud teče?"
     s: "2,5 A"
     n: ["0,4 A", "360 A", "42 A"]
-    v: "I = P / U = 30 W / 12 V = 2,5 A."
     vyp: "30/12"
   - o: "Zařízení o příkonu 24 W má pracovat 10 h z baterie 24 V. Jakou kapacitu zvolíš s rezervou 50 %?"
     s: "15 Ah"
     n: ["10 Ah", "240 Ah", "5 Ah"]
-    v: "Potřeba je 24 W · 10 h = 240 Wh a 240 Wh / 24 V = 10 Ah. S padesátiprocentní rezervou 10 Ah · 1,5 = 15 Ah."
     vyp: "24*10/24*1.5"
     d: 3
     cas: 120
@@ -243,47 +223,37 @@ otazky:
   - o: "Na jaké nejvyšší napětí se nabíjí běžný Li-ion článek?"
     s: "4,2 V"
     n: ["3,2 V", "5 V", "12 V"]
-    v: "Přebití nad 4,2 V vede k zahřívání a požáru. Články LFP se nabíjejí na 3,65 V."
     d: 2
   - o: "Co dělá BMS v lithiové baterii?"
     s: "Hlídá články a odpojí baterii při nebezpečí"
     n: ["Mění baterii na střídavou", "Zvyšuje kapacitu na dvojnásobek", "Ohřívá baterii v zimě přes síť"]
-    v: "BMS měří napětí každého článku, proud a teplotu. Chrání proti přebití, vybití, zkratu a vyrovnává články."
   - o: "Proč baterii elektrokoloběžky nenabíjíš přes noc na chodbě?"
     s: "Hoří prudce a chodba je úniková cesta"
     n: ["V noci je nižší napětí v zásuvce", "Baterie potřebuje denní světlo", "Na chodbě je chladno"]
-    v: "Hasiči doporučují nabíjet pod dohledem, na nehořlavém podkladu a mimo únikové cesty. Požár lithiové baterie zesílí během desítek sekund."
   - o: "Baterie je po pádu vyboulená, ale studená. Co uděláš?"
     s: "Nenabíjím ji, dám ji na nehořlavé místo a odevzdám do sběru"
     n: ["Zatlačím ji zpátky a nabiju ji", "Schovám ji do zásuvky do rána", "Propíchnu ji, ať vyfoukne"]
-    v: "Vyboulení je plyn z rozkladu elektrolytu. Každé další nabití může spustit požár. Když hřeje, syčí nebo kouří, nesahej na ni, jdi pryč a volej 150."
   - o: "Lithiová baterie začne hořet. Co uděláš?"
     s: "Jde-li to bezpečně, vypnu nabíjení, volám 150 a držím odstup"
     n: ["Přikryju ji dekou a počkám, až oheň sám uhasne", "Vezmu ji do ruky a vynesu ji na chodbu", "Odejdu a počkám, až se baterie sama vybije"]
-    v: "Lithiové články při rozkladu samy uvolňují teplo i kyslík a plameny vystřelují. Hasiči je chladí velkým množstvím vody. Pryč s lidmi a volat pomoc."
   - o: "Proč se na lithiovou baterii nehodí nabíječka na olovo?"
     s: "Má jiné napětí i průběh nabíjení a baterii přebije"
     n: ["Dává střídavé napětí", "Nabíjí vždy příliš malým proudem", "Má vždy obrácenou polaritu"]
-    v: "Lithium se nabíjí stálým proudem a pak stálým napětím a na konci se vypne. Nabíječka na olovo ho drží na příliš vysokém napětí."
     d: 2
   - o: "Proč článkům Li-ion škodí úplné vybití pod dovolenou mez?"
     s: "Měď z elektrody se rozpustí a článek může zkratovat"
     n: ["Článek zvýší napětí nad 5 V", "Elektrolyt změní barvu a zhoustne", "Kapacita se zdvojnásobí a přetíží vodiče"]
-    v: "Pod minimálním napětím se rozpouští měděný proudový sběrač. Při dalším nabíjení může vzniknout vnitřní zkrat. Proto BMS vybíjení včas zastaví."
     d: 3
   - o: "Kam patří vysloužilý akumulátor?"
     s: "Do sběru baterií"
     n: ["Do směsného odpadu", "Do kovového šrotu za domem", "Do kontejneru na plasty"]
-    v: "Obsahuje olovo, lithium, nikl nebo kobalt. Tyto látky znečišťují vodu a dají se recyklovat. Sběr je povinný a bezplatný."
   - o: "Baterie 100 Ah se nabíjí proudem 20 A. Jak dlouho trvá nabíjení, když je úplně prázdná? (ztráty zanedbej)"
     s: "5 h"
     n: ["0,2 h", "2 h", "20 h"]
-    v: "t = Q / I = 100 Ah / 20 A = 5 h. Ve skutečnosti déle, protože se na konci proud snižuje a část energie se ztratí."
     vyp: "100/20"
   - o: "Které místo je nejbezpečnější pro nabíjení více baterií najednou?"
     s: "Nehořlavý podklad s větráním a dohledem"
     n: ["Dřevěná police nad postelí", "Kartonová krabice pod schody", "Zavřená skříň na chodbě"]
-    v: "Beton nebo dlažba nechytí a větrání odvede teplo i plyny. Nabíječky nesmí být přikryté a místo má mít hlásič kouře."
     d: 2
 zaver:
 - marta: "Lodě plují, kemp nabíjí bezpečně a my máme další falešné baterie."

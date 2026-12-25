@@ -528,6 +528,165 @@
    "text": "V Jundrově někdo dostal ránu od nabíječky telefonu. Tam to začíná být opravdu vážné."
   }
  ],
+ "vyklad": [
+  {
+   "id": "13-va1",
+   "tema": "Multimetr v praxi",
+   "nazev": "Kam patří voltmetr a ampérmetr",
+   "kdo": "marta",
+   "text": "Proud změříš jen tak, že celý <b>projde přístrojem</b>. Ampérmetr proto vložíš do cesty proudu, a tomu se říká <b>do série</b>. Napětí je rozdíl mezi <b>dvěma místy</b>. Voltmetr proto připojíš vedle součástky na oba její konce, tedy <b>paralelně</b>, a obvod přitom nerozpojuješ."
+  },
+  {
+   "id": "13-va2",
+   "tema": "Multimetr v praxi",
+   "nazev": "Ampérmetr je skoro jako drát",
+   "kdo": "marta",
+   "text": "Aby ampérmetr proud nebrzdil, má <b>skoro nulový odpor</b>. Přímo mezi dvěma vodiči zásuvky by to byl zkrat. Dobrý přístroj má uvnitř <b>pojistku</b>, levný bez ní může vybuchnout. Zdířka <b>A</b> vede přes tenhle malý odpor vždycky, ať přepínač ukazuje cokoli. Pro napětí je zvláštní zdířka <b>V</b> a za ní je odpor obrovský."
+  },
+  {
+   "id": "13-va3",
+   "tema": "Multimetr v praxi",
+   "nazev": "Voltmetr si taky trochu bere",
+   "kdo": "marta",
+   "text": "Voltmetr připojený vedle součástky je pro proud <b>další cesta</b>. Čím větší má odpor R_V, tím méně proudu tudy uteče. Digitální multimetry mívají asi 10 MΩ. Když má velký vnitřní odpor R_i i zdroj s napětím U₀, vznikne dělič a přístroj ukáže méně: <b>U = U₀ · R_V / (R_V + R_i)</b>.",
+   "priklad": "Zdroj 9 V s vnitřním odporem 2 MΩ, voltmetr 10 MΩ: U = 9 · 10 / 12 = 7,5 V."
+  },
+  {
+   "id": "13-va4",
+   "tema": "Multimetr v praxi",
+   "nazev": "Ohmmetr měří vlastním proudem",
+   "kdo": "marta",
+   "text": "Ohmmetr pouští do součástky <b>vlastní malý proud</b> z baterie a z něj počítá odpor. Cizí napětí by výsledek pokazilo a přístroj by mohlo zničit. A když součástka zůstane zapojená, část proudu ji <b>obejde jinými cestami</b> a odpor vyjde menší. Obvod proto vypni, ověř, že je bez napětí, a součástku aspoň na jedné straně uvolni."
+  },
+  {
+   "id": "13-va5",
+   "tema": "Multimetr v praxi",
+   "nazev": "Rozsah přístroje",
+   "kdo": "marta",
+   "text": "<b>Rozsah</b> je největší hodnota, kterou přístroj v daném nastavení ukáže. Na malém rozsahu čteš jemněji, ale větší hodnota ho <b>přetíží</b>. Když víš, co čekáš, zvol nejbližší vyšší rozsah. Když to nevíš, začni tam, kde přístroji přetížení hrozí nejméně, a pak teprve zjemňuj.",
+   "priklad": "Čekáš asi 24 V a máš rozsahy 2, 20, 200 a 600 V: zvolíš 200 V."
+  },
+  {
+   "id": "13-va6",
+   "tema": "Multimetr v praxi",
+   "nazev": "Celé, nebo přerušené?",
+   "kdo": "marta",
+   "text": "Celý vodič nebo pojistka mají odpor <b>skoro nula</b>, protože proud má volnou cestu. Přerušené místo proud nepustí a odpor je tam nekonečně velký. Takové číslo se na displej nevejde, a tak multimetr ukáže <b>OL</b>, tedy překročení rozsahu. Stejně dopadne i součástka, která je na zvolený rozsah moc velká.",
+   "priklad": "Šňůra od lampy: jedna žíla ukáže 0,3 Ω, druhá OL. Ta druhá je zlomená."
+  },
+  {
+   "id": "13-va7",
+   "tema": "Multimetr v praxi",
+   "nazev": "Co znamenají střídavé volty",
+   "kdo": "marta",
+   "text": "Střídavé napětí se pořád mění, a přesto ho popisuje jedno číslo. Říká se mu <b>efektivní hodnota</b> a znamená, kolik stejnosměrných voltů by <b>topilo stejně silně</b>. Na vrcholu je sinusovka √2krát výš, tedy asi 1,414krát. Štítky spotřebičů i displeje multimetrů se drží topného účinku.",
+   "priklad": "Transformátor 12 V: na vrcholu je 1,414 · 12 V = 17 V."
+  },
+  {
+   "id": "13-vb1",
+   "tema": "Přesnost a chyby",
+   "nazev": "Absolutní a relativní chyba",
+   "kdo": "marta",
+   "text": "<b>Absolutní chyba Δ</b> říká, o kolik voltů nebo ampérů se údaj liší od skutečné hodnoty. <b>Relativní chyba δ</b> ji porovná se skutečnou hodnotou X: <b>δ = Δ / X · 100 %</b>. Když dvě naměřená čísla spolu násobíš, třeba napětí a proud, jejich největší relativní chyby se <b>sčítají</b>.",
+   "priklad": "Skutečných 400 V, naměříš 412 V: Δ = 12 V a 12 V / 400 V = 0,03, tedy 3 %."
+  },
+  {
+   "id": "13-vb2",
+   "tema": "Přesnost a chyby",
+   "nazev": "Třída přesnosti",
+   "kdo": "marta",
+   "text": "Na ručkovém přístroji najdeš číslo <b>třídy přesnosti</b>. Říká, kolik procent <b>z rozsahu</b> může údaj ujet: <b>Δ = třída · rozsah / 100</b>. Tahle chyba ve voltech je stejná na celé stupnici. Z malé hodnoty proto ukrojí velkou část, z velké jen malou.",
+   "priklad": "Třída 1, rozsah 250 V: Δ = 1 · 250 V / 100 = 2,5 V. Z 250 V je to 1 %, z 25 V už 10 %."
+  },
+  {
+   "id": "13-vb3",
+   "tema": "Přesnost a chyby",
+   "nazev": "Procenta a digity",
+   "kdo": "marta",
+   "text": "U digitálního přístroje se chyba skládá ze dvou částí: <b>procenta z ukázané hodnoty</b> a několik <b>digitů</b>. Jeden digit je nejmenší krok posledního místa na displeji. Když vidíš dvě desetinná místa, je to 0,01. Obě části převeď na volty nebo ampéry a sečti.",
+   "priklad": "±(1 % + 3 digity), displej 50,0 V: 1 % je 0,5 V, tři digity jsou 0,3 V, dohromady 0,8 V."
+  },
+  {
+   "id": "13-vb4",
+   "tema": "Přesnost a chyby",
+   "nazev": "Klešťový ampérmetr",
+   "kdo": "marta",
+   "text": "Kleště měří <b>magnetické pole</b> kolem všeho, co obejmou. Pole proudu, který teče tam, a pole proudu, který se vrací, míří proti sobě, a když jsou stejně velká, <b>vyruší se</b>. Když stejný vodič provlečeš čelistmi víckrát, pole se naopak <b>sčítají</b> a přístroj ukáže tolikrát víc, kolik je závitů.",
+   "priklad": "Osm závitů a údaj 4 A: vodičem teče 4 A / 8 = 0,5 A."
+  },
+  {
+   "id": "13-vb5",
+   "tema": "Přesnost a chyby",
+   "nazev": "Náhodná, soustavná a hrubá chyba",
+   "kdo": "marta",
+   "text": "<b>Náhodná chyba</b> je pokaždé trochu jiná, chvíli nahoru, chvíli dolů. Zmenší ji průměr z více měření. <b>Soustavná chyba</b> táhne pokaždé stejným směrem, třeba kvůli špatně vynulovanému přístroji, a průměr ji neodstraní. <b>Hrubá chyba</b> je omyl, po kterém je číslo úplně mimo."
+  },
+  {
+   "id": "13-vb6",
+   "tema": "Přesnost a chyby",
+   "nazev": "Kalibrace",
+   "kdo": "marta",
+   "text": "Každý přístroj se časem trochu rozejde se skutečností. Při <b>kalibraci</b> se zjistí, o kolik ukazuje jinak než přístroj, kterému se dá věřit víc. Výsledek dostaneš na papíře, je to <b>kalibrační list</b>. Nic se přitom nenastavuje. Samotnému seřízení se říká <b>justování</b>."
+  },
+  {
+   "id": "13-vb7",
+   "tema": "Přesnost a chyby",
+   "nazev": "Měření velmi malých odporů",
+   "kdo": "marta",
+   "text": "Obyčejný ohmmetr změří i odpor šňůr a dotyků, a to bývají desetiny ohmu. U miliohmů by se v tom výsledek ztratil. Proto má <b>čtyřvodičová metoda</b> dvě dvojice vodičů: jedna přivádí proud, druhá snímá napětí přímo na součástce. Napěťovou dvojicí skoro nic neteče, takže se na ní nic neztratí."
+  },
+  {
+   "id": "13-vc1",
+   "tema": "Osciloskop a bezpečnost",
+   "nazev": "Jak číst obrazovku osciloskopu",
+   "kdo": "marta",
+   "text": "Osciloskop kreslí graf: svisle <b>napětí</b>, vodorovně <b>čas</b>. Počet dílků mřížky vynásob nastavenými volty nebo sekundami na dílek. Celá výška je od vrcholu k vrcholu, <b>amplituda</b> je jen půlka, od středu k vrcholu. Jedna celá vlna trvá <b>periodu T</b> a kmitočet je <b>f = 1 / T</b>. Čas dosaď v sekundách.",
+   "priklad": "Výška 4 dílky po 5 V je 20 V, amplituda 10 V. Vlna dlouhá 8 dílků po 0,5 ms trvá 4 ms: f = 1 / 0,004 s = 250 Hz."
+  },
+  {
+   "id": "13-vc2",
+   "tema": "Osciloskop a bezpečnost",
+   "nazev": "Kam vede zem sondy",
+   "kdo": "marta",
+   "text": "Černá svorka sondy se jmenuje <b>zem</b>. Uvnitř osciloskopu je spojená s kostrou a přes vidlici s <b>ochranným vodičem</b>. Čeho se dotkne, to spojí se zemí. Spotřebič ze sítě proto napájej přes <b>oddělovací transformátor</b>, nebo měř <b>diferenciální sondou</b>, která tuhle svorku nepotřebuje. Osciloskop zůstává uzemněný a pod napětím měří jen odborník."
+  },
+  {
+   "id": "13-vc3",
+   "tema": "Osciloskop a bezpečnost",
+   "nazev": "Sonda 10 : 1",
+   "kdo": "marta",
+   "text": "V sondě s označením <b>10 : 1</b> je dělič napětí. Do osciloskopu pustí jen <b>desetinu</b>, takže zvládneš i vyšší napětí. Má taky větší odpor než obyčejný kabel, a proto si z obvodu bere méně proudu. Stejný poměr nastav na osciloskopu, ať číslo přepočítá zpátky.",
+   "priklad": "Na hrotu je 50 V, do osciloskopu přijde 5 V. Po nastavení poměru čteš na obrazovce zase 50 V."
+  },
+  {
+   "id": "13-vc4",
+   "tema": "Osciloskop a bezpečnost",
+   "nazev": "True RMS",
+   "kdo": "marta",
+   "text": "Obyčejný multimetr předpokládá, že měří <b>čistou sinusovku</b>, a podle toho údaj přepočítá. Stmívače a měniče ale průběh rozsekají a přepočet pak nesedí, někdy o desítky procent. Přístroj s označením <b>True RMS</b> spočítá skutečnou efektivní hodnotu u každého tvaru."
+  },
+  {
+   "id": "13-vc5",
+   "tema": "Osciloskop a bezpečnost",
+   "nazev": "Kategorie přístroje a stav šňůr",
+   "kdo": "marta",
+   "text": "Čím blíž k přívodu do domu, tím větší zkratový proud a přepětí hrozí. Přístroj i šňůry proto mají kategorii: <b>CAT II</b> pro spotřebiče v zásuvce, <b>CAT III</b> pro pevné rozvody a jističe, <b>CAT IV</b> pro přípojku domu. Šňůry si vždycky prohlédni. Prasklina pustí ruku k napětí a dlouhý holý hrot udělá mezi svorkami zkrat."
+  },
+  {
+   "id": "13-vc6",
+   "tema": "Osciloskop a bezpečnost",
+   "nazev": "Jak se zkouší izolace",
+   "kdo": "marta",
+   "text": "Izolace má proud <b>nepustit</b>, takže má odpor v megaohmech. Malé napětí z baterie slabé místo neodhalí, vada se ukáže až při vyšším. Měřič izolace proto zkouší víc, než je v síti. U obvodů na 230 V je to <b>500 V stejnosměrných</b>. Měří se jen na vypnutém obvodu a elektronika se předtím odpojí."
+  },
+  {
+   "id": "13-vc7",
+   "tema": "Osciloskop a bezpečnost",
+   "nazev": "K čemu je protokol",
+   "kdo": "marta",
+   "text": "Měření má váhu, jen když ho někdo další dokáže <b>zopakovat a ověřit</b>. Z papíru musí poznat, čím se měřilo, kde a kdy to bylo, co vyšlo a kdo za to ručí. U přístroje se píše i výrobní číslo a datum kalibrace, u výsledku jeho chyba."
+  }
+ ],
  "otazky": [
   {
    "id": "13-a01",
@@ -540,9 +699,18 @@
     "Mezi ochranný vodič a zem"
    ],
    "spravna": 0,
-   "vysvetleni": "Měřený proud musí ampérmetrem projít. Paralelně připojený ampérmetr by kvůli malému odporu způsobil zkrat.",
+   "vysvetleni": "Ampérmetr patří do série se spotřebičem. Obvod na jednom místě rozpojíš a přístroj mezeru vyplní, takže jím projde stejný proud jako spotřebičem. Rozpojuje a zapojuje se vždycky bez napětí. Když obvod rozpojit nejde, použije se klešťový ampérmetr, který měří zvenku.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-va1"
+   ],
+   "omyly": [
+    "",
+    "Vedle spotřebiče patří voltmetr. Ampérmetr má skoro nulový odpor a udělal by tam zkrat.",
+    "Přímo na svorkách zdroje je ampérmetr zkrat. Přetaví se pojistka, nebo přístroj shoří.",
+    "Ochranným vodičem proud spotřebiče za běžného provozu neteče, takže tam není co měřit."
+   ]
   },
   {
    "id": "13-a02",
@@ -555,14 +723,23 @@
     "Aby zvýšil měřené napětí na čitelnou hodnotu"
    ],
    "spravna": 0,
-   "vysvetleni": "Voltmetr je paralelní větev. Čím větší má odpor, tím méně proudu si bere. Digitální multimetry mívají asi 10 MΩ.",
+   "vysvetleni": "Voltmetr má velký vnitřní odpor, aby skoro neodebíral proud a neovlivnil měřený obvod. Připojuje se vedle součástky, je to tedy další cesta pro proud. S malým odporem by na sebe strhl velký proud, napětí na součástce by kleslo a přístroj by ukázal méně, než tam bylo před měřením. Digitální multimetry proto mívají asi 10 MΩ.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-va3"
+   ],
+   "omyly": [
+    "",
+    "Velkým odporem teče malý proud, ne velký. A voltmetr si má brát co nejméně.",
+    "Do série patří ampérmetr. Voltmetr by tam svým velkým odporem proud skoro zastavil.",
+    "Přístroj napětí jen zjišťuje, nezvyšuje ho. Čitelný údaj zajistí správný rozsah."
+   ]
   },
   {
    "id": "13-a03",
    "tema": "Multimetr v praxi",
-   "text": "Co se stane, když ampérmetrem změříš „napětí“ v zásuvce?",
+   "text": "Co se stane, když kvalitním ampérmetrem s pojistkou změříš „napětí“ v zásuvce?",
    "moznosti": [
     "Vznikne zkrat a přetaví se pojistka přístroje",
     "Přístroj ukáže správné napětí v ampérech",
@@ -570,9 +747,18 @@
     "Přístroj ukáže jen poloviční napětí"
    ],
    "spravna": 0,
-   "vysvetleni": "Ampérmetr má skoro nulový odpor. Kvalitní přístroj zachrání pojistka, levný bez ní může explodovat.",
+   "vysvetleni": "Vznikne zkrat a přetaví se pojistka přístroje. Ampérmetr má skoro nulový odpor, takže mezi vodiči zásuvky působí jako kus drátu a proud prudce vyletí. Kvalitní přístroj zachrání pojistka, levný bez ní může explodovat v ruce. Proto před dotykem hrotů vždycky zkontroluj zdířku i přepínač.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-va2"
+   ],
+   "omyly": [
+    "",
+    "Ampérmetr napětí neměří. Zkratový proud je dán odporem vodičů a volty z něj nevyčteš.",
+    "Nulu ukáže přístroj, který už má pojistku přetavenou. Zdravý ampérmetr udělá zkrat.",
+    "Ampérmetr ukazuje proud, ne napětí. Ani polovina voltů se na něm neobjeví."
+   ]
   },
   {
    "id": "13-a04",
@@ -585,9 +771,18 @@
     "Kdykoli, ohmmetr je proti napětí odolný"
    ],
    "spravna": 0,
-   "vysvetleni": "Ohmmetr si vyrábí vlastní zkušební proud. Cizí napětí by ho poškodilo a paralelní součástky by zkreslily výsledek.",
+   "vysvetleni": "Odpor smíš měřit, jen když je obvod bez napětí a jeden vývod součástky je odpojený. Ohmmetr počítá odpor ze svého malého zkušebního proudu. Cizí napětí by ho poškodilo a tobě by hrozil úraz. Odpojený vývod zajistí, že proud projde jen měřenou součástkou, a ne i tím, co je zapojené vedle ní.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-va4"
+   ],
+   "omyly": [
+    "",
+    "Pod napětím by se ohmmetr mohl zničit, číslo by nemělo smysl a hrozil by úraz.",
+    "Když součástkou teče proud, je v obvodu napětí. Za provozu se odpor počítá z napětí a proudu, ohmmetrem se neměří.",
+    "Ohmmetr proti napětí odolný není. Ochrana uvnitř některých přístrojů je jen pro případ omylu."
+   ]
   },
   {
    "id": "13-a05",
@@ -600,9 +795,18 @@
     "Rozsah pro odpor"
    ],
    "spravna": 0,
-   "vysvetleni": "Na příliš malém rozsahu bys přístroj přetížil. Od největšího rozsahu se přibližuješ bezpečně.",
+   "vysvetleni": "Začneš na největším rozsahu a pak postupně snižuješ. Tam přetížení hrozí nejméně a hned uvidíš, jak velké napětí asi je. Potom přepínáš dolů, dokud se údaj na rozsah ještě vejde, protože na menším čteš přesněji. Ještě předtím zkontroluj, na jaké nejvyšší napětí je přístroj vůbec stavěný.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-va5"
+   ],
+   "omyly": [
+    "",
+    "Na nejmenším rozsahu hrozí přetížení hned při prvním dotyku. Ručkovému přístroji to může ohnout ručičku.",
+    "Prostřední rozsah může být malý a přetíží se, nebo zbytečně velký a údaj bude nepřesný.",
+    "Na rozsahu pro odpor se napětí nikdy neměří. Přístroj by se mohl zničit."
+   ]
   },
   {
    "id": "13-a06",
@@ -615,9 +819,18 @@
     "Měřená součástka je pod napětím"
    ],
    "spravna": 0,
-   "vysvetleni": "OL je zkratka pro přetečení rozsahu. U pojistky nebo vlákna žárovky to znamená přerušení.",
+   "vysvetleni": "OL znamená, že odpor je větší než rozsah, nebo je obvod přerušený. Přístroj poslal do součástky svůj proud, ale skoro nic neprošlo. U pojistky, vodiče nebo vlákna žárovky to znamená přerušení. U velkého rezistoru nejdřív přepni na vyšší rozsah, může být úplně zdravý.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-va6"
+   ],
+   "omyly": [
+    "",
+    "Slabou baterii ohlásí přístroj značkou baterie. OL patří k měřené hodnotě.",
+    "Nulový odpor se ukáže jako nula nebo pár desetin ohmu. OL je přesný opak.",
+    "Na to, jestli je součástka pod napětím, se nápisem OL spoléhat nedá. Ověřuje se to voltmetrem ještě před měřením odporu."
+   ]
   },
   {
    "id": "13-a07",
@@ -630,9 +843,18 @@
     "Měření se nepovedlo, pojistka má mít megaohmy"
    ],
    "spravna": 0,
-   "vysvetleni": "Celá pojistka má odpor skoro nulový. Přetavená by ukázala OL, tedy přerušení.",
+   "vysvetleni": "Pojistka je v pořádku. Uvnitř je tenký drátek, a dokud je celý, má odpor skoro nula. Část z těch 0,2 Ω navíc patří měřicím šňůrám a dotyku hrotů. Přetavená pojistka by ukázala OL, protože v ní proud nemá kudy téct. Pojistka se měří vyjmutá, a ne v obvodu.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-va6"
+   ],
+   "omyly": [
+    "",
+    "Přetavená pojistka je přerušená, takže by přístroj ukázal OL.",
+    "Izolace se u pojistky takhle neposuzuje. Pojistka má proud vést, a malý odpor je tedy dobře.",
+    "Megaohmy má mít izolace. Pojistkou s takovým odporem by neprošel skoro žádný proud."
+   ]
   },
   {
    "id": "13-a08",
@@ -645,9 +867,18 @@
     "Prohodit červenou a černou šňůru"
    ],
    "spravna": 0,
-   "vysvetleni": "Šňůra zapomenutá ve zdířce A znamená, že při měření napětí uděláš zkrat. Je to jedna z nejčastějších chyb.",
+   "vysvetleni": "Musíš přepojit šňůru do zdířky V a přepnout funkci na napětí. Zdířka A vede přes skoro nulový odpor. Když v ní šňůra zůstane, hroty přiložené na napětí udělají zkrat, i když je přepínač na voltech. Je to jedna z nejčastějších chyb, proto šňůru vracej hned po změření proudu.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-va2"
+   ],
+   "omyly": [
+    "",
+    "Samotný přepínač nestačí. Šňůra ve zdířce A znamená při měření napětí zkrat.",
+    "S baterií to nesouvisí. Zkrat udělá i přístroj s úplně novou.",
+    "Prohozené šňůry většinou jen změní znaménko údaje. Jedna by navíc pořád vedla do zdířky A."
+   ]
   },
   {
    "id": "13-a09",
@@ -660,10 +891,24 @@
     "Asi 6 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Vznikne dělič: 12 V · 10 / 11 = 10,9 V. Proto voltmetr zkresluje měření v obvodech s velkými odpory.",
+   "vysvetleni": "Voltmetr ukáže asi 10,9 V. Vnitřní odpor zdroje a odpor voltmetru jsou za sebou a napětí se mezi ně rozdělí. Deset dílů z jedenácti zůstane na voltmetru a jeden díl se ztratí uvnitř zdroje. Přístroj nelže, opravdu na něm tolik je. Jen svým připojením napětí snížil. U zdroje s malým vnitřním odporem se to vůbec nepozná.",
    "obtiznost": 3,
    "cas": 120,
-   "vypocet": "12*10/11"
+   "vypocet": "12*10/11",
+   "vyklad": [
+    "13-va3"
+   ],
+   "postup": [
+    "Odpory jsou za sebou: 1 MΩ + 10 MΩ = 11 MΩ.",
+    "Na voltmetru zůstane 10 dílů z 11.",
+    "U = 12 V · 10 / 11 = 10,9 V."
+   ],
+   "omyly": [
+    "",
+    "12 V by ukázal jen voltmetr s nekonečným odporem, který si nebere vůbec žádný proud.",
+    "1,1 V se ztratí na vnitřním odporu zdroje. Voltmetr ukáže ten zbytek.",
+    "6 V by vyšlo, kdyby měl voltmetr stejný odpor jako zdroj. Má ho ale desetkrát větší."
+   ]
   },
   {
    "id": "13-a10",
@@ -676,9 +921,18 @@
     "Mezivrcholovou"
    ],
    "spravna": 0,
-   "vysvetleni": "Přístroje udávají efektivní hodnotu. Vrchol sinusovky je √2krát vyšší, tedy asi 325 V.",
+   "vysvetleni": "Je to efektivní hodnota. Topidlo na těchto 230 V hřeje stejně jako na 230 V stejnosměrných. Okamžité napětí se přitom pořád mění a na vrcholu má 1,414 · 230 V = 325 V. S efektivní hodnotou se počítá výkon a proud. Na vrchol se myslí třeba u izolace a u kondenzátorů.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-va7"
+   ],
+   "omyly": [
+    "",
+    "Maximální hodnota je vrchol sinusovky, v síti asi 325 V.",
+    "Střední hodnota celé sinusovky je nula, protože se kladná a záporná půlvlna vyruší.",
+    "Mezivrcholová hodnota je od spodního vrcholu k hornímu, v síti asi 650 V."
+   ]
   },
   {
    "id": "13-b01",
@@ -691,10 +945,23 @@
     "45 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Δ = 1,5 · 300 V / 100 = 4,5 V. U analogových přístrojů se chyba počítá z rozsahu, ne z výchylky.",
+   "vysvetleni": "Největší absolutní chyba je 4,5 V. Třída 1,5 znamená půldruhého procenta z celého rozsahu 300 V. Přístroj se tedy může splést o 4,5 V, ať ukazuje 290 V, nebo 30 V. Ze třiceti voltů je to ale už 15 %. Na malé napětí se proto vyplatí přepnout na menší rozsah.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "1.5*300/100"
+   "vypocet": "1.5*300/100",
+   "vyklad": [
+    "13-vb2"
+   ],
+   "postup": [
+    "Vzorec: Δ = třída přesnosti · rozsah / 100.",
+    "Δ = 1,5 · 300 V / 100 = 4,5 V."
+   ],
+   "omyly": [
+    "",
+    "1,5 je samotná třída přesnosti. Jsou to procenta z rozsahu, ne volty.",
+    "0,5 vyjde, když třídu 1,5 vydělíš třemi místo násobení.",
+    "45 V je desetkrát víc, ujela desetinná čárka."
+   ]
   },
   {
    "id": "13-b02",
@@ -707,9 +974,19 @@
     "Stupnice je tam hustší"
    ],
    "spravna": 0,
-   "vysvetleni": "Absolutní chyba je pro celý rozsah stejná. Čím větší měřená hodnota, tím menší část z ní chyba tvoří.",
+   "vysvetleni": "V poslední třetině stupnice je relativní chyba nejmenší. Absolutní chyba je na celém rozsahu stejná, třeba 3 V. Ze 270 V je to něco přes 1 %, ale ze 30 V už celých 10 %. Čím dál se ručička vychýlí, tím menší část údaje chyba tvoří. Rozsah proto zvol tak, aby ručička došla daleko, ale nevyjela ze stupnice.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vb2",
+    "13-vb1"
+   ],
+   "omyly": [
+    "",
+    "Rychlost ručičky o přesnosti nerozhoduje. Čte se, až když se ustálí.",
+    "Odpor přístroje se s výchylkou nemění, na jednom rozsahu je pořád stejný.",
+    "Husté dílky by přesnější čtení nepřinesly. Spoustu stupnic má navíc dílky všude stejně daleko od sebe."
+   ]
   },
   {
    "id": "13-b03",
@@ -722,10 +999,24 @@
     "±0,2 V"
    ],
    "spravna": 0,
-   "vysvetleni": "0,5 % ze 100,0 V je 0,5 V a dva digity na posledním místě jsou 0,2 V. Dohromady 0,5 V + 0,2 V = 0,7 V.",
+   "vysvetleni": "Chyba je ±0,7 V. Půl procenta ze 100 V je 0,5 V. Poslední číslice na displeji ukazuje desetiny voltu, takže dva digity přidají 0,2 V. Skutečné napětí tedy leží mezi 99,3 V a 100,7 V. U malých hodnot dělají největší chybu digity, proto si zvol nejmenší rozsah, do kterého se údaj vejde.",
    "obtiznost": 3,
    "cas": 90,
-   "vypocet": "0.005*100+2*0.1"
+   "vypocet": "0.005*100+2*0.1",
+   "vyklad": [
+    "13-vb3"
+   ],
+   "postup": [
+    "Procenta: 0,005 · 100 V = 0,5 V.",
+    "Digity: poslední místo je 0,1 V, takže 2 · 0,1 V = 0,2 V.",
+    "Dohromady: 0,5 V + 0,2 V = 0,7 V, tedy ±0,7 V."
+   ],
+   "omyly": [
+    "",
+    "±0,5 V jsou jen procenta z hodnoty, chybí dva digity.",
+    "±2,5 V vyjde, když dva digity počítáš jako dva volty. Tady má digit jen 0,1 V.",
+    "±0,2 V jsou jen dva digity, chybí procenta z hodnoty."
+   ]
   },
   {
    "id": "13-b04",
@@ -738,10 +1029,24 @@
     "20 %"
    ],
    "spravna": 0,
-   "vysvetleni": "Absolutní chyba je 4 V a 4 V / 200 V = 0,02, tedy 2 %. Vztahuje se ke skutečné hodnotě.",
+   "vysvetleni": "Relativní chyba je 2 %. Údaj je o 4 V vedle a 4 V jsou dvě setiny z 200 V. Samotné 4 V ještě neřeknou, jestli je měření dobré. U 200 V je to docela málo, u pětivoltové nabíječky by to bylo úplně mimo. Proto se chyba vyjadřuje i v procentech.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "4/200*100"
+   "vypocet": "4/200*100",
+   "vyklad": [
+    "13-vb1"
+   ],
+   "postup": [
+    "Absolutní chyba: Δ = 204 V − 200 V = 4 V.",
+    "Relativní chyba: δ = Δ / X · 100 %.",
+    "4 V / 200 V = 0,02, tedy 2 %."
+   ],
+   "omyly": [
+    "",
+    "4 je absolutní chyba ve voltech, ne relativní chyba v procentech.",
+    "0,2 % je desetkrát méně. Podíl 0,02 znamená dvě setiny, tedy dvě celá procenta.",
+    "20 % je desetkrát víc. To by přístroj musel ukázat 240 V nebo 160 V."
+   ]
   },
   {
    "id": "13-b05",
@@ -754,9 +1059,18 @@
     "Napětí mezi vodiči"
    ],
    "spravna": 0,
-   "vysvetleni": "Proud tam a zpátky vytváří opačná magnetická pole. Nenulový údaj by naopak prozradil proud unikající do země.",
+   "vysvetleni": "Kleště ukážou nulu, protože se pole obou vodičů vyruší. Jedním vodičem proud ke spotřebiči teče a druhým se ve stejné chvíli vrací. Proto se obejme vždy jen jeden vodič. Kdyby kleště kolem celého kabelu něco ukázaly, část proudu se vrací jinudy, třeba poškozenou izolací do země. Tak se hledá unikající proud.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vb4"
+   ],
+   "omyly": [
+    "",
+    "Dvojnásobek by vyšel, kdyby oběma vodiči tekl proud stejným směrem. Jedním se ale vrací.",
+    "Správný proud uvidíš, jen když kleště obejmou jediný vodič.",
+    "Kleště měří magnetické pole proudu. Napětí mezi vodiči z něj nepoznají."
+   ]
   },
   {
    "id": "13-b06",
@@ -769,10 +1083,23 @@
     "11 A"
    ],
    "spravna": 0,
-   "vysvetleni": "Každý závit přispěje stejným polem, takže přístroj ukazuje pětinásobek: 6 A / 5 = 1,2 A.",
+   "vysvetleni": "Vodičem teče 1,2 A. Každý z pěti závitů prochází čelistmi zvlášť a přispěje stejným polem, takže kleště vidí pětkrát víc, než vodičem opravdu teče. Hodí se to na malé proudy, protože chyba přístroje se pak dělí pěti taky. Vodič se navléká jen na vypnutém a ověřeném obvodu.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "6/5"
+   "vypocet": "6/5",
+   "vyklad": [
+    "13-vb4"
+   ],
+   "postup": [
+    "Pět závitů znamená, že přístroj ukazuje pětkrát víc.",
+    "I = 6 A / 5 = 1,2 A."
+   ],
+   "omyly": [
+    "",
+    "6 A je jen údaj na displeji. Ještě ho musíš vydělit počtem závitů.",
+    "30 vyjde, když násobíš místo dělení. Závity údaj zvětšují, skutečný proud je tedy menší.",
+    "11 je součet údaje a počtu závitů. Závity se nepřičítají, dělí se jimi."
+   ]
   },
   {
    "id": "13-b07",
@@ -785,9 +1112,18 @@
     "Třída přesnosti"
    ],
    "spravna": 0,
-   "vysvetleni": "Náhodné chyby zmenší průměr z více měření. Soustavná chyba, třeba špatně vynulovaný přístroj, se opakováním neodstraní.",
+   "vysvetleni": "Říká se tomu náhodná chyba. Metr pokaždé přiložíš trochu jinak, trochu jinak se podíváš na stupnici a výsledky se rozhodí na obě strany. Drobné odchylky nahoru a dolů se v průměru zčásti vyruší. Proto se tam, kde na přesnosti záleží, měří víckrát.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vb5"
+   ],
+   "omyly": [
+    "",
+    "Hrubá chyba je vyložený omyl, třeba špatně přečtená stupnice. Výsledek je pak úplně mimo, ne jen trochu.",
+    "Soustavná chyba posune všechny výsledky stejně. Navzájem by se kvůli ní nelišily.",
+    "Třída přesnosti je údaj ručkového přístroje o největší dovolené chybě, ne název pro rozházené výsledky."
+   ]
   },
   {
    "id": "13-b08",
@@ -800,9 +1136,18 @@
     "Seřízení přístroje, aby ukazoval přesně"
    ],
    "spravna": 0,
-   "vysvetleni": "Kalibrační list říká, jak se přístroj odchyluje. Samotné seřízení je justování. Bez kalibračního listu výsledek před úřadem nebo zákazníkem neobstojí.",
+   "vysvetleni": "Kalibrace je porovnání s přesnějším přístrojem a zápis odchylky. Z kalibračního listu poznáš, o kolik přístroj ukazuje jinak, a můžeš s tím počítat. Důležité je i datum, protože se vlastnosti přístroje časem mění. Bez kalibračního listu výsledek před úřadem nebo zákazníkem neobstojí.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vb6"
+   ],
+   "omyly": [
+    "",
+    "Nová baterie a čistý displej jsou údržba. O přesnosti nic neřeknou.",
+    "Vynulování paměti smaže uložené hodnoty, ale chybu přístroje neodhalí.",
+    "Seřízení je justování. Dělá se až podle výsledku kalibrace a po něm se přístroj porovnává znovu."
+   ]
   },
   {
    "id": "13-b09",
@@ -815,9 +1160,18 @@
     "Zkoušečkou s doutnavkou"
    ],
    "spravna": 0,
-   "vysvetleni": "Odpor šňůr a kontaktů je větší než měřená hodnota. Čtyřvodičová metoda měří úbytek přímo na součástce, takže šňůry nevadí.",
+   "vysvetleni": "Velmi malý odpor změříš čtyřvodičovou metodou, tedy odděleně proud a napětí. Odpor 5 mΩ je mnohem menší než odpor samotných šňůr a dotyků. Když se ale napětí snímá přímo na součástce, úbytek na proudových šňůrách se do výsledku nedostane. Takhle se zkoušejí třeba spoje, bočníky nebo vinutí velkých strojů.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vb7"
+   ],
+   "omyly": [
+    "",
+    "Šňůry a dotyky mají desetiny ohmu, tedy mnohem víc než 5 mΩ. Dlouhé šňůry chybu ještě zvětší.",
+    "Měřič izolace je na obrovské odpory v megaohmech. Miliohmy od nuly nerozezná.",
+    "Doutnavka jen ukáže, že je někde napětí. Odpor nezměří."
+   ]
   },
   {
    "id": "13-b10",
@@ -830,10 +1184,24 @@
     "Asi 0,02 %"
    ],
    "spravna": 0,
-   "vysvetleni": "Při násobení se největší relativní chyby sčítají: 1 % + 2 % = 3 %. Výkon je tedy 48 W ± 1,4 W.",
+   "vysvetleni": "Největší relativní chyba výkonu je asi 3 %. Výkon je napětí krát proud. V nejhorším případě jsou obě čísla vychýlená stejným směrem, a chyby se pak sečtou. Výkon je tedy 48 W a může se lišit asi o 1,4 W. Kdo chce přesnější výsledek, začne u proudu, protože ten k chybě přidává víc.",
    "obtiznost": 3,
    "cas": 90,
-   "vypocet": "1+2"
+   "vypocet": "1+2",
+   "vyklad": [
+    "13-vb1"
+   ],
+   "postup": [
+    "Výkon: P = U · I = 24 V · 2 A = 48 W.",
+    "Při násobení se relativní chyby sčítají: 1 % + 2 % = 3 %.",
+    "Ve wattech: 0,03 · 48 W = 1,44 W."
+   ],
+   "omyly": [
+    "",
+    "1 % je jen chyba napětí. Chyba proudu se k ní musí přidat.",
+    "2 % je jen chyba proudu. Chyba napětí se k ní musí přidat.",
+    "0,02 % vyjde, když chyby vynásobíš. Výsledek ale nemůže být přesnější než čísla, ze kterých vznikl."
+   ]
   },
   {
    "id": "13-c01",
@@ -846,9 +1214,18 @@
     "Teplotu součástek na desce"
    ],
    "spravna": 0,
-   "vysvetleni": "Svislá osa je napětí, vodorovná čas. Uvidíš tak zkreslení, špičky i výpadky, které multimetr skryje.",
+   "vysvetleni": "Osciloskop zobrazuje průběh napětí v čase. Svisle vidíš, kolik voltů právě je, a vodorovně, jak se to mění. Multimetr by ukázal jediné číslo a zkreslení, špičky i výpadky by zůstaly schované. Osciloskop se proto hodí, když multimetr tvrdí, že je všechno v pořádku, a přístroj přesto zlobí.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vc1"
+   ],
+   "omyly": [
+    "",
+    "Průměrný výkon za hodinu se zjistí z wattmetru nebo elektroměru.",
+    "Odpor v ohmech měří ohmmetr, a to na obvodu bez napětí.",
+    "Teplotu ukáže teploměr nebo termokamera. Osciloskop zobrazuje elektrické napětí."
+   ]
   },
   {
    "id": "13-c02",
@@ -861,10 +1238,23 @@
     "8,5 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Od vrcholu k vrcholu je 6 · 2 V = 12 V. Amplituda je polovina, tedy 6 V.",
+   "vysvetleni": "Amplituda je 6 V. Celá výška od spodního vrcholu k hornímu je šest dílků, tedy 12 V. Amplituda se ale počítá jen od středu k vrcholu, a to je polovina. Na obrazovce se nejdřív čte celá výška, protože vrcholy se hledají snáz než střed.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "6*2/2"
+   "vypocet": "6*2/2",
+   "vyklad": [
+    "13-vc1"
+   ],
+   "postup": [
+    "Celá výška: 6 · 2 V = 12 V.",
+    "Amplituda je polovina: 12 V / 2 = 6 V."
+   ],
+   "omyly": [
+    "",
+    "12 V je celá výška od vrcholu k vrcholu. Amplituda je jen její polovina.",
+    "3 je polovina z počtu dílků. Ještě ji musíš vynásobit dvěma volty na dílek.",
+    "8,5 vyjde, když správných 6 V vynásobíš odmocninou ze dvou. Amplituda už ale vrchol je."
+   ]
   },
   {
    "id": "13-c03",
@@ -877,10 +1267,25 @@
     "100 Hz"
    ],
    "spravna": 0,
-   "vysvetleni": "T = 5 · 0,2 ms = 1 ms a f = 1 / 0,001 s = 1 000 Hz = 1 kHz.",
+   "vysvetleni": "Kmitočet je 1 kHz. Jedna celá vlna trvá 1 ms, takže se jich do sekundy vejde tisíc. Čas musí být ve vzorci v sekundách, jinak vyjde kmitočet tisíckrát jiný. Při stejném nastavení času platí, že čím užší je vlna na obrazovce, tím vyšší má kmitočet.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "1/(5*0.2e-3)/1000"
+   "vypocet": "1/(5*0.2e-3)/1000",
+   "vyklad": [
+    "13-vc1"
+   ],
+   "postup": [
+    "Perioda: T = 5 · 0,2 ms = 1 ms.",
+    "V sekundách: 1 ms = 0,001 s.",
+    "f = 1 / T = 1 / 0,001 s = 1 000 Hz.",
+    "1 000 Hz = 1 kHz."
+   ],
+   "omyly": [
+    "",
+    "200 Hz vyjde, když na 0,2 zapomeneš a periodu bereš jako 5 ms.",
+    "5 kHz vyjde, když za periodu vezmeš jediný dílek, tedy 0,2 ms.",
+    "100 Hz je desetkrát méně. Perioda by musela trvat 10 ms."
+   ]
   },
   {
    "id": "13-c04",
@@ -893,9 +1298,18 @@
     "Osciloskop by měřil jen stejnosměrné napětí"
    ],
    "spravna": 0,
-   "vysvetleni": "Zemnicí svorka je uvnitř přístroje spojená s kostrou a s kolíkem zásuvky. Přes oddělovací transformátor se napájí měřený spotřebič, ne osciloskop. Jinak se použije diferenciální sonda.",
+   "vysvetleni": "Zem sondy je spojená s ochranným vodičem, takže na fázi vznikne zkrat. Proud by tekl z fáze přes svorku a kostru osciloskopu do ochranného kolíku zásuvky. Zničil by sondu, možná i přístroj, a oblouk může popálit. Měřený spotřebič se proto napájí přes oddělovací transformátor, nebo se použije diferenciální sonda. Osciloskop se od ochranného vodiče nikdy neodpojuje.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vc2"
+   ],
+   "omyly": [
+    "",
+    "Místo měření by přišel zkrat, takže z obrazovky žádné napětí nepřečteš, ani dvojnásobné.",
+    "Kmitočet sítě určují elektrárny. Sonda ho změnit nemůže.",
+    "Co osciloskop zobrazí, určuje nastavení vstupu. Svorka na fázi by udělala zkrat bez ohledu na něj."
+   ]
   },
   {
    "id": "13-c05",
@@ -908,9 +1322,18 @@
     "Zvýší přesnost na deset desetinných míst"
    ],
    "spravna": 0,
-   "vysvetleni": "Nezapomeň nastavit stejný poměr i na osciloskopu. Jinak uvidíš hodnoty desetkrát menší.",
+   "vysvetleni": "Sonda 10 : 1 zmenší napětí desetkrát a méně zatíží obvod. Do osciloskopu tak přivedeš i signál, který by na něj byl moc velký. Její velký odpor si z obvodu bere jen nepatrný proud, takže měření nezmění to, co chceš vidět. Nezapomeň nastavit stejný poměr i na osciloskopu, jinak uvidíš hodnoty desetkrát menší.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vc3"
+   ],
+   "omyly": [
+    "",
+    "Dělič napětí zmenšuje, nezesiluje. Pro velmi slabý signál je lepší sonda 1 : 1.",
+    "Sonda dělí napětí, ne čas. Kolik času se vejde na obrazovku, nastavíš časem na dílek.",
+    "Poměr 10 : 1 je dělení napětí. S počtem desetinných míst nesouvisí."
+   ]
   },
   {
    "id": "13-c06",
@@ -923,9 +1346,18 @@
     "Přístroj s největším displejem"
    ],
    "spravna": 0,
-   "vysvetleni": "Obyčejný přístroj předpokládá sinusovku a u rozsekaného průběhu se může mýlit o desítky procent.",
+   "vysvetleni": "Potřebuješ přístroj s měřením True RMS. Za stmívačem nebo měničem není hladká sinusovka, ale rozsekaný průběh. Obyčejný multimetr počítá, jako by sinusovka byla, a může se mýlit o desítky procent. Kdo mu uvěří, může přehlédnout přetížený vodič. True RMS ukáže proud podle toho, jak opravdu hřeje.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vc4"
+   ],
+   "omyly": [
+    "",
+    "Na průběhu záleží hodně. Obyčejný přístroj ukazuje správně jen u čisté sinusovky.",
+    "Proud za stmívačem je pořád střídavý, jen rozsekaný. Stejnosměrný rozsah by ukázal skoro nulu.",
+    "Velký displej se lépe čte, ale přesnost měření nezmění."
+   ]
   },
   {
    "id": "13-c07",
@@ -938,9 +1370,18 @@
     "Kategorie nehraje roli"
    ],
    "spravna": 0,
-   "vysvetleni": "V rozvaděči hrozí větší přepětí a zkratový proud než u zásuvky. CAT II je pro spotřebiče v zásuvce, CAT IV pro přívod do domu.",
+   "vysvetleni": "Do domovního rozvaděče potřebuješ nejméně CAT III. Rozvaděč patří k pevné instalaci a je blízko přívodu, takže tam při zkratu teče mnohem větší proud než v zásuvce na konci vedení. Přístroj nižší kategorie nemusí přepětí vydržet a může v ruce vybuchnout. Přístroj pro vyšší kategorii CAT IV samozřejmě stačí taky.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vc5"
+   ],
+   "omyly": [
+    "",
+    "CAT I se používala pro obvody, které nejsou připojené přímo k síti. Do rozvaděče nepatří.",
+    "CAT II je pro spotřebiče zapojené do zásuvky. Na rozvaděč nestačí.",
+    "Kategorie říká, jaké přepětí přístroj bezpečně vydrží. V rozvaděči na tom může záležet život."
+   ]
   },
   {
    "id": "13-c08",
@@ -953,9 +1394,18 @@
     "Bezdotykovou zkoušečkou"
    ],
    "spravna": 0,
-   "vysvetleni": "Slabá izolace se projeví až při vyšším napětí. Před měřením se odpojí spotřebiče a elektronika, aby se nepoškodily.",
+   "vysvetleni": "Izolační odpor se měří měřičem izolace se zkušebním napětím 500 V DC. Slabé místo se při malém napětí tváří jako zdravé a prozradí se až při vyšším. Před měřením se obvod vypne, ověří se, že je bez napětí, a odpojí se spotřebiče i elektronika, aby se nepoškodily. Během zkoušky se vodičů nikdo nedotýká.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vc6"
+   ],
+   "omyly": [
+    "",
+    "Devět voltů slabou izolaci neodhalí. Ohmmetr ukáže velký odpor i tam, kde by ji vyšší napětí prorazilo.",
+    "Kleště měří proud ve vodiči, ne odpor izolace.",
+    "Bezdotyková zkoušečka jen naznačí, že je vodič pod napětím. Odpor neměří."
+   ]
   },
   {
    "id": "13-c09",
@@ -968,9 +1418,18 @@
     "Jen podpis zákazníka a razítko"
    ],
    "spravna": 0,
-   "vysvetleni": "Měření musí jít zopakovat a ověřit. Bez údaje o přístroji a jeho kalibraci nemá číslo žádnou váhu.",
+   "vysvetleni": "V protokolu musí být použitý přístroj, datum, místo, hodnoty a kdo měřil. Kdo ho čte, má umět měření zopakovat a posoudit, jestli se číslům dá věřit. Bez údaje o přístroji a jeho kalibraci nemá výsledek před úřadem žádnou váhu. A podpis říká, kdo za něj ručí.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vc7"
+   ],
+   "omyly": [
+    "",
+    "Cena práce patří na fakturu. Ze samotného výsledku nikdo nepozná, jak vznikl.",
+    "Chybí, kdy, kde a kdo měřil. Takové měření nejde zopakovat ani ověřit.",
+    "Podpis zákazníka a razítko potvrdí převzetí, ale o měření neřeknou nic."
+   ]
   },
   {
    "id": "13-c10",
@@ -983,9 +1442,18 @@
     "Že je na přístroji nastavený nejmenší rozsah"
    ],
    "spravna": 0,
-   "vysvetleni": "Prasklá izolace nebo dlouhý holý hrot znamenají úraz či zkrat v rozvaděči. Poškozené šňůry se vyřazují, nelepí se páskou.",
+   "vysvetleni": "Před každým měřením zkontroluješ neporušenou izolaci a kryté hroty. Šňůry držíš v ruce jen kousek od napětí, takže prasklá izolace může znamenat úraz. Dlouhý holý hrot zase v rozvaděči snadno propojí dvě svorky a udělá zkrat. Poškozené šňůry se vyřazují, nelepí se páskou.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "13-vc5"
+   ],
+   "omyly": [
+    "",
+    "Na stejné délce šňůr bezpečnost ani výsledek nestojí.",
+    "Spojené hroty mají na rozsahu odporu ukázat skoro nulu. Nekonečný odpor znamená přetrženou šňůru.",
+    "Rozsah se nastavuje na přístroji, ne na šňůrách, a u neznámé hodnoty se začíná od největšího."
+   ]
   }
  ],
  "zdroje": [

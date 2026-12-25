@@ -149,137 +149,107 @@ otazky:
   - o: "Které kanály se v pásmu 2,4 GHz při šířce 20 MHz navzájem nepřekrývají?"
     s: "1, 6 a 11"
     n: ["1, 2 a 3", "5, 6 a 7", "1, 4 a 8"]
-    v: "Kanál je široký asi 20 MHz, ale středy sousedních kanálů jsou od sebe jen 5 MHz. Proto se bez překryvu vejdou jen tři, nejčastěji 1, 6 a 11."
   - o: "Čím se pásmo 5 GHz liší od pásma 2,4 GHz?"
     s: "Má více kanálů a vyšší rychlost, ale kratší dosah"
     n: ["Má menší rychlost, ale mnohem delší dosah", "Projde snáz zdí i podlahou", "Funguje jen pro mobilní telefony"]
-    v: "Vyšší kmitočet se hůř dostává přes překážky, zato v pásmu 5 GHz je víc místa a méně rušení."
   - o: "Dva telefony ukazují sílu signálu −50 dBm a −80 dBm. Který má lepší signál?"
     s: "Ten s −50 dBm"
     n: ["Ten s −80 dBm", "Oba stejný", "Podle dBm to nejde poznat"]
-    v: "Stupnice dBm je logaritmická a u Wi-Fi vychází záporná. Čím blíž nule, tím silnější signál."
     d: 2
   - o: "Kam nejlépe umístit přístupový bod v bytě?"
     s: "Doprostřed bytu a výš, volně do prostoru"
     n: ["Do kovové skříňky u podlahy", "Za ledničku, aby nepřekážel", "Do rohu vedle akvária"]
-    v: "Kov, voda a železobeton signál tlumí. Volné místo uprostřed pokryje byt rovnoměrně."
   - o: "Co se stane, když vedle sebe vysílá deset sítí na stejném kanálu?"
     s: "Všechny se dělí o čas vysílání a zpomalí se"
     n: ["Sečte se jejich rychlost", "Signál zesílí a dosah se prodlouží", "Každá dostane vlastní kabel"]
-    v: "Na jednom kanálu může v daném okamžiku vysílat jen jedno zařízení. Ostatní čekají, takže rychlost klesá."
   - o: "Přístroj vysílá Wi-Fi signál o kmitočtu 5 GHz. Jaká je přibližně jeho vlnová délka?"
     s: "6 cm"
     n: ["15 m", "0,6 mm", "60 cm"]
-    v: "λ = c / f. Rychlost světla je 300 000 000 m/s a kmitočet 5 000 000 000 Hz, takže λ = 0,06 m, tedy 6 cm."
     vyp: "3e8/5e9*100"
     d: 3
   - o: "Proč může mikrovlnná trouba rušit Wi-Fi?"
     s: "Pracuje také v okolí 2,4 GHz"
     n: ["Odebírá proud routeru", "Ohřívá vzduch kolem antény", "Má stejný název sítě"]
-    v: "Trouba ohřívá jídlo na kmitočtu asi 2,45 GHz. Malá část energie uniká a ruší Wi-Fi ve stejném pásmu. Pásmu 5 GHz nevadí."
     d: 2
   - o: "Proč při velkém počtu sítí nepomůže přidat routeru výkon?"
     s: "Víc by rušil sousedy a kanál by zůstal obsazený"
     n: ["Router by se sám přepnul na jiný kanál", "Vyšší výkon zkracuje dosah sítě", "Telefony silný signál neumějí přijmout"]
-    v: "Problém není ve slabém signálu, ale v obsazeném kanálu. Pomůže jiný kanál nebo pásmo. Výkon navíc omezují předpisy."
     d: 2
   - o: "Jakou zkratkou se označuje název Wi-Fi sítě, který vidíš v seznamu?"
     s: "SSID"
     n: ["MAC", "DNS", "NAT"]
-    v: "SSID je název sítě. MAC je adresa síťové karty, DNS překládá jména na adresy a NAT sdílí jednu veřejnou adresu."
   - o: "Co zajistí víc přístupových bodů se stejným názvem, ale různými kanály?"
     s: "Větší pokrytí a přepojování při chůzi"
     n: ["Dvojnásobnou rychlost internetové přípojky", "Vyšší bezpečnost bez hesla", "Menší spotřebu telefonů"]
-    v: "Zařízení se při pohybu přepojí na silnější přístupový bod. Kanály mají různé, aby se body navzájem nerušily."
     d: 2
   "Šifrování a hesla":
   - o: "Které zabezpečení Wi-Fi se dnes už nesmí používat, protože je prolomené?"
     s: "WEP"
     n: ["WPA2 s AES", "WPA3", "WPA3-Enterprise"]
-    v: "Klíč WEP jde zjistit během několika minut běžným nástrojem. Dnes patří na síť WPA3, případně WPA2 s AES."
   - o: "Které heslo je pro útočníka nejtěžší?"
     s: "modra-tramvaj-kouzli-42-okurka"
     n: ["Heslo123", "12345678", "Brno!"]
-    v: "Rozhoduje hlavně délka a nepředvídatelnost. Krátká a běžná hesla má útočník ve slovníku."
   - o: "Proč má mít každý účet jiné heslo?"
     s: "Únik z jedné služby pak neohrozí ostatní"
     n: ["Prohlížeč si pamatuje jen různá hesla", "Stejná hesla zpomalují internet", "Jinak heslo přestane za měsíc platit"]
-    v: "Uniklá hesla útočníci automaticky zkoušejí jinde. S pamatováním pomůže správce hesel."
   - o: "Nový router přišel s heslem správce „admin“. Co s ním?"
     s: "Hned ho změnit na vlastní silné heslo"
     n: ["Nechat ho, jinak přestane platit záruka", "Změnit ho jen při poruše", "Napsat ho na nálepku u dveří"]
-    v: "Výchozí hesla jsou veřejně známá. Kdo se do routeru přihlásí, může přesměrovat celou síť."
   - o: "Proč se aktualizuje firmware routeru?"
     s: "Opravuje bezpečnostní díry a chyby"
     n: ["Zvyšuje napájecí napětí", "Mění fyzickou adresu všech počítačů", "Prodlužuje dosah antény dvakrát"]
-    v: "Výrobce v aktualizacích zavírá díry, které útočníci znají. Router bez podpory výrobce je lepší vyměnit."
   - o: "Znaky v hesle vybíráš náhodně z 26 malých písmen. Kolikrát víc možností bude s jedním dalším znakem?"
     s: "26krát"
     n: ["2krát", "10krát", "52krát"]
-    v: "Každá pozice násobí počet kombinací počtem možných znaků, tedy 26. Proto tolik záleží na délce hesla."
     vyp: "26**9/26**8"
     d: 3
   - o: "K čemu slouží síť pro hosty?"
     s: "Host má internet, ale nevidí domácí zařízení"
     n: ["Host získá rychlejší internet než domácí", "Host může měnit nastavení routeru", "Host se dostane i k domácí tiskárně"]
-    v: "Cizí nebo zavirovaný telefon zůstane oddělený od tvých počítačů, tiskárny a úložiště."
   - o: "Stačí skrýt název sítě, aby byla v bezpečí?"
     s: "Ne, skrytou síť běžný nástroj najde"
     n: ["Ano, neviditelnou síť nikdo nenajde", "Ano, pokud je heslo krátké", "Ne, skrytá síť se nedá použít"]
-    v: "Síť vysílá dál, jen neposílá název. Ochranou je šifrování a dobré heslo, ne skrývání."
     d: 2
   - o: "Jakou výhodu má ve firmě vlastní účet pro každého místo společného hesla?"
     s: "Při odchodu člověka stačí zrušit jeho účet"
     n: ["Wi-Fi pak nepotřebuje šifrování", "Zaměstnanci se mohou připojit jen kabelem", "Signál dosáhne o patro dál"]
-    v: "Společné heslo by se muselo měnit všem. Účty navíc ukazují, kdo se kdy připojil. Říká se tomu režim Enterprise."
     d: 2
   - o: "Kde je nejrozumnější uchovávat mnoho různých hesel?"
     s: "Ve správci hesel chráněném silným heslem"
     n: ["Na lístku pod klávesnicí", "V nezamčené poznámce v telefonu", "V e-mailu na vlastní adresu"]
-    v: "Správce hesel je ukládá zašifrovaně a umí vytvořit náhodná hesla. Pamatuješ si jen jedno, zato silné."
   "Útoky a obrana":
   - o: "Co je phishing?"
     s: "Podvod, který z tebe vyláká heslo nebo platbu"
     n: ["Program na měření síly signálu", "Zařízení na zesílení Wi-Fi", "Způsob zálohování dat"]
-    v: "Útočník se vydává za banku, školu nebo kavárnu a čeká, že údaje zadáš dobrovolně. Vždy ověř adresu stránky a odesílatele."
   - o: "Stránka má v adrese HTTPS. Co to znamená?"
     s: "Spojení je šifrované, ale podvod to nevylučuje"
     n: ["Stránku ověřila policie", "Stránka nemůže obsahovat viry", "Heslo tam lze psát bez obav"]
-    v: "HTTPS chrání data po cestě. I podvodná stránka ho může mít, proto kontroluj celou adresu webu."
     d: 2
   - o: "V kavárně jsou dvě sítě stejného názvu, jedna bez hesla. Co uděláš?"
     s: "Zeptám se obsluhy na správnou síť a heslo"
     n: ["Připojím se k té silnější", "Připojím se k té bez hesla, je to rychlejší", "Zadám heslo k e-mailu, aby mě pustila"]
-    v: "Síť se stejným názvem může být past. Pravou pozná obsluha. Heslo k e-mailu kavárna nikdy nepotřebuje."
   - o: "Co dělá VPN?"
     s: "Vytvoří šifrovaný tunel přes cizí síť"
     n: ["Zesílí signál Wi-Fi o deset decibelů", "Zálohuje fotografie na disk", "Opraví poškozený kabel"]
-    v: "Provozovatel cizí sítě pak vidí jen šifrovaná data. VPN ale neochrání před tím, že heslo vyplníš na podvodné stránce."
   - o: "K čemu je dvoufázové ověření?"
     s: "Samotné ukradené heslo k přihlášení nestačí"
     n: ["Heslo se nemusí nikdy zadávat", "Heslo může být krátké a jednoduché", "Přihlášení proběhne dvakrát rychleji"]
-    v: "Kromě hesla potvrzuješ přihlášení něčím, co máš u sebe, třeba aplikací v telefonu nebo bezpečnostním klíčem."
   - o: "Právě teď odešlo tvoje heslo na podvodnou stránku. Co uděláš jako první?"
     s: "Změním heslo na pravé stránce služby i všude, kde bylo stejné"
     n: ["Počkám, jestli si toho někdo všimne", "Vypnu na hodinu telefon", "Smažu ikonu prohlížeče"]
-    v: "Čím dřív heslo změníš, tím méně útočník stihne. Potom zapni dvoufázové ověření a oznam to správci sítě nebo bance."
   - o: "Co je ransomware?"
     s: "Program, který zašifruje data a chce výkupné"
     n: ["Nástroj na zrychlení počítače", "Doplněk na blokování reklam", "Druh záložního disku"]
-    v: "Nejlepší obrana jsou zálohy odpojené od počítače, aktualizace a opatrnost u příloh."
   - o: "Která záloha obstojí i při napadení počítače?"
     s: "Kopie na odpojeném disku uloženém jinde"
     n: ["Kopie ve stejné složce", "Kopie na druhém oddílu téhož disku", "Kopie na stále připojeném disku"]
-    v: "Škodlivý program zašifruje i všechno, co je zrovna připojené. Proto má být aspoň jedna kopie odpojená."
     d: 2
   - o: "Co dělá firewall v routeru?"
     s: "Propouští jen povolenou komunikaci"
     n: ["Šifruje všechny soubory v počítači", "Zálohuje nastavení na internet", "Zvyšuje rychlost stahování"]
-    v: "Firewall porovnává provoz s pravidly a nevyžádané spojení zvenčí zahodí."
   - o: "Chceš vyzkoušet, jak snadno se dá prolomit Wi-Fi. Kde to smíš?"
     s: "Jen na vlastní síti nebo se souhlasem majitele"
     n: ["Na sousedově síti, když nic nepoškodím", "Na jakékoli síti bez hesla", "Ve škole kdykoli o přestávce"]
-    v: "Neoprávněný přístup do cizího systému je trestný čin. Bezpečnostní testy se dělají s písemným souhlasem majitele."
     d: 2
 zaver:
 - marta: "Dva ukradené účty máme zpátky a policie dostala ten falešný router."

@@ -1,0 +1,117 @@
+{
+ "pravidla": {
+  "karta": {
+   "id": "mini-pravidla",
+   "nazev": "Pět bezpečnostních pravidel",
+   "kdo": "marta",
+   "text": "Než se začne pracovat na vypnutém zařízení, platí pevné pořadí. <b>Vypnout</b>. <b>Zajistit</b>, aby to nikdo nezapnul. <b>Ověřit</b>, že tam napětí opravdu není. Pak teprve <b>uzemnit a zkratovat</b>. Nakonec <b>zakrýt</b> živé části, které zůstaly v okolí. Každý krok chrání ten další.",
+   "priklad": "Kdyby se uzemňovalo dřív, než se ověří napětí, může vzniknout zkrat a oblouk přímo v ruce."
+  },
+  "chyby": {
+   "Vypnout obvod": "Vypíná se jako úplně první. Dokud je obvod pod napětím, nemá smysl nic dalšího zajišťovat ani uzemňovat.",
+   "Zajistit proti opětovnému zapnutí": "Zajišťuje se hned po vypnutí. Zámek a cedulka brání tomu, aby obvod někdo omylem zapnul, zatímco na něm pracuješ.",
+   "Ověřit beznapěťový stav": "Ověřuje se až na vypnutém a zajištěném obvodu, ale vždycky před uzemněním a před prvním dotykem. Vypnout se mohl jiný jistič.",
+   "Uzemnit a zkratovat": "Uzemňuje se až po ověření, že napětí chybí. Na živém obvodu by to byl zkrat. Uzemnění pak chrání, kdyby se napětí odněkud vrátilo.",
+   "Zakrýt nebo ohradit sousední živé části": "Zakrývá se nakonec, na místě, které už je samo bezpečné. Zábrana chrání před sousedními částmi, které zůstaly pod napětím."
+  }
+ },
+ "multimetr": {
+  "karta": {
+   "id": "mini-multimetr",
+   "nazev": "Jak nastavit multimetr",
+   "kdo": "marta",
+   "text": "Nejdřív si řekni, <b>co</b> měříš. Střídavé napětí v zásuvce má značku <b>V~</b>. Stejnosměrné napětí baterie nebo zdroje má <b>V⎓</b>. Stejnosměrný proud má <b>A⎓</b> a přístroj se zapojuje do série. Odpor má <b>Ω</b> a celistvost vodiče bzučák. Odpor a bzučák se měří <b>jen bez napětí</b>.",
+   "priklad": "Baterie auta: V⎓, asi 12 V. Zásuvka: V~, asi 230 V."
+  },
+  "chyby": {
+   "odpor": "Odpor se měří v poloze Ω a jen na vypnutém obvodu. Přístroj si do měřené věci pouští vlastní malé napětí, cizí napětí by ho poškodilo a tebe zranilo.",
+   "celistvost vodiče": "Celistvost se zkouší bzučákem, případně v poloze Ω, vždycky bez napětí. Když přístroj pípne nebo ukáže skoro nulu, je vodič celý.",
+   "stejnosměrný proud": "Proud se měří v poloze A⎓ a přístroj musí být v sérii, aby jím proud tekl. Připojit ho rovnou ke svorkám zdroje znamená zkrat.",
+   "stejnosměrné napětí": "Baterie a zdroje dávají stejnosměrné napětí, proto V⎓. V poloze V~ by přístroj ukázal nesmysl, protože čeká napětí, které mění směr.",
+   "síťové napětí": "V zásuvce je střídavé napětí 230 V, proto V~. V poloze pro stejnosměrné napětí by přístroj ukázal skoro nulu a živá zásuvka by vypadala bezpečně.",
+   "OFF": "Vypnutý přístroj nic neukáže a prázdný displej neznamená, že je obvod bez napětí.",
+   "obvod pod napětím": "Odpor a celistvost se měří jen na obvodu, který je vypnutý, zajištěný a ověřený. Jinak hrozí úraz i zničení přístroje."
+  }
+ },
+ "vodice": {
+  "karta": {
+   "id": "mini-vodice",
+   "nazev": "Barvy vodičů a svorky",
+   "kdo": "marta",
+   "text": "<b>Fázový</b> vodič bývá hnědý, černý nebo šedý a patří na svorku <b>L</b>. <b>Střední</b> neboli nulový vodič je světle modrý a patří na <b>N</b>. <b>Ochranný</b> vodič je zelenožlutý a patří na svorku <b>PE</b> se značkou uzemnění. Zelenožlutá se nikdy nepoužívá na nic jiného.",
+   "priklad": "Barva je jen nápověda, ve starých rozvodech nemusí platit. Proto se vždycky měří a zapojuje jen člověk s kvalifikací."
+  },
+  "chyby": {
+   "L": "Fázový vodič patří na svorku L. Kdyby skončil na PE, bude pod napětím celá kostra spotřebiče.",
+   "N": "Střední vodič patří na svorku N, tudy se proud vrací. Při záměně s fází by vypínač ve spotřebiči odpojoval špatný vodič a uvnitř by zůstalo napětí.",
+   "PE": "Ochranný vodič patří na svorku PE. Spojuje kostru se zemí, a když se porouchá izolace, umožní rychlé vypnutí. Bez něj může kostra zabíjet."
+  }
+ },
+ "topologie": {
+  "Hvězda": {
+   "karta": {
+    "id": "mini-topologie1",
+    "nazev": "Zapojení do hvězdy",
+    "kdo": "marta",
+    "text": "Ve hvězdě vede od <b>každého počítače vlastní kabel</b> do switche uprostřed. Počítače mezi sebou přímo spojené nejsou. Když se přetrhne jeden kabel, vypadne jen jeden počítač. Když se pokazí switch, stojí všichni."
+   },
+   "chyba": "Ve hvězdě má každý počítač právě jeden kabel a ten končí ve switchi. Kabel navíc mezi počítači do hvězdy nepatří a počítač bez kabelu je mimo síť."
+  },
+  "Kruh": {
+   "karta": {
+    "id": "mini-topologie2",
+    "nazev": "Zapojení do kruhu",
+    "kdo": "marta",
+    "text": "V kruhu má <b>každý počítač právě dva sousedy</b> a poslední je spojený s prvním. Data putují od jednoho k druhému, dokud nedojdou k cíli. Jedno přerušení v jednoduchém kruhu proto zastaví celou síť."
+   },
+   "chyba": "Kruh musí být uzavřený: z každého počítače vedou přesně dva kabely a dohromady tvoří jednu smyčku. Kabelů je stejně jako počítačů."
+  },
+  "Sběrnice": {
+   "karta": {
+    "id": "mini-topologie3",
+    "nazev": "Zapojení na sběrnici",
+    "kdo": "marta",
+    "text": "Na sběrnici visí všechny počítače v řadě na <b>jednom společném vedení</b>. Oba konce vedení mají zakončení, terminátor, aby se signál neodrážel zpátky. Přerušené vedení položí celou síť."
+   },
+   "chyba": "Sběrnice je řada: krajní počítače mají jeden spoj, ostatní dva a nic se neuzavírá do kruhu. Spojů je o jeden méně než počítačů."
+  },
+  "Strom": {
+   "karta": {
+    "id": "mini-topologie4",
+    "nazev": "Zapojení do stromu",
+    "kdo": "marta",
+    "text": "Strom je několik hvězd pod sebou. Nahoře je <b>hlavní switch</b>, na něj jsou napojené další switche a teprve na ně počítače. Snadno se rozšiřuje. Když ale vypadne prvek výš, odřízne všechno pod sebou."
+   },
+   "chyba": "Počítač patří na switch ve své větvi a oba menší switche patří na hlavní. Počítače mezi sebou ani větve navzájem spojené nejsou."
+  },
+  "Mesh": {
+   "karta": {
+    "id": "mini-topologie5",
+    "nazev": "Úplný mesh",
+    "kdo": "marta",
+    "text": "V úplném meshi je <b>každý uzel spojený přímo s každým</b>. Když jeden spoj vypadne, data jdou jinudy. Platí se za to množstvím kabelů, pro n uzlů je jich <b>n · (n − 1) / 2</b>.",
+    "priklad": "Tři uzly: 3 · 2 / 2 = 3 spoje."
+   },
+   "chyba": "Ještě chybí aspoň jeden přímý spoj. Projdi uzly po jednom: z každého musí vést kabel ke všem ostatním."
+  }
+ },
+ "soucastky": {
+  "karta": {
+   "id": "mini-soucastky",
+   "nazev": "Díly počítače a sítě",
+   "kdo": "marta",
+   "text": "<b>Základní deska</b> spojuje všechno dohromady. Do slotů DIMM patří <b>paměť RAM</b>, do slotu PCIe <b>síťová karta</b>, na patici procesoru chladič s <b>ventilátorem</b>. <b>SSD disk</b> má svou pozici a <b>zdroj</b> svůj prostor ve skříni. Do sítě se počítač připojí <b>patch kabelem</b> přes port RJ45 a kabely se scházejí ve <b>switchi</b> v racku.",
+   "priklad": "Díly se vyměňují jen ve vypnutém počítači odpojeném ze sítě."
+  },
+  "chyby": {
+   "disk": "SSD disk uchovává data, i když je počítač vypnutý. Patří do pozice pro disk, odkud vede kabel nebo konektor k základní desce.",
+   "sitovka": "Síťová karta připojuje počítač k síti. Je to rozšiřující karta, proto se zasouvá do slotu PCIe na základní desce.",
+   "ram": "Paměť RAM drží data jen za běhu. Dlouhé úzké moduly patří do slotů DIMM vedle procesoru a musí zacvaknout na obou stranách.",
+   "ventilator": "Ventilátor žene vzduch přes chladič procesoru, proto se montuje na jeho patici. Bez něj se procesor přehřeje a počítač se vypne.",
+   "zdroj": "Zdroj mění síťové napětí na malá stejnosměrná napětí pro díly počítače. Má vlastní prostor ve skříni a nikdy se neotevírá, uvnitř zůstává nebezpečné napětí.",
+   "mb": "Základní deska se šroubuje na distanční sloupky. Bez nich by se spoje na zadní straně dotkly kovové skříně a vznikl by zkrat.",
+   "kabel": "Patch kabel je krátký síťový kabel s konektory RJ45, proto patří do portu RJ45 na počítači, switchi nebo v zásuvce.",
+   "switch": "Switch spojuje zařízení v síti a posílá data jen tomu, komu patří. Montuje se do police nebo lišt v racku, kde se kabely scházejí."
+  }
+ }
+}

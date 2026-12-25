@@ -3,11 +3,13 @@
 
     python3 ue/obsah/nastroje/sestav.py           # sestaví a zkontroluje
     python3 ue/obsah/nastroje/sestav.py --kontrola # jen zkontroluje, nic nezapisuje (vrátí 1, když JSON neodpovídá zdroji)
+    python3 ue/obsah/nastroje/sestav.py --jen 06   # vypíše jen nálezy jedné kapitoly, nic nezapisuje
 
 Potřebuje PyYAML. Pořadí kapitol určuje poradi.yaml, číslo v id s ním nesouvisí.
 Kapitola 01-slatina se převádí z webové hry skriptem prevod_slatina.mjs, tady se jí jen doplní pořadí a doprava.
 Souřadnice misí hledá mista.py do mista.json, městskou část, zastávku a spojení k nim počítá doprava.py do doprava.json.
 Každá mise musí stát na pěší ploše mimo vozovku, koleje a budovy, ověřuje se to podle okolí uloženého v mista_okoli.json.
+Výklad před otázkami a vysvětlení po odpovědi jsou ve vyklad/NN-*.yaml. Každá otázka musí mít aspoň jednu kartu výkladu.
 Kontroluje se: úplnost polí, duplicity, délky textů, značky <b>, mluvčí, dost otázek na téma,
 správné odpovědi výpočtů (pole vyp) a každá rovnost s čísly v textech, např. „230 V / 46 Ω = 5 A“.
 """
@@ -97,7 +99,7 @@ SPOLECNE = {  # postavy, které provázejí celou hru
     "marta": ("Šéfová Marta", "vedoucí firmy", "#a78bfa"),
     "viktor": ("Viktor Zámek", "kolega na zkoušku", "#ef4444"),
 }
-MAX = {"rozhovor": 300, "otazka": 230, "moznost": 110, "vysvetleni": 420, "poznamka": 230}
+MAX = {"rozhovor": 300, "otazka": 230, "moznost": 110, "vysvetleni": 460, "poznamka": 230, "karta": 400, "priklad": 240, "krok": 150, "omyl": 200}
 
 
 # ------------------------------------------------------------------ kontrola rovností
@@ -243,6 +245,118 @@ def sedi(vyraz, text, nejvic=None):
     return True, None
 
 
+# ------------------------------------------------------------------ výklad před otázkou a vysvětlení po ní
+def doplnit_vyklad(k):
+    """Přidá kapitole karty výkladu a otázkám odkazy na ně, důkladné vysvětlení, postup výpočtu a rozbor omylů."""
+    kid, p = k["id"], k["id"][:2]
+    cesta = os.path.join(KOREN, "vyklad", kid + ".yaml")
+    if not os.path.exists(cesta):
+        CHYBY.append(f"{kid}: chybí vyklad/{kid}.yaml")
+        return
+    v = yaml.safe_load(open(cesta, encoding="utf-8"))
+    pismeno = {q["id"][3]: q["tema"] for q in k["otazky"]}
+    karty, pouzite, otazky = {}, set(), v["otazky"]
+    for c, x in v["karty"].items():
+        kde = f"{p}-{c}"
+        if not re.fullmatch(r"v[a-z]\d", c) or c[1] not in pismeno:
+            CHYBY.append(f"{kde}: id karty má být „v“, písmeno tématu a číslo")
+            continue
+        if not 5 <= len(x["nazev"]) <= 45:
+            VAROVANI.append(f"{kde}: název karty má {len(x['nazev'])} znaků")
+        o = {"id": kde, "tema": pismeno[c[1]], "nazev": x["nazev"], "kdo": "marta", "text": x["text"]}
+        vyklad_ok(x["text"], "karta", kde)
+        if x.get("priklad"):
+            vyklad_ok(x["priklad"], "priklad", kde)
+            o["priklad"] = x["priklad"]
+        karty[c] = o
+    for q in k["otazky"]:
+        x = otazky.get(q["id"][3:])
+        if not x:
+            CHYBY.append(f"{q['id']}: chybí ve vyklad/{kid}.yaml")
+            continue
+        if not x.get("karty") or len(x["karty"]) > 3:
+            CHYBY.append(f"{q['id']}: má mít jednu až tři karty výkladu")
+        for c in x.get("karty") or []:
+            if c not in karty:
+                CHYBY.append(f"{q['id']}: neexistující karta {c}")
+        pouzite |= set(x.get("karty") or [])
+        vyklad_ok(x["proc"], "vysvetleni", q["id"])
+        if len(x["proc"]) < 90:
+            VAROVANI.append(f"{q['id']}: vysvětlení je krátké ({len(x['proc'])} znaků)")
+        postup, omyly = x.get("postup") or [], x.get("omyly") or []
+        if q.get("vypocet") and len(postup) < 2:
+            CHYBY.append(f"{q['id']}: výpočet nemá postup")
+        if len(postup) == 1 or len(postup) > 5:
+            VAROVANI.append(f"{q['id']}: postup má {len(postup)} kroků")
+        for t in postup:
+            vyklad_ok(t, "krok", q["id"])
+        if postup and q.get("vypocet"):
+            chybi = [c for c in cisla(q["moznosti"][0]) if c not in cisla(" ; ".join(postup))]
+            if chybi:
+                CHYBY.append(f"{q['id']}: v postupu není výsledek {', '.join(chybi)}")
+        if len(omyly) != len(q["moznosti"]) - 1:
+            CHYBY.append(f"{q['id']}: rozbor omylů má {len(omyly)} položek")
+        for t in omyly:
+            vyklad_ok(t, "omyl", q["id"])
+            if len(t) < 25:
+                VAROVANI.append(f"{q['id']}: rozbor omylu je krátký: {t}")
+        zadani = {c for c in cisla(q["text"]) if len(c) > 1 or c not in "0123"} | set(cisla(q["moznosti"][0]))
+        for c in x.get("karty") or []:
+            if q.get("vypocet") and len(zadani) > 1 and c in karty and zadani <= set(cisla(karty[c].get("priklad", ""))):
+                VAROVANI.append(f"{q['id']}: příklad na kartě {c} má stejná čísla jako otázka")
+        q["vyklad"] = [f"{p}-{c}" for c in x.get("karty") or []]
+        q["vysvetleni"] = x["proc"]
+        if postup:
+            q["postup"] = postup
+        q["omyly"] = [""] + omyly
+    for c in set(karty) - pouzite:
+        VAROVANI.append(f"{p}-{c}: kartu nepotřebuje žádná otázka")
+    for c in set(otazky) - {q["id"][3:] for q in k["otazky"]}:
+        CHYBY.append(f"{p}-{c}: vysvětlení k neexistující otázce")
+    poradi_klicu = ["id", "poradi", "mestska_cast", "nazev", "tema", "popis", "obtiznost", "rvp", "cile", "postavy", "uvod", "mise", "zaver", "vyklad", "otazky", "zdroje"]
+    k["vyklad"] = list(karty.values())
+    for c in poradi_klicu:
+        k[c] = k.pop(c)
+
+
+def minihry():
+    """Výklad k minihrám: stejné karty jako před otázkou a vysvětlení po chybě."""
+    d = yaml.safe_load(open(os.path.join(KOREN, "vyklad", "minihry.yaml"), encoding="utf-8"))
+
+    def karta(x, kde):
+        vyklad_ok(x["text"], "karta", kde)
+        if x.get("priklad"):
+            vyklad_ok(x["priklad"], "priklad", kde)
+        return {"id": kde, "nazev": x["nazev"], "kdo": "marta", "text": x["text"], **({"priklad": x["priklad"]} if x.get("priklad") else {})}
+
+    out = {}
+    for hra, x in d.items():
+        if hra == "topologie":
+            out[hra] = {}
+            for i, (t, y) in enumerate(x.items(), 1):
+                vyklad_ok(y["chyba"], "omyl", f"mini-{hra}")
+                out[hra][t] = {"karta": karta(y["karta"], f"mini-{hra}{i}"), "chyba": y["chyba"]}
+        else:
+            for t in x["chyby"].values():
+                vyklad_ok(t, "omyl", f"mini-{hra}")
+            out[hra] = {"karta": karta(x["karta"], f"mini-{hra}"), "chyby": x["chyby"]}
+    return out
+
+
+def dabing(mini, kapitoly):
+    """Seznam karet k namluvení v pořadí, v jakém je hráč potká. Klíč nahrávky je id karty, čte se jen text, ne příklad."""
+    karty = [y for x in mini.values() for y in ([x["karta"]] if "karta" in x else [t["karta"] for t in x.values()])]
+    karty += [y for k in kapitoly for y in k.get("vyklad", [])]
+    return [{"klic": x["id"], "kdo": x["kdo"], "nazev": x["nazev"], "text": re.sub(r"</?b>", "", x["text"])} for x in karty]
+
+
+def vyklad_ok(t, druh, kde):
+    text_ok(t, druh, kde)
+    m = re.search(r"\b(jsi \w+l|\w+l jsi|bys \w+l|\w+l bys|(první|druhá|třetí|čtvrtá|poslední) (možnost|odpověď)|správná odpověď|odpověď [A-D])\b", t)
+    if m:
+        VAROVANI.append(f"{kde}: „{m.group(0)}“ (rod hráče nebo pořadí možností): {t[:60]}")
+
+
 # ------------------------------------------------------------------ sestavení
 def rozhovor(seznam, postavy, kde):
     out = []
@@ -325,7 +439,7 @@ def kapitola(cesta):
             if q["o"].lower() in videno:
                 CHYBY.append(f"{qid}: stejná otázka už existuje")
             videno.add(q["o"].lower())
-            pocet_rovnic += text_ok(q["o"], "otazka", qid) + text_ok(q["v"], "vysvetleni", qid)
+            pocet_rovnic += text_ok(q["o"], "otazka", qid)
             for m in moz:
                 text_ok(m, "moznost", qid)
                 if re.search(r"všechn[ay] (odpovědi|možnosti|uveden)|žádná z|obě (odpovědi|možnosti)", m.lower()):
@@ -344,7 +458,7 @@ def kapitola(cesta):
                             CHYBY.append(f"{qid}: i špatná možnost „{x}“ vychází správně")
                     except Exception:
                         pass
-            o = {"id": qid, "tema": t, "text": q["o"], "moznosti": moz, "spravna": 0, "vysvetleni": q["v"], "obtiznost": q.get("d", 1),
+            o = {"id": qid, "tema": t, "text": q["o"], "moznosti": moz, "spravna": 0, "vysvetleni": "", "obtiznost": q.get("d", 1),
                  "cas": q.get("cas", 90 if vy is not None else 60)}
             if vy is not None:
                 o["vypocet"] = "; ".join(map(str, vy)) if isinstance(vy, list) else str(vy)
@@ -352,6 +466,7 @@ def kapitola(cesta):
                 o["zdroj"] = q["z"]
             k["otazky"].append(o)
     doplnit_misto(k)
+    doplnit_vyklad(k)
     n = len(k["otazky"])
     if delsi > 0.3 * n:
         VAROVANI.append(f"{kid}: správná odpověď je nápadně nejdelší u {delsi} z {n} otázek")
@@ -360,7 +475,8 @@ def kapitola(cesta):
 
 
 def main():
-    jen = "--kontrola" in sys.argv
+    kap = sys.argv[sys.argv.index("--jen") + 1] if "--jen" in sys.argv else None
+    jen = kap is not None or "--kontrola" in sys.argv
     osnova = yaml.safe_load(open(os.path.join(KOREN, "osnova.yaml"), encoding="utf-8"))
     index = {"hra": "Technik v akci", "verze_formatu": 1, "kapitoly": []}
     zmeny = []
@@ -373,6 +489,7 @@ def main():
         hotove["01-slatina"] = json.load(open(sl, encoding="utf-8"))
         hotove["01-slatina"]["poradi"] = poradi("01-slatina")
         doplnit_misto(hotove["01-slatina"])
+        doplnit_vyklad(hotove["01-slatina"])
     if len(set(PORADI)) != 29 or set(PORADI) != {r["id"] for r in osnova["kapitoly"]}:
         CHYBY.append("poradi.yaml neobsahuje přesně 29 kapitol z osnovy")
     for r in sorted(osnova["kapitoly"], key=lambda r: poradi(r["id"])):
@@ -387,6 +504,8 @@ def main():
         CHYBY.append("osnova nemá 29 různých městských částí")
     vystup = {os.path.join(KOREN, "kapitoly", k["id"] + ".json"): k for k in hotove.values()}
     vystup[os.path.join(KOREN, "index.json")] = index
+    mini = vystup[os.path.join(KOREN, "minihry.json")] = minihry()
+    vystup[os.path.join(KOREN, "dabing_vyklad.json")] = dabing(mini, sorted(hotove.values(), key=lambda k: k["poradi"]))
     for cesta, data in vystup.items():
         novy = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
         stary = open(cesta, encoding="utf-8").read() if os.path.exists(cesta) else ""
@@ -396,6 +515,9 @@ def main():
                 open(cesta, "w", encoding="utf-8").write(novy)
     vsech = [o["text"].lower() for k in hotove.values() for o in k["otazky"]]
     print(f"celkem {len(hotove)} kapitol, {len(vsech)} otázek; změněno: {', '.join(zmeny) or 'nic'}")
+    if kap:
+        VAROVANI[:], CHYBY[:] = ([x for x in s if x.startswith(kap)] for s in (VAROVANI, CHYBY))
+        zmeny = []
     for v in VAROVANI:
         print("  pozor:", v)
     for c in CHYBY:

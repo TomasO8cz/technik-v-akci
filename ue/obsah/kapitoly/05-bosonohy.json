@@ -539,6 +539,156 @@
    "text": "Zjistíme. A mezitím jedete do Líšně. V depozitáři staré městské dopravy svítí v historické tramvaji buď všechna světla, nebo žádné."
   }
  ],
+ "vyklad": [
+  {
+   "id": "05-va1",
+   "tema": "Pět bezpečnostních pravidel",
+   "nazev": "Pět pravidel a jejich pořadí",
+   "kdo": "marta",
+   "text": "Pořadí má svůj důvod. Nejdřív přerušíš <b>přívod</b>. Pak zabráníš, aby ho někdo <b>obnovil</b>. Teprve potom má smysl měřit, jestli napětí opravdu <b>zmizelo</b>. Čtvrté je <b>uzemnění a zkratování</b>, páté <b>zakrytí</b> živých částí v okolí. Až pak bereš nářadí. Po práci jdeš stejnou cestou zpátky, takže napětí se vrací jako úplně poslední."
+  },
+  {
+   "id": "05-va2",
+   "tema": "Pět bezpečnostních pravidel",
+   "nazev": "Zámek, tabulka a klíč",
+   "kdo": "marta",
+   "text": "Kdo přijde k rozvaděči, nevidí, že o tři místnosti dál držíš vodiče v ruce. Vidí jen páčku dole a zhasnutá světla. Proto na vypínač patří <b>zámek a tabulka</b> „Nezapínej, na zařízení se pracuje“. Klíč nosí u sebe člověk, který pracuje, protože jen on ví, kdy už jsou všichni od zařízení pryč."
+  },
+  {
+   "id": "05-va3",
+   "tema": "Pět bezpečnostních pravidel",
+   "nazev": "Dva hroty místo jednoho",
+   "kdo": "marta",
+   "text": "<b>Dvoupólová zkoušečka</b> má dva hroty a ukáže napětí mezi dvěma místy, ať stojíš na čemkoli. Doutnavka v šroubováku svítí jen díky malému proudu přes tvoje tělo, na suché izolaci proto nemusí svítit vůbec. Bezdotyková tužka cítí jen pole kolem vodiče a snadno se splete. Hodí se na hledání, ne na rozhodnutí, že je bezpečno."
+  },
+  {
+   "id": "05-va4",
+   "tema": "Pět bezpečnostních pravidel",
+   "nazev": "Když přístroj mlčí",
+   "kdo": "marta",
+   "text": "Rozbitá zkoušečka a vodič bez napětí vypadají úplně stejně: nic nesvítí. Baterie dojde nebo se drátek ulomí třeba právě ve chvíli, kdy měříš. Proto ji vyzkoušej na místě, které <b>určitě živé je</b>, pak změř svoje pracoviště a nakonec se na živé místo <b>vrať</b>. Když se ozve pokaždé, můžeš jí věřit."
+  },
+  {
+   "id": "05-va5",
+   "tema": "Pět bezpečnostních pravidel",
+   "nazev": "Napětí, které přijde odjinud",
+   "kdo": "marta",
+   "text": "I na vypnutém vedení se může napětí objevit. Dlouhý drát ho chytí od sousedního vedení, tomu se říká <b>indukce</b>, nebo ho někdo omylem pustí z druhé strany. Proto se vodiče spojí navzájem a se zemí. Čím delší vedení venku a čím vyšší napětí, tím větší nebezpečí, a tam se to <b>nevynechává nikdy</b>. V běžném bytovém obvodu to většinou nutné není."
+  },
+  {
+   "id": "05-va6",
+   "tema": "Pět bezpečnostních pravidel",
+   "nazev": "Soused pod napětím",
+   "kdo": "marta",
+   "text": "Někdy vypneš svůj obvod, ale kousek vedle musí proud zůstat. Při práci se díváš na svůj šroub, ne na sousední svorku, a klíč jednou ujede. Proto mezi sebe a živou část dej <b>pevnou překážku</b>: izolační kryt, nebo zábranu, přes kterou nedosáhneš. Papír, hadr ani dobrá paměť před napětím neochrání."
+  },
+  {
+   "id": "05-va7",
+   "tema": "Pět bezpečnostních pravidel",
+   "nazev": "Obsluha, nebo práce?",
+   "kdo": "marta",
+   "text": "<b>Obsluha</b> je používání: zapnout, vypnout, nastavit. To smí každý, komu to někdo ukázal. Zásah pod kryt nebo na svorky je už <b>práce</b> a chce odbornou způsobilost. Žáky elektro oborů proto nejdřív někdo zaškolí, ověří, co umějí, a <b>zapíše to</b>. Pak dělají jen to, co odpovídá jejich znalostem, a vždy je vede člověk, kterého k tomu škola určila."
+  },
+  {
+   "id": "05-vb1",
+   "tema": "Účinky proudu",
+   "nazev": "Kolik, jak dlouho a kudy",
+   "kdo": "marta",
+   "text": "O tom, jak úraz dopadne, rozhoduje hlavně <b>kolik proudu</b> teče, <b>jak dlouho</b> a <b>kudy</b>. Napětí ublíží jen tím, že proud protlačí. S každým dalším úderem srdce roste šance, že ho proud zastihne v citlivé chvíli a rozhodí. Ochranné přístroje proto odpojují za zlomek sekundy."
+  },
+  {
+   "id": "05-vb2",
+   "tema": "Účinky proudu",
+   "nazev": "Kudy proud projde tělem",
+   "kdo": "marta",
+   "text": "Proud teče od místa, kde do těla vstoupí, k místu, kde z něj vystoupí. Nejhorší je, když mezi nimi leží <b>hrudník</b>, protože v něm je srdce, a to míří trochu doleva. Mezi dvěma prsty jedné ruky projde proud jen kouskem těla. Bezpečné to není, popálí tě, ale srdce mu nestojí v cestě."
+  },
+  {
+   "id": "05-vb3",
+   "tema": "Účinky proudu",
+   "nazev": "Ohmův zákon platí i pro tělo",
+   "kdo": "marta",
+   "text": "Proud tělem spočítáš stejně jako v obvodu: <b>I = U / R</b>, volty dělené ohmy dají ampéry. Největší odpor klade <b>suchá kůže</b>. Když je mokrá nebo zpocená, její odpor prudce klesne. Napětí v zásuvce se přitom nezmění, takže si dopočítej, co udělá proud.",
+   "priklad": "Napětí 100 V a odpor těla 2 000 Ω: I = 100 V / 2 000 Ω = 0,05 A, tedy 50 mA."
+  },
+  {
+   "id": "05-vb4",
+   "tema": "Účinky proudu",
+   "nazev": "Proud přehluší svaly i srdce",
+   "kdo": "marta",
+   "text": "Svaly řídí slabé elektrické signály z nervů a cizí proud je přehluší. Asi <b>od 10 mA</b> střídavého proudu se prsty sevřou a vůle s tím nic nenadělá. Srdce je taky sval. Když ho proud rozhodí, komory se místo pořádných stahů jen neuspořádaně chvějí a krev stojí. To je <b>fibrilace komor</b>. Mozek bez krve vydrží jen pár minut."
+  },
+  {
+   "id": "05-vb5",
+   "tema": "Účinky proudu",
+   "nazev": "Co hlídá proudový chránič",
+   "kdo": "marta",
+   "text": "Chránič porovnává proud, který do obvodu odchází, s tím, který se vrací. Když část chybí, utíká třeba přes člověka do země, a chránič obvod rychle odpojí. U běžných zásuvek smí mít vybavovací proud <b>nejvýš 30 mA</b>, protože o něco větší proud už může rozhodit srdce. Chrániče na 300 mA slouží hlavně proti požáru. Současný dotyk fáze a středního vodiče nepozná žádný."
+  },
+  {
+   "id": "05-vb6",
+   "tema": "Účinky proudu",
+   "nazev": "Prasklá izolace",
+   "kdo": "marta",
+   "text": "Izolace je to jediné, co stojí mezi tebou a mědí pod napětím. Lepicí páska pevný plášť nenahradí: povolí, odlepí se a při ohýbání se prasklina otevře. Poškozený přívod proto <b>odpoj</b> a postarej se, aby ho už nikdo omylem nezapojil. O opravě nebo likvidaci rozhodne člověk s odbornou způsobilostí."
+  },
+  {
+   "id": "05-vb7",
+   "tema": "Účinky proudu",
+   "nazev": "Malé, nízké a vysoké napětí",
+   "kdo": "marta",
+   "text": "Střídavé napětí se dělí do pásem. <b>Malé</b> končí na 50 voltech. <b>Nízké</b> sahá od nich do 1 000 voltů a patří tam celá domovní síť, tedy 230 i 400 voltů. Nad tisícem začíná <b>vysoké</b>. U stejnosměrného jsou hranice výš, 120 a 1 500 voltů, protože je pro tělo o něco méně nebezpečné."
+  },
+  {
+   "id": "05-vc1",
+   "tema": "První pomoc a hašení",
+   "nazev": "Zachránce nesmí být druhý zraněný",
+   "kdo": "marta",
+   "text": "Kdo svírá živý vodič, je kusem obvodu. Když ho chytíš, staneš se jím taky. První krok je proto vždycky <b>přerušit přívod</b>. Když to hned nejde a jde o nízké napětí, odsuň vodič něčím dlouhým, co <b>nevede proud a je suché</b>, a stůj na suchém místě. Kov, voda ani vlhká látka se na to nehodí."
+  },
+  {
+   "id": "05-vc2",
+   "tema": "První pomoc a hašení",
+   "nazev": "Vysoké napětí: drž se dál",
+   "kdo": "marta",
+   "text": "Vysoké napětí přeskočí i vzduchem a dřevěná tyč ho nezadrží. Kolem drátu na zemi se napětí rozlévá půdou, takže ho můžeš mít mezi oběma chodidly. To je <b>krokové napětí</b>. Vedení se navíc může samo znovu zapnout. Zůstaň <b>aspoň 20 metrů</b> daleko, nepouštěj blíž ani ostatní a volej tísňovou linku. K drátu smí jen energetici. Když už stojíš blízko, odcházej drobnými krůčky."
+  },
+  {
+   "id": "05-vc3",
+   "tema": "První pomoc a hašení",
+   "nazev": "Nereaguje? Volej",
+   "kdo": "marta",
+   "text": "Oslov ho a zatřes mu ramenem. Když nereaguje, hned volej a mobil dej na <b>hlasitý odposlech</b>, ať máš volné ruce. Záchranka má číslo <b>155</b>, hasiči 150, policie 158 a městská policie 156. Jednotné evropské číslo 112 přijme všechno. Operátor zůstane na lince a povede tě."
+  },
+  {
+   "id": "05-vc4",
+   "tema": "První pomoc a hašení",
+   "nazev": "Když nedýchá normálně",
+   "kdo": "marta",
+   "text": "Lapavé vzdechy nejsou dýchání. Srdce nejspíš nepumpuje a jeho práci musí hned převzít tvoje ruce. Tlač doprostřed hrudníku, <b>5 až 6 cm</b> hluboko a <b>100 až 120krát</b> za minutu. Kdo umí dýchat z úst do úst, dá po každých <b>30</b> stlačeních <b>2</b> vdechy. Kdo ne, stlačuje bez přestávky. Na bok se ukládá jen člověk, který dýchá normálně."
+  },
+  {
+   "id": "05-vc5",
+   "tema": "První pomoc a hašení",
+   "nazev": "AED mluví za tebe",
+   "kdo": "marta",
+   "text": "Automatický defibrilátor je vyrobený pro lidi, kteří ho nikdy nedrželi v ruce. Zapneš ho a on <b>nahlas říká</b>, co máš udělat. Sám pozná rytmus srdce a výboj povolí, jen když pomůže. Na nikoho nečekej, žádné zkoušky ani svolení k němu nejsou potřeba. Při analýze a při výboji se pacienta nikdo nedotýká."
+  },
+  {
+   "id": "05-vc6",
+   "tema": "První pomoc a hašení",
+   "nazev": "Čím hasit elektřinu",
+   "kdo": "marta",
+   "text": "Voda z hadice i pěna <b>vedou proud</b>, po proudu vody by napětí došlo až k tobě. Plyn CO₂ a hasicí prášek proud nevedou. Na štítku přístroje si ověř, že je určený na zařízení pod napětím, a drž odstup <b>aspoň metr</b>. Když je oheň velký nebo je všude kouř, odejdi, zavři dveře a volej 150."
+  },
+  {
+   "id": "05-vc7",
+   "tema": "První pomoc a hašení",
+   "nazev": "Rána, po které nic nebolí",
+   "kdo": "marta",
+   "text": "Proud prochází vnitřkem těla, takže stopy nemusí být zvenku vidět. Srdce může začít tlouct nepravidelně <b>i po několika hodinách</b> a popálené tkáně uvnitř nebolí hned. Dobrý pocit po úraze proto nic nedokazuje. Zkontrolovat to umí jen lékař, hlavně pomocí EKG. Každý úraz se taky hlásí a zapisuje."
+  }
+ ],
  "otazky": [
   {
    "id": "05-a01",
@@ -551,9 +701,18 @@
     "Vypnout, ověřit stav bez napětí, začít pracovat"
    ],
    "spravna": 0,
-   "vysvetleni": "Napětí ověřujeme až po vypnutí a zajištění. Jinak by ho mohl někdo zapnout, zatímco měříš nebo pracuješ.",
+   "vysvetleni": "Nejdřív se vypne, potom se vypínač zajistí proti zapnutí a teprve nakonec se ověří, že napětí zmizelo. Měření platí jen tehdy, když ho nemůže nikdo pokazit. Kdyby se měřilo před zajištěním, mohl by někdo obvod zapnout hned potom a zkoušečka by o tom už nic neřekla.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-va1"
+   ],
+   "omyly": [
+    "",
+    "Před vypnutím zkoušečka najde napětí, které tam samozřejmě je. Ověřuje se až to, jestli po vypnutí opravdu zmizelo.",
+    "Zajistit proti zapnutí jde jen vypínač, který už vypnutý je. Vypnutí nemůže být až třetí.",
+    "Chybí zajištění. Mezi měřením a prací může kdokoli jistič zvednout a na vodiči je zase napětí."
+   ]
   },
   {
    "id": "05-a02",
@@ -566,9 +725,18 @@
     "Jistič vypíná jen při zkratu"
    ],
    "spravna": 0,
-   "vysvetleni": "Proto se vypínač zamyká a označuje tabulkou, že se na zařízení pracuje. Klíč má u sebe ten, kdo pracuje.",
+   "vysvetleni": "Jistič může za chvíli zapnout někdo jiný. Stačí spolužák, kterému v dílně zhaslo světlo a o tvé práci neví. Nemyslí to zle, jen zvedne páčku. Proto se vypínač zamkne, pověsí se na něj tabulka, že se na zařízení pracuje, a klíč má v kapse ten, kdo pracuje.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-va2"
+   ],
+   "omyly": [
+    "",
+    "Běžný jistič se sám nezapne, páčku musí zvednout člověk. A právě s tím se musí počítat.",
+    "Jednopólový jistič přerušuje fázový vodič, ne střední. Kdyby to bylo obráceně, zůstala by zásuvka po vypnutí živá.",
+    "Sám od sebe vypíná při zkratu i přetížení, ale páčkou ho vypneš kdykoli. O to tady nejde."
+   ]
   },
   {
    "id": "05-a03",
@@ -581,9 +749,18 @@
     "Jinak by ukázala vyšší napětí"
    ],
    "spravna": 0,
-   "vysvetleni": "Vadná zkoušečka ukáže stav bez napětí i na živém vodiči. Ověření před měřením i po něm to odhalí.",
+   "vysvetleni": "Zkoušečka se mohla pokazit přímo během měření. Vadná ukáže „bez napětí“ i na živém vodiči a podle displeje to nepoznáš. Když po měření na známém živém místě znovu zareaguje, víš, že fungovala i předtím na tvém pracovišti. Když nezareaguje, měření neplatí a začínáš znovu s jinou.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-va4"
+   ],
+   "omyly": [
+    "",
+    "Ve zkoušečce žádný nebezpečný náboj nezůstává, nic se z ní vybíjet nemusí.",
+    "Další měření baterii naopak trochu zatíží. Dělá se kvůli jistotě, ne kvůli úspoře.",
+    "Další zkouška ukázané napětí nijak nezmění. Jen prozradí, jestli přístroj vůbec funguje."
+   ]
   },
   {
    "id": "05-a04",
@@ -596,9 +773,18 @@
     "Pouze na zařízení s vlastní baterií"
    ],
    "spravna": 0,
-   "vysvetleni": "Na vypnutém venkovním vedení se může napětí objevit indukcí nebo omylem z jiné strany. Zkratovací souprava pracovníka ochrání.",
+   "vysvetleni": "Uzemnit a zkratovat se musí vždy na vysokém napětí a na venkovním vedení. Dlouhé dráty venku chytí napětí indukcí od souběžného vedení a někdo ho může omylem pustit i z druhého konce. Když jsou vodiče spojené navzájem a se zemí, proud jde zkratovací soupravou, a ne přes člověka.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-va5"
+   ],
+   "omyly": [
+    "",
+    "Krátký vypnutý obvod v bytě napětí odjinud většinou nedostane, proto to u svítidel nutné nebývá.",
+    "Kvůli žárovce se zkratovací souprava nenasazuje. Stačí vypnout, nejlíp i jistič, počkat, až žárovka vychladne, a nesahat do objímky.",
+    "Zkratovat baterii je naopak nebezpečné, tekl by obrovský proud. U ní se odpojují póly."
+   ]
   },
   {
    "id": "05-a05",
@@ -611,9 +797,18 @@
     "Omotám je papírovou lepicí páskou nebo hadrem"
    ],
    "spravna": 0,
-   "vysvetleni": "Páté pravidlo: živé části v blízkosti se zakryjí izolačním krytem nebo se k nim zamezí přístup. Pozornost sama nestačí.",
+   "vysvetleni": "Živé části v okolí zakryješ izolačním krytem, nebo k nim ohrazením zamezíš přístup. Je to páté pravidlo. Ruka se šroubovákem jednou sklouzne, i když dáváš pozor, a pak musí narazit na plast, ne na svorku pod napětím. Pozornost sama o sobě ochrana není.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-va6"
+   ],
+   "omyly": [
+    "",
+    "Křída upozorní, ale ničemu nezabrání. Nářadí po ní sjede rovnou na svorku.",
+    "Na paměť se spolehnout nedá. Stačí, že tě někdo osloví, a na chvíli zapomeneš.",
+    "Papír ani hadr nejsou izolační kryt. Protrhnou se, navlhnou a proud projde."
+   ]
   },
   {
    "id": "05-a06",
@@ -626,9 +821,18 @@
     "Nejdřív se zapne napětí, pak zbytek"
    ],
    "spravna": 0,
-   "vysvetleni": "Odstraní se zákryty, pak uzemnění, zrušíme zajištění a napětí se zapíná jako poslední. Předtím musí všichni pracoviště opustit.",
+   "vysvetleni": "Opatření se ruší pozpátku, od posledního k prvnímu. Nejdřív zmizí zákryty, pak uzemnění, potom zámek s tabulkou a teprve nakonec se zapne napětí. Díky tomu tě v každé chvíli chrání to, co ještě zbývá. Před zapnutím musí být všichni od zařízení pryč a nářadí uklizené.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-va1"
+   ],
+   "omyly": [
+    "",
+    "Stejné pořadí by začalo vypínačem, takže by se napětí vrátilo, dokud je na vedení ještě uzemnění a zkrat.",
+    "Kdyby si pořadí každý volil sám, jednou by se zapnulo do uzemněného zařízení nebo někomu do rukou.",
+    "Napětí se vrací jako úplně poslední. Dokud se odstraňuje uzemnění a zákryty, musí být vypnuto."
+   ]
   },
   {
    "id": "05-a07",
@@ -641,9 +845,18 @@
     "Vždy jen majitel domu"
    ],
    "spravna": 0,
-   "vysvetleni": "Zámek chrání konkrétní pracovníky. Kdyby ho odemkl někdo jiný, mohl by zapnout proud někomu do rukou.",
+   "vysvetleni": "Zámek smí sundat ten, kdo ho pověsil a ví jistě, že je práce hotová a všichni jsou v bezpečí. Zámek totiž nechrání rozvaděč, ale konkrétního člověka u konkrétních vodičů. Kdyby ho otevřel někdo jiný, mohl by pustit proud do rukou, o kterých neví.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-va2"
+   ],
+   "omyly": [
+    "",
+    "Tomu, komu nejde proud, hrozí jen nepohodlí. Tomu u vodičů jde o život.",
+    "Kvalifikace nestačí. Elektrotechnik na chodbě neví, jestli už je práce dokončená.",
+    "Majiteli patří dům, ale neví, v jaké fázi je práce a kdo má ještě ruce v rozvaděči."
+   ]
   },
   {
    "id": "05-a08",
@@ -656,9 +869,18 @@
     "Nesmí nic, dokud nesloží maturitu"
    ],
    "spravna": 0,
-   "vysvetleni": "Podle nařízení vlády č. 194/2022 Sb. mohou žáci při výuce pracovat na zařízení po zaškolení a pod vedením osoby, která je k tomu určená.",
+   "vysvetleni": "Žák potřebuje zaškolení se zápisem a člověka, který ho při práci vede. Říká to nařízení vlády č. 194/2022 Sb. Zaškolení ukáže, kde hrozí úraz, ověření potvrdí, že to žák pochopil, a vedoucí osoba zachytí chybu dřív, než se něco stane. I potom dělá žák jen to, na co jeho znalosti stačí.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-va7"
+   ],
+   "omyly": [
+    "",
+    "Spolužáci za bezpečnost neodpovídají a neumějí posoudit, co už žák zvládne.",
+    "Nářadí a rukavice pomůžou, ale nenaučí tě, co je pod napětím a v jakém pořadí postupovat.",
+    "Kdyby žák nesměl nic až do maturity, neměl by se jak naučit řemeslo. Pod vedením pracovat smí."
+   ]
   },
   {
    "id": "05-a09",
@@ -671,9 +893,18 @@
     "Oprava rozvaděče"
    ],
    "spravna": 0,
-   "vysvetleni": "Obsluhovat zařízení nízkého napětí smí každý, kdo byl s obsluhou seznámen. Zásah pod kryt už je práce pro člověka s odbornou způsobilostí.",
+   "vysvetleni": "Obsluha je jen zapnutí lampy vypínačem. Dotýkáš se části, která je k tomu určená, a k vodičům se nedostaneš. Obsluhovat zařízení nízkého napětí smí každý, kdo ví, jak se používá. Všechno, kde se otevírá kryt nebo povoluje svorka, už je práce pro člověka s odbornou způsobilostí.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-va7"
+   ],
+   "omyly": [
+    "",
+    "Při výměně zásuvky se povolují svorky s vodiči, je to tedy práce na zařízení.",
+    "Na svorkovnici sporáku se připojují silové vodiče. Špatné zapojení může zabít nebo zapálit byt.",
+    "Oprava rozvaděče je zásah přímo do živých částí, to je práce pro elektrotechnika."
+   ]
   },
   {
    "id": "05-a10",
@@ -686,9 +917,19 @@
     "Žárovka na dvou holých drátech"
    ],
    "spravna": 0,
-   "vysvetleni": "Dvoupólová zkoušečka měří mezi dvěma body a není závislá na poloze těla. Bezdotyková slouží jen k orientaci.",
+   "vysvetleni": "Vhodná je dvoupólová zkoušečka, kterou si ověříš na místě pod napětím. Měří napětí mezi dvěma hroty, takže nezáleží na tom, na čem stojíš ani jaké máš boty. A zkouška na živém místě před měřením i po něm potvrdí, že není rozbitá.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-va3",
+    "05-va4"
+   ],
+   "omyly": [
+    "",
+    "Doutnavka potřebuje proud přes tvoje tělo. Na suchém koberci nemusí svítit ani na živém vodiči.",
+    "Bezdotyková tužka je jen na orientaci. Stíněný kabel nebo slabá baterie ji snadno oklamou.",
+    "Holé dráty jsou samy pod napětím a žárovka může být prasklá. Takové zkoušení je nebezpečné."
+   ]
   },
   {
    "id": "05-b01",
@@ -701,9 +942,18 @@
     "Na výšce a věku člověka"
    ],
    "spravna": 0,
-   "vysvetleni": "Čím větší proud, delší doba a čím blíž k srdci prochází, tím horší následky. Vliv má i druh proudu a vlhkost kůže.",
+   "vysvetleni": "Následky určuje hlavně velikost proudu, doba, po kterou teče, a cesta, kterou tělem projde. Velký proud víc pálí a stahuje svaly, delší doba dává srdci víc příležitostí se rozhodit a cesta přes hrudník ho zasáhne přímo. Roli hraje i druh proudu a vlhkost kůže.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vb1"
+   ],
+   "omyly": [
+    "",
+    "Barva jen říká, k čemu vodič slouží. Délka kabelu odpor obvodu téměř nezmění, rozhoduje odpor těla.",
+    "Napětí je jen jedna část. V suchu a v mokru proteče při stejném napětí úplně jiný proud.",
+    "Dítě nebo nemocný člověk může být citlivější, ale výška a věk nejsou to hlavní, co rozhoduje."
+   ]
   },
   {
    "id": "05-b02",
@@ -716,9 +966,18 @@
     "Z malíčku do zápěstí téže ruky"
    ],
    "spravna": 0,
-   "vysvetleni": "Proud procházející hrudníkem může vyvolat fibrilaci komor. Cesta z levé ruky do nohou jde přímo přes srdce.",
+   "vysvetleni": "Nejnebezpečnější je cesta z levé ruky do nohou, protože vede hrudníkem přímo přes srdce. Proud tam může vyvolat fibrilaci komor, při které srdce přestane pumpovat. Zkušení elektrikáři se proto při měření nikdy druhou rukou ničeho kovového nedrží.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vb2"
+   ],
+   "omyly": [
+    "",
+    "Z palce do ukazováčku projde proud jen dlaní. Popálí ji, ale srdce mine.",
+    "Mezi prsty na noze zůstane proud v chodidle, hrudníku se nedotkne.",
+    "Z malíčku do zápěstí je to jen kousek ruky, srdce na té cestě není."
+   ]
   },
   {
    "id": "05-b03",
@@ -731,10 +990,24 @@
     "4,3 A"
    ],
    "spravna": 0,
-   "vysvetleni": "I = U / R = 230 V / 1 000 Ω = 0,23 A, tedy 230 mA. To je mnohonásobně víc, než srdce vydrží.",
+   "vysvetleni": "Tělem projde 0,23 A, tedy 230 mA. Přitom asi od 10 mA člověk nemusí umět vodič pustit a desítky miliampérů přes hrudník už mohou rozhodit srdce. Obyčejná zásuvka tedy dokáže protlačit tělem mnohonásobně víc, než srdce vydrží.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "230/1000"
+   "vypocet": "230/1000",
+   "vyklad": [
+    "05-vb3"
+   ],
+   "postup": [
+    "Známe U = 230 V a R = 1 000 Ω.",
+    "Ohmův zákon: I = U / R.",
+    "I = 230 V / 1 000 Ω = 0,23 A."
+   ],
+   "omyly": [
+    "",
+    "2,3 A je desetkrát víc. Vyšlo by při odporu těla jen 100 Ω.",
+    "0,023 A je desetkrát méně, ujela desetinná čárka. Vyšlo by při odporu 10 000 Ω.",
+    "4,3 vyjde, když dělíš obráceně, odpor napětím."
+   ]
   },
   {
    "id": "05-b04",
@@ -747,9 +1020,18 @@
     "Křeč v lýtku po námaze"
    ],
    "spravna": 0,
-   "vysvetleni": "Při fibrilaci přestane proudit krev do mozku. Pomůže masáž srdce a co nejrychlejší použití defibrilátoru.",
+   "vysvetleni": "Při fibrilaci se srdeční komory jen chvějí a krev nepumpují. Jednotlivá vlákna svalu se stahují každé jindy, takže srdce se nikdy nestáhne najednou. Do mozku přestane téct krev a člověk do několika sekund ztratí vědomí. Pomáhá stlačování hrudníku a co nejrychlejší výboj z defibrilátoru.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vb4"
+   ],
+   "omyly": [
+    "",
+    "Pravidelný rychlý tep je normální, třeba po běhu. Při fibrilaci žádný pravidelný stah není.",
+    "Zástava krvácení se týká rány a cév, s chodem srdce nemá nic společného.",
+    "Křeč v lýtku je nepříjemná, ale krev proudí dál. Tady jde o srdeční sval."
+   ]
   },
   {
    "id": "05-b05",
@@ -762,9 +1044,18 @@
     "Voda změní proud na stejnosměrný"
    ],
    "spravna": 0,
-   "vysvetleni": "Napětí zůstává stejné, ale podle Ohmova zákona menší odpor znamená větší proud. Proto jsou v koupelnách přísnější pravidla.",
+   "vysvetleni": "Mokrá kůže klade proudu menší odpor, a proto jím při stejném napětí proteče větší proud. Plyne to přímo z Ohmova zákona. Voda s rozpuštěnými solemi vyplní póry v kůži a zvětší plochu dotyku. V koupelnách a mokrých dílnách proto platí přísnější pravidla a nechybí tam proudový chránič.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vb3"
+   ],
+   "omyly": [
+    "",
+    "Napětí v zásuvce drží síť, kolem 230 V je v suchu i ve vlhku.",
+    "Je to naopak, vlhkost odpor kůže snižuje. Vyšší odpor by proud zmenšil.",
+    "Druh proudu určuje zdroj. Voda ze střídavého stejnosměrný neudělá."
+   ]
   },
   {
    "id": "05-b06",
@@ -777,9 +1068,18 @@
     "Izolace vodiče se roztaví na kůži"
    ],
    "spravna": 0,
-   "vysvetleni": "Asi od 10 mA střídavého proudu svaly na předloktí sevřou ruku. Proto je potřeba nejdřív vypnout proud.",
+   "vysvetleni": "Proud stáhne svaly na předloktí do křeče a prsty se kolem vodiče sevřou. Svaly, které ruku zavírají, jsou silnější než ty, které ji otevírají, takže křeč vyhraje. Stačí k tomu asi 10 mA střídavého proudu. Postižený se tedy sám neosvobodí a někdo mu musí nejdřív vypnout proud.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vb4"
+   ],
+   "omyly": [
+    "",
+    "Vodič se při úrazu nestihne tak ohřát, aby se přilepil. Ruku drží vlastní svaly.",
+    "Magnetická síla mezi vodičem a rukou je nepatrná, tělo není z oceli.",
+    "Izolace by se tavila až při velkém přetížení kabelu. Navíc úraz hrozí u holého vodiče, kde izolace chybí."
+   ]
   },
   {
    "id": "05-b07",
@@ -792,9 +1092,18 @@
     "Doba nemá na následky žádný vliv"
    ],
    "spravna": 0,
-   "vysvetleni": "Ochranné přístroje proto vypínají velmi rychle, v koncových obvodech 230 V v síti TN nejpozději do 0,4 s.",
+   "vysvetleni": "Čím déle proud teče, tím větší je nebezpečí, že rozhodí srdce. Srdce má v každém tepu krátký okamžik, kdy je na cizí proud nejcitlivější. Při krátkém zásahu ho proud může minout, při delším ho skoro jistě trefí. Ochranné přístroje proto vypínají rychle, v koncových obvodech 230 V v síti TN nejpozději do 0,4 s.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vb1"
+   ],
+   "omyly": [
+    "",
+    "Na proud si tělo nezvykne. Kůže se naopak postupně poškodí, její odpor klesne a proud ještě vzroste.",
+    "Dokud je zdroj zapnutý, proud sám neklesne. Přerušit ho musí člověk nebo ochranný přístroj.",
+    "Stejný proud, který za okamžik skončí jen leknutím, může při delším působení zabít."
+   ]
   },
   {
    "id": "05-b08",
@@ -807,9 +1116,18 @@
     "16 A"
    ],
    "spravna": 0,
-   "vysvetleni": "Chránič do 30 mA většinou vypne dřív, než proud unikající tělem do země ohrozí život. Je to jen doplňková ochrana: současný dotyk fázového a středního vodiče nepozná. Hodnota 16 A patří jističi.",
+   "vysvetleni": "Chránič u běžných zásuvek smí mít vybavovací proud nejvýš 30 mA. Vypne tak většinou dřív, než proud unikající přes tělo do země ohrozí život. Je to ale jen doplňková ochrana. Když se někdo dotkne fáze a středního vodiče současně, proud se vrací celý a chránič nic nepozná. Proto se i s ním pracuje na vypnutém.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vb5"
+   ],
+   "omyly": [
+    "",
+    "Proud 300 mA už může člověka zabít. Takové chrániče hlídají hlavně požár od vadné izolace.",
+    "3 A je stonásobek dovolené hodnoty. Tělem jich ze zásuvky tolik ani neproteče, takže by chránič nevypnul ani při smrtelném úrazu.",
+    "16 A je běžná hodnota jističe. Hlídá přetížení a zkrat, ale proud v desítkách miliampérů, který teče tělem do země, vůbec nepozná."
+   ]
   },
   {
    "id": "05-b09",
@@ -822,9 +1140,18 @@
     "Schovám ji pro spolužáky"
    ],
    "spravna": 0,
-   "vysvetleni": "Poškozená izolace znamená přímý přístup k živé části. Lepicí páska pevnou izolaci nenahradí.",
+   "vysvetleni": "Prodlužku odpojíš, vyřadíš z používání a označíš, aby ji nikdo omylem nevzal. Prasklinou se dá dostat přímo k vodiči pod napětím a páska pevnou izolaci nenahradí. Technik může vidlici už odpojené prodlužky ustřihnout, potom ji do zásuvky nikdo nezastrčí.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vb6"
+   ],
+   "omyly": [
+    "",
+    "Izolepa není elektrická izolace. Při prvním ohnutí povolí a měď je zase venku.",
+    "V suchu je kůže lepší izolant, ale i tak proteče nebezpečný proud. Prasklina je živá pořád.",
+    "Nebezpečná věc by jen změnila majitele. Úraz by se stal spolužákovi."
+   ]
   },
   {
    "id": "05-b10",
@@ -837,9 +1164,18 @@
     "Malé do 1 000 V, nízké do 22 000 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Střídavé napětí do 50 V je malé, do 1 000 V nízké a nad ním vysoké. U stejnosměrného proudu jsou hranice 120 V a 1 500 V.",
+   "vysvetleni": "Malé střídavé napětí končí na 50 V a nízké na 1 000 V. Nad touto hranicí začíná vysoké napětí. U malého napětí je v suchu riziko úrazu menší, ale nulové není. Domovní síť 230 V a 400 V patří do nízkého napětí, i když je smrtelně nebezpečná. U stejnosměrného proudu jsou meze 120 V a 1 500 V.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vb7"
+   ],
+   "omyly": [
+    "",
+    "230 V a 400 V jsou běžná napětí v síti, ne hranice pásem. Obě patří do nízkého napětí.",
+    "12 V se používá tam, kde je velmi mokro, třeba u vany. Malé napětí ale sahá až do 50 V.",
+    "Na 1 000 V končí nízké napětí, ne malé. A 22 000 V už je vysoké, vede se jím proud k trafostanicím."
+   ]
   },
   {
    "id": "05-c01",
@@ -852,9 +1188,18 @@
     "Začnu s umělým dýcháním"
    ],
    "spravna": 0,
-   "vysvetleni": "Dokud je zasažený součástí obvodu, proud by prošel i tebou. Vypnutí je nejbezpečnější a nejrychlejší pomoc.",
+   "vysvetleni": "Nejdřív vypneš proud jističem nebo hlavním vypínačem, případně vytáhneš vidlici. Dokud je kolega součástí obvodu, prošel by proud i tebou a zraněné osoby by byly dvě. Po vypnutí mu svaly povolí a vodič pustí. Počítej s tím, že může upadnout.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vc1"
+   ],
+   "omyly": [
+    "",
+    "Jeho tělo je pod napětím. Když ho chytíš, proud projde i tebou a křeč ti ruku sevře taky.",
+    "Voda vede proud. Zasáhla by tebe i jeho a odpor jeho kůže by ještě klesl.",
+    "Dokud svírá vodič, nesmí se ho nikdo dotknout. Dýchání přijde na řadu až po vypnutí."
+   ]
   },
   {
    "id": "05-c02",
@@ -867,9 +1212,19 @@
     "Holou rukou, ale jen na okamžik"
    ],
    "spravna": 0,
-   "vysvetleni": "Předmět musí být suchý a nevodivý a ty stojíš na suché podložce. U vysokého napětí se nepřibližuj vůbec a volej pomoc.",
+   "vysvetleni": "Vodič odsuneš suchým nevodivým předmětem, třeba dřevěnou tyčí nebo násadou od koštěte, a sám stojíš na suché podložce. Suché dřevo klade proudu tak velký odpor, že nízké napětí jím nebezpečný proud neprotlačí. U vysokého napětí to neplatí, tam se nepřibližuj a volej pomoc.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vc1",
+    "05-vc2"
+   ],
+   "omyly": [
+    "",
+    "Kov vede proud skvěle. Trubka by tě s vodičem spojila, rychlost nepomůže.",
+    "Mokrá látka proud vede. Předložka je navíc krátká a ruka by zůstala hned u vodiče.",
+    "I okamžik stačí, aby se ruka sevřela a nešla pustit. Holou rukou nikdy."
+   ]
   },
   {
    "id": "05-c03",
@@ -882,9 +1237,19 @@
     "Posadím ho ke zdi a otevřu okno"
    ],
    "spravna": 0,
-   "vysvetleni": "Volej na hlasitý odposlech a stlačuj, operátor tě povede. Lapavé vzdechy nejsou normální dýchání.",
+   "vysvetleni": "Zavoláš 155 na hlasitý odposlech a hned začneš stlačovat hrudník. Kdo nereaguje a nedýchá normálně, tomu nejspíš stojí oběh krve a mozek vydrží jen pár minut. Tvoje ruce krev aspoň trochu rozhýbou, než dorazí sanitka. Lapavé vzdechy tě nesmějí zmást, normální dýchání to není.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vc3",
+    "05-vc4"
+   ],
+   "omyly": [
+    "",
+    "Na bok patří jen člověk, který normálně dýchá. Tady by čekáním ubíhaly minuty bez kyslíku.",
+    "Člověk v bezvědomí neumí polykat a mohl by se udusit. Pít se mu nesmí dávat nic.",
+    "Vsedě se hrudník stlačovat nedá a čerstvý vzduch nepomůže, když srdce nepumpuje krev."
+   ]
   },
   {
    "id": "05-c04",
@@ -897,9 +1262,18 @@
     "200krát za minutu"
    ],
    "spravna": 0,
-   "vysvetleni": "Zhruba dvakrát za sekundu. Podle doporučení Evropské resuscitační rady do hloubky aspoň 5 cm a nejvýš 6 cm.",
+   "vysvetleni": "Hrudník stlačuješ 100 až 120krát za minutu, tedy skoro dvakrát za sekundu. Při pomalejším tlačení se do mozku dostane málo krve a při rychlejším se srdce mezi stlačeními nestihne naplnit. Hloubka je aspoň 5 cm a nejvýš 6 cm. Po každém stlačení nech hrudník úplně povolit.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vc4"
+   ],
+   "omyly": [
+    "",
+    "20 až 30krát za minutu je moc pomalu, jedno stlačení za dvě až tři sekundy oběh krve neudrží.",
+    "60 až 70krát za minutu tluče zdravé srdce v klidu. Stlačování zvenku je méně účinné, proto musí být rychlejší.",
+    "Při 200 za minutu se srdce mezi stlačeními nenaplní krví a ty se za chvíli vyčerpáš."
+   ]
   },
   {
    "id": "05-c05",
@@ -912,9 +1286,18 @@
     "10 stlačení a 1 vdech"
    ],
    "spravna": 0,
-   "vysvetleni": "Kdo umělé dýchání neumí nebo nechce dělat, stlačuje hrudník bez přerušování. Je to vždy lepší než nic.",
+   "vysvetleni": "Střídá se 30 stlačení a 2 vdechy. Krev v těle má na začátku ještě zásobu kyslíku, takže nejdůležitější je hýbat s ní a přestávky na dýchání držet krátké. Kdo umělé dýchání neumí nebo nechce dělat, stlačuje bez přerušování. Je to vždycky lepší než nedělat nic.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vc4"
+   ],
+   "omyly": [
+    "",
+    "Po 15 stlačeních by přišla pauza na pět vdechů moc brzy a krev by stála. Častější vdechy patří k resuscitaci dětí.",
+    "Dvě stlačení krev nerozproudí a vdechovat kyslík nemá smysl, když ho nemá co roznést.",
+    "Vdech po každých 10 stlačeních znamená moc častých přestávek. U dospělého se dýchá až po 30."
+   ]
   },
   {
    "id": "05-c06",
@@ -927,9 +1310,18 @@
     "Jen ten, komu to povolí záchranka"
    ],
    "spravna": 0,
-   "vysvetleni": "AED hlasem vede krok za krokem a výboj dá jen tehdy, když je potřeba. Při analýze rytmu ani při výboji se pacienta nikdo nesmí dotýkat.",
+   "vysvetleni": "AED smí použít každý, i když ho vidí poprvé. Přístroj hlasem vede krok za krokem, sám vyhodnotí rytmus srdce a výboj dá jen tehdy, když je potřeba. Zdravému srdci výboj nepustí. Při analýze rytmu ani při výboji se pacienta nikdo nesmí dotýkat.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vc5"
+   ],
+   "omyly": [
+    "",
+    "Rytmus nevyhodnocuje člověk, ale přístroj. Čekat na lékaře by znamenalo ztratit minuty, které rozhodují.",
+    "Kurz první pomoci je užitečný, ale podmínkou není. AED je udělaný právě pro lidi bez něj.",
+    "Záchranka ti po telefonu poradí a často řekne, kde AED visí. Povolení od ní ale nepotřebuješ."
+   ]
   },
   {
    "id": "05-c07",
@@ -942,9 +1334,18 @@
     "Mokrým ručníkem"
    ],
    "spravna": 0,
-   "vysvetleni": "Voda i pěna vedou proud a mohly by hasiče zabít. CO₂ navíc nezanechá zbytky, prášek elektroniku zanese.",
+   "vysvetleni": "Rozvaděč, který nejde vypnout, hasíš přístrojem CO₂ nebo práškovým. Ani jedna z těch látek nevede proud, takže se napětí nedostane až k tobě. CO₂ po sobě navíc nic nenechá, prášek elektroniku zanese. Zkontroluj štítek a drž odstup. Při pochybnostech odejdi a volej 150.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vc6"
+   ],
+   "omyly": [
+    "",
+    "Voda z hadice vede proud. Napětí by po ní mohlo dojít až k tomu, kdo hadici drží.",
+    "Pěna je hlavně voda, takže proud vede taky. Pěnový přístroj patří na dřevo a hořlavé kapaliny bez napětí.",
+    "Mokrý ručník vede proud a musíš s ním až k ohni. Hrozí úraz proudem i popálení."
+   ]
   },
   {
    "id": "05-c08",
@@ -957,9 +1358,18 @@
     "Ať si změří tep, a když je v normě, nic neřeší"
    ],
    "spravna": 0,
-   "vysvetleni": "Poruchy srdečního rytmu se mohou objevit s odstupem. Úraz se také hlásí vedoucímu a zapíše do knihy úrazů.",
+   "vysvetleni": "Pošleš ho k lékaři, i když se cítí dobře. Poruchy srdečního rytmu se mohou objevit s odstupem a popáleniny uvnitř těla nejsou vidět. Lékař natočí EKG a rozhodne, jestli je potřeba kolegu sledovat. Úraz se také ohlásí vedoucímu a zapíše do knihy úrazů.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vc7"
+   ],
+   "omyly": [
+    "",
+    "Káva srdce ještě povzbudí a u práce s elektřinou by mohl zkolabovat. Nejdřív vyšetření.",
+    "Doma o samotě by mu při potížích se srdcem nikdo nepomohl.",
+    "Normální tep teď nic nezaručuje. Porucha rytmu může přijít později a sám ji poznat nemusí."
+   ]
   },
   {
    "id": "05-c09",
@@ -972,9 +1382,18 @@
     "156"
    ],
    "spravna": 0,
-   "vysvetleni": "155 je záchranka, 150 hasiči, 158 policie a 156 městská policie. Na jednotné evropské číslo 112 se dovoláš také.",
+   "vysvetleni": "Zdravotnická záchranná služba má číslo 155. Ozve se přímo zdravotnický dispečer, který pošle sanitku a po telefonu tě vede při první pomoci. Dovoláš se i na jednotné evropské číslo 112, to funguje v celé Evropské unii. U úrazu je ale 155 nejkratší cesta.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vc3"
+   ],
+   "omyly": [
+    "",
+    "150 mají hasiči. Volá se k požáru nebo k vyproštění z auta.",
+    "158 je Policie České republiky, třeba při krádeži nebo napadení.",
+    "156 je městská policie, řeší hlavně pořádek ve městě."
+   ]
   },
   {
    "id": "05-c10",
@@ -987,9 +1406,18 @@
     "Počkám vedle něj na energetiky"
    ],
    "spravna": 0,
-   "vysvetleni": "Kolem místa, kde se vodič dotýká země, vzniká krokové napětí. Zařízení se také může samo znovu zapnout. Přibližovat se smí jen energetici.",
+   "vysvetleni": "Držíš se dál, varuješ ostatní a voláš 112. Kolem místa, kde se drát dotýká země, je napětí i v půdě. S každým krokem máš nohy na místech s různým napětím a proud jde jednou nohou nahoru a druhou dolů. Vedení se může samo znovu zapnout. Přiblížit se smí jen energetici.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "05-vc2"
+   ],
+   "omyly": [
+    "",
+    "Dřevo u vysokého napětí nestačí, zvlášť vlhká větev. Krokové napětí tě navíc může zasáhnout dřív, než k drátu dojdeš.",
+    "Přecházet přes drát znamená vstoupit tam, kde je krokové napětí nejsilnější.",
+    "Vedle drátu je v půdě napětí největší. Na energetiky se čeká z bezpečné vzdálenosti."
+   ]
   }
  ],
  "zdroje": [

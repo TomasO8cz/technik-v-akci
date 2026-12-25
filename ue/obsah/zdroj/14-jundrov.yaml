@@ -144,154 +144,124 @@ otazky:
   - o: "Kterým směrem dioda propouští proud?"
     s: "Od anody ke katodě"
     n: ["Od katody k anodě", "Oběma směry stejně", "Jen když je zahřátá nad 100 °C"]
-    v: "Anoda musí být kladnější než katoda. Katodu na pouzdru označuje proužek."
   - o: "Jaký úbytek napětí má křemíková dioda v propustném směru?"
     s: "Asi 0,7 V"
     n: ["Asi 7 V", "Asi 0,07 V", "Stejný jako napětí zdroje"]
-    v: "Úbytek se s proudem mění jen málo. Schottkyho dioda má asi 0,3 V, proto se méně zahřívá."
   - o: "LED s napětím 2 V a proudem 10 mA připojuješ na 5 V. Jaký rezistor potřebuješ?"
     s: "300 Ω"
     n: ["500 Ω", "30 Ω", "200 Ω"]
-    v: "Na rezistoru zbude 5 V − 2 V = 3 V a R = 3 V / 0,01 A = 300 Ω."
     vyp: "(5-2)/0.01"
     d: 2
   - o: "Proč LED potřebuje předřadný rezistor?"
     s: "Malé zvýšení napětí by prudce zvýšilo její proud"
     n: ["Bez rezistoru by svítila jinou barvou", "Rezistor zvyšuje napětí, aby se rozsvítila", "Rezistor mění střídavý proud na stejnosměrný"]
-    v: "V propustném směru proud s napětím roste velmi strmě. Rezistor ho udrží v bezpečných mezích."
   - o: "Co dělá Zenerova dioda?"
     s: "V závěrném směru udržuje skoro stálé napětí"
     n: ["V propustném směru zesiluje proud", "Mění světlo na elektřinu", "Zvyšuje napětí na dvojnásobek"]
-    v: "Po překročení Zenerova napětí začne vést a drží ho. Používá se na jednoduchou stabilizaci a ochranu vstupů."
     d: 2
   - o: "Jak multimetrem v testu diody poznáš zdravou křemíkovou diodu?"
     s: "Jedním směrem asi 0,6 V, druhým OL"
     n: ["Oběma směry nula", "Oběma směry OL", "Oběma směry stejných 0,6 V"]
-    v: "Nula v obou směrech znamená proraženou diodu, OL v obou směrech přerušenou."
     d: 2
   - o: "Čím vznikne polovodič typu N?"
     s: "Příměsí, která přidá volné elektrony"
     n: ["Příměsí, která přidá díry", "Zahřátím čisté mědi", "Nabitím krystalu baterií"]
-    v: "Do křemíku se přidá prvek s pěti valenčními elektrony, třeba fosfor. Typ P vznikne prvkem se třemi, například borem."
     d: 2
   - o: "Tři bílé LED po 3 V jsou v sérii na 12 V a mají mít 20 mA. Jaký rezistor?"
     s: "150 Ω"
     n: ["450 Ω", "600 Ω", "15 Ω"]
-    v: "Diody spotřebují 3 · 3 V = 9 V, na rezistoru zbudou 3 V a R = 3 V / 0,02 A = 150 Ω."
     vyp: "(12-3*3)/0.02"
     d: 3
     cas: 120
   - o: "K čemu se v napájení přístroje používá dioda v sérii se vstupem?"
     s: "Chrání před přepólováním"
     n: ["Zvyšuje napájecí napětí", "Šetří energii baterie", "Měří odebíraný proud"]
-    v: "Když zaměníš plus a mínus, dioda nevede a přístroj zůstane celý. Cenou je úbytek asi 0,3 až 0,7 V."
     d: 2
   - o: "Která součástka mění světlo na elektrický proud?"
     s: "Fotodioda"
     n: ["Zenerova dioda", "Svítivá dioda v propustném směru", "Varistor"]
-    v: "Dopadající světlo uvolňuje na přechodu PN nosiče náboje. Na stejném principu pracuje i solární článek."
   "Usměrnění a vyhlazení":
   - o: "Kolik diod má Graetzův můstek?"
     s: "4"
     n: ["1", "2", "6"]
-    v: "Čtyři diody jsou zapojené tak, že proud zátěží teče v obou půlvlnách stejným směrem. Šest diod má třífázový můstek."
   - o: "Jaký kmitočet má zvlnění za můstkovým usměrňovačem v síti 50 Hz?"
     s: "100 Hz"
     n: ["50 Hz", "25 Hz", "200 Hz"]
-    v: "Využijí se obě půlvlny, takže se tvar opakuje dvakrát za periodu: 2 · 50 Hz = 100 Hz."
     vyp: "2*50"
     d: 2
   - o: "Transformátor dává 24 V efektivních. Na jaké napětí se naprázdno nabije kondenzátor za můstkem? (úbytek diod 1,4 V)"
     s: "Asi 32,5 V"
     n: ["Asi 22,6 V", "24 V", "Asi 35,3 V"]
-    v: "Vrchol je 1,414 · 24 V = 33,9 V a dvě diody uberou 1,4 V, zbývá asi 32,5 V. Kondenzátor proto zvol na vyšší napětí."
     vyp: "sqrt(2)*24-1.4"
     d: 3
     cas: 120
   - o: "K čemu je kondenzátor za usměrňovačem?"
     s: "V mezerách mezi půlvlnami dodává proud a vyhlazuje napětí"
     n: ["Mění střídavé napětí na stejnosměrné místo diod", "Omezuje proud zátěže na bezpečnou hodnotu", "Odděluje výstup od sítě kvůli bezpečnosti"]
-    v: "Nabije se na vrcholu a mezi vrcholy se vybíjí do zátěže. Čím větší kapacita, tím menší zvlnění."
   - o: "Zdroj dává 1 A, zvlnění má kmitočet 100 Hz a kondenzátor má 5 000 µF. Jaké je přibližně zvlnění?"
     s: "Asi 2 V"
     n: ["Asi 0,02 V", "Asi 20 V", "Asi 0,2 V"]
-    v: "ΔU ≈ I / (f · C) = 1 / (100 · 0,005) = 2 V. Je to horní odhad, který pro návrh stačí."
     vyp: "1/(100*5000e-6)"
     d: 3
     cas: 120
   - o: "Zesilovač začal bručet na 100 Hz. Co je nejpravděpodobnější závada?"
     s: "Vyschlý kondenzátor zdroje"
     n: ["Přepálená kontrolka", "Vadný reproduktor", "Špatně stíněný kabel, který chytá 50 Hz"]
-    v: "Kapacita elektrolytu stářím klesá a zvlnění proniká do zvuku. Kmitočet 100 Hz ukazuje právě na můstkový zdroj."
     d: 2
   - o: "Kolik diod vede v můstku současně?"
     s: "Dvě"
     n: ["Jedna", "Tři", "Všechny čtyři"]
-    v: "V každé půlvlně vede jedna dvojice. Proto se na můstku ztratí dvakrát asi 0,7 V."
     d: 2
   - o: "Co je nevýhoda jednocestného usměrňovače?"
     s: "Využije jen jednu půlvlnu a má velké zvlnění"
     n: ["Potřebuje čtyři diody a dva transformátory", "Dává na výstupu střídavé napětí", "Funguje jen na kmitočtu nad 1 kHz"]
-    v: "Kondenzátor se dobíjí jen padesátkrát za sekundu, takže mezi vrcholy stihne víc poklesnout. Hodí se jen pro malé odběry."
   - o: "Proč nesmíš kapacitu za usměrňovačem zvětšit bez rozmyslu?"
     s: "Nabíjecí proud při zapnutí může zničit diody"
     n: ["Výstupní napětí by kleslo na polovinu", "Diody by přestaly usměrňovat", "Zvlnění by se zvětšilo"]
-    v: "Vybitý kondenzátor je pro diody v první chvíli skoro zkrat. Velké zdroje proto mají omezovač nárazového proudu."
     d: 3
   - o: "V můstku je jedna dioda přerušená. Jak se zdroj chová?"
     s: "Jako jednocestný, zvlnění vzroste"
     n: ["Nedává vůbec žádné napětí", "Dává dvojnásobné napětí", "Okamžitě vypne jistič"]
-    v: "Jedna půlvlna chybí, zbylá dvojice pracuje dál. Prozradí to zvlnění 50 Hz místo 100 Hz. Proražená dioda by naopak způsobila zkrat."
     d: 3
   "Zdroje a bezpečnost":
   - o: "Co znamená galvanické oddělení nabíječky?"
     s: "Mezi sítí a výstupem není žádné vodivé spojení"
     n: ["Nabíječka má odnímatelný kabel", "Nabíječka je v plastovém krytu", "Na výstupu je stejnosměrné napětí"]
-    v: "Energie přechází magnetickým polem transformátoru a informace světlem optočlenu. Bez oddělení by na telefonu mohlo být síťové napětí."
   - o: "Která součástka přenáší ve zdroji zpětnou vazbu bez vodivého spojení?"
     s: "Optočlen"
     n: ["Rezistor", "Pojistka", "Elektrolytický kondenzátor"]
-    v: "Uvnitř je svítivá dioda a fototranzistor, mezi nimi izolace. Signál jde světlem, proud ne."
     d: 2
   - o: "Lineární stabilizátor dělá z 12 V napětí 5 V při proudu 0,5 A. Kolik tepla v něm vzniká?"
     s: "3,5 W"
     n: ["2,5 W", "6 W", "8,5 W"]
-    v: "Ztratí se rozdíl napětí krát proud: (12 V − 5 V) · 0,5 A = 3,5 W. Potřebuje chladič."
     vyp: "(12-5)*0.5"
     d: 2
   - o: "Jakou účinnost má lineární stabilizátor z 12 V na 5 V?"
     s: "Asi 42 %"
     n: ["Asi 58 %", "Asi 90 %", "Asi 24 %"]
-    v: "Proud je na vstupu i výstupu skoro stejný, takže η = 5 V / 12 V = 0,417, tedy asi 42 %. Snižující měnič mívá kolem 90 %."
     vyp: "5/12*100"
     d: 3
   - o: "Proč je spínaný zdroj menší a lehčí než zdroj s klasickým transformátorem?"
     s: "Pracuje na vysokém kmitočtu a stačí mu malé trafo"
     n: ["Nemá žádný transformátor ani cívku", "Má vinutí z hliníku místo mědi", "Dodává jen čtvrtinový výkon"]
-    v: "Síťové napětí se usměrní a rozseká na desítky až stovky kilohertzů. Při vyšším kmitočtu stačí menší jádro."
     d: 2
   - o: "Podle čeho poznáš podezřelou nabíječku?"
     s: "Bez výrobce a návodu, nápadně levná a lehká"
     n: ["Má černý kryt a krátký kabel", "Má na štítku uvedené vstupní i výstupní napětí", "Má dva výstupy USB místo jednoho"]
-    v: "Poctivý prodejce uvádí výrobce nebo dovozce a technické údaje. Lehká nabíječka nemá pořádný transformátor ani filtr."
   - o: "Stačí značka CE na obalu jako důkaz bezpečnosti?"
     s: "Ne, je to jen prohlášení výrobce a dá se zfalšovat"
     n: ["Ano, uděluje ji stát po zkouškách každého kusu", "Ano, bez ní se výrobek nesmí prodávat", "Ano, pokud je u ní číslo zkušebny"]
-    v: "Značkou CE výrobce prohlašuje, že výrobek splňuje předpisy EU. Kdo podvádí, natiskne ji také. Důležitý je i výrobce, dovozce a dokumentace."
     d: 2
   - o: "Kam nahlásíš výrobek, který dal člověku ránu?"
     s: "České obchodní inspekci"
     n: ["Českému telekomunikačnímu úřadu", "Hygienické stanici", "Provozovateli elektrárny"]
-    v: "ČOI kontroluje bezpečnost spotřebních výrobků a může nařídit stažení z prodeje. Výrobek si schovej jako důkaz a dál ho nepoužívej."
   - o: "Zdroj má na štítku výstup 5 V a 2 A. Jaký největší výkon může dodat?"
     s: "10 W"
     n: ["2,5 W", "7 W", "460 W"]
-    v: "P = U · I = 5 V · 2 A = 10 W."
     vyp: "5*2"
   - o: "Snižující měnič má účinnost 90 % a dodává 12 V a 3 A. Jaký příkon odebírá?"
     s: "40 W"
     n: ["32,4 W", "36 W", "3,6 W"]
-    v: "Výstupní výkon je 12 V · 3 A = 36 W a příkon 36 W / 0,9 = 40 W. Rozdíl 4 W je teplo."
     vyp: "12*3/0.9"
     d: 3
 zaver:

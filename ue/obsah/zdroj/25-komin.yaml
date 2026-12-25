@@ -148,164 +148,134 @@ otazky:
   - o: "Čím se řídí tranzistor IGBT?"
     s: "Napětím na hradle"
     n: ["Proudem do báze", "Teplotou chladiče", "Světlem dopadajícím na čip"]
-    v: "Hradlo je izolované, stačí mu napětí a skoro žádný trvalý proud. V tom se IGBT podobá tranzistoru MOSFET."
     d: 1
   - o: "Tyristor vede stejnosměrný proud. Co se stane, když odpojíš jeho řídicí elektrodu?"
     s: "Povede dál"
     n: ["Hned vypne", "Začne vést opačným směrem", "Bude spínat s kmitočtem 50 Hz"]
-    v: "Tyristor stačí zapnout krátkým impulzem. Vypne, až když proud klesne pod přídržnou hodnotu. Ve střídavé síti se to stane samo."
     d: 2
   - o: "Proč je pro pulzní měnič trolejbusu IGBT vhodnější než běžný tyristor?"
     s: "Dá se kdykoli vypnout hradlem"
     n: ["Má v sepnutém stavu nulový úbytek", "Snese vyšší napětí než tyristor", "Po zapnutí vede i bez napětí na hradle"]
-    v: "Tyristor ve stejnosměrném obvodu potřebuje k vypnutí pomocné obvody. IGBT se vypíná hradlem a zvládne vyšší kmitočet."
     d: 2
   - o: "Kolik spínačů má základní třífázový střídač?"
     s: "Šest"
     n: ["Tři", "Čtyři", "Dvanáct"]
-    v: "Každá ze tří fází má jeden spínač k plus pólu a jeden k minus pólu: 3 · 2 = 6."
     d: 1
   - o: "Co by způsobilo současné sepnutí horního a dolního spínače v jedné větvi střídače?"
     s: "Zkrat stejnosměrného napájení"
     n: ["Dvojnásobné napětí na motoru", "Zpomalení motoru na polovinu", "Přechod na rekuperaci"]
-    v: "Proud by šel z plusu na minus přímo přes oba spínače. Proto se mezi přepnutím vkládá krátká mrtvá doba."
     d: 2
   - o: "Proč mají moduly pro trolej 600 V jmenovité napětí třeba 1 200 V?"
     s: "Kvůli kolísání troleje a špičkám při vypínání"
     n: ["Protože ve třech fázích se napětí sečte na 1 800 V", "Aby šel trolejbus zapojit i na 1 200 V", "Protože vyšší číslo znamená menší ztráty"]
-    v: "V troleji bývá i 720 V. Při rychlém vypnutí proudu navíc indukčnost obvodu vytvoří špičku, která se k napětí přičte."
     d: 3
   - o: "Měnič spíná napětí 600 V tak, že je zapnuto čtvrtinu doby. Jaké je střední napětí?"
     s: "150 V"
     n: ["600 V", "300 V", "450 V"]
-    v: "Střední hodnota je napětí krát poměrná doba zapnutí: 600 V · 0,25 = 150 V."
     vyp: "600 * 0.25"
     d: 1
   - o: "Na sepnutém IGBT je 2 V a teče jím 150 A. Jaký tepelný výkon v něm při trvalém sepnutí vzniká?"
     s: "300 W"
     n: ["75 W", "150 W", "90 kW"]
-    v: "P = U · I = 2 V · 150 A = 300 W. Proto má modul velký chladič. Vypnutý prvek má napětí, ale skoro žádný proud."
     vyp: "2 * 150"
     d: 2
   - o: "K čemu je u každého IGBT v měniči zapojená dioda v opačném směru?"
     s: "Vede proud indukčnosti, když spínač vypne"
     n: ["Svítí, když je spínač v pořádku", "Zvyšuje napětí troleje", "Měří teplotu chladiče"]
-    v: "Proud ve vinutí motoru se nemůže zastavit skokem. Dioda mu dá cestu, a při rekuperaci jí teče energie zpátky."
     d: 3
   - o: "Měnič je odpojený od troleje. Kdy se do něj smí sáhnout?"
     s: "Po době z návodu a po změření napětí"
     n: ["Hned, protože sběrače jsou dole", "Hned, jakmile zhasne displej", "Po zkratování kondenzátoru šroubovákem"]
-    v: "Kondenzátory drží nebezpečné napětí i minuty. Zkratovat je nástrojem je nebezpečné, vznikne oblouk."
     d: 1
   "Stejnosměrný motor":
   - o: "Co dělá komutátor stejnosměrného motoru?"
     s: "Přepíná směr proudu ve vinutí kotvy"
     n: ["Mění střídavou síť na stejnosměrnou", "Měří otáčky pro tachometr", "Chladí kotvu proudem vzduchu"]
-    v: "Díky přepínání působí síla na vinutí stále ve stejném smyslu otáčení. Bez něj by se kotva po části otáčky zastavila."
     d: 1
   - o: "Z čeho bývají kartáče, které přivádějí proud na komutátor?"
     s: "Z uhlíku"
     n: ["Z hliníku", "Z tvrdé oceli", "Z keramiky"]
-    v: "Uhlík vede proud, dobře klouže a je měkčí než měď. Opotřebí se tedy levný kartáč, a ne drahý komutátor."
     d: 1
   - o: "Kotva motoru má odpor 0,2 Ω. Jaký proud by jí tekl hned po přímém připojení na 600 V?"
     s: "3 000 A"
     n: ["120 A", "1 200 A", "300 A"]
-    v: "Motor ještě stojí, takže nemá protinapětí: I = 600 V / 0,2 Ω = 3 000 A. Proto se rozběhový proud musí omezit."
     vyp: "600 / 0.2"
     d: 2
   - o: "Motor s kotvou 0,2 Ω běží na 600 V a indukuje se v něm 570 V. Jaký proud odebírá?"
     s: "150 A"
     n: ["3 000 A", "2 850 A", "30 A"]
-    v: "Na odpor zbývá 600 − 570 = 30 V. Proud je tedy 30 V / 0,2 Ω = 150 A."
     vyp: "(600 - 570) / 0.2"
     d: 3
     cas: 120
   - o: "Proč proud stejnosměrného motoru po rozběhu klesne?"
     s: "Roste protinapětí indukované v kotvě"
     n: ["Klesá napětí v trolejovém vedení", "Kartáče se teplem odpojují od lamel", "Zmenšuje se odpor vinutí kotvy"]
-    v: "Otáčející se kotva pracuje zároveň jako generátor. Její napětí působí proti síti, takže na odporu zbývá menší rozdíl."
     d: 2
   - o: "Proč se do trolejbusů a tramvají hodil sériový motor?"
     s: "Má velký záběrový moment"
     n: ["Nepotřebuje kartáče", "Drží stálé otáčky při každé zátěži", "Při brzdění se sám odpojí"]
-    v: "Buzením teče stejný proud jako kotvou. Při rozjezdu je proud velký, takže je silné pole i moment."
     d: 2
   - o: "Čím je nebezpečný sériový motor spuštěný úplně bez zátěže?"
     s: "Může se roztočit nad dovolené otáčky"
     n: ["Začne se točit střídavě oběma směry", "Zastaví se a vypne pojistky", "Vypadne jistič kvůli velkému proudu"]
-    v: "Bez zátěže klesne proud, tím i buzení, a slabší pole znamená vyšší otáčky. Odstředivá síla může kotvu poškodit."
     d: 3
   - o: "Nové kartáče silně jiskří. Co patří k pravděpodobným příčinám?"
     s: "Slabý přítlak nebo poškrábaný komutátor"
     n: ["Příliš velký průřez přívodního kabelu", "Malé napětí v troleji", "Příliš nízké otáčky motoru"]
-    v: "Kartáč, který poskakuje, přerušuje proud a při každém odskoku vznikne oblouk. Pomůže správná směs, přítlak a hladký povrch."
     d: 1
   - o: "Rozjezdové odpory nahradil pulzní měnič. Co se tím hlavně zlepšilo?"
     s: "Při rozjezdu se neprotápí tolik energie"
     n: ["Motor dosáhne vyšších otáček", "V troleji může být střídavý proud", "Motor má hned při rozjezdu plné protinapětí"]
-    v: "Odpor sráží napětí a mění ho v teplo. Měnič napětí spíná v pulzech, takže ztráty jsou mnohem menší a rozjezd plynulejší."
     d: 2
   - o: "Proč mají dnešní trolejbusy většinou asynchronní motory?"
     s: "Nemají komutátor, takže stačí méně údržby"
     n: ["Dají se připojit přímo k troleji bez měniče", "Dají se brzdit jen mechanicky", "Mají větší kartáče, které déle vydrží"]
-    v: "Dříve je nešlo na stejnosměrné troleji dobře řídit. To změnily až výkonové měniče, které z ní udělají třífázové napětí."
     d: 1
   "Trolej a rekuperace":
   - o: "Proč má trolejbus dva trolejové dráty a tramvaj jen jeden?"
     s: "Tramvaj má jako druhý pól kolejnice"
     n: ["Trolejbus jezdí na střídavý proud", "Druhý drát je záložní pro případ poruchy", "Trolejbus potřebuje dvojnásobné napětí"]
-    v: "Proud potřebuje cestu tam i zpátky. Trolejbus na pneumatikách se kolejnic nedotýká, takže má plus i minus nahoře."
     d: 1
   - o: "Hlídač izolace trolejbusu hlásí poruchu a vůz je pod trolejí. Co se udělá jako první?"
     s: "Stáhnou a zajistí se sběrače"
     n: ["Karoserie se vyzkouší rukou", "Cestující rychle vystoupí předními dveřmi", "Řidič odjede do nejbližší zastávky"]
-    v: "Karoserie může být proti zemi pod napětím. Kdo by z vozu vystupoval, dotkl by se současně vozu i země. Odpojení je první krok."
     d: 2
   - o: "Proč je porucha izolace trolejbusu nebezpečná hlavně pro toho, kdo stojí na chodníku?"
     s: "Dotkne se současně karoserie i země"
     n: ["Na chodníku je vyšší napětí než ve voze", "Pneumatiky vedou proud do chodníku", "Sběrače jiskří vždy směrem k chodníku"]
-    v: "Pneumatiky karoserii izolují. Kdo stojí na zemi a sáhne na vůz, uzavře obvod svým tělem. Proto se používá dvojitá izolace."
     d: 2
   - o: "Čím se při rekuperačním brzdění stává motor trolejbusu?"
     s: "Generátorem"
     n: ["Transformátorem", "Akumulátorem", "Usměrňovačem"]
-    v: "Setrvačnost vozu otáčí motorem a ten mění pohybovou energii na elektrickou. Vůz tím zároveň brzdí."
     d: 1
   - o: "Trolejbus váží 18 t a jede 10 m/s. Jakou má pohybovou energii?"
     s: "900 kJ"
     n: ["90 kJ", "180 kJ", "1 800 kJ"]
-    v: "E = ½ · m · v² = 0,5 · 18 000 · 10² = 900 000 J, tedy 900 kJ. Kdo zapomene na polovinu, dostane dvojnásobek."
     vyp: "0.5 * 18000 * 10 ** 2 / 1000"
     d: 2
     cas: 120
   - o: "Při brzdění se uvolní 900 kJ. Kolik je to kilowatthodin?"
     s: "0,25 kWh"
     n: ["0,9 kWh", "2,5 kWh", "4 kWh"]
-    v: "Jedna kilowatthodina je 3 600 kJ. Když 900 vydělíš 3 600, vyjde čtvrtina, tedy 0,25 kWh. Část se ztratí v motoru a měniči."
     vyp: "900 / 3600"
     d: 2
   - o: "Kam jde energie z brzdění, když ji nemůže přijmout trolej ani baterie?"
     s: "Do brzdového odporníku, kde se změní v teplo"
     n: ["Do palubní sítě 24 V, která ji celou spotřebuje", "Zpátky do motoru, který vůz znovu rozjede", "Do uzemnění přes karoserii"]
-    v: "Trolej energii přijme, jen když ji někdo odebírá. Jinak by napětí nebezpečně stoupalo, proto ji odporník bezpečně zmaří."
     d: 2
   - o: "Trolejbus odebírá při 600 V proud 200 A. Jaký je jeho příkon?"
     s: "120 kW"
     n: ["12 kW", "208 kW", "1 200 kW"]
-    v: "P = U · I = 600 V · 200 A = 120 000 W = 120 kW. Trolej je stejnosměrná, proto se nenásobí √3 ani účiníkem."
     vyp: "600 * 200 / 1000"
     d: 1
   - o: "Na začátku úseku je 600 V. Vedení má celkem 0,15 Ω a vůz bere 200 A. Kolik má na sběračích?"
     s: "570 V"
     n: ["600 V", "585 V", "630 V"]
-    v: "Úbytek je 0,15 Ω · 200 A = 30 V. Na sběračích zbude 600 − 30 = 570 V."
     vyp: "600 - 0.15 * 200"
     d: 2
   - o: "Na ulici leží spadlý trolejový drát. Co uděláš?"
     s: "Zůstanu daleko, varuji ostatní a zavolám 112"
     n: ["Odsunu ho suchou větví ke kraji vozovky", "Zkoušečkou ověřím, jestli je pod napětím", "Překročím ho, když se nehýbe"]
-    v: "Drát může být pod napětím, i když nejiskří. Napětí je i v zemi kolem něj. Vypnout ho může jen provozovatel."
     d: 1
 zaver:
 - mila: "Těch pět modulů jsem dala do vitríny. Pod ně napíšu: takhle ne."

@@ -151,161 +151,131 @@ otazky:
   - o: "Čtyřpólový motor je připojený k síti 50 Hz. Jaké má synchronní otáčky?"
     s: "1 500 ot/min"
     n: ["3 000 ot/min", "1 000 ot/min", "750 ot/min"]
-    v: "Čtyři póly jsou dvě pólové dvojice: 60 · 50 / 2 = 1 500 otáček za minutu."
     vyp: "60 * 50 / 2"
     d: 1
   - o: "Točivé pole má 1 500 ot/min, rotor se točí 1 440 ot/min. Jaký je skluz?"
     s: "4 %"
     n: ["6 %", "2,5 %", "96 %"]
-    v: "Skluz je (1 500 − 1 440) / 1 500 = 0,04, tedy 4 %."
     vyp: "(1500 - 1440) / 1500 * 100"
     d: 2
   - o: "Proč se rotor asynchronního motoru netočí stejně rychle jako pole statoru?"
     s: "Bez skluzu by se v rotoru nic neindukovalo"
     n: ["Ložiska by takovou rychlost nevydržela", "Rotor má méně pólů než stator", "Síť by mu nestačila dodat napětí"]
-    v: "Proud v rotoru vzniká jen tehdy, když se pole vůči rotoru pohybuje. Při stejných otáčkách by motor neměl žádný moment."
     d: 2
   - o: "Třífázový motor se točí obráceně. Jak to opravíš?"
     s: "Po vypnutí prohodím dvě fáze"
     n: ["Po vypnutí posunu všechny tři fáze o jednu", "Přepojím ho z hvězdy do trojúhelníku", "Prohodím fázi se středním vodičem"]
-    v: "Prohozením dvou fází se obrátí směr točivého pole. Když posuneš všechny tři dokola, pořadí fází zůstane stejné."
     d: 1
   - o: "Proč je motor s kotvou nakrátko tak spolehlivý?"
     s: "Nemá kartáče ani komutátor"
     n: ["Má rotor z trvalého magnetu", "Točí se přesně synchronně", "Nepotřebuje chlazení"]
-    v: "V rotoru je jen klec z tyčí spojených na koncích. Proud se do ní indukuje, nic se neotírá a opotřebují se hlavně ložiska."
     d: 1
   - o: "Na štítku motoru je 230/400 V, trojúhelník/hvězda. Jak ho zapojíš do sítě 3 × 400 V?"
     s: "Do hvězdy"
     n: ["Do trojúhelníku", "Mezi dvě fáze", "Do naší sítě nejde zapojit"]
-    v: "Jedno vinutí snese 230 V. Ve hvězdě dostane 400 V / √3, tedy asi 230 V. V trojúhelníku by dostalo 400 V a shořelo by."
     d: 2
   - o: "Zatíženému motoru za chodu vypadne jedna fáze. Co se obvykle stane?"
     s: "Bere větší proud a přehřívá se"
     n: ["Začne se točit na druhou stranu", "Zrychlí, protože má menší odpor", "Poběží stejně, jen tišeji"]
-    v: "Zbylé fáze musí dodat celý výkon, proto v nich stoupne proud. Vypnout ho má správně nastavená ochrana motoru."
     d: 2
   - o: "Motor má na hřídeli výkon 4 kW a účinnost 80 %. Jaký činný příkon bere ze sítě?"
     s: "5 kW"
     n: ["3,2 kW", "4 kW", "4,8 kW"]
-    v: "Příkon je výkon dělený účinností: 4 kW / 0,8 = 5 kW. Zbylý kilowatt se změní v teplo."
     vyp: "4 / 0.8"
     d: 2
   - o: "Jaký proud bere motor s kotvou nakrátko při přímém rozběhu?"
     s: "Několikanásobek jmenovitého"
     n: ["Přesně jmenovitý", "Asi polovinu jmenovitého", "Téměř žádný, dokud se neroztočí"]
-    v: "Stojící rotor se chová jako zkratované vinutí transformátoru. Záběrový proud bývá asi pětkrát až osmkrát větší než jmenovitý."
     d: 1
   - o: "Na štítku motoru stojí: 4 póly, 50 Hz, 2 900 ot/min. Co je špatně?"
     s: "Čtyři póly znamenají otáčky pod 1 500"
     n: ["Čtyřpólový motor potřebuje čtyři fáze", "Motor na 50 Hz má mít přesně 3 000 otáček", "Se čtyřmi póly má mít přes 6 000 otáček"]
-    v: "Čtyři póly dávají v síti 50 Hz pole 1 500 otáček. Asi 2 900 otáček má dvoupólový motor. Štítek si odporuje."
     d: 3
   "Stykače a rozběh":
   - o: "Co ve stykači sepne hlavní kontakty?"
     s: "Elektromagnet"
     n: ["Dvojkov ohřátý proudem", "Stlačený vzduch", "Pružina po stisku páčky"]
-    v: "Proud v cívce přitáhne kotvu a ta sepne kontakty. Bez proudu je pružina zase rozpojí."
     d: 1
   - o: "Proč motor běží dál, i když se tlačítko START pustí?"
     s: "Cívku drží pomocný kontakt stykače"
     n: ["Tlačítko zůstane uvnitř zaseknuté", "Motor si vyrábí proud pro cívku sám", "Kontakty podrží tepelné relé"]
-    v: "Pomocný spínací kontakt je zapojený vedle tlačítka START. Jakmile stykač sepne, drží si cívku sám. Říká se tomu samodržné zapojení."
     d: 1
   - o: "Vypadl a zase naskočil proud. Proč se stroj se samodržným zapojením sám nerozběhne?"
     s: "Stykač odpadl a čeká na nový START"
     n: ["Vypadla pojistka v každé fázi", "Tepelné relé čeká na vychladnutí", "Motor ztratil svůj magnetismus"]
-    v: "Bez napětí se rozpojil i samodržný kontakt. Je to záměr: nečekaný rozběh by mohl někoho zranit."
     d: 2
   - o: "Podle čeho poznáš, že stykač výkonově stačí pro motor s kotvou nakrátko?"
     s: "Podle proudu v kategorii AC-3"
     n: ["Podle proudu v kategorii AC-1", "Podle největšího proudu na krytu", "Podle napětí ovládací cívky a rozměrů"]
-    v: "Kategorie AC-3 počítá se záběrovým proudem motoru. Údaj AC-1 platí pro topení a bývá u stejného stykače vyšší."
     d: 2
   - o: "Cívka stykače je bez napětí, a motor přesto běží. Co se nejspíš stalo?"
     s: "Svařily se hlavní kontakty"
     n: ["Přepálila se cívka stykače", "Tepelné relé je nastavené nízko", "Motor má příliš malý skluz"]
-    v: "Přepálená cívka nebo vybavené relé by motor zastavily. Svařené kontakty rozpojí jen nadřazený vypínač."
     d: 2
   - o: "Před čím chrání motor tepelné nadproudové relé?"
     s: "Před přetížením"
     n: ["Před zkratem v přívodu", "Před úrazem obsluhy při dotyku", "Před přepětím při bouřce"]
-    v: "Relé hlídá delší dobu zvýšený proud, který by vinutí přehřál. Na zkrat je pomalé, ten vypne jistič nebo pojistky."
     d: 1
   - o: "Motor je připojený přímo přes stykač. Na jaký proud nastavíš jeho tepelné relé?"
     s: "Na jmenovitý proud motoru"
     n: ["Na záběrový proud motoru", "Na proud hlavního jističe", "Na dvojnásobek proudu ze štítku"]
-    v: "Krátký rozběh relé vydrží, protože potřebuje čas na ohřátí. Vyšší nastavení by dovolilo motoru shořet."
     d: 2
   - o: "Motor bere při přímém rozběhu v trojúhelníku ze sítě 90 A. Kolik vezme při rozběhu ve hvězdě?"
     s: "30 A"
     n: ["45 A", "52 A", "90 A"]
-    v: "Ve hvězdě má každé vinutí √3krát menší napětí i proud a proud ze sítě je celkem třikrát menší: 90 A / 3 = 30 A."
     vyp: "90 / 3"
     d: 2
   - o: "Jakou nevýhodu má rozběh hvězda–trojúhelník?"
     s: "Záběrový moment klesne na třetinu"
     n: ["Motor se rozběhne opačným směrem", "Proud ze sítě se ztrojnásobí", "Motor pak nedosáhne plného výkonu"]
-    v: "Moment klesá s druhou mocninou napětí na vinutí. Proto se tak rozbíhají motory bez zátěže nebo s malou zátěží."
     d: 3
   - o: "Proč se stykače pro chod vpřed a vzad navzájem blokují?"
     s: "Současné sepnutí by zkratovalo dvě fáze"
     n: ["Motor by se točil oběma směry napůl", "Motor by běžel dvojnásobnou rychlostí", "Cívky by se navzájem odmagnetovaly"]
-    v: "Reverzační stykač prohazuje dvě fáze. Kdyby sepnuly oba, spojily by se tyto fáze nakrátko. Blokuje se kontakty i mechanicky."
     d: 2
   "Měniče a PLC":
   - o: "Čím řídí frekvenční měnič otáčky asynchronního motoru?"
     s: "Změnou kmitočtu a napětí"
     n: ["Změnou počtu pólů motoru", "Odporem zařazeným do přívodu", "Rychlým střídáním hvězdy a trojúhelníku"]
-    v: "Otáčky pole závisí na kmitočtu. Spolu s ním měnič mění i napětí, aby zůstal zachovaný magnetický tok."
     d: 1
   - o: "Čtyřpólový motor napájí měnič kmitočtem 30 Hz. Jaké jsou synchronní otáčky?"
     s: "900 ot/min"
     n: ["450 ot/min", "1 500 ot/min", "1 800 ot/min"]
-    v: "Čtyři póly jsou dvě pólové dvojice: 60 · 30 / 2 = 900 otáček za minutu."
     vyp: "60 * 30 / 2"
     d: 2
   - o: "Motor má při 50 Hz napětí 400 V. Jaké mu dá měnič při 25 Hz, když drží stejný poměr U/f?"
     s: "200 V"
     n: ["100 V", "400 V", "800 V"]
-    v: "Poměr je 400 V / 50 Hz = 8 V na každý hertz. Pro 25 Hz vychází 8 · 25 = 200 V."
     vyp: "400 / 50 * 25"
     d: 2
   - o: "Příkon čerpadla roste s třetí mocninou otáček. Kolik z plného příkonu bere při 80 % otáček?"
     s: "Asi 51 %"
     n: ["Asi 80 %", "Asi 64 %", "Asi 20 %"]
-    v: "0,8 · 0,8 · 0,8 = 0,512. Proto je řízení otáček měničem úspornější než škrcení ventilem."
     vyp: "0.8 ** 3 * 100"
     d: 3
   - o: "Proč se po vypnutí měniče musí před otevřením počkat a pak ještě měřit?"
     s: "V kondenzátorech zůstává nebezpečné napětí"
     n: ["Procesor musí nejdřív dokončit program", "Motor by se jinak rozběhl opačným směrem", "Ventilátor musí nejdřív úplně doběhnout"]
-    v: "Meziobvod měniče na 400 V má přes 500 V stejnosměrných. Dobu vybití udává návod a výsledek se vždy ověří měřením."
     d: 1
   - o: "Co dělá PLC v každém cyklu programu?"
     s: "Přečte vstupy, provede program, zapíše výstupy"
     n: ["Zapíše výstupy, smaže program, přečte vstupy", "Provede program, vypne se a znovu se zapne", "Přečte výstupy, provede program, zapíše vstupy"]
-    v: "Cyklus se opakuje stále dokola a trvá obvykle jen několik milisekund. Změna vstupu během programu se projeví až v dalším cyklu."
     d: 1
   - o: "Proč se tlačítko STOP zapojuje na rozpínací kontakt?"
     s: "Přetržený vodič pak stroj zastaví"
     n: ["Rozpínací kontakt vydrží větší proud", "PLC spínací kontakt neumí přečíst", "Stroj se pak zastaví rychleji"]
-    v: "V klidu obvodem teče proud. Stisk tlačítka, ulomený drát i uvolněná svorka vypadají stejně: signál zmizí a stroj se zastaví."
     d: 2
   - o: "Proč nestačí mít nouzové zastavení jen v programu běžného PLC?"
     s: "Chyba programu nebo výstupu by ho vyřadila"
     n: ["Program by kvůli tomu spotřeboval víc energie", "PLC čte jen vstupy z čidel, ne z tlačítek", "Nouzové tlačítko má příliš vysoké napětí"]
-    v: "Bezpečnostní funkce musí fungovat i při poruše. Proto vede přes bezpečnostní relé nebo bezpečnostní PLC s hlídáním poruch."
     d: 3
   - o: "Obsluha odblokuje nouzové tlačítko. Co má stroj udělat?"
     s: "Stát a čekat na nový povel START"
     n: ["Hned se znovu rozběhnout", "Rozběhnout se pomalu po 10 sekundách", "Vrátit se samočinně do výchozí polohy"]
-    v: "Odblokování jen dovolí nový start. Kdyby stroj sám vyjel, mohl by zranit toho, kdo právě odstraňuje závadu."
     d: 1
   - o: "Čerpadlo smí běžet, jen když je v nádrži dost vody a není porucha. Jak to zapíšeš v programu?"
     s: "voda AND NOT porucha"
     n: ["voda OR porucha", "voda AND porucha", "NOT voda OR porucha"]
-    v: "Obě podmínky musí platit zároveň, proto AND. Porucha nesmí být aktivní, proto se její signál neguje."
     d: 2
 zaver:
 - zdena: "Akademie má limonádu a já mám linku, která poslouchá. Děkuji."

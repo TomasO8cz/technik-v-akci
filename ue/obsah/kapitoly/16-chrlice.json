@@ -501,6 +501,169 @@
    "text": "Ten znám. Zahradnice tam pěstuje orchideje a od včerejška se jí tam svícení i zalévání spouští najednou."
   }
  ],
+ "vyklad": [
+  {
+   "id": "16-va1",
+   "tema": "Číselné soustavy",
+   "nazev": "Dvojková soustava a váhy bitů",
+   "kdo": "marta",
+   "text": "Dvojkové číslo se skládá jen z nul a jedniček, každé takové místo je jeden <b>bit</b>. Každý bit má svou <b>váhu</b>. Zprava jsou to 1, 2, 4, 8, 16, 32 a tak dál, další je vždy dvojnásobná. Hodnotu čísla dostaneš, když sečteš váhy, u kterých stojí jednička.",
+   "priklad": "1010: jedničky stojí u vah 8 a 2, takže 8 + 2 = 10."
+  },
+  {
+   "id": "16-va2",
+   "tema": "Číselné soustavy",
+   "nazev": "Převod do dvojkové soustavy",
+   "kdo": "marta",
+   "text": "Najdi největší <b>váhu</b>, která se do čísla vejde, a odečti ji. Se zbytkem pokračuj u další, poloviční váhy. Když se váha vejde, napiš jedničku, když ne, napiš nulu. Piš zleva doprava a neskonči dřív než u váhy 1.",
+   "priklad": "21: váha 16 se vejde, zbude 5. Váha 8 ne. Váha 4 ano, zbude 1. Váha 2 ne. Váha 1 ano. Výsledek je 10101."
+  },
+  {
+   "id": "16-va3",
+   "tema": "Číselné soustavy",
+   "nazev": "Kolik čísel se vejde do bitů",
+   "kdo": "marta",
+   "text": "Každý přidaný bit počet možností <b>zdvojnásobí</b>. Jeden bit má 2 možnosti, dva bity 4, tři bity 8, obecně n bitů má <b>dvě na n-tou</b>. Čísluje se od nuly, takže největší číslo je o jedničku menší než počet možností. Když hledáš počet bitů, zdvojnásobuj, dokud to nestačí.",
+   "priklad": "5 bitů: 2⁵ = 32 možností, čísla 0 až 31. Pro 20 věcí jsou 4 bity málo, mají jen 16 možností. Stačí 5 bitů."
+  },
+  {
+   "id": "16-va4",
+   "tema": "Číselné soustavy",
+   "nazev": "Šestnáctková soustava",
+   "kdo": "marta",
+   "text": "Šestnáctková číslice má šestnáct možností: 0 až 9 a potom písmena. <b>A je 10</b>, B 11, C 12, D 13, E 14 a <b>F je 15</b>. Pravá číslice má váhu 1, ta před ní váhu 16. Přesně tolik možností má i <b>čtveřice bitů</b>, proto se mezi dvojkovou a šestnáctkovou soustavou převádí tak snadno.",
+   "priklad": "3A: 3 · 16 + 10 = 58. Bity 1011 0010 rozdělíš na čtveřice 11 a 2, zapíšeš B2."
+  },
+  {
+   "id": "16-va5",
+   "tema": "Číselné soustavy",
+   "nazev": "Převod do šestnáctkové soustavy",
+   "kdo": "marta",
+   "text": "Číslo do 255 vyděl <b>šestnácti</b>. Celá část výsledku je levá číslice, <b>zbytek</b> po dělení je pravá. Hodnoty 10 až 15 napiš písmeny A až F. Pro kontrolu vynásob levou číslici šestnácti a přičti pravou.",
+   "priklad": "174: šestnáctka se vejde 10krát, 174 − 160 = 14. Deset je A, čtrnáct je E, výsledek AE."
+  },
+  {
+   "id": "16-va6",
+   "tema": "Číselné soustavy",
+   "nazev": "Kód BCD",
+   "kdo": "marta",
+   "text": "V kódu <b>BCD</b> se nepřevádí celé číslo najednou. <b>Každá desítková číslice</b> dostane vlastní čtveřici bitů s vahami 8, 4, 2 a 1. Hodí se to pro displeje, protože každá čtveřice řídí jednu číslici. Čtveřice větší než devět se nepoužívají.",
+   "priklad": "37: trojka je 0011, sedmička 0111, dohromady 0011 0111."
+  },
+  {
+   "id": "16-va7",
+   "tema": "Číselné soustavy",
+   "nazev": "Dvojkové sčítání",
+   "kdo": "marta",
+   "text": "Dvojkově se sčítá po sloupcích zprava, stejně jako na papíře. Nula a jedna dají 1. Jedna a jedna jsou dvě, a dvojka se do jednoho bitu nevejde. Napíšeš proto <b>nulu a jedničku přeneseš</b> do sloupce vlevo. Výsledek si vždycky ověř v desítkové soustavě.",
+   "priklad": "0101 + 0001: vpravo jedna a jedna, píšu 0 a přenáším 1. Výsledek 0110. Zkouška: 5 + 1 = 6."
+  },
+  {
+   "id": "16-vb1",
+   "tema": "Logické funkce",
+   "nazev": "Hradla AND a OR",
+   "kdo": "marta",
+   "text": "<b>Hradlo</b> je obvod, který z nul a jedniček na vstupech udělá jednu hodnotu na výstupu. Jeho název říká podmínku. <b>AND</b> je anglicky „a zároveň“, tuhle podmínku tedy musí splnit každý vstup. <b>OR</b> je „nebo“, tomu stačí jediná jednička a nevadí mu, když je jich víc.",
+   "priklad": "Na vstupech je 1 a 0: AND dá 0, OR dá 1."
+  },
+  {
+   "id": "16-vb2",
+   "tema": "Logické funkce",
+   "nazev": "XOR hledá rozdíl",
+   "kdo": "marta",
+   "text": "Hradlo <b>XOR</b> znamená „buď, anebo“. Jedničku dá jen tehdy, když jsou jeho dva vstupy <b>různé</b>. Dvě stejné hodnoty mu na jedničku nestačí. Proto se hodí na porovnávání bitů a na kontrolu <b>parity</b>, která prozradí, že se při přenosu jeden bit převrátil."
+  },
+  {
+   "id": "16-vb3",
+   "tema": "Logické funkce",
+   "nazev": "NOT, NAND a NOR",
+   "kdo": "marta",
+   "text": "<b>NOT</b> hodnotu obrátí, z jedničky udělá nulu a naopak. <b>NAND</b> je AND, kterému na konci obrátíš výsledek, <b>NOR</b> je takto obrácené OR. Když vstupy hradla NAND spojíš, funguje jako NOT. A kdo umí obracet i spojovat, složí všechno ostatní. Samotné AND, OR ani XOR obojí nezvládnou.",
+   "priklad": "Na vstupech je 1 a 0: AND dá 0, a proto NAND dá 1."
+  },
+  {
+   "id": "16-vb4",
+   "tema": "Logické funkce",
+   "nazev": "De Morganovo pravidlo",
+   "kdo": "marta",
+   "text": "Když popřeš celou závorku, musíš popřít <b>každý člen zvlášť</b> a ještě <b>vyměnit spojku</b>: z „a zároveň“ se stane „nebo“ a obráceně. Zkus to na větě. Není pravda, že prší a zároveň svítí slunce. Znamená to, že buď neprší, nebo nesvítí slunce, anebo ani jedno.",
+   "priklad": "NOT (A OR B) je totéž co (NOT A) AND (NOT B)."
+  },
+  {
+   "id": "16-vb5",
+   "tema": "Logické funkce",
+   "nazev": "Pravdivostní tabulka",
+   "kdo": "marta",
+   "text": "<b>Pravdivostní tabulka</b> vypíše všechny kombinace vstupů a ke každé hodnotu výstupu. Vstup má dva stavy, takže každý další vstup počet řádků <b>zdvojnásobí</b>. Kombinace zapisuj popořadě jako dvojková čísla od nuly, na žádnou tak nezapomeneš.",
+   "priklad": "Dva vstupy mají čtyři řádky: 00, 01, 10 a 11. Čtyři vstupy mají 2⁴ = 16 řádků."
+  },
+  {
+   "id": "16-vb6",
+   "tema": "Logické funkce",
+   "nazev": "Zjednodušení logiky",
+   "kdo": "marta",
+   "text": "Kratší výraz znamená méně hradel, nižší cenu a méně poruch. Hledej proměnnou, na které <b>nezáleží</b>: X OR NOT X platí vždycky, takže vypadne. Společný člen můžeš vytknout jako v matematice. <b>Karnaughova mapa</b> dělá totéž obrázkem. Sousední jedničky v ní spojíš do skupin a hned vidíš, co je navíc.",
+   "priklad": "(A AND B AND C) OR (A AND B AND NOT C) se zkrátí na A AND B. Na C nezáleží."
+  },
+  {
+   "id": "16-vb7",
+   "tema": "Logické funkce",
+   "nazev": "Porucha má skončit bezpečně",
+   "kdo": "marta",
+   "text": "Drát se může přetrhnout. Vstup pak nedostane žádné napětí a rezistor ho přidrží <b>na nule</b>. Dobrý bezpečnostní obvod s tím počítá: porucha ho musí uvést do <b>bezpečného stavu</b>, třeba závory dolů. Rozmysli si tedy, jestli má nula znamenat klid, nebo nebezpečí."
+  },
+  {
+   "id": "16-vc1",
+   "tema": "Klopné obvody a čítače",
+   "nazev": "Obvody s pamětí a bez ní",
+   "kdo": "marta",
+   "text": "<b>Kombinační</b> obvod se rozhoduje jen podle toho, co má na vstupech právě teď. Stejné vstupy, vždycky stejný výstup. <b>Sekvenční</b> obvod má uvnitř navíc <b>klopné obvody</b>, malé paměti na jeden bit. Při stejných vstupech proto může dát jiný výstup, podle toho, co se dělo předtím."
+  },
+  {
+   "id": "16-vc2",
+   "tema": "Klopné obvody a čítače",
+   "nazev": "Klopný obvod RS",
+   "kdo": "marta",
+   "text": "Klopný obvod <b>RS</b> je nejjednodušší paměť na jeden bit. Vstup <b>S</b> je anglicky set, nastavit na jedničku. Vstup <b>R</b> je reset, vynulovat. Stačí krátký dotek a obvod si stav <b>pamatuje</b>, i když pulz skončí. Změní ho až pulz na tom druhém vstupu."
+  },
+  {
+   "id": "16-vc3",
+   "tema": "Klopné obvody a čítače",
+   "nazev": "Hodiny a klopný obvod D",
+   "kdo": "marta",
+   "text": "<b>Hodiny</b> jsou signál, který pravidelně přeskakuje mezi nulou a jedničkou. Přeskoku se říká <b>hrana</b>. Klopný obvod <b>D řízený hranou</b> vstup jakoby vyfotí v okamžiku jedné vybrané hrany a hodnotu drží až do další takové. Co vstup dělá mezitím, ho nezajímá."
+  },
+  {
+   "id": "16-vc4",
+   "tema": "Klopné obvody a čítače",
+   "nazev": "Čítač a jeho stavy",
+   "kdo": "marta",
+   "text": "<b>Čítač</b> počítá pulzy. Každý klopný obvod v něm je jeden bit, takže n obvodů dá <b>dvě na n-tou</b> stavů. Začíná se od nuly. Po posledním stavu čítač <b>přeteče</b>, vrátí se na nulu a jede znovu. Skutečný počet pulzů pak neuvidíš, jen to, co zbylo po odečtení celých kol.",
+   "priklad": "3 bity mají 2³ = 8 stavů, 0 až 7. Po 11 pulzech ukáže 11 − 8 = 3. Pro 100 stavů 6 bitů nestačí, je jich 64. Sedm bitů dá 128."
+  },
+  {
+   "id": "16-vc5",
+   "tema": "Klopné obvody a čítače",
+   "nazev": "Dělení kmitočtu dvěma",
+   "kdo": "marta",
+   "text": "Klopný obvod, který se překlopí při každé náběžné hraně hodin, jde při první hraně nahoru a až při druhé zase dolů. Jedna perioda výstupu proto trvá <b>dvě periody hodin</b> a kmitočet je poloviční. Když takových obvodů zapojíš víc za sebe, každý další ho <b>znovu vydělí dvěma</b>.",
+   "priklad": "800 Hz po třech obvodech: 800 / 2³ = 100 Hz. Z 1 024 Hz vyrobí 1 Hz deset obvodů, protože 2¹⁰ = 1 024."
+  },
+  {
+   "id": "16-vc6",
+   "tema": "Klopné obvody a čítače",
+   "nazev": "Kontakt, který poskakuje",
+   "kdo": "marta",
+   "text": "Kovový kontakt při sepnutí pružně <b>odskočí</b> a za pár milisekund se dotkne několikrát. Říká se tomu <b>zákmity</b>. Člověk je nepozná, rychlý čítač ano. Pomůže rezistor s kondenzátorem, člen <b>RC</b>, který rychlé skoky vyhladí. Za něj patří <b>Schmittův obvod</b>, ten z pozvolné změny udělá jednu ostrou hranu."
+  },
+  {
+   "id": "16-vc7",
+   "tema": "Klopné obvody a čítače",
+   "nazev": "Bity v řadě za sebou",
+   "kdo": "marta",
+   "text": "Sériová linka posílá bity jedním vodičem, <b>jeden po druhém</b>. Obvody uvnitř ale chtějí celý <b>bajt</b>, tedy osm bitů najednou. Mezi nimi pracuje <b>posuvný registr</b>, řada klopných obvodů za sebou. S každým pulzem hodin předá každý svůj bit sousedovi a na uvolněné místo přijde nový."
+  }
+ ],
  "otazky": [
   {
    "id": "16-a01",
@@ -513,10 +676,24 @@
     "27"
    ],
    "spravna": 0,
-   "vysvetleni": "Váhy zleva jsou 8, 4, 2 a 1. Zapnuté jsou 8, 4 a 1, tedy 8 + 4 + 1 = 13. Číslo 11 vyjde při čtení odzadu.",
+   "vysvetleni": "Číslo 1101 je desítkově 13. Má čtyři bity, jejich váhy zleva jsou 8, 4, 2 a 1. Jednička říká, že se váha počítá, nula ji vynechá. Vynechá se tady jen dvojka. Začínej vždycky od pravého kraje, kde je váha 1, ať se pořadí nesplete.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "8+4+1"
+   "vypocet": "8+4+1",
+   "vyklad": [
+    "16-va1"
+   ],
+   "postup": [
+    "Váhy zleva doprava: 8, 4, 2, 1.",
+    "Jedničky stojí u vah 8, 4 a 1.",
+    "8 + 4 + 1 = 13."
+   ],
+   "omyly": [
+    "",
+    "14 je dvojkově 1110. Vyjde, když se místo jedničky započítá dvojka.",
+    "11 vyjde, když číslo čteš odzadu, tedy jako 1011. Nejmenší váha je ale vpravo.",
+    "27 se do čtyř bitů vůbec nevejde, nejvíc je 15. Dvojkově je to 11011."
+   ]
   },
   {
    "id": "16-a02",
@@ -529,10 +706,26 @@
     "1000101"
    ],
    "spravna": 0,
-   "vysvetleni": "45 = 32 + 8 + 4 + 1. Zapneš váhy 32, 8, 4 a 1 a ostatní zůstanou nulové: 101101.",
+   "vysvetleni": "Číslo 45 je dvojkově 101101. Skládá se z vah 32, 8, 4 a 1, u nich stojí jednička. Váhy 16 a 2 se nehodily, tam je nula. Nuly se nesmějí vynechat, protože drží ostatní bity na správném místě. Zkouška je snadná: sečti použité váhy a musí vyjít 45.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "bin(45)[2:]"
+   "vypocet": "bin(45)[2:]",
+   "vyklad": [
+    "16-va2",
+    "16-va1"
+   ],
+   "postup": [
+    "Váha 32 se vejde: 45 − 32 = 13, píšu 1. Váha 16 do 13 ne, píšu 0.",
+    "Váha 8 ano: 13 − 8 = 5, píšu 1. Váha 4 ano: 5 − 4 = 1, píšu 1.",
+    "Váha 2 do 1 ne, píšu 0. Váha 1 ano, píšu 1.",
+    "Zleva doprava vyšlo 101101."
+   ],
+   "omyly": [
+    "",
+    "101011 je 43, tedy 32 + 8 + 2 + 1. Prohodily se bity s vahami 4 a 2.",
+    "110101 je 53, tedy 32 + 16 + 4 + 1. Jednička patří k váze 8, ne k šestnáctce.",
+    "1000101 je 45 v kódu BCD, čtyřka a pětka zvlášť. Jako obyčejné dvojkové číslo je to 69."
+   ]
   },
   {
    "id": "16-a03",
@@ -545,10 +738,24 @@
     "16"
    ],
    "spravna": 0,
-   "vysvetleni": "Každý bit počet zdvojnásobí: 2⁸ = 256. Největší číslo je 255, protože se počítá od nuly.",
+   "vysvetleni": "Osm bitů vyjádří 256 různých hodnot. První bit dá dvě možnosti a každý další je zdvojnásobí, takže se dvojka násobí osmkrát sama sebou. Osmi bitům se říká bajt. Začíná se od nuly, proto největší číslo v bajtu není 256, ale 255.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "2**8"
+   "vypocet": "2**8",
+   "vyklad": [
+    "16-va3"
+   ],
+   "postup": [
+    "Jeden bit má 2 možnosti.",
+    "Osm bitů má 2⁸ možností.",
+    "2⁸ = 256."
+   ],
+   "omyly": [
+    "",
+    "255 je největší číslo, které se do osmi bitů vejde. Hodnot je o jednu víc, protože se počítá i nula.",
+    "128 je váha nejvyššího bitu. Tolik možností by mělo jen sedm bitů.",
+    "16 vyjde, když osm násobíš dvěma. Dvojka se ale musí osmkrát násobit sama sebou."
+   ]
   },
   {
    "id": "16-a04",
@@ -561,10 +768,24 @@
     "62"
    ],
    "spravna": 0,
-   "vysvetleni": "F je 15 a dvojka má váhu 16: 2 · 16 + 15 = 47.",
+   "vysvetleni": "Šestnáctkové číslo 2F je desítkově 47. Levá číslice má váhu 16, dvojka tedy znamená dvě šestnáctky. Písmeno F je prostě číslice s hodnotou 15. Číslo 2F je poslední dvoumístné s dvojkou na začátku, hned po něm následuje 30, tedy desítkově 48.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "2*16+15"
+   "vypocet": "2*16+15",
+   "vyklad": [
+    "16-va4"
+   ],
+   "postup": [
+    "F má hodnotu 15, dvojka má váhu 16.",
+    "2 · 16 = 32.",
+    "32 + 15 = 47."
+   ],
+   "omyly": [
+    "",
+    "215 vznikne, když dvojku a patnáctku jen napíšeš vedle sebe. Dvojka se ale musí násobit šestnácti.",
+    "32 je jen levá číslice, dvě šestnáctky. Chybí přičíst F, tedy 15.",
+    "62 se šestnáctkově píše 3E. S dvojkou na začátku se výš než na 47 nedostaneš."
+   ]
   },
   {
    "id": "16-a05",
@@ -577,10 +798,25 @@
     "D8"
    ],
    "spravna": 0,
-   "vysvetleni": "200 = 12 · 16 + 8. Dvanáctka se píše C, takže C8.",
+   "vysvetleni": "Číslo 200 se šestnáctkově píše C8. Vejde se do něj dvanáct celých šestnáctek a zbude osm. Dvanáct je dvouciferné číslo, ale na jedno místo se smí napsat jen jeden znak, proto zastoupí dvanáctku písmeno C. Dvojkově je to 1100 1000, první čtveřice je právě C.",
    "obtiznost": 3,
    "cas": 120,
-   "vypocet": "hex(200)[2:]"
+   "vypocet": "hex(200)[2:]",
+   "vyklad": [
+    "16-va5",
+    "16-va4"
+   ],
+   "postup": [
+    "12 · 16 = 192, a 13 · 16 = 208 už je moc.",
+    "Zbytek: 200 − 192 = 8.",
+    "Dvanáct se píše C, zbytek je 8, dohromady C8."
+   ],
+   "omyly": [
+    "",
+    "8C má prohozené číslice, je to 8 · 16 + 12 = 140. Počet šestnáctek patří vlevo.",
+    "B8 je 11 · 16 + 8 = 184. Písmeno B znamená 11, dvanáctka je až C.",
+    "D8 je 13 · 16 + 8 = 216. Písmeno D znamená 13, to je o jednu víc."
+   ]
   },
   {
    "id": "16-a06",
@@ -593,9 +829,18 @@
     "Dvojkově se nedají zapsat čísla nad 255"
    ],
    "spravna": 0,
-   "vysvetleni": "Zápis je kratší a převod zpaměti snadný. Počítač uvnitř stále pracuje s bity.",
+   "vysvetleni": "Jedna šestnáctková číslice zastoupí přesně čtyři bity, protože obojí má 16 možností. Dlouhá řada nul a jedniček se tak zkrátí na čtvrtinu a převádí se po čtveřicích z hlavy, bez počítání celého čísla. Desítková soustava tohle neumí, tam jedna číslice bitům hezky neodpovídá.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-va4"
+   ],
+   "omyly": [
+    "",
+    "Uvnitř počítače jsou pořád jen bity. Šestnáctkový zápis je pomůcka pro lidi.",
+    "Po síti jdou tytéž bity, ať si je na obrazovce zobrazíš jakkoli. Rychlost se nezmění.",
+    "Dvojkově zapíšeš i mnohem větší číslo, jen potřebuješ víc bitů. Na 256 jich stačí devět."
+   ]
   },
   {
    "id": "16-a07",
@@ -608,9 +853,18 @@
     "První zleva, má váhu 8"
    ],
    "spravna": 0,
-   "vysvetleni": "Nejvyšší bit (MSB) stojí vlevo, nejnižší (LSB) vpravo. Celé číslo je 128 + 1 = 129.",
+   "vysvetleni": "Největší váhu má první bit zleva, a to 128. Zprava se váhy zdvojnásobují a osmý bit dojde právě ke stoosmadvacítce. Říká se mu nejvyšší bit, zkratkou MSB, a tomu úplně vpravo nejnižší, LSB. Celé číslo je 128 + 1 = 129, takže levá jednička tvoří skoro celou jeho hodnotu.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-va1"
+   ],
+   "omyly": [
+    "",
+    "Bit úplně vpravo má váhu 1, tedy nejmenší ze všech.",
+    "Oba krajní bity jsou jedničky, ale na různých místech. Levý přidá 128, pravý jen 1.",
+    "8 je počet bitů, ne váha. Váhu 8 má čtvrtý bit zprava."
+   ]
   },
   {
    "id": "16-a08",
@@ -623,9 +877,24 @@
     "0101 1011"
    ],
    "spravna": 0,
-   "vysvetleni": "V BCD má každá desítková číslice vlastní čtveřici: 5 je 0101 a 9 je 1001. Zápis 0011 1011 je 59 v obyčejné dvojkové soustavě.",
+   "vysvetleni": "Číslo 59 se v BCD píše 0101 1001. Pětka a devítka se převádějí každá zvlášť. Pět je 4 + 1, tedy 0101, devět je 8 + 1, tedy 1001. Na displeji pak první čtveřice řídí číslici desítek a druhá číslici jednotek, nic se nemusí přepočítávat.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-va6",
+    "16-va1"
+   ],
+   "postup": [
+    "Číslici 5 převedeš zvlášť: 0101.",
+    "Číslici 9 převedeš zvlášť: 1001.",
+    "Čtveřice napíšeš vedle sebe: 0101 1001."
+   ],
+   "omyly": [
+    "",
+    "0011 1011 je 59 v obyčejné dvojkové soustavě, tedy 32 + 16 + 8 + 2 + 1. V BCD se ale převádí po číslicích.",
+    "1001 0101 má čtveřice prohozené, to je 95.",
+    "Druhá čtveřice 1011 znamená jedenáct. Jedna desítková číslice může být nejvýš devět, tohle v BCD neexistuje."
+   ]
   },
   {
    "id": "16-a09",
@@ -638,10 +907,26 @@
     "1010"
    ],
    "spravna": 0,
-   "vysvetleni": "Je to 6 + 3 = 9, dvojkově 1001. Výsledek 0111 dává operace OR a 0101 operace XOR, ty nepřenášejí jedničku do vyššího řádu.",
+   "vysvetleni": "Výsledek je 1001. Ve druhém sloupci zprava se sejdou dvě jedničky, píše se nula a jednička se přenáší. Ve třetím sloupci se přenos potká s další jedničkou a posune se ještě o místo dál. Přenos je právě to, čím se sčítání liší od hradel, která pracují s každým sloupcem samostatně.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "bin(6+3)[2:]"
+   "vypocet": "bin(6+3)[2:]",
+   "vyklad": [
+    "16-va7"
+   ],
+   "postup": [
+    "První sloupec zprava: 0 a 1 dají 1.",
+    "Druhý: 1 a 1 dají 0, přenáším 1.",
+    "Třetí: 1 a 0 a přenesená 1 dají 0, přenáším 1.",
+    "Čtvrtý: zbude přenesená 1. Dohromady 1001.",
+    "Zkouška: 6 + 3 = 9 a 1001 je devět."
+   ],
+   "omyly": [
+    "",
+    "0111 vyjde, když na každý sloupec použiješ OR. Přenos do vyššího řádu se ztratil.",
+    "0101 vyjde, když na každý sloupec použiješ XOR. Ten sečte bity bez přenosu.",
+    "1010 je deset, o jednu víc, než je správně. Poslední bit musí být 1, protože vpravo se sčítá 0 a 1."
+   ]
   },
   {
    "id": "16-a10",
@@ -654,10 +939,24 @@
     "50"
    ],
    "spravna": 0,
-   "vysvetleni": "Osm bitů dá jen 256 čísel, devět už 2⁹ = 512. To pro 500 krabic stačí.",
+   "vysvetleni": "Stačí 9 bitů. Osm bitů dá jen 256 čísel, a to je pro 500 krabic málo. Devátý bit počet zdvojnásobí na 512, takže se dostane na každou krabici a ještě dvanáct čísel zbude. Bity jsou celé kusy, proto se bere nejbližší vyšší počet, který stačí.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "ceil(log2(500))"
+   "vypocet": "ceil(log2(500))",
+   "vyklad": [
+    "16-va3"
+   ],
+   "postup": [
+    "2⁸ = 256, to je méně než 500.",
+    "2⁹ = 512, to už stačí.",
+    "Potřebuješ tedy 9 bitů."
+   ],
+   "omyly": [
+    "",
+    "S 8 bity očísluješ jen 256 krabic. Na zbylých 244 by čísla nezbyla.",
+    "10 bitů dá 1 024 čísel. Stačilo by to také, ale otázka chce nejmenší počet.",
+    "50 vyjde dělením desíti. Bity ale počet možností nepřidávají po deseti, každý ho zdvojnásobí."
+   ]
   },
   {
    "id": "16-b01",
@@ -670,9 +969,18 @@
     "Když jsou všechny vstupy v nule"
    ],
    "spravna": 0,
-   "vysvetleni": "AND znamená „a zároveň“. Pro aspoň jednu jedničku slouží OR, pro rozdílné vstupy XOR.",
+   "vysvetleni": "AND má na výstupu jedničku, když jsou všechny vstupy v jedničce. Znamená „a zároveň“, takže stačí jediná nula a podmínka neplatí. Funguje to jako několik vypínačů za sebou: proud projde, jen když jsou sepnuté všechny. Používá se třeba tam, kde se stroj smí spustit jen oběma rukama.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vb1"
+   ],
+   "omyly": [
+    "",
+    "Jediná jednička stačí hradlu OR, to znamená „nebo“.",
+    "Rozdílné vstupy hledá hradlo XOR. AND při 1 a 0 dá nulu.",
+    "Při samých nulách dá AND nulu. Jedničku by v té chvíli dalo NOR nebo NAND."
+   ]
   },
   {
    "id": "16-b02",
@@ -685,9 +993,19 @@
     "NAND"
    ],
    "spravna": 0,
-   "vysvetleni": "OR dá jedničku při aspoň jedné jedničce. XOR by při obou stisknutých tlačítkách zhasl.",
+   "vysvetleni": "Patří sem hradlo OR. Lampa má svítit, když je splněná aspoň jedna podmínka, a stisk obou tlačítek jí nemá vadit. Přesně to znamená „nebo“. Je to stejné jako dva vypínače zapojené vedle sebe, proud projde kterýmkoli z nich nebo oběma.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vb1",
+    "16-vb2"
+   ],
+   "omyly": [
+    "",
+    "S AND by lampa svítila, jen když držíš obě tlačítka zároveň.",
+    "XOR by při jednom tlačítku svítilo, ale při obou by zhaslo, protože vstupy jsou stejné.",
+    "S NAND by lampa svítila i bez stisku a zhasla by, až když stiskneš obě tlačítka."
+   ]
   },
   {
    "id": "16-b03",
@@ -700,10 +1018,24 @@
     "Stav se nedá určit"
    ],
    "spravna": 0,
-   "vysvetleni": "XOR dá jedničku jen tehdy, když se vstupy liší. Proto se hodí na porovnávání a kontrolu parity.",
+   "vysvetleni": "Na výstupu je 0. XOR hlásí jedničku, jen když se vstupy liší, a tady jsou oba stejné. Stejně by to dopadlo se dvěma nulami. Díky tomu XOR pozná, že dva bity nesouhlasí, a hodí se na kontrolu parity.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "1-1"
+   "vypocet": "1-1",
+   "vyklad": [
+    "16-vb2"
+   ],
+   "postup": [
+    "Na vstupech je 1 a 1.",
+    "Vstupy se neliší.",
+    "XOR proto dá na výstupu 0."
+   ],
+   "omyly": [
+    "",
+    "Jedničku by dvě jedničky daly u AND nebo OR. XOR chce, aby byla jednička jen jedna.",
+    "Předchozí stav si pamatují klopné obvody. Hradlo žádnou paměť nemá.",
+    "Výstup hradla je pro každou kombinaci přesně daný. Neurčitý bývá jen vstup, který není nikam připojený."
+   ]
   },
   {
    "id": "16-b04",
@@ -716,9 +1048,19 @@
     "Když se vstupy navzájem liší"
    ],
    "spravna": 0,
-   "vysvetleni": "NAND je AND s obráceným výstupem. AND je v jedničce jen při samých jedničkách, NAND právě tam dává nulu.",
+   "vysvetleni": "NAND dá nulu, jen když jsou všechny vstupy v jedničce. Uvnitř je vlastně AND a za ním NOT. AND je v jedničce jedině při samých jedničkách a NOT z ní udělá nulu. Ve všech ostatních případech má AND nulu a NAND jedničku. Stačí tedy jediný vstup v nule a výstup jde nahoru.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vb3",
+    "16-vb1"
+   ],
+   "omyly": [
+    "",
+    "Při samých nulách má AND nulu, takže NAND dá jedničku. Nulu by tu dalo obyčejné AND nebo OR.",
+    "Jediná nula na vstupu stačí, aby NAND dalo jedničku. Je to přesně obráceně.",
+    "Když se vstupy liší, je jeden z nich v nule a NAND dá jedničku. Rozdíl hlídá XOR."
+   ]
   },
   {
    "id": "16-b05",
@@ -731,9 +1073,18 @@
     "NOT (A OR B)"
    ],
    "spravna": 0,
-   "vysvetleni": "Negace celé závorky zneguje oba členy a zároveň změní AND na OR. Obráceně to platí také.",
+   "vysvetleni": "NOT (A AND B) je totéž co (NOT A) OR (NOT B). Když neplatí, že jsou v jedničce oba, je aspoň jeden z nich v nule. Proto se negace rozdělí na oba členy a z AND se stane OR. Zkus dosadit všechny čtyři kombinace, vyjde to vždycky stejně. Technik díky tomu nahradí jedno hradlo jinými, která má po ruce.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vb4"
+   ],
+   "omyly": [
+    "",
+    "Tady se zapomnělo vyměnit AND za OR. Tenhle výraz platí, jen když jsou oba vstupy v nule, a to je NOR.",
+    "Tady se ztratila negace. Pro A i B v jedničce dá OR jedničku, ale NOT (A AND B) dá nulu.",
+    "To je hradlo NOR. Pro A v jedničce a B v nule dá nulu, kdežto NOT (A AND B) dá jedničku."
+   ]
   },
   {
    "id": "16-b06",
@@ -746,10 +1097,24 @@
     "9"
    ],
    "spravna": 0,
-   "vysvetleni": "Každý vstup má dva stavy, takže kombinací je 2³ = 8.",
+   "vysvetleni": "Tabulka pro tři vstupy má 8 řádků. Každý vstup je buď 0, nebo 1, a každý další vstup zdvojnásobí počet kombinací. Řádky jdou od 000 do 111, to jsou dvojková čísla 0 až 7. Osm řádků ti zároveň zaručí, že je popsaná každá situace, která může nastat.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "2**3"
+   "vypocet": "2**3",
+   "vyklad": [
+    "16-vb5"
+   ],
+   "postup": [
+    "Každý vstup má 2 stavy.",
+    "Tři vstupy: 2 · 2 · 2, tedy 2³.",
+    "2³ = 8 řádků."
+   ],
+   "omyly": [
+    "",
+    "6 vyjde, když tři násobíš dvěma. Stavy se ale mezi sebou kombinují, takže se dvojky násobí navzájem.",
+    "3 je počet vstupů, ne počet jejich kombinací.",
+    "9 vyjde z 3², to je prohozený základ a mocnina. Správně je 2³."
+   ]
   },
   {
    "id": "16-b07",
@@ -762,9 +1127,18 @@
     "XOR"
    ],
    "spravna": 0,
-   "vysvetleni": "Spojením vstupů dostaneš z NAND negaci a z ní pak AND i OR. Stejnou vlastnost má i NOR.",
+   "vysvetleni": "Všechno se dá postavit z hradel NAND. Se spojenými vstupy z něj máš NOT. Když NOT přidáš za NAND, vznikne AND, a podle De Morganova pravidla složíš i OR. Stačí tak mít v zásobě jeden typ součástky. Stejnou vlastnost má i NOR.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vb3"
+   ],
+   "omyly": [
+    "",
+    "AND neumí hodnotu obrátit. Ať zapojíš kolik AND chceš, samé jedničky na vstupech dají zase jedničku.",
+    "OR také neumí negaci. Samé jedničky na vstupech dají vždycky jedničku, nulu z nich nevyrobíš.",
+    "XOR s jedním vstupem trvale v jedničce sice obrací, ale AND ani OR z něj nesložíš."
+   ]
   },
   {
    "id": "16-b08",
@@ -777,9 +1151,23 @@
     "Vždy 1"
    ],
    "spravna": 0,
-   "vysvetleni": "Ať je B jakékoli, jedna ze závorek platí právě tehdy, když platí A. Vytkneš A a v závorce zbude B OR NOT B, což je vždy 1.",
+   "vysvetleni": "Výraz se zjednoduší na A. Obě závorky chtějí A v jedničce a liší se jen v tom, jestli má být B jedna, nebo nula. Jedno z toho ale platí vždycky. Na B tedy vůbec nezáleží a místo několika hradel stačí obyčejný drát od vstupu A.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vb6"
+   ],
+   "postup": [
+    "Vytkneš A: A AND (B OR NOT B).",
+    "B OR NOT B platí vždycky.",
+    "Zbude jen A."
+   ],
+   "omyly": [
+    "",
+    "Na B výsledek nezávisí. Zkus A v nule a B v jedničce, obě závorky vyjdou nula.",
+    "A AND B je jen první závorka. Druhá platí pro A v jedničce i tehdy, když je B v nule.",
+    "S A v nule neplatí ani jedna závorka a vyjde nula. Vždy 1 to tedy není."
+   ]
   },
   {
    "id": "16-b09",
@@ -792,9 +1180,18 @@
     "Hradla neumějí zpracovat trvalou nulu"
    ],
    "spravna": 0,
-   "vysvetleni": "Porucha má vést do bezpečného stavu. Stejně se zapojují tlačítka nouzového zastavení a smyčky alarmů.",
+   "vysvetleni": "Přerušený vodič se pak projeví jako nebezpečí. Utržený drát žádné napětí nepřivede a vstup spadne do nuly, stejně jako při poplachu. Obvod raději zastaví jednou zbytečně, než aby nebezpečí přehlédl. Stejně se zapojují tlačítka nouzového zastavení a smyčky alarmů, v klidu jimi teče proud.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vb7"
+   ],
+   "omyly": [
+    "",
+    "Nula i jednička jsou jen dvě úrovně napětí a po vodiči se šíří stejně rychle.",
+    "Trvalá jednička spíš trochu energie odebírá. Kvůli bezpečnosti se to ale vyplatí.",
+    "Hradlu nevadí, jak dlouho nula trvá. Zpracuje ji stejně dobře jako jedničku."
+   ]
   },
   {
    "id": "16-b10",
@@ -807,9 +1204,18 @@
     "K rozmístění součástek na desce"
    ],
    "spravna": 0,
-   "vysvetleni": "Sousední jedničky se v mapě spojí do skupin a z výrazu vypadnou zbytečné proměnné. Zapojení pak potřebuje méně hradel.",
+   "vysvetleni": "Karnaughova mapa slouží ke zjednodušení logické funkce. Je to pravdivostní tabulka přerovnaná tak, aby se sousední políčka lišila jen v jedné proměnné. Když jsou v obou jedničky, na té proměnné nezáleží a z výrazu vypadne. Zapojení pak potřebuje méně hradel, je levnější a má méně míst, kde se něco pokazí.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vb6"
+   ],
+   "omyly": [
+    "",
+    "Zpoždění hradel najdeš v katalogu nebo ho změříš osciloskopem. Mapa s časem nepracuje.",
+    "Na převod čísel stačí dělit šestnácti nebo převádět po čtveřicích bitů. Mapa pracuje s logickou funkcí.",
+    "Součástky rozmisťuje návrhář desky v počítačovém programu. Mapa je jen tabulka, kterou zvládneš na papíře."
+   ]
   },
   {
    "id": "16-c01",
@@ -822,9 +1228,18 @@
     "Skládá se jen z hradel AND a OR"
    ],
    "spravna": 0,
-   "vysvetleni": "Výstup kombinačního obvodu závisí jen na současných vstupech. Sekvenční obsahuje paměť, tedy klopné obvody.",
+   "vysvetleni": "Sekvenční obvod si pamatuje předchozí stav. Obsahuje klopné obvody, a proto výstup závisí i na tom, co se dělo dřív. Kombinační obvod nic takového nemá, zná jen přítomnost. Rozdíl je vidět na čítači náprav: každé kolo pošle stejný pulz, ale číslo na výstupu je pokaždé jiné.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vc1"
+   ],
+   "omyly": [
+    "",
+    "Na počtu vstupů to nezáleží. Sekvenční obvody jich mívají víc, třeba data, hodiny a nulování.",
+    "Tohle platí o kombinačním obvodu. Ten na minulost nereaguje.",
+    "Z hradel AND a OR, která nevracejí výstup zpátky na vstup, vznikne obvod kombinační, bez paměti."
+   ]
   },
   {
    "id": "16-c02",
@@ -837,9 +1252,18 @@
     "Obrátí výstup při každém pulzu"
    ],
    "spravna": 0,
-   "vysvetleni": "S znamená set, nastavit. Do nuly ho vrátí až pulz na vstupu R, reset.",
+   "vysvetleni": "Výstup se nastaví na 1 a zůstane tam. Písmeno S je set, nastavit, a obvod si jedničku pamatuje i po skončení pulzu. Do nuly ho vrátí až pulz na vstupu R. Proto se hodí i k přepínacímu tlačítku, které poskakuje: první dotek ho překlopí a další už nic nezmění.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vc2"
+   ],
+   "omyly": [
+    "",
+    "Jen po dobu pulzu by měl jedničku obyčejný vodič nebo hradlo. Klopný obvod si ji drží dál.",
+    "Vynulování má na starosti druhý vstup, R jako reset.",
+    "Při každém pulzu se obrací klopný obvod T, ten se používá na dělení kmitočtu."
+   ]
   },
   {
    "id": "16-c03",
@@ -852,9 +1276,18 @@
     "Po celou dobu, kdy jsou hodiny v nule"
    ],
    "spravna": 0,
-   "vysvetleni": "Mezi hranami si hodnotu pamatuje a vstup se může měnit. Díky tomu všechny obvody pracují ve stejný okamžik.",
+   "vysvetleni": "Obvod D přepíše vstup na výstup při aktivní hraně hodinového signálu. Je to jediný okamžik, kdy se na vstup podívá. Mezi hranami se vstup může měnit, jak chce, a výstup stojí. Díky tomu všechny obvody v zařízení změní stav naráz a nestane se, že by jeden předběhl druhý.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vc3"
+   ],
+   "omyly": [
+    "",
+    "Kdyby reagoval na každou změnu, choval by se jako obyčejný drát a nic by si nepamatoval.",
+    "Zapnutím obvod jen dostane napájení a jeho stav bývá náhodný. Hodnotu ze vstupu převezme až s hranou.",
+    "Celou dobu jedné úrovně hodin propouští jiný typ, řízený hladinou. Obvod řízený hranou čeká na přeskok."
+   ]
   },
   {
    "id": "16-c04",
@@ -867,10 +1300,24 @@
     "1 000"
    ],
    "spravna": 0,
-   "vysvetleni": "Devět obvodů dá 512 stavů, deset už 2¹⁰ = 1 024. Zbylé stavy se přeskočí nulováním.",
+   "vysvetleni": "Potřebuješ 10 klopných obvodů. Každý přidá jeden bit, a tím zdvojnásobí počet stavů. Devět jich dá jen 512, deset už 1 024. Zbylých 24 stavů se nevyužije, čítač se po tisícím stavu schválně vynuluje, aby začal znovu.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "ceil(log2(1000))"
+   "vypocet": "ceil(log2(1000))",
+   "vyklad": [
+    "16-vc4"
+   ],
+   "postup": [
+    "9 obvodů: 2⁹ = 512, to je málo.",
+    "10 obvodů: 2¹⁰ = 1 024, to stačí.",
+    "Nejmenší počet je tedy 10."
+   ],
+   "omyly": [
+    "",
+    "S 9 obvody má čítač jen 512 stavů, do tisíce se nedostane.",
+    "100 vyjde dělením desíti. Klopný obvod ale nepřidá deset stavů, počet zdvojnásobí.",
+    "Tisíc obvodů by bylo potřeba, kdyby měl každý stav svůj vlastní. Kombinace nul a jedniček jich ušetří skoro všechny."
+   ]
   },
   {
    "id": "16-c05",
@@ -883,10 +1330,24 @@
     "5"
    ],
    "spravna": 0,
-   "vysvetleni": "Čtyři bity mají 16 stavů. Po šestnáctém pulzu je zpátky na nule a zbylé čtyři dopočítá: 20 − 16 = 4.",
+   "vysvetleni": "Čítač ukáže 4. Se čtyřmi bity umí jen čísla 0 až 15, to je 16 stavů. Šestnáctý pulz ho vrátí na nulu a zbylé čtyři pulzy dopočítá od začátku. Čítač sám nepozná, že už jednou přetekl, a proto musí mít dost bitů na nejdelší vlak, který může přijet.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "20%16"
+   "vypocet": "20%16",
+   "vyklad": [
+    "16-vc4"
+   ],
+   "postup": [
+    "Počet stavů: 2⁴ = 16.",
+    "Po 16 pulzech je zpátky na nule.",
+    "20 − 16 = 4, čítač ukáže 4."
+   ],
+   "omyly": [
+    "",
+    "Na číslo 20 by potřeboval pět bitů. Se čtyřmi končí u 15.",
+    "Na čísle 15 se nezastaví. S dalším pulzem přeteče na nulu a počítá dál.",
+    "5 vyjde, když odečteš 15 místo 16. Nula je ale také jeden ze stavů."
+   ]
   },
   {
    "id": "16-c06",
@@ -899,9 +1360,18 @@
     "Čítač má málo bitů a hned přeteče"
    ],
    "spravna": 0,
-   "vysvetleni": "Zákmity trvají řádově milisekundy. Člověk je nepostřehne, ale rychlý obvod je bere jako samostatné pulzy.",
+   "vysvetleni": "Kontakt při sepnutí několikrát odskočí. Kov je pružný, a tak se plíšky v prvních milisekundách dotknou a zase oddálí. Pro oko i prst je to jeden stisk, ale čítač zvládne spočítat i miliony pulzů za sekundu a každý dotek mu připadá jako nový stisk. Přesně tak vznikne náprava navíc.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vc6"
+   ],
+   "omyly": [
+    "",
+    "Čítač počítá změny signálu, ne čas. Při dlouhém držení se už nic nemění a nepřičítá se.",
+    "Odpor sepnutého tlačítka je malý a kvůli němu žádné pulzy navíc nevzniknou.",
+    "Přetečení by číslo vrátilo na nulu a nepřidalo by dva stisky. I malý čítač zvládne přičíst jedničku správně."
+   ]
   },
   {
    "id": "16-c07",
@@ -914,9 +1384,18 @@
     "Přidáním dalšího bitu do čítače"
    ],
    "spravna": 0,
-   "vysvetleni": "Kondenzátor krátké pulzy vyhladí a Schmittův obvod z pomalého průběhu udělá jednu čistou hranu. V programu poslouží krátká prodleva.",
+   "vysvetleni": "Zákmity odstraní člen RC a Schmittův obvod. Kondenzátor se nestihne během krátkých odskoků vybít ani nabít, takže rychlé skoky zahladí. Napětí se pak mění pozvolna a Schmittův obvod z něj udělá jedinou ostrou hranu. V programu stejně poslouží krátká prodleva, při které se další změny neberou vážně.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vc6"
+   ],
+   "omyly": [
+    "",
+    "Vyšší napětí kontakt neuklidní, jen zvětší pulzy. A mohlo by čítač zničit.",
+    "Pull-down drží nulu, když tlačítko nikdo netiskne. Poskakování při stisku nechá projít.",
+    "Další bit jen oddálí přetečení. Falešné pulzy se budou počítat dál."
+   ]
   },
   {
    "id": "16-c08",
@@ -929,10 +1408,24 @@
     "250 Hz"
    ],
    "spravna": 0,
-   "vysvetleni": "Na jednu celou periodu výstupu jsou potřeba dvě hrany, takže se kmitočet vydělí dvěma: 1 000 Hz / 2 = 500 Hz.",
+   "vysvetleni": "Výstup má 500 Hz. Při jedné náběžné hraně jde nahoru, při další dolů, takže na jeden celý kmit spotřebuje dvě periody hodin. Je to stejné jako vypínač světla: aby se jednou rozsvítilo a zhaslo, musíš ho stisknout dvakrát.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "1000/2"
+   "vypocet": "1000/2",
+   "vyklad": [
+    "16-vc5"
+   ],
+   "postup": [
+    "Jeden kmit výstupu potřebuje 2 náběžné hrany.",
+    "Hodiny: 1 kHz = 1 000 Hz.",
+    "Výstup: 1 000 Hz / 2 = 500 Hz."
+   ],
+   "omyly": [
+    "",
+    "2 kHz vyjde, když dvěma násobíš. Klopný obvod ale kmity ubírá, nemá z čeho přidat.",
+    "1 kHz by měl jen tehdy, kdyby se překlápěl při náběžné i sestupné hraně.",
+    "250 Hz bude až za dvěma obvody zapojenými za sebou."
+   ]
   },
   {
    "id": "16-c09",
@@ -945,9 +1438,18 @@
     "Převádí analogové napětí na číslo"
    ],
    "spravna": 0,
-   "vysvetleni": "S každým hodinovým pulzem se obsah posune o jedno místo a přidá se další bit. Po osmi pulzech je bajt celý.",
+   "vysvetleni": "Posuvný registr skládá jednotlivé bity do celého bajtu. Bity přicházejí po jednom, s každým hodinovým pulzem se posunou o místo a uvolní prostor dalšímu. Po osmi pulzech je registr plný a celý bajt se dá přečíst najednou. Opačným směrem umí registr bajt rozložit a bity po jednom odeslat.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "16-vc7"
+   ],
+   "omyly": [
+    "",
+    "Signál na delší vzdálenost posiluje budič linky. Registr bity jen přesouvá.",
+    "Přijaté zprávy počítá čítač. Registr neví, kolik jich bylo, drží jen poslední bity.",
+    "Napětí na číslo převádí A/D převodník. Na sériové lince už jsou jen nuly a jedničky."
+   ]
   },
   {
    "id": "16-c10",
@@ -960,10 +1462,25 @@
     "32krát"
    ],
    "spravna": 0,
-   "vysvetleni": "32 768 je přesně 2¹⁵. Patnáct klopných obvodů za sebou dá jeden pulz za sekundu.",
+   "vysvetleni": "Kmitočet se musí vydělit dvěma 15krát za sebou. Číslo 32 768 nebylo vybrané náhodou, je to přesně 2¹⁵, takže po patnácti půleních vyjde rovná jednička. Patnáct klopných obvodů se vejde na maličký čip a hodinky dostanou jeden pulz za sekundu.",
    "obtiznost": 3,
    "cas": 120,
-   "vypocet": "log2(32768)"
+   "vypocet": "log2(32768)",
+   "vyklad": [
+    "16-vc5"
+   ],
+   "postup": [
+    "Hledáme, kolikrát se dvojka násobí sama sebou, aby vyšlo 32 768.",
+    "2¹⁰ = 1 024 a 2⁵ = 32.",
+    "1 024 · 32 = 32 768, exponenty se sečtou: 10 + 5 = 15.",
+    "Dělit se musí 15krát."
+   ],
+   "omyly": [
+    "",
+    "Šestnácté dělení už je navíc, kmitočet by klesl na půl hertzu, jeden pulz za dvě sekundy.",
+    "Po osmi děleních je na výstupu ještě 128 Hz: 32 768 / 256 = 128.",
+    "Třicet dva je jen začátek čísla 32 768, ne počet dělení. Tolik půlení by kmitočet zmenšilo víc než miliardkrát."
+   ]
   }
  ],
  "zdroje": [

@@ -153,158 +153,128 @@ otazky:
   - o: "Co má jistič v domovní instalaci chránit především?"
     s: "Vedení před přetížením a zkratem"
     n: ["Člověka před úrazem při dotyku fáze", "Spotřebiče před bouřkou", "Spotřebiče před kolísáním napětí"]
-    v: "Jmenovitý proud jističe se volí podle vedení. Před dotykem živé části chrání doplňkově proudový chránič, ne jistič."
     d: 1
   - o: "Zásuvkový obvod s vodiči 2,5 mm² pořád vypíná jistič B16. Soused radí dát B32. Proč to nejde?"
     s: "Vedení se může přehřát dřív, než vypne"
     n: ["Do rozvaděče se rozměrově nevejde", "Větší jistič by zvýšil napětí v zásuvkách", "Vypíná při ještě menším proudu než B16"]
-    v: "Správná cesta je zjistit příčinu: přetížení, zkrat nebo vadný spotřebič. Větší jistič se smí dát jen k vedení, které takový proud snese."
     d: 1
   - o: "Kolik wattů můžeš trvale odebírat z obvodu 230 V s jističem 16 A?"
     s: "3 680 W"
     n: ["1 440 W", "2 300 W", "5 520 W"]
-    v: "P = U · I = 230 V · 16 A = 3 680 W. Platí to pro odporovou zátěž, například topení nebo konvici."
     vyp: "230*16"
     d: 1
   - o: "Na jednom obvodu B16 běží trouba 3 500 W a konvice 2 400 W. Napětí je 230 V. Co se stane?"
     s: "Poteče asi 25,7 A a jistič po čase vypne"
     n: ["Poteče asi 12,8 A a jistič zůstane zapnutý", "Poteče asi 25,7 A a jistič vypne okamžitě", "Poteče asi 5,9 A a jistič zůstane zapnutý"]
-    v: "I = 5 900 W / 230 V = 25,7 A, asi 1,6násobek jmenovitého proudu. Reaguje pomalý bimetal, klidně až za několik minut nebo desítek minut. Okamžitě vypíná jen zkrat."
     vyp: "5900/230"
     d: 2
   - o: "Která část jističe vypíná při zkratu?"
     s: "Elektromagnetická spoušť"
     n: ["Bimetalový pásek", "Součtový transformátor", "Tavný drátek"]
-    v: "Velký proud v cívce okamžitě přitáhne kotvu. Bimetal se ohřívá pomalu a hlídá přetížení. Součtový transformátor je v chrániči."
     d: 1
   - o: "Od jakého nejmenšího proudu vypne jistič B16 zaručeně okamžitě?"
     s: "Od 80 A"
     n: ["Od 16 A", "Od 23 A", "Od 160 A"]
-    v: "Charakteristika B vypíná okamžitě mezi 3 a 5násobkem. Jistota je až od pětinásobku: 5 · 16 A = 80 A."
     vyp: "5*16"
     d: 2
   - o: "Kde se nejlépe hodí jistič s charakteristikou C?"
     s: "U motoru s velkým záběrovým proudem"
     n: ["U dlouhého vedení s malým zkratovým proudem", "U rychlovarné konvice, protože bere velký proud", "U tenkých vodičů, které se rychle ohřejí"]
-    v: "C snese krátký náraz do pětinásobku, aniž by vypnul. Potřebuje ale větší zkratový proud, proto u dlouhého vedení může být problém."
     d: 2
   - o: "Na jističi je v obdélníku číslo 6000. Co znamená?"
     s: "Zkratový proud, který ještě bezpečně vypne"
     n: ["Počet zapnutí a vypnutí, který vydrží", "Největší výkon ve wattech, který obvod unese", "Napětí, které vydrží jeho izolace"]
-    v: "Vypínací schopnost 6 000 A. Kdyby byl zkratový proud v místě instalace větší, jistič by oblouk nemusel uhasit."
     d: 2
   - o: "Jistič po zapnutí hned zase vypne. Co je správný postup?"
     s: "Nechat ho vypnutý a hledat příčinu"
     n: ["Podržet páčku nahoře, až se chytne", "Zapínat ho, dokud závada nezmizí", "Vyměnit ho za typ s větším proudem"]
-    v: "Okamžité vypnutí ukazuje na zkrat. Držení páčky nepomůže, mechanismus vypne i tak. Pomůže odpojit spotřebiče a obvod proměřit."
     d: 1
   - o: "V bytě je zkrat v zásuvce. Vypne jen jistič tohoto obvodu, ochrany před ním zůstanou zapnuté. Jak se tomu říká?"
     s: "Selektivita"
     n: ["Symetrie", "Redundance", "Pospojování"]
-    v: "Má vypnout jen ochrana nejblíž poruše, zbytek pak zůstane pod napětím. Dva jističe za sebou, třeba B16 a B25, to ale při zkratu obvykle nezaručí a mohou vypnout oba."
     d: 2
   "Vodiče a zapojení":
   - o: "Jakou barvu má v nové instalaci střední vodič N?"
     s: "Světle modrou"
     n: ["Hnědou", "Zelenožlutou", "Černou"]
-    v: "Hnědá, černá a šedá jsou fáze. Zelenožlutá je vyhrazená ochrannému vodiči."
     d: 1
   - o: "Došel hnědý vodič. Můžeš jako fázi použít zelenožlutý?"
     s: "Ne, zelenožlutá patří jen ochrannému vodiči"
     n: ["Ano, když jeho konce označím hnědou páskou", "Ano, ale jen v obvodu pro osvětlení", "Ano, když je obvod za proudovým chráničem"]
-    v: "Kdokoli další by čekal, že zelenožlutá je bezpečná. Taková záměna už zabíjela."
     d: 1
   - o: "Který vodič musí přerušit vypínač světla?"
     s: "Fázový"
     n: ["Střední", "Ochranný", "Je to jedno, zhasne vždycky"]
-    v: "Kdyby přerušil střední vodič, světlo by zhaslo, ale v objímce by dál byla fáze. Ochranný vodič se nesmí přerušit nikdy."
     d: 1
   - o: "Zásuvku vidíš zepředu a ochranný kolík je nahoře. Kam patří fáze?"
     s: "Do levé zdířky"
     n: ["Do pravé zdířky", "Na ochranný kolík", "Do obou zdířek"]
-    v: "Vlevo fáze, vpravo střední vodič, ochranný na kolík. Díky jednotnému zapojení je jasné, kde co čekat."
     d: 1
   - o: "Co znamená písmeno J v označení CYKY-J 3×2,5?"
     s: "Jedna z žil je zelenožlutá"
     n: ["Jádro je z jemných drátků", "Kabel je jen pro jednu fázi", "Kabel má kovové stínění"]
-    v: "Varianta O zelenožlutou žílu nemá. Číslo 3×2,5 znamená tři žíly s průřezem 2,5 mm²."
     d: 1
   - o: "Proč fáze v objímce žárovky patří na střední kontakt, a ne na závit?"
     s: "Závitu se člověk snadněji dotkne"
     n: ["Závit má větší odpor a hřál by se", "Žárovka by na závitu svítila slaběji", "Střední kontakt snese vyšší napětí"]
-    v: "Na elektrickou funkci to nemá vliv, žárovka svítí stejně. Rozdíl je jen v bezpečnosti."
     d: 2
   - o: "Obvod má vypnutý jistič. Co uděláš, než sáhneš na vodiče?"
     s: "Zajistím jistič a ověřím, že tu není napětí"
     n: ["Vodičů se krátce dotknu hřbetem ruky", "Zhasnu vypínač a zkontroluji, že světlo nesvítí", "Podle barev poznám, kterých se nesmím dotknout"]
-    v: "Jistič může být špatně popsaný nebo ho někdo zapne. Zkoušečku předtím i potom vyzkouším na místě, kde napětí určitě je."
     d: 1
   - o: "Co se stane, když v zásuvce prohodíš ochranný vodič a fázi?"
     s: "Kryt spotřebiče třídy I bude pod napětím"
     n: ["Nic, spotřebič poběží dál a je bezpečný", "Jen se prohodí směr proudu a motor se točí obráceně", "Spotřebič poběží jen na poloviční výkon"]
-    v: "Kryt je spojený s kolíkem, takže na něj přijde plných 230 V. Proto se každá zásuvka po zapojení měří."
     d: 2
   - o: "Kde se smí spojit vodiče N a PE?"
     s: "Jen v místě, kde se rozděluje PEN"
     n: ["V každé zásuvce, zvýší to bezpečnost", "V každém dalším rozvaděči, pro jistotu", "Nikde, ani na začátku instalace"]
-    v: "Za rozdělením už spojení být nesmí. Pracovní proud by tekl i ochranným vodičem a chránič by vypínal."
     d: 2
   - o: "Zásuvkový obvod je z mědi 2,5 mm². Jaký jistič se k němu obvykle volí?"
     s: "B16"
     n: ["B10", "B25", "B32"]
-    v: "Vodiče 2,5 mm² snesou při běžném uložení 16 A s rezervou. Přesnou hodnotu určuje způsob uložení a teplota okolí."
     d: 1
   "Koupelna a revize":
   - o: "Kde v koupelně smí být běžná zásuvka 230 V?"
     s: "Víc než 60 cm od okraje vany"
     n: ["Kdekoli, když má krytí proti stříkající vodě", "Přímo nad vanou, ale nejméně ve výšce 150 cm", "Nejvýš 60 cm od vany, aby dosáhl kabel fénu"]
-    v: "Zóna 2 končí 60 cm od okraje vany. Teprve za ní smí být zásuvka 230 V a ještě s chráničem 30 mA."
     d: 1
   - o: "Co je zóna 0?"
     s: "Vnitřek vany nebo vaničky"
     n: ["Prostor za dveřmi koupelny", "Pás 60 cm kolem vany", "Prostor nad vanou do výšky 225 cm"]
-    v: "Pás 60 cm do stran je zóna 2 a prostor nad vanou zóna 1. Čím nižší číslo, tím blíž k vodě a tím přísnější pravidla."
     d: 2
   - o: "Proč je stejné napětí v koupelně nebezpečnější než v suchém pokoji?"
     s: "Mokrá kůže klade proudu menší odpor"
     n: ["Voda zvyšuje napětí v zásuvkách", "Pára zpomaluje vypnutí jističe", "Teplý vzduch zmenšuje odpor vodičů ve zdi"]
-    v: "Podle Ohmova zákona menší odpor znamená větší proud. Navíc se tu člověk snadno dotýká uzemněných kovových částí."
     d: 1
   - o: "Jaký chránič musí mít zásuvka v koupelně?"
     s: "Se jmenovitým reziduálním proudem nejvýš 30 mA"
     n: ["Se jmenovitým reziduálním proudem nejméně 300 mA", "Žádný, stačí jistič s charakteristikou B", "Se jmenovitým proudem nejvýš 30 A"]
-    v: "Chránič 300 mA slouží hlavně proti požáru a člověka nemusí zachránit. Jistič únik několika desítek miliampérů vůbec nepozná."
     d: 1
   - o: "Kdy se dělá výchozí revize?"
     s: "Po montáži, před uvedením do provozu"
     n: ["Až po prvním úrazu nebo požáru", "Před montáží, podle projektu", "Po roce provozu, až se instalace usadí"]
-    v: "Revizní zpráva je doklad, že zařízení je schopné bezpečného provozu. Později se dělají pravidelné revize."
     d: 1
   - o: "Které pořadí při revizi je správné?"
     s: "Prohlídka, měření, zpráva"
     n: ["Měření, zpráva, prohlídka", "Zpráva, prohlídka, měření", "Zapnutí, zpráva, prohlídka"]
-    v: "Nejdřív oči: chybějící kryt nebo volná svorka se najde bez přístroje. Potom zkoušky a měření, nakonec zpráva."
     d: 1
   - o: "Jakým napětím se měří izolační odpor obvodu 230 V?"
     s: "Stejnosměrným 500 V"
     n: ["Střídavým 230 V", "Stejnosměrným 9 V", "Střídavým 50 V"]
-    v: "Vyšší napětí odhalí slabé místo izolace. Stejnosměrné se používá proto, aby výsledek nezkreslila kapacita vodičů."
     d: 2
   - o: "Izolační odpor obvodu 230 V vyšel 0,2 MΩ. Co to znamená?"
     s: "Málo, má být nejméně 1 MΩ"
     n: ["V pořádku, stačí 0,1 MΩ", "V pořádku, čím méně, tím lépe", "Moc, má být nejvýš 0,1 MΩ"]
-    v: "Příčinou může být vlhkost, poškozený kabel nebo zapomenutý spotřebič. Obvod se rozdělí na části a měří se znovu."
     d: 2
   - o: "Jistič s nápisem B16 vydržel hodinu proud 24 A. Proč je to důkaz vady?"
     s: "Do hodiny má vypnout při 23,2 A"
     n: ["Okamžitě má vypnout při 16,1 A", "Trvale smí vést nejvýš 10 A", "Do hodiny má vypnout až při 80 A"]
-    v: "Smluvený vypínací proud je 1,45násobek jmenovitého: 1,45 · 16 A = 23,2 A. Ve skutečnosti to byl přelepený jistič C40."
     vyp: "1.45*16"
     d: 3
   - o: "Kdo smí samostatně přidat zásuvku do domovní instalace?"
     s: "Elektrotechnik s potřebnou kvalifikací"
     n: ["Majitel bytu, je to jeho majetek", "Kdokoli, kdo nejdřív vypne jistič", "Osoba poučená, stačí jí krátké školení"]
-    v: "Osoba poučená smí jen to, v čem byla poučena, například obsluhovat zařízení. Po montáži následuje revize."
     d: 1
 zaver:
 - iva: "Kdybych ten křivý štítek přehlédla, byly by dnes ty jističe v desítkách bytů."

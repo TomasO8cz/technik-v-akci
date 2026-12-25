@@ -570,6 +570,166 @@
    "text": "Budu toho litovat, že?"
   }
  ],
+ "vyklad": [
+  {
+   "id": "17-va1",
+   "tema": "Vstupy a výstupy",
+   "nazev": "Čip rozumí jen číslům",
+   "kdo": "marta",
+   "text": "Knoflíky a snímače dávají <b>napětí</b>, které se mění plynule. Takové veličině se říká analogová. Mikrokontrolér ale počítá jen s <b>čísly</b>, tomu se říká digitální. Mezi nimi proto tlumočí převodník. Písmena v názvu ukazují směr: <b>A/D</b> je z analogového na digitální, <b>D/A</b> naopak."
+  },
+  {
+   "id": "17-va2",
+   "tema": "Vstupy a výstupy",
+   "nazev": "Kroky A/D převodníku",
+   "kdo": "marta",
+   "text": "Převodník rozdělí rozsah napětí na stejné kroky a čísluje je od nuly. S n bity jich má <b>dvě na n-tou</b>. Celému rozsahu se říká <b>referenční napětí</b>. Jeden krok je referenční napětí děleno počtem kroků. Změřené napětí je <b>údaj děleno počtem kroků, krát referenční napětí</b>.",
+   "priklad": "8 bitů má 2⁸ = 256 kroků. Reference 4 V, údaj 64: 64 / 256 · 4 V = 1 V. Jeden krok je 4 V / 256 = 0,0156 V, asi 16 mV."
+  },
+  {
+   "id": "17-va3",
+   "tema": "Vstupy a výstupy",
+   "nazev": "Vstup, který visí ve vzduchu",
+   "kdo": "marta",
+   "text": "Vstup čipu má obrovský odpor, takže s jeho napětím pohne i nepatrný náboj. Když není nikam připojený, chová se <b>jako anténa</b> a chytá rušení z okolí. Jednou je nad hranicí jedničky, za chvilku pod ní. Jistou hodnotu má jen vstup, který něco pevně drží u napájení nebo u země."
+  },
+  {
+   "id": "17-va4",
+   "tema": "Vstupy a výstupy",
+   "nazev": "Rezistory pull-up a pull-down",
+   "kdo": "marta",
+   "text": "Tlačítko spojí vstup se zemí nebo s napájením jen při stisku. O tom, co čip přečte v klidu, rozhoduje rezistor. <b>Pull-up</b> vede k napájení a táhne vstup nahoru. <b>Pull-down</b> vede k zemi a táhne ho dolů. Táhnou jen slabě, takže stisknuté tlačítko je snadno přetlačí."
+  },
+  {
+   "id": "17-va5",
+   "tema": "Vstupy a výstupy",
+   "nazev": "PWM a střída",
+   "kdo": "marta",
+   "text": "Digitální výstup umí jen zapnuto a vypnuto. Při <b>PWM</b> se obojí rychle střídá a <b>střída</b> říká, jakou část času je zapnuto. Průměrné napětí na zátěži je <b>střída krát napájecí napětí</b>. Procenta před násobením vyděl stem.",
+   "priklad": "Střída 70 %, napájení 10 V: 0,7 · 10 V = 7 V."
+  },
+  {
+   "id": "17-va6",
+   "tema": "Vstupy a výstupy",
+   "nazev": "Co nohy čipu vydrží",
+   "kdo": "marta",
+   "text": "Výstup čipu dá jen <b>jednotky až desítky miliampérů</b>. Motor nebo relé chtějí mnohem víc, proto je spíná až tranzistor nebo budič. Na vstup zase smí jen napětí, které povoluje dokumentace, často nejvýš 3,3 V. Vyšší signál se nejdřív zmenší <b>děličem</b> ze dvou rezistorů, nebo ho upraví <b>převodník úrovní</b>."
+  },
+  {
+   "id": "17-va7",
+   "tema": "Vstupy a výstupy",
+   "nazev": "Jak často měřit",
+   "kdo": "marta",
+   "text": "Převodník neměří pořád, ale v jednotlivých okamžicích. Říká se tomu <b>vzorkování</b>. Z každé vlny signálu potřebuješ víc než dva vzorky, jinak se v datech objeví falešný, pomalejší průběh. <b>Vzorkovací kmitočet</b> proto musí být větší než dvojnásobek nejvyššího kmitočtu v signálu.",
+   "priklad": "Signál do 4 000 Hz: 2 · 4 000 Hz = 8 000 Hz. Měřit se musí ještě častěji než 8 000krát za sekundu."
+  },
+  {
+   "id": "17-vb1",
+   "tema": "Senzory",
+   "nazev": "Čidla, která mění odpor",
+   "kdo": "marta",
+   "text": "Termistor <b>NTC</b> má záporný teplotní součinitel, takže teplota a odpor jdou proti sobě. U typu <b>PTC</b> jdou spolu. Platinová čidla <b>Pt</b> mají v názvu svůj odpor v ohmech při 0 °C a s teplotou jim roste. <b>Fotorezistor</b> je citlivý na světlo. To v něm uvolní elektrony, a čím je jich víc, tím líp vede proud.",
+   "priklad": "Čidlo Pt500 má při 0 °C odpor 500 Ω."
+  },
+  {
+   "id": "17-vb2",
+   "tema": "Senzory",
+   "nazev": "Čidlo v děliči napětí",
+   "kdo": "marta",
+   "text": "Čip neměří odpor, ale napětí. Odporové čidlo se proto zapojí do série s pevným rezistorem a napájecí napětí se mezi ně rozdělí <b>podle velikosti odporů</b>. Větší odpor dostane větší část. Napětí na čidle je <b>napájení krát odpor čidla, děleno součtem obou odporů</b>.",
+   "priklad": "Napájení 4 V, rezistor 30 kΩ, čidlo 10 kΩ: 4 V · 10 / (30 + 10) = 1 V."
+  },
+  {
+   "id": "17-vb3",
+   "tema": "Senzory",
+   "nazev": "Proudová smyčka 4 až 20 mA",
+   "kdo": "marta",
+   "text": "Průmyslová čidla často posílají hodnotu jako proud. <b>4 mA</b> znamená začátek rozsahu, <b>20 mA</b> konec. Mezi nimi je 16 mA. Od změřeného proudu proto nejdřív odečti 4 mA a zbytek vyděl šestnácti. Zjistíš, v jaké části rozsahu jsi. A ještě si pamatuj: přetrženým vodičem neteče vůbec nic.",
+   "priklad": "Rozsah 0 až 10 barů, proud 8 mA: (8 − 4) / 16 = 0,25. Čtvrtina rozsahu je 2,5 baru."
+  },
+  {
+   "id": "17-vb4",
+   "tema": "Senzory",
+   "nazev": "Kov, voda a stejnosměrný proud",
+   "kdo": "marta",
+   "text": "Když mezi dvěma kousky kovu ve vlhku teče proud pořád stejným směrem, začne <b>elektrolýza</b>. Z kovu spojeného s plusem přecházejí částečky do vody a kov ubývá. Odporové čidlo půdy má v zemi právě dva holé hroty. <b>Kapacitní</b> čidlo má kov schovaný pod lakem, proto vydrží déle."
+  },
+  {
+   "id": "17-vb5",
+   "tema": "Senzory",
+   "nazev": "Kalibrace dvěma body",
+   "kdo": "marta",
+   "text": "Při <b>kalibraci</b> změříš čidlem dvě známé hodnoty a mezi nimi vedeš přímku. Potom už jen zjistíš, jakou část cesty od nuly do sta procent napětí urazilo: <b>změna od nulového bodu děleno celým rozdílem</b>. Funguje to i u čidla, kterému napětí s vlhkostí klesá.",
+   "priklad": "0 % je 3 V, 100 % je 1 V, naměříš 2,6 V: (3 − 2,6) / (3 − 1) = 0,2, tedy 20 %."
+  },
+  {
+   "id": "17-vb6",
+   "tema": "Senzory",
+   "nazev": "Rozlišení není přesnost",
+   "kdo": "marta",
+   "text": "<b>Rozlišení</b> je nejmenší změna, kterou přístroj ukáže, třeba setina stupně. <b>Přesnost</b> říká, o kolik může být údaj vedle, a píše se se znaménkem plus minus. Skutečná hodnota pak leží někde mezi údajem zmenšeným a údajem zvětšeným o tuto odchylku. Další desetinná místa na tom nic nezmění.",
+   "priklad": "Voltmetr ukazuje 12,34 V s přesností ±0,1 V. Skutečné napětí je mezi 12,24 V a 12,44 V."
+  },
+  {
+   "id": "17-vb7",
+   "tema": "Senzory",
+   "nazev": "Měření ozvěnou",
+   "kdo": "marta",
+   "text": "Ultrazvukové čidlo vyšle krátké pípnutí a měří čas, než se vrátí ozvěna. Dráha je <b>rychlost krát čas</b>, ale zvuk ji urazí k překážce <b>a zase zpátky</b>. Vzdálenost je proto jen polovina té dráhy. Čas dosaď v sekundách, 1 ms = 0,001 s.",
+   "priklad": "Ozvěna za 20 ms, rychlost 343 m/s: 343 · 0,02 = 6,86 m, vzdálenost je polovina, 3,43 m."
+  },
+  {
+   "id": "17-vc1",
+   "tema": "Program a sběrnice",
+   "nazev": "UART, dva si povídají",
+   "kdo": "marta",
+   "text": "Linka <b>UART</b> spojuje dvě zařízení. Vývod <b>TX</b> vysílá, vývod <b>RX</b> poslouchá. Kdo mluví, musí být připojený k tomu, kdo poslouchá. Napětí obě strany měří vůči <b>zemi</b>, musí ji tedy mít společnou. Stejná musí být i rychlost v bitech za sekundu. K osmi bitům znaku se přidává start bit a stop bit.",
+   "priklad": "Rychlost 19 200 b/s, znak zabere 10 bitů: 19 200 / 10 = 1 920 znaků za sekundu."
+  },
+  {
+   "id": "17-vc2",
+   "tema": "Program a sběrnice",
+   "nazev": "Sběrnice I²C a adresy",
+   "kdo": "marta",
+   "text": "Na sběrnici <b>I²C</b> visí víc zařízení na dvou společných vodičích. Po <b>SDA</b> jdou data, po <b>SCL</b> hodiny, které udávají takt. Každé zařízení má mít vlastní <b>adresu</b>, jako číslo domu. Čip ji zavolá a ozve se každý, kdo v ní pozná tu svou. Neptá se, jestli ji nemá ještě někdo jiný."
+  },
+  {
+   "id": "17-vc3",
+   "tema": "Program a sběrnice",
+   "nazev": "Na I²C se jen stahuje dolů",
+   "kdo": "marta",
+   "text": "Zařízení na I²C neumějí poslat na vodič jedničku. Umějí ho jen <b>stáhnout k nule</b>, nebo pustit. Je to schválně. Kdyby jedno tlačilo nahoru a druhé dolů, vznikl by zkrat. Puštěný vodič by ale zůstal viset ve vzduchu, a tak ho nahoru k napájení musí vytáhnout <b>něco jiného</b>."
+  },
+  {
+   "id": "17-vc4",
+   "tema": "Program a sběrnice",
+   "nazev": "Sběrnice SPI",
+   "kdo": "marta",
+   "text": "<b>SPI</b> je rychlejší než I²C. Má společný vodič pro hodiny a dva pro data, <b>MOSI</b> od čipu k zařízení a <b>MISO</b> zpátky. Adresy nepoužívá. Místo nich vede ke každému zařízení ještě jeden vlastní vodič, <b>chip select</b>, doslova volba čipu. Kdo na něm nedostane signál, mlčí a nic neposlouchá."
+  },
+  {
+   "id": "17-vc5",
+   "tema": "Program a sběrnice",
+   "nazev": "Program dělá jedno po druhém",
+   "kdo": "marta",
+   "text": "Obyčejný program jde řádek po řádku. Když mu poručíš minutu čekat, <b>stojí</b> na jednom řádku a k dalším se dostane až potom. Přečtení tlačítka je přitom taky jen jeden řádek programu. Lepší je nechat program obíhat pořád dokola a při každém kole se podívat na hodiny, jestli už čas uplynul."
+  },
+  {
+   "id": "17-vc6",
+   "tema": "Program a sběrnice",
+   "nazev": "Hlídací pes a bezpečný start",
+   "kdo": "marta",
+   "text": "<b>Watchdog</b> je časovač, anglicky hlídací pes. Program se mu musí pravidelně hlásit, a když to nestihne, čip se spustí znovu. Po každém startu, i po výpadku proudu, program neví, co se mezitím stalo. Proto <b>nejdřív všechno vypne</b>, potom přečte čidla a teprve pak začne řídit."
+  },
+  {
+   "id": "17-vc7",
+   "tema": "Program a sběrnice",
+   "nazev": "Když proměnná přeteče",
+   "kdo": "marta",
+   "text": "Proměnná má v paměti pevný počet bitů, takže se do ní vejde jen omezené číslo. Když ho program překročí, <b>přeteče</b> a začne ukazovat nesmysl. Kdy se to stane, zjistíš dělením: <b>největší číslo děleno tím, kolik přibude za hodinu</b>. Hodina má 3 600 sekund.",
+   "priklad": "Proměnná do 255 počítá minuty. Za hodinu jich přibude 60, takže přeteče asi za 255 / 60 = 4,25 hodiny."
+  }
+ ],
  "otazky": [
   {
    "id": "17-a01",
@@ -582,9 +742,18 @@
     "Převádí bity na sériovou linku"
    ],
    "spravna": 0,
-   "vysvetleni": "Čip umí počítat jen s čísly. Opačný převod, z čísla na napětí, dělá převodník D/A.",
+   "vysvetleni": "A/D převodník převádí napětí na číslo. Snímač teploty nebo otočný knoflík dává plynule proměnné napětí, jenže program umí porovnávat a sčítat jen čísla. Převodník proto napětí změří a pošle čipu celé číslo. Čím je napětí vyšší, tím je číslo větší.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-va1"
+   ],
+   "omyly": [
+    "",
+    "Z čísla na napětí převádí opačný převodník, D/A. Je třeba ve zvukové kartě před sluchátky.",
+    "Střídavý proud na stejnosměrný mění usměrňovač s diodami, najdeš ho v každém napájecím zdroji.",
+    "Bity po jednom za sebou posílá sériové rozhraní, například UART."
+   ]
   },
   {
    "id": "17-a02",
@@ -597,10 +766,24 @@
     "512"
    ],
    "spravna": 0,
-   "vysvetleni": "Je to 2¹⁰ = 1 024, tedy čísla od 0 do 1 023.",
+   "vysvetleni": "Desetibitový převodník rozliší 1 024 hodnot. Každý bit počet možností zdvojnásobí a po desátém zdvojnásobení vyjde právě tohle číslo. Čísluje se od nuly, proto největší údaj, který uvidíš, je 1 023. Víc bitů znamená jemnější kroky, ne větší rozsah napětí.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "2**10"
+   "vypocet": "2**10",
+   "vyklad": [
+    "17-va2"
+   ],
+   "postup": [
+    "Deset bitů dá 2¹⁰ hodnot.",
+    "2⁵ = 32 a 32 · 32 = 1 024.",
+    "Převodník tedy rozliší 1 024 hodnot."
+   ],
+   "omyly": [
+    "",
+    "Rovný tisíc patří do desítkové soustavy. Bity zdvojnásobují, takže vyjde o kousek víc.",
+    "100 vyjde, když deset násobíš deseti. Tady se ale dvojka násobí desetkrát sama sebou.",
+    "512 je o jedno zdvojnásobení méně, tolik hodnot má převodník devítibitový."
+   ]
   },
   {
    "id": "17-a03",
@@ -613,10 +796,24 @@
     "1,25 V"
    ],
    "spravna": 0,
-   "vysvetleni": "512 / 1024 · 5 V = 2,5 V. Údaj je přesně v polovině rozsahu.",
+   "vysvetleni": "Převodník měří 2,5 V. Údaj 512 je přesně polovina z 1 024 kroků, a proto je i napětí v polovině rozsahu od 0 do 5 V. Rychlý odhad se vyplatí vždycky: podívej se, jak velká část rozsahu to je, a hned poznáš, jestli výsledek dává smysl.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "512/1024*5"
+   "vypocet": "512/1024*5",
+   "vyklad": [
+    "17-va2"
+   ],
+   "postup": [
+    "Počet kroků: 2¹⁰ = 1 024.",
+    "Část rozsahu: 512 / 1 024 = 0,5.",
+    "Napětí: 0,5 · 5 V = 2,5 V."
+   ],
+   "omyly": [
+    "",
+    "5,12 je jen údaj dělený stem. Víc než referenčních 5 V navíc převodník ukázat nemůže.",
+    "0,512 je údaj dělený tisícem. Na počet kroků a referenci se úplně zapomnělo.",
+    "1,25 vyjde, když počítáš s 2 048 kroky. Tolik jich má jedenáctibitový převodník."
+   ]
   },
   {
    "id": "17-a04",
@@ -629,10 +826,24 @@
     "Asi 0,3 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Hodnot je 2¹² = 4 096 a 3,3 V / 4096 = 0,000806 V, tedy asi 0,8 mV. Krok 3,2 mV by měl převodník desetibitový.",
+   "vysvetleni": "Nejmenší krok je asi 0,8 mV. Dvanáct bitů rozdělí 3,3 V na 4 096 dílků, a každý je proto velmi malý. Změnu menší než jeden krok převodník nepozná. V praxi bývají poslední dílky rozmazané šumem, takže údaj trochu poskakuje, i když se napětí nemění.",
    "obtiznost": 3,
    "cas": 120,
-   "vypocet": "3.3/4096*1000"
+   "vypocet": "3.3/4096*1000",
+   "vyklad": [
+    "17-va2"
+   ],
+   "postup": [
+    "Počet kroků: 2¹² = 4 096.",
+    "Jeden krok: 3,3 V / 4 096 = 0,0008 V, zaokrouhleno.",
+    "0,0008 V = 0,8 mV, krok je asi 0,8 mV."
+   ],
+   "omyly": [
+    "",
+    "3,2 mV je krok desetibitového převodníku, který má jen 1 024 dílků.",
+    "8 mV je desetkrát víc, ujela desetinná čárka při převodu na milivolty.",
+    "0,3 V vyjde, když napětí dělíš dvanácti. Dvanáct je ale počet bitů, ne kroků."
+   ]
   },
   {
    "id": "17-a05",
@@ -645,9 +856,18 @@
     "Hodnotu, která tam byla naposledy"
    ],
    "spravna": 0,
-   "vysvetleni": "Vstup má obrovský odpor a chytá rušení z okolí. Definovaný stav mu dá rezistor pull-up nebo pull-down.",
+   "vysvetleni": "Stav je neurčitý a může se náhodně měnit. Vstup má obrovský odpor, takže jeho napětí posune i rušení z vedení ve zdi nebo přiblížená ruka. Program pak čte jedničky a nuly, které nikdo neposlal. Proto se každý používaný vstup drží rezistorem pull-up nebo pull-down.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-va3"
+   ],
+   "omyly": [
+    "",
+    "Nulu má jen vstup spojený se zemí, přímo nebo přes rezistor. Sám od sebe se u nuly neudrží.",
+    "Jedničku vstupu dodá až rezistor k napájení. Vstup sám žádné napětí nevyrábí.",
+    "Vstup si nic nepamatuje. Poslední hodnotu uchová jen klopný obvod nebo proměnná v programu."
+   ]
   },
   {
    "id": "17-a06",
@@ -660,9 +880,18 @@
     "Zesiluje signál z tlačítka na 5 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Po stisku se vstup spojí se zemí a přečte se nula. Mnoho čipů má pull-up uvnitř, stačí ho zapnout v programu.",
+   "vysvetleni": "Pull-up drží vstup v jedničce, když tlačítko nikdo netiskne. Tlačítko umí vstup jen spojit se zemí, tedy dát nulu, a po puštění by zůstal viset ve vzduchu. Rezistor ho přitáhne k napájení. Stisk se proto v programu pozná jako nula. Hodně čipů má pull-up uvnitř a stačí ho zapnout v programu.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-va4"
+   ],
+   "omyly": [
+    "",
+    "Tlačítkem při stisku opravdu teče malý proud přes rezistor. Ten je tam ale kvůli jistému stavu vstupu v klidu.",
+    "V nule by vstup držel rezistor pull-down. Používá se u tlačítka, které spojuje vstup s napájením.",
+    "Rezistor nic nezesiluje. Jen přivede na vstup napětí, které už v obvodu je."
+   ]
   },
   {
    "id": "17-a07",
@@ -675,10 +904,24 @@
     "0,25 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Průměr je 0,25 · 12 V = 3 V. Ve skutečnosti je na zátěži vždy buď 12 V, nebo nula.",
+   "vysvetleni": "Průměrné napětí je 3 V. Zátěž dostává plných 12 V, ale jen čtvrtinu času, po zbytek nemá nic. Napětí se tedy doopravdy na 3 V nikdy nezastaví, jen se tak chová v průměru. Pomalé věci, jako motor nebo oko, rychlé střídání nepostřehnou.",
    "obtiznost": 1,
    "cas": 90,
-   "vypocet": "0.25*12"
+   "vypocet": "0.25*12",
+   "vyklad": [
+    "17-va5"
+   ],
+   "postup": [
+    "Střída: 25 % = 0,25.",
+    "Průměr je střída krát napájecí napětí.",
+    "0,25 · 12 V = 3 V."
+   ],
+   "omyly": [
+    "",
+    "12 V je na zátěži jen ve chvíli, kdy je zapnuto. V průměru je to méně.",
+    "9 V vyjde pro část času, kdy je vypnuto, tedy pro střídu 75 %.",
+    "0,25 je samotná střída. Ještě se musí vynásobit dvanácti volty."
+   ]
   },
   {
    "id": "17-a08",
@@ -691,9 +934,18 @@
     "Motorek by se točil opačným směrem"
    ],
    "spravna": 0,
-   "vysvetleni": "Výstup zvládne jen jednotky až desítky miliampérů. Motor potřebuje tranzistor nebo budič a ochrannou diodu.",
+   "vysvetleni": "Výstup dá jen malý proud a mohl by se zničit. Čip dodá jednotky až desítky miliampérů, kdežto motorek si při rozběhu řekne třeba o stovky. Výstup by se přetížil. Mezi ně proto patří tranzistor nebo budič s vlastním napájením a k motorku ještě ochranná dioda, protože má uvnitř cívky.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-va6"
+   ],
+   "omyly": [
+    "",
+    "Výstup nikdy nedá víc než napájecí napětí čipu, třeba 3,3 V. Potíž je v proudu.",
+    "Výstup umí i trvalou jedničku, ne jen pulzy. A rychlými pulzy PWM se otáčky motorků běžně řídí.",
+    "Směr otáčení určuje polarita napětí. Slabý výstup ji neobrátí, motorek se spíš vůbec neroztočí."
+   ]
   },
   {
    "id": "17-a09",
@@ -706,10 +958,24 @@
     "Stačí jednou za sekundu"
    ],
    "spravna": 0,
-   "vysvetleni": "Vzorkovací kmitočet musí být větší než dvojnásobek nejvyššího kmitočtu signálu: 2 · 100 Hz = 200 Hz. Jinak vznikne falešný průběh.",
+   "vysvetleni": "Vzorkovat musíš víc než 200krát za sekundu. Nejrychlejší vlna se opakuje stokrát za sekundu a z každé potřebuješ zachytit kopec i údolí. S méně vzorky by z dat vyšel falešný, pomalejší průběh a program by nepoznal, že jsou data špatně. V praxi se proto měří ještě několikrát rychleji.",
    "obtiznost": 3,
    "cas": 90,
-   "vypocet": "2*100"
+   "vypocet": "2*100",
+   "vyklad": [
+    "17-va7"
+   ],
+   "postup": [
+    "Nejvyšší kmitočet v signálu je 100 Hz.",
+    "Dvojnásobek: 2 · 100 Hz = 200 Hz.",
+    "Měřit se musí ještě častěji, tedy víc než 200krát za sekundu."
+   ],
+   "omyly": [
+    "",
+    "50 je polovina kmitočtu signálu. Potřebuješ ale jeho dvojnásobek.",
+    "Při stovce vzorků trefíš pokaždé stejné místo vlny. Rychlý signál by vypadal, jako že se vůbec nemění.",
+    "Jednou za sekundu stačí na teplotu ve skleníku. Tady se za tu dobu vystřídá sto vln."
+   ]
   },
   {
    "id": "17-a10",
@@ -722,9 +988,18 @@
     "Zapojím do série s čidlem kondenzátor"
    ],
    "spravna": 0,
-   "vysvetleni": "Vyšší napětí může vstup zničit hned nebo až časem. V dokumentaci čipu je největší dovolené napětí na vstupu.",
+   "vysvetleni": "Zapojíš dělič napětí nebo převodník úrovní. Čip smí na vstupu dostat nejvýš 3,3 V, a proto se signál musí nejdřív zmenšit. Na pomalý signál stačí dělič ze dvou rezistorů, na rychlou sběrnici se hodí převodník. Největší dovolené napětí najdeš v dokumentaci čipu, ne odhadem.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-va6"
+   ],
+   "omyly": [
+    "",
+    "5 V je o polovinu víc, než čip snese. Vstup se může zničit hned, nebo až po čase, a závada se pak těžko hledá.",
+    "Čip snese 3,3 V i na napájení. S pěti volty by odešel celý.",
+    "Kondenzátor nepropustí stálou hodnotu signálu, ale skok na 5 V pustí dál. Vstup by neochránil."
+   ]
   },
   {
    "id": "17-b01",
@@ -737,9 +1012,18 @@
     "Začne vyrábět napětí"
    ],
    "spravna": 0,
-   "vysvetleni": "NTC znamená záporný teplotní součinitel. U typu PTC odpor naopak roste, napětí vyrábí termočlánek.",
+   "vysvetleni": "Odpor termistoru NTC při zahřívání klesá. Je z polovodiče a teplo v něm uvolní další elektrony, takže vede líp. Změna je velká, u běžných typů několik procent na každý stupeň, a proto se jím dobře měří teplota. Čip pak z napětí na děliči pozná, kolik stupňů je.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vb1"
+   ],
+   "omyly": [
+    "",
+    "S teplotou roste odpor čidlu PTC nebo platinovému Pt100. Písmeno N znamená negativní, tedy opačný směr.",
+    "Stálý odpor mají mít obyčejné přesné rezistory. Termistor je vyrobený právě proto, aby se jeho odpor měnil.",
+    "Napětí při zahřátí vyrábí termočlánek ze dvou různých kovů. Termistor mění jen odpor."
+   ]
   },
   {
    "id": "17-b02",
@@ -752,9 +1036,18 @@
     "138,5 Ω"
    ],
    "spravna": 0,
-   "vysvetleni": "Odtud má své jméno. S teplotou odpor roste, při 100 °C je to asi 138,5 Ω.",
+   "vysvetleni": "Pt100 má při 0 °C odpor 100 Ω. Říká to přímo jeho název: Pt je značka platiny a číslo je odpor v ohmech při nule. S teplotou odpor roste, při 100 °C je to asi 138,5 Ω. Platina se používá proto, že se mění velmi pravidelně a časem skoro nestárne. Průběh odporu je daný normou, takže se kusy dají snadno vyměnit.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vb1"
+   ],
+   "omyly": [
+    "",
+    "Nula patří k teplotě, ne k odporu. S nulovým odporem by se žádná změna nedala změřit.",
+    "1 000 Ω má při 0 °C čidlo Pt1000. Je ze stejného materiálu, jen má desetkrát větší odpor.",
+    "138,5 Ω má Pt100 až při 100 °C."
+   ]
   },
   {
    "id": "17-b03",
@@ -767,10 +1060,24 @@
     "3,3 V"
    ],
    "spravna": 0,
-   "vysvetleni": "Oba odpory jsou stejné, takže se napětí rozdělí napůl: 5 V · 10 / 20 = 2,5 V.",
+   "vysvetleni": "Ve středu děliče je 2,5 V. Termistor má při 25 °C právě 10 kΩ, stejně jako pevný rezistor. Oběma teče stejný proud, takže si napětí rozdělí spravedlivě napůl. Jakmile se teplota změní, odpor termistoru se pohne a napětí ve středu s ním. Právě tenhle posun čip měří.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "5*10/(10+10)"
+   "vypocet": "5*10/(10+10)",
+   "vyklad": [
+    "17-vb2"
+   ],
+   "postup": [
+    "Oba odpory jsou stejné, 10 kΩ.",
+    "Poměr: 10 / (10 + 10) = 0,5.",
+    "Napětí: 0,5 · 5 V = 2,5 V."
+   ],
+   "omyly": [
+    "",
+    "5 V je celé napájení. Část napětí si ale vezme druhý rezistor.",
+    "0,5 je poměr odporů. Ještě se musí vynásobit pěti volty.",
+    "3,3 V by vyšlo, kdyby jeden odpor byl dvakrát větší než druhý. Tady jsou stejné."
+   ]
   },
   {
    "id": "17-b04",
@@ -783,10 +1090,25 @@
     "12 °C"
    ],
    "spravna": 0,
-   "vysvetleni": "Rozpětí je 16 mA a jsi 8 mA nad začátkem, tedy v polovině: (12 − 4) / 16 · 100 = 50 °C. Hodnota 60 vyjde, když zapomeneš na počáteční 4 mA.",
+   "vysvetleni": "Teplota je 50 °C. Proud 12 mA leží přesně uprostřed mezi 4 a 20 mA, a proto je i teplota uprostřed rozsahu. Klíčové je začít počítat až od 4 mA, protože ty znamenají 0 °C. Z údaje 12 mA je tedy užitečných jen 8 mA.",
    "obtiznost": 3,
    "cas": 120,
-   "vypocet": "(12-4)/(20-4)*100"
+   "vypocet": "(12-4)/(20-4)*100",
+   "vyklad": [
+    "17-vb3"
+   ],
+   "postup": [
+    "Celé rozpětí: 20 mA − 4 mA = 16 mA.",
+    "Nad začátkem: 12 mA − 4 mA = 8 mA.",
+    "Část rozsahu: 8 / 16 = 0,5.",
+    "Teplota: 0,5 · 100 °C = 50 °C."
+   ],
+   "omyly": [
+    "",
+    "60 vyjde z 12 / 20, když zapomeneš, že rozsah nezačíná na nule, ale na 4 mA.",
+    "75 vyjde z 12 / 16. Rozpětí je dobře, ale od změřeného proudu se neodečetly 4 mA.",
+    "12 je proud v miliampérech. Na stupně se teprve musí přepočítat."
+   ]
   },
   {
    "id": "17-b05",
@@ -799,9 +1121,18 @@
     "Šetří se tím energie napájecího zdroje"
    ],
    "spravna": 0,
-   "vysvetleni": "Při 0 mA systém ví, že jde o poruchu, a ne o nejnižší hodnotu. Těmi 4 mA se navíc může čidlo napájet.",
+   "vysvetleni": "Nulový proud pak prozradí přerušený vodič. Zdravé čidlo pošle aspoň 4 mA, i když měří úplný začátek rozsahu. Když tedy proud zmizí, systém ví, že nejde o nízkou hodnotu, ale o poruchu, a může zařízení bezpečně vypnout. Těmi 4 mA se navíc může čidlo rovnou napájet, a stačí mu tak dva vodiče.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vb3"
+   ],
+   "omyly": [
+    "",
+    "Menší proudy se měří běžně, i tisíckrát slabší. Důvod je jiný.",
+    "Rozsah čidla se dá nastavit i do záporných teplot, 4 mA pak znamená třeba −50 °C. Se začátkem na 4 mA to nesouvisí.",
+    "Trvalé 4 mA energii naopak trochu spotřebují. Vyplatí se to kvůli hlídání poruchy."
+   ]
   },
   {
    "id": "17-b06",
@@ -814,9 +1145,18 @@
     "Napětí vytlačí vodu od hrotů pryč"
    ],
    "spravna": 0,
-   "vysvetleni": "Pomůže napájet ho jen krátce při měření, nebo zvolit kapacitní čidlo, které má kov pod ochrannou vrstvou.",
+   "vysvetleni": "Elektrolýza rozpouští jeho kovové hroty. Proud teče ve vlhké půdě pořád stejným směrem a hrot u kladného pólu po troškách mizí. Menší hrot znamená větší odpor, a ten si čip vyloží jako sucho, i když půda plave. Pomůže zapínat čidlo jen na chvilku při měření, nebo koupit kapacitní.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vb4"
+   ],
+   "omyly": [
+    "",
+    "Proud čidlem je tak malý, že půdu nevysuší. Údaj by se navíc po zalití spravil, zničený hrot se nespraví.",
+    "Trochu náboje se na hrotech usadit může, po odpojení ale zmizí. Trvale čidlo zničí až úbytek kovu.",
+    "Pár voltů vodu z půdy znatelně neodsune. Kolem hrotů zůstane mokro, jen kov ubývá."
+   ]
   },
   {
    "id": "17-b07",
@@ -829,10 +1169,25 @@
     "40 %"
    ],
    "spravna": 0,
-   "vysvetleni": "Od sucha kleslo napětí o 1,2 V z celkových 1,6 V: (2,8 − 1,6) / (2,8 − 1,2) = 0,75, tedy 75 %.",
+   "vysvetleni": "Napětí 1,6 V odpovídá vlhkosti 75 %. Suchá půda dává 2,8 V a s přibývající vodou napětí klesá. Do 1,6 V kleslo o 1,2 V, a celý pokles od sucha do mokra je 1,6 V. Čidlo tedy urazilo tři čtvrtiny cesty k úplnému mokru. Zalévat zatím není potřeba.",
    "obtiznost": 3,
    "cas": 120,
-   "vypocet": "(2.8-1.6)/(2.8-1.2)*100"
+   "vypocet": "(2.8-1.6)/(2.8-1.2)*100",
+   "vyklad": [
+    "17-vb5"
+   ],
+   "postup": [
+    "Celý rozdíl: 2,8 V − 1,2 V = 1,6 V.",
+    "Pokles od sucha: 2,8 V − 1,6 V = 1,2 V.",
+    "Část cesty: 1,2 / 1,6 = 0,75.",
+    "0,75 je 75 %."
+   ],
+   "omyly": [
+    "",
+    "25 % vyjde, když počítáš od mokrého konce. To je část, která do úplného mokra ještě chybí.",
+    "57 % vyjde z 1,6 / 2,8. Zapomnělo se, že mokrá půda nemá nula voltů, ale 1,2 V.",
+    "40 % vyjde, když 1,6 V dělíš součtem obou krajních napětí. Potřebuješ jejich rozdíl."
+   ]
   },
   {
    "id": "17-b08",
@@ -845,9 +1200,22 @@
     "Skutečná teplota je nejméně 23,47 °C"
    ],
    "spravna": 0,
-   "vysvetleni": "Počet desetinných míst je rozlišení, ne přesnost. Malou změnu čidlo ukáže, ale absolutní hodnota může být o půl stupně vedle.",
+   "vysvetleni": "Skutečná teplota je mezi 22,97 a 23,97 °C. Výrobce zaručuje jen to, že se údaj neliší o víc než půl stupně na kteroukoli stranu. Setiny na displeji ukazují rozlišení, tedy jak jemné změny čidlo vidí. Dva stejné teploměry vedle sebe proto klidně ukážou čísla o několik desetin jiná a oba jsou v pořádku.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vb6"
+   ],
+   "postup": [
+    "Nejnižší možná hodnota: 23,47 − 0,5 = 22,97 °C.",
+    "Nejvyšší možná hodnota: 23,47 + 0,5 = 23,97 °C."
+   ],
+   "omyly": [
+    "",
+    "Setiny na displeji přesnost nezaručují. Výrobce sám říká, že údaj může být o půl stupně vedle.",
+    "Malou změnu čidlo pozná, displej přece ukazuje setiny. Půl stupně je možná odchylka celého údaje.",
+    "Odchylka platí na obě strany. Skutečná teplota může být i nižší než údaj."
+   ]
   },
   {
    "id": "17-b09",
@@ -860,9 +1228,18 @@
     "Klesne jen při červeném světle"
    ],
    "spravna": 0,
-   "vysvetleni": "Světlo uvolní v polovodiči další nosiče náboje. Ve tmě má třeba megaohm, na světle jen stovky ohmů až kiloohmy.",
+   "vysvetleni": "Odpor fotorezistoru na světle klesne. Světlo v polovodiči uvolní další elektrony a materiál vede líp. Rozdíl je obrovský: ve tmě má třeba megaohm, na světle jen stovky ohmů až kiloohmy. Proto se hodí do soumrakových spínačů, které samy rozsvítí, když se setmí.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vb1"
+   ],
+   "omyly": [
+    "",
+    "Vzroste, když ho zakryješ. Ve tmě má volných elektronů málo a vede špatně.",
+    "Kdyby se odpor neměnil, nedalo by se jím světlo poznat. Beze změny zůstane obyčejný rezistor.",
+    "Reaguje na různé barvy světla, ne jen na červenou. Běžné typy jsou nejcitlivější kolem zelené a žluté."
+   ]
   },
   {
    "id": "17-b10",
@@ -875,10 +1252,24 @@
     "Asi 3,4 m"
    ],
    "spravna": 0,
-   "vysvetleni": "Zvuk letí tam i zpátky, proto se dráha dělí dvěma: 343 · 0,005 / 2 = 0,86 m.",
+   "vysvetleni": "Překážka je asi 0,86 m daleko. Za 5 ms zvuk urazí skoro 1,72 m, jenže to je cesta tam i zpátky. K překážce je proto jen polovina. Stejně měří parkovací čidla v autě a hladinoměry v nádržích. Rychlost zvuku se trochu mění s teplotou vzduchu, a tak je výsledek přibližný.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "343*0.005/2"
+   "vypocet": "343*0.005/2",
+   "vyklad": [
+    "17-vb7"
+   ],
+   "postup": [
+    "Převod: 5 ms = 0,005 s.",
+    "Dráha tam i zpátky: 343 · 0,005 = 1,715 m.",
+    "Vzdálenost: 1,715 / 2 = 0,8575 m, tedy asi 0,86 m."
+   ],
+   "omyly": [
+    "",
+    "1,7 m je celá dráha tam i zpátky. Chybí dělení dvěma.",
+    "0,17 m je desetkrát méně než celá dráha. Ujela desetinná čárka při převodu milisekund a chybí dělení dvěma.",
+    "3,4 m vyjde, když dráhu dvěma násobíš místo dělení."
+   ]
   },
   {
    "id": "17-c01",
@@ -891,9 +1282,18 @@
     "Všechny vodiče spojit do jednoho bodu"
    ],
    "spravna": 0,
-   "vysvetleni": "Co jedno zařízení vysílá, musí druhé přijímat. Obě také musí mít nastavenou stejnou rychlost.",
+   "vysvetleni": "Spojíš TX jednoho s RX druhého a k tomu obě země. Vodiče se tedy kříží, protože co jeden vysílá, má druhý přijímat. Zem je třetí vodič, vůči kterému se napětí měří, bez ní přijímač nepozná jedničku od nuly. Nakonec na obou stranách nastav stejnou rychlost, jinak uvidíš jen náhodné znaky.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vc1"
+   ],
+   "omyly": [
+    "",
+    "Takhle by na jednom vodiči oba mluvili a na druhém oba jen poslouchali. Nic by se nepřeneslo.",
+    "Bez společné země nemá proud kudy zpátky a napětí není vůči čemu měřit. Přenos by nefungoval nebo by padal.",
+    "Tím by se výstupy zkratovaly navzájem i se zemí a mohly by se zničit."
+   ]
   },
   {
    "id": "17-c02",
@@ -906,9 +1306,18 @@
     "VCC a GND"
    ],
    "spravna": 0,
-   "vysvetleni": "SDA nese data, SCL hodiny. TX a RX patří k UART, MOSI a MISO ke sběrnici SPI.",
+   "vysvetleni": "Sběrnice I²C má signálové vodiče SDA a SCL. Písmena DA znamenají data a CL je zkratka slova clock, hodiny. Hodiny říkají, kdy má přijímač přečíst další bit, takže se zařízení nemusí předem domlouvat na přesné rychlosti. Kromě nich se vede ještě napájení a zem.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vc2"
+   ],
+   "omyly": [
+    "",
+    "TX a RX má linka UART. Ta hodinový vodič nepoužívá.",
+    "MOSI a MISO jsou datové vodiče sběrnice SPI, každý pro jeden směr.",
+    "VCC a GND jsou napájení a zem. Potřebuje je každý čip, ale žádná data nepřenášejí."
+   ]
   },
   {
    "id": "17-c03",
@@ -921,9 +1330,19 @@
     "Čidla se při odpovídání pravidelně střídají"
    ],
    "spravna": 0,
-   "vysvetleni": "Čip nepozná, že mluví dvě. Pomůže propojka pro změnu adresy, druhá sběrnice nebo přepínač sběrnice.",
+   "vysvetleni": "Odpoví obě čidla najednou a data se pomíchají. Každé pozná svou adresu a začne posílat, o druhém neví. Stačí, aby jedno poslalo nulu, a na vodiči je nula. Čip pak může přečíst číslo, které neposlalo ani jedno z nich. Pomůže propojka pro změnu adresy, druhá sběrnice nebo přepínač sběrnice.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vc2",
+    "17-vc3"
+   ],
+   "omyly": [
+    "",
+    "Signál doběhne ke všem zařízením prakticky zároveň. Vzdálenost o ničem nerozhoduje.",
+    "Čip adresy nerozdává. Každé zařízení ji má nastavenou samo, u některých ji změníš propojkou.",
+    "Aby se střídala, musela by o sobě vědět. Ona ale slyší tutéž adresu a odpoví ve stejnou chvíli."
+   ]
   },
   {
    "id": "17-c04",
@@ -936,9 +1355,18 @@
     "Rezistory snižují napětí linky na úroveň čidel"
    ],
    "spravna": 0,
-   "vysvetleni": "Díky tomu se nemohou poprat dva výstupy, z nichž jeden dává jedničku a druhý nulu. Bez rezistorů by linka nikdy nešla do jedničky.",
+   "vysvetleni": "Zařízení linku jen stahují k nule a jedničku dělá rezistor. Když všichni linku pustí, vytáhne ji nahoru k napájení. Kdyby chyběl, zůstala by viset ve vzduchu a jednička by nikdy nepřišla. Díky tomu se také nemohou poprat dva výstupy, z nichž jeden dává jedničku a druhý nulu.",
    "obtiznost": 3,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vc3"
+   ],
+   "omyly": [
+    "",
+    "Vodiči tečou jen malé proudy a nehřejí se. Rezistory tu nejsou kvůli teplu.",
+    "Adresu má každé zařízení uvnitř nebo na propojkách. Rezistory jsou pro všechny společné.",
+    "Rezistor linku táhne nahoru k napájení, nesnižuje ji. Na přizpůsobení napětí slouží převodník úrovní."
+   ]
   },
   {
    "id": "17-c05",
@@ -951,9 +1379,18 @@
     "Přenáší data směrem k čipu"
    ],
    "spravna": 0,
-   "vysvetleni": "Každé zařízení má svůj vlastní. Ostatní, která vybraná nejsou, provoz na lince ignorují.",
+   "vysvetleni": "Chip select vybírá zařízení, které má komunikovat. Hodiny a data jsou na SPI společné pro všechny, a tak by se bez výběru ozvali všichni. Každé zařízení má proto svůj vlastní výběrový vodič. Většinou platí, že vybrané je to, které na něm má nulu. Ostatní provoz na lince ignorují.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vc4"
+   ],
+   "omyly": [
+    "",
+    "Takt udává samostatný hodinový vodič, značí se SCK.",
+    "Napájení vede jinými vodiči. Chip select je jen signál a proud pro zařízení by nedodal.",
+    "Data směrem k čipu jdou po vodiči MISO."
+   ]
   },
   {
    "id": "17-c06",
@@ -966,10 +1403,24 @@
     "96 000"
    ],
    "spravna": 0,
-   "vysvetleni": "9 600 / 10 = 960 znaků. K osmi datovým bitům se přidává start bit a stop bit.",
+   "vysvetleni": "Za sekundu projde 960 znaků. Linka přenese 9 600 bitů, ale jeden znak jich spotřebuje deset. K osmi bitům dat se totiž přidá start bit, který oznámí začátek, a stop bit na konci. Pětina přenosu tedy padne na režii.",
    "obtiznost": 2,
    "cas": 90,
-   "vypocet": "9600/10"
+   "vypocet": "9600/10",
+   "vyklad": [
+    "17-vc1"
+   ],
+   "postup": [
+    "Za sekundu projde 9 600 bitů.",
+    "Jeden znak zabere 10 bitů.",
+    "9 600 / 10 = 960 znaků."
+   ],
+   "omyly": [
+    "",
+    "9 600 je počet bitů, ne znaků. Každý znak jich potřebuje deset.",
+    "1 200 vyjde, když dělíš osmi. Zapomnělo se na start bit a stop bit.",
+    "96 000 vyjde, když násobíš místo dělení. Znaků nemůže být víc než bitů."
+   ]
   },
   {
    "id": "17-c07",
@@ -982,9 +1433,18 @@
     "Zálohuje program do druhé paměti"
    ],
    "spravna": 0,
-   "vysvetleni": "Program se mu musí pravidelně hlásit. Když to nestihne, watchdog ho pokládá za zaseknutý a čip restartuje.",
+   "vysvetleni": "Watchdog restartuje čip, když se program zasekne. Běžící program mu pravidelně vynuluje časovač, a tím hlásí, že žije. Zaseknutý program to neudělá, čas vyprší a čip začne od začátku. Hodí se tam, kde není nikdo po ruce, třeba v noci ve skleníku. Chybu v programu ale neopraví, jen z ní pomůže ven.",
    "obtiznost": 1,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vc6"
+   ],
+   "omyly": [
+    "",
+    "Proti nahrání cizího programu slouží zámek paměti. Watchdog hlídá jen to, jestli program běží.",
+    "Přehřátí hlídá teplotní ochrana. Watchdog teplotu nezná, měří jenom čas.",
+    "Program je uložený v paměti čipu a watchdog ho nikam nekopíruje."
+   ]
   },
   {
    "id": "17-c08",
@@ -997,9 +1457,18 @@
     "Čip si stisk zapamatuje a provede ho dvakrát"
    ],
    "spravna": 0,
-   "vysvetleni": "Lepší je nechat program běžet dokola a jen kontrolovat, jestli už uplynul čas. Nouzové vypnutí se navíc nikdy nemá spoléhat jen na program.",
+   "vysvetleni": "Během čekání program nic jiného nedělá, a tak se na tlačítko vůbec nepodívá. Když stisk skončí dřív než čekání, program se o něm nikdy nedozví. Pomůže obíhat dokola a jen kontrolovat, jestli už minuta uplynula. A nouzové vypnutí se nikdy nemá spoléhat jen na program, musí odpojit zařízení přímo.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vc5"
+   ],
+   "omyly": [
+    "",
+    "Sepnuté tlačítko má malý odpor. Kdyby byla vada v něm, nereagovalo by ani mimo čekání.",
+    "Vstupy jsou napájené pořád. Program je jen v té době nečte.",
+    "Čip si stisk sám od sebe nezapamatuje. Musel by na to mít v programu připravené přerušení."
+   ]
   },
   {
    "id": "17-c09",
@@ -1012,9 +1481,18 @@
     "Obnovit výstupy tak, jak byly před výpadkem"
    ],
    "spravna": 0,
-   "vysvetleni": "Po výpadku proudu nikdo neví, co se mezitím změnilo. Nejdřív všechno vypnout, potom přečíst čidla a teprve pak řídit.",
+   "vysvetleni": "Hned po zapnutí se mají výstupy nastavit do bezpečného stavu, tedy hlavně všechno vypnout. Výpadek mohl trvat vteřinu i celý den a program neví, co se mezitím stalo. Mohlo se přehřát topení nebo u čerpadla někdo pracuje. Teprve po přečtení čidel je jasné, co se smí zapnout.",
    "obtiznost": 2,
-   "cas": 60
+   "cas": 60,
+   "vyklad": [
+    "17-vc6"
+   ],
+   "omyly": [
+    "",
+    "Zapnout všechno naráz je nebezpečné. Rozběhlo by se čerpadlo i topení, i když u nich zrovna někdo stojí.",
+    "Čekat na tlačítko se může, ale až s vypnutými výstupy. Do té doby by nikdo neručil za to, co běží.",
+    "Stav před výpadkem už nemusí platit. Obnovené topení by hřálo dál, i kdyby bylo ve skleníku dávno horko."
+   ]
   },
   {
    "id": "17-c10",
@@ -1027,10 +1505,24 @@
     "Asi za 32 hodin"
    ],
    "spravna": 0,
-   "vysvetleni": "32 767 / 3 600 = 9,1 hodiny. Taková chyba se při krátkém zkoušení neukáže a skleník zastaví až večer.",
+   "vysvetleni": "Proměnná přeteče asi za 9 hodin. Každou hodinu v ní přibude 3 600 a po devíti hodinách je plná. Další sekunda už se nevejde a místo ní se objeví nesmysl, často velké záporné číslo. Při krátkém zkoušení se to neukáže, ale program spuštěný ráno se zastaví večer. Stačí použít větší proměnnou.",
    "obtiznost": 3,
    "cas": 90,
-   "vypocet": "32767/3600"
+   "vypocet": "32767/3600",
+   "vyklad": [
+    "17-vc7"
+   ],
+   "postup": [
+    "Největší číslo je 32 767 sekund.",
+    "Hodina má 3 600 sekund.",
+    "32 767 / 3 600 = 9,1, tedy asi za 9 hodin."
+   ],
+   "omyly": [
+    "",
+    "Za 9 minut přibude jen 540 sekund. Číslo je správně, ale jednotkou jsou hodiny.",
+    "9 dní má 777 600 sekund, to by se do proměnné zdaleka nevešlo.",
+    "32 vyjde, když dělíš tisícem. Hodina má ale 3 600 sekund."
+   ]
   }
  ],
  "zdroje": [
