@@ -44,6 +44,20 @@ struct FTVAAnswer
     UPROPERTY() bool bCorrect = false;
 };
 
+/** Nastavení kamery ve vozidle (zvlášť pro auto, šalinu, autobus a trolejbus). */
+USTRUCT()
+struct FTVACam
+{
+    GENERATED_BODY()
+    UPROPERTY() float Dist = 1.f;      // násobek vzdálenosti za vozem
+    UPROPERTY() float Height = 0.f;    // cm navíc
+    UPROPERTY() float Tilt = 0.f;      // stupně
+    UPROPERTY() float Fov = 0.f;       // stupně navíc
+    UPROPERTY() float Sens = 1.f;      // násobek citlivosti myši
+    UPROPERTY() bool bAuto = true;     // samočinné stáčení za vozem
+    UPROPERTY() FVector Seat = FVector::ZeroVector;  // posun sedačky v kabině, cm
+};
+
 UCLASS()
 class UTVASave : public USaveGame
 {
@@ -59,6 +73,7 @@ public:
     UPROPERTY() FString PlayerName;
     UPROPERTY() float Volume = 1.f;
     UPROPERTY() float Sensitivity = 1.f;
+    UPROPERTY() TMap<FString, FTVACam> Cams;
     UPROPERTY() int32 Quality = 2;
     UPROPERTY() bool bVoice = true;
     UPROPERTY() bool bFullscreen = true;
@@ -257,6 +272,18 @@ private:
     void KeyHelp();
     void KeyCar();
     void KeyView();
+    // ---- kamera ve vozidle (TVACamera.cpp)
+public:
+    /** Text panelu nastavení kamery; prázdný, když je zavřený. */
+    FString CameraPanel() const;
+private:
+    FString CameraKind() const;        // "auto", "šalina", "autobus", "trolejbus"; prázdné, když neřídí
+    FTVACam CameraSet() const;
+    void KeyCamera();
+    void TickCamera();
+    bool bCamPanel = false, bCamApplied = false;
+    int32 CamRow = 0;
+    float CamTilt = 0.f;               // náklon už přičtený k pohledu z kabiny
     float CarYaw = 0.f; // natočení auta v minulém snímku (pohled řidiče jede s autem)
     void KeyTakeOver();
     void KeyReturn();

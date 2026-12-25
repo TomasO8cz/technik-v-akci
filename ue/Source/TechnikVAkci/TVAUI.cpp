@@ -756,6 +756,12 @@ TSharedRef<SWidget> STVARoot::Hud()
     };
 
     return SNew(SOverlay).Visibility(EVisibility::SelfHitTestInvisible)
+        + SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(0, 0, 24, 0)
+        [
+            SNew(SBorder).BorderImage(TVAStyle::CardBrush()).Padding(FMargin(20, 14))
+            .Visibility(Shown([this]() { return !PC->CameraPanel().IsEmpty(); }))
+            [Dyn([this]() { return PC->CameraPanel(); }, 17, TVAStyle::Ink, "Regular")]
+        ]
         + SOverlay::Slot()
         [
             SNew(SBox).Visibility(Shown(Always))[SNew(STVAMarker).Owner(PC)]
@@ -916,7 +922,7 @@ TSharedRef<SWidget> STVARoot::Menu()
     Add(TEXT("Obchod s postavami"), [this]() { PC->Show(ETVAScreen::Shop); });
     Add(TEXT("Výsledky"), [this]() { PC->Show(ETVAScreen::Results); });
     Add(TEXT("Nastavení"), [this]() { PC->Show(ETVAScreen::Settings); });
-    Add(TEXT("Zdroje a licence"), [this]() { PC->Show(ETVAScreen::Sources); });
+    Add(TEXT("O hře"), [this]() { PC->Show(ETVAScreen::Sources); });
     if (ATVAPlayerController::HasFilm(TEXT("uvod")))
     {
         Add(TEXT("Úvodní scéna"), [this]() { PC->ShowIntroFilm(); });
@@ -1115,7 +1121,7 @@ TSharedRef<SWidget> STVARoot::Results()
             + SHorizontalBox::Slot().FillWidth(1)
             [
                 SNew(SEditableTextBox).Text(T(GI->Save->PlayerName)).Font(TVAStyle::Font(17))
-                    .HintText(T(TEXT("jméno a třída (zapíše se do exportu)")))
+                    .HintText(T(TEXT("jméno a třída")))
                     .OnTextChanged_Lambda([GI](const FText& X) { GI->Save->PlayerName = X.ToString().Left(60); })
             ]
         ]
@@ -1158,15 +1164,8 @@ TSharedRef<SWidget> STVARoot::Sources()
     Add(TEXT("Vozidla"), TEXT("Vlastní modely podle skutečných brněnských vozů, bez log dopravce a výrobců."));
     Add(TEXT("Filmy a hlasy"), TEXT("Filmové scény a hlasy vytvořila umělá inteligence (Higgsfield, ElevenLabs, Supertonic)."));
     Add(TEXT("Herní engine"), TEXT("Unreal® Engine, © Epic Games, Inc. Unreal je ochranná známka společnosti Epic Games."));
-    for (const FTVAChapter& C : PC->Game()->Chapters)
-    {
-        if (C.Sources.Num())
-        {
-            Add(FString::Printf(TEXT("Učivo: %s"), *C.Name), FString::Join(C.Sources, TEXT("\n")));
-        }
-    }
     Add(TEXT("Upozornění"), TEXT("Hra je výuková pomůcka. Není schválená ministerstvem ani jinou institucí; učivo připravila AI a před použitím ve výuce ho musí zkontrolovat učitel. Projekt není spojen s DPMB ani se statutárním městem Brnem."));
-    return Window(TEXT("Zdroje a licence"), List, [this]() { PC->Back(); }, 1000, 900);
+    return Window(TEXT("O hře"), List, [this]() { PC->Back(); }, 1000, 900);
 }
 
 TSharedRef<SWidget> STVARoot::Help()
@@ -1177,7 +1176,7 @@ TSharedRef<SWidget> STVARoot::Help()
         {TEXT("F"), TEXT("převzít řízení: ve voze z kabiny úplně vpředu")},
         {TEXT("uvnitř vozu"), TEXT("W A S D chůze, E sednout, vstát nebo vystoupit dveřmi v zastávce")},
         {TEXT("A / D"), TEXT("při řízení šaliny přehodit výhybku")}, {TEXT("R"), TEXT("za špatnou výhybkou: vrátit šalinu před ni")},
-        {TEXT("V"), TEXT("přivolat auto")}, {TEXT("C"), TEXT("v autě: pohled řidiče / zvenku")}, {TEXT("G"), TEXT("zatancovat")}, {TEXT("B"), TEXT("klakson")}, {TEXT("M"), TEXT("mapa a rychlý přesun")}, {TEXT("N"), TEXT("zápisník")},
+        {TEXT("V"), TEXT("přivolat auto")}, {TEXT("C"), TEXT("v autě: pohled řidiče / zvenku")}, {TEXT("K"), TEXT("nastavení kamery při řízení")}, {TEXT("G"), TEXT("zatancovat")}, {TEXT("B"), TEXT("klakson")}, {TEXT("M"), TEXT("mapa a rychlý přesun")}, {TEXT("N"), TEXT("zápisník")},
         {TEXT("1 – 4"), TEXT("odpověď na otázku")}, {TEXT("Esc / P"), TEXT("pauza")}, {TEXT("H"), TEXT("tato nápověda")}};
     TSharedRef<SVerticalBox> V = SNew(SVerticalBox);
     for (const auto& R : Rows)

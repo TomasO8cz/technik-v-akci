@@ -2,6 +2,7 @@
 #include "ProceduralMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "TVAGame.h"
+#include "GameFramework/SpringArmComponent.h"
 #include "MediaPlayer.h"
 #include "TVACity.h"
 #include "TVAPawns.h"
@@ -1410,6 +1411,29 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
         case 10:
             Shot(TEXT("kabina_bok"));
             Next(1.f);
+            break;
+        case 11:
+            GI->Save->Cams.Reset();
+            Tap(EKeys::K);
+            Next(0.5f);
+            break;
+        case 12:
+            Tap(EKeys::Right);
+            Next(1.f);
+            break;
+        case 13:
+            Result(TEXT("K a šipka oddálí kameru"), Car->FindComponentByClass<USpringArmComponent>()->TargetArmLength > 750.f);
+            Shot(TEXT("kamera_panel"));
+            Next(1.f);
+            break;
+        case 14:
+            Tap(EKeys::BackSpace);
+            Next(0.5f);
+            break;
+        case 15:
+            Result(TEXT("Backspace vrátí výchozí"), FMath::IsNearlyEqual(Car->FindComponentByClass<USpringArmComponent>()->TargetArmLength, 720.f, 1.f));
+            Tap(EKeys::K);
+            Next(0.5f);
             break;
         default:
             Save(TEXT("kabina.txt"));

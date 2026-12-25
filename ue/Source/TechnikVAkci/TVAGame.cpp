@@ -293,6 +293,7 @@ void ATVAPlayerController::SetupInputComponent()
     Bind(EKeys::F1, &ATVAPlayerController::KeyHelp);
     Bind(EKeys::V, &ATVAPlayerController::KeyCar);
     Bind(EKeys::C, &ATVAPlayerController::KeyView);
+    Bind(EKeys::K, &ATVAPlayerController::KeyCamera);
     Bind(EKeys::F, &ATVAPlayerController::KeyTakeOver);
     Bind(EKeys::R, &ATVAPlayerController::KeyReturn);
     Bind(EKeys::G, &ATVAPlayerController::KeyEmote);
@@ -311,7 +312,7 @@ void ATVAPlayerController::TurnMouse(float V)
     if (Screen == ETVAScreen::Play && V != 0.f)
     {
         LastLook = GetWorld()->GetTimeSeconds();
-        AddYawInput(V * GI->Save->Sensitivity);
+        AddYawInput(V * GI->Save->Sensitivity * CameraSet().Sens);
     }
 }
 
@@ -319,7 +320,7 @@ void ATVAPlayerController::LookMouse(float V)
 {
     if (Screen == ETVAScreen::Play && V != 0.f)
     {
-        AddPitchInput(-V * GI->Save->Sensitivity);
+        AddPitchInput(-V * GI->Save->Sensitivity * CameraSet().Sens);
     }
 }
 
@@ -1931,8 +1932,9 @@ void ATVAPlayerController::MovePlayer(float DeltaSeconds)
     {
         return (IsInputKeyDown(Plus) || IsInputKeyDown(Alt) ? 1.f : 0.f) - (IsInputKeyDown(Minus) || IsInputKeyDown(AltMinus) ? 1.f : 0.f);
     };
-    float Fwd = Axis(EKeys::W, EKeys::Up, EKeys::S, EKeys::Down);
-    float Right = Axis(EKeys::D, EKeys::Right, EKeys::A, EKeys::Left);
+    // při otevřeném nastavení kamery patří šipky jemu, řídí se jen WASD
+    float Fwd = Axis(EKeys::W, bCamPanel ? EKeys::W : EKeys::Up, EKeys::S, bCamPanel ? EKeys::S : EKeys::Down);
+    float Right = Axis(EKeys::D, bCamPanel ? EKeys::D : EKeys::Right, EKeys::A, bCamPanel ? EKeys::A : EKeys::Left);
     const float LX = GetInputAnalogKeyState(EKeys::Gamepad_LeftX), LY = GetInputAnalogKeyState(EKeys::Gamepad_LeftY);
     const float RX = GetInputAnalogKeyState(EKeys::Gamepad_RightX), RY = GetInputAnalogKeyState(EKeys::Gamepad_RightY);
     if (FMath::Abs(LX) > 0.2f) { Right = LX; }
@@ -1941,7 +1943,7 @@ void ATVAPlayerController::MovePlayer(float DeltaSeconds)
     if (FMath::Abs(RY) > 0.2f) { AddPitchInput(-RY * DeltaSeconds * 40.f); LastLook = GetWorld()->GetTimeSeconds(); }
 
     // kamera se sama stáčí za směrem pohybu; myš má přednost a 2 s po ní se nic neděje
-    const bool bFollow = GetWorld()->GetTimeSeconds() - LastLook > 2.f;
+    const bool bFollow = GetWorld()->GetTimeSeconds() - LastLook > 2.f && CameraSet().bAuto;
     auto Follow = [this, DeltaSeconds](float Yaw, float Pitch, float Rate)
     {
         SetControlRotation(FMath::RInterpTo(GetControlRotation(), FRotator(Pitch, Yaw, 0), DeltaSeconds, Rate));
@@ -1961,7 +1963,7 @@ void ATVAPlayerController::MovePlayer(float DeltaSeconds)
         CarYaw = Yaw;
         if (bFollow && Car->SpeedKmh() > 4.f)
         {
-            Follow(Yaw, Car->InCab() ? -8.f : -12.f, Car->InCab() ? 2.f : 3.f);
+            Follow(Yaw, Car->InCab() ? -8.f + CameraSet().Tilt : -12.f, Car->InCab() ? 2.f : 3.f);
         }
         return;
     }
@@ -2289,6 +2291,7 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
     else if (Screen == ETVAScreen::Play)
     {
         MovePlayer(DeltaSeconds);
+        TickCamera();
     }
     else if (Screen == ETVAScreen::Loading)
     {
