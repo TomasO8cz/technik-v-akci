@@ -1,0 +1,172 @@
+{
+ "id": "finale",
+ "nazev": "Finále",
+ "delka_s": 31.958,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 3.93,
+   "text": "Galavečer skončil a já\nmám nový nápis na zdi.",
+   "kdo": "zuzana",
+   "jmeno": "Zuzana"
+  },
+  {
+   "od": 3.97,
+   "do": 8.08,
+   "text": "Pod rokem 1882 stojí vaše jména.",
+   "kdo": "zuzana",
+   "jmeno": "Zuzana"
+  },
+  {
+   "od": 8.13,
+   "do": 10.62,
+   "text": "Všechno zboží SidiVoltu jde z prodeje.",
+   "kdo": "inspektorka",
+   "jmeno": "Inspektorka Nováková"
+  },
+  {
+   "od": 10.66,
+   "do": 13.08,
+   "text": "Kdo ho koupil, dostane zprávu.",
+   "kdo": "inspektorka",
+   "jmeno": "Inspektorka Nováková"
+  },
+  {
+   "od": 13.13,
+   "do": 15.49,
+   "text": "Dvacet devět městských částí.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 15.53,
+   "do": 21.06,
+   "text": "A já vím, že nejdřív se vypíná,\npotom zajišťuje, potom ověřuje…",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 21.11,
+   "do": 24.57,
+   "text": "a potom se jde na večeři.\nDneska platí firma.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 24.62,
+   "do": 28.03,
+   "text": "Telefon. Někomu v Brně\nprávě vypadl jistič.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 28.08,
+   "do": 30.97,
+   "text": "Tak vezmi nářadí. Brno na tebe čeká.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "29-zaver-0",
+   "od": 0.7,
+   "delka": 7.08,
+   "kdo": "zuzana",
+   "text": "Galavečer skončil a já mám nový nápis na zdi. Pod rokem 1882 stojí vaše jména."
+  },
+  {
+   "id": "29-zaver-1",
+   "od": 8.13,
+   "delka": 4.65,
+   "kdo": "inspektorka",
+   "text": "Všechno zboží SidiVoltu jde z prodeje. Kdo ho koupil, dostane zprávu."
+  },
+  {
+   "id": "29-zaver-2",
+   "od": 13.13,
+   "delka": 7.63,
+   "kdo": "viktor",
+   "text": "Dvacet devět městských částí. A já vím, že nejdřív se vypíná, potom zajišťuje, potom ověřuje…"
+  },
+  {
+   "id": "29-zaver-3",
+   "od": 21.11,
+   "delka": 3.16,
+   "kdo": "marta",
+   "text": "…a potom se jde na večeři. Dneska platí firma."
+  },
+  {
+   "id": "29-zaver-4",
+   "od": 24.62,
+   "delka": 3.11,
+   "kdo": "ty",
+   "text": "Telefon. Někomu v Brně právě vypadl jistič."
+  },
+  {
+   "id": "29-zaver-5",
+   "od": 28.08,
+   "delka": 2.59,
+   "kdo": "marta",
+   "text": "Tak vezmi nářadí. Brno na tebe čeká."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "finale_0.mp4",
+   "od": 0.15,
+   "delka": 3.958
+  },
+  {
+   "replika": "0b",
+   "soubor": "finale_0.mp4",
+   "od": 5.192,
+   "delka": 4.0
+  },
+  {
+   "replika": "1",
+   "soubor": "finale_1.mp4",
+   "od": 0.0,
+   "delka": 5.0
+  },
+  {
+   "replika": "2a",
+   "soubor": "finale_1.mp4",
+   "od": 5.375,
+   "delka": 2.667
+  },
+  {
+   "replika": "2b",
+   "soubor": "finale_1.mp4",
+   "od": 8.333,
+   "delka": 2.667
+  },
+  {
+   "replika": "2c",
+   "soubor": "finale_1.mp4",
+   "od": 11.275,
+   "delka": 2.625
+  },
+  {
+   "replika": "3",
+   "soubor": "finale_2.mp4",
+   "od": 0.15,
+   "delka": 3.542
+  },
+  {
+   "replika": "4",
+   "soubor": "finale_2.mp4",
+   "od": 4.625,
+   "delka": 3.458
+  },
+  {
+   "replika": "5",
+   "soubor": "finale_2.mp4",
+   "od": 8.275,
+   "delka": 4.042
+  }
+ ]
+}

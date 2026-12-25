@@ -1,0 +1,147 @@
+{
+ "id": "18-stary-liskovec",
+ "nazev": "Chránič, který nechrání",
+ "delka_s": 27.875,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 2.02,
+   "text": "Starý Lískovec.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 2.06,
+   "do": 6.33,
+   "text": "Panelák, šedesát bytů, šedesát\nnových proudových chráničů.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 6.37,
+   "do": 9.1,
+   "text": "A podle všeho ani jeden nefunguje.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 9.15,
+   "do": 12.82,
+   "text": "Takže všichni bydlí s ochranou,\nkterá je jen namalovaná.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 12.87,
+   "do": 15.66,
+   "text": "Přesně. Jede s vámi\nrevizní technička Dana.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 15.7,
+   "do": 17.56,
+   "text": "Co řekne ona, platí.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 17.61,
+   "do": 19.76,
+   "text": "Chránič je až doplňková ochrana.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 19.8,
+   "do": 23.19,
+   "text": "Podíváme se i na všechno\nostatní, co má lidi chránit.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 23.24,
+   "do": 26.86,
+   "text": "A nikdo nikde nic nezapíná,\ndokud to neproměříte.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "18-uvod-0",
+   "od": 0.7,
+   "delka": 8.1,
+   "kdo": "marta",
+   "text": "Starý Lískovec. Panelák, šedesát bytů, šedesát nových proudových chráničů. A podle všeho ani jeden nefunguje."
+  },
+  {
+   "id": "18-uvod-1",
+   "od": 9.15,
+   "delka": 3.37,
+   "kdo": "viktor",
+   "text": "Takže všichni bydlí s ochranou, která je jen namalovaná."
+  },
+  {
+   "id": "18-uvod-2",
+   "od": 12.87,
+   "delka": 4.39,
+   "kdo": "marta",
+   "text": "Přesně. Jede s vámi revizní technička Dana. Co řekne ona, platí."
+  },
+  {
+   "id": "18-uvod-3",
+   "od": 17.61,
+   "delka": 5.28,
+   "kdo": "ty",
+   "text": "Chránič je až doplňková ochrana. Podíváme se i na všechno ostatní, co má lidi chránit."
+  },
+  {
+   "id": "18-uvod-4",
+   "od": 23.24,
+   "delka": 3.32,
+   "kdo": "marta",
+   "text": "A nikdo nikde nic nezapíná, dokud to neproměříte."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "18-stary-liskovec_0.mp4",
+   "od": 0.0,
+   "delka": 4.5
+  },
+  {
+   "replika": "0b",
+   "soubor": "18-stary-liskovec_0.mp4",
+   "od": 4.733,
+   "delka": 4.458
+  },
+  {
+   "replika": "1",
+   "soubor": "18-stary-liskovec_0.mp4",
+   "od": 9.733,
+   "delka": 3.75
+  },
+  {
+   "replika": "2",
+   "soubor": "18-stary-liskovec_1.mp4",
+   "od": 0.15,
+   "delka": 4.708
+  },
+  {
+   "replika": "3",
+   "soubor": "18-stary-liskovec_2.mp4",
+   "od": 0.1,
+   "delka": 5.667
+  },
+  {
+   "replika": "4",
+   "soubor": "18-stary-liskovec_1.mp4",
+   "od": 10.608,
+   "delka": 4.792
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+mestska_cast: Brno-Jundrov
+nazev: Nabíječka za padesát korun
+tema: Diody, usměrňovače a napájecí zdroje
+popis: "Levná nabíječka dala člověku ránu. Rozeber ji, pochop přechod PN, usměrňovač, vyhlazení a stabilizaci a zjisti, co v ní chybí."
+obtiznost: 2
+rvp:
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Základní pojmy (vlastnosti a použití elektronických součástek)"
+- "26-41-L/01 Mechanik elektrotechnik, okruh Elektrotechnika: elektronické součástky a obvody"
+cile:
+- "vysvětlit činnost přechodu PN a rozlišit druhy diod"
+- "spočítat předřadný rezistor LED"
+- "popsat usměrňovač, vyhlazení a stabilizaci napětí"
+- "vysvětlit, proč musí být nabíječka galvanicky oddělená"
+postavy:
+  lenka: ["Lenka", "maminka", "#f472b6"]
+  vasek: ["Vašek", "modelář", "#34d399"]
+  inspektorka: ["Inspektorka Nováková", "obchodní inspekce", "#64748b"]
+uvod:
+- marta: "Jundrov. Paní dostala ránu od telefonu, který se nabíjel. Naštěstí jen malou."
+- viktor: "Od telefonu? Vždyť na USB je pět voltů!"
+- marta: "Mělo by být. Přesně to jdete zjistit."
+- ty: "Uvnitř nabíječky je usměrňovač, měnič a <b>oddělení od sítě</b>. Jestli něco z toho chybí, je zle."
+- marta: "Obchodní inspekce už ví. Rozebrat, změřit, vyfotit. A nic nezapojovat bez oddělovacího transformátoru."
+mise:
+- nazev: Světýlka pro model
+  klient: Klub modelářů
+  misto: ["modelářská klubovna", "klubovna"]
+  problem: "Vaškovi shoří každá svítivá dioda hned po připojení na baterii."
+  temata: ["Diody a přechod PN"]
+  rozhovor:
+  - vasek: "Dvanáctivoltová baterie, červená LED, připojím a cvak. Pátá za dopoledne."
+  - ty: "LED potřebuje asi 2 volty. A hlavně: neomezuje si proud sama. Musí jí ho omezit <b>předřadný rezistor</b>."
+  - viktor: "Zbylé napětí musí zůstat na rezistoru: 12 V − 2 V = 10 V. A proud chceme 20 mA."
+  - ty: "Takže R = 10 V / 0,02 A = 500 Ω. V řadě se vyrábí 510 Ω, ten vezmeme."
+  - vasek: "A proč jedna nesvítí vůbec, ani neshoří?"
+  - ty: "Je obráceně. Dioda pouští proud jen <b>jedním směrem</b>, od <b>anody ke katodě</b>. Delší nožička je anoda. Ale pozor, obráceně snese LED jen asi 5 V."
+  - viktor: "Jako turniket v metru. Jedním směrem projdeš, druhým ne."
+  - ty: "Uvnitř je <b>přechod PN</b>. V propustném směru stačí u křemíku asi <b>0,7 V</b>, v závěrném teče skoro nic, dokud se dioda neprorazí."
+  - vasek: "Svítí! A pořád svítí!"
+  - ty: "Příště spočítej rezistor dřív, než otevřeš balíček s diodami."
+  poznamky:
+  - "Dioda vede od <b>anody (+) ke katodě (−)</b>. Proužek na pouzdru značí katodu."
+  - "Křemíková dioda v propustném směru: asi <b>0,7 V</b>, Schottkyho asi 0,3 V."
+  - "Předřadný rezistor LED: <b>R = (U − U_LED) / I</b>."
+  - "Červená LED asi 2 V, modrá a bílá asi 3 V."
+  - "<b>Zenerova</b> dioda pracuje v závěrném směru a drží stálé napětí."
+  - "Polovodič typu <b>N</b> má navíc volné elektrony, typ <b>P</b> díry. Světlo na přechodu PN uvolní náboje, tak funguje <b>fotodioda</b>."
+  kroky:
+  - ["Zjistit napětí a proud LED", "V katalogu je všechno."]
+  - ["Spočítat předřadný rezistor", "Zbylé volty děleno ampéry."]
+  - ["Osadit LED správným směrem", "Delší nožička k plusu."]
+  - ["Změřit proud", "Dvacet miliampérů. Přesně."]
+  odmena: 3000
+  dokonceno: "Model svítí jako opravdové letadlo a balíček diod vydrží do Vánoc."
+- nazev: Brum v reproduktorech
+  klient: Zkušebna kapely
+  misto: ["zkušebna kapely", "zkušebna"]
+  problem: "Kapela Vaškova bratra zkouší až na Cejlu. Zesilovač od včerejška hlasitě bručí, i když nikdo nehraje."
+  temata: ["Usměrnění a vyhlazení"]
+  rozhovor:
+  - vasek: "To je brácha a jeho kapela. Zesilovač bručí, jako by v něm seděl medvěd."
+  - ty: "Bručení je zbytek <b>střídavého napětí</b>. Podíváme se na zdroj: transformátor, usměrňovač, kondenzátor."
+  - viktor: "Usměrňovač má čtyři diody. To je <b>Graetzův můstek</b>, ten využije obě půlvlny."
+  - ty: "Za můstkem je napětí stejnosměrné, ale <b>tepe</b> stokrát za sekundu. Vyhlazuje ho <b>kondenzátor</b>, který v mezerách dodává proud."
+  - viktor: "A ten tady měří jen zlomek toho, co má napsáno."
+  - ty: "Vyschl stářím. Kapacita klesla, zvlnění vzrostlo a slyšíš ho v reproduktoru."
+  - vasek: "Dáme větší? Klidně desetkrát."
+  - ty: "Trochu větší ano, desetkrát ne. Při zapnutí by se nabíjel obrovským proudem a <b>diody by nepřežily</b>."
+  - viktor: "Stejná kapacita, stejné nebo vyšší napětí, polarita podle pruhu. Hotovo."
+  - vasek: "Ticho! Teda dokud nezačnou hrát."
+  poznamky:
+  - "<b>Jednocestný</b> usměrňovač využije jednu půlvlnu, <b>můstkový</b> obě."
+  - "Za můstkem tepe napětí s dvojnásobným kmitočtem, tedy <b>100 Hz</b>."
+  - "Naprázdno se kondenzátor nabije na <b>vrchol</b>: √2 · U mínus úbytek diod."
+  - "V můstku vedou vždy <b>dvě diody</b> v sérii, ztratí se asi 1,4 V."
+  - "Zvlnění: <b>ΔU ≈ I / (f · C)</b>. Větší C, menší zvlnění."
+  kroky:
+  - ["Odpojit ze sítě a vybít kondenzátor", "Napřed rezistor, potom ruce."]
+  - ["Změřit diody můstku", "Jedním směrem ano, druhým ne."]
+  - ["Změřit kapacitu", "Kde je zbytek?"]
+  - ["Vyměnit kondenzátor", "Pruh je mínus."]
+  odmena: 3500
+  dokonceno: "Zesilovač mlčí, když má mlčet. Kapela bohužel ne."
+- nazev: Rána z telefonu
+  klient: Rodina na Nálepkově
+  misto: ["byt v rodinném domě", "byt"]
+  problem: "Lenka dostala ránu, když držela nabíjený telefon a opřela se o radiátor."
+  temata: ["Zdroje a bezpečnost"]
+  rozhovor:
+  - lenka: "Držela jsem telefon, opřela se o topení a kopnulo mě to. Nabíječka stála padesát korun."
+  - ty: "Rozebereme ji. Kvalitní nabíječka má <b>transformátor</b>, který oddělí síť od USB. Žádný vodič přes něj nevede."
+  - viktor: "Tady je měnič, tady trafo… a hele, mezera mezi síťovou a USB stranou je užší než milimetr."
+  - ty: "A izolace vinutí je jeden kus lepicí pásky. Prorazila se. Na USB pak bylo <b>síťové napětí</b>."
+  - viktor: "Zpětná vazba měla jít přes <b>optočlen</b>, světlem. Tady je místo něj rezistor a ten spojuje síť s USB."
+  - inspektorka: "Přesně tohle při kontrolách hledáme. V roce 2022 jsme u třetiny kontrolovaných nabíječek našli nedostatky a některé byly nebezpečné."
+  - lenka: "Koupila jsem ji na tržnici. Na krabičce je blesk."
+  - viktor: "Žlutý. V kolečku. My ho známe."
+  - ty: "Podle čeho poznat dobrou: <b>výrobce a dovozce</b>, značka CE, údaje na štítku, návod v češtině a přiměřená váha i cena."
+  - inspektorka: "Samotná značka CE nestačí. Tu si na krabičku natiskne každý podvodník."
+  poznamky:
+  - "<b>Galvanické oddělení</b>: mezi sítí a výstupem nevede žádný vodič."
+  - "Oddělení zajišťuje <b>transformátor</b>, zpětnou vazbu obvykle přenáší <b>optočlen</b>."
+  - "Spínaný zdroj je lehký, protože pracuje na <b>vysokém kmitočtu</b>."
+  - "Lineární stabilizátor mění přebytek napětí v <b>teplo</b>: P = (U₁ − U₂) · I."
+  - "Podezřelá nabíječka: bez výrobce, bez údajů, lehká a příliš levná."
+  - "Nebezpečný výrobek se hlásí <b>České obchodní inspekci</b>."
+  kroky:
+  - ["Zajistit nabíječku jako důkaz", "Vyfotit, zabalit, popsat."]
+  - ["Změřit izolaci mezi sítí a USB", "Nula megaohmů. Ajaj."]
+  - ["Prohlédnout desku", "Kde je mezera? Kde optočlen?"]
+  - ["Sepsat zprávu pro inspekci", "Tentokrát i s fotkami."]
+  odmena: 4000
+  dokonceno: "Lenka má bezpečnou nabíječku a inspekce další vzorek SidiVoltu."
+- nazev: Zdroj, jak má být
+  klient: Klub modelářů
+  misto: ["modelářská klubovna", "klubovna"]
+  problem: "Klub chce vlastní dílenský zdroj 5 V a 12 V, který nikoho neohrozí."
+  temata: ["Diody a přechod PN", "Usměrnění a vyhlazení", "Zdroje a bezpečnost"]
+  rozhovor:
+  - vasek: "Po tom, co se stalo Lence, chceme zdroj, kterému věříme."
+  - ty: "Síťovou část kupte hotovou a schválenou. My postavíme jen stranu s <b>malým napětím</b>."
+  - viktor: "Transformátor dává 12 V střídavých. Za můstkem a kondenzátorem bude √2 · 12 V − 1,4 V = 15,6 V."
+  - ty: "Z toho stabilizátor udělá 12 V a druhý 5 V. Jenže při 5 V a proudu 1 A se v něm ztratí 10,6 V · 1 A = 10,6 W."
+  - vasek: "To bude hřát!"
+  - ty: "Proto radši <b>snižující měnič</b>. Ten spíná a má účinnost třeba 90 procent. Teplem se ztratí jen zlomek."
+  - viktor: "Na vstup i výstup pojistku a přes výstup diodu v závěrném směru, kdyby někdo připojil baterii obráceně."
+  - vasek: "Můžu ho pak půjčit bráchovi do zkušebny?"
+  - ty: "Radši ne. Nebo se už nikdy nevrátí."
+  poznamky:
+  - "Síťovou část zdroje kupuj <b>hotovou a schválenou</b>."
+  - "Snižující měnič má mnohem menší ztráty než lineární stabilizátor."
+  - "Stopa: nabíječka <b>SidiVolt</b> s rezistorem mezi sítí a USB a s mezerou pod milimetr."
+  kroky:
+  - ["Navrhnout usměrňovač", "Čtyři diody, obě půlvlny.", "Usměrnění a vyhlazení"]
+  - ["Vybrat kondenzátor", "Napětí s rezervou.", "Usměrnění a vyhlazení"]
+  - ["Zvolit stabilizátor nebo měnič", "Teplo, nebo spínání?", "Zdroje a bezpečnost"]
+  - ["Přidat kontrolku LED", "S rezistorem, Vašku!", "Diody a přechod PN"]
+  - ["Doplnit ochranu proti přepólování", "Dioda, která hlídá.", "Diody a přechod PN"]
+  - ["Změřit oddělení od sítě", "Megaohmy, jak se patří.", "Zdroje a bezpečnost"]
+  odmena: 7000
+  dokonceno: "Zdroj drží 5 V i 12 V a na krabičce není žádný blesk."
+otazky:
+  "Diody a přechod PN":
+  - o: "Kterým směrem dioda propouští proud?"
+    s: "Od anody ke katodě"
+    n: ["Od katody k anodě", "Oběma směry stejně", "Jen když je zahřátá nad 100 °C"]
+  - o: "Jaký úbytek napětí má křemíková dioda v propustném směru?"
+    s: "Asi 0,7 V"
+    n: ["Asi 7 V", "Asi 0,07 V", "Stejný jako napětí zdroje"]
+  - o: "LED s napětím 2 V a proudem 10 mA připojuješ na 5 V. Jaký rezistor potřebuješ?"
+    s: "300 Ω"
+    n: ["500 Ω", "30 Ω", "200 Ω"]
+    vyp: "(5-2)/0.01"
+    d: 2
+  - o: "Proč LED potřebuje předřadný rezistor?"
+    s: "Malé zvýšení napětí by prudce zvýšilo její proud"
+    n: ["Bez rezistoru by svítila jinou barvou", "Rezistor zvyšuje napětí, aby se rozsvítila", "Rezistor mění střídavý proud na stejnosměrný"]
+  - o: "Co dělá Zenerova dioda?"
+    s: "V závěrném směru udržuje skoro stálé napětí"
+    n: ["V propustném směru zesiluje proud", "Mění světlo na elektřinu", "Zvyšuje napětí na dvojnásobek"]
+    d: 2
+  - o: "Jak multimetrem v testu diody poznáš zdravou křemíkovou diodu?"
+    s: "Jedním směrem asi 0,6 V, druhým OL"
+    n: ["Oběma směry nula", "Oběma směry OL", "Oběma směry stejných 0,6 V"]
+    d: 2
+  - o: "Čím vznikne polovodič typu N?"
+    s: "Příměsí, která přidá volné elektrony"
+    n: ["Příměsí, která přidá díry", "Zahřátím čisté mědi", "Nabitím krystalu baterií"]
+    d: 2
+  - o: "Tři bílé LED po 3 V jsou v sérii na 12 V a mají mít 20 mA. Jaký rezistor?"
+    s: "150 Ω"
+    n: ["450 Ω", "600 Ω", "15 Ω"]
+    vyp: "(12-3*3)/0.02"
+    d: 3
+    cas: 120
+  - o: "K čemu se v napájení přístroje používá dioda v sérii se vstupem?"
+    s: "Chrání před přepólováním"
+    n: ["Zvyšuje napájecí napětí", "Šetří energii baterie", "Měří odebíraný proud"]
+    d: 2
+  - o: "Která součástka mění světlo na elektrický proud?"
+    s: "Fotodioda"
+    n: ["Zenerova dioda", "Svítivá dioda v propustném směru", "Varistor"]
+  "Usměrnění a vyhlazení":
+  - o: "Kolik diod má Graetzův můstek?"
+    s: "4"
+    n: ["1", "2", "6"]
+  - o: "Jaký kmitočet má zvlnění za můstkovým usměrňovačem v síti 50 Hz?"
+    s: "100 Hz"
+    n: ["50 Hz", "25 Hz", "200 Hz"]
+    vyp: "2*50"
+    d: 2
+  - o: "Transformátor dává 24 V efektivních. Na jaké napětí se naprázdno nabije kondenzátor za můstkem? (úbytek diod 1,4 V)"
+    s: "Asi 32,5 V"
+    n: ["Asi 22,6 V", "24 V", "Asi 35,3 V"]
+    vyp: "sqrt(2)*24-1.4"
+    d: 3
+    cas: 120
+  - o: "K čemu je kondenzátor za usměrňovačem?"
+    s: "V mezerách mezi půlvlnami dodává proud a vyhlazuje napětí"
+    n: ["Mění střídavé napětí na stejnosměrné místo diod", "Omezuje proud zátěže na bezpečnou hodnotu", "Odděluje výstup od sítě kvůli bezpečnosti"]
+  - o: "Zdroj dává 1 A, zvlnění má kmitočet 100 Hz a kondenzátor má 5 000 µF. Jaké je přibližně zvlnění?"
+    s: "Asi 2 V"
+    n: ["Asi 0,02 V", "Asi 20 V", "Asi 0,2 V"]
+    vyp: "1/(100*5000e-6)"
+    d: 3
+    cas: 120
+  - o: "Zesilovač začal bručet na 100 Hz. Co je nejpravděpodobnější závada?"
+    s: "Vyschlý kondenzátor zdroje"
+    n: ["Přepálená kontrolka", "Vadný reproduktor", "Špatně stíněný kabel, který chytá 50 Hz"]
+    d: 2
+  - o: "Kolik diod vede v můstku současně?"
+    s: "Dvě"
+    n: ["Jedna", "Tři", "Všechny čtyři"]
+    d: 2
+  - o: "Co je nevýhoda jednocestného usměrňovače?"
+    s: "Využije jen jednu půlvlnu a má velké zvlnění"
+    n: ["Potřebuje čtyři diody a dva transformátory", "Dává na výstupu střídavé napětí", "Funguje jen na kmitočtu nad 1 kHz"]
+  - o: "Proč nesmíš kapacitu za usměrňovačem zvětšit bez rozmyslu?"
+    s: "Nabíjecí proud při zapnutí může zničit diody"
+    n: ["Výstupní napětí by kleslo na polovinu", "Diody by přestaly usměrňovat", "Zvlnění by se zvětšilo"]
+    d: 3
+  - o: "V můstku je jedna dioda přerušená. Jak se zdroj chová?"
+    s: "Jako jednocestný, zvlnění vzroste"
+    n: ["Nedává vůbec žádné napětí", "Dává dvojnásobné napětí", "Okamžitě vypne jistič"]
+    d: 3
+  "Zdroje a bezpečnost":
+  - o: "Co znamená galvanické oddělení nabíječky?"
+    s: "Mezi sítí a výstupem není žádné vodivé spojení"
+    n: ["Nabíječka má odnímatelný kabel", "Nabíječka je v plastovém krytu", "Na výstupu je stejnosměrné napětí"]
+  - o: "Která součástka přenáší ve zdroji zpětnou vazbu bez vodivého spojení?"
+    s: "Optočlen"
+    n: ["Rezistor", "Pojistka", "Elektrolytický kondenzátor"]
+    d: 2
+  - o: "Lineární stabilizátor dělá z 12 V napětí 5 V při proudu 0,5 A. Kolik tepla v něm vzniká?"
+    s: "3,5 W"
+    n: ["2,5 W", "6 W", "8,5 W"]
+    vyp: "(12-5)*0.5"
+    d: 2
+  - o: "Jakou účinnost má lineární stabilizátor z 12 V na 5 V?"
+    s: "Asi 42 %"
+    n: ["Asi 58 %", "Asi 90 %", "Asi 24 %"]
+    vyp: "5/12*100"
+    d: 3
+  - o: "Proč je spínaný zdroj menší a lehčí než zdroj s klasickým transformátorem?"
+    s: "Pracuje na vysokém kmitočtu a stačí mu malé trafo"
+    n: ["Nemá žádný transformátor ani cívku", "Má vinutí z hliníku místo mědi", "Dodává jen čtvrtinový výkon"]
+    d: 2
+  - o: "Podle čeho poznáš podezřelou nabíječku?"
+    s: "Bez výrobce a návodu, nápadně levná a lehká"
+    n: ["Má černý kryt a krátký kabel", "Má na štítku uvedené vstupní i výstupní napětí", "Má dva výstupy USB místo jednoho"]
+  - o: "Stačí značka CE na obalu jako důkaz bezpečnosti?"
+    s: "Ne, je to jen prohlášení výrobce a dá se zfalšovat"
+    n: ["Ano, uděluje ji stát po zkouškách každého kusu", "Ano, bez ní se výrobek nesmí prodávat", "Ano, pokud je u ní číslo zkušebny"]
+    d: 2
+  - o: "Kam nahlásíš výrobek, který dal člověku ránu?"
+    s: "České obchodní inspekci"
+    n: ["Českému telekomunikačnímu úřadu", "Hygienické stanici", "Provozovateli elektrárny"]
+  - o: "Zdroj má na štítku výstup 5 V a 2 A. Jaký největší výkon může dodat?"
+    s: "10 W"
+    n: ["2,5 W", "7 W", "460 W"]
+    vyp: "5*2"
+  - o: "Snižující měnič má účinnost 90 % a dodává 12 V a 3 A. Jaký příkon odebírá?"
+    s: "40 W"
+    n: ["32,4 W", "36 W", "3,6 W"]
+    vyp: "12*3/0.9"
+    d: 3
+zaver:
+- marta: "Inspekce má nabíječku, fotky i protokol. Říkají, že o SidiVoltu neslyší poprvé a rozhodně ani naposled."
+- viktor: "Kdyby se paní Lenka opřela o topení mokrou rukou, dopadlo by to hůř."
+- ty: "Proto to děláme."
+- marta: "Královo Pole. Studentské rádio má v zesilovači tranzistory, které nejsou tím, za co se vydávají."
+zdroje:
+- ["ČOI: Nedostatky zjištěny u třetiny kontrolovaných USB nabíječek", "https://coi.gov.cz/en/a-third-of-usb-chargers-inspected-had-flaws/"]
+- ["ČOI: Zákaz nabíječky kvůli riziku úrazu", "https://coi.gov.cz/en/ctia-bans-natec-charger-for-risk-of-electric-shock/"]
+- ["Encyklopedie fyziky: Přechod PN", "http://fyzika.jreichl.com/main.article/view/264-prechod-pn"]
+- ["Encyklopedie fyziky: Polovodičové součástky", "http://fyzika.jreichl.com/main.article/view/268-polovodicove-soucastky"]

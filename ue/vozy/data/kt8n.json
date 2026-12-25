@@ -1,0 +1,1401 @@
+{
+ "id": "kt8n",
+ "typ": "tram",
+ "nazev": "Tatra KT8D5N",
+ "delka_cm": 3030,
+ "clanky": [
+  {
+   "fbx": "kt8n_a.fbx",
+   "delka_cm": 1090,
+   "mezera_cm": 100,
+   "podvozky_x_cm": [
+    155
+   ],
+   "trojuhelniku": 27164,
+   "detail": {
+    "karoserie": "detail/kt8n_a_kar.fbx",
+    "skla": "detail/kt8n_a_sklo.fbx",
+    "interier": "detail/kt8n_a_int.fbx",
+    "kola": [
+     {
+      "poloha_cm": [
+       60.0,
+       -0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_350.fbx"
+     },
+     {
+      "poloha_cm": [
+       250.0,
+       -0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_350.fbx"
+     }
+    ],
+    "podvozky": [
+     {
+      "poloha_cm": [
+       155.0,
+       0,
+       0
+      ],
+      "fbx": "dily/podvozek_190_350.fbx"
+     }
+    ],
+    "dvere": [
+     {
+      "strana": "L",
+      "x_cm": [
+       308,
+       411
+      ],
+      "prah_cm": 41,
+      "kridla": [
+       {
+        "poloha_cm": [
+         308.0,
+         -124.8,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -48.5,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv1.fbx"
+       },
+       {
+        "poloha_cm": [
+         359.5,
+         -124.9,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           48.5,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv3.fbx"
+       }
+      ]
+     },
+     {
+      "strana": "R",
+      "x_cm": [
+       308,
+       411
+      ],
+      "prah_cm": 41,
+      "kridla": [
+       {
+        "poloha_cm": [
+         308.0,
+         124.8,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -48.5,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv2.fbx"
+       },
+       {
+        "poloha_cm": [
+         359.5,
+         124.9,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           48.5,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv4.fbx"
+       }
+      ]
+     },
+     {
+      "strana": "L",
+      "x_cm": [
+       -293,
+       -157
+      ],
+      "prah_cm": 41,
+      "kridla": [
+       {
+        "poloha_cm": [
+         -293.0,
+         -124.2,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -65.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv5.fbx"
+       },
+       {
+        "poloha_cm": [
+         -225.0,
+         -124.3,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           65.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv7.fbx"
+       }
+      ]
+     },
+     {
+      "strana": "R",
+      "x_cm": [
+       -293,
+       -157
+      ],
+      "prah_cm": 41,
+      "kridla": [
+       {
+        "poloha_cm": [
+         -293.0,
+         124.2,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -65.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv6.fbx"
+       },
+       {
+        "poloha_cm": [
+         -225.0,
+         124.3,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           65.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv8.fbx"
+       }
+      ]
+     }
+    ],
+    "podlaha_cm": [
+     [
+      -545,
+      545,
+      90
+     ]
+    ],
+    "sedadla_cm": [
+     [
+      -462,
+      -93,
+      135,
+      0
+     ],
+     [
+      -357,
+      -93,
+      135,
+      0
+     ],
+     [
+      -93,
+      -93,
+      135,
+      0
+     ],
+     [
+      -6,
+      -93,
+      135,
+      0
+     ],
+     [
+      80,
+      -93,
+      135,
+      0
+     ],
+     [
+      167,
+      -93,
+      135,
+      0
+     ],
+     [
+      254,
+      -93,
+      135,
+      0
+     ],
+     [
+      -462,
+      93,
+      135,
+      0
+     ],
+     [
+      -357,
+      93,
+      135,
+      0
+     ],
+     [
+      -93,
+      93,
+      135,
+      0
+     ],
+     [
+      -6,
+      93,
+      135,
+      0
+     ],
+     [
+      80,
+      93,
+      135,
+      0
+     ],
+     [
+      167,
+      93,
+      135,
+      0
+     ],
+     [
+      254,
+      93,
+      135,
+      0
+     ]
+    ],
+    "ridic_cm": [
+     455,
+     -10,
+     132,
+     0
+    ],
+    "trojuhelniku": {
+     "karoserie": 20471,
+     "skla": 1025,
+     "interier": 5626
+    }
+   }
+  },
+  {
+   "fbx": "kt8n_b.fbx",
+   "delka_cm": 650,
+   "mezera_cm": 100,
+   "podvozky_x_cm": [
+    -375,
+    375
+   ],
+   "trojuhelniku": 9884,
+   "detail": {
+    "karoserie": "detail/kt8n_b_kar.fbx",
+    "skla": "detail/kt8n_b_sklo.fbx",
+    "interier": "detail/kt8n_b_int.fbx",
+    "kola": [
+     {
+      "poloha_cm": [
+       -470.0,
+       -0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_350.fbx"
+     },
+     {
+      "poloha_cm": [
+       -280.0,
+       -0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_350.fbx"
+     },
+     {
+      "poloha_cm": [
+       280.0,
+       -0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 1,
+      "fbx": "dily/dvojkoli_350.fbx"
+     },
+     {
+      "poloha_cm": [
+       470.0,
+       -0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 1,
+      "fbx": "dily/dvojkoli_350.fbx"
+     }
+    ],
+    "podvozky": [
+     {
+      "poloha_cm": [
+       -375.0,
+       0,
+       0
+      ],
+      "fbx": "dily/podvozek_190_350.fbx"
+     },
+     {
+      "poloha_cm": [
+       375.0,
+       0,
+       0
+      ],
+      "fbx": "dily/podvozek_190_350.fbx"
+     }
+    ],
+    "dvere": [
+     {
+      "strana": "L",
+      "x_cm": [
+       -67,
+       67
+      ],
+      "prah_cm": 41,
+      "kridla": [
+       {
+        "poloha_cm": [
+         -67.0,
+         -123.9,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -64.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv9.fbx"
+       },
+       {
+        "poloha_cm": [
+         0.0,
+         -123.9,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           64.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv11.fbx"
+       }
+      ]
+     },
+     {
+      "strana": "R",
+      "x_cm": [
+       -67,
+       67
+      ],
+      "prah_cm": 41,
+      "kridla": [
+       {
+        "poloha_cm": [
+         -67.0,
+         123.9,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -64.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv10.fbx"
+       },
+       {
+        "poloha_cm": [
+         0.0,
+         123.9,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           64.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv12.fbx"
+       }
+      ]
+     }
+    ],
+    "podlaha_cm": [
+     [
+      -325,
+      -207,
+      90
+     ],
+     [
+      -207,
+      -175,
+      63
+     ],
+     [
+      -175,
+      175,
+      36
+     ],
+     [
+      175,
+      207,
+      63
+     ],
+     [
+      207,
+      325,
+      90
+     ]
+    ],
+    "sedadla_cm": [
+     [
+      -248,
+      -93,
+      135,
+      0
+     ],
+     [
+      -124,
+      -93,
+      81,
+      0
+     ],
+     [
+      134,
+      -93,
+      81,
+      0
+     ],
+     [
+      258,
+      -93,
+      135,
+      0
+     ],
+     [
+      -248,
+      93,
+      135,
+      0
+     ],
+     [
+      -124,
+      93,
+      81,
+      0
+     ],
+     [
+      134,
+      93,
+      81,
+      0
+     ],
+     [
+      258,
+      93,
+      135,
+      0
+     ]
+    ],
+    "trojuhelniku": {
+     "karoserie": 3972,
+     "skla": 128,
+     "interier": 2460
+    }
+   }
+  },
+  {
+   "fbx": "kt8n_c.fbx",
+   "delka_cm": 1090,
+   "mezera_cm": 0,
+   "podvozky_x_cm": [
+    -155
+   ],
+   "trojuhelniku": 27164,
+   "detail": {
+    "karoserie": "detail/kt8n_c_kar.fbx",
+    "skla": "detail/kt8n_c_sklo.fbx",
+    "interier": "detail/kt8n_c_int.fbx",
+    "kola": [
+     {
+      "poloha_cm": [
+       -60.0,
+       0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_350.fbx"
+     },
+     {
+      "poloha_cm": [
+       -250.0,
+       0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_350.fbx"
+     }
+    ],
+    "podvozky": [
+     {
+      "poloha_cm": [
+       -155.0,
+       0,
+       0
+      ],
+      "fbx": "dily/podvozek_190_350.fbx"
+     }
+    ],
+    "dvere": [
+     {
+      "strana": "R",
+      "x_cm": [
+       157,
+       293
+      ],
+      "prah_cm": 41,
+      "kridla": [
+       {
+        "poloha_cm": [
+         293.0,
+         124.2,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           65.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv17.fbx"
+       },
+       {
+        "poloha_cm": [
+         225.0,
+         124.3,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -65.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv19.fbx"
+       }
+      ]
+     },
+     {
+      "strana": "L",
+      "x_cm": [
+       157,
+       293
+      ],
+      "prah_cm": 41,
+      "kridla": [
+       {
+        "poloha_cm": [
+         293.0,
+         -124.2,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           65.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv18.fbx"
+       },
+       {
+        "poloha_cm": [
+         225.0,
+         -124.3,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -65.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv20.fbx"
+       }
+      ]
+     },
+     {
+      "strana": "R",
+      "x_cm": [
+       -411,
+       -308
+      ],
+      "prah_cm": 41,
+      "kridla": [
+       {
+        "poloha_cm": [
+         -308.0,
+         124.8,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           48.5,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv13.fbx"
+       },
+       {
+        "poloha_cm": [
+         -359.5,
+         124.9,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -48.5,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv15.fbx"
+       }
+      ]
+     },
+     {
+      "strana": "L",
+      "x_cm": [
+       -411,
+       -308
+      ],
+      "prah_cm": 41,
+      "kridla": [
+       {
+        "poloha_cm": [
+         -308.0,
+         -124.8,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           48.5,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv14.fbx"
+       },
+       {
+        "poloha_cm": [
+         -359.5,
+         -124.9,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -48.5,
+           -7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/kt8n_dv16.fbx"
+       }
+      ]
+     }
+    ],
+    "podlaha_cm": [
+     [
+      -545,
+      545,
+      90
+     ]
+    ],
+    "sedadla_cm": [
+     [
+      462,
+      93,
+      135,
+      180
+     ],
+     [
+      357,
+      93,
+      135,
+      180
+     ],
+     [
+      93,
+      93,
+      135,
+      180
+     ],
+     [
+      6,
+      93,
+      135,
+      180
+     ],
+     [
+      -80,
+      93,
+      135,
+      180
+     ],
+     [
+      -167,
+      93,
+      135,
+      180
+     ],
+     [
+      -254,
+      93,
+      135,
+      180
+     ],
+     [
+      462,
+      -93,
+      135,
+      180
+     ],
+     [
+      357,
+      -93,
+      135,
+      180
+     ],
+     [
+      93,
+      -93,
+      135,
+      180
+     ],
+     [
+      6,
+      -93,
+      135,
+      180
+     ],
+     [
+      -80,
+      -93,
+      135,
+      180
+     ],
+     [
+      -167,
+      -93,
+      135,
+      180
+     ],
+     [
+      -254,
+      -93,
+      135,
+      180
+     ]
+    ],
+    "ridic_cm": [
+     -455,
+     10,
+     132,
+     180
+    ],
+    "trojuhelniku": {
+     "karoserie": 20471,
+     "skla": 1025,
+     "interier": 5574
+    }
+   }
+  }
+ ],
+ "displej_celo": {
+  "x": 514,
+  "y": 0,
+  "z": 268,
+  "sirka": 160,
+  "vyska": 25
+ },
+ "displej_bok": {
+  "x": -34,
+  "y": -121,
+  "z": 263,
+  "sirka": 142,
+  "vyska": 26
+ },
+ "obousmerna": true,
+ "pocet_2025": 7,
+ "razeni": [
+  {
+   "clanek": 1,
+   "zpusob": "na_trati",
+   "body_cm": [
+    375.0,
+    -375.0
+   ]
+  },
+  {
+   "clanek": 2,
+   "zpusob": "za_kloub",
+   "soused": 1,
+   "bod_cm": -155.0
+  },
+  {
+   "clanek": 0,
+   "zpusob": "za_kloub",
+   "soused": 1,
+   "bod_cm": 155.0
+  }
+ ],
+ "klouby": [
+  {
+   "clanky": [
+    0,
+    1
+   ],
+   "osa_predni_cm": [
+    -595.0,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    375.0,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 970.0,
+   "delka_mechu_cm": 100.0,
+   "mech": "detail/kt8n_mech1.fbx",
+   "trojuhelniku": 988,
+   "podlaha_cm": 90,
+   "pruchod_cm": [
+    104,
+    201
+   ]
+  },
+  {
+   "clanky": [
+    1,
+    2
+   ],
+   "osa_predni_cm": [
+    -375.0,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    595.0,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 970.0,
+   "delka_mechu_cm": 100.0,
+   "mech": "detail/kt8n_mech1.fbx",
+   "trojuhelniku": 988,
+   "podlaha_cm": 90,
+   "pruchod_cm": [
+    104,
+    201
+   ]
+  }
+ ]
+}

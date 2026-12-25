@@ -1,0 +1,113 @@
+{
+ "id": "10-kninicky",
+ "nazev": "Elektřina z přehrady",
+ "delka_s": 26.417,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 2.68,
+   "text": "Přehrada v Kníničkách.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 2.72,
+   "do": 9.23,
+   "text": "V hrázi je vodní elektrárna, která\ntu vyrábí elektřinu od roku 1941.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 9.28,
+   "do": 14.15,
+   "text": "Voda teče a vzniká proud. To mi\nvždycky připadalo jako kouzlo.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 14.2,
+   "do": 19.18,
+   "text": "Je to indukce. Magnet se točí\nu cívky a v ní se objeví napětí.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 19.23,
+   "do": 21.62,
+   "text": "Přesně to dnes uvidíte zblízka.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 21.66,
+   "do": 25.43,
+   "text": "A pozor na předpisy, je\nto vyhrazené zařízení.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "10-uvod-0",
+   "od": 0.7,
+   "delka": 8.23,
+   "kdo": "marta",
+   "text": "Přehrada v Kníničkách. V hrázi je vodní elektrárna, která tu vyrábí elektřinu od roku 1941."
+  },
+  {
+   "id": "10-uvod-1",
+   "od": 9.28,
+   "delka": 4.57,
+   "kdo": "viktor",
+   "text": "Voda teče a vzniká proud. To mi vždycky připadalo jako kouzlo."
+  },
+  {
+   "id": "10-uvod-2",
+   "od": 14.2,
+   "delka": 4.68,
+   "kdo": "ty",
+   "text": "Je to indukce. Magnet se točí u cívky a v ní se objeví napětí."
+  },
+  {
+   "id": "10-uvod-3",
+   "od": 19.23,
+   "delka": 5.9,
+   "kdo": "marta",
+   "text": "Přesně to dnes uvidíte zblízka. A pozor na předpisy, je to vyhrazené zařízení."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "10-kninicky_0.mp4",
+   "od": 0.15,
+   "delka": 4.542
+  },
+  {
+   "replika": "0b",
+   "soubor": "10-kninicky_0.mp4",
+   "od": 5.083,
+   "delka": 4.583
+  },
+  {
+   "replika": "1",
+   "soubor": "10-kninicky_0.mp4",
+   "od": 9.858,
+   "delka": 4.917
+  },
+  {
+   "replika": "2",
+   "soubor": "10-kninicky_1.mp4",
+   "od": 0.15,
+   "delka": 5.0
+  },
+  {
+   "replika": "3",
+   "soubor": "10-kninicky_1.mp4",
+   "od": 6.375,
+   "delka": 7.375
+  }
+ ]
+}

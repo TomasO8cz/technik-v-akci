@@ -1,0 +1,1568 @@
+{
+ "id": "06-zidenice",
+ "poradi": 1,
+ "mestska_cast": "Brno-Židenice",
+ "nazev": "Topidlo, které vyhazuje jističe",
+ "tema": "Ohmův zákon, odpor a výkon",
+ "popis": "Klubovna topí tak, že padají jističe, a prodlužka pálí do ruky. Spočítej proud, odpor vedení, výkon i cenu za elektřinu.",
+ "obtiznost": 1,
+ "rvp": [
+  "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Základní pojmy, Stejnosměrný proud",
+  "26-51-H/01 Elektrikář, okruh Elektrotechnika: výpočty základních veličin elektrických obvodů"
+ ],
+ "cile": [
+  "použít Ohmův zákon pro výpočet proudu, napětí a odporu",
+  "spočítat odpor vodiče z délky, průřezu a materiálu",
+  "určit výkon spotřebiče a cenu spotřebované elektřiny",
+  "vysvětlit, proč se přetížené vedení zahřívá"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "vedouci",
+   "jmeno": "Kapitán Rys",
+   "role": "vedoucí turistického oddílu",
+   "barva": "#84cc16"
+  },
+  {
+   "klic": "truhlar",
+   "jmeno": "Pan Benda",
+   "role": "truhlář",
+   "barva": "#f59e0b"
+  },
+  {
+   "klic": "babicka",
+   "jmeno": "Paní Rozálie",
+   "role": "důchodkyně",
+   "barva": "#f472b6"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Vítej ve firmě! Opravujeme elektřinu a sítě po celém Brně. Devětadvacet městských částí, <b>devětadvacet kapitol</b>. Začínáme v Židenicích."
+  },
+  {
+   "kdo": "marta",
+   "text": "Jezdit s tebou bude Viktor Zámek. Je u nás na zkoušku. Jak se k nám dostal, to je příběh na jindy."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Slíbil jsem, že budu hodný. Co máme na práci?"
+  },
+  {
+   "kdo": "marta",
+   "text": "Turistický oddíl nemůže zatopit, protože mu padá jistič."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Tak jim dáme silnější jistič."
+  },
+  {
+   "kdo": "marta",
+   "text": "A pak shoří dráty ve zdi. Jistič nechrání topidlo, chrání <b>vedení</b>."
+  },
+  {
+   "kdo": "ty",
+   "text": "Nejdřív spočítáme proud. Stačí nám napětí a výkon."
+  },
+  {
+   "kdo": "marta",
+   "text": "Přesně. <b>Ohmův zákon</b> budete potřebovat do konce kariéry. A dokud nemáte školení, jen <b>počítáte a měříte bez napětí</b>. Do rozvaděče sahá elektrotechnik."
+  }
+ ],
+ "mise": [
+  {
+   "id": "06-m1",
+   "nazev": "Klubovna v zimě",
+   "klient": "Turistický oddíl Rysi",
+   "misto": {
+    "popis": "klubovna v přízemí",
+    "typ": "klubovna",
+    "ulice": "Táborská",
+    "lat": 49.193682,
+    "lon": 16.639786,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Židenice",
+    "zastavka": {
+     "nazev": "Buzkova",
+     "metru": 130,
+     "linky": [
+      "9",
+      "64"
+     ]
+    }
+   },
+   "problem": "Když se k topidlu a vařiči zapne i varná konvice, vypadne jistič 16 A.",
+   "temata": [
+    "Ohmův zákon"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "vedouci",
+     "text": "Topidlo jede, na vařiči je guláš, zapneme konvici na čaj a za chvíli je tma. Pokaždé."
+    },
+    {
+     "kdo": "ty",
+     "text": "Topidlo má 2 300 W, konvice i vařič po 2 000 W. Zásuvky visí na <b>jednom jističi 16 A</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Proud spočítám. <b>I = P / U</b>: topidlo bere 2 300 W / 230 V = 10 A."
+    },
+    {
+     "kdo": "ty",
+     "text": "Konvice 2 000 W / 230 V = 8,7 A a vařič taky. Dohromady 27,4 A. Jistič dělá přesně to, co má."
+    },
+    {
+     "kdo": "vedouci",
+     "text": "A co je v tom topidle, že tolik bere?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Odporový drát. <b>Napětí</b> proud pohání, <b>odpor</b> ho brzdí: <b>I = U / R</b>. Topidlo má odpor 230 V / 10 A = 23 Ω."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Takže <b>menší odpor znamená větší proud</b>. A já si myslel, že topidlo má odpor obrovský."
+    },
+    {
+     "kdo": "ty",
+     "text": "Častý omyl. Čím menší odpor při stejném napětí, tím větší proud i výkon."
+    },
+    {
+     "kdo": "vedouci",
+     "text": "A pomůže silnější jistič?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Ne. Vodiče ve zdi mají průřez na 16 A. Se silnějším jističem by se přehřály a mohly způsobit požár."
+    },
+    {
+     "kdo": "ty",
+     "text": "Řešení je <b>vlastní obvod</b> pro topidlo. A do té doby zapínejte vždycky jen jeden velký spotřebič."
+    }
+   ],
+   "poznamky": [
+    "<b>Ohmův zákon</b>: I = U / R, U = R · I, R = U / I.",
+    "Menší odpor při stejném napětí znamená <b>větší</b> proud.",
+    "Proud spotřebiče: <b>I = P / U</b>. Pro 2 300 W na 230 V je to 10 A.",
+    "Jistič chrání <b>vedení</b>. Za silnější ho smí vyměnit jen elektrotechnik, a jen když to dovolí průřez vodičů.",
+    "Proud se měří v <b>ampérech</b>, napětí ve <b>voltech</b>, odpor v <b>ohmech</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Přečíst výkony ze štítků",
+     "hlaska": "Štítek prozradí všechno.",
+     "tema": "Ohmův zákon"
+    },
+    {
+     "nazev": "Spočítat proud spotřebičů",
+     "hlaska": "Sečíst a porovnat s jističem.",
+     "tema": "Ohmův zákon"
+    },
+    {
+     "nazev": "Změřit odpor topidla bez napětí",
+     "hlaska": "Vytažené ze zásuvky, jasné?",
+     "tema": "Ohmův zákon"
+    },
+    {
+     "nazev": "Navrhnout vlastní obvod",
+     "hlaska": "Topidlo si zaslouží svůj jistič.",
+     "tema": "Ohmův zákon"
+    }
+   ],
+   "odmena": 2500,
+   "dokonceno": "Čaj i teplo, zatím hezky po sobě. Rysi nám za to zazpívali."
+  },
+  {
+   "id": "06-m2",
+   "nazev": "Horká prodlužka",
+   "klient": "Truhlářství Benda",
+   "misto": {
+    "popis": "truhlářská dílna",
+    "typ": "dílna",
+    "ulice": "Zábrdovická",
+    "lat": 49.202378,
+    "lon": 16.629306,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Židenice",
+    "zastavka": {
+     "nazev": "Vojenská nemocnice",
+     "metru": 40,
+     "linky": [
+      "2",
+      "3"
+     ]
+    },
+    "cesta": {
+     "minut": 17,
+     "useky": [
+      {
+       "linka": "64",
+       "typ": "autobus",
+       "z": "Buzkova",
+       "do": "Tomáškova",
+       "minut": 5
+      }
+     ]
+    }
+   },
+   "problem": "Prodlužovací kabel k pile pálí do ruky a pila nemá sílu.",
+   "temata": [
+    "Odpor vodičů"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "truhlar",
+     "text": "Koupil jsem padesátimetrový kabel za hubičku. Pila sotva táhne a kabel by šlo použít jako přímotop."
+    },
+    {
+     "kdo": "ty",
+     "text": "Každý vodič má <b>odpor</b>. Záleží na délce, průřezu a materiálu: <b>R = ρ · l / S</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Dlouhý a tenký drát, velký odpor. Jako dlouhá a tenká hadice."
+    },
+    {
+     "kdo": "ty",
+     "text": "Přesně. A počítáme <b>tam i zpátky</b>, takže u 50 metrů kabelu je to 100 metrů mědi."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Pro měď je ρ = 0,0178 Ω·mm²/m. Na kabelu je napsáno 1,5 mm², takže 0,0178 · 100 / 1,5 = 1,19 Ω."
+    },
+    {
+     "kdo": "ty",
+     "text": "A teď ho změříme. 2,37 Ω? To odpovídá průřezu jen <b>0,75 mm²</b>. Popis lže."
+    },
+    {
+     "kdo": "truhlar",
+     "text": "Vždyť je na něm natištěno jedna celá pět! A takový hezký žlutý blesk v kolečku."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Pod bleskem je napsáno <b>SidiVolt</b>. Neznám. Ale na každém metru ušetřili půlku mědi."
+    },
+    {
+     "kdo": "ty",
+     "text": "Při proudu 10 A se na tom kabelu ztratí napětí U = 2,37 Ω · 10 A = 23,7 V. Pile zbude jen asi 206 V."
+    },
+    {
+     "kdo": "ty",
+     "text": "A všechno, co se ztratí, se změní v <b>teplo</b>: 23,7 V · 10 A = 237 W. Proto ten přímotop."
+    },
+    {
+     "kdo": "truhlar",
+     "text": "Tak ho vyhodím a koupím pořádný."
+    },
+    {
+     "kdo": "ty",
+     "text": "Delší trasa chce větší průřez, tady 2,5 mm². A navinutý kabel na bubnu vždycky <b>rozviňte</b>, jinak se přehřeje."
+    }
+   ],
+   "poznamky": [
+    "Odpor vodiče: <b>R = ρ · l / S</b>. Měď má ρ asi 0,0178 Ω·mm²/m.",
+    "U kabelu počítej délku <b>tam i zpátky</b>.",
+    "Dvojnásobná délka = dvojnásobný odpor. Dvojnásobný průřez = <b>poloviční</b> odpor.",
+    "Úbytek napětí na vedení: <b>U = R · I</b>. Ztratí se jako teplo.",
+    "Kabel na bubnu při velkém odběru <b>vždy rozviň</b>.",
+    "Hliník má větší měrný odpor než měď, asi 0,028 Ω·mm²/m."
+   ],
+   "kroky": [
+    {
+     "nazev": "Změřit odpor kabelu",
+     "hlaska": "Tam a zpátky, sto metrů.",
+     "tema": "Odpor vodičů"
+    },
+    {
+     "nazev": "Porovnat s výpočtem",
+     "hlaska": "Papír snese všechno, měď ne.",
+     "tema": "Odpor vodičů"
+    },
+    {
+     "nazev": "Spočítat úbytek napětí",
+     "hlaska": "Kolik zbude na pilu?",
+     "tema": "Odpor vodičů"
+    },
+    {
+     "nazev": "Vybrat správný průřez",
+     "hlaska": "Větší průřez, menší odpor.",
+     "tema": "Odpor vodičů"
+    }
+   ],
+   "odmena": 3000,
+   "dokonceno": "Pila řeže jako nová. Kabel SidiVolt si bereme s sebou, je to první kousek do krabice s důkazy."
+  },
+  {
+   "id": "06-m3",
+   "nazev": "Účet za elektřinu",
+   "klient": "Paní Rozálie",
+   "misto": {
+    "popis": "byt v činžovním domě",
+    "typ": "byt",
+    "ulice": "Viniční",
+    "lat": 49.198962,
+    "lon": 16.649493,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Židenice",
+    "zastavka": {
+     "nazev": "Gajdošova",
+     "metru": 350,
+     "linky": [
+      "44",
+      "55",
+      "58",
+      "75",
+      "78",
+      "84"
+     ]
+    },
+    "cesta": {
+     "minut": 19,
+     "useky": [
+      {
+       "linka": "2",
+       "typ": "tramvaj",
+       "z": "Vojenská nemocnice",
+       "do": "Stará osada",
+       "minut": 3
+      },
+      {
+       "linka": "55",
+       "typ": "autobus",
+       "z": "Stará osada",
+       "do": "Gajdošova",
+       "minut": 2
+      }
+     ]
+    }
+   },
+   "problem": "Paní Rozálie dostala vyúčtování a neví, co v bytě tolik žere.",
+   "temata": [
+    "Výkon a práce"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "babicka",
+     "text": "Devět tisíc nedoplatek! Já přece jen vařím a koukám na detektivky."
+    },
+    {
+     "kdo": "ty",
+     "text": "Podíváme se na výkony a na dobu. <b>Práce</b>, tedy energie, je <b>výkon krát čas</b>: W = P · t."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Televize má 100 W a běží šest hodin denně. To je 0,1 kW · 6 h = 0,6 kWh za den."
+    },
+    {
+     "kdo": "ty",
+     "text": "A tenhle přímotop na chodbě? 2 kW a jede deset hodin. To je 2 kW · 10 h = 20 kWh za den."
+    },
+    {
+     "kdo": "babicka",
+     "text": "Ten tam nechal vnuk, aby mi nebyla zima na nohy."
+    },
+    {
+     "kdo": "ty",
+     "text": "Kdyby jedna kilowatthodina stála 6 korun, vyjde topení na 20 kWh · 6 Kč/kWh = 120 Kč denně. Televize jen na 3,60 Kč."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Takže <b>velký výkon a dlouhá doba</b>. Žárovka v předsíni je proti tomu nic."
+    },
+    {
+     "kdo": "babicka",
+     "text": "A co když topidlo přepnu na polovinu?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Poloviční výkon, poloviční spotřeba za stejnou dobu. Kdybyste ho ale pustila na poloviční <b>napětí</b>, klesl by výkon na <b>čtvrtinu</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Protože P = U² / R. Napětí je tam na druhou."
+    },
+    {
+     "kdo": "ty",
+     "text": "Nejlepší bude utěsnit dveře. Nejlevnější kilowatthodina je ta, kterou nespotřebujete."
+    }
+   ],
+   "poznamky": [
+    "Výkon: <b>P = U · I</b> = R · I² = U² / R, jednotka watt.",
+    "Práce: <b>W = P · t</b>. Elektroměr ji počítá v <b>kWh</b>.",
+    "1 kWh = 3 600 000 J = 3,6 MJ.",
+    "Účinnost: <b>η = P₂ / P₁</b>, výkon ku příkonu. Nikdy není víc než 100 %.",
+    "Poloviční napětí na stejném odporu = <b>čtvrtinový</b> výkon."
+   ],
+   "kroky": [
+    {
+     "nazev": "Sepsat spotřebiče a doby",
+     "hlaska": "Co běží a jak dlouho?",
+     "tema": "Výkon a práce"
+    },
+    {
+     "nazev": "Změřit spotřebu wattmetrem",
+     "hlaska": "Zásuvkový wattmetr nelže.",
+     "tema": "Výkon a práce"
+    },
+    {
+     "nazev": "Spočítat denní náklady",
+     "hlaska": "Kilowatthodiny krát cena.",
+     "tema": "Výkon a práce"
+    },
+    {
+     "nazev": "Doporučit úspory",
+     "hlaska": "Těsnění je levnější než proud.",
+     "tema": "Výkon a práce"
+    }
+   ],
+   "odmena": 2000,
+   "dokonceno": "Paní Rozálie nám napekla štrúdl. Trouba: 2 kW, ale stálo to za to."
+  },
+  {
+   "id": "06-m4",
+   "nazev": "Klubovna podruhé",
+   "klient": "Turistický oddíl Rysi",
+   "misto": {
+    "popis": "klubovna v přízemí",
+    "typ": "klubovna",
+    "ulice": "Táborská",
+    "lat": 49.193682,
+    "lon": 16.639786,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Židenice",
+    "zastavka": {
+     "nazev": "Buzkova",
+     "metru": 130,
+     "linky": [
+      "9",
+      "64"
+     ]
+    }
+   },
+   "problem": "Oddíl dostal grant a chce klubovnu s topením, kuchyňkou a dílnou.",
+   "temata": [
+    "Ohmův zákon",
+    "Odpor vodičů",
+    "Výkon a práce"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "vedouci",
+     "text": "Máme peníze na nové rozvody. Topení, sporák, konvice, pár strojků. Kolik obvodů?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Nejdřív tabulka: spotřebič, výkon, proud. Pak obvody podle proudu a délky trasy."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Topidlo i sporák dostanou každý vlastní obvod. Konvice a mikrovlnka se rozdělí na dva zásuvkové okruhy."
+    },
+    {
+     "kdo": "ty",
+     "text": "A do dílny je to 40 metrů. Spočítáme odpor vedení, aby strojkům zůstalo dost napětí."
+    },
+    {
+     "kdo": "vedouci",
+     "text": "Kolik nás ta zima bude stát?"
+    },
+    {
+     "kdo": "viktor",
+     "text": "Topidlo 2,3 kW, tři hodiny třikrát týdně. To je 2,3 kW · 9 h = 20,7 kWh týdně."
+    },
+    {
+     "kdo": "ty",
+     "text": "Rozvody navrhne vedoucí elektrotechnik, zapojí je elektrotechnik a před spuštěním je prověří revizní technik. My máme podklady."
+    },
+    {
+     "kdo": "vedouci",
+     "text": "Heslo klubovny bude I rovná se U lomeno R."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A já ho budu zkoušet u vchodu."
+    }
+   ],
+   "poznamky": [
+    "Nejdřív <b>výkony a proudy</b>, potom rozdělení do obvodů.",
+    "Velký odběr má mít <b>vlastní obvod</b>.",
+    "První stopa: kabel <b>SidiVolt</b> má jen poloviční průřez proti popisu."
+   ],
+   "kroky": [
+    {
+     "nazev": "Sepsat výkony spotřebičů",
+     "hlaska": "Tabulka je základ.",
+     "tema": "Výkon a práce"
+    },
+    {
+     "nazev": "Spočítat proudy",
+     "hlaska": "Napětí známe, výkon známe.",
+     "tema": "Ohmův zákon"
+    },
+    {
+     "nazev": "Rozdělit obvody",
+     "hlaska": "Topidlo zvlášť.",
+     "tema": "Ohmův zákon"
+    },
+    {
+     "nazev": "Spočítat odpor vedení do dílny",
+     "hlaska": "Čtyřicet metrů tam, čtyřicet zpátky.",
+     "tema": "Odpor vodičů"
+    },
+    {
+     "nazev": "Zkontrolovat úbytek napětí",
+     "hlaska": "Zbude strojkům dost?",
+     "tema": "Odpor vodičů"
+    },
+    {
+     "nazev": "Odhadnout náklady",
+     "hlaska": "Kilowatthodiny za zimu.",
+     "tema": "Výkon a práce"
+    }
+   ],
+   "odmena": 5000,
+   "dokonceno": "Klubovna má plán rozvodů a oddíl nové heslo."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "marta",
+   "text": "Rysi mají kde vařit čaj a paní Rozálie ušetřila na topení."
+  },
+  {
+   "kdo": "viktor",
+   "text": "A ten kabel s bleskem lže o vlastním průřezu. To už není nedbalost, to je podvod."
+  },
+  {
+   "kdo": "ty",
+   "text": "Změřili jsme ho, takže máme čísla a ne dojmy."
+  },
+  {
+   "kdo": "marta",
+   "text": "Počítat umíte. Než vás ale pustím k živému zařízení, čeká vás <b>školení bezpečnosti</b>. Jedete do Bosonoh."
+  }
+ ],
+ "vyklad": [
+  {
+   "id": "06-va1",
+   "tema": "Ohmův zákon",
+   "nazev": "Napětí, proud a odpor",
+   "kdo": "marta",
+   "text": "<b>Napětí</b> proud pohání, <b>odpor</b> ho brzdí a <b>proud</b> je to, co vodičem opravdu teče. Napětí se měří ve voltech (V), proud v ampérech (A) a odpor v ohmech (Ω). Výkon, který z toho vznikne, má jednotku watt (W)."
+  },
+  {
+   "id": "06-va2",
+   "tema": "Ohmův zákon",
+   "nazev": "Ohmův zákon",
+   "kdo": "marta",
+   "text": "Čím větší napětí, tím větší proud. Čím větší odpor, tím menší proud. Zapsáno vzorcem: <b>I = U / R</b>. Jeho otočením dostaneš odpor <b>R = U / I</b> a napětí <b>U = R · I</b>. Dosazuj vždy ve voltech, ampérech a ohmech.",
+   "priklad": "Rezistor 48 Ω na 24 V: I = 24 V / 48 Ω = 0,5 A. A zpátky: U = 48 Ω · 0,5 A = 24 V."
+  },
+  {
+   "id": "06-va3",
+   "tema": "Ohmův zákon",
+   "nazev": "Miliampéry a kiloohmy",
+   "kdo": "marta",
+   "text": "Předpona <b>mili</b> znamená tisícinu: 1 A = 1 000 mA, miliampéry proto na ampéry převedeš dělením tisícem. Předpona <b>kilo</b> znamená tisíc: 1 kΩ = 1 000 Ω. V elektronice pomáhá zkratka: volty dělené kiloohmy dávají rovnou miliampéry.",
+   "priklad": "80 mA = 0,08 A. Zdroj 12 V a odpor 4 kΩ: 12 / 4 = 3, tedy 3 mA."
+  },
+  {
+   "id": "06-va4",
+   "tema": "Ohmův zákon",
+   "nazev": "Když se změní napětí nebo odpor",
+   "kdo": "marta",
+   "text": "Při stejném napětí pustí třikrát větší odpor jen třetinu proudu. Při stejném odporu protlačí třikrát větší napětí třikrát větší proud. Graf, který ukazuje proud při různém napětí, se jmenuje <b>voltampérová charakteristika</b>. U rezistoru roste proud rovnoměrně, takže je to přímka z počátku."
+  },
+  {
+   "id": "06-va5",
+   "tema": "Ohmův zákon",
+   "nazev": "Proud spotřebiče a jistič",
+   "kdo": "marta",
+   "text": "Na štítku spotřebiče je výkon ve wattech. Proud z něj spočítáš <b>I = P / U</b>. Jistič se volí podle <b>průřezu vodičů</b> ve zdi, protože chrání hlavně je. Silnější jistič by nechal téct proud, na který vodiče nestačí. Přehřály by se dřív, než by vypnul, a hrozil by požár.",
+   "priklad": "Trouba 3 450 W na 230 V: I = 3 450 W / 230 V = 15 A."
+  },
+  {
+   "id": "06-vb1",
+   "tema": "Odpor vodičů",
+   "nazev": "Na čem záleží odpor vodiče",
+   "kdo": "marta",
+   "text": "Odpor vodiče roste s <b>délkou</b> a klesá s <b>průřezem</b>: <b>R = ρ · l / S</b>. Písmeno ρ (ró) je měrný odpor materiálu, u mědi 0,0178 Ω·mm²/m, u hliníku asi 0,028. Na silové vodiče se používá měď a hliník. Hliník je lehčí a levnější, ale vede hůř, proto potřebuje větší průřez.",
+   "priklad": "Měď 30 m, 1,5 mm²: R = 0,0178 · 30 / 1,5 = 0,356 Ω."
+  },
+  {
+   "id": "06-vb2",
+   "tema": "Odpor vodičů",
+   "nazev": "Dlouhý a tenký drát",
+   "kdo": "marta",
+   "text": "Třikrát delší vodič má třikrát větší odpor, protože elektrony mají delší cestu. Třikrát větší průřez má jen třetinový odpor, protože je v něm víc místa. Platí to i pozpátku: když je naměřený odpor větší než spočítaný a délka i materiál sedí, je vodič <b>tenčí</b>, než tvrdí popis."
+  },
+  {
+   "id": "06-vb3",
+   "tema": "Odpor vodičů",
+   "nazev": "Proud teče tam i zpátky",
+   "kdo": "marta",
+   "text": "Ke spotřebiči teče proud fázovým vodičem a vrací se středním. Do výpočtu proto dosazuješ <b>dvojnásobek délky kabelu</b>. Třetí žíla, ochranný vodič, se nepočítá, protože za běžného provozu jí proud neteče.",
+   "priklad": "Kabel 40 m: l = 2 · 40 m = 80 m."
+  },
+  {
+   "id": "06-vb4",
+   "tema": "Odpor vodičů",
+   "nazev": "Úbytek napětí a teplo v kabelu",
+   "kdo": "marta",
+   "text": "Na odporu vedení se ztratí napětí <b>U = R · I</b> a spotřebiči zbude o to méně. Ztracená energie se změní v teplo s výkonem <b>P = R · I²</b>. Proud je tam na druhou, takže třikrát větší proud hřeje devětkrát víc.",
+   "priklad": "Kabel 0,5 Ω, proud 10 A: U = 0,5 Ω · 10 A = 5 V, P = 0,5 · 10² = 50 W."
+  },
+  {
+   "id": "06-vb5",
+   "tema": "Odpor vodičů",
+   "nazev": "Kabel navinutý na bubnu",
+   "kdo": "marta",
+   "text": "Každý kabel se průchodem proudu trochu ohřeje. Rozvinutý teplo předá vzduchu. V navinutém se závity <b>hřejí navzájem</b>, teplo nemá kam odejít a izolace může změknout až roztát. Buben proto mívá na štítku dva výkony, menší platí pro navinutý kabel."
+  },
+  {
+   "id": "06-vb6",
+   "tema": "Odpor vodičů",
+   "nazev": "Odpor roste s teplotou",
+   "kdo": "marta",
+   "text": "Zahřátý kov klade proudu větší odpor: <b>R = R₀ · (1 + α · ΔT)</b>. R₀ je odpor za studena, ΔT je o kolik stupňů se vodič ohřál a α říká, o jakou část odpor naroste na každý stupeň. U mědi je α = 0,0039, tedy asi 0,4 %.",
+   "priklad": "Vinutí 50 Ω se ohřeje o 20 °C: R = 50 · (1 + 0,0039 · 20) = 53,9 Ω."
+  },
+  {
+   "id": "06-vb7",
+   "tema": "Odpor vodičů",
+   "nazev": "Měření ohmmetrem",
+   "kdo": "marta",
+   "text": "Ohmmetr pouští do měřené věci <b>vlastní malé napětí</b> a z proudu počítá odpor. Cizí napětí by ho poškodilo a tobě by hrozil úraz. Kabel proto odpoj ze zásuvky, vypnutý jistič nestačí. Odpoj od něj i spotřebič, jinak se jeho odpor připlete do výsledku."
+  },
+  {
+   "id": "06-vc1",
+   "tema": "Výkon a práce",
+   "nazev": "Co je výkon",
+   "kdo": "marta",
+   "text": "Výkon říká, jak rychle se koná práce. Jeden watt je <b>jeden joule za sekundu</b>. V obvodu výkon spočítáš <b>P = U · I</b>. Když neznáš napětí, použij <b>P = R · I²</b>, když neznáš proud, <b>P = U² / R</b>.",
+   "priklad": "Rezistor 5 Ω, proud 4 A: P = 5 · 4² = 80 W."
+  },
+  {
+   "id": "06-vc2",
+   "tema": "Výkon a práce",
+   "nazev": "Méně napětí, mnohem méně výkonu",
+   "kdo": "marta",
+   "text": "Ve vzorci <b>P = U² / R</b> je napětí na druhou. Je to proto, že s nižším napětím klesne na stejném odporu i proud, a výkon je jejich součin. Změnu napětí tedy vždycky umocni na druhou.",
+   "priklad": "Třetinové napětí: (1/3)² = 1/9, výkon klesne na devítinu."
+  },
+  {
+   "id": "06-vc3",
+   "tema": "Výkon a práce",
+   "nazev": "Energie a kilowatthodiny",
+   "kdo": "marta",
+   "text": "Práce, tedy odebraná energie, je výkon krát čas: <b>W = P · t</b>. Právě energii počítá elektroměr a za ni se platí. Měří ji v <b>kilowatthodinách</b>: výkon dosaď v kilowattech (watty vyděl tisícem) a čas v hodinách. Za víc dní výsledek ještě vynásob počtem dní.",
+   "priklad": "Trouba 2 000 W na 1,5 h: 2 kW · 1,5 h = 3 kWh."
+  },
+  {
+   "id": "06-vc4",
+   "tema": "Výkon a práce",
+   "nazev": "Co v bytě nejvíc žere",
+   "kdo": "marta",
+   "text": "Rozhoduje výkon <b>i</b> doba. Silný spotřebič zapnutý na chvilku může spotřebovat méně než slabší, který běží hodiny. Nesrovnávej proto watty ani hodiny samotné, ale až jejich součin v kilowatthodinách.",
+   "priklad": "Fén 2 kW · 0,1 h = 0,2 kWh, lednička 0,1 kW · 8 h = 0,8 kWh. Víc spotřebuje lednička."
+  },
+  {
+   "id": "06-vc5",
+   "tema": "Výkon a práce",
+   "nazev": "Kilowatthodina a joule",
+   "kdo": "marta",
+   "text": "Jeden joule je práce jednoho wattu za jednu sekundu. Kilowatt je tisíc wattů a hodina má 3 600 sekund. Kilowatthodinu proto na jouly převedeš tak, že vynásobíš <b>watty a sekundy</b>.",
+   "priklad": "1 Wh = 1 W · 3 600 s = 3 600 J. Kilowatthodina je tisíckrát větší."
+  },
+  {
+   "id": "06-vc6",
+   "tema": "Výkon a práce",
+   "nazev": "Účinnost",
+   "kdo": "marta",
+   "text": "Stroj odebere ze sítě <b>příkon P₁</b> a užitečně odevzdá <b>výkon P₂</b>. Účinnost je jejich podíl: <b>η = P₂ / P₁</b>. Zbytek jsou ztráty, hlavně teplo. Stroj nemůže dát víc, než dostal, takže účinnost nikdy nepřekročí 100 %.",
+   "priklad": "Příkon 500 W, výkon 450 W: η = 450 W / 500 W = 0,9, tedy 90 %."
+  },
+  {
+   "id": "06-vc7",
+   "tema": "Výkon a práce",
+   "nazev": "Rezistor s rezervou",
+   "kdo": "marta",
+   "text": "Každý rezistor má jmenovitý výkon, který ještě vydrží. Skutečnou zátěž spočítáš <b>P = U · I</b>. Na hranici by byl rozpálený a brzy by odešel, proto se volí s rezervou. Zatížení nejvýš na polovinu znamená vzít <b>dvojnásobek</b> spočítaného výkonu.",
+   "priklad": "10 V · 0,1 A = 1 W, zvolíš rezistor na 2 W."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "06-a01",
+   "tema": "Ohmův zákon",
+   "text": "Žárovkou prochází proud 0,5 A při napětí 12 V. Jaký má odpor?",
+   "moznosti": [
+    "24 Ω",
+    "6 Ω",
+    "0,042 Ω",
+    "12,5 Ω"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Žárovka má odpor 24 Ω. Odpor říká, kolik voltů je potřeba na každý ampér proudu. Tady stačí 12 V jen na půl ampéru, na celý ampér by bylo potřeba dvakrát tolik.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "12/0.5",
+   "vyklad": [
+    "06-va2"
+   ],
+   "postup": [
+    "Známe U = 12 V a I = 0,5 A, hledáme R.",
+    "Z Ohmova zákona R = U / I.",
+    "R = 12 V / 0,5 A = 24 Ω."
+   ],
+   "omyly": [
+    "",
+    "6 vyjde, když napětí a proud vynásobíš. To je ale výkon ve wattech, ne odpor.",
+    "0,042 vyjde, když dělíš obráceně, proud napětím.",
+    "12,5 je součet napětí a proudu. Volty a ampéry sčítat nejde."
+   ]
+  },
+  {
+   "id": "06-a02",
+   "tema": "Ohmův zákon",
+   "text": "Rezistorem 220 Ω prochází proud 20 mA. Jaké je na něm napětí?",
+   "moznosti": [
+    "4,4 V",
+    "44 V",
+    "11 V",
+    "0,44 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Na rezistoru je napětí 4,4 V. Napětí je součin odporu a proudu, protože každý ohm potřebuje na každý ampér jeden volt. Proud ale musí být v ampérech, ne v miliampérech.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "220*0.02",
+   "vyklad": [
+    "06-va2",
+    "06-va3"
+   ],
+   "postup": [
+    "Převod: 20 mA = 0,02 A.",
+    "Vzorec: U = R · I.",
+    "U = 220 Ω · 0,02 A = 4,4 V."
+   ],
+   "omyly": [
+    "",
+    "44 V je desetkrát víc. Místo 0,02 A se dosadilo 0,2 A.",
+    "11 vyjde, když odpor proudem dělíš. Napětí se počítá násobením.",
+    "0,44 V je desetkrát méně. Místo 0,02 A se dosadilo 0,002 A."
+   ]
+  },
+  {
+   "id": "06-a03",
+   "tema": "Ohmův zákon",
+   "text": "Jak se změní proud, když se odpor obvodu zdvojnásobí a napětí zůstane stejné?",
+   "moznosti": [
+    "Klesne na polovinu",
+    "Stoupne na dvojnásobek",
+    "Nezmění se",
+    "Klesne na čtvrtinu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Proud klesne na polovinu. Ve vzorci I = U / R je odpor pod zlomkovou čárou, takže proud klesá přesně tolikrát, kolikrát odpor vzroste. Dvojnásobná překážka, poloviční proud.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "06-va4",
+    "06-va2"
+   ],
+   "postup": [
+    "Původně: I = U / R.",
+    "Po změně: I = U / (2 · R), tedy polovina původního proudu.",
+    "Zkouška na číslech: 12 V / 6 Ω = 2 A, ale 12 V / 12 Ω = 1 A."
+   ],
+   "omyly": [
+    "",
+    "Dvojnásobný proud by tekl při dvojnásobném napětí. Větší odpor naopak proud brzdí.",
+    "Nezměnil by se, jen kdyby se stejně zvětšilo i napětí. To ale zůstalo stejné.",
+    "Na čtvrtinu klesá výkon, když napětí klesne na polovinu. U proudu žádná druhá mocnina není."
+   ]
+  },
+  {
+   "id": "06-a04",
+   "tema": "Ohmův zákon",
+   "text": "Kterým vztahem spočítáš proud z napětí a odporu?",
+   "moznosti": [
+    "I = U / R",
+    "I = U · R",
+    "I = R / U",
+    "I = U + R"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Proud je napětí dělené odporem, I = U / R. Napětí je nahoře, protože proud pohání, větší napětí tedy znamená větší proud. Odpor je dole, protože proud brzdí.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "06-va2"
+   ],
+   "omyly": [
+    "",
+    "Podle I = U · R by větší odpor znamenal větší proud, a to je přesně naopak.",
+    "I = R / U je vzorec vzhůru nohama. Větší napětí by v něm proud zmenšovalo.",
+    "Volty a ohmy jsou různé veličiny, sčítat se nedají."
+   ]
+  },
+  {
+   "id": "06-a05",
+   "tema": "Ohmův zákon",
+   "text": "V jakých jednotkách se měří elektrický odpor?",
+   "moznosti": [
+    "V ohmech (Ω)",
+    "Ve voltech (V)",
+    "V ampérech (A)",
+    "Ve wattech (W)"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Odpor se měří v ohmech a značka je řecké písmeno omega, Ω. Jeden ohm má vodič, kterým při napětí 1 V teče proud 1 A.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "06-va1"
+   ],
+   "omyly": [
+    "",
+    "Ve voltech se měří napětí, tedy to, co proud pohání.",
+    "V ampérech se měří proud, tedy kolik náboje proteče za sekundu.",
+    "Ve wattech se měří výkon, tedy jak rychle spotřebič odebírá energii."
+   ]
+  },
+  {
+   "id": "06-a06",
+   "tema": "Ohmův zákon",
+   "text": "Kolik ampérů je 350 mA?",
+   "moznosti": [
+    "0,35 A",
+    "3,5 A",
+    "0,035 A",
+    "35 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "350 mA je 0,35 A. Mili znamená tisícinu, takže se číslo dělí tisícem a desetinná čárka se posune o tři místa doleva.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vypocet": "350/1000",
+   "vyklad": [
+    "06-va3"
+   ],
+   "postup": [
+    "1 A = 1 000 mA.",
+    "350 / 1 000 = 0,35.",
+    "Výsledek: 350 mA = 0,35 A."
+   ],
+   "omyly": [
+    "",
+    "3,5 A vyjde, když dělíš jen stem.",
+    "0,035 A vyjde, když dělíš deseti tisíci, čárka je o místo dál.",
+    "35 A vyjde, když dělíš jen deseti. Takový proud by shodil běžný jistič."
+   ]
+  },
+  {
+   "id": "06-a07",
+   "tema": "Ohmův zákon",
+   "text": "Topidlo s výkonem 2 300 W je připojené na 230 V. Jaký proud odebírá?",
+   "moznosti": [
+    "10 A",
+    "0,1 A",
+    "16 A",
+    "23 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Topidlo odebírá 10 A. Výkon je napětí krát proud, takže proud dostaneš, když výkon vydělíš napětím sítě. Samotné topidlo tak využije většinu běžného zásuvkového obvodu.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "2300/230",
+   "vyklad": [
+    "06-va5"
+   ],
+   "postup": [
+    "Známe P = 2 300 W a U = 230 V.",
+    "Ze vzorce P = U · I plyne I = P / U.",
+    "I = 2 300 W / 230 V = 10 A."
+   ],
+   "omyly": [
+    "",
+    "0,1 A vyjde, když dělíš obráceně, napětí výkonem.",
+    "16 A je hodnota běžného jističe v zásuvkovém obvodu, ne proud topidla.",
+    "23 je odpor topidla v ohmech, tedy 230 V / 10 A, ne proud."
+   ]
+  },
+  {
+   "id": "06-a08",
+   "tema": "Ohmův zákon",
+   "text": "Proč se nesmí vyměnit vypadávající jistič 16 A za 25 A?",
+   "moznosti": [
+    "Vodiče by se proudem přehřály dřív, než vypne",
+    "Jistič 25 A se do rozvaděče nevejde",
+    "Topidlo by pak hřálo dvakrát tolik",
+    "Jistič 25 A vypíná až po hodině provozu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vodiče by se přehřály dřív, než silnější jistič vypne. Jistič má přerušit proud, který je pro dráty ve zdi moc velký. Když ho vyměníš za 25 A, poteče vodiči určenými na 16 A klidně o polovinu víc a nic to nezastaví. Izolace se taví a hrozí požár.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "06-va5"
+   ],
+   "omyly": [
+    "",
+    "Jističe do rozvaděče mívají stejné rozměry, takže by se tam vešel. Právě proto je ta výměna tak lákavá a nebezpečná.",
+    "Topidlo si bere proud podle svého odporu a napětí. Jistič mu výkon nepřidá.",
+    "Jistič nevypíná podle hodin provozu, ale podle velikosti proudu a toho, jak dlouho teče."
+   ]
+  },
+  {
+   "id": "06-a09",
+   "tema": "Ohmův zákon",
+   "text": "Zdroj má napětí 9 V a v obvodu je odpor 4,5 kΩ. Jaký teče proud?",
+   "moznosti": [
+    "2 mA",
+    "2 A",
+    "0,5 mA",
+    "40,5 mA"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Obvodem teče 2 mA. Kiloohm je tisíc ohmů, takže proud vyjde v tisícinách ampéru. Proto platí zkratka, že volty dělené kiloohmy dávají přímo miliampéry.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "9/4.5",
+   "vyklad": [
+    "06-va3",
+    "06-va2"
+   ],
+   "postup": [
+    "Převod: 4,5 kΩ = 4 500 Ω.",
+    "I = U / R = 9 V / 4 500 Ω = 0,002 A.",
+    "0,002 A = 2 mA."
+   ],
+   "omyly": [
+    "",
+    "2 A vyjde, když zapomeneš, že odpor je v kiloohmech.",
+    "0,5 vyjde, když dělíš obráceně, odpor napětím.",
+    "40,5 vyjde, když napětí a odpor vynásobíš místo dělení."
+   ]
+  },
+  {
+   "id": "06-a10",
+   "tema": "Ohmův zákon",
+   "text": "Co ukazuje voltampérová charakteristika obyčejného rezistoru?",
+   "moznosti": [
+    "Přímku, proud roste úměrně s napětím",
+    "Přímku rovnoběžnou s osou napětí",
+    "Kruh se středem v počátku",
+    "Sinusovku o kmitočtu 50 Hz"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Je to přímka a proud roste úměrně s napětím. Odpor rezistoru je pořád stejný, takže dvojnásobné napětí dá dvojnásobný proud a body v grafu leží v jedné řadě. Žárovka přesnou přímku nemá, protože její vlákno se zahřívá a odpor mu roste.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "06-va4"
+   ],
+   "omyly": [
+    "",
+    "Přímka rovnoběžná s osou napětí by znamenala, že proud je pořád stejný, ať je napětí jakékoli.",
+    "Kruh by znamenal dva různé proudy při stejném napětí, a to rezistor neumí.",
+    "Sinusovka 50 Hz ukazuje, jak se napětí v síti mění v čase. Tady je na ose napětí, ne čas."
+   ]
+  },
+  {
+   "id": "06-b01",
+   "tema": "Odpor vodičů",
+   "text": "Měděný vodič má délku 100 m a průřez 2,5 mm². Jaký má odpor? (ρ = 0,0178 Ω·mm²/m)",
+   "moznosti": [
+    "0,71 Ω",
+    "4,45 Ω",
+    "7,1 Ω",
+    "0,07 Ω"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vodič má odpor asi 0,71 Ω. Měrný odpor říká, kolik ohmů má metr mědi o průřezu 1 mm². Sto metrů má stokrát víc, ale průřez 2,5 mm² odpor zase dvaapůlkrát zmenší.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "0.0178*100/2.5",
+   "vyklad": [
+    "06-vb1"
+   ],
+   "postup": [
+    "R = ρ · l / S.",
+    "R = 0,0178 · 100 / 2,5.",
+    "R = 1,78 / 2,5 = 0,712 Ω, zaokrouhleno 0,71 Ω."
+   ],
+   "omyly": [
+    "",
+    "4,45 vyjde, když průřez násobíš místo dělení. Tlustší vodič by pak vedl hůř.",
+    "7,1 Ω je desetkrát víc, chyba je v desetinné čárce.",
+    "0,07 Ω je desetkrát méně, zase ujela desetinná čárka."
+   ]
+  },
+  {
+   "id": "06-b02",
+   "tema": "Odpor vodičů",
+   "text": "Jak se změní odpor vodiče, když se jeho průřez zvětší na dvojnásobek?",
+   "moznosti": [
+    "Klesne na polovinu",
+    "Stoupne na dvojnásobek",
+    "Nezmění se",
+    "Klesne na čtvrtinu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Odpor klesne na polovinu. Ve vzorci R = ρ · l / S je průřez dole, takže odpor klesá tolikrát, kolikrát průřez vzroste. Je to stejné, jako když vedle sebe vedou dva stejné dráty a proud se mezi ně rozdělí.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "06-vb2",
+    "06-vb1"
+   ],
+   "omyly": [
+    "",
+    "Dvojnásobný odpor by měl vodič dvakrát delší, ne dvakrát tlustší.",
+    "Na průřezu záleží vždycky. Proto se na velké proudy používají tlusté kabely.",
+    "Na čtvrtinu by odpor klesl při dvojnásobném průměru, protože ten dává čtyřnásobný průřez."
+   ]
+  },
+  {
+   "id": "06-b03",
+   "tema": "Odpor vodičů",
+   "text": "Prodlužovací kabel měří 25 m. Jakou délku vodiče dosadíš do výpočtu úbytku napětí?",
+   "moznosti": [
+    "50 m, protože proud teče tam i zpátky",
+    "25 m, protože tak dlouhý je kabel",
+    "12,5 m, protože vodiče jsou dva",
+    "75 m, protože kabel má tři žíly"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Dosadíš 50 m, protože proud teče tam i zpátky. Fázovým vodičem doteče ke spotřebiči a středním se vrací. Napětí se ztrácí na obou žilách, každá má 25 m.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "06-vb3"
+   ],
+   "postup": [
+    "Cesta tam: 25 m.",
+    "Cesta zpátky: 25 m.",
+    "l = 2 · 25 m = 50 m."
+   ],
+   "omyly": [
+    "",
+    "25 m je jen cesta tam. Obvod se ale musí uzavřít zpátky ke zdroji.",
+    "Dva vodiče délku nepůlí, naopak se obě délky sčítají za sebou.",
+    "Třetí žíla je ochranná. Za běžného provozu jí proud neteče, takže úbytek nedělá."
+   ]
+  },
+  {
+   "id": "06-b04",
+   "tema": "Odpor vodičů",
+   "text": "Který kov se kromě mědi běžně používá na silové vodiče?",
+   "moznosti": [
+    "Hliník",
+    "Olovo",
+    "Wolfram",
+    "Nikl"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kromě mědi se používá hliník. Je lehčí a levnější, proto z něj jsou třeba venkovní vedení a velké kabely. Vede ale hůř než měď, takže pro stejný proud potřebuje větší průřez.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "06-vb1"
+   ],
+   "omyly": [
+    "",
+    "Olovo má měrný odpor asi dvanáctkrát větší než měď a je těžké. Potkáš ho v akumulátorech.",
+    "Wolfram je drahý a špatně se zpracovává. Dělá se z něj vlákno žárovky, protože snese vysokou teplotu.",
+    "Nikl má asi čtyřikrát větší měrný odpor než měď a používá se hlavně na povlaky a slitiny."
+   ]
+  },
+  {
+   "id": "06-b05",
+   "tema": "Odpor vodičů",
+   "text": "Proč se nesmí používat navinutá prodlužka při velkém odběru?",
+   "moznosti": [
+    "Teplo z vinutí nemá kam odejít a izolace se taví",
+    "Navinutý kabel má dvojnásobnou délku",
+    "Navinutý kabel vyrábí stejnosměrný proud",
+    "Jistič by proud v cívce nezměřil"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Teplo z vinutí nemá kam odejít a izolace se taví. Závity se ohřívají navzájem a vnitřní vrstvy vzduch neochladí. Rozvinutý kabel by přitom stejný proud snesl. Proto buben před velkým odběrem vždycky celý rozviň.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "06-vb5"
+   ],
+   "omyly": [
+    "",
+    "Délka kabelu je stejná, ať je navinutý, nebo ne. Mění se jen chlazení.",
+    "Kabel žádný proud nevyrábí, jen ho vede. A síťový proud zůstane střídavý.",
+    "Jistič měří proud v rozvaděči a tvar kabelu na něj nemá vliv. Problém je, že proud je v pořádku, ale kabel se přesto přehřeje."
+   ]
+  },
+  {
+   "id": "06-b06",
+   "tema": "Odpor vodičů",
+   "text": "Kabel má odpor 2 Ω a teče jím 12 A. Jaký je na něm úbytek napětí?",
+   "moznosti": [
+    "24 V",
+    "6 V",
+    "14 V",
+    "2,4 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Na kabelu se ztratí 24 V. Kabel je vlastně další odpor v cestě proudu, takže na něm podle Ohmova zákona zůstane část napětí. Spotřebič dostane o 24 V méně a kabel se ohřívá.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "2*12",
+   "vyklad": [
+    "06-vb4"
+   ],
+   "postup": [
+    "Známe R = 2 Ω a I = 12 A.",
+    "U = R · I.",
+    "U = 2 Ω · 12 A = 24 V."
+   ],
+   "omyly": [
+    "",
+    "6 vyjde, když proud dělíš odporem. Úbytek se počítá násobením.",
+    "14 je součet odporu a proudu, a ty se sčítat nedají.",
+    "2,4 V je desetkrát méně, ujela desetinná čárka."
+   ]
+  },
+  {
+   "id": "06-b07",
+   "tema": "Odpor vodičů",
+   "text": "Jaký tepelný výkon vzniká v kabelu s odporem 2 Ω při proudu 12 A?",
+   "moznosti": [
+    "288 W",
+    "24 W",
+    "576 W",
+    "6 W"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V kabelu vzniká 288 W tepla. Proud je ve vzorci na druhou, protože větší proud znamená i větší úbytek napětí na kabelu a výkon je úbytek krát proud. Je to výkon malého přímotopu, takový kabel se musí hřát.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "2*12**2",
+   "vyklad": [
+    "06-vb4"
+   ],
+   "postup": [
+    "P = R · I².",
+    "Nejdřív mocnina: 12² = 144.",
+    "P = 2 · 144 = 288 W."
+   ],
+   "omyly": [
+    "",
+    "24 je úbytek napětí ve voltech, 2 Ω · 12 A. Výkon dostaneš, až ho ještě jednou vynásobíš proudem.",
+    "576 vyjde, když dvojku umocníš taky. Na druhou je ale jen proud.",
+    "6 vyjde, když proud dělíš odporem. Výkon tak nespočítáš."
+   ]
+  },
+  {
+   "id": "06-b08",
+   "tema": "Odpor vodičů",
+   "text": "Měděné vinutí má při 20 °C odpor 10 Ω. Jaký bude při 70 °C? (α = 0,0039 K⁻¹)",
+   "moznosti": [
+    "11,95 Ω",
+    "10,39 Ω",
+    "8,05 Ω",
+    "19,5 Ω"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Odpor stoupne na 11,95 Ω. Vinutí se ohřálo o 50 °C a na každý stupeň měď přidá 0,39 % odporu, dohromady 19,5 %. Teplejší atomy kmitají víc a elektronům hůř ustupují z cesty.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "10*(1+0.0039*50)",
+   "vyklad": [
+    "06-vb6"
+   ],
+   "postup": [
+    "ΔT = 70 − 20 = 50 °C.",
+    "R = R₀ · (1 + α · ΔT) = 10 · (1 + 0,0039 · 50).",
+    "R = 10 · 1,195 = 11,95 Ω."
+   ],
+   "omyly": [
+    "",
+    "10,39 vyjde pro ohřátí o 10 °C. Rozdíl teplot je ale 50 °C.",
+    "8,05 vyjde, když nárůst odečteš. Odpor kovů ale s teplotou roste, neklesá.",
+    "19,5 je nárůst v procentech, ne odpor v ohmech."
+   ]
+  },
+  {
+   "id": "06-b09",
+   "tema": "Odpor vodičů",
+   "text": "Měříš odpor kabelu ohmmetrem. Co musí platit?",
+   "moznosti": [
+    "Kabel je odpojený od napětí i od spotřebiče",
+    "Kabel je pod napětím 230 V",
+    "Kabel je v zásuvce, ale jistič je vypnutý",
+    "Kabel je odpojený ze zásuvky, ale pila v něm zůstává"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kabel musí být odpojený od napětí i od spotřebiče. Ohmmetr měří vlastním malým napětím, cizí napětí ho může zničit a tebe zranit. A kdyby na druhém konci zůstala pila, změříš kabel i s jejím motorem.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "06-vb7"
+   ],
+   "omyly": [
+    "",
+    "Pod napětím se odpor neměří nikdy. Přístroj by se poškodil a hrozil by úraz.",
+    "Vypnutý jistič nestačí. Někdo ho může zapnout a jednopólový jistič neodpojí střední vodič.",
+    "Ze sítě kabel odpojený je, ale ohmmetr by změřil i vinutí pily, ne jen kabel."
+   ]
+  },
+  {
+   "id": "06-b10",
+   "tema": "Odpor vodičů",
+   "text": "Kabel s nápisem 1,5 mm² má dvojnásobný odpor, než vychází z výpočtu. Co je nejpravděpodobnější?",
+   "moznosti": [
+    "Skutečný průřez je jen poloviční",
+    "Kabel je o polovinu kratší, než tvrdí štítek",
+    "Kabel byl při měření o 5 °C teplejší",
+    "Izolace je dvakrát silnější, než má být"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Skutečný průřez je nejspíš jen poloviční. Odpor a průřez jdou proti sobě: poloviční průřez, dvojnásobný odpor. Kabel s popisem 1,5 mm² má tedy ve skutečnosti asi 0,75 mm² mědi.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "06-vb2"
+   ],
+   "omyly": [
+    "",
+    "Kratší kabel by měl odpor menší, ne větší.",
+    "Pět stupňů změní odpor mědi jen asi o 2 %, ne na dvojnásobek.",
+    "Izolací proud neteče, na odpor vodiče její tloušťka nemá vliv."
+   ]
+  },
+  {
+   "id": "06-c01",
+   "tema": "Výkon a práce",
+   "text": "Kolik energie spotřebuje topidlo 1 500 W za 4 hodiny?",
+   "moznosti": [
+    "6 kWh",
+    "375 kWh",
+    "0,375 kWh",
+    "60 kWh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Topidlo spotřebuje 6 kWh. Energie je výkon krát čas a do kilowatthodin se dosazují kilowatty a hodiny. Každou hodinu tedy odebere 1,5 kWh a za čtyři hodiny čtyřikrát tolik.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "1.5*4",
+   "vyklad": [
+    "06-vc3"
+   ],
+   "postup": [
+    "Převod: 1 500 W = 1,5 kW.",
+    "W = P · t.",
+    "W = 1,5 kW · 4 h = 6 kWh."
+   ],
+   "omyly": [
+    "",
+    "375 vyjde, když watty dělíš hodinami. Energie se ale počítá násobením.",
+    "0,375 vyjde, když kilowatty dělíš hodinami místo násobení.",
+    "60 kWh je desetkrát víc, ujela desetinná čárka při převodu na kilowatty."
+   ]
+  },
+  {
+   "id": "06-c02",
+   "tema": "Výkon a práce",
+   "text": "Rezistorem 10 Ω prochází proud 3 A. Jaký výkon se na něm mění v teplo?",
+   "moznosti": [
+    "90 W",
+    "30 W",
+    "300 W",
+    "3,3 W"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Na rezistoru se mění v teplo 90 W. Napětí neznáš, proto se hodí vzorec s odporem a proudem. Proud je v něm na druhou, protože výkon je napětí krát proud a napětí na rezistoru je samo R · I.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "10*3**2",
+   "vyklad": [
+    "06-vc1"
+   ],
+   "postup": [
+    "P = R · I².",
+    "3² = 9.",
+    "P = 10 · 9 = 90 W."
+   ],
+   "omyly": [
+    "",
+    "30 je napětí na rezistoru ve voltech, 10 Ω · 3 A. Chybí druhá mocnina proudu.",
+    "300 vyjde, když umocníš odpor místo proudu.",
+    "3,3 vyjde, když odpor dělíš proudem. Výkon tak nespočítáš."
+   ]
+  },
+  {
+   "id": "06-c03",
+   "tema": "Výkon a práce",
+   "text": "Odporové topidlo pro 230 V připojíš na 115 V. Jak se změní jeho výkon?",
+   "moznosti": [
+    "Klesne na čtvrtinu",
+    "Klesne na polovinu",
+    "Nezmění se",
+    "Stoupne na dvojnásobek"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Výkon klesne na čtvrtinu. Na polovičním napětí poteče stejným odporem i poloviční proud. Výkon je napětí krát proud, takže polovina krát polovina je čtvrtina.",
+   "obtiznost": 3,
+   "cas": 60,
+   "vyklad": [
+    "06-vc2",
+    "06-vc1"
+   ],
+   "postup": [
+    "P = U² / R, odpor se nemění.",
+    "Napětí je poloviční: 115 V / 230 V = 0,5.",
+    "Výkon: 0,5² = 0,25, tedy čtvrtina."
+   ],
+   "omyly": [
+    "",
+    "Na polovinu klesne napětí a proud, každé zvlášť. Výkon je jejich součin, takže klesne víc.",
+    "Nezměnil by se jen u spotřebiče s elektronikou, která si proud dorovná. Obyčejný odporový drát to neumí.",
+    "Nižší napětí výkon nikdy nezvýší, topidlo by jen vlažně hřálo."
+   ]
+  },
+  {
+   "id": "06-c04",
+   "tema": "Výkon a práce",
+   "text": "Motor odebírá ze sítě 800 W a na hřídeli dává 600 W. Jaká je jeho účinnost?",
+   "moznosti": [
+    "75 %",
+    "133 %",
+    "25 %",
+    "60 %"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Účinnost je 75 %. Z každých 100 W, které motor odebere ze sítě, odevzdá na hřídeli 75 W a zbylých 25 W se ztratí jako teplo a tření.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "600/800*100",
+   "vyklad": [
+    "06-vc6"
+   ],
+   "postup": [
+    "Příkon P₁ = 800 W, výkon P₂ = 600 W.",
+    "η = P₂ / P₁ = 600 W / 800 W = 0,75.",
+    "Na procenta: 0,75 je 75 %."
+   ],
+   "omyly": [
+    "",
+    "133 % vyjde, když dělíš obráceně. Motor by dával víc, než dostane, a to nejde.",
+    "25 % jsou ztráty, tedy 200 W z 800 W, ne účinnost.",
+    "60 % by odpovídalo příkonu 1 000 W, ten je tady ale 800 W."
+   ]
+  },
+  {
+   "id": "06-c05",
+   "tema": "Výkon a práce",
+   "text": "Co měří elektroměr v bytě?",
+   "moznosti": [
+    "Odebranou energii v kilowatthodinách",
+    "Okamžité napětí ve voltech",
+    "Největší proud v ampérech",
+    "Kmitočet sítě v hertzích"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Elektroměr měří odebranou energii v kilowatthodinách. Průběžně násobí výkon časem a výsledek sčítá. Dodavatel ti účtuje právě energii, ne okamžitý výkon ani proud.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "06-vc3"
+   ],
+   "omyly": [
+    "",
+    "Napětí v síti je pořád kolem 230 V, podle něj by se spotřeba poznat nedala.",
+    "Největší proud hlídá jistič. Na účtu za spotřebu rozhoduje i doba.",
+    "Kmitočet sítě je všude 50 Hz a spotřebu neukazuje."
+   ]
+  },
+  {
+   "id": "06-c06",
+   "tema": "Výkon a práce",
+   "text": "Kolik joulů je jedna kilowatthodina?",
+   "moznosti": [
+    "3 600 000 J",
+    "1 000 J",
+    "3 600 J",
+    "60 000 J"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kilowatthodina je 3 600 000 J, tedy 3,6 MJ. Joule je watt krát sekunda, proto se kilowatt převede na watty a hodina na sekundy.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "1000*3600",
+   "vyklad": [
+    "06-vc5"
+   ],
+   "postup": [
+    "1 kW = 1 000 W.",
+    "1 h = 3 600 s.",
+    "1 000 W · 3 600 s = 3 600 000 J."
+   ],
+   "omyly": [
+    "",
+    "1 000 je počet wattů v kilowattu. Chybí převod hodiny na sekundy.",
+    "3 600 J je jedna watthodina. Chybí ještě předpona kilo, tedy tisíc.",
+    "60 000 vyjde, když hodinu převedeš na minuty místo na sekundy."
+   ]
+  },
+  {
+   "id": "06-c07",
+   "tema": "Výkon a práce",
+   "text": "Lampa 10 W svítí 5 hodin denně. Kolik spotřebuje za 30 dní?",
+   "moznosti": [
+    "1,5 kWh",
+    "15 kWh",
+    "50 kWh",
+    "0,15 kWh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Lampa spotřebuje 1,5 kWh. Za den je to jen 50 watthodin, protože má malý výkon. Za třicet dní se to nasčítá a nakonec se watthodiny převedou na kilowatthodiny.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "0.01*5*30",
+   "vyklad": [
+    "06-vc3"
+   ],
+   "postup": [
+    "Za den: 10 W · 5 h = 50 Wh.",
+    "Za 30 dní: 50 Wh · 30 = 1 500 Wh.",
+    "Převod: 1 500 Wh = 1,5 kWh."
+   ],
+   "omyly": [
+    "",
+    "15 kWh je desetkrát víc, chyba je v převodu watthodin na kilowatthodiny.",
+    "50 je spotřeba za jeden den ve watthodinách, ne za měsíc v kilowatthodinách.",
+    "0,15 kWh je desetkrát méně, chyba je zase v převodu."
+   ]
+  },
+  {
+   "id": "06-c08",
+   "tema": "Výkon a práce",
+   "text": "Který spotřebič spotřebuje za den nejvíc energie?",
+   "moznosti": [
+    "Topidlo 2 000 W zapnuté 5 hodin",
+    "Konvice 2 200 W zapnutá 10 minut",
+    "Televize 100 W zapnutá 8 hodin",
+    "Router 10 W zapnutý celý den"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nejvíc spotřebuje topidlo, protože má velký výkon a běží dlouho. Konvice má sice výkon ještě větší, ale jede jen chvilku, a router běží pořád, ale odebírá málo.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "06-vc4"
+   ],
+   "postup": [
+    "Topidlo: 2 kW · 5 h = 10 kWh.",
+    "Televize: 0,1 kW · 8 h = 0,8 kWh.",
+    "Konvice: 2,2 kW na 10 minut, asi 0,37 kWh.",
+    "Router: 0,01 kW · 24 h = 0,24 kWh."
+   ],
+   "omyly": [
+    "",
+    "Konvice má největší výkon, ale za 10 minut odebere jen asi 0,37 kWh.",
+    "Televize běží dlouho, ale se 100 W to dělá jen 0,8 kWh.",
+    "Router jede celý den, ale 10 W je tak málo, že to dá jen 0,24 kWh."
+   ]
+  },
+  {
+   "id": "06-c09",
+   "tema": "Výkon a práce",
+   "text": "Rezistor má na sobě napětí 5 V a prochází jím 0,1 A. Jaký jmenovitý výkon zvolíš, aby byl zatížený nejvýš na polovinu?",
+   "moznosti": [
+    "1 W",
+    "0,125 W",
+    "0,25 W",
+    "0,5 W"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zvolíš rezistor na 1 W. Doopravdy se na něm mění v teplo 0,5 W a zadání chce, aby byl zatížený nejvýš na polovinu. Musí tedy snést dvojnásobek. Rezerva ho udrží chladnější a déle vydrží.",
+   "obtiznost": 3,
+   "cas": 60,
+   "vyklad": [
+    "06-vc7"
+   ],
+   "postup": [
+    "P = U · I = 5 V · 0,1 A = 0,5 W.",
+    "Rezerva: 2 · 0,5 W = 1 W."
+   ],
+   "omyly": [
+    "",
+    "0,125 W je čtyřikrát méně, než se na rezistoru opravdu ztrácí. Shořel by.",
+    "0,25 W je polovina skutečného výkonu. Rezerva se počítá opačným směrem.",
+    "0,5 W by rezistor zatížilo naplno, bez jakékoli rezervy."
+   ]
+  },
+  {
+   "id": "06-c10",
+   "tema": "Výkon a práce",
+   "text": "Jednotka výkonu watt odpovídá čemu?",
+   "moznosti": [
+    "Jednomu joulu za sekundu",
+    "Jednomu voltu za sekundu",
+    "Jednomu joulu za hodinu",
+    "Jednomu ampéru na metr"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Jeden watt je jeden joule za sekundu. Výkon totiž neříká, kolik práce se udělalo, ale jak rychle. V obvodu je to totéž jako jeden volt krát jeden ampér.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "06-vc1"
+   ],
+   "omyly": [
+    "",
+    "Volt za sekundu by říkal, jak rychle se mění napětí, ne jaký je výkon.",
+    "Joule za hodinu je 3 600krát méně než watt. Základní jednotkou času je sekunda.",
+    "Ampér na metr je jednotka intenzity magnetického pole."
+   ]
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "RVP 26-41-M/01 Elektrotechnika",
+   "url": "https://edu.gov.cz/rvp-ramcove-vzdelavaci-programy/"
+  },
+  {
+   "nazev": "Encyklopedie fyziky: Elektrický odpor vodiče, Ohmův zákon",
+   "url": "http://fyzika.jreichl.com/main.article/view/241-elektricky-odpor-vodice-ohmuv-zakon-pro-cast-obvodu"
+  },
+  {
+   "nazev": "Encyklopedie fyziky: Závislost odporu kovového vodiče na teplotě",
+   "url": "http://fyzika.jreichl.com/main.article/view/242-zavislost-odporu-kovoveho-vodice-na-teplote"
+  },
+  {
+   "nazev": "Encyklopedie fyziky: Elektrická práce a výkon",
+   "url": "http://fyzika.jreichl.com/main.article/view/258-elektricka-prace-a-vykon-v-obvodu-stejnosmerneho-proudu"
+  }
+ ]
+}

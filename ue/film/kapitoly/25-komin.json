@@ -1,0 +1,153 @@
+{
+ "id": "25-komin",
+ "nazev": "Trolejbus na zkoušku",
+ "delka_s": 30.917,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 1.96,
+   "text": "Vozovna Komín.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 2.0,
+   "do": 9.07,
+   "text": "Opravený trolejbus má vyjet ráno na linku a pět\nz šesti výkonových modulů v něm je možná od SidiVoltu.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 9.12,
+   "do": 10.62,
+   "text": "Zkusíme se projet po dvoře.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 10.66,
+   "do": 13.08,
+   "text": "Když to nebouchne, je to v pořádku.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 13.13,
+   "do": 15.95,
+   "text": "Tady se nic nezkouší tím, že to nebouchne.",
+   "kdo": "mila",
+   "jmeno": "Míla"
+  },
+  {
+   "od": 15.99,
+   "do": 18.99,
+   "text": "V troleji je 600 voltů stejnosměrných.",
+   "kdo": "mila",
+   "jmeno": "Míla"
+  },
+  {
+   "od": 19.04,
+   "do": 24.66,
+   "text": "Nejdřív stáhnout sběrače, zajistit je,\npočkat na vybití kondenzátorů a měřit.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 24.7,
+   "do": 26.76,
+   "text": "Pak teprve otevřít měnič.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 26.81,
+   "do": 29.91,
+   "text": "Vy se mi líbíte. Vám půjčím i kávovar.",
+   "kdo": "mila",
+   "jmeno": "Míla"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "25-uvod-0",
+   "od": 0.7,
+   "delka": 8.07,
+   "kdo": "marta",
+   "text": "Vozovna Komín. Opravený trolejbus má vyjet ráno na linku a pět z šesti výkonových modulů v něm je možná od SidiVoltu."
+  },
+  {
+   "id": "25-uvod-1",
+   "od": 9.12,
+   "delka": 3.66,
+   "kdo": "viktor",
+   "text": "Zkusíme se projet po dvoře. Když to nebouchne, je to v pořádku."
+  },
+  {
+   "id": "25-uvod-2",
+   "od": 13.13,
+   "delka": 5.56,
+   "kdo": "mila",
+   "text": "Tady se nic nezkouší tím, že to nebouchne. V troleji je 600 voltů stejnosměrných."
+  },
+  {
+   "id": "25-uvod-3",
+   "od": 19.04,
+   "delka": 7.42,
+   "kdo": "ty",
+   "text": "Nejdřív stáhnout sběrače, zajistit je, počkat na vybití kondenzátorů a měřit. Pak teprve otevřít měnič."
+  },
+  {
+   "id": "25-uvod-4",
+   "od": 26.81,
+   "delka": 2.8,
+   "kdo": "mila",
+   "text": "Vy se mi líbíte. Vám půjčím i kávovar."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "25-komin_0.mp4",
+   "od": 0.15,
+   "delka": 4.458
+  },
+  {
+   "replika": "0b",
+   "soubor": "25-komin_0.mp4",
+   "od": 5.233,
+   "delka": 4.5
+  },
+  {
+   "replika": "1",
+   "soubor": "25-komin_1.mp4",
+   "od": 0.15,
+   "delka": 4.0
+  },
+  {
+   "replika": "2",
+   "soubor": "25-komin_1.mp4",
+   "od": 5.042,
+   "delka": 5.917
+  },
+  {
+   "replika": "3a",
+   "soubor": "25-komin_1.mp4",
+   "od": 11.317,
+   "delka": 3.875
+  },
+  {
+   "replika": "3b",
+   "soubor": "25-komin_2.mp4",
+   "od": 0.15,
+   "delka": 3.875
+  },
+  {
+   "replika": "4",
+   "soubor": "25-komin_2.mp4",
+   "od": 5.192,
+   "delka": 4.292
+  }
+ ]
+}

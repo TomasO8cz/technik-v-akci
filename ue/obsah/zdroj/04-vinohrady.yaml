@@ -1,0 +1,263 @@
+mestska_cast: Brno-Vinohrady
+nazev: Zloděj hesel na sídlišti
+tema: Wi-Fi a bezpečnost sítí
+popis: "Na sídlišti mizí hesla a internet se seká. Nauč se vybrat kanál, umístit přístupový bod, zapnout správné šifrování a poznat falešnou síť."
+obtiznost: 2
+rvp:
+- "18-20-M/01 Informační technologie, okruh Počítačové sítě: Bezdrátové sítě, Prostředky zabezpečení sítě před zneužitím"
+- "18-20-M/01 Informační technologie, okruh Hardware: Ochrana dat proti zneužití a ztrátě"
+- "26-45-M/01 Telekomunikace, okruh Telekomunikační zařízení a sítě"
+cile:
+- "porovnat pásma 2,4 GHz, 5 GHz a 6 GHz podle dosahu a rychlosti"
+- "zvolit kanál a umístění přístupového bodu"
+- "rozlišit zastaralé a dnešní zabezpečení Wi-Fi"
+- "poznat falešnou síť a podvodnou stránku"
+- "zabezpečit domácí router a oddělit síť pro hosty"
+postavy:
+  dvorak: ["Pan Dvořák", "předseda společenství vlastníků", "#eab308"]
+  klara: ["Klára", "studentka průmyslovky", "#14b8a6"]
+  kavarnik: ["Tonda", "majitel kavárny", "#f472b6"]
+uvod:
+- marta: "Vinohrady, sídliště nad Židenicemi. Lidem se seká internet a dvěma někdo ukradl heslo k e-mailu."
+- viktor: "Klidně přiznám, že o hádání hesel něco vím. Teď je to ale poprvé, co to použiju na správné straně."
+- ty: "Hodí se to. Musíme přemýšlet jako útočník, abychom ho předběhli."
+- marta: "<b>Wi-Fi</b> je rádio. Kdo je v dosahu, ten ji slyší. O to víc záleží na <b>šifrování</b> a dobrém hesle."
+mise:
+- nazev: Dvacet sítí v jednom domě
+  klient: Panelák na Bzenecké
+  misto: ["panelový dům", "byt"]
+  problem: "Večer se internet přes Wi-Fi skoro zastaví, po kabelu jde v pořádku."
+  temata: ["Rádio a kanály"]
+  rozhovor:
+  - dvorak: "Po kabelu to letí, přes Wi-Fi to stojí. Vždycky mezi sedmou a desátou večer."
+  - ty: "Analyzátor ukazuje dvacet sítí v pásmu <b>2,4 GHz</b> a polovina vysílá na <b>stejném kanálu</b>. Všechny se dělí o jeden vzduch."
+  - viktor: "Tak jim přidáme výkon, ne?"
+  - ty: "To by jen víc rušilo sousedy. Lepší je <b>jiný kanál</b>. V pásmu 2,4 GHz se nepřekrývají kanály <b>1, 6 a 11</b>."
+  - klara: "A co pásmo 5 GHz? Doma ho mám taky."
+  - ty: "Má <b>víc kanálů a vyšší rychlost</b>, ale <b>kratší dosah</b> a hůř prochází zdí. V paneláku je to skoro výhoda, soused tě tolik neruší."
+  - dvorak: "Router mám schovaný ve skříňce za televizí. Nelíbil se manželce."
+  - ty: "Kov, voda a železobeton signál tlumí. Přístupový bod patří <b>doprostřed bytu a výš</b>, volně do prostoru."
+  - klara: "Mně telefon ukazuje minus 48. To je dobře, nebo špatně?"
+  - ty: "To je síla signálu v <b>dBm</b>. Čím blíž nule, tím silnější. Minus 48 je výborné, <b>minus 80</b> už je slabé."
+  - viktor: "Přeladěno na kanál 11 a notebooky na 5 GHz. Teď to letí i vzduchem!"
+  poznamky:
+  - "Pásmo <b>2,4 GHz</b>: větší dosah, málo kanálů, hodně rušení."
+  - "Pásma <b>5 a 6 GHz</b>: vyšší rychlost, víc kanálů, kratší dosah."
+  - "V pásmu 2,4 GHz se nepřekrývají kanály <b>1, 6 a 11</b>."
+  - "Síla signálu se měří v <b>dBm</b>. Minus 50 je silnější než minus 80."
+  - "Přístupový bod patří doprostřed a výš, ne do skříňky."
+  - "Signál tlumí hlavně <b>kov, voda a železobeton</b>."
+  - "Vlnová délka: <b>λ = c / f</b>. Vyšší kmitočet znamená kratší vlnu."
+  kroky:
+  - ["Změřit okolní sítě", "Dvacet sítí a jeden kanál."]
+  - ["Vybrat volnější kanál", "Jedna, šest, nebo jedenáct?"]
+  - ["Vytáhnout router ze skříňky", "Rádio potřebuje vidět ven."]
+  - ["Přepojit notebooky na 5 GHz", "Kratší dosah, větší rychlost."]
+  odmena: 4000
+  dokonceno: "Pan Dvořák kouká večer na film a nic se neseká."
+- nazev: Heslo 12345678
+  klient: Rodina na Velkopavlovické
+  misto: ["rodinný byt", "byt"]
+  problem: "Na domácí síti visí tři neznámá zařízení a router nikdo nikdy neaktualizoval."
+  temata: ["Šifrování a hesla"]
+  rozhovor:
+  - klara: "V seznamu zařízení je televize, kterou nemáme. A heslo je 12345678, táta říkal, že si ho aspoň pamatuje."
+  - viktor: "To heslo uhodnu dřív, než dopiju čaj. A nejsem žádný génius."
+  - ty: "Změníme ho na <b>dlouhé</b>, klidně větu ze čtyř slov. <b>Délka</b> pomáhá víc než jeden vykřičník."
+  - klara: "V nastavení je WEP, WPA2 a WPA3. Co vybrat?"
+  - ty: "<b>WPA3</b>, a kde ho starý přístroj neumí, aspoň <b>WPA2 s AES</b>. <b>WEP</b> je prolomený, ten nepoužívej nikdy."
+  - viktor: "A co když síť prostě skryju, aby nebyla vidět?"
+  - ty: "To není ochrana. Síť vysílá dál a běžný nástroj ji najde. Pomáhá jen <b>šifrování a heslo</b>."
+  - klara: "Router má pořád heslo admin, jak přišel z krabice."
+  - ty: "Tak to je druhá věc: <b>změnit heslo správce</b> a nainstalovat <b>nový firmware</b>. Aktualizace zavírá díry, o kterých útočníci už vědí."
+  - ty: "A návštěvám dáme <b>síť pro hosty</b>. Dostanou internet, ale k vašim počítačům a tiskárně se nedostanou."
+  poznamky:
+  - "<b>WEP</b> je prolomený. Používej <b>WPA3</b>, případně <b>WPA2 s AES</b>."
+  - "Dobré heslo je hlavně <b>dlouhé</b> a na každém místě <b>jiné</b>."
+  - "Změň i heslo <b>správce routeru</b>, nejen heslo k Wi-Fi."
+  - "<b>Firmware</b> routeru aktualizuj, vypni správu z internetu."
+  - "<b>Síť pro hosty</b> odděluje cizí zařízení od domácích."
+  - "Skrytí názvu sítě není zabezpečení."
+  kroky:
+  - ["Najít cizí zařízení v síti", "Tahle televize není naše."]
+  - ["Zapnout WPA3 nebo WPA2 s AES", "WEP patří do muzea."]
+  - ["Změnit heslo správce a firmware", "Admin admin už nikdy."]
+  - ["Vytvořit síť pro hosty", "Návštěva vítaná, k tiskárně ne."]
+  odmena: 4000
+  dokonceno: "Cizí televize je pryč a heslo má pětadvacet znaků."
+- nazev: Dvě stejné kavárny
+  klient: Kavárna U Hroznu
+  misto: ["kavárna na náměstí Svobody", "kavárna"]
+  problem: "Obě ukradená hesla zmizela ve stejné kavárně v centru. Vysílají tam dvě sítě se stejným názvem a jedna z nich chce heslo k e-mailu."
+  temata: ["Útoky a obrana"]
+  rozhovor:
+  - kavarnik: "Lidi se připojí a vyskočí stránka, ať zadají heslo k e-mailu. Já nic takového nemám!"
+  - ty: "Někdo postavil <b>falešný přístupový bod</b> se stejným názvem. Telefon se klidně připojí k tomu silnějšímu."
+  - viktor: "A stránka vypadá jako přihlášení. Lidi napíšou heslo a útočník ho má. To je <b>phishing</b>."
+  - klara: "Já jsem tam málem taky napsala heslo. Podle čeho jsem to měla poznat?"
+  - ty: "Kavárna nikdy nepotřebuje tvoje heslo k e-mailu. Kontroluj <b>adresu stránky</b>. Zámek <b>HTTPS</b> říká, že je spojení šifrované, ne že je stránka poctivá."
+  - kavarnik: "A co mám dělat já?"
+  - ty: "Vyvěsit správný název a <b>heslo k síti</b>, oddělit hosty od pokladny a pravidelně kontrolovat, co tu vysílá."
+  - viktor: "Mám to! Za květináčem u okna je zapojený malý router. Nálepka: žlutý blesk v kolečku."
+  - ty: "Zase SidiVolt. Prodávají je už <b>předem nastavené</b>. Někdo jiný pak jen sbírá hesla."
+  - klara: "Heslo jsem si pro jistotu změnila a zapnula jsem <b>dvoufázové ověření</b>."
+  - ty: "Přesně tak se to dělá. Ani ukradené heslo pak samo nestačí."
+  poznamky:
+  - "<b>Falešný přístupový bod</b> má stejný název jako pravá síť."
+  - "<b>Phishing</b> láká heslo na podvodné stránce nebo v e-mailu."
+  - "<b>HTTPS</b> šifruje cestu, ale poctivost stránky nezaručuje. Čti adresu."
+  - "<b>VPN</b> vytvoří šifrovaný tunel i přes cizí síť."
+  - "<b>Dvoufázové ověření</b> chrání, i když heslo unikne."
+  - "Unikne-li heslo: změnit ho, a to všude, kde bylo stejné."
+  kroky:
+  - ["Porovnat dvě sítě stejného jména", "Která je pravá?"]
+  - ["Najít falešný přístupový bod", "Za květináčem bych nehledal."]
+  - ["Varovat hosty a změnit hesla", "Raději hned než zítra."]
+  - ["Oddělit síť hostů od pokladny", "Kafe ano, účetnictví ne."]
+  odmena: 4500
+  dokonceno: "Falešný router je v pytlíku na důkazy. Tonda má pravou síť s heslem."
+- nazev: Bezpečná knihovna
+  klient: Sídlištní knihovna
+  misto: ["knihovna", "knihovna"]
+  problem: "Nová knihovna chce Wi-Fi pro čtenáře, pro personál i pro čtečky knih."
+  temata: ["Rádio a kanály", "Šifrování a hesla", "Útoky a obrana"]
+  rozhovor:
+  - dvorak: "Domluvil jsem vám knihovnu. Tři přístupové body, padesát čtenářů a žádné trápení, prosím."
+  - ty: "Každý přístupový bod dostane <b>jiný kanál</b>, aby se nerušily. Pokrytí se mírně překrývá, takže při chůzi se telefon přepojí."
+  - viktor: "Udělám tři sítě: personál, čtečky a hosté. Každá ve své <b>VLAN</b>?"
+  - ty: "Správně. Rozdělíme je i ve switchi, takže host nevidí na výpůjční systém."
+  - klara: "A čtenáři? Mají mít heslo na nástěnce?"
+  - ty: "Ano, a izolaci klientů, aby neviděli navzájem svoje počítače. Kdo řeší něco citlivého, zapne si <b>VPN</b>."
+  - dvorak: "A zaměstnanci?"
+  - ty: "Každý bude mít <b>vlastní účet</b>. Když někdo odejde, zrušíme jeho účet a nemusíme měnit heslo všem."
+  - viktor: "Zálohu nastavení ukládám. Tentokrát opravdu."
+  poznamky:
+  - "Sousední přístupové body mají <b>různé kanály</b>."
+  - "<b>VLAN</b> rozdělí jednu fyzickou síť na několik oddělených."
+  - "Stopa: router <b>SidiVolt</b> s předem nastaveným falešným hotspotem."
+  kroky:
+  - ["Rozmístit přístupové body", "Ať signál dosáhne i do čítárny.", "Rádio a kanály"]
+  - ["Nastavit kanály", "Tři body, tři kanály.", "Rádio a kanály"]
+  - ["Zapnout šifrování", "Personál, čtečky, hosté.", "Šifrování a hesla"]
+  - ["Nastavit účty personálu", "Každý má svůj klíč.", "Šifrování a hesla"]
+  - ["Oddělit hosty", "K výpůjčkám se nedostanou.", "Útoky a obrana"]
+  - ["Vyzkoušet útok naslepo", "Viktor zkouší, jestli to drží.", "Útoky a obrana"]
+  odmena: 8000
+  dokonceno: "Knihovna má tři sítě a žádnou díru. Viktor to zkoušel dvě hodiny."
+otazky:
+  "Rádio a kanály":
+  - o: "Které kanály se v pásmu 2,4 GHz při šířce 20 MHz navzájem nepřekrývají?"
+    s: "1, 6 a 11"
+    n: ["1, 2 a 3", "5, 6 a 7", "1, 4 a 8"]
+  - o: "Čím se pásmo 5 GHz liší od pásma 2,4 GHz?"
+    s: "Má více kanálů a vyšší rychlost, ale kratší dosah"
+    n: ["Má menší rychlost, ale mnohem delší dosah", "Projde snáz zdí i podlahou", "Funguje jen pro mobilní telefony"]
+  - o: "Dva telefony ukazují sílu signálu −50 dBm a −80 dBm. Který má lepší signál?"
+    s: "Ten s −50 dBm"
+    n: ["Ten s −80 dBm", "Oba stejný", "Podle dBm to nejde poznat"]
+    d: 2
+  - o: "Kam nejlépe umístit přístupový bod v bytě?"
+    s: "Doprostřed bytu a výš, volně do prostoru"
+    n: ["Do kovové skříňky u podlahy", "Za ledničku, aby nepřekážel", "Do rohu vedle akvária"]
+  - o: "Co se stane, když vedle sebe vysílá deset sítí na stejném kanálu?"
+    s: "Všechny se dělí o čas vysílání a zpomalí se"
+    n: ["Sečte se jejich rychlost", "Signál zesílí a dosah se prodlouží", "Každá dostane vlastní kabel"]
+  - o: "Přístroj vysílá Wi-Fi signál o kmitočtu 5 GHz. Jaká je přibližně jeho vlnová délka?"
+    s: "6 cm"
+    n: ["15 m", "0,6 mm", "60 cm"]
+    vyp: "3e8/5e9*100"
+    d: 3
+  - o: "Proč může mikrovlnná trouba rušit Wi-Fi?"
+    s: "Pracuje také v okolí 2,4 GHz"
+    n: ["Odebírá proud routeru", "Ohřívá vzduch kolem antény", "Má stejný název sítě"]
+    d: 2
+  - o: "Proč při velkém počtu sítí nepomůže přidat routeru výkon?"
+    s: "Víc by rušil sousedy a kanál by zůstal obsazený"
+    n: ["Router by se sám přepnul na jiný kanál", "Vyšší výkon zkracuje dosah sítě", "Telefony silný signál neumějí přijmout"]
+    d: 2
+  - o: "Jakou zkratkou se označuje název Wi-Fi sítě, který vidíš v seznamu?"
+    s: "SSID"
+    n: ["MAC", "DNS", "NAT"]
+  - o: "Co zajistí víc přístupových bodů se stejným názvem, ale různými kanály?"
+    s: "Větší pokrytí a přepojování při chůzi"
+    n: ["Dvojnásobnou rychlost internetové přípojky", "Vyšší bezpečnost bez hesla", "Menší spotřebu telefonů"]
+    d: 2
+  "Šifrování a hesla":
+  - o: "Které zabezpečení Wi-Fi se dnes už nesmí používat, protože je prolomené?"
+    s: "WEP"
+    n: ["WPA2 s AES", "WPA3", "WPA3-Enterprise"]
+  - o: "Které heslo je pro útočníka nejtěžší?"
+    s: "modra-tramvaj-kouzli-42-okurka"
+    n: ["Heslo123", "12345678", "Brno!"]
+  - o: "Proč má mít každý účet jiné heslo?"
+    s: "Únik z jedné služby pak neohrozí ostatní"
+    n: ["Prohlížeč si pamatuje jen různá hesla", "Stejná hesla zpomalují internet", "Jinak heslo přestane za měsíc platit"]
+  - o: "Nový router přišel s heslem správce „admin“. Co s ním?"
+    s: "Hned ho změnit na vlastní silné heslo"
+    n: ["Nechat ho, jinak přestane platit záruka", "Změnit ho jen při poruše", "Napsat ho na nálepku u dveří"]
+  - o: "Proč se aktualizuje firmware routeru?"
+    s: "Opravuje bezpečnostní díry a chyby"
+    n: ["Zvyšuje napájecí napětí", "Mění fyzickou adresu všech počítačů", "Prodlužuje dosah antény dvakrát"]
+  - o: "Znaky v hesle vybíráš náhodně z 26 malých písmen. Kolikrát víc možností bude s jedním dalším znakem?"
+    s: "26krát"
+    n: ["2krát", "10krát", "52krát"]
+    vyp: "26**9/26**8"
+    d: 3
+  - o: "K čemu slouží síť pro hosty?"
+    s: "Host má internet, ale nevidí domácí zařízení"
+    n: ["Host získá rychlejší internet než domácí", "Host může měnit nastavení routeru", "Host se dostane i k domácí tiskárně"]
+  - o: "Stačí skrýt název sítě, aby byla v bezpečí?"
+    s: "Ne, skrytou síť běžný nástroj najde"
+    n: ["Ano, neviditelnou síť nikdo nenajde", "Ano, pokud je heslo krátké", "Ne, skrytá síť se nedá použít"]
+    d: 2
+  - o: "Jakou výhodu má ve firmě vlastní účet pro každého místo společného hesla?"
+    s: "Při odchodu člověka stačí zrušit jeho účet"
+    n: ["Wi-Fi pak nepotřebuje šifrování", "Zaměstnanci se mohou připojit jen kabelem", "Signál dosáhne o patro dál"]
+    d: 2
+  - o: "Kde je nejrozumnější uchovávat mnoho různých hesel?"
+    s: "Ve správci hesel chráněném silným heslem"
+    n: ["Na lístku pod klávesnicí", "V nezamčené poznámce v telefonu", "V e-mailu na vlastní adresu"]
+  "Útoky a obrana":
+  - o: "Co je phishing?"
+    s: "Podvod, který z tebe vyláká heslo nebo platbu"
+    n: ["Program na měření síly signálu", "Zařízení na zesílení Wi-Fi", "Způsob zálohování dat"]
+  - o: "Stránka má v adrese HTTPS. Co to znamená?"
+    s: "Spojení je šifrované, ale podvod to nevylučuje"
+    n: ["Stránku ověřila policie", "Stránka nemůže obsahovat viry", "Heslo tam lze psát bez obav"]
+    d: 2
+  - o: "V kavárně jsou dvě sítě stejného názvu, jedna bez hesla. Co uděláš?"
+    s: "Zeptám se obsluhy na správnou síť a heslo"
+    n: ["Připojím se k té silnější", "Připojím se k té bez hesla, je to rychlejší", "Zadám heslo k e-mailu, aby mě pustila"]
+  - o: "Co dělá VPN?"
+    s: "Vytvoří šifrovaný tunel přes cizí síť"
+    n: ["Zesílí signál Wi-Fi o deset decibelů", "Zálohuje fotografie na disk", "Opraví poškozený kabel"]
+  - o: "K čemu je dvoufázové ověření?"
+    s: "Samotné ukradené heslo k přihlášení nestačí"
+    n: ["Heslo se nemusí nikdy zadávat", "Heslo může být krátké a jednoduché", "Přihlášení proběhne dvakrát rychleji"]
+  - o: "Právě teď odešlo tvoje heslo na podvodnou stránku. Co uděláš jako první?"
+    s: "Změním heslo na pravé stránce služby i všude, kde bylo stejné"
+    n: ["Počkám, jestli si toho někdo všimne", "Vypnu na hodinu telefon", "Smažu ikonu prohlížeče"]
+  - o: "Co je ransomware?"
+    s: "Program, který zašifruje data a chce výkupné"
+    n: ["Nástroj na zrychlení počítače", "Doplněk na blokování reklam", "Druh záložního disku"]
+  - o: "Která záloha obstojí i při napadení počítače?"
+    s: "Kopie na odpojeném disku uloženém jinde"
+    n: ["Kopie ve stejné složce", "Kopie na druhém oddílu téhož disku", "Kopie na stále připojeném disku"]
+    d: 2
+  - o: "Co dělá firewall v routeru?"
+    s: "Propouští jen povolenou komunikaci"
+    n: ["Šifruje všechny soubory v počítači", "Zálohuje nastavení na internet", "Zvyšuje rychlost stahování"]
+  - o: "Chceš vyzkoušet, jak snadno se dá prolomit Wi-Fi. Kde to smíš?"
+    s: "Jen na vlastní síti nebo se souhlasem majitele"
+    n: ["Na sousedově síti, když nic nepoškodím", "Na jakékoli síti bez hesla", "Ve škole kdykoli o přestávce"]
+    d: 2
+zaver:
+- marta: "Dva ukradené účty máme zpátky a policie dostala ten falešný router."
+- viktor: "Kdyby mě někdo takhle nachytal dřív, možná bych tehdy nehádal cizí hesla."
+- ty: "Teď aspoň víš, jak to vypadá z druhé strany."
+- marta: "A ten router si pamatoval cestu k e-shopu SidiVoltu. Policie má seznam objednávek a hned první řádek zní: <b>šedesát chráničů, Starý Lískovec</b>. Jeďte!"
+zdroje:
+- ["Wi-Fi Alliance: Security (WPA3)", "https://www.wi-fi.org/discover-wi-fi/security"]
+- ["TP-Link: kanály, šířka kanálu a DFS", "https://www.tp-link.com/cz/support/faq/4309/"]
+- ["ASUS: Co je to WPA3", "https://www.asus.com/cz/support/faq/1042478/"]
+- ["Zákon č. 40/2009 Sb., trestní zákoník, § 230", "https://www.zakonyprolidi.cz/cs/2009-40"]

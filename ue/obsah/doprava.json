@@ -1,0 +1,2484 @@
+{
+ "zdroj": "KORDIS JMK GTFS (CC BY 4.0); trasy linek, ulice a městské části: statutární město Brno, data.brno.cz (CC BY-SA, CC BY 4.0); upraveno",
+ "stazeno": "2026-12-24",
+ "licence": "CC BY-SA 4.0",
+ "mise": {
+  "06-m1": {
+   "bod": [
+    49.193682,
+    16.639786
+   ],
+   "mestska_cast": "Brno-Židenice",
+   "zastavka": {
+    "nazev": "Buzkova",
+    "metru": 130,
+    "linky": [
+     "9",
+     "64"
+    ]
+   }
+  },
+  "06-m2": {
+   "bod": [
+    49.202378,
+    16.629306
+   ],
+   "mestska_cast": "Brno-Židenice",
+   "zastavka": {
+    "nazev": "Vojenská nemocnice",
+    "metru": 40,
+    "linky": [
+     "2",
+     "3"
+    ]
+   },
+   "cesta": {
+    "minut": 17,
+    "useky": [
+     {
+      "linka": "64",
+      "typ": "autobus",
+      "z": "Buzkova",
+      "do": "Tomáškova",
+      "minut": 5
+     }
+    ]
+   }
+  },
+  "06-m3": {
+   "bod": [
+    49.198962,
+    16.649493
+   ],
+   "mestska_cast": "Brno-Židenice",
+   "zastavka": {
+    "nazev": "Gajdošova",
+    "metru": 350,
+    "linky": [
+     "44",
+     "55",
+     "58",
+     "75",
+     "78",
+     "84"
+    ]
+   },
+   "cesta": {
+    "minut": 19,
+    "useky": [
+     {
+      "linka": "2",
+      "typ": "tramvaj",
+      "z": "Vojenská nemocnice",
+      "do": "Stará osada",
+      "minut": 3
+     },
+     {
+      "linka": "55",
+      "typ": "autobus",
+      "z": "Stará osada",
+      "do": "Gajdošova",
+      "minut": 2
+     }
+    ]
+   }
+  },
+  "06-m4": {
+   "bod": [
+    49.193682,
+    16.639786
+   ],
+   "mestska_cast": "Brno-Židenice",
+   "zastavka": {
+    "nazev": "Buzkova",
+    "metru": 130,
+    "linky": [
+     "9",
+     "64"
+    ]
+   }
+  },
+  "05-m1": {
+   "bod": [
+    49.175592,
+    16.534652
+   ],
+   "mestska_cast": "Brno-Bosonohy",
+   "zastavka": {
+    "nazev": "Skalní",
+    "metru": 190,
+    "linky": [
+     "69"
+    ]
+   }
+  },
+  "05-m2": {
+   "bod": [
+    49.175592,
+    16.534652
+   ],
+   "mestska_cast": "Brno-Bosonohy",
+   "zastavka": {
+    "nazev": "Skalní",
+    "metru": 190,
+    "linky": [
+     "69"
+    ]
+   }
+  },
+  "05-m3": {
+   "bod": [
+    49.177265,
+    16.573285
+   ],
+   "mestska_cast": "Brno-Bohunice",
+   "zastavka": {
+    "nazev": "Kamenice",
+    "metru": 70,
+    "linky": [
+     "69"
+    ]
+   },
+   "cesta": {
+    "minut": 24,
+    "useky": [
+     {
+      "linka": "69",
+      "typ": "autobus",
+      "z": "Skalní",
+      "do": "Kamenice",
+      "minut": 14
+     }
+    ]
+   }
+  },
+  "05-m4": {
+   "bod": [
+    49.175592,
+    16.534652
+   ],
+   "mestska_cast": "Brno-Bosonohy",
+   "zastavka": {
+    "nazev": "Skalní",
+    "metru": 190,
+    "linky": [
+     "69"
+    ]
+   },
+   "cesta": {
+    "minut": 25,
+    "useky": [
+     {
+      "linka": "69",
+      "typ": "autobus",
+      "z": "Kamenice",
+      "do": "Skalní",
+      "minut": 17
+     }
+    ]
+   }
+  },
+  "07-m1": {
+   "bod": [
+    49.20036,
+    16.694627
+   ],
+   "mestska_cast": "Brno-Líšeň",
+   "zastavka": {
+    "nazev": "Muzeum dopravy",
+    "metru": 100,
+    "linky": [
+     "78"
+    ]
+   }
+  },
+  "07-m2": {
+   "bod": [
+    49.194684,
+    16.598518
+   ],
+   "mestska_cast": "Brno-střed",
+   "zastavka": {
+    "nazev": "Nemocnice u sv. Anny",
+    "metru": 460,
+    "linky": [
+     "5",
+     "6"
+    ]
+   },
+   "cesta": {
+    "minut": 49,
+    "useky": [
+     {
+      "linka": "78",
+      "typ": "autobus",
+      "z": "Muzeum dopravy",
+      "do": "Mifkova",
+      "minut": 2
+     },
+     {
+      "linka": "8",
+      "typ": "tramvaj",
+      "z": "Mifkova",
+      "do": "Hlavní nádraží",
+      "minut": 19
+     },
+     {
+      "linka": "12",
+      "typ": "tramvaj",
+      "z": "Hlavní nádraží",
+      "do": "Šilingrovo náměstí",
+      "minut": 2
+     }
+    ]
+   }
+  },
+  "07-m3": {
+   "bod": [
+    49.20036,
+    16.694627
+   ],
+   "mestska_cast": "Brno-Líšeň",
+   "zastavka": {
+    "nazev": "Muzeum dopravy",
+    "metru": 100,
+    "linky": [
+     "78"
+    ]
+   },
+   "cesta": {
+    "minut": 49,
+    "useky": [
+     {
+      "linka": "9",
+      "typ": "tramvaj",
+      "z": "Náměstí Svobody",
+      "do": "Dělnický dům",
+      "minut": 13
+     },
+     {
+      "linka": "58",
+      "typ": "autobus",
+      "z": "Dělnický dům",
+      "do": "Karolíny Světlé",
+      "minut": 11
+     }
+    ]
+   }
+  },
+  "07-m4": {
+   "bod": [
+    49.20036,
+    16.694627
+   ],
+   "mestska_cast": "Brno-Líšeň",
+   "zastavka": {
+    "nazev": "Muzeum dopravy",
+    "metru": 100,
+    "linky": [
+     "78"
+    ]
+   }
+  },
+  "08-m1": {
+   "bod": [
+    49.193597,
+    16.540559
+   ],
+   "mestska_cast": "Brno-Kohoutovice",
+   "zastavka": {
+    "nazev": "Stamicova",
+    "metru": 180,
+    "linky": [
+     "37"
+    ]
+   }
+  },
+  "08-m2": {
+   "bod": [
+    49.193597,
+    16.540559
+   ],
+   "mestska_cast": "Brno-Kohoutovice",
+   "zastavka": {
+    "nazev": "Stamicova",
+    "metru": 180,
+    "linky": [
+     "37"
+    ]
+   }
+  },
+  "08-m3": {
+   "bod": [
+    49.19274,
+    16.541822
+   ],
+   "mestska_cast": "Brno-Kohoutovice",
+   "zastavka": {
+    "nazev": "Výletní",
+    "metru": 280,
+    "linky": [
+     "52"
+    ]
+   }
+  },
+  "08-m4": {
+   "bod": [
+    49.195472,
+    16.541435
+   ],
+   "mestska_cast": "Brno-Kohoutovice",
+   "zastavka": {
+    "nazev": "Stamicova",
+    "metru": 190,
+    "linky": [
+     "37"
+    ]
+   }
+  },
+  "09-m1": {
+   "bod": [
+    49.230118,
+    16.516398
+   ],
+   "mestska_cast": "Brno-Bystrc",
+   "zastavka": {
+    "nazev": "Přístaviště",
+    "metru": 570,
+    "linky": [
+     "1",
+     "3",
+     "54"
+    ]
+   }
+  },
+  "09-m2": {
+   "bod": [
+    49.230454,
+    16.516162
+   ],
+   "mestska_cast": "Brno-Bystrc",
+   "zastavka": {
+    "nazev": "Přístaviště",
+    "metru": 620,
+    "linky": [
+     "1",
+     "3",
+     "54"
+    ]
+   }
+  },
+  "09-m3": {
+   "bod": [
+    49.25656,
+    16.476303
+   ],
+   "mestska_cast": "Brno-Bystrc",
+   "zastavka": {
+    "nazev": "Ruda",
+    "metru": 5780,
+    "linky": [
+     "52",
+     "54"
+    ]
+   }
+  },
+  "09-m4": {
+   "bod": [
+    49.230118,
+    16.516398
+   ],
+   "mestska_cast": "Brno-Bystrc",
+   "zastavka": {
+    "nazev": "Přístaviště",
+    "metru": 570,
+    "linky": [
+     "1",
+     "3",
+     "54"
+    ]
+   }
+  },
+  "10-m1": {
+   "bod": [
+    49.232461,
+    16.519108
+   ],
+   "mestska_cast": "Brno-Kníničky",
+   "zastavka": {
+    "nazev": "Přístaviště",
+    "metru": 660,
+    "linky": [
+     "1",
+     "3",
+     "54"
+    ]
+   }
+  },
+  "10-m2": {
+   "bod": [
+    49.228397,
+    16.58196
+   ],
+   "mestska_cast": "Brno-Královo Pole",
+   "zastavka": {
+    "nazev": "Technické muzeum",
+    "metru": 30,
+    "linky": [
+     "12"
+    ]
+   },
+   "cesta": {
+    "minut": 41,
+    "useky": [
+     {
+      "linka": "3",
+      "typ": "tramvaj",
+      "z": "Přístaviště",
+      "do": "Rosického náměstí",
+      "minut": 10
+     },
+     {
+      "linka": "67",
+      "typ": "autobus",
+      "z": "Rosického náměstí",
+      "do": "Skácelova",
+      "minut": 5
+     },
+     {
+      "linka": "12",
+      "typ": "tramvaj",
+      "z": "Skácelova",
+      "do": "Technické muzeum",
+      "minut": 2
+     }
+    ]
+   }
+  },
+  "10-m3": {
+   "bod": [
+    49.232555,
+    16.519126
+   ],
+   "mestska_cast": "Brno-Kníničky",
+   "zastavka": {
+    "nazev": "Přístaviště",
+    "metru": 670,
+    "linky": [
+     "1",
+     "3",
+     "54"
+    ]
+   },
+   "cesta": {
+    "minut": 38,
+    "useky": [
+     {
+      "linka": "12",
+      "typ": "tramvaj",
+      "z": "Technické muzeum",
+      "do": "Skácelova",
+      "minut": 2
+     },
+     {
+      "linka": "30",
+      "typ": "trolejbus",
+      "z": "Skácelova",
+      "do": "Podlesí",
+      "minut": 9
+     },
+     {
+      "linka": "1",
+      "typ": "tramvaj",
+      "z": "Podlesí",
+      "do": "Přístaviště",
+      "minut": 4
+     }
+    ]
+   }
+  },
+  "10-m4": {
+   "bod": [
+    49.232555,
+    16.519126
+   ],
+   "mestska_cast": "Brno-Kníničky",
+   "zastavka": {
+    "nazev": "Přístaviště",
+    "metru": 670,
+    "linky": [
+     "1",
+     "3",
+     "54"
+    ]
+   }
+  },
+  "11-m1": {
+   "bod": [
+    49.227343,
+    16.649492
+   ],
+   "mestska_cast": "Brno-Maloměřice a Obřany",
+   "zastavka": {
+    "nazev": "Obřanský most",
+    "metru": 20,
+    "linky": [
+     "4"
+    ]
+   }
+  },
+  "11-m2": {
+   "bod": [
+    49.208844,
+    16.603834
+   ],
+   "mestska_cast": "Brno-Královo Pole",
+   "zastavka": {
+    "nazev": "Pionýrská",
+    "metru": 140,
+    "linky": [
+     "1",
+     "6",
+     "25",
+     "26"
+    ]
+   },
+   "cesta": {
+    "minut": 28,
+    "useky": [
+     {
+      "linka": "4",
+      "typ": "tramvaj",
+      "z": "Obřanský most",
+      "do": "Tomkovo náměstí",
+      "minut": 6
+     },
+     {
+      "linka": "25",
+      "typ": "trolejbus",
+      "z": "Tomkovo náměstí",
+      "do": "Pionýrská",
+      "minut": 9
+     }
+    ]
+   }
+  },
+  "11-m3": {
+   "bod": [
+    49.221131,
+    16.655241
+   ],
+   "mestska_cast": "Brno-Maloměřice a Obřany",
+   "zastavka": {
+    "nazev": "Podzimní",
+    "metru": 210,
+    "linky": [
+     "64"
+    ]
+   },
+   "cesta": {
+    "minut": 32,
+    "useky": [
+     {
+      "linka": "25",
+      "typ": "trolejbus",
+      "z": "Pionýrská",
+      "do": "Údolíček",
+      "minut": 12
+     },
+     {
+      "linka": "64",
+      "typ": "autobus",
+      "z": "Údolíček",
+      "do": "Podzimní",
+      "minut": 6
+     }
+    ]
+   }
+  },
+  "11-m4": {
+   "bod": [
+    49.227343,
+    16.649492
+   ],
+   "mestska_cast": "Brno-Maloměřice a Obřany",
+   "zastavka": {
+    "nazev": "Obřanský most",
+    "metru": 20,
+    "linky": [
+     "4"
+    ]
+   }
+  },
+  "12-m1": {
+   "bod": [
+    49.213603,
+    16.625526
+   ],
+   "mestska_cast": "Brno-sever",
+   "zastavka": {
+    "nazev": "Venhudova",
+    "metru": 160,
+    "linky": [
+     "5"
+    ]
+   }
+  },
+  "12-m2": {
+   "bod": [
+    49.214681,
+    16.632318
+   ],
+   "mestska_cast": "Brno-sever",
+   "zastavka": {
+    "nazev": "Tomkovo náměstí",
+    "metru": 230,
+    "linky": [
+     "4",
+     "25",
+     "44",
+     "57",
+     "72",
+     "75",
+     "84"
+    ]
+   }
+  },
+  "12-m3": {
+   "bod": [
+    49.206199,
+    16.626688
+   ],
+   "mestska_cast": "Brno-sever",
+   "zastavka": {
+    "nazev": "Mostecká",
+    "metru": 100,
+    "linky": [
+     "4"
+    ]
+   },
+   "cesta": {
+    "minut": 15,
+    "useky": [
+     {
+      "linka": "4",
+      "typ": "tramvaj",
+      "z": "Tomkovo náměstí",
+      "do": "Mostecká",
+      "minut": 4
+     }
+    ]
+   }
+  },
+  "12-m4": {
+   "bod": [
+    49.214681,
+    16.632318
+   ],
+   "mestska_cast": "Brno-sever",
+   "zastavka": {
+    "nazev": "Tomkovo náměstí",
+    "metru": 230,
+    "linky": [
+     "4",
+     "25",
+     "44",
+     "57",
+     "72",
+     "75",
+     "84"
+    ]
+   },
+   "cesta": {
+    "minut": 16,
+    "useky": [
+     {
+      "linka": "4",
+      "typ": "tramvaj",
+      "z": "Mostecká",
+      "do": "Tomkovo náměstí",
+      "minut": 4
+     }
+    ]
+   }
+  },
+  "13-m1": {
+   "bod": [
+    49.211942,
+    16.580659
+   ],
+   "mestska_cast": "Brno-Žabovřesky",
+   "zastavka": {
+    "nazev": "Burianovo náměstí",
+    "metru": 180,
+    "linky": [
+     "3",
+     "10"
+    ]
+   }
+  },
+  "13-m2": {
+   "bod": [
+    49.215688,
+    16.585203
+   ],
+   "mestska_cast": "Brno-Žabovřesky",
+   "zastavka": {
+    "nazev": "Náměstí Svornosti",
+    "metru": 220,
+    "linky": [
+     "34",
+     "36"
+    ]
+   }
+  },
+  "13-m3": {
+   "bod": [
+    49.211942,
+    16.580659
+   ],
+   "mestska_cast": "Brno-Žabovřesky",
+   "zastavka": {
+    "nazev": "Burianovo náměstí",
+    "metru": 180,
+    "linky": [
+     "3",
+     "10"
+    ]
+   }
+  },
+  "13-m4": {
+   "bod": [
+    49.234023,
+    16.622277
+   ],
+   "mestska_cast": "Brno-sever",
+   "zastavka": {
+    "nazev": "Haškova",
+    "metru": 160,
+    "linky": [
+     "46",
+     "57",
+     "66"
+    ]
+   },
+   "cesta": {
+    "minut": 40,
+    "useky": [
+     {
+      "linka": "3",
+      "typ": "tramvaj",
+      "z": "Burianovo náměstí",
+      "do": "Konečného náměstí",
+      "minut": 5
+     },
+     {
+      "linka": "25",
+      "typ": "trolejbus",
+      "z": "Konečného náměstí",
+      "do": "Lesnická",
+      "minut": 6
+     },
+     {
+      "linka": "46",
+      "typ": "autobus",
+      "z": "Lesnická",
+      "do": "Haškova",
+      "minut": 9
+     }
+    ]
+   }
+  },
+  "14-m1": {
+   "bod": [
+    49.20347,
+    16.562015
+   ],
+   "mestska_cast": "Brno-Jundrov",
+   "zastavka": {
+    "nazev": "Jundrov, hřiště",
+    "metru": 240,
+    "linky": [
+     "44",
+     "84"
+    ]
+   }
+  },
+  "14-m2": {
+   "bod": [
+    49.196705,
+    16.616545
+   ],
+   "mestska_cast": "Brno-střed",
+   "zastavka": {
+    "nazev": "Malinovského náměstí",
+    "metru": 290,
+    "linky": [
+     "1",
+     "2",
+     "4",
+     "7",
+     "10",
+     "67"
+    ]
+   },
+   "cesta": {
+    "minut": 36,
+    "useky": [
+     {
+      "linka": "44",
+      "typ": "autobus",
+      "z": "Veslařská",
+      "do": "Pisárky",
+      "minut": 3
+     },
+     {
+      "linka": "1",
+      "typ": "tramvaj",
+      "z": "Pisárky",
+      "do": "Malinovského náměstí",
+      "minut": 15
+     }
+    ]
+   }
+  },
+  "14-m3": {
+   "bod": [
+    49.209607,
+    16.556448
+   ],
+   "mestska_cast": "Brno-Jundrov",
+   "zastavka": {
+    "nazev": "Jundrovský most",
+    "metru": 40,
+    "linky": [
+     "44",
+     "67",
+     "84"
+    ]
+   },
+   "cesta": {
+    "minut": 34,
+    "useky": [
+     {
+      "linka": "10",
+      "typ": "tramvaj",
+      "z": "Malinovského náměstí",
+      "do": "Vozovna Komín",
+      "minut": 17
+     }
+    ]
+   }
+  },
+  "14-m4": {
+   "bod": [
+    49.20347,
+    16.562015
+   ],
+   "mestska_cast": "Brno-Jundrov",
+   "zastavka": {
+    "nazev": "Jundrov, hřiště",
+    "metru": 240,
+    "linky": [
+     "44",
+     "84"
+    ]
+   }
+  },
+  "15-m1": {
+   "bod": [
+    49.231364,
+    16.570637
+   ],
+   "mestska_cast": "Brno-Královo Pole",
+   "zastavka": {
+    "nazev": "Kolejní",
+    "metru": 160,
+    "linky": [
+     "65",
+     "72"
+    ]
+   }
+  },
+  "15-m2": {
+   "bod": [
+    49.226815,
+    16.59711
+   ],
+   "mestska_cast": "Brno-Královo Pole",
+   "zastavka": {
+    "nazev": "Mojmírovo náměstí",
+    "metru": 100,
+    "linky": [
+     "30",
+     "72",
+     "84"
+    ]
+   },
+   "cesta": {
+    "minut": 24,
+    "useky": [
+     {
+      "linka": "65",
+      "typ": "autobus",
+      "z": "Kolejní",
+      "do": "Vozovna Medlánky",
+      "minut": 5
+     },
+     {
+      "linka": "41",
+      "typ": "autobus",
+      "z": "Vozovna Medlánky",
+      "do": "Semilasso",
+      "minut": 3
+     }
+    ]
+   }
+  },
+  "15-m3": {
+   "bod": [
+    49.226139,
+    16.575481
+   ],
+   "mestska_cast": "Brno-Královo Pole",
+   "zastavka": {
+    "nazev": "Podnikatelská",
+    "metru": 150,
+    "linky": [
+     "65",
+     "72"
+    ]
+   },
+   "cesta": {
+    "minut": 21,
+    "useky": [
+     {
+      "linka": "72",
+      "typ": "autobus",
+      "z": "Husitská",
+      "do": "Podnikatelská",
+      "minut": 7
+     }
+    ]
+   }
+  },
+  "15-m4": {
+   "bod": [
+    49.226139,
+    16.575481
+   ],
+   "mestska_cast": "Brno-Královo Pole",
+   "zastavka": {
+    "nazev": "Podnikatelská",
+    "metru": 150,
+    "linky": [
+     "65",
+     "72"
+    ]
+   }
+  },
+  "16-m1": {
+   "bod": [
+    49.131613,
+    16.657965
+   ],
+   "mestska_cast": "Brno-Chrlice",
+   "zastavka": {
+    "nazev": "Chrlice, nádraží",
+    "metru": 130,
+    "linky": [
+     "64"
+    ]
+   }
+  },
+  "16-m2": {
+   "bod": [
+    49.134786,
+    16.652623
+   ],
+   "mestska_cast": "Brno-Chrlice",
+   "zastavka": {
+    "nazev": "Chrlické náměstí",
+    "metru": 140,
+    "linky": [
+     "64",
+     "78"
+    ]
+   }
+  },
+  "16-m3": {
+   "bod": [
+    49.131613,
+    16.657965
+   ],
+   "mestska_cast": "Brno-Chrlice",
+   "zastavka": {
+    "nazev": "Chrlice, nádraží",
+    "metru": 130,
+    "linky": [
+     "64"
+    ]
+   }
+  },
+  "16-m4": {
+   "bod": [
+    49.134649,
+    16.671098
+   ],
+   "mestska_cast": "Brno-Chrlice",
+   "zastavka": {
+    "nazev": "Tovární",
+    "metru": 290,
+    "linky": [
+     "40"
+    ]
+   }
+  },
+  "17-m1": {
+   "bod": [
+    49.258678,
+    16.592531
+   ],
+   "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
+   "zastavka": {
+    "nazev": "Mokrá Hora",
+    "metru": 120,
+    "linky": [
+     "70"
+    ]
+   }
+  },
+  "17-m2": {
+   "bod": [
+    49.21591,
+    16.615161
+   ],
+   "mestska_cast": "Brno-Královo Pole",
+   "zastavka": {
+    "nazev": "Bieblova",
+    "metru": 40,
+    "linky": [
+     "7",
+     "9"
+    ]
+   },
+   "cesta": {
+    "minut": 36,
+    "useky": [
+     {
+      "linka": "70",
+      "typ": "autobus",
+      "z": "Mokrá Hora",
+      "do": "Královo Pole, nádraží",
+      "minut": 11
+     },
+     {
+      "linka": "72",
+      "typ": "autobus",
+      "z": "Královo Pole, nádraží",
+      "do": "Halasovo náměstí",
+      "minut": 7
+     },
+     {
+      "linka": "7",
+      "typ": "tramvaj",
+      "z": "Halasovo náměstí",
+      "do": "Bieblova",
+      "minut": 2
+     }
+    ]
+   }
+  },
+  "17-m3": {
+   "bod": [
+    49.258678,
+    16.592531
+   ],
+   "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
+   "zastavka": {
+    "nazev": "Mokrá Hora",
+    "metru": 120,
+    "linky": [
+     "70"
+    ]
+   },
+   "cesta": {
+    "minut": 36,
+    "useky": [
+     {
+      "linka": "7",
+      "typ": "tramvaj",
+      "z": "Bieblova",
+      "do": "Halasovo náměstí",
+      "minut": 2
+     },
+     {
+      "linka": "44",
+      "typ": "autobus",
+      "z": "Halasovo náměstí",
+      "do": "Semilasso",
+      "minut": 8
+     },
+     {
+      "linka": "70",
+      "typ": "autobus",
+      "z": "Semilasso",
+      "do": "Mokrá Hora",
+      "minut": 11
+     }
+    ]
+   }
+  },
+  "17-m4": {
+   "bod": [
+    49.258678,
+    16.592531
+   ],
+   "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
+   "zastavka": {
+    "nazev": "Mokrá Hora",
+    "metru": 120,
+    "linky": [
+     "70"
+    ]
+   }
+  },
+  "01-m1": {
+   "bod": [
+    49.177664,
+    16.684959
+   ],
+   "mestska_cast": "Brno-Slatina",
+   "zastavka": {
+    "nazev": "Mikulčická",
+    "metru": 80,
+    "linky": [
+     "33"
+    ]
+   }
+  },
+  "01-m2": {
+   "bod": [
+    49.179638,
+    16.684551
+   ],
+   "mestska_cast": "Brno-Slatina",
+   "zastavka": {
+    "nazev": "Mikulčická",
+    "metru": 190,
+    "linky": [
+     "33"
+    ]
+   }
+  },
+  "01-m3": {
+   "bod": [
+    49.228397,
+    16.58196
+   ],
+   "mestska_cast": "Brno-Královo Pole",
+   "zastavka": {
+    "nazev": "Technické muzeum",
+    "metru": 30,
+    "linky": [
+     "12"
+    ]
+   },
+   "cesta": {
+    "minut": 50,
+    "useky": [
+     {
+      "linka": "33",
+      "typ": "trolejbus",
+      "z": "Mikulčická",
+      "do": "Hlavní nádraží",
+      "minut": 17
+     },
+     {
+      "linka": "12",
+      "typ": "tramvaj",
+      "z": "Hlavní nádraží",
+      "do": "Technické muzeum",
+      "minut": 19
+     }
+    ]
+   }
+  },
+  "01-m4": {
+   "bod": [
+    49.178986,
+    16.686287
+   ],
+   "mestska_cast": "Brno-Slatina",
+   "zastavka": {
+    "nazev": "Mikulčická",
+    "metru": 170,
+    "linky": [
+     "33"
+    ]
+   },
+   "cesta": {
+    "minut": 46,
+    "useky": [
+     {
+      "linka": "12",
+      "typ": "tramvaj",
+      "z": "Technické muzeum",
+      "do": "Hlavní nádraží",
+      "minut": 19
+     },
+     {
+      "linka": "33",
+      "typ": "trolejbus",
+      "z": "Hlavní nádraží",
+      "do": "Mikulčická",
+      "minut": 15
+     }
+    ]
+   }
+  },
+  "01-m5": {
+   "bod": [
+    49.177845,
+    16.680287
+   ],
+   "mestska_cast": "Brno-Slatina",
+   "zastavka": {
+    "nazev": "Langrova",
+    "metru": 290,
+    "linky": [
+     "33"
+    ]
+   }
+  },
+  "01-m6": {
+   "bod": [
+    49.204918,
+    16.597285
+   ],
+   "mestska_cast": "Brno-střed",
+   "zastavka": {
+    "nazev": "Konečného náměstí",
+    "metru": 140,
+    "linky": [
+     "3",
+     "10",
+     "12",
+     "25",
+     "26"
+    ]
+   },
+   "cesta": {
+    "minut": 39,
+    "useky": [
+     {
+      "linka": "33",
+      "typ": "trolejbus",
+      "z": "Langrova",
+      "do": "Masná",
+      "minut": 12
+     },
+     {
+      "linka": "10",
+      "typ": "tramvaj",
+      "z": "Masná",
+      "do": "Konečného náměstí",
+      "minut": 12
+     }
+    ]
+   }
+  },
+  "01-m7": {
+   "bod": [
+    49.187545,
+    16.620993
+   ],
+   "mestska_cast": "Brno-střed",
+   "zastavka": {
+    "nazev": "Autobusové nádraží",
+    "metru": 260,
+    "linky": [
+     "12",
+     "40",
+     "44",
+     "48",
+     "77",
+     "84"
+    ]
+   },
+   "cesta": {
+    "minut": 25,
+    "useky": [
+     {
+      "linka": "12",
+      "typ": "tramvaj",
+      "z": "Konečného náměstí",
+      "do": "Autobusové nádraží",
+      "minut": 13
+     }
+    ]
+   }
+  },
+  "01-m8": {
+   "bod": [
+    49.191231,
+    16.612949
+   ],
+   "mestska_cast": "Brno-střed",
+   "zastavka": {
+    "nazev": "Hlavní nádraží",
+    "metru": 30,
+    "linky": [
+     "1",
+     "2",
+     "4",
+     "7",
+     "8",
+     "9",
+     "10",
+     "12",
+     "21",
+     "31",
+     "33",
+     "47",
+     "49",
+     "67"
+    ]
+   }
+  },
+  "02-m1": {
+   "bod": [
+    49.181322,
+    16.656727
+   ],
+   "mestska_cast": "Brno-Černovice",
+   "zastavka": {
+    "nazev": "Těžební",
+    "metru": 100,
+    "linky": [
+     "77"
+    ]
+   }
+  },
+  "02-m2": {
+   "bod": [
+    49.183739,
+    16.655177
+   ],
+   "mestska_cast": "Brno-Černovice",
+   "zastavka": {
+    "nazev": "Těžební",
+    "metru": 200,
+    "linky": [
+     "77"
+    ]
+   }
+  },
+  "02-m3": {
+   "bod": [
+    49.175871,
+    16.638802
+   ],
+   "mestska_cast": "Brno-Černovice",
+   "zastavka": {
+    "nazev": "Faměrovo náměstí",
+    "metru": 200,
+    "linky": [
+     "47",
+     "49"
+    ]
+   },
+   "cesta": {
+    "minut": 24,
+    "useky": [
+     {
+      "linka": "77",
+      "typ": "autobus",
+      "z": "Těžební",
+      "do": "Tržní",
+      "minut": 6
+     },
+     {
+      "linka": "47",
+      "typ": "autobus",
+      "z": "Tržní",
+      "do": "Faměrovo náměstí",
+      "minut": 4
+     }
+    ]
+   }
+  },
+  "02-m4": {
+   "bod": [
+    49.181322,
+    16.656727
+   ],
+   "mestska_cast": "Brno-Černovice",
+   "zastavka": {
+    "nazev": "Těžební",
+    "metru": 100,
+    "linky": [
+     "77"
+    ]
+   },
+   "cesta": {
+    "minut": 26,
+    "useky": [
+     {
+      "linka": "47",
+      "typ": "autobus",
+      "z": "Faměrovo náměstí",
+      "do": "Tržní",
+      "minut": 5
+     },
+     {
+      "linka": "77",
+      "typ": "autobus",
+      "z": "Tržní",
+      "do": "Těžební",
+      "minut": 5
+     }
+    ]
+   }
+  },
+  "03-m1": {
+   "bod": [
+    49.231845,
+    16.57585
+   ],
+   "mestska_cast": "Brno-Medlánky",
+   "zastavka": {
+    "nazev": "Technologický park",
+    "metru": 100,
+    "linky": [
+     "12",
+     "65",
+     "72"
+    ]
+   }
+  },
+  "03-m2": {
+   "bod": [
+    49.238087,
+    16.575852
+   ],
+   "mestska_cast": "Brno-Medlánky",
+   "zastavka": {
+    "nazev": "Medlánky, škola",
+    "metru": 210,
+    "linky": [
+     "41",
+     "65"
+    ]
+   }
+  },
+  "03-m3": {
+   "bod": [
+    49.241051,
+    16.570598
+   ],
+   "mestska_cast": "Brno-Medlánky",
+   "zastavka": {
+    "nazev": "V Újezdech",
+    "metru": 270,
+    "linky": [
+     "65"
+    ]
+   }
+  },
+  "03-m4": {
+   "bod": [
+    49.231368,
+    16.576223
+   ],
+   "mestska_cast": "Brno-Medlánky",
+   "zastavka": {
+    "nazev": "Technologický park",
+    "metru": 60,
+    "linky": [
+     "12",
+     "65",
+     "72"
+    ]
+   },
+   "cesta": {
+    "minut": 15,
+    "useky": [
+     {
+      "linka": "65",
+      "typ": "autobus",
+      "z": "Medlánky",
+      "do": "Technologický park",
+      "minut": 5
+     }
+    ]
+   }
+  },
+  "04-m1": {
+   "bod": [
+    49.2068,
+    16.661074
+   ],
+   "mestska_cast": "Brno-Vinohrady",
+   "zastavka": {
+    "nazev": "Bzenecká",
+    "metru": 110,
+    "linky": [
+     "25",
+     "27",
+     "78"
+    ]
+   }
+  },
+  "04-m2": {
+   "bod": [
+    49.205029,
+    16.662013
+   ],
+   "mestska_cast": "Brno-Vinohrady",
+   "zastavka": {
+    "nazev": "Bzenecká",
+    "metru": 120,
+    "linky": [
+     "25",
+     "27",
+     "78"
+    ]
+   }
+  },
+  "04-m3": {
+   "bod": [
+    49.194458,
+    16.6084
+   ],
+   "mestska_cast": "Brno-střed",
+   "zastavka": {
+    "nazev": "Náměstí Svobody",
+    "metru": 180,
+    "linky": [
+     "4",
+     "9"
+    ]
+   },
+   "cesta": {
+    "minut": 33,
+    "useky": [
+     {
+      "linka": "78",
+      "typ": "autobus",
+      "z": "Bzenecká",
+      "do": "Dělnický dům",
+      "minut": 7
+     },
+     {
+      "linka": "9",
+      "typ": "tramvaj",
+      "z": "Dělnický dům",
+      "do": "Zelný trh",
+      "minut": 12
+     }
+    ]
+   }
+  },
+  "04-m4": {
+   "bod": [
+    49.20482,
+    16.66094
+   ],
+   "mestska_cast": "Brno-Vinohrady",
+   "zastavka": {
+    "nazev": "Bzenecká",
+    "metru": 160,
+    "linky": [
+     "25",
+     "27",
+     "78"
+    ]
+   },
+   "cesta": {
+    "minut": 33,
+    "useky": [
+     {
+      "linka": "9",
+      "typ": "tramvaj",
+      "z": "Zelný trh",
+      "do": "Dělnický dům",
+      "minut": 11
+     },
+     {
+      "linka": "78",
+      "typ": "autobus",
+      "z": "Dělnický dům",
+      "do": "Bzenecká",
+      "minut": 8
+     }
+    ]
+   }
+  },
+  "18-m1": {
+   "bod": [
+    49.170755,
+    16.568304
+   ],
+   "mestska_cast": "Brno-Starý Lískovec",
+   "zastavka": {
+    "nazev": "Osová",
+    "metru": 250,
+    "linky": [
+     "6",
+     "7",
+     "8",
+     "25",
+     "50",
+     "69"
+    ]
+   }
+  },
+  "18-m2": {
+   "bod": [
+    49.20966,
+    16.630577
+   ],
+   "mestska_cast": "Brno-sever",
+   "zastavka": {
+    "nazev": "Vozovna Husovice",
+    "metru": 180,
+    "linky": [
+     "4"
+    ]
+   },
+   "cesta": {
+    "minut": 38,
+    "useky": [
+     {
+      "linka": "7",
+      "typ": "tramvaj",
+      "z": "Osová",
+      "do": "Hlavní nádraží",
+      "minut": 13
+     },
+     {
+      "linka": "4",
+      "typ": "tramvaj",
+      "z": "Hlavní nádraží",
+      "do": "Vozovna Husovice",
+      "minut": 10
+     }
+    ]
+   }
+  },
+  "18-m3": {
+   "bod": [
+    49.167958,
+    16.558797
+   ],
+   "mestska_cast": "Brno-Starý Lískovec",
+   "zastavka": {
+    "nazev": "U hřiště",
+    "metru": 250,
+    "linky": [
+     "69"
+    ]
+   },
+   "cesta": {
+    "minut": 39,
+    "useky": [
+     {
+      "linka": "4",
+      "typ": "tramvaj",
+      "z": "Vozovna Husovice",
+      "do": "Körnerova",
+      "minut": 6
+     },
+     {
+      "linka": "7",
+      "typ": "tramvaj",
+      "z": "Körnerova",
+      "do": "Karpatská",
+      "minut": 18
+     }
+    ]
+   }
+  },
+  "18-m4": {
+   "bod": [
+    49.170755,
+    16.568304
+   ],
+   "mestska_cast": "Brno-Starý Lískovec",
+   "zastavka": {
+    "nazev": "Osová",
+    "metru": 250,
+    "linky": [
+     "6",
+     "7",
+     "8",
+     "25",
+     "50",
+     "69"
+    ]
+   }
+  },
+  "19-m1": {
+   "bod": [
+    49.176327,
+    16.555163
+   ],
+   "mestska_cast": "Brno-Nový Lískovec",
+   "zastavka": {
+    "nazev": "Oblá",
+    "metru": 290,
+    "linky": [
+     "26",
+     "37",
+     "50"
+    ]
+   }
+  },
+  "19-m2": {
+   "bod": [
+    49.178135,
+    16.559966
+   ],
+   "mestska_cast": "Brno-Nový Lískovec",
+   "zastavka": {
+    "nazev": "Čtvrtě",
+    "metru": 150,
+    "linky": [
+     "25",
+     "26",
+     "37",
+     "50"
+    ]
+   }
+  },
+  "19-m3": {
+   "bod": [
+    49.205633,
+    16.594111
+   ],
+   "mestska_cast": "Brno-střed",
+   "zastavka": {
+    "nazev": "Rybkova",
+    "metru": 60,
+    "linky": [
+     "3",
+     "10"
+    ]
+   },
+   "cesta": {
+    "minut": 27,
+    "useky": [
+     {
+      "linka": "25",
+      "typ": "trolejbus",
+      "z": "Čtvrtě",
+      "do": "Čápkova",
+      "minut": 16
+     }
+    ]
+   }
+  },
+  "19-m4": {
+   "bod": [
+    49.176327,
+    16.555163
+   ],
+   "mestska_cast": "Brno-Nový Lískovec",
+   "zastavka": {
+    "nazev": "Oblá",
+    "metru": 290,
+    "linky": [
+     "26",
+     "37",
+     "50"
+    ]
+   },
+   "cesta": {
+    "minut": 29,
+    "useky": [
+     {
+      "linka": "26",
+      "typ": "trolejbus",
+      "z": "Konečného náměstí",
+      "do": "Koniklecová",
+      "minut": 19
+     }
+    ]
+   }
+  },
+  "20-m1": {
+   "bod": [
+    49.28226,
+    16.609964
+   ],
+   "mestska_cast": "Brno-Ořešín",
+   "zastavka": {
+    "nazev": "Ořešín",
+    "metru": 880,
+    "linky": [
+     "70"
+    ]
+   }
+  },
+  "20-m2": {
+   "bod": [
+    49.28226,
+    16.609964
+   ],
+   "mestska_cast": "Brno-Ořešín",
+   "zastavka": {
+    "nazev": "Ořešín",
+    "metru": 880,
+    "linky": [
+     "70"
+    ]
+   }
+  },
+  "20-m3": {
+   "bod": [
+    49.280933,
+    16.608569
+   ],
+   "mestska_cast": "Brno-Ořešín",
+   "zastavka": {
+    "nazev": "Ořešín",
+    "metru": 660,
+    "linky": [
+     "70"
+    ]
+   }
+  },
+  "20-m4": {
+   "bod": [
+    49.28226,
+    16.609964
+   ],
+   "mestska_cast": "Brno-Ořešín",
+   "zastavka": {
+    "nazev": "Ořešín",
+    "metru": 880,
+    "linky": [
+     "70"
+    ]
+   }
+  },
+  "21-m1": {
+   "bod": [
+    49.290267,
+    16.630074
+   ],
+   "mestska_cast": "Brno-Útěchov",
+   "zastavka": {
+    "nazev": "Útěchov",
+    "metru": 100,
+    "linky": [
+     "57"
+    ]
+   }
+  },
+  "21-m2": {
+   "bod": [
+    49.290622,
+    16.634875
+   ],
+   "mestska_cast": "Brno-Útěchov",
+   "zastavka": {
+    "nazev": "Útěchov",
+    "metru": 450,
+    "linky": [
+     "57"
+    ]
+   }
+  },
+  "21-m3": {
+   "bod": [
+    49.290267,
+    16.630074
+   ],
+   "mestska_cast": "Brno-Útěchov",
+   "zastavka": {
+    "nazev": "Útěchov",
+    "metru": 100,
+    "linky": [
+     "57"
+    ]
+   }
+  },
+  "21-m4": {
+   "bod": [
+    49.290267,
+    16.630074
+   ],
+   "mestska_cast": "Brno-Útěchov",
+   "zastavka": {
+    "nazev": "Útěchov",
+    "metru": 100,
+    "linky": [
+     "57"
+    ]
+   }
+  },
+  "22-m1": {
+   "bod": [
+    49.203403,
+    16.490036
+   ],
+   "mestska_cast": "Brno-Žebětín",
+   "zastavka": {
+    "nazev": "Bartolomějská",
+    "metru": 70,
+    "linky": [
+     "52"
+    ]
+   }
+  },
+  "22-m2": {
+   "bod": [
+    49.203403,
+    16.490036
+   ],
+   "mestska_cast": "Brno-Žebětín",
+   "zastavka": {
+    "nazev": "Bartolomějská",
+    "metru": 70,
+    "linky": [
+     "52"
+    ]
+   }
+  },
+  "22-m3": {
+   "bod": [
+    49.203403,
+    16.490036
+   ],
+   "mestska_cast": "Brno-Žebětín",
+   "zastavka": {
+    "nazev": "Bartolomějská",
+    "metru": 70,
+    "linky": [
+     "52"
+    ]
+   }
+  },
+  "22-m4": {
+   "bod": [
+    49.203403,
+    16.490036
+   ],
+   "mestska_cast": "Brno-Žebětín",
+   "zastavka": {
+    "nazev": "Bartolomějská",
+    "metru": 70,
+    "linky": [
+     "52"
+    ]
+   }
+  },
+  "23-m1": {
+   "bod": [
+    49.178492,
+    16.621228
+   ],
+   "mestska_cast": "Brno-jih",
+   "zastavka": {
+    "nazev": "Konopná",
+    "metru": 130,
+    "linky": [
+     "12",
+     "40",
+     "48",
+     "64",
+     "67",
+     "74"
+    ]
+   }
+  },
+  "23-m2": {
+   "bod": [
+    49.178492,
+    16.621228
+   ],
+   "mestska_cast": "Brno-jih",
+   "zastavka": {
+    "nazev": "Konopná",
+    "metru": 130,
+    "linky": [
+     "12",
+     "40",
+     "48",
+     "64",
+     "67",
+     "74"
+    ]
+   }
+  },
+  "23-m3": {
+   "bod": [
+    49.178492,
+    16.621228
+   ],
+   "mestska_cast": "Brno-jih",
+   "zastavka": {
+    "nazev": "Konopná",
+    "metru": 130,
+    "linky": [
+     "12",
+     "40",
+     "48",
+     "64",
+     "67",
+     "74"
+    ]
+   }
+  },
+  "23-m4": {
+   "bod": [
+    49.178492,
+    16.621228
+   ],
+   "mestska_cast": "Brno-jih",
+   "zastavka": {
+    "nazev": "Konopná",
+    "metru": 130,
+    "linky": [
+     "12",
+     "40",
+     "48",
+     "64",
+     "67",
+     "74"
+    ]
+   }
+  },
+  "24-m1": {
+   "bod": [
+    49.273545,
+    16.600189
+   ],
+   "mestska_cast": "Brno-Jehnice",
+   "zastavka": {
+    "nazev": "Ořešínská",
+    "metru": 20,
+    "linky": [
+     "70"
+    ]
+   }
+  },
+  "24-m2": {
+   "bod": [
+    49.273545,
+    16.600189
+   ],
+   "mestska_cast": "Brno-Jehnice",
+   "zastavka": {
+    "nazev": "Ořešínská",
+    "metru": 20,
+    "linky": [
+     "70"
+    ]
+   }
+  },
+  "24-m3": {
+   "bod": [
+    49.273545,
+    16.600189
+   ],
+   "mestska_cast": "Brno-Jehnice",
+   "zastavka": {
+    "nazev": "Ořešínská",
+    "metru": 20,
+    "linky": [
+     "70"
+    ]
+   }
+  },
+  "24-m4": {
+   "bod": [
+    49.273545,
+    16.600189
+   ],
+   "mestska_cast": "Brno-Jehnice",
+   "zastavka": {
+    "nazev": "Ořešínská",
+    "metru": 20,
+    "linky": [
+     "70"
+    ]
+   }
+  },
+  "25-m1": {
+   "bod": [
+    49.214118,
+    16.559484
+   ],
+   "mestska_cast": "Brno-Komín",
+   "zastavka": {
+    "nazev": "Vozovna Komín",
+    "metru": 10,
+    "linky": [
+     "1",
+     "3",
+     "10",
+     "44",
+     "67",
+     "84"
+    ]
+   }
+  },
+  "25-m2": {
+   "bod": [
+    49.214118,
+    16.559484
+   ],
+   "mestska_cast": "Brno-Komín",
+   "zastavka": {
+    "nazev": "Vozovna Komín",
+    "metru": 10,
+    "linky": [
+     "1",
+     "3",
+     "10",
+     "44",
+     "67",
+     "84"
+    ]
+   }
+  },
+  "25-m3": {
+   "bod": [
+    49.18827,
+    16.533847
+   ],
+   "mestska_cast": "Brno-Kohoutovice",
+   "zastavka": {
+    "nazev": "Jírovcova",
+    "metru": 0,
+    "linky": [
+     "37",
+     "50"
+    ]
+   },
+   "cesta": {
+    "minut": 28,
+    "useky": [
+     {
+      "linka": "44",
+      "typ": "autobus",
+      "z": "Vozovna Komín",
+      "do": "Anthropos",
+      "minut": 6
+     },
+     {
+      "linka": "37",
+      "typ": "trolejbus",
+      "z": "Anthropos",
+      "do": "Jírovcova",
+      "minut": 13
+     }
+    ]
+   }
+  },
+  "25-m4": {
+   "bod": [
+    49.214118,
+    16.559484
+   ],
+   "mestska_cast": "Brno-Komín",
+   "zastavka": {
+    "nazev": "Vozovna Komín",
+    "metru": 10,
+    "linky": [
+     "1",
+     "3",
+     "10",
+     "44",
+     "67",
+     "84"
+    ]
+   },
+   "cesta": {
+    "minut": 26,
+    "useky": [
+     {
+      "linka": "37",
+      "typ": "trolejbus",
+      "z": "Jírovcova",
+      "do": "Anthropos",
+      "minut": 9
+     },
+     {
+      "linka": "84",
+      "typ": "autobus",
+      "z": "Anthropos",
+      "do": "Vozovna Komín",
+      "minut": 7
+     }
+    ]
+   }
+  },
+  "26-m1": {
+   "bod": [
+    49.146215,
+    16.685741
+   ],
+   "mestska_cast": "Brno-Tuřany",
+   "zastavka": {
+    "nazev": "Pratecká",
+    "metru": 390,
+    "linky": [
+     "48"
+    ]
+   }
+  },
+  "26-m2": {
+   "bod": [
+    49.146215,
+    16.685741
+   ],
+   "mestska_cast": "Brno-Tuřany",
+   "zastavka": {
+    "nazev": "Pratecká",
+    "metru": 390,
+    "linky": [
+     "48"
+    ]
+   }
+  },
+  "26-m3": {
+   "bod": [
+    49.146215,
+    16.685741
+   ],
+   "mestska_cast": "Brno-Tuřany",
+   "zastavka": {
+    "nazev": "Pratecká",
+    "metru": 390,
+    "linky": [
+     "48"
+    ]
+   }
+  },
+  "26-m4": {
+   "bod": [
+    49.146215,
+    16.685741
+   ],
+   "mestska_cast": "Brno-Tuřany",
+   "zastavka": {
+    "nazev": "Pratecká",
+    "metru": 390,
+    "linky": [
+     "48"
+    ]
+   }
+  },
+  "27-m1": {
+   "bod": [
+    49.263767,
+    16.572465
+   ],
+   "mestska_cast": "Brno-Ivanovice",
+   "zastavka": {
+    "nazev": "OC Kaskády",
+    "metru": 120,
+    "linky": [
+     "41"
+    ]
+   }
+  },
+  "27-m2": {
+   "bod": [
+    49.183907,
+    16.581148
+   ],
+   "mestska_cast": "Brno-střed",
+   "zastavka": {
+    "nazev": "Výstaviště - 4. brána",
+    "metru": 60,
+    "linky": [
+     "44",
+     "84"
+    ]
+   },
+   "cesta": {
+    "minut": 51,
+    "useky": [
+     {
+      "linka": "41",
+      "typ": "autobus",
+      "z": "Příjezdová",
+      "do": "Semilasso",
+      "minut": 12
+     },
+     {
+      "linka": "44",
+      "typ": "autobus",
+      "z": "Semilasso",
+      "do": "Velodrom",
+      "minut": 22
+     }
+    ]
+   }
+  },
+  "27-m3": {
+   "bod": [
+    49.263767,
+    16.572465
+   ],
+   "mestska_cast": "Brno-Ivanovice",
+   "zastavka": {
+    "nazev": "OC Kaskády",
+    "metru": 120,
+    "linky": [
+     "41"
+    ]
+   },
+   "cesta": {
+    "minut": 52,
+    "useky": [
+     {
+      "linka": "84",
+      "typ": "autobus",
+      "z": "Výstaviště - 4. brána",
+      "do": "Semilasso",
+      "minut": 25
+     },
+     {
+      "linka": "41",
+      "typ": "autobus",
+      "z": "Semilasso",
+      "do": "Příjezdová",
+      "minut": 12
+     }
+    ]
+   }
+  },
+  "27-m4": {
+   "bod": [
+    49.263767,
+    16.572465
+   ],
+   "mestska_cast": "Brno-Ivanovice",
+   "zastavka": {
+    "nazev": "OC Kaskády",
+    "metru": 120,
+    "linky": [
+     "41"
+    ]
+   }
+  },
+  "28-m1": {
+   "bod": [
+    49.174472,
+    16.574462
+   ],
+   "mestska_cast": "Brno-Bohunice",
+   "zastavka": {
+    "nazev": "Stará nemocnice",
+    "metru": 280,
+    "linky": [
+     "69"
+    ]
+   }
+  },
+  "28-m2": {
+   "bod": [
+    49.176726,
+    16.572888
+   ],
+   "mestska_cast": "Brno-Bohunice",
+   "zastavka": {
+    "nazev": "Kamenice",
+    "metru": 160,
+    "linky": [
+     "69"
+    ]
+   }
+  },
+  "28-m3": {
+   "bod": [
+    49.174472,
+    16.574462
+   ],
+   "mestska_cast": "Brno-Bohunice",
+   "zastavka": {
+    "nazev": "Stará nemocnice",
+    "metru": 280,
+    "linky": [
+     "69"
+    ]
+   }
+  },
+  "28-m4": {
+   "bod": [
+    49.176726,
+    16.572888
+   ],
+   "mestska_cast": "Brno-Bohunice",
+   "zastavka": {
+    "nazev": "Kamenice",
+    "metru": 160,
+    "linky": [
+     "69"
+    ]
+   }
+  },
+  "29-m1": {
+   "bod": [
+    49.198027,
+    16.611978
+   ],
+   "mestska_cast": "Brno-střed",
+   "zastavka": {
+    "nazev": "Janáčkovo divadlo",
+    "metru": 160,
+    "linky": [
+     "67"
+    ]
+   }
+  },
+  "29-m2": {
+   "bod": [
+    49.198,
+    16.6107
+   ],
+   "mestska_cast": "Brno-střed",
+   "zastavka": {
+    "nazev": "Janáčkovo divadlo",
+    "metru": 40,
+    "linky": [
+     "67"
+    ]
+   }
+  },
+  "29-m3": {
+   "bod": [
+    49.198027,
+    16.611978
+   ],
+   "mestska_cast": "Brno-střed",
+   "zastavka": {
+    "nazev": "Janáčkovo divadlo",
+    "metru": 160,
+    "linky": [
+     "67"
+    ]
+   }
+  },
+  "29-m4": {
+   "bod": [
+    49.198,
+    16.6107
+   ],
+   "mestska_cast": "Brno-střed",
+   "zastavka": {
+    "nazev": "Janáčkovo divadlo",
+    "metru": 40,
+    "linky": [
+     "67"
+    ]
+   }
+  }
+ }
+}

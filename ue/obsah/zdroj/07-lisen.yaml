@@ -1,0 +1,281 @@
+mestska_cast: Brno-Líšeň
+nazev: Světla ve staré tramvaji
+tema: Kirchhoffovy zákony a řazení rezistorů
+popis: "V historické tramvaji svítí všechna světla, nebo žádné. Sériové a paralelní řazení, dělič napětí a zdroj, který slábne."
+obtiznost: 2
+rvp:
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Stejnosměrný proud (řešení obvodů stejnosměrného proudu)"
+- "26-51-H/01 Elektrikář, okruh Elektrotechnika: výpočty obvodů"
+cile:
+- "rozlišit sériové a paralelní zapojení"
+- "použít první a druhý Kirchhoffův zákon"
+- "spočítat výsledný odpor a dělič napětí"
+- "vysvětlit vliv vnitřního odporu zdroje"
+postavy:
+  ruza: ["Paní Růža", "průvodkyně depozitáře", "#a855f7"]
+  bohous: ["Bohouš", "restaurátor tramvají", "#92400e"]
+  milan: ["Milan", "provozovatel letního kina", "#0ea5e9"]
+uvod:
+- marta: "V Líšni má technické muzeum <b>depozitář historické městské dopravy</b>. Restaurují tam starou tramvaj."
+- viktor: "Prý jim nesvítí. Vyměním žárovku a je hotovo."
+- marta: "Tu žárovku ale nejdřív najdi. Je jich pět v řadě a zhasly všechny."
+- ty: "Takže zapojení do <b>série</b>. To bude pěkná detektivka."
+mise:
+- nazev: Pět žárovek v řadě
+  klient: Depozitář historických tramvají
+  misto: ["depozitář městské dopravy", "muzeum"]
+  problem: "V historické tramvaji zhaslo celé osvětlení najednou."
+  temata: ["Sériové řazení"]
+  rozhovor:
+  - ruza: "V tomhle voze je původní osvětlení. Včera svítilo, dneska je ve voze tma jako v pytli."
+  - bohous: "Pět stejných žárovek na <b>120 V</b> je zapojených za sebou a napájí je trolejové napětí 600 V."
+  - viktor: "Sto dvacet voltů na šest set? Vždyť by hned praskly!"
+  - ty: "Ne, když jsou v <b>sérii</b>. Napětí se mezi ně <b>rozdělí</b>: 600 V / 5 = 120 V na každou."
+  - ty: "A proud je v sérii <b>všude stejný</b>. Jenže když jedna praskne, obvod se přeruší a zhasnou všechny."
+  - bohous: "Takže musím zkoušet jednu po druhé?"
+  - ty: "Vůz je odpojený od troleje a uzemněný? Dobře. Tak ohmmetrem. <b>Dobrá žárovka má malý odpor</b>, přerušená nekonečný."
+  - viktor: "Čtvrtá ukazuje přerušení. Mám ji!"
+  - ruza: "A co kdybychom tam dali obyčejnou žárovku z obchodu?"
+  - ty: "Musí mít <b>stejné napětí i výkon</b>. Jinak má jiný odpor a napětí se rozdělí nerovnoměrně. Na některé by bylo moc."
+  - bohous: "Svítí! Jako když vyjela poprvé."
+  poznamky:
+  - "V sérii teče všude <b>stejný proud</b>."
+  - "Napětí se v sérii <b>rozdělí</b>, součet dává napětí zdroje (druhý Kirchhoffův zákon)."
+  - "Výsledný odpor v sérii: <b>R = R₁ + R₂ + …</b>"
+  - "Přerušení jednoho prvku přeruší <b>celý</b> obvod."
+  - "Na větším odporu v sérii je <b>větší</b> napětí."
+  kroky:
+  - ["Ověřit, že vůz je bez napětí", "Trolej je odpojená a uzemněná."]
+  - ["Proměřit žárovky ohmmetrem", "Hledáme tu přerušenou."]
+  - ["Vyměnit za stejný typ", "Stejné volty, stejné watty."]
+  - ["Změřit napětí na žárovkách", "Sto dvacet na každé? Proti zemi až šest set, měří jen osoba znalá."]
+  odmena: 3000
+  dokonceno: "Stará tramvaj září a paní Růža nám dala zvonek na památku."
+- nazev: Letní kino na baterii
+  klient: Letní kino Milan
+  misto: ["letní kino na Špilberku", "park"]
+  problem: "Milan dnes promítá na Špilberku. Na baterii napojil světla, zesilovač a chladničku a teď se diví, jak rychle je prázdná."
+  temata: ["Paralelní řazení"]
+  rozhovor:
+  - milan: "Mám baterii 24 V. Připojil jsem světla, bednu a lednici. Všechno jede, ale za chvíli je po všem."
+  - ty: "Všechno je zapojené <b>paralelně</b>, takže každý spotřebič má plných 24 V. To je správně."
+  - viktor: "A proudy?"
+  - ty: "Ty se <b>sčítají</b>. První Kirchhoffův zákon: proud, který do uzlu <b>přiteče</b>, z něj zase <b>odteče</b>. Nikam se neztratí."
+  - viktor: "Světla 2 A, zesilovač 5 A, lednice 3 A. Baterie tedy dává 2 A + 5 A + 3 A = 10 A."
+  - milan: "A když přidám ještě ohřívač na párky?"
+  - ty: "Další větev znamená <b>menší celkový odpor</b> a větší proud. Přidáním spotřebiče odpor obvodu klesá, neroste."
+  - viktor: "To mi pořád přijde naopak."
+  - ty: "Představ si pokladny v obchodě. Když otevřou další, fronta teče rychleji, i když jsou všechny stejné."
+  - milan: "Dobře, párky budou studené a film bude do konce."
+  poznamky:
+  - "Paralelně připojené spotřebiče mají <b>stejné napětí</b>."
+  - "Proudy se v uzlu <b>sčítají</b> (první Kirchhoffův zákon)."
+  - "Výsledný odpor je vždy <b>menší než nejmenší</b> z nich."
+  - "Dva stejné rezistory paralelně mají <b>poloviční</b> odpor."
+  - "Dva rezistory: <b>R = R₁ · R₂ / (R₁ + R₂)</b>."
+  - "Spotřebiče v domácnosti jsou připojené <b>paralelně</b>."
+  kroky:
+  - ["Změřit proud každé větve", "Světla, bedna, lednice."]
+  - ["Sečíst proudy v uzlu", "Co přiteče, to odteče."]
+  - ["Spočítat výdrž baterie", "Deset ampér je deset ampér."]
+  - ["Vyřadit nejméně potřebné", "Ohřívač na párky má smůlu."]
+  odmena: 3000
+  dokonceno: "Film doběhl až po titulky a baterie ještě mohla."
+- nazev: Slábnoucí trolej
+  klient: Dílna depozitáře
+  misto: ["dílna depozitáře", "dílna"]
+  problem: "Zkušební zdroj dílny drží napětí naprázdno, ale při rozjezdu motoru spadne."
+  temata: ["Zdroje a děliče"]
+  rozhovor:
+  - bohous: "Zdroj ukazuje 24 V. Jakmile roztočím motor, spadne na 20 V. Je vadný?"
+  - ty: "Není. Každý zdroj má <b>vnitřní odpor</b>. Ten se tváří jako rezistor zapojený do série se zdrojem."
+  - viktor: "Takže část napětí zůstane uvnitř zdroje?"
+  - ty: "Přesně tak. Naprázdno neteče proud, úbytek je nulový a měříš celé <b>elektromotorické napětí</b>. Se zátěží je na svorkách míň."
+  - ty: "Teď to spočítáme. Úbytek je 24 V − 20 V = 4 V a teče 8 A. Vnitřní odpor je 4 V / 8 A = 0,5 Ω."
+  - bohous: "To je hodně?"
+  - ty: "Na takový proud ano. Přičítá se k němu dlouhý přívod a stará spojka. Vyčistíme kontakty a dáme silnější kabel."
+  - viktor: "A k čemu ten rezistor tady u voltmetru?"
+  - ty: "<b>Dělič napětí</b>. Voltmetr měří jen do 100 V a trolej má stovky. Dva rezistory v sérii napětí rozdělí v poměru svých odporů."
+  - viktor: "Devět dílů nahoře, jeden dole, takže voltmetr vidí desetinu. A výsledek násobím deseti."
+  - ty: "Správně. A rezistory musí snést napětí i výkon, na trolejích to není hračka."
+  poznamky:
+  - "Vnitřní odpor zdroje je v <b>sérii</b> se zátěží. Pod zatížením napětí klesne."
+  - "Svorkové napětí: <b>U = Uₑ − Rᵢ · I</b>."
+  - "<b>Dělič napětí</b>: U₂ = U · R₂ / (R₁ + R₂)."
+  - "Zkrat zdroje omezuje jen jeho vnitřní odpor, proud bývá obrovský."
+  - "Články v <b>sérii</b> sčítají napětí, stejné články <b>paralelně</b> sčítají kapacitu."
+  kroky:
+  - ["Změřit napětí naprázdno", "Nic neteče, nic se neztrácí."]
+  - ["Změřit napětí při zatížení", "Teď je vidět vnitřní odpor."]
+  - ["Vyčistit kontakty", "Oxid je taky rezistor."]
+  - ["Navrhnout dělič pro voltmetr", "Desetina na měřidlo."]
+  odmena: 3500
+  dokonceno: "Zdroj drží napětí i při rozjezdu. Bohouš už hledá další vůz."
+- nazev: Jízda pro návštěvníky
+  klient: Depozitář historických tramvají
+  misto: ["depozitář městské dopravy", "muzeum"]
+  problem: "Muzeum chystá noc otevřených dveří a chce mít osvětlení i ozvučení vozu v pořádku."
+  temata: ["Sériové řazení", "Paralelní řazení", "Zdroje a děliče"]
+  rozhovor:
+  - ruza: "Večer přijde dvě stě lidí. Tramvaj musí svítit, hrát a nesmí nic hořet."
+  - ty: "Původní žárovky necháme v sérii, jsou historické. Zesilovač s reproduktory a LED osvětlení dáme <b>paralelně</b> na 24 V."
+  - viktor: "Tohle je lepší než můj první návrh. Já chtěl dát zesilovač do série se žárovkami."
+  - ty: "Pak by při každém basu žárovky blikaly a proud by určovaly žárovky, ne hudba."
+  - bohous: "A náhradní zdroj? Půjčil jsem si dva akumulátory 12 V."
+  - ty: "Do série je to 24 V a kapacita zůstane. Paralelně by to bylo 12 V a dvojnásobná kapacita. Potřebujeme 24, takže do série."
+  - viktor: "Hele, žlutý blesk na té svorkovnici. SidiVolt! A ta svorka je horká."
+  - ty: "Špatný kontakt je <b>odpor v sérii</b>. Při 10 A stačí 0,2 Ω a topí nám tam 0,2 Ω · 10² = 20 W."
+  - bohous: "Tak ji vyměníme a nálepku si nech na památku."
+  poznamky:
+  - "Historické osvětlení: žárovky v <b>sérii</b> na trolejovém napětí."
+  - "Moderní spotřebiče: <b>paralelně</b>, každý má plné napětí."
+  - "Stopa: hřející svorka <b>SidiVolt</b>, přechodový odpor 0,2 Ω."
+  kroky:
+  - ["Zkontrolovat světla v sérii", "Pět kusů, jedno napětí.", "Sériové řazení"]
+  - ["Zapojit ozvučení paralelně", "Zesilovač i světla mají plných 24 voltů.", "Paralelní řazení"]
+  - ["Spočítat celkový proud", "Sčítáme, jen sčítáme.", "Paralelní řazení"]
+  - ["Zapojit akumulátory", "Do série na 24 voltů.", "Zdroje a děliče"]
+  - ["Změřit přechodové odpory", "Horká svorka ven.", "Sériové řazení"]
+  - ["Změřit napětí při zatížení", "Kolik zbude na světla?", "Zdroje a děliče"]
+  odmena: 5500
+  dokonceno: "Dvě stě lidí, žádná tma a jeden vyměněný kus plastu s bleskem."
+otazky:
+  "Sériové řazení":
+  - o: "Rezistory 100 Ω a 220 Ω jsou zapojené do série. Jaký je výsledný odpor?"
+    s: "320 Ω"
+    n: ["68,8 Ω", "120 Ω", "22 000 Ω"]
+    vyp: "100+220"
+  - o: "V sériovém obvodu jsou dva rezistory 100 Ω a 300 Ω na 12 V. Jaké napětí je na 300 Ω?"
+    s: "9 V"
+    n: ["3 V", "12 V", "4 V"]
+    vyp: "300*12/400"
+    d: 2
+  - o: "Jaký proud teče druhou žárovkou, když první žárovkou v sérii teče 0,5 A?"
+    s: "0,5 A"
+    n: ["0,25 A", "1 A", "0 A"]
+    vyp: "0.5"
+    cas: 60
+  - o: "Proč zhasnou všechny žárovky v sérii, když jedna praskne?"
+    s: "V přerušeném obvodu nemá proud kudy téct"
+    n: ["Ostatní žárovky se zahřejí a prasknou", "Napětí zdroje klesne na nulu", "Praskla i pojistka"]
+  - o: "Kolik žárovek na 24 V zapojíš do série na 230 V, aby na každou připadlo přibližně její jmenovité napětí?"
+    s: "Asi 10"
+    n: ["1", "Asi 24", "Asi 230"]
+    vyp: "ceil(230/24)"
+    d: 2
+  - o: "Dva stejné rezistory v sérii dají odpor 1 kΩ. Jaký má jeden z nich?"
+    s: "500 Ω"
+    n: ["2 kΩ", "1 kΩ", "250 Ω"]
+    vyp: "1000/2"
+  - o: "Na třech rezistorech v sérii naměříš 5 V, 3 V a 4 V. Jaké je napětí zdroje?"
+    s: "12 V"
+    n: ["5 V", "4 V", "60 V"]
+    vyp: "5+3+4"
+  - o: "Dvě žárovky, 60 W a 100 W na 230 V, zapojíš do série na 230 V. Která svítí víc?"
+    s: "Šedesátiwattová, má větší odpor"
+    n: ["Stowattová, má větší výkon", "Obě stejně", "Žádná, obvod je přerušený"]
+    d: 3
+  - o: "Jak poznáš přerušenou žárovku v odpojeném sériovém obvodu?"
+    s: "Ohmmetr ukáže nekonečný odpor"
+    n: ["Ohmmetr ukáže nulový odpor", "Ohmmetr ukáže 230 Ω", "Voltmetr na ní naměří proud"]
+  - o: "Jaký přechodový odpor má svorka, na které je při 20 A úbytek 1 V?"
+    s: "0,05 Ω"
+    n: ["20 Ω", "0,5 Ω", "5 Ω"]
+    vyp: "1/20"
+    d: 2
+  "Paralelní řazení":
+  - o: "Dva rezistory po 60 Ω jsou zapojené paralelně. Jaký je výsledný odpor?"
+    s: "30 Ω"
+    n: ["120 Ω", "60 Ω", "15 Ω"]
+    vyp: "60*60/(60+60)"
+  - o: "Rezistory 12 Ω a 4 Ω jsou zapojené paralelně. Jaký je výsledný odpor?"
+    s: "3 Ω"
+    n: ["16 Ω", "8 Ω", "2 Ω"]
+    vyp: "12*4/16"
+    d: 2
+  - o: "Co platí o napětí na paralelně zapojených spotřebičích?"
+    s: "Všechny mají stejné napětí"
+    n: ["Napětí se mezi ně rozdělí na díly", "Větší napětí je na větším odporu", "Napětí postupně klesá od zdroje"]
+  - o: "Třemi paralelními větvemi teče 2 A, 3 A a 5 A. Jaký proud dodává zdroj?"
+    s: "10 A"
+    n: ["5 A", "3 A", "30 A"]
+    vyp: "2+3+5"
+  - o: "Co se stane s výsledným odporem, když k obvodu přidáš další paralelní větev?"
+    s: "Klesne"
+    n: ["Stoupne", "Nezmění se", "Bude nulový"]
+  - o: "Čtyři stejné rezistory 200 Ω jsou paralelně. Jaký je výsledný odpor?"
+    s: "50 Ω"
+    n: ["800 Ω", "200 Ω", "100 Ω"]
+    vyp: "200/4"
+    d: 2
+  - o: "Proč jsou spotřebiče v domácnosti zapojené paralelně?"
+    s: "Každý má plné napětí a funguje samostatně"
+    n: ["Aby jimi tekl stejný proud", "Aby se napětí mezi ně rozdělilo", "Aby šly vypnout jen všechny najednou"]
+  - o: "Do jednoho uzlu v plošném spoji přitéká 4 A a odtéká z něj 1 A a 2,5 A. Kolik teče posledním vodičem?"
+    s: "Odtéká 0,5 A"
+    n: ["Přitéká 0,5 A", "Odtéká 7,5 A", "Neteče nic"]
+    vyp: "4-1-2.5"
+    d: 2
+  - o: "Rezistor 6 Ω je v sérii s paralelní dvojicí 12 Ω a 6 Ω. Jaký je celkový odpor?"
+    s: "10 Ω"
+    n: ["24 Ω", "3,4 Ω", "18 Ω"]
+    vyp: "6+12*6/18"
+    d: 3
+    cas: 120
+  - o: "Obvod má odpor 5 Ω a je na 10 V. Jaký proud bude zdroj dodávat, když paralelně přidáš větev s odporem 5 Ω?"
+    s: "4 A"
+    n: ["2 A", "1 A", "8 A"]
+    vyp: "10/2.5"
+    d: 3
+  "Zdroje a děliče":
+  - o: "Zdroj ukazuje naprázdno 12,6 V a při proudu 30 A klesne na 11,4 V. Jaký má vnitřní odpor?"
+    s: "0,04 Ω"
+    n: ["0,4 Ω", "0,38 Ω", "25 Ω"]
+    vyp: "(12.6-11.4)/30"
+    d: 3
+    cas: 120
+  - o: "Kdy naměříš na zdroji největší napětí?"
+    s: "Když je nezatížený"
+    n: ["Když je zkratovaný", "Když dodává největší proud", "Když je studený a zatížený"]
+  - o: "Dělič má R₁ = 9 kΩ nahoře a R₂ = 1 kΩ dole na zdroji 100 V. Jaké je napětí na R₂?"
+    s: "10 V"
+    n: ["90 V", "11 V", "1 V"]
+    vyp: "100*1/(9+1)"
+    d: 2
+  - o: "Čtyři články 1,5 V zapojíš do série. Jaké dostaneš napětí?"
+    s: "6 V"
+    n: ["1,5 V", "3 V", "0,375 V"]
+    vyp: "4*1.5"
+  - o: "Dva stejné akumulátory 12 V a 100 Ah zapojíš paralelně. Co získáš?"
+    s: "12 V a 200 Ah"
+    n: ["24 V a 100 Ah", "24 V a 200 Ah", "12 V a 100 Ah"]
+    vyp: ["12", "2*100"]
+    cas: 60
+    d: 2
+  - o: "Co se stane při zkratu svorek olověného akumulátoru?"
+    s: "Teče obrovský proud omezený jen vnitřním odporem"
+    n: ["Napětí na svorkách se zdvojnásobí", "Akumulátor se okamžitě vypne sám", "Proud klesne na nulu"]
+  - o: "Jak připojíš voltmetr do obvodu?"
+    s: "Paralelně k místu, kde měříš napětí"
+    n: ["Do série s měřeným místem", "Jen k jedné svorce zdroje", "Mezi fázi a cizí kovový předmět"]
+  - o: "Dělič z rezistorů zatížíš spotřebičem na spodním rezistoru. Co se stane s napětím?"
+    s: "Klesne, protože spodní odpor se zmenší"
+    n: ["Stoupne, protože přibude proud", "Nezmění se, dělič je pevný", "Klesne přesně na polovinu"]
+    d: 3
+  - o: "Zdroj má elektromotorické napětí 9 V a vnitřní odpor 0,5 Ω. Jaké bude svorkové napětí při proudu 2 A?"
+    s: "8 V"
+    n: ["9 V", "10 V", "4,5 V"]
+    vyp: "9-0.5*2"
+    d: 2
+  - o: "Proč se při startování auta na chvíli ztlumí světla?"
+    s: "Velký proud startéru zvětší úbytek v akumulátoru"
+    n: ["Startér vypne alternátor", "Startér obrátí polaritu akumulátoru", "Světla mají přednost před startérem"]
+zaver:
+- marta: "Tramvaj svítí a muzeum si nás pochválilo i v novinách."
+- viktor: "Já jsem dneska konečně pochopil, proč přidaná větev snižuje odpor. Pokladny v obchodě!"
+- ty: "Příště už to budeš vysvětlovat ty."
+- marta: "Kohoutovice. Něco tam trhá, praská a dává rány. A není to počasí."
+zdroje:
+- ["Technické muzeum v Brně: Depozitář městské hromadné dopravy v Líšni", "https://www.tmbrno.cz/"]
+- ["Encyklopedie fyziky: Kirchhoffovy zákony", "http://fyzika.jreichl.com/main.article/view/257-kirchhoffovy-zakony"]
+- ["Encyklopedie fyziky: Zatěžovací charakteristika zdroje", "http://fyzika.jreichl.com/main.article/view/250-zatezovaci-charakteristika-zdroje-ohmuv-zakon-pro-uzavreny-obvod"]

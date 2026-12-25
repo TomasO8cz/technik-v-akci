@@ -1,0 +1,1513 @@
+{
+ "id": "23-brno-jih",
+ "poradi": 23,
+ "mestska_cast": "Brno-jih",
+ "nazev": "Rozvodna Komárov",
+ "tema": "Transformátory a rozvod energie",
+ "popis": "Tovární areál v Komárově má vlastní trafostanici, a ta hučí, topí a hlásí plyn v oleji. Převod, ztráty, chlazení a cesta elektřiny z elektrárny až do zásuvky.",
+ "obtiznost": 3,
+ "rvp": [
+  "26-41-M/01 Elektrotechnika, okruh Elektrotechnický základ: pasivní obvodové součástky, elektromagnetická indukce a transformátor",
+  "26-41-M/01 Elektrotechnika, okruh Elektroinstalace: rozvod elektrické energie",
+  "26-51-H/01 Elektrikář, okruh Elektrické stroje a zařízení: transformátory a spínací přístroje"
+ ],
+ "cile": [
+  "vypočítat převod, proudy a účinnost transformátoru",
+  "vysvětlit, proč se transformátor chladí a co prozradí jeho hluk a teplota",
+  "popsat cestu elektřiny z elektrárny do zásuvky",
+  "seřadit kroky bezpečného odstavení transformátoru"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "radka",
+   "jmeno": "Radka",
+   "role": "energetička areálu",
+   "barva": "#b45309"
+  },
+  {
+   "klic": "jitka",
+   "jmeno": "Jitka",
+   "role": "technička distribuční sítě",
+   "barva": "#2563eb"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Komárov, starý tovární areál. Má vlastní <b>trafostanici</b> a ta poslední měsíc hučí tak, že si stěžují i lidé přes ulici."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Transformátor je přece jen kus železa a drát. Vezmeme klíče a utáhneme mu šrouby."
+  },
+  {
+   "kdo": "marta",
+   "text": "Je tam <b>22 000 voltů</b>, Viktore. Nikdo z nás bez doprovodu nevejde. Radka má klíče i oprávnění, Jitka přijede z distribuce."
+  },
+  {
+   "kdo": "ty",
+   "text": "A v tom samém areálu má mít SidiVolt servisní dílnu."
+  },
+  {
+   "kdo": "marta",
+   "text": "Nejdřív bezpečnost, potom detektivka. Přesně v tomhle pořadí."
+  }
+ ],
+ "mise": [
+  {
+   "id": "23-m1",
+   "nazev": "Trafo, které přezpívá sousedy",
+   "klient": "Správa areálu",
+   "misto": {
+    "popis": "trafostanice továrního areálu",
+    "typ": "průmysl",
+    "ulice": "Svatopetrská",
+    "lat": 49.178492,
+    "lon": 16.621228,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-jih",
+    "zastavka": {
+     "nazev": "Konopná",
+     "metru": 130,
+     "linky": [
+      "12",
+      "40",
+      "48",
+      "64",
+      "67",
+      "74"
+     ]
+    }
+   },
+   "problem": "Transformátor hlasitě hučí, v areálu praskají žárovky a odcházejí napájecí zdroje.",
+   "temata": [
+    "Transformátor"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "radka",
+     "text": "Před měsícem tu byl technik od SidiVoltu. Prý nám transformátor <b>zesílí</b> o pět procent, aby motory líp táhly. Od té doby to hučí."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Zesílit trafo o pět procent? To zní užitečně."
+    },
+    {
+     "kdo": "ty",
+     "text": "Transformátor nic nezesílí. Když zvýší napětí, dá o to menší proud. <b>Výkon</b> zůstane stejný, jen se kousek ztratí v teple."
+    },
+    {
+     "kdo": "radka",
+     "text": "Štítek: 22 000 na 400 voltů, 400 kilovoltampérů, rok 1994. Dobrý stroj."
+    },
+    {
+     "kdo": "ty",
+     "text": "Převod je <b>22 000 : 400 = 55</b>. Kolikrát je na druhé straně menší napětí, tolikrát větší proud tam může téct."
+    },
+    {
+     "kdo": "viktor",
+     "text": "V rozvaděči nízkého napětí naměříme mezi fází a nulákem 250 voltů. Má tam být 230!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Povolených je nejvýš 253. Jsme těsně pod hranicí a v noci, když odběr klesne, ji nejspíš překročíme. Proto ty žárovky."
+    },
+    {
+     "kdo": "radka",
+     "text": "Technik točil touhle ručičkou na víku. Z trojky na pětku."
+    },
+    {
+     "kdo": "ty",
+     "text": "To je <b>přepínač odboček</b>. Ubral závity na straně 22 kilovoltů, převod klesl a napětí na druhé straně stouplo."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Tak ho hned vrátím na trojku!"
+    },
+    {
+     "kdo": "radka",
+     "text": "Ruce pryč! Přepíná se <b>jen bez napětí</b>. Pod napětím by v přepínači vznikl <b>oblouk</b> a olej by mohl vybuchnout."
+    },
+    {
+     "kdo": "ty",
+     "text": "A už víme i to hučení. Stejných 22 kilovoltů je teď na méně závitech, proto je v jádře větší <b>magnetický tok</b> a víc se chvěje."
+    }
+   ],
+   "poznamky": [
+    "Převod: <b>p = U₁ : U₂</b>, proudy jsou v opačném poměru. U jednofázového transformátoru je to i poměr závitů N₁ : N₂.",
+    "Transformátor výkon nepřidá. Pracuje jen se <b>střídavým</b> proudem.",
+    "Jádro je z tenkých <b>izolovaných plechů</b>, aby v něm netekly velké vířivé proudy.",
+    "Výkon na štítku je <b>zdánlivý</b>, v kVA. Proud: I = S : (√3 · U).",
+    "Odbočky na straně vysokého napětí doladí převod. <b>Přepínají se bez napětí</b>, pokud nejsou stavěné na přepínání za provozu.",
+    "Napětí v zásuvce má být <b>230 V</b>, nejvýš o deset procent víc nebo míň."
+   ],
+   "kroky": [
+    {
+     "nazev": "Přečíst štítek transformátoru",
+     "hlaska": "22 000 na 400 voltů. Převod 55.",
+     "tema": "Transformátor"
+    },
+    {
+     "nazev": "Změřit napětí v rozvaděči",
+     "hlaska": "250 V. Žárovky mají pravdu.",
+     "tema": "Transformátor"
+    },
+    {
+     "nazev": "Najít, kdo změnil převod",
+     "hlaska": "Přepínač odboček na pětce.",
+     "tema": "Transformátor"
+    },
+    {
+     "nazev": "Naplánovat odstavení",
+     "hlaska": "Přepínat jen bez napětí. Voláme Jitku.",
+     "tema": "Transformátor"
+    }
+   ],
+   "odmena": 4200,
+   "dokonceno": "Trafo nikdo nezesílil. Někdo mu jen ubral závity a vzal si za to devět tisíc."
+  },
+  {
+   "id": "23-m2",
+   "nazev": "Potichu, až k požáru",
+   "klient": "Správa areálu",
+   "misto": {
+    "popis": "trafostanice továrního areálu",
+    "typ": "průmysl",
+    "ulice": "Svatopetrská",
+    "lat": 49.178492,
+    "lon": 16.621228,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-jih",
+    "zastavka": {
+     "nazev": "Konopná",
+     "metru": 130,
+     "linky": [
+      "12",
+      "40",
+      "48",
+      "64",
+      "67",
+      "74"
+     ]
+    }
+   },
+   "problem": "Teploměr oleje ukazuje 94 °C, zvoní výstražná signalizace a v trafostanici je horko jako v sauně.",
+   "temata": [
+    "Provoz a chlazení"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "viktor",
+     "text": "Kdo dal na větrací mřížky polystyren? Je tam pěkně nalepený, i s bleskem v kolečku."
+    },
+    {
+     "kdo": "radka",
+     "text": "To byl protihlukový balíček. Když jsme si stěžovali, že to hučí, <b>utěsnili nám větrání</b>. Za příplatek."
+    },
+    {
+     "kdo": "ty",
+     "text": "A tím ucpali chlazení. Olej odebírá teplo vinutí, předá ho stěnám nádoby a odnést ho musí <b>vzduch</b>. Tady se nehýbe."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Olej, není to jen mazání?"
+    },
+    {
+     "kdo": "ty",
+     "text": "V transformátoru se nic netočí, mazat není co. Olej <b>izoluje a chladí</b>. A je hořlavý, proto teploměr a výstraha."
+    },
+    {
+     "kdo": "radka",
+     "text": "Teploměr má výstrahu na 90. Teď je tam 94 a odběr 480 ampérů, to je pod jmenovitým proudem."
+    },
+    {
+     "kdo": "ty",
+     "text": "Takže nejde o přetížení, ale o vzduch. Polystyren ven, dveře hlídat a <b>odběr snížit</b>, než teplota klesne."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Zvonek ale zvoní dál. Buchholzovo relé. Co kdybych ho vypnul?"
+    },
+    {
+     "kdo": "radka",
+     "text": "To nikdy! To relé hlásí <b>plyn v oleji</b>. Buď se uvnitř něco přehřívá, nebo se tam dostal vzduch. A oni nám nedávno dolévali olej. Prý nový, ale podezřele levný."
+    },
+    {
+     "kdo": "ty",
+     "text": "Dokud nevíme, co je to za plyn a jaký je to olej, transformátor nesmí jet dál. Nejdřív <b>odstavit</b>, teprve potom odebrat vzorky."
+    },
+    {
+     "kdo": "radka",
+     "text": "Náhradní trafostanici na podvozku nám půjčí. Areál pojede dál, jen v ní."
+    }
+   ],
+   "poznamky": [
+    "Olej v transformátoru <b>izoluje a odvádí teplo</b>. Je hořlavý.",
+    "Ztráty <b>v jádře</b> jsou pořád, i bez odběru. Ztráty <b>ve vinutí</b> rostou s druhou mocninou proudu.",
+    "Jádro v síti 50 Hz hučí hlavně na <b>100 Hz</b>. Změna hluku je varování.",
+    "<b>Buchholzovo relé</b>: první stupeň hlásí plyn, druhý při prudké poruše transformátor vypne.",
+    "Zhruba o 7 °C vyšší teplota zkrátí život papírové izolace <b>na polovinu</b>.",
+    "Větrání trafostanice se nikdy nezakrývá. Výstraha se <b>nevypíná, ale řeší</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Přečíst teplotu a proud",
+     "hlaska": "94 °C při 480 A. Není to přetížením.",
+     "tema": "Provoz a chlazení"
+    },
+    {
+     "nazev": "Uvolnit větrací mřížky",
+     "hlaska": "Polystyren putuje do důkazů.",
+     "tema": "Provoz a chlazení"
+    },
+    {
+     "nazev": "Snížit odběr areálu",
+     "hlaska": "Teplota pomalu klesá.",
+     "tema": "Provoz a chlazení"
+    },
+    {
+     "nazev": "Naplánovat odstavení a odběr vzorků",
+     "hlaska": "K relé se smí až bez napětí.",
+     "tema": "Provoz a chlazení"
+    }
+   ],
+   "odmena": 4400,
+   "dokonceno": "Trafostanice zase dýchá. A Viktor už ví, že zvonek není hluk, ale zpráva."
+  },
+  {
+   "id": "23-m3",
+   "nazev": "Nejdřív vypnout, pak věřit",
+   "klient": "Správa areálu",
+   "misto": {
+    "popis": "rozvodna vysokého napětí v areálu",
+    "typ": "průmysl",
+    "ulice": "Svatopetrská",
+    "lat": 49.178492,
+    "lon": 16.621228,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-jih",
+    "zastavka": {
+     "nazev": "Konopná",
+     "metru": 130,
+     "linky": [
+      "12",
+      "40",
+      "48",
+      "64",
+      "67",
+      "74"
+     ]
+    }
+   },
+   "problem": "Transformátor se musí bezpečně odstavit od sítě 22 kV.",
+   "temata": [
+    "Rozvod elektřiny"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "jitka",
+     "text": "Z elektrárny jde proud po vedení <b>400 kilovoltů</b>, pak 110, potom 22 až sem a váš transformátor z toho udělá 400 voltů."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Proč se to tolikrát mění? Kdyby šlo z elektrárny rovnou 400 voltů, ušetřila by se trafa."
+    },
+    {
+     "kdo": "ty",
+     "text": "Čím vyšší napětí, tím menší proud pro stejný výkon. A ztráty ve vedení rostou s <b>druhou mocninou proudu</b>. Při 400 voltech by se energie cestou protopila."
+    },
+    {
+     "kdo": "jitka",
+     "text": "Odstavujeme. Viktore, čím bys začal?"
+    },
+    {
+     "kdo": "viktor",
+     "text": "Tou velkou pákou tady. Odpojovač. Je vidět, že se rozpojí."
+    },
+    {
+     "kdo": "jitka",
+     "text": "A tím bys zapálil oblouk dlouhý jako ty. <b>Odpojovač neumí vypnout proud.</b> Rozpojuje se, až když jím nic neteče."
+    },
+    {
+     "kdo": "ty",
+     "text": "Nejdřív tedy odlehčíme a vypneme stranu 400 voltů. Pak <b>vypínač</b> 22 kilovoltů a teprve potom odpojovač."
+    },
+    {
+     "kdo": "radka",
+     "text": "Zamykám pohon a věším tabulku. Klíč mám u sebe."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Teď je vypnuto. Můžeme na to sáhnout?"
+    },
+    {
+     "kdo": "jitka",
+     "text": "Ne. Na obou stranách <b>ověřím</b>, že tam napětí není, na 22 kilovoltech zkoušečkou na vysoké napětí. Pak obě strany <b>uzemním a zkratuji</b>. Zem se připojuje první."
+    },
+    {
+     "kdo": "ty",
+     "text": "Obě strany proto, že z rozvodu 400 voltů by se napětí mohlo přes transformátor vrátit. A vzniklo by zase 22 000 voltů."
+    },
+    {
+     "kdo": "jitka",
+     "text": "Zakrýt sousední kobku, která zůstala pod napětím, a předat pracoviště. Teď teprve smí Radka na přepínač a laborant pro vzorky."
+    }
+   ],
+   "poznamky": [
+    "Cesta elektřiny: <b>400 kV</b> přenosová soustava, <b>110 kV</b> a <b>22 kV</b> distribuce, <b>400/230 V</b> u zákazníka.",
+    "<b>Vypínač</b> vypne i zkrat. <b>Odpínač</b> vypne běžný provozní proud. <b>Odpojovač</b> jen viditelně rozpojí obvod bez proudu.",
+    "Odstavení: odlehčit a vypnout nízké napětí, vypnout vysoké, <b>pak odpojovač</b>.",
+    "Vypnout, zajistit, ověřit, <b>uzemnit a zkratovat</b>, zakrýt živé části v okolí.",
+    "Transformátor pracuje oběma směry. Odpojuje a uzemňuje se <b>z obou stran</b>.",
+    "Na vysokém napětí pracují jen lidé s <b>oprávněním</b> a podle příkazu. Ostatní stojí za zábranou."
+   ],
+   "kroky": [
+    {
+     "nazev": "Odlehčit a vypnout stranu 400 V",
+     "hlaska": "Areál přebírá náhradní trafostanice.",
+     "tema": "Rozvod elektřiny"
+    },
+    {
+     "nazev": "Vypnout vypínač a rozpojit odpojovač",
+     "hlaska": "V tomto pořadí. Mezeru je vidět.",
+     "tema": "Rozvod elektřiny"
+    },
+    {
+     "nazev": "Zajistit a ověřit beznapětí",
+     "hlaska": "Zámek, tabulka, zkoušečka. Nic nesvítí.",
+     "tema": "Rozvod elektřiny"
+    },
+    {
+     "nazev": "Uzemnit, zkratovat a zakrýt",
+     "hlaska": "Obě strany na zemi, sousední kobka zakrytá.",
+     "tema": "Rozvod elektřiny"
+    }
+   ],
+   "odmena": 4600,
+   "dokonceno": "Transformátor stojí, uzemněný a tichý. Jitka pochválila Viktora, že celou dobu držel ruce v kapsách."
+  },
+  {
+   "id": "23-m4",
+   "nazev": "Přejímka trafostanice a prázdná dílna",
+   "klient": "Správa areálu",
+   "misto": {
+    "popis": "tovární areál v Komárově",
+    "typ": "průmysl",
+    "ulice": "Svatopetrská",
+    "lat": 49.178492,
+    "lon": 16.621228,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-jih",
+    "zastavka": {
+     "nazev": "Konopná",
+     "metru": 130,
+     "linky": [
+      "12",
+      "40",
+      "48",
+      "64",
+      "67",
+      "74"
+     ]
+    }
+   },
+   "problem": "Po čtyřech dnech se transformátor vrací do provozu. A Radka má klíče od opuštěné dílny.",
+   "temata": [
+    "Transformátor",
+    "Provoz a chlazení",
+    "Rozvod elektřiny"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "radka",
+     "text": "Laboratoř: v relé byl jen vzduch z toho dolévání, ale olej byl plný vody. Odborná firma ho vysušila a přefiltrovala. Nový rozbor je v pořádku."
+    },
+    {
+     "kdo": "ty",
+     "text": "Voda v oleji snižuje jeho <b>izolační pevnost</b>. Kdyby se s ním jelo dál, mohlo uvnitř přeskočit."
+    },
+    {
+     "kdo": "jitka",
+     "text": "Přepínač je zpátky na trojce. Zapínáme. Viktore, pořadí?"
+    },
+    {
+     "kdo": "viktor",
+     "text": "Sundat zkraty a uzemnění, všichni za zábranu, <b>odpojovač</b>, vypínač 22 kilovoltů a nakonec strana 400 voltů. Přesně obráceně."
+    },
+    {
+     "kdo": "jitka",
+     "text": "Výborně. Naprázdno 237 voltů. A slyšíte to?"
+    },
+    {
+     "kdo": "viktor",
+     "text": "Skoro nic. Jen spokojené bručení."
+    },
+    {
+     "kdo": "radka",
+     "text": "Ještě jedna věc. V noci, když všichni spali, odběr nikdy neklesl pod 200 ampérů. Už vím proč. Šlo to do dílny na konci dvora."
+    },
+    {
+     "kdo": "ty",
+     "text": "200 ampérů při 400 voltech, to je skoro <b>140 kilovoltampérů</b>. Co tam celou noc běželo?"
+    },
+    {
+     "kdo": "radka",
+     "text": "Nájem jim skončil včera, klíče hodili do schránky. Je to zase naše, pojďte."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Prázdno. Jen lisy na štítky, regály a… tisíce samolepek s bleskem. A dodací listy na stole!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Pivovar v Jehnicích, vozovna v Komíně, solární park v Tuřanech, obchodní centrum v Ivanovicích, nemocnice v Bohunicích a divadlo v centru."
+    },
+    {
+     "kdo": "marta",
+     "text": "Nic nebrat, vše vyfotit a zavolat inspekci. A my tu máme <b>šest adres</b>, kam to stihli rozvézt."
+    }
+   ],
+   "poznamky": [
+    "Zapíná se <b>obráceně</b> než vypíná: odzkratovat a odzemnit, odpojovač, vypínač, nakonec nízké napětí a zátěž.",
+    "Voda v oleji snižuje <b>izolační pevnost</b>. Kvalitu oleje ověří rozbor v laboratoři.",
+    "Zdánlivý výkon třífázového odběru: <b>S = √3 · U · I</b>. Pro 400 V a 200 A je to asi 139 kVA."
+   ],
+   "kroky": [
+    {
+     "nazev": "Zkontrolovat odbočku a převod",
+     "hlaska": "Trojka. Převod zase 55.",
+     "tema": "Transformátor"
+    },
+    {
+     "nazev": "Projít rozbor oleje",
+     "hlaska": "Suchý, čistý, izoluje.",
+     "tema": "Provoz a chlazení"
+    },
+    {
+     "nazev": "Zapnout stranu 22 kV",
+     "hlaska": "Odpojovač, pak vypínač.",
+     "tema": "Rozvod elektřiny"
+    },
+    {
+     "nazev": "Změřit naprázdno a připojit 400 V",
+     "hlaska": "237 V. Žárovky mohou zůstat.",
+     "tema": "Transformátor"
+    },
+    {
+     "nazev": "Sledovat teplotu při zátěži",
+     "hlaska": "56 °C a drží.",
+     "tema": "Provoz a chlazení"
+    },
+    {
+     "nazev": "Označit schéma a předat klíče",
+     "hlaska": "Každý přístroj má své jméno.",
+     "tema": "Rozvod elektřiny"
+    }
+   ],
+   "odmena": 6800,
+   "dokonceno": "Areál běží, sousedé spí. A na stole leží šest adres, které nesnesou odklad."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "radka",
+   "text": "Sousedé mi poděkovali. A SidiVoltu dávám výpověď… vlastně už si ji dali sami."
+  },
+  {
+   "kdo": "jitka",
+   "text": "Tyhle samolepky půjdou rovnou inspekci. Kdo označí starý olej za nový, měl by se k transformátoru přiblížit nejvýš na fotce."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Šest adres. Kam nejdřív?"
+  },
+  {
+   "kdo": "marta",
+   "text": "Podle abecedy? Ne. Podle toho, kde se dnes něco točí. <b>Pivovar v Jehnicích</b> má novou stáčírnu a právě volal, že motor nejde zastavit."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Nejde zastavit? Tak to aspoň nevyschne."
+  }
+ ],
+ "vyklad": [
+  {
+   "id": "23-va1",
+   "tema": "Transformátor",
+   "nazev": "Jak transformátor funguje",
+   "kdo": "marta",
+   "text": "Na společném železném jádru jsou dvě cívky, říká se jim <b>vinutí</b>. Střídavý proud v první vytváří magnetické pole, které se pořád mění. Měnící se pole vyrobí napětí ve druhé, a to je <b>elektromagnetická indukce</b>. Stálé pole nevyrobí nic. Indukce zároveň brzdí proud v první cívce. Bez ní ho brzdí jen odpor drátu, a ten je malý."
+  },
+  {
+   "id": "23-va2",
+   "tema": "Transformátor",
+   "nazev": "Převod transformátoru",
+   "kdo": "marta",
+   "text": "<b>Převod</b> říká, kolikrát se napětí zmenší: <b>p = U₁ / U₂</b>. Obě napětí dosazuj ve stejných jednotkách. U jednofázového transformátoru jsou ve stejném poměru i počty závitů: <b>p = N₁ / N₂</b>. Kde je menší napětí, tam je tolikrát méně závitů.",
+   "priklad": "Z 6 000 V na 240 V: p = 6 000 / 240 = 25. Když má vstup 2 000 závitů, výstup jich má 2 000 / 25 = 80."
+  },
+  {
+   "id": "23-va3",
+   "tema": "Transformátor",
+   "nazev": "Výkon, proudy a účinnost",
+   "kdo": "marta",
+   "text": "Transformátor výkon nepřidá, jen ho předá dál a kousek ztratí v teple. Když ztráty vynecháš, platí <b>U₁ · I₁ = U₂ · I₂</b>. Takovému transformátoru se říká <b>ideální</b>. Kolikrát je na výstupu menší napětí, tolikrát větší proud dodá. U skutečného stroje počítáš <b>účinnost</b>, výkon na výstupu dělený výkonem na vstupu: <b>η = P₂ / P₁</b>.",
+   "priklad": "Vstup 400 V a 3 A, výstup 100 V: 1 200 VA / 100 V = 12 A. Vstup 20 kW, ztráty 2 kW: η = 18 / 20 = 0,9, tedy 90 %."
+  },
+  {
+   "id": "23-va4",
+   "tema": "Transformátor",
+   "nazev": "Proč kilovoltampéry",
+   "kdo": "marta",
+   "text": "<b>Zdánlivý výkon S</b> je součin napětí a proudu, jednotka je voltampér (VA). <b>Činný výkon</b> v kilowattech je jen ta část, která topí nebo koná práci. Jak velká část to je, říká <b>účiník</b> a ten určuje připojená zátěž. Samotný transformátor se ale hřeje podle napětí v jádře a podle proudu ve vinutí. Co k němu kdo připojí, výrobce předem neví."
+  },
+  {
+   "id": "23-va5",
+   "tema": "Transformátor",
+   "nazev": "Proud třífázového transformátoru",
+   "kdo": "marta",
+   "text": "Proud spočítáš <b>I = S / (√3 · U)</b>. Výkon S dosaď ve voltampérech, U je napětí mezi fázemi na té straně, kterou počítáš. Odmocnina ze tří je asi 1,732. Je tam proto, že výkon nesou tři fáze a napětí mezi nimi je 1,732krát větší než napětí jedné fáze proti střednímu vodiči.",
+   "priklad": "Transformátor 100 kVA, strana 400 V: I = 100 000 / (1,732 · 400), vyjde asi 144 A."
+  },
+  {
+   "id": "23-va6",
+   "tema": "Transformátor",
+   "nazev": "Proud v železe jádra",
+   "kdo": "marta",
+   "text": "Měnící se pole indukuje napětí i v samotném železe jádra. V plném kusu by se rozběhly velké <b>vířivé proudy</b>, které nic užitečného nedělají, jen železo hřejí. Jádro se proto skládá z tenkých plechů a mezi nimi je vrstvička izolace. Přes tu proud neprojde."
+  },
+  {
+   "id": "23-va7",
+   "tema": "Transformátor",
+   "nazev": "Přepínač odboček",
+   "kdo": "marta",
+   "text": "Na straně 22 kV bývá <b>přepínač odboček</b>. Ubere nebo přidá pár závitů, a tím změní převod, protože ten závisí na poměru závitů na vstupu a výstupu. Výstupní napětí je vstupní napětí <b>dělené převodem</b>. Kmitočet zůstává stejný. Obyčejný přepínač se otáčí jen bez napětí, jinak by v oleji hořel oblouk.",
+   "priklad": "10 000 V a převod 25 dají 400 V. S převodem 26 je to už jen asi 385 V."
+  },
+  {
+   "id": "23-vb1",
+   "tema": "Provoz a chlazení",
+   "nazev": "Olej a vzduch",
+   "kdo": "marta",
+   "text": "Velký transformátor stojí v nádobě s <b>olejem</b>. Olej drží napětí, aby mezi vinutími nic nepřeskočilo, a bere jim teplo. Předá ho stěnám nádoby a z nich ho musí odnést <b>proudící vzduch</b>. Když vzduch stojí, teplota roste. Pohyblivé části transformátor nemá, a minerální olej je hořlavý."
+  },
+  {
+   "id": "23-vb2",
+   "tema": "Provoz a chlazení",
+   "nazev": "Dvoje ztráty",
+   "kdo": "marta",
+   "text": "Ztráty <b>v jádře</b> vznikají tím, že se železo pořád přemagnetovává. Jsou tam, kdykoli je transformátor pod napětím, i bez odběru. Ztráty <b>ve vinutí</b> dělá proud zátěže v odporu drátu. Rostou s <b>druhou mocninou proudu</b>, takže změnu proudu vždycky umocni na druhou.",
+   "priklad": "Třetinový proud: (1/3)² = 1/9. Z 18 kW ztrát ve vinutí zbudou 2 kW."
+  },
+  {
+   "id": "23-vb3",
+   "tema": "Provoz a chlazení",
+   "nazev": "Proč transformátor bručí",
+   "kdo": "marta",
+   "text": "Plechy jádra se v magnetickém poli nepatrně <b>roztahují a zase smršťují</b>. Záleží na tom, jak silné pole je, ne kterým směrem míří. Za jednu periodu je nejsilnější dvakrát, jednou v každém směru. Vyšší napětí na stejném vinutí znamená víc <b>magnetického toku</b>. Plechy se pak hýbou víc a hluk zesílí.",
+   "priklad": "V Americe má síť 60 Hz a transformátory tam bručí hlavně na 120 Hz."
+  },
+  {
+   "id": "23-vb4",
+   "tema": "Provoz a chlazení",
+   "nazev": "Buchholzovo relé",
+   "kdo": "marta",
+   "text": "Mezi nádobou a zásobníkem oleje bývá <b>Buchholzovo relé</b>, komora s plováky. Olej a papír se velkým horkem nebo elektrickými výboji rozkládají a uvolňují <b>plyn</b>. Bubliny stoupají do relé a to spustí výstrahu. Při prudké poruše transformátor samo vypne. Někdy je to jen vzduch, ale to pozná až rozbor. Výstraha se nevypíná, hledá se příčina."
+  },
+  {
+   "id": "23-vb5",
+   "tema": "Provoz a chlazení",
+   "nazev": "Horko a stárnutí izolace",
+   "kdo": "marta",
+   "text": "Dráty ve vinutí obaluje papír napuštěný olejem. V horku křehne a časem přestane izolovat. Přibližné pravidlo říká, že každých <b>7 °C</b> trvale navíc zkrátí jeho život <b>na polovinu</b>. Poloviny se přitom násobí mezi sebou, nesčítají.",
+   "priklad": "O 21 °C víc je třikrát 7 °C: 0,5 · 0,5 · 0,5 = 0,125, tedy osmina života."
+  },
+  {
+   "id": "23-vb6",
+   "tema": "Provoz a chlazení",
+   "nazev": "Když olej vyteče",
+   "kdo": "marta",
+   "text": "Ve větším transformátoru jsou stovky litrů až tuny oleje. Při netěsnosti nebo havárii může vytéct všechen. V zemi se vsákne, dostane se do podzemní vody a čistí se dlouho a draho. Pod transformátorem proto bývá nepropustná <b>záchytná jímka</b>. Za běžného provozu v ní olej není."
+  },
+  {
+   "id": "23-vb7",
+   "tema": "Provoz a chlazení",
+   "nazev": "Když trafostanice hoří",
+   "kdo": "marta",
+   "text": "Hořící olej může vybuchnout a kouř je jedovatý. Zařízení může být pořád pod napětím a voda vede proud. Otevřené dveře přidají ohni vzduch. Uvnitř proto na nic nesahej, <b>odejdi do bezpečí</b>, varuj ostatní a volej hasiče na <b>150</b>. Napětí musí vypnout provozovatel zařízení, teprve potom začnou hasiči hasit."
+  },
+  {
+   "id": "23-vc1",
+   "tema": "Rozvod elektřiny",
+   "nazev": "Proč tak vysoké napětí",
+   "kdo": "marta",
+   "text": "Výkon je napětí krát proud. Stejný výkon tedy přeneseš buď velkým proudem, nebo <b>velkým napětím</b>. Vodiče hřeje jen proud a ztráty rostou s jeho <b>druhou mocninou</b>. Kolikrát zvedneš napětí, tolikrát klesne proud. Změnu proudu pak umocni na druhou a máš změnu ztrát. Vyšší napětí ale potřebuje delší izolátory.",
+   "priklad": "Pětkrát vyšší napětí: proud je pětina, ztráty (1/5)² = 1/25. Jsou tedy 25krát menší."
+  },
+  {
+   "id": "23-vc2",
+   "tema": "Rozvod elektřiny",
+   "nazev": "Cesta elektřiny k zásuvce",
+   "kdo": "marta",
+   "text": "Velká elektrárna posílá elektřinu do přenosové soustavy s nejvyšším napětím <b>400 kV</b>. Blíž ke spotřebě se napětí jen snižuje, nikdy zpátky nezvyšuje. Kraj a velká města napájí vedení <b>110 kV</b>, čtvrti a vesnice <b>22 kV</b>. Poslední trafostanice z toho udělá <b>400/230 V</b> pro domy."
+  },
+  {
+   "id": "23-vc3",
+   "tema": "Rozvod elektřiny",
+   "nazev": "Vypínač, odpínač, odpojovač",
+   "kdo": "marta",
+   "text": "Když se rozpojí obvod s proudem, hoří mezi kontakty <b>oblouk</b>. <b>Vypínač</b> má zhášecí komoru a zvládne i zkrat, jeho kontakty ale nejsou vidět. <b>Odpínač</b> zvládne jen běžný provozní proud. <b>Odpojovač</b> komoru nemá a proud přerušit neumí. Zato je na něm <b>vidět mezera</b>. <b>Uzemňovač</b> jen spojí vypnutou část se zemí."
+  },
+  {
+   "id": "23-vc4",
+   "tema": "Rozvod elektřiny",
+   "nazev": "Pořadí při odstavení",
+   "kdo": "marta",
+   "text": "Transformátor se vypíná <b>od spotřeby ke zdroji</b>. Bez zátěže teče stranou vysokého napětí jen nepatrný proud a vypíná se snadno. Vypínač tam jde vždycky dřív než odpojovač. Pak se vše zajistí proti zapnutí, ověří se, že tam napětí není, a uzemnění přijde na řadu <b>až po ověření</b>. Zapíná se přesně obráceně."
+  },
+  {
+   "id": "23-vc5",
+   "tema": "Rozvod elektřiny",
+   "nazev": "Bez napětí ještě není bezpečno",
+   "kdo": "marta",
+   "text": "Zkoušečka řekne jen to, že napětí není <b>v tuhle chvíli</b>. Někdo ho může omylem zapnout nebo se indukuje z vedení vedle. Proto se všechny fáze ještě před prací spojí se zemí a mezi sebou. Říká se tomu <b>uzemnění a zkratování</b> a zem se připojuje první. Zámky a tabulky zůstávají, dokud práce neskončí."
+  },
+  {
+   "id": "23-vc6",
+   "tema": "Rozvod elektřiny",
+   "nazev": "Transformátor umí i pozpátku",
+   "kdo": "marta",
+   "text": "Transformátor pracuje <b>oběma směry</b>. Když se napětí objeví na straně nízkého napětí, třeba z generátoru nebo ze solárních panelů, převodem se vynásobí a na druhé straně je vysoké. Nebezpečí proto může přijít z obou stran.",
+   "priklad": "Převod 25 a záložní zdroj 400 V: 400 V · 25 = 10 000 V na druhé straně."
+  },
+  {
+   "id": "23-vc7",
+   "tema": "Rozvod elektřiny",
+   "nazev": "Pravidlo N − 1",
+   "kdo": "marta",
+   "text": "Síť se staví tak, aby vydržela výpadek kteréhokoli jednoho prvku, vedení i transformátoru. Říká se tomu pravidlo <b>N − 1</b>. Důležité části jsou proto <b>zdvojené</b> a zapojené vedle sebe na stejném napětí. Každá z nich musí umět nést celou zátěž sama."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "23-a01",
+   "tema": "Transformátor",
+   "text": "Na jakém jevu je založen transformátor?",
+   "moznosti": [
+    "Na elektromagnetické indukci",
+    "Na tepelných účincích proudu",
+    "Na elektrostatickém nabíjení jádra",
+    "Na chemické reakci v oleji"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Transformátor je založený na elektromagnetické indukci. Střídavý proud v jednom vinutí vytváří v jádře magnetické pole, které se stále mění, a to ve druhém vinutí vyrobí napětí. Mezi vinutími přitom není žádné elektrické spojení, energii mezi nimi přenáší jen pole.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "23-va1"
+   ],
+   "omyly": [
+    "",
+    "Tepelné účinky proudu využívá topidlo nebo pojistka. V transformátoru je teplo jen ztráta.",
+    "Elektrostatický náboj přitáhne papírky, ale energii mezi vinutími nepřenáší. O to se stará magnetické pole.",
+    "Chemická reakce vyrábí napětí v baterii. Olej v transformátoru jen izoluje a chladí."
+   ]
+  },
+  {
+   "id": "23-a02",
+   "tema": "Transformátor",
+   "text": "Transformátor mění 22 000 V na 400 V. Jaký má převod?",
+   "moznosti": [
+    "55",
+    "22",
+    "5,5",
+    "550"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Převod je 55. Znamená to, že na straně 400 V je napětí pětapadesátkrát menší než na vstupu. Proud tam naopak může být zhruba pětapadesátkrát větší, protože výkon zůstává skoro stejný.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "22000 / 400",
+   "vyklad": [
+    "23-va2"
+   ],
+   "postup": [
+    "Známe U₁ = 22 000 V a U₂ = 400 V.",
+    "Vzorec: p = U₁ / U₂.",
+    "p = 22 000 V / 400 V = 55."
+   ],
+   "omyly": [
+    "",
+    "22 je jen vstupní napětí v kilovoltech. Ještě se musí porovnat s výstupním napětím.",
+    "5,5 je desetkrát méně. S takovým převodem by na výstupu bylo 4 000 V.",
+    "550 je desetkrát víc. S takovým převodem by na výstupu bylo jen 40 V."
+   ]
+  },
+  {
+   "id": "23-a03",
+   "tema": "Transformátor",
+   "text": "Transformátor 230/12 V má na straně 230 V 1 150 závitů. Kolik jich má na straně 12 V?",
+   "moznosti": [
+    "60",
+    "96",
+    "120",
+    "22 042"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Na straně 12 V je 60 závitů. Všemi závity prochází stejné magnetické pole, takže se v každém indukuje stejný díl napětí. Tady připadá na jeden volt pět závitů, takže na 12 V jich stačí málo.",
+   "obtiznost": 2,
+   "cas": 120,
+   "vypocet": "1150 * 12 / 230",
+   "vyklad": [
+    "23-va2"
+   ],
+   "postup": [
+    "Závity jsou ve stejném poměru jako napětí: N₂ = N₁ · U₂ / U₁.",
+    "N₂ = 1 150 · 12 / 230.",
+    "N₂ = 13 800 / 230 = 60 závitů."
+   ],
+   "omyly": [
+    "",
+    "96 vyjde přibližně, když se 1 150 vydělí dvanácti a na 230 V se zapomene.",
+    "120 je dvojnásobek. Tolik závitů by dalo 24 V.",
+    "22 042 vyjde s obráceným poměrem napětí. Na straně s menším napětím by pak bylo víc závitů, a to nejde."
+   ]
+  },
+  {
+   "id": "23-a04",
+   "tema": "Transformátor",
+   "text": "Co se stane, když vinutí pro 230 V střídavých připojíš na 230 V stejnosměrných?",
+   "moznosti": [
+    "Poteče velký proud a vinutí se přehřeje",
+    "Na výstupu bude stejnosměrné napětí",
+    "Nic, transformátor jen nebude hučet",
+    "Na výstupu bude dvojnásobné napětí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vinutím poteče velký proud a přehřeje se. Stejnosměrný proud vytvoří stálé magnetické pole a to nic neindukuje. Chybí tak napětí, které střídavý proud brzdí, a zbude jen malý odpor drátu. Vinutí se pak může za chvíli spálit.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "23-va1"
+   ],
+   "omyly": [
+    "",
+    "Stálé pole ve druhém vinutí napětí nevyrobí. Na výstupu je po ustálení nula.",
+    "Hučet opravdu nebude, ale teče jím proud, na který není stavěný, a hřeje se.",
+    "Napětí na výstupu vzniká jen z měnícího se pole. Když se pole nemění, není co zdvojnásobit."
+   ]
+  },
+  {
+   "id": "23-a05",
+   "tema": "Transformátor",
+   "text": "Ideální transformátor 230/23 V odebírá ze sítě 2 A. Jaký proud dodává do zátěže?",
+   "moznosti": [
+    "20 A",
+    "0,2 A",
+    "2 A",
+    "10 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Do zátěže dodává 20 A. Ideální transformátor předá celý výkon dál, a když je napětí desetkrát menší, musí být proud desetkrát větší. Proto mívá strana s nízkým napětím tlustší vodiče.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "230 * 2 / 23",
+   "vyklad": [
+    "23-va3"
+   ],
+   "postup": [
+    "Vstup: 230 V · 2 A = 460 VA.",
+    "Na výstupu je výkon stejný, 460 VA.",
+    "I₂ = 460 VA / 23 V = 20 A."
+   ],
+   "omyly": [
+    "",
+    "0,2 A vyjde, když proud převodem dělíš místo násobení. Skoro celý výkon by se cestou ztratil.",
+    "2 A teče jen na vstupu. Se stejným proudem při 23 V by výstup dával jen desetinu výkonu.",
+    "10 je převod, tedy 230 V / 23 V. Proud dostaneš, až jím vynásobíš 2 A."
+   ]
+  },
+  {
+   "id": "23-a06",
+   "tema": "Transformátor",
+   "text": "Proč je výkon transformátoru na štítku v kVA, a ne v kW?",
+   "moznosti": [
+    "Zahřívají ho napětí a proud, ne účiník zátěže",
+    "Transformátor nepřenáší žádný činný výkon",
+    "Jednotka kVA patří ke stejnosměrnému proudu",
+    "Kilowatty se používají jen u motorů a topení"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Transformátor zahřívají napětí a proud, na účiníku zátěže nezáleží. Napětí určuje ztráty v jádře a proud ztráty ve vinutí. Motor i topidlo se stejným proudem ho tedy ohřejí stejně, i když motor využije méně kilowattů. Proto je na štítku součin napětí a proudu, zdánlivý výkon v kVA.",
+   "obtiznost": 3,
+   "cas": 60,
+   "vyklad": [
+    "23-va4"
+   ],
+   "omyly": [
+    "",
+    "Činný výkon přenáší, jinak by za ním nic netopilo a nic se netočilo. Kolik ho bude, ale určuje zátěž.",
+    "Kilovoltampéry mají smysl právě u střídavého proudu, kde se napětí a proud mohou v čase rozcházet.",
+    "V kilowattech se udává činný výkon čehokoli. Tady jde o to, co transformátor opravdu zahřívá."
+   ]
+  },
+  {
+   "id": "23-a07",
+   "tema": "Transformátor",
+   "text": "Proč je jádro transformátoru složené z tenkých izolovaných plechů?",
+   "moznosti": [
+    "Omezí to vířivé proudy",
+    "Zvětší to počet závitů",
+    "Zlepší to chlazení vinutí",
+    "Napětí se rozdělí mezi plechy"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Tenké izolované plechy omezí vířivé proudy. Měnící se pole indukuje napětí i v železe a plný kus by byl jako jeden závit nakrátko. Tekl by v něm velký proud a jádro by se silně hřálo. Izolace mezi plechy mu cestu přeruší.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "23-va6"
+   ],
+   "omyly": [
+    "",
+    "Závity tvoří drát vinutí, ne plechy. Jejich počet jádro nezmění.",
+    "Vinutí chladí olej nebo vzduch. Plechy pomáhají tím, že v jádře vznikne méně tepla.",
+    "Pracovní napětí je na vinutí, ne na jádře. Izolace plechů je tenká vrstvička proti vířivým proudům."
+   ]
+  },
+  {
+   "id": "23-a08",
+   "tema": "Transformátor",
+   "text": "Třífázový transformátor má výkon 400 kVA. Jaký je jmenovitý proud na straně 400 V?",
+   "moznosti": [
+    "Asi 577 A",
+    "Asi 1 000 A",
+    "Asi 333 A",
+    "Asi 10,5 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Jmenovitý proud je asi 577 A. Výkon se dělí mezi tři fáze a napětí mezi fázemi je √3krát větší než napětí jedné fáze, proto je ve vzorci odmocnina ze tří. Je to velký proud, takže na straně 400 V jsou silné kabely nebo přípojnice.",
+   "obtiznost": 3,
+   "cas": 150,
+   "vypocet": "400000 / (sqrt(3) * 400)",
+   "vyklad": [
+    "23-va5"
+   ],
+   "postup": [
+    "S je 400 kVA, tedy 400 000 VA, a U je 400 V.",
+    "Vzorec: I = S / (√3 · U).",
+    "Jmenovatel: 1,732 · 400 V, vyjde asi 693 V.",
+    "I = 400 000 VA / 693 V, vyjde asi 577 A."
+   ],
+   "omyly": [
+    "",
+    "1 000 A vyjde, když se zapomene na √3. Tak by se počítal jednofázový transformátor.",
+    "333 A vyjde, když místo √3 dělíš trojkou. S trojkou se počítá jen fázové napětí 230 V, ne 400 V.",
+    "10,5 A teče na straně 22 kV. Na straně 400 V musí být proud pětapadesátkrát větší."
+   ]
+  },
+  {
+   "id": "23-a09",
+   "tema": "Transformátor",
+   "text": "Na straně 22 kV přepneme na odbočku s menším počtem závitů. Co udělá napětí na straně 400 V?",
+   "moznosti": [
+    "Stoupne",
+    "Klesne",
+    "Nezmění se",
+    "Změní se jen jeho kmitočet"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Napětí na straně 400 V stoupne. Méně závitů na vstupu znamená menší převod a výstupní napětí je vstupní dělené převodem. Jinak řečeno, stejných 22 kV se rozdělí na méně závitů. Na každý závit pak připadne víc voltů, i na straně 400 V.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "23-va7"
+   ],
+   "omyly": [
+    "",
+    "Kleslo by, kdyby se závity na straně 22 kV přidaly. Převod by pak vzrostl.",
+    "Beze změny by zůstalo jen při stejném převodu. Právě ten ale odbočka mění.",
+    "Kmitočet určuje síť a transformátor ho nemění. Na výstupu je pořád 50 Hz, jen s jiným napětím."
+   ]
+  },
+  {
+   "id": "23-a10",
+   "tema": "Transformátor",
+   "text": "Transformátor odebírá 50 kW a na ztráty padne 1 kW. Jaká je jeho účinnost?",
+   "moznosti": [
+    "98 %",
+    "102 %",
+    "99 %",
+    "95 %"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Účinnost je 98 %. Z 50 kW odebraných ze sítě se 1 kW změní v teplo a 49 kW pokračuje do zátěže. Transformátor nemá pohyblivé části, které by se třely, proto patří k nejúčinnějším elektrickým strojům.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "(50 - 1) / 50 * 100",
+   "vyklad": [
+    "23-va3"
+   ],
+   "postup": [
+    "Výkon do zátěže: 50 kW − 1 kW = 49 kW.",
+    "η = P₂ / P₁ = 49 kW / 50 kW = 0,98.",
+    "Na procenta: 0,98 je 98 %."
+   ],
+   "omyly": [
+    "",
+    "102 % vyjde, když ztráty přičteš místo odečtení. Žádný stroj nedá víc, než dostal.",
+    "99 % by odpovídalo ztrátám jen 0,5 kW. Tady je to dvakrát tolik.",
+    "95 % by znamenalo ztráty 2,5 kW. Tady se ztratí jen 1 kW."
+   ]
+  },
+  {
+   "id": "23-b01",
+   "tema": "Provoz a chlazení",
+   "text": "K čemu je v transformátoru olej?",
+   "moznosti": [
+    "Izoluje vinutí a odvádí z něj teplo",
+    "Maže jádro, aby se nezadřelo",
+    "Zvětšuje převod transformátoru",
+    "Uhasí oheň, kdyby v nádobě vznikl"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Olej izoluje vinutí a odvádí z něj teplo. Vyplní každou mezeru, kde by jinak mohlo přeskočit napětí. Ohřátý stoupá vzhůru a předává teplo stěnám nádoby. Minerální olej je ale hořlavý, proto se jeho teplota pořád hlídá.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "23-vb1"
+   ],
+   "omyly": [
+    "",
+    "V transformátoru se nic netočí, takže není co mazat ani co zadřít.",
+    "Převod určuje poměr závitů. Olej na něj nemá žádný vliv.",
+    "Minerální olej oheň neuhasí, sám hoří. Proto má transformátor teploměr s výstrahou."
+   ]
+  },
+  {
+   "id": "23-b02",
+   "tema": "Provoz a chlazení",
+   "text": "Které ztráty má transformátor pod napětím i v noci, když nikdo nic neodebírá?",
+   "moznosti": [
+    "Ztráty v jádře",
+    "Ztráty ve vinutí strany 400 V",
+    "Žádné, bez odběru ztráty nejsou",
+    "Ztráty v kabelech k zásuvkám"
+   ],
+   "spravna": 0,
+   "vysvetleni": "I v noci zůstávají ztráty v jádře. Železo se přemagnetovává pořád dokola, dokud je transformátor pod napětím, a na odběru to nezávisí. Proto je teplý i transformátor, ze kterého nikdo nic neodebírá. Říká se tomu ztráty naprázdno.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "23-vb2"
+   ],
+   "omyly": [
+    "",
+    "Ztráty ve vinutí strany 400 V dělá proud zátěže. Bez odběru tam žádný neteče.",
+    "Bez odběru zmizí jen ztráty od proudu zátěže. Jádro se magnetuje dál a hřeje.",
+    "V kabelech se ztrácí energie, jen když jimi teče proud. A ke ztrátám transformátoru nepatří."
+   ]
+  },
+  {
+   "id": "23-b03",
+   "tema": "Provoz a chlazení",
+   "text": "Při plné zátěži má transformátor ztráty ve vinutí 4 kW. Jaké budou při polovičním proudu?",
+   "moznosti": [
+    "1 kW",
+    "2 kW",
+    "4 kW",
+    "0,5 kW"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Ztráty ve vinutí klesnou na 1 kW. Rostou s druhou mocninou proudu, protože větší proud ztrácí na odporu drátu víc napětí a zároveň ho tam teče víc. Při polovičním proudu zbude polovina z poloviny, tedy čtvrtina.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "4 * 0.5 ** 2",
+   "vyklad": [
+    "23-vb2"
+   ],
+   "postup": [
+    "Proud klesl na polovinu, tedy na 0,5 původního.",
+    "Ztráty klesnou na čtvrtinu, protože 0,5² = 0,25.",
+    "4 kW · 0,25 = 1 kW."
+   ],
+   "omyly": [
+    "",
+    "2 kW by platilo, kdyby ztráty klesaly stejně jako proud. Klesají ale s jeho druhou mocninou.",
+    "4 kW jsou při plné zátěži. Beze změny zůstávají jen ztráty v jádře, ne ve vinutí.",
+    "0,5 kW vyjde s třetí mocninou: 4 kW · 0,5³ = 0,5 kW. Proud je tu ale jen na druhou."
+   ]
+  },
+  {
+   "id": "23-b04",
+   "tema": "Provoz a chlazení",
+   "text": "Proč transformátor v síti 50 Hz hučí na 100 Hz?",
+   "moznosti": [
+    "Jádro se mírně roztahuje v každé půlvlně",
+    "Obě vinutí hučí 50 Hz a to se sečte",
+    "Olej zdvojnásobí kmitočet sítě",
+    "Síť má ve skutečnosti kmitočet 100 Hz"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Jádro se mírně roztáhne v každé půlvlně, a ty jsou v jedné periodě dvě. Plechům nezáleží na směru pole, jen na jeho síle. Síť udělá za sekundu 50 period, takže se jádro stokrát roztáhne a zase smrští. To slyšíš jako bručení na 100 Hz.",
+   "obtiznost": 3,
+   "cas": 60,
+   "vyklad": [
+    "23-vb3"
+   ],
+   "omyly": [
+    "",
+    "Dva zvuky na 50 Hz dají zase 50 Hz, jen hlasitější. Kmitočty se nesčítají.",
+    "Olej zvuk jen přenáší na stěny nádoby, kmitočet změnit neumí.",
+    "Síť má 50 Hz. Dvojnásobek vzniká až v jádře, protože se roztahuje při obou směrech pole."
+   ]
+  },
+  {
+   "id": "23-b05",
+   "tema": "Provoz a chlazení",
+   "text": "Proč transformátor hučí víc, když je na něm vyšší napětí?",
+   "moznosti": [
+    "V jádře je větší magnetický tok",
+    "Proud ve vinutí má vyšší kmitočet",
+    "Vinutí klade proudu větší odpor",
+    "Olej se začne vařit"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při vyšším napětí je v jádře větší magnetický tok, proto víc hučí. Plechy se víc roztahují a smršťují, jádro se blíží nasycení a rostou i ztráty. Když začne hučet hlasitěji, je to varování, že se něco změnilo, třeba napětí nebo převod.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "23-vb3"
+   ],
+   "omyly": [
+    "",
+    "Kmitočet určuje síť a vyšší napětí ho nezmění. Zvuk je silnější, ne vyšší.",
+    "Odpor vinutí závisí na drátu a na teplotě, ne na napětí. A hluk nedělá.",
+    "Var oleje by znamenal těžkou poruchu. Při trochu vyšším napětí se olej jen o něco víc ohřeje."
+   ]
+  },
+  {
+   "id": "23-b06",
+   "tema": "Provoz a chlazení",
+   "text": "Buchholzovo relé hlásí plyn v oleji. Co to může znamenat?",
+   "moznosti": [
+    "Uvnitř se něco přehřívá nebo jiskří",
+    "Strana 400 V má příliš malý odběr",
+    "Olej je zbytečně studený",
+    "V síti stoupl kmitočet"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Plyn může znamenat, že se uvnitř něco přehřívá nebo jiskří. Horkem se olej a papírová izolace rozkládají a bubliny stoupají do relé. Někdy jde jen o vzduch, třeba po dolévání oleje, ale to se pozná až rozborem. Do té doby se s výstrahou zachází jako s poruchou.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "23-vb4"
+   ],
+   "omyly": [
+    "",
+    "Malý odběr znamená méně tepla, plyn při něm nevzniká.",
+    "Ve studeném oleji plyn nevzniká. Rozkládá se tam, kde je naopak horko nebo výboj.",
+    "Relé kmitočet neměří, reaguje na plyn, pokles oleje a jeho prudký pohyb."
+   ]
+  },
+  {
+   "id": "23-b07",
+   "tema": "Provoz a chlazení",
+   "text": "Větrací mřížky trafostanice někdo zakryl deskami, aby nebyl slyšet hluk. Co hrozí?",
+   "moznosti": [
+    "Přehřátí a rychlejší stárnutí izolace",
+    "Pokles napětí v celé síti 22 kV",
+    "Nic, olej transformátor uchladí sám",
+    "Vyšší kmitočet napětí v areálu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Hrozí přehřátí a rychlejší stárnutí izolace. Olej teplo jen přenese z vinutí na stěny nádoby, odnést ho musí proudící vzduch. Když v uzavřené trafostanici vzduch stojí, teplota roste a papír ve vinutí křehne. Nakonec může dojít ke zkratu a požáru. Větrání se proto nikdy nezakrývá.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "23-vb1",
+    "23-vb5"
+   ],
+   "omyly": [
+    "",
+    "Napětí v celé síti 22 kV na větrání jedné trafostanice nezávisí. Ohrožený je tenhle transformátor.",
+    "Olej umí teplo jen přenést. Když ho neodnese vzduch, je olej čím dál teplejší.",
+    "Kmitočet je v celé síti stejný a teplota transformátoru ho nezmění."
+   ]
+  },
+  {
+   "id": "23-b08",
+   "tema": "Provoz a chlazení",
+   "text": "Život izolace se zkrátí na polovinu při každém trvalém oteplení o 7 °C. Co udělá oteplení o 14 °C?",
+   "moznosti": [
+    "Zkrátí ho na čtvrtinu",
+    "Zkrátí ho na polovinu",
+    "Zkrátí ho o 14 procent",
+    "Zkrátí ho na desetinu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Oteplení o 14 °C zkrátí život izolace na čtvrtinu. Je to dvakrát po sedmi stupních, takže se život dvakrát po sobě zkrátí na polovinu, a polovina z poloviny je čtvrtina. Pravidlo je přibližné, ale dobře ukazuje, proč se vyplatí chladit.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "23-vb5"
+   ],
+   "postup": [
+    "14 °C je dvakrát 7 °C.",
+    "0,5 · 0,5 = 0,25, tedy čtvrtina."
+   ],
+   "omyly": [
+    "",
+    "Na polovinu stačí už 7 °C. Dalších 7 °C tu polovinu ještě jednou rozpůlí.",
+    "Stupně nejsou procenta. Každých 7 °C život půlí, takže ubudou celé tři čtvrtiny.",
+    "Desetina by přišla až při oteplení asi o 23 °C. Tady se půlí jen dvakrát."
+   ]
+  },
+  {
+   "id": "23-b09",
+   "tema": "Provoz a chlazení",
+   "text": "Proč je pod olejovým transformátorem záchytná jímka?",
+   "moznosti": [
+    "Aby olej neunikl do půdy a vody",
+    "Aby se v ní olej ochladil a vrátil zpět",
+    "Aby tlumila hučení transformátoru",
+    "Aby se do ní olej každý rok vypouštěl"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Jímka zachytí olej, aby neunikl do půdy a vody. Ve velkém transformátoru ho jsou stovky litrů i tuny a při havárii může vytéct všechen. Do jímky se proto musí vejít. Olej v hlíně se odstraňuje těžko a draho a může znečistit i pitnou vodu.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "23-vb6"
+   ],
+   "omyly": [
+    "",
+    "Olej se chladí na stěnách nádoby. Do jímky se dostane jen při poruše a sám se nevrátí.",
+    "Hučí jádro a jímka pod ním zvuk netlumí, je to jen nepropustná vana.",
+    "Olej se každý rok nevypouští. Bere se z něj vzorek a teprve podle rozboru se čistí nebo mění."
+   ]
+  },
+  {
+   "id": "23-b10",
+   "tema": "Provoz a chlazení",
+   "text": "Z trafostanice se valí kouř a jsou vidět plameny. Co uděláš jako první?",
+   "moznosti": [
+    "Odejdu do bezpečí a zavolám 150",
+    "Začnu hasit vodou ze zahradní hadice",
+    "Otevřu dveře, aby kouř mohl ven",
+    "Rozpojím odpojovač pákou u dveří"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Odejdeš do bezpečí a zavoláš 150. Hrozí zasažení proudem, výbuch oleje i jedovatý kouř, a nic z toho zvenku neovládneš. Do telefonu řekni, že hoří trafostanice, aby hasiči věděli o vysokém napětí. Zásah začnou, až provozovatel zařízení vypne.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "23-vb7"
+   ],
+   "omyly": [
+    "",
+    "Voda vede proud a hořící olej by rozstříkla. Hasit zařízení pod napětím vodou je smrtelně nebezpečné.",
+    "Otevřením dveří přidáš ohni vzduch a kouř s plameny se vyvalí proti tobě.",
+    "Odpojovač neumí přerušit proud, vznikl by oblouk. Navíc by se k páce muselo jít do kouře."
+   ]
+  },
+  {
+   "id": "23-c01",
+   "tema": "Rozvod elektřiny",
+   "text": "Proč se elektřina na velké vzdálenosti přenáší při velmi vysokém napětí?",
+   "moznosti": [
+    "Teče menší proud a ztráty ve vedení klesnou",
+    "Vysoké napětí se vedením šíří rychleji",
+    "Elektroměry pak měří přesněji",
+    "Vodiče pak nepotřebují izolátory"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při vysokém napětí teče menší proud a ztráty ve vedení klesnou. Výkon je napětí krát proud, takže stejný výkon přeneseš i malým proudem, když je napětí velké. Vodiče hřeje právě proud, a to s druhou mocninou. Proto se vyplatí napětí na začátku zvýšit a na konci zase snížit.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "23-vc1"
+   ],
+   "omyly": [
+    "",
+    "Elektřina se vedením šíří skoro rychlostí světla při každém napětí. Rychlost důvod není.",
+    "Přesnost elektroměru s napětím dálkového vedení nesouvisí. Jde o ztráty cestou.",
+    "Je to naopak. Čím vyšší napětí, tím delší izolátory jsou potřeba."
+   ]
+  },
+  {
+   "id": "23-c02",
+   "tema": "Rozvod elektřiny",
+   "text": "Kterými napětími prochází elektřina z velké elektrárny do zásuvky?",
+   "moznosti": [
+    "400 kV, 110 kV, 22 kV, 400/230 V",
+    "110 kV, 400 kV, 400/230 V, 22 kV",
+    "22 kV, 110 kV, 400 kV, 400/230 V",
+    "400 kV, 22 kV, 110 kV, 400/230 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Elektřina prochází napětím 400 kV, 110 kV, 22 kV a nakonec 400/230 V. Nejvyšší napětí je tam, kde se přenáší nejvíc a nejdál. Blíž ke spotřebě stačí nižší, se kterým se snáz zachází, takže se po krocích snižuje, naposledy v trafostanici.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "23-vc2"
+   ],
+   "omyly": [
+    "",
+    "Po 110 kV by se napětí zase zvyšovalo a 22 kV by přišlo až za napětím pro zásuvky.",
+    "Napětí by po cestě rostlo a z nejvyššího by se skočilo rovnou do domu. Postupuje se opačně, dolů.",
+    "Po 22 kV by se napětí vracelo na 110 kV. Cestou ke spotřebě se ale už jen snižuje."
+   ]
+  },
+  {
+   "id": "23-c03",
+   "tema": "Rozvod elektřiny",
+   "text": "Stejný výkon pošleme stejným vedením při desetkrát vyšším napětí. Jak se změní ztráty ve vedení?",
+   "moznosti": [
+    "Budou 100krát menší",
+    "Budou 10krát menší",
+    "Budou stejné",
+    "Budou 10krát větší"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Ztráty budou 100krát menší. Desetkrát vyšší napětí znamená pro stejný výkon desetkrát menší proud. Ztráty rostou s druhou mocninou proudu, takže klesnou desetkrát a pak ještě jednou desetkrát.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "1 / 0.1 ** 2",
+   "vyklad": [
+    "23-vc1"
+   ],
+   "postup": [
+    "Proud klesne na desetinu, tedy na 0,1 původního.",
+    "Ztráty jdou s druhou mocninou proudu: 0,1² = 0,01.",
+    "Zbude setina, ztráty jsou 100krát menší."
+   ],
+   "omyly": [
+    "",
+    "Desetkrát se zmenší proud. Ztráty jdou s jeho druhou mocninou, takže klesnou mnohem víc.",
+    "Stejný zůstal výkon, ne proud. A ztráty ve vedení závisí na proudu.",
+    "Větší by ztráty byly při větším proudu. Vyšší napětí ale proud pro stejný výkon zmenší."
+   ]
+  },
+  {
+   "id": "23-c04",
+   "tema": "Rozvod elektřiny",
+   "text": "Kdy se smí rozpojit odpojovač vysokého napětí?",
+   "moznosti": [
+    "Až když jím neteče proud zátěže",
+    "Kdykoli, na vypínání proudu je stavěný",
+    "Jen v okamžiku, kdy vznikne zkrat",
+    "Jen když je síť plně zatížená"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Odpojovač se smí rozpojit, až když jím neteče proud zátěže. Nemá totiž zhášecí komoru, která by uhasila oblouk. Pod zátěží by mezi kontakty hořel dlouhý oblouk, popálil by obsluhu a zničil zařízení. Proud proto vždycky nejdřív přeruší vypínač.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "23-vc3"
+   ],
+   "omyly": [
+    "",
+    "Na vypínání proudu je stavěný vypínač. Odpojovač má obvod jen viditelně rozpojit.",
+    "Při zkratu teče proud úplně největší. Rozpojit odpojovač právě tehdy by bylo to nejhorší.",
+    "Plně zatížená síť znamená velký proud, a tedy i velký oblouk. Je to přesně naopak."
+   ]
+  },
+  {
+   "id": "23-c05",
+   "tema": "Rozvod elektřiny",
+   "text": "Který přístroj vysokého napětí umí bezpečně přerušit zkratový proud?",
+   "moznosti": [
+    "Vypínač",
+    "Odpojovač",
+    "Uzemňovač",
+    "Odpínač bez pojistek"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zkratový proud umí bezpečně přerušit vypínač. Má zhášecí komoru, ve které oblouk během okamžiku uhasne, a vypíná sám na povel ochrany. Zkratový proud bývá mnohonásobně větší než provozní, takže obyčejné kontakty na něj nestačí.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "23-vc3"
+   ],
+   "omyly": [
+    "",
+    "Odpojovač nemá zhášecí komoru a nepřeruší ani běžný proud zátěže, natož zkrat.",
+    "Uzemňovač jen spojí vypnuté zařízení se zemí, aby bylo bezpečné pro práci. Nic nevypíná.",
+    "Odpínač vypne jen běžný provozní proud. Zkrat by za něj musely přerušit pojistky a ty tu chybí."
+   ]
+  },
+  {
+   "id": "23-c06",
+   "tema": "Rozvod elektřiny",
+   "text": "Vypínač 22 kV je vypnutý. Proč se ještě rozpojí odpojovač?",
+   "moznosti": [
+    "Aby bylo rozpojení spolehlivé a viditelné",
+    "Aby se ušetřila energie na cívce vypínače",
+    "Aby napětí 22 kV kleslo na 230 V",
+    "Aby vypínač mohl rychleji vychladnout"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Odpojovač se rozpojí, aby bylo rozpojení spolehlivé a viditelné. Kontakty vypínače jsou schované v komoře, takže nepoznáš, jestli se opravdu rozpojily. Na odpojovači mezeru vidíš na vlastní oči a je dost velká, aby ji napětí nepřeskočilo. I potom se ale musí beznapětí ověřit.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "23-vc3"
+   ],
+   "omyly": [
+    "",
+    "Cívka vypínače odebírá málo a na odpojovači nezávisí. Jde o bezpečnost lidí, ne o úsporu.",
+    "Odpojovač napětí nesnižuje, jen přeruší cestu. Napětí mění transformátor.",
+    "Chladnutí vypínače odpojovač nijak nezrychlí. Mezera je tu kvůli lidem, kteří budou pracovat."
+   ]
+  },
+  {
+   "id": "23-c07",
+   "tema": "Rozvod elektřiny",
+   "text": "Čím začíná bezpečné odstavení transformátoru 22/0,4 kV?",
+   "moznosti": [
+    "Odlehčením a vypnutím strany 400 V",
+    "Uzemněním strany 22 kV",
+    "Rozpojením odpojovače pod zátěží",
+    "Přepnutím odbočky na nejvyšší stupeň"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Začíná se odlehčením a vypnutím strany 400 V. Bez zátěže teče stranou 22 kV jen nepatrný proud, takže se vypíná snadno. Potom přijde vypínač 22 kV a po něm odpojovač. Vše se zajistí, ověří se beznapětí a teprve pak se zařízení uzemní.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "23-vc4"
+   ],
+   "omyly": [
+    "",
+    "Uzemnit zařízení pod napětím znamená zkrat a oblouk. Uzemňuje se až po vypnutí a ověření.",
+    "Odpojovač pod zátěží se nesmí rozpojit nikdy, vznikl by dlouhý oblouk.",
+    "Přepnutím odbočky se napětí jen změní, nevypne. A přepíná se až bez napětí."
+   ]
+  },
+  {
+   "id": "23-c08",
+   "tema": "Rozvod elektřiny",
+   "text": "Zkoušečka potvrdila, že zařízení 22 kV je bez napětí. Co následuje před začátkem práce?",
+   "moznosti": [
+    "Uzemnit a zkratovat",
+    "Sundat zámky a tabulky",
+    "Hned začít pracovat",
+    "Zkusmo znovu zapnout"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Teď se zařízení uzemní a zkratuje. Zkoušečka řekla jen to, že napětí není v tuhle chvíli. Kdyby někdo omylem zapnul nebo se napětí indukovalo z okolí, uzemnění a zkrat ho svedou a ochrana vypne. Zem se připojuje jako první, aby byl člověk chráněný už při nasazování zkratovací soupravy.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "23-vc5"
+   ],
+   "omyly": [
+    "",
+    "Zámky a tabulky hlídají, aby nikdo nezapnul. Sundají se až po skončení práce.",
+    "Zkoušečka platí jen pro okamžik měření. Bez uzemnění a zkratování lidi nic nechrání před omylem druhých.",
+    "Zapnout na zkoušku znamená vrátit napětí tam, kde mají pracovat lidé. To se nesmí."
+   ]
+  },
+  {
+   "id": "23-c09",
+   "tema": "Rozvod elektřiny",
+   "text": "Proč se před prací na transformátoru vypíná a uzemňuje i strana 400 V?",
+   "moznosti": [
+    "Napětí odtud by se změnilo zpět na 22 kV",
+    "Strana 400 V by jinak ohřívala olej",
+    "Elektroměr by jinak počítal pozpátku",
+    "Ve vinutí 400 V by zůstal uložený náboj"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Napětí ze strany 400 V by se v transformátoru změnilo zpět na 22 kV. Převod platí i pozpátku, takže by stačil zapnutý záložní zdroj v areálu a na vypnuté straně by se objevilo smrtelné vysoké napětí. Proto se odpojují a uzemňují obě strany.",
+   "obtiznost": 3,
+   "cas": 60,
+   "vyklad": [
+    "23-vc6"
+   ],
+   "omyly": [
+    "",
+    "Olej se ohřívá, jen když vinutím teče proud. A teplý olej by lidi neohrozil, napětí ano.",
+    "Elektroměr s tím nesouvisí. Důležité je, odkud všude se může napětí vrátit.",
+    "Vinutí není kondenzátor, který by si schoval velký náboj. Nebezpečí přijde z jiného zdroje v areálu."
+   ]
+  },
+  {
+   "id": "23-c10",
+   "tema": "Rozvod elektřiny",
+   "text": "Proč mají důležité rozvodny dvě přívodní vedení a dva transformátory?",
+   "moznosti": [
+    "Při poruše jednoho převezme zátěž druhý",
+    "Napětí obou se sečte a stačí tenčí vodiče",
+    "Jeden pracuje ve dne a druhý v noci",
+    "Každý přenáší jednu půlvlnu napětí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Když má jedna větev poruchu, převezme zátěž druhá. Přívody i transformátory jsou zapojené vedle sebe a každý musí umět nést všechno sám. Říká se tomu pravidlo N − 1. Díky němu výpadek jednoho prvku nezhasne celé město a při opravě se dá dál svítit.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "23-vc7"
+   ],
+   "omyly": [
+    "",
+    "Transformátory vedle sebe pracují na stejném napětí, to se nesčítá. A tenčí vodiče by výpadek nezvládly.",
+    "Podle hodin se nestřídají. Smysl mají jen tehdy, když může druhý kdykoli zaskočit.",
+    "Každé vedení přenáší celou vlnu všech tří fází. Dělit si půlvlny nemůžou."
+   ]
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "Encyklopedie fyziky: Transformátor",
+   "url": "http://fyzika.jreichl.com/main.article/view/331-transformator"
+  },
+  {
+   "nazev": "Encyklopedie fyziky: Jednofázový transformátor",
+   "url": "http://fyzika.jreichl.com/main.article/view/332-jednofazovy-transformator"
+  },
+  {
+   "nazev": "Wikipedie: Transformátor, ztráty naprázdno a nakrátko",
+   "url": "https://cs.wikipedia.org/wiki/Transform%C3%A1tor"
+  },
+  {
+   "nazev": "Wikipedie: Buchholzovo relé",
+   "url": "https://cs.wikipedia.org/wiki/Buchholzovo_rel%C3%A9"
+  },
+  {
+   "nazev": "Schneider Electric: stárnutí papírové izolace transformátoru",
+   "url": "https://www.se.com/cz/cs/faqs/FAQ000276132"
+  },
+  {
+   "nazev": "Wikipedie: Odpojovač",
+   "url": "https://cs.wikipedia.org/wiki/Odpojova%C4%8D"
+  },
+  {
+   "nazev": "ČEPS: přenosová soustava České republiky",
+   "url": "https://www.ceps.cz/"
+  },
+  {
+   "nazev": "ČVUT, BBZ: Bezpečnost v elektrotechnice, pravidla bezpečné práce",
+   "url": "https://cw.felk.cvut.cz/courses/a6m33bez/materialy/stud%20material%20stazeny%20z%20Internetu/el_bezpecnost/BBZ.pdf"
+  }
+ ]
+}

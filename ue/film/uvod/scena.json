@@ -1,0 +1,20 @@
+{
+ "id": "uvod",
+ "zabery": [
+  {"soubor": "mesto1.mp4", "od": 0, "do": 6, "zisk": -12, "hlas": "mesto", "hlas_od": 0.35},
+  {"soubor": "marta1.mp4", "od": 0, "do": 4.875, "prolnuti": 0.5, "zisk": 3, "hlas": "marta", "hlas_od": 1.0},
+  {"soubor": "viktor1.mp4", "od": 0, "do": 5, "zisk": -6, "hlas": "viktor", "hlas_od": 0.4},
+  {"soubor": "salina2.mp4", "od": 0, "do": 6, "prolnuti": 0.5, "zisk": -14, "hlas": "mhd", "hlas_od": 0.6},
+  {"soubor": "kabina2.mp4", "od": 0.25, "do": 4.75, "zisk": -4, "hlas": "kabina", "hlas_od": 0.3},
+  {"soubor": "klubovna2.mp4", "od": 0, "do": 6, "prolnuti": 0.5, "zisk": -2, "hlas": "klubovna", "hlas_od": 0.6},
+  {"soubor": "mereni3.mp4", "od": 0.75, "do": 3.5, "zisk": -2, "hlas": "mereni", "hlas_od": 0.2},
+  {"soubor": "schema2.mp4", "od": 0.75, "do": 4.25, "zisk": -1},
+  {"soubor": "svetlo2.mp4", "od": 0.5, "do": 6, "zisk": 5, "hlas": "odmena", "hlas_od": 0.7},
+  {"soubor": "kapitoly1.mp4", "od": 0, "do": 2, "zisk": -9, "hlas": "kapitoly", "hlas_od": 0.3},
+  {"soubor": "kapitoly1.mp4", "od": 2, "do": 4, "zisk": -9},
+  {"soubor": "solar2.mp4", "od": 0.75, "do": 3, "zisk": 1},
+  {"soubor": "kapitoly1.mp4", "od": 6, "do": 8, "zisk": -9},
+  {"soubor": "cekani1.mp4", "od": 0.5, "do": 4, "prolnuti": 0.5, "zisk": -3, "hlas": "cekani", "hlas_od": 0.7}
+ ],
+ "smycka": {"konec": 10, "prolnuti": 1}
+}

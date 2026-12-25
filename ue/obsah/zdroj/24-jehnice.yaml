@@ -1,0 +1,292 @@
+mestska_cast: Brno-Jehnice
+nazev: Motor v pivovaru
+tema: Asynchronní motory, stykače a PLC
+popis: "Stáčecí linka se nedá zastavit, nové čerpadlo jen vrčí a míchadlo se rozbíhá samo. Asynchronní motor, stykač, frekvenční měnič a programovatelný automat v jedné hale."
+obtiznost: 3
+rvp:
+- "26-51-H/01 Elektrikář, okruh Elektrické stroje a zařízení: asynchronní motory, spouštění a řízení otáček"
+- "26-41-L/01 Mechanik elektrotechnik, okruh Číslicová technika a řízení: programovatelné automaty"
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnický základ: točivé magnetické pole a trojfázová soustava"
+cile:
+- "vypočítat synchronní otáčky a skluz a přečíst štítek motoru"
+- "vybrat stykač pro motor a vysvětlit samodržné zapojení a blokování"
+- "popsat, jak měnič řídí otáčky a proč se po vypnutí čeká"
+- "zapojit STOP tak, aby porucha vodiče stroj zastavila"
+postavy:
+  zdena: ["Zdena", "vedoucí stáčírny", "#be185d"]
+  ota: ["Ota", "údržbář", "#15803d"]
+uvod:
+- marta: "Jehnice, malý pivovar. Dnes ale stáčejí <b>bezinkovou limonádu</b> pro školní akademii. A linka se nedá zastavit."
+- viktor: "Nejde zastavit? To je přece splněný sen každého ředitele."
+- marta: "Do té doby, než dojdou lahve. A než někomu vtáhne rukáv."
+- ty: "Dodací list ze SidiVoltu: stykače, motor čerpadla a měnič. Všechno tam mají teprve <b>týden</b>."
+- marta: "Tak rychle, ale hlavně bezpečně. U strojů se nejdřív <b>zastavuje</b> a teprve potom přemýšlí."
+mise:
+- nazev: Linka bez brzdy
+  klient: Pivovar v Jehnicích
+  misto: ["stáčírna pivovaru", "průmysl"]
+  problem: "Dopravník lahví jede dál i po stisku STOP a nouzového tlačítka."
+  temata: ["Stykače a rozběh"]
+  rozhovor:
+  - zdena: "Mačkám STOP a ono to jede! Limonáda teče po podlaze a lahve padají jedna za druhou."
+  - viktor: "Nouzový hřib taky nic. Kontrolka zhasla, ale motor běží!"
+  - ty: "<b>Hlavní vypínač</b> rozvaděče, hned! … Stojí. Teď ho zamknout a ověřit, že je bez napětí. Potom hledáme proč."
+  - viktor: "STOP odpojil cívku, to jsme viděli. Tak proč to jelo dál?"
+  - ty: "Změříme hlavní kontakty stykače. Cívka je bez proudu, a přesto je mezi nimi skoro <b>nula ohmů</b>. Kontakty se svařily."
+  - ota: "Vždyť je týden starý! SidiVolt psal 25 ampérů a motor jich bere jen 15."
+  - ty: "Pod nálepkou je původní štítek. 25 ampérů platí pro kategorii <b>AC-1</b>, třeba pro topení. Pro motory je <b>AC-3</b> a tam zvládne jen 9."
+  - viktor: "Proč takový rozdíl? Ampér je snad ampér."
+  - ty: "Motor bere při rozběhu asi šestkrát víc než za chodu. Tady přes <b>90 ampérů</b>. Kontakty při sepnutí krátce odskočí a oblouk je roztaví."
+  - ota: "A k čemu nám pak byl nouzový hřib?"
+  - ty: "Přerušil stejnou cívku, takže svařený kontakt porazit nemohl. U nebezpečných strojů se dávají <b>dva stykače za sebou</b> a bezpečnostní relé hlídá, jestli oba odpadly."
+  poznamky:
+  - "Stroj, který nejde zastavit: <b>hlavní vypínač</b>, zamknout, ověřit beznapětí."
+  - "Stykač: cívka přitáhne kotvu a ta sepne <b>hlavní kontakty</b>. Bez proudu v cívce pružina kontakty rozpojí."
+  - "Pro motor s kotvou nakrátko vybírej stykač podle proudu v kategorii <b>AC-3</b>, ne AC-1."
+  - "<b>Samodržný kontakt</b> drží cívku po puštění tlačítka START. Po výpadku proudu se stroj sám nerozběhne."
+  - "Tepelné relé chrání motor před <b>přetížením</b>, pojistky nebo jistič před <b>zkratem</b>."
+  - "Dva stykače za sebou s hlídáním: když se jeden svaří, <b>druhý</b> stroj zastaví."
+  kroky:
+  - ["Vypnout hlavní vypínač", "Ticho. Jen limonáda kape."]
+  - ["Zamknout a ověřit beznapětí", "Zámek visí, zkoušečka mlčí."]
+  - ["Proměřit kontakty stykače", "Cívka bez proudu, kontakty 0 Ω."]
+  - ["Osadit stykače pro AC-3", "Dva za sebou, s hlídáním."]
+  odmena: 4300
+  dokonceno: "Linka zastaví na STOP i na hřib. Zdena si to vyzkoušela jedenáctkrát."
+- nazev: Čerpadlo, které jen vrčí
+  klient: Pivovar v Jehnicích
+  misto: ["strojovna pivovaru", "průmysl"]
+  problem: "Nový motor čerpadla vrčí, stojí a je z něj cítit spálený lak."
+  temata: ["Asynchronní motor"]
+  rozhovor:
+  - ota: "Ráno se točil, pak rána v rozvaděči a teď jen vrčí. Mám ho roztočit rukou?"
+  - ty: "Ne! Vypnout. Stojící motor pod napětím bere <b>záběrový proud</b> a za chvíli shoří."
+  - viktor: "Vypnuto a ověřeno. Jedna pojistka ze tří je přepálená. Dám novou a jedeme."
+  - ty: "Nejdřív zjistíme, <b>proč shořela</b>. A vysvětlení k tomu vrčení: bez jedné fáze nevznikne točivé pole, jen pulzuje na místě."
+  - viktor: "Ve svorkovnici jsou můstky do trojúhelníku. A na štítku stojí 230/400 voltů, trojúhelník/hvězda."
+  - ty: "To je ta chyba. V naší síti je mezi fázemi 400 voltů, takže <b>hvězda</b>. V trojúhelníku dostalo každé vinutí 400 voltů místo 230."
+  - viktor: "Přepojeno, nové pojistky, izolace změřená. Točí se! Ale voda neteče."
+  - ty: "Točí se <b>obráceně</b>. Vypnout, ověřit a prohodit <b>dvě fáze</b>."
+  - ota: "Teče! Ale jen tak na půl. A na štítku je napsáno: čtyři póly, 2 900 otáček."
+  - ty: "To nejde dohromady. Čtyřpólový motor má v síti 50 hertzů pole <b>1 500 otáček</b> za minutu a rotor běží o trochu pomaleji. Naměříme asi 1 440."
+  - viktor: "Takže štítek je opsaný z jiného motoru. Čerpadlo potřebuje dvoupólový!"
+  poznamky:
+  - "Synchronní otáčky: <b>n = 60 · f : p</b>, kde p je počet pólových dvojic. Pro 50 Hz: 3 000, 1 500, 1 000, 750."
+  - "<b>Skluz</b> = (synchronní otáčky − otáčky rotoru) : synchronní otáčky."
+  - "Smysl otáčení změníš prohozením <b>dvou fází</b>, po vypnutí a ověření."
+  - "Štítek 230/400 V, trojúhelník/hvězda: v síti 400 V se zapojí do <b>hvězdy</b>."
+  - "Vypadlá fáze: stojící motor vrčí a nerozběhne se, běžící se <b>přehřívá</b>."
+  - "Než vyměníš pojistku, zjisti, <b>proč shořela</b>."
+  kroky:
+  - ["Vypnout a najít přepálenou pojistku", "Dvě fáze ze tří. Proto to vrčení."]
+  - ["Přepojit svorkovnici do hvězdy", "Jinak dané můstky, velký rozdíl."]
+  - ["Opravit smysl otáčení", "Dvě fáze prohozené, voda teče."]
+  - ["Změřit otáčky", "1 440. Štítek lže o polovinu."]
+  odmena: 4400
+  dokonceno: "Čerpadlo dostalo dvoupólový motor od poctivého výrobce. A Ota nový zvyk: čte štítky lupou."
+- nazev: Míchadlo na dálku
+  klient: Pivovar v Jehnicích
+  misto: ["varna pivovaru", "průmysl"]
+  problem: "Míchadlo se po výpadku proudu samo rozběhlo a STOP občas nereaguje."
+  temata: ["Měniče a PLC"]
+  rozhovor:
+  - ota: "Včera zablikalo světlo a míchadlo se rozjelo samo. Stál jsem vedle. Kdybych myl nádrž zevnitř…"
+  - ty: "To už se nesmí stát. Vypnout, zamknout a dokud to nevyřešíme, nikdo do nádrže nevleze."
+  - viktor: "Vypnuto. Sundám kryt měniče a podíváme se dovnitř."
+  - ty: "Počkej! V <b>kondenzátorech</b> měniče zůstává po vypnutí přes 500 voltů. V návodu je napsáno pět minut a pak ještě <b>změřit</b>."
+  - viktor: "Pět minut. Tak povídej, co je uvnitř."
+  - ty: "<b>Usměrňovač</b> udělá ze sítě stejnosměrné napětí, kondenzátory ho vyhladí a <b>střídač</b> z něj poskládá nové třífázové. S kmitočtem, jaký chceme."
+  - viktor: "Takže při 25 hertzech se motor točí napůl. A napětí?"
+  - ty: "Klesne taky na polovinu. Poměr <b>napětí a kmitočtu</b> se drží stejný, jinak by se jádro motoru přesytilo."
+  - ota: "V nastavení je zapnutý automatický restart. A STOP vede do PLC jako <b>spínací</b> kontakt. Ten drát je ulomený."
+  - ty: "A PLC se nic nedozvědělo. STOP patří na <b>rozpínací</b> kontakt: když se drát přetrhne, stroj se zastaví, místo aby neposlouchal."
+  - viktor: "A nouzový hřib napíšu do programu!"
+  - ty: "Nouzové zastavení nesmí stát jen na běžném programu. Vede přes <b>bezpečnostní relé</b> a odblokování hřibu samo o sobě nic nespustí."
+  poznamky:
+  - "Měnič: <b>usměrňovač, meziobvod s kondenzátory, střídač</b>. Otáčky řídí kmitočtem i napětím."
+  - "Po vypnutí měniče počkej dobu z návodu a <b>ověř měřením</b>, že je meziobvod vybitý."
+  - "PLC pracuje v cyklech: <b>přečte vstupy, provede program, zapíše výstupy</b>."
+  - "<b>STOP na rozpínací kontakt</b>: přetržený vodič stroj zastaví."
+  - "Nouzové zastavení vede přes <b>bezpečnostní obvod</b>, ne jen přes program běžného PLC."
+  - "Automatický restart nepatří tam, kde může rozběh <b>někoho zranit</b>."
+  kroky:
+  - ["Vypnout, počkat a změřit meziobvod", "Pět minut, pak 3 V. Můžeme."]
+  - ["Zrušit automatický restart", "Po výpadku čeká na START."]
+  - ["Přepojit STOP na rozpínací kontakt", "Utržený drát už stroj zastaví."]
+  - ["Doplnit bezpečnostní relé", "Hřib má vlastní cestu."]
+  odmena: 4700
+  dokonceno: "Míchadlo míchá, jen když má. Ota dostal zámek na vypínač a klíč nosí v zapnuté kapse."
+- nazev: Přejímka linky a balík navíc
+  klient: Pivovar v Jehnicích
+  misto: ["stáčírna pivovaru", "průmysl"]
+  problem: "Linka má projít zkouškou před večerní akademií. A ve skladu leží balík, který sem nepatří."
+  temata: ["Asynchronní motor", "Stykače a rozběh", "Měniče a PLC"]
+  rozhovor:
+  - zdena: "Za tři hodiny mají přijet děti s učiteli a potřebují osm set lahví. Stihneme to?"
+  - ty: "Nejdřív zkoušky, potom lahve. Začneme <b>zastavením</b>. Kdo neumí zastavit, nesmí startovat."
+  - viktor: "STOP: stojí. Hřib: stojí. Odblokuju hřib a… nic se neděje. Správně?"
+  - ty: "Správně. Rozběhnout se smí až na <b>START</b>. A teď vypneme přívod, jako by vypadl proud."
+  - ota: "Zapnuto. Linka stojí a čeká. Krása."
+  - viktor: "Velký kompresor vedle startuje <b>hvězda–trojúhelník</b>. Proč ne rovnou?"
+  - ty: "Ve hvězdě bere ze sítě <b>třetinu proudu</b>, takže světla nepohasnou. Má ale i třetinový moment, proto se rozbíhá odlehčený."
+  - viktor: "A pasterizační čerpadlo jsme měničem stáhli na 80 procent otáček. Příkon klesl na polovinu!"
+  - zdena: "To mi budete muset vysvětlit u kávy. Teď ještě jedno: řidič SidiVoltu tu <b>nechal cizí balík</b>."
+  - viktor: "Adresa: vozovna Komín. Uvnitř <b>výkonový modul IGBT</b>, 1 200 voltů. A je nějak lehký."
+  - marta: "Jestli tohle dali do trolejbusu, potřebuji vás ve vozovně dřív, než s ním někdo vyjede."
+  poznamky:
+  - "Přejímka stroje začíná <b>zkouškou zastavení</b>: STOP, nouzové zastavení, výpadek napájení."
+  - "Hvězda–trojúhelník: ve hvězdě <b>třetina proudu ze sítě i třetina momentu</b>."
+  - "Příkon čerpadla a ventilátoru klesá zhruba s <b>třetí mocninou otáček</b>: 0,8³ je asi 0,51."
+  kroky:
+  - ["Vyzkoušet STOP a nouzové zastavení", "Stojí. Pokaždé.", "Stykače a rozběh"]
+  - ["Porovnat proudy se štítky motorů", "Všechny tři fáze stejné.", "Asynchronní motor"]
+  - ["Nasimulovat výpadek proudu", "Nic se samo nerozběhlo.", "Měniče a PLC"]
+  - ["Nastavit tepelná relé", "Na jmenovitý proud každého motoru.", "Stykače a rozběh"]
+  - ["Změřit otáčky čerpadel", "Štítek i otáčkoměr souhlasí.", "Asynchronní motor"]
+  - ["Zálohovat program a nastavení", "Kopie visí i ve skříni.", "Měniče a PLC"]
+  odmena: 7000
+  dokonceno: "Osm set lahví stihli o dvacet minut dřív. Jedna zůstala Viktorovi. Bezinková."
+otazky:
+  "Asynchronní motor":
+  - o: "Čtyřpólový motor je připojený k síti 50 Hz. Jaké má synchronní otáčky?"
+    s: "1 500 ot/min"
+    n: ["3 000 ot/min", "1 000 ot/min", "750 ot/min"]
+    vyp: "60 * 50 / 2"
+    d: 1
+  - o: "Točivé pole má 1 500 ot/min, rotor se točí 1 440 ot/min. Jaký je skluz?"
+    s: "4 %"
+    n: ["6 %", "2,5 %", "96 %"]
+    vyp: "(1500 - 1440) / 1500 * 100"
+    d: 2
+  - o: "Proč se rotor asynchronního motoru netočí stejně rychle jako pole statoru?"
+    s: "Bez skluzu by se v rotoru nic neindukovalo"
+    n: ["Ložiska by takovou rychlost nevydržela", "Rotor má méně pólů než stator", "Síť by mu nestačila dodat napětí"]
+    d: 2
+  - o: "Třífázový motor se točí obráceně. Jak to opravíš?"
+    s: "Po vypnutí prohodím dvě fáze"
+    n: ["Po vypnutí posunu všechny tři fáze o jednu", "Přepojím ho z hvězdy do trojúhelníku", "Prohodím fázi se středním vodičem"]
+    d: 1
+  - o: "Proč je motor s kotvou nakrátko tak spolehlivý?"
+    s: "Nemá kartáče ani komutátor"
+    n: ["Má rotor z trvalého magnetu", "Točí se přesně synchronně", "Nepotřebuje chlazení"]
+    d: 1
+  - o: "Na štítku motoru je 230/400 V, trojúhelník/hvězda. Jak ho zapojíš do sítě 3 × 400 V?"
+    s: "Do hvězdy"
+    n: ["Do trojúhelníku", "Mezi dvě fáze", "Do naší sítě nejde zapojit"]
+    d: 2
+  - o: "Zatíženému motoru za chodu vypadne jedna fáze. Co se obvykle stane?"
+    s: "Bere větší proud a přehřívá se"
+    n: ["Začne se točit na druhou stranu", "Zrychlí, protože má menší odpor", "Poběží stejně, jen tišeji"]
+    d: 2
+  - o: "Motor má na hřídeli výkon 4 kW a účinnost 80 %. Jaký činný příkon bere ze sítě?"
+    s: "5 kW"
+    n: ["3,2 kW", "4 kW", "4,8 kW"]
+    vyp: "4 / 0.8"
+    d: 2
+  - o: "Jaký proud bere motor s kotvou nakrátko při přímém rozběhu?"
+    s: "Několikanásobek jmenovitého"
+    n: ["Přesně jmenovitý", "Asi polovinu jmenovitého", "Téměř žádný, dokud se neroztočí"]
+    d: 1
+  - o: "Na štítku motoru stojí: 4 póly, 50 Hz, 2 900 ot/min. Co je špatně?"
+    s: "Čtyři póly znamenají otáčky pod 1 500"
+    n: ["Čtyřpólový motor potřebuje čtyři fáze", "Motor na 50 Hz má mít přesně 3 000 otáček", "Se čtyřmi póly má mít přes 6 000 otáček"]
+    d: 3
+  "Stykače a rozběh":
+  - o: "Co ve stykači sepne hlavní kontakty?"
+    s: "Elektromagnet"
+    n: ["Dvojkov ohřátý proudem", "Stlačený vzduch", "Pružina po stisku páčky"]
+    d: 1
+  - o: "Proč motor běží dál, i když se tlačítko START pustí?"
+    s: "Cívku drží pomocný kontakt stykače"
+    n: ["Tlačítko zůstane uvnitř zaseknuté", "Motor si vyrábí proud pro cívku sám", "Kontakty podrží tepelné relé"]
+    d: 1
+  - o: "Vypadl a zase naskočil proud. Proč se stroj se samodržným zapojením sám nerozběhne?"
+    s: "Stykač odpadl a čeká na nový START"
+    n: ["Vypadla pojistka v každé fázi", "Tepelné relé čeká na vychladnutí", "Motor ztratil svůj magnetismus"]
+    d: 2
+  - o: "Podle čeho poznáš, že stykač výkonově stačí pro motor s kotvou nakrátko?"
+    s: "Podle proudu v kategorii AC-3"
+    n: ["Podle proudu v kategorii AC-1", "Podle největšího proudu na krytu", "Podle napětí ovládací cívky a rozměrů"]
+    d: 2
+  - o: "Cívka stykače je bez napětí, a motor přesto běží. Co se nejspíš stalo?"
+    s: "Svařily se hlavní kontakty"
+    n: ["Přepálila se cívka stykače", "Tepelné relé je nastavené nízko", "Motor má příliš malý skluz"]
+    d: 2
+  - o: "Před čím chrání motor tepelné nadproudové relé?"
+    s: "Před přetížením"
+    n: ["Před zkratem v přívodu", "Před úrazem obsluhy při dotyku", "Před přepětím při bouřce"]
+    d: 1
+  - o: "Motor je připojený přímo přes stykač. Na jaký proud nastavíš jeho tepelné relé?"
+    s: "Na jmenovitý proud motoru"
+    n: ["Na záběrový proud motoru", "Na proud hlavního jističe", "Na dvojnásobek proudu ze štítku"]
+    d: 2
+  - o: "Motor bere při přímém rozběhu v trojúhelníku ze sítě 90 A. Kolik vezme při rozběhu ve hvězdě?"
+    s: "30 A"
+    n: ["45 A", "52 A", "90 A"]
+    vyp: "90 / 3"
+    d: 2
+  - o: "Jakou nevýhodu má rozběh hvězda–trojúhelník?"
+    s: "Záběrový moment klesne na třetinu"
+    n: ["Motor se rozběhne opačným směrem", "Proud ze sítě se ztrojnásobí", "Motor pak nedosáhne plného výkonu"]
+    d: 3
+  - o: "Proč se stykače pro chod vpřed a vzad navzájem blokují?"
+    s: "Současné sepnutí by zkratovalo dvě fáze"
+    n: ["Motor by se točil oběma směry napůl", "Motor by běžel dvojnásobnou rychlostí", "Cívky by se navzájem odmagnetovaly"]
+    d: 2
+  "Měniče a PLC":
+  - o: "Čím řídí frekvenční měnič otáčky asynchronního motoru?"
+    s: "Změnou kmitočtu a napětí"
+    n: ["Změnou počtu pólů motoru", "Odporem zařazeným do přívodu", "Rychlým střídáním hvězdy a trojúhelníku"]
+    d: 1
+  - o: "Čtyřpólový motor napájí měnič kmitočtem 30 Hz. Jaké jsou synchronní otáčky?"
+    s: "900 ot/min"
+    n: ["450 ot/min", "1 500 ot/min", "1 800 ot/min"]
+    vyp: "60 * 30 / 2"
+    d: 2
+  - o: "Motor má při 50 Hz napětí 400 V. Jaké mu dá měnič při 25 Hz, když drží stejný poměr U/f?"
+    s: "200 V"
+    n: ["100 V", "400 V", "800 V"]
+    vyp: "400 / 50 * 25"
+    d: 2
+  - o: "Příkon čerpadla roste s třetí mocninou otáček. Kolik z plného příkonu bere při 80 % otáček?"
+    s: "Asi 51 %"
+    n: ["Asi 80 %", "Asi 64 %", "Asi 20 %"]
+    vyp: "0.8 ** 3 * 100"
+    d: 3
+  - o: "Proč se po vypnutí měniče musí před otevřením počkat a pak ještě měřit?"
+    s: "V kondenzátorech zůstává nebezpečné napětí"
+    n: ["Procesor musí nejdřív dokončit program", "Motor by se jinak rozběhl opačným směrem", "Ventilátor musí nejdřív úplně doběhnout"]
+    d: 1
+  - o: "Co dělá PLC v každém cyklu programu?"
+    s: "Přečte vstupy, provede program, zapíše výstupy"
+    n: ["Zapíše výstupy, smaže program, přečte vstupy", "Provede program, vypne se a znovu se zapne", "Přečte výstupy, provede program, zapíše vstupy"]
+    d: 1
+  - o: "Proč se tlačítko STOP zapojuje na rozpínací kontakt?"
+    s: "Přetržený vodič pak stroj zastaví"
+    n: ["Rozpínací kontakt vydrží větší proud", "PLC spínací kontakt neumí přečíst", "Stroj se pak zastaví rychleji"]
+    d: 2
+  - o: "Proč nestačí mít nouzové zastavení jen v programu běžného PLC?"
+    s: "Chyba programu nebo výstupu by ho vyřadila"
+    n: ["Program by kvůli tomu spotřeboval víc energie", "PLC čte jen vstupy z čidel, ne z tlačítek", "Nouzové tlačítko má příliš vysoké napětí"]
+    d: 3
+  - o: "Obsluha odblokuje nouzové tlačítko. Co má stroj udělat?"
+    s: "Stát a čekat na nový povel START"
+    n: ["Hned se znovu rozběhnout", "Rozběhnout se pomalu po 10 sekundách", "Vrátit se samočinně do výchozí polohy"]
+    d: 1
+  - o: "Čerpadlo smí běžet, jen když je v nádrži dost vody a není porucha. Jak to zapíšeš v programu?"
+    s: "voda AND NOT porucha"
+    n: ["voda OR porucha", "voda AND porucha", "NOT voda OR porucha"]
+    d: 2
+zaver:
+- zdena: "Akademie má limonádu a já mám linku, která poslouchá. Děkuji."
+- ota: "A já tenhle falešný stykač přibiju na nástěnku. Pro výstrahu."
+- viktor: "Ty moduly do Komína… V dodacím listu stojí šest kusů a v balíku je jen jeden."
+- ty: "Takže <b>pět</b> jich už do vozovny dorazilo."
+- marta: "A zítra ráno má z vozovny vyjet opravený <b>trolejbus</b>. Nasedat, jedeme do Komína."
+zdroje:
+- ["Wikipedie: Asynchronní motor", "https://cs.wikipedia.org/wiki/Asynchronn%C3%AD_motor"]
+- ["Encyklopedie fyziky: Trojfázový elektromotor", "http://fyzika.jreichl.com/main.article/view/330-trojfazovy-elektromotor"]
+- ["ABB: Stykače a tepelná nadproudová relé, katalog s kategoriemi užití", "https://library.e.abb.com/public/d45e937d3cfaa7d3c12579f400289cec/01_katalog_Stykace_Tepelna%20nadproudova%20rele_Prislusenstvi_2011_CZ.pdf"]
+- ["ABB: Frekvenční měnič ACS150, uživatelská příručka", "https://library.e.abb.com/public/860d2744a96e4b6cc125770e002a7888/ACS150_UM_Rev_B_CZ.pdf"]
+- ["Eaton: návod k měniči, nouzové vypnutí a zastavení", "https://es-assets.eaton.com/DOCUMENTATION/AWB_MANUALS/MN04020001Z_CZ.pdf"]
+- ["Wikipedie: Programovatelný logický automat", "https://cs.wikipedia.org/wiki/Programovateln%C3%BD_logick%C3%BD_automat"]

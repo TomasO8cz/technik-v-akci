@@ -1,0 +1,146 @@
+{
+ "id": "16-chrlice",
+ "nazev": "Logika přejezdu",
+ "delka_s": 28.25,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 4.77,
+   "text": "Chrlice. Železniční spolek tu\nmá cvičný přejezd pro školy.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 4.81,
+   "do": 8.03,
+   "text": "Závory zůstávají nahoře, i když jede vlak.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 8.08,
+   "do": 10.68,
+   "text": "Takže stačí prohodit dva dráty?",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 10.73,
+   "do": 13.59,
+   "text": "Možná. A možná je špatně celá logika.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 13.63,
+   "do": 17.34,
+   "text": "Na skutečném přejezdu smějí\npracovat jen specialisté dráhy,",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 17.38,
+   "do": 19.57,
+   "text": "tady se to můžete v klidu naučit.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 19.62,
+   "do": 23.39,
+   "text": "Jedničky a nuly. Buď to\nplatí, nebo neplatí.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 23.44,
+   "do": 27.24,
+   "text": "A mějte oči otevřené.\nZ Chrlic expeduje SidiVolt.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "16-uvod-0",
+   "od": 0.7,
+   "delka": 7.03,
+   "kdo": "marta",
+   "text": "Chrlice. Železniční spolek tu má cvičný přejezd pro školy. Závory zůstávají nahoře, i když jede vlak."
+  },
+  {
+   "id": "16-uvod-1",
+   "od": 8.08,
+   "delka": 2.3,
+   "kdo": "viktor",
+   "text": "Takže stačí prohodit dva dráty?"
+  },
+  {
+   "id": "16-uvod-2",
+   "od": 10.73,
+   "delka": 8.54,
+   "kdo": "marta",
+   "text": "Možná. A možná je špatně celá logika. Na skutečném přejezdu smějí pracovat jen specialisté dráhy, tady se to můžete v klidu naučit."
+  },
+  {
+   "id": "16-uvod-3",
+   "od": 19.62,
+   "delka": 3.47,
+   "kdo": "ty",
+   "text": "Jedničky a nuly. Buď to platí, nebo neplatí."
+  },
+  {
+   "id": "16-uvod-4",
+   "od": 23.44,
+   "delka": 3.5,
+   "kdo": "marta",
+   "text": "A mějte oči otevřené. Z Chrlic expeduje SidiVolt."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "16-chrlice_0.mp4",
+   "od": 0.15,
+   "delka": 3.958
+  },
+  {
+   "replika": "0b",
+   "soubor": "16-chrlice_0.mp4",
+   "od": 4.733,
+   "delka": 3.958
+  },
+  {
+   "replika": "1",
+   "soubor": "16-chrlice_0.mp4",
+   "od": 9.233,
+   "delka": 2.625
+  },
+  {
+   "replika": "2a",
+   "soubor": "16-chrlice_0.mp4",
+   "od": 12.983,
+   "delka": 4.458
+  },
+  {
+   "replika": "2b",
+   "soubor": "16-chrlice_1.mp4",
+   "od": 0.15,
+   "delka": 4.458
+  },
+  {
+   "replika": "3",
+   "soubor": "16-chrlice_1.mp4",
+   "od": 5.775,
+   "delka": 3.792
+  },
+  {
+   "replika": "4",
+   "soubor": "16-chrlice_1.mp4",
+   "od": 10.833,
+   "delka": 5.0
+  }
+ ]
+}

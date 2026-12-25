@@ -1,0 +1,158 @@
+{
+ "cervena": {
+  "barva": "#d3221a",
+  "drsnost": 0.32,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "bila": {
+  "barva": "#f1f1ee",
+  "drsnost": 0.32,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "cerna": {
+  "barva": "#1d1c1b",
+  "drsnost": 0.3,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "tmavoseda": {
+  "barva": "#4a4746",
+  "drsnost": 0.38,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "svetleseda": {
+  "barva": "#cdcecd",
+  "drsnost": 0.4,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "seda": {
+  "barva": "#a9a9a8",
+  "drsnost": 0.45,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "sklo": {
+  "barva": "#2c3a40",
+  "drsnost": 0.05,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "podvozek": {
+  "barva": "#262524",
+  "drsnost": 0.85,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "kov": {
+  "barva": "#b9bbbd",
+  "drsnost": 0.35,
+  "kov": 0.7,
+  "svitivost": 0.0
+ },
+ "mech": {
+  "barva": "#6f7072",
+  "drsnost": 0.75,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "zluta": {
+  "barva": "#f0b400",
+  "drsnost": 0.4,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "oranzova": {
+  "barva": "#f07a12",
+  "drsnost": 0.3,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "svetla_predni": {
+  "barva": "#f4f8ff",
+  "drsnost": 0.12,
+  "kov": 0.0,
+  "svitivost": 1.5
+ },
+ "svetla_zadni": {
+  "barva": "#c4100c",
+  "drsnost": 0.15,
+  "kov": 0.0,
+  "svitivost": 0.8
+ },
+ "displej": {
+  "barva": "#0c0f0d",
+  "drsnost": 0.15,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "int_stena": {
+  "barva": "#d3d6d6",
+  "drsnost": 0.55,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "int_strop": {
+  "barva": "#e9eaea",
+  "drsnost": 0.6,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "int_podlaha": {
+  "barva": "#4c5055",
+  "drsnost": 0.8,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "int_tmava": {
+  "barva": "#2b2d30",
+  "drsnost": 0.6,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "int_svetlo": {
+  "barva": "#fbfaf2",
+  "drsnost": 0.3,
+  "kov": 0.0,
+  "svitivost": 1.2
+ },
+ "sedak": {
+  "barva": "#b3202a",
+  "drsnost": 0.9,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "sedak2": {
+  "barva": "#2f4a6e",
+  "drsnost": 0.9,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "sedak3": {
+  "barva": "#6d5a5c",
+  "drsnost": 0.9,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "sed_skorepina": {
+  "barva": "#596168",
+  "drsnost": 0.45,
+  "kov": 0.0,
+  "svitivost": 0.0
+ },
+ "tyc": {
+  "barva": "#c3c6c8",
+  "drsnost": 0.3,
+  "kov": 0.8,
+  "svitivost": 0.0
+ },
+ "obrazovka": {
+  "barva": "#2f6fb0",
+  "drsnost": 0.2,
+  "kov": 0.0,
+  "svitivost": 1.0
+ }
+}

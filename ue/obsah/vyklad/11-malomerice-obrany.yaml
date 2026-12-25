@@ -1,0 +1,212 @@
+karty:
+  va1:
+    nazev: "Efektivní hodnota"
+    text: "Střídavý proud se pořád mění: chvíli teče jedním směrem, chvíli druhým. Obyčejný průměr by vyšel nula, a přesto topení hřeje. Proto se měří podle účinku. <b>Efektivní hodnota</b> porovnává střídavý proud se stejnosměrným podle toho, jak hřejí stejný odpor. Najdeš ji na štítcích a ukazují ji měřicí přístroje. I těch 230 V v zásuvce je efektivních."
+  va2:
+    nazev: "Vrchol sinusovky"
+    text: "Nejvyšší bod sinusovky je <b>maximální hodnota</b>. Je vždy větší než efektivní, a to √2krát, tedy 1,414krát: <b>Uₘ = √2 · U</b>. Pro proud platí totéž, Iₘ = √2 · I. Zpátky z vrcholu na efektivní hodnotu odmocninou ze dvou <b>dělíš</b>. Součástka připojená na síť musí snést vrchol, a ještě mít rezervu."
+    priklad: "Efektivních 12 V: Uₘ = 1,414 · 12 V = 17 V. Vrchol 28,3 A: I = 28,3 A / 1,414 = 20 A."
+  va3:
+    nazev: "Perioda a kmitočet"
+    text: "Jeden celý kmit má kladnou a zápornou půlvlnu a trvá jednu <b>periodu T</b>. Napětí při něm projde nulou dvakrát, jednou cestou dolů a jednou nahoru. Počet kmitů za sekundu je <b>kmitočet f</b> v hertzech (Hz). Platí <b>T = 1 / f</b> a <b>f = 1 / T</b>. Čas dosazuj v sekundách, tisíc milisekund je jedna sekunda."
+    priklad: "f = 250 Hz: T = 1 / 250 Hz = 0,004 s, tedy 4 ms. Zpátky: 1 / 0,004 s = 250 Hz."
+  va4:
+    nazev: "Čtení z osciloskopu"
+    text: "Osciloskop kreslí, jak se napětí mění v čase. Vodorovně běží čas a obrazovka je rozdělená na <b>dílky</b>. Nastavení říká, kolik času je jeden dílek. Spočítej dílky, které zabere jeden celý kmit, a vynásob je časem na dílek. Dostaneš periodu a z ní kmitočet <b>f = 1 / T</b>."
+    priklad: "Kmit zabere 5 dílků po 2 ms: T = 5 · 2 ms = 10 ms, f = 1 / 0,01 s = 100 Hz."
+  va5:
+    nazev: "Odkud se bere sinusovka"
+    text: "V elektrárně se točí rotor s magnetickým polem a okolo stojí cívky. Napětí v cívce závisí na tom, jak rychle se v ní pole právě mění. Při <b>rovnoměrném otáčení</b> to plynule roste, klesá a mění znaménko přesně podle funkce sinus. Takový průběh se dobře transformuje a neobsahuje rušivé vyšší kmitočty."
+  va6:
+    nazev: "Úhlový kmitočet"
+    text: "Jeden kmit odpovídá jedné celé otáčce dvoupólového generátoru. Celá otáčka je v radiánech 2π, asi 6,28. <b>Úhlový kmitočet</b> ω (omega) říká, kolik radiánů proběhne za sekundu: <b>ω = 2π · f</b>. Jednotkou je radián za sekundu. Hodí se do vzorců pro cívku a kondenzátor."
+    priklad: "f = 10 Hz: ω = 2 · 3,14 · 10 = 62,8 rad/s."
+  va7:
+    nazev: "Dvě vlny a jejich fáze"
+    text: "<b>Fáze</b> říká, ve které části kmitu vlna právě je. Celý kmit má 360 stupňů. Když jsou dvě stejné vlny ve fázi, vrcholí spolu. Při <b>opačné fázi</b>, tedy posunu 180 stupňů, má jedna vrchol přesně ve chvíli, kdy druhá důl. V sérii se okamžitá napětí zdrojů sčítají i se znaménkem. Kmitočet se tím nemění."
+  vb1:
+    nazev: "Reaktance cívky"
+    text: "Cívka brání změnám proudu. Střídavý proud se mění pořád, a tak mu cívka klade zdánlivý odpor zvaný <b>reaktance</b>. Měří se v ohmech: <b>X_L = 2π · f · L</b>. L je indukčnost v henry (H). Čím vyšší kmitočet, tím rychlejší změny a tím větší reaktance. Stejnosměrnému proudu klade cívka jen odpor drátu."
+    priklad: "L = 0,02 H, f = 100 Hz: X_L = 2 · 3,14 · 100 · 0,02 = 12,56 Ω."
+  vb2:
+    nazev: "Reaktance kondenzátoru"
+    text: "Kondenzátor se střídavým proudem pořád nabíjí a vybíjí. Čím vyšší kmitočet nebo větší kapacita, tím snáz proud teče a tím menší je jeho <b>reaktance</b>: <b>X_C = 1 / (2π · f · C)</b>. Kmitočet je ve jmenovateli, takže trojnásobný kmitočet znamená třetinovou reaktanci. Kapacitu dosaď ve faradech, 1 µF je 0,000001 F."
+    priklad: "C = 20 µF, f = 100 Hz: X_C = 1 / (2 · 3,14 · 100 · 0,00002) = 79,6 Ω."
+  vb3:
+    nazev: "Kondenzátor na baterii"
+    text: "Stejnosměrné napětí nekmitá, jeho kmitočet je <b>nula</b>. Kondenzátor se po připojení jen jednou nabije. Mezi jeho deskami je izolant, kterým proud neprojde. Ve vzorci <b>X_C = 1 / (2π · f · C)</b> je pak dole nula. Čím menší číslo dole, tím větší výsledek, a pro nulu roste nade všechny meze."
+  vb4:
+    nazev: "Impedance, sčítání do pravého úhlu"
+    text: "V sériovém obvodu teče odporem i cívkou stejný proud, ale jejich napětí nevrcholí naráz. Jsou posunutá o čtvrt periody. Proto se odpor R a reaktance X nesčítají obyčejně, ale jako strany <b>pravoúhlého trojúhelníku</b>. Celkový odpor střídavému proudu se jmenuje <b>impedance</b>: <b>Z = √(R² + X²)</b>."
+    priklad: "R = 9 Ω, X = 12 Ω: Z = √(9² + 12²) = 15 Ω. Obyčejný součet 21 Ω by byl špatně."
+  vb5:
+    nazev: "Kdo koho předbíhá"
+    text: "Na <b>rezistoru</b> jdou napětí a proud spolu, posun φ (fí) je nula. <b>Cívka</b> změně proudu brání, takže proud vrcholí o čtvrt periody později než napětí. Do <b>kondenzátoru</b> musí proud nejdřív natéct, a teprve pak na něm napětí vzroste, takže proud je napřed. Čtvrt periody je 90 stupňů."
+  vb6:
+    nazev: "Činný výkon a cos φ"
+    text: "Skutečnou práci koná <b>činný výkon P = U · I · cos φ</b>, ve wattech. Kosinus posunu říká, jaká část proudu opravdu pracuje. Pro posun 0 stupňů je 1, pro 90 stupňů je 0. Ideální cívka a kondenzátor si energii čtvrt periody berou a čtvrt periody ji vracejí. Součin U · I bez kosinu je zdánlivý výkon ve voltampérech."
+    priklad: "U = 100 V, I = 3 A, cos φ = 0,8: P = 100 V · 3 A · 0,8 = 240 W."
+  vb7:
+    nazev: "Součástka v sérii jako síto"
+    text: "Hudba je směs kmitočtů: basy mají nízké, výšky vysoké. Součástka zapojená <b>v sérii</b> s reproduktorem stojí proudu v cestě. Kmitočty, pro které má malou reaktanci, pustí. Ty, pro které ji má velkou, skoro zadrží. Cívce reaktance s kmitočtem roste, kondenzátoru klesá. Z toho se skládá <b>výhybka</b>."
+  vc1:
+    nazev: "Co je rezonance"
+    text: "V sériovém obvodu působí napětí na cívce a na kondenzátoru přesně <b>proti sobě</b>, takže se jejich reaktance odečítají: X = X_L − X_C. S kmitočtem jedna roste a druhá klesá. Na jednom jediném kmitočtu vyjde rozdíl <b>nula</b>. To je <b>rezonance</b>. V cestě pak zbude jen odpor drátu a proud je největší."
+  vc2:
+    nazev: "Rezonanční kmitočet"
+    text: "Kmitočet rezonance určují jen indukčnost a kapacita: <b>f₀ = 1 / (2π · √(L · C))</b>. Dosaď L v henry a C ve faradech. Mili je tisícina, mikro miliontina, nano miliardtina a piko tisícina nano. Nejdřív vynásob L a C, pak odmocni, vynásob 2π a nakonec vezmi převrácenou hodnotu."
+    priklad: "L = 0,01 H, C = 0,000001 F: √(0,01 · 0,000001) = 0,0001. Pak f₀ = 1 / (2 · 3,14 · 0,0001) = 1 592 Hz."
+  vc3:
+    nazev: "Jak se ladí"
+    text: "Větší indukčnost nebo kapacita obvod zpomalí a jeho rezonanční kmitočet klesne. Ve vzorci <b>f₀ = 1 / (2π · √(L · C))</b> jsou ale pod <b>odmocninou</b>, takže kmitočet klesá pomaleji než kapacita roste. Odpor v tom vzorci není, ten mění jen ostrost ladění."
+    priklad: "Kapacita devětkrát větší: √9 = 3, kmitočet klesne na třetinu."
+  vc4:
+    nazev: "Víc voltů, než dává zdroj"
+    text: "Napětí na součástce je reaktance krát proud, <b>U = X · I</b>. Když je obvod v <b>sériové rezonanci</b>, proud brzdí jen malý odpor, takže je velký. Na cívce i na kondenzátoru pak může být mnohokrát víc voltů než na zdroji. Navenek se obě napětí vyruší, ale kondenzátor je musí vydržet a na dotyk jsou nebezpečná."
+    priklad: "Zdroj 2 V, odpor 4 Ω, proud 0,5 A, X_C = 100 Ω: na kondenzátoru je 100 Ω · 0,5 A = 50 V."
+  vc5:
+    nazev: "Cívka a kondenzátor vedle sebe"
+    text: "V <b>paralelním</b> obvodu jsou cívka i kondenzátor připojené přímo na zdroj, takže mají jeho napětí. Při rezonanci si energii předávají mezi sebou a proudy v nich jdou proti sobě. Ze zdroje proto teče jen nepatrný proud na krytí ztrát. Malý proud při stejném napětí znamená, že obvod klade zdroji velký odpor."
+  vc6:
+    nazev: "Jakost obvodu Q"
+    text: "<b>Jakost Q</b> říká, jak málo energie obvod při kmitání ztrácí. Ztráty dělá hlavně odpor drátu cívky. Když je malý, je rezonance <b>ostrá</b>: obvod silně reaguje jen na kmitočty těsně kolem f₀ a ostatní potlačí. S velkým odporem je rezonance plochá a obvod vedle hledané stanice pustí i sousední."
+  vc7:
+    nazev: "Pod rezonancí a nad ní"
+    text: "S rostoucím kmitočtem reaktance <b>cívky roste</b> a reaktance <b>kondenzátoru klesá</b>. V rezonanci jsou stejně velké. Na obě strany od ní převládne ta větší a sériový obvod se chová jako ona. Rozdíl reaktancí se už nevyruší, proud proto klesá, ať jdeš s kmitočtem nahoru, nebo dolů."
+    priklad: "Rezonance 1 kHz, kde X_L i X_C je 50 Ω. Při 2 kHz je X_L = 100 Ω a X_C = 25 Ω, rozdíl 75 Ω."
+
+otazky:
+  a01:
+    karty: [va2]
+    proc: "Maximální hodnota je asi 325 V. Číslo 230 V je efektivní, vrchol sinusovky je √2krát výš. Napětí ho dosáhne stokrát za sekundu, jednou v kladné a jednou v záporné půlvlně. Součástky na síti proto musí mít větší dovolené napětí než 230 V. Proto praskl kondenzátor na 250 V DC. Přímo na síť patří jen typ, který je k tomu určený."
+    postup: ["Známe efektivní napětí U = 230 V.", "Uₘ = √2 · U.", "Uₘ = 1,414 · 230 V = 325 V."]
+    omyly: ["163 vyjde, když odmocninou ze dvou dělíš místo násobení. Vrchol nemůže být níž než efektivní hodnota.", "230 V je efektivní hodnota, tedy ta, kterou ukáže voltmetr.", "460 vyjde, když násobíš dvěma. Správně se násobí odmocninou ze dvou, tedy 1,414."]
+  a02:
+    karty: [va3]
+    proc: "Perioda je 20 ms. Za sekundu proběhne padesát celých kmitů, takže na jeden zbude padesátina sekundy. Každá půlvlna pak trvá 10 ms. Na osciloskopu poznáš síť právě podle téhle délky kmitu."
+    postup: ["Známe f = 50 Hz.", "T = 1 / f.", "T = 1 / 50 Hz = 0,02 s.", "Převod: 0,02 s = 20 ms."]
+    omyly: ["50 je kmitočet v hertzech. Perioda je jeho převrácená hodnota.", "2 ms vyjde, když se 0,02 s špatně převede na milisekundy. Po vynásobení tisícem vyjde 20 ms.", "5 ms je jen čtvrtina kmitu, tedy cesta z nuly na vrchol."]
+  a03:
+    karty: [va1]
+    proc: "Efektivní hodnota je hodnota stejnosměrného proudu, který na odporu vyvine za stejnou dobu stejné teplo. Průměr sinusovky by vyšel nula, přesto proud hřeje, protože ohřev nezávisí na směru proudu. Pro praxi je to nejužitečnější číslo, proto ho ukazují přístroje a stojí na štítcích."
+    omyly: ["To je maximální hodnota neboli amplituda. U sinusovky je √2krát větší než efektivní.", "Kladná a záporná půlvlna jsou stejně velké, takže jejich průměr je nula.", "Jen polovinu času teče proud za jednou diodou, která druhou půlvlnu zadrží. S efektivní hodnotou to nesouvisí."]
+  a04:
+    karty: [va3]
+    proc: "Napětí má kmitočet 1 000 Hz, tedy 1 kHz. Když jeden kmit trvá tisícinu sekundy, vejde se jich do sekundy tisíc. Kmitočet a perioda jsou převrácené hodnoty, takže krátká perioda vždycky znamená vysoký kmitočet. Takový tón z reproduktoru zní jako pískání."
+    postup: ["Převod: 1 ms = 0,001 s.", "f = 1 / T.", "f = 1 / 0,001 s = 1 000 Hz."]
+    omyly: ["100 Hz má napětí s periodou 10 ms, tedy desetkrát delší.", "1 Hz vyjde, když milisekundu dosadíš jako celou sekundu.", "10 000 Hz má napětí s periodou 0,1 ms, tedy desetkrát kratší."]
+  a05:
+    karty: [va3]
+    proc: "Napětí projde nulou 100krát za sekundu. V každém kmitu ji protne dvakrát, jednou cestou z kladné půlvlny do záporné a jednou zpátky. Kmitů je za sekundu padesát. Proto levná svítidla blikají stokrát, a ne padesátkrát za sekundu."
+    postup: ["Kmitů za sekundu je 50.", "V každém kmitu projde napětí nulou dvakrát.", "2 · 50 = 100 průchodů za sekundu."]
+    omyly: ["50 je počet celých kmitů. V každém z nich jsou ale průchody dva.", "25 vyjde, když padesátku dělíš dvěma místo násobení.", "200 průchodů za sekundu má napětí s kmitočtem 100 Hz."]
+  a06:
+    karty: [va4, va3]
+    proc: "Kmitočet je 50 Hz, na obrazovce je tedy nejspíš napětí ze sítě nebo z transformátoru. Osciloskop ukazuje čas, ne kmitočet. Nejdřív proto přečteš, jak dlouho trvá jeden celý kmit, a teprve potom spočítáš, kolik se jich vejde do sekundy."
+    postup: ["Perioda: T = 4 · 5 ms = 20 ms.", "Převod: 20 ms = 0,02 s.", "f = 1 / T = 1 / 0,02 s = 50 Hz."]
+    omyly: ["20 je perioda v milisekundách, ne kmitočet v hertzech.", "200 vyjde, když za periodu vezmeš jediný dílek, tedy 5 ms.", "25 Hz by odpovídalo kmitu přes 8 dílků, tedy periodě 40 ms."]
+  a07:
+    karty: [va2]
+    proc: "Efektivní proud je asi 10 A. Maximální hodnota je jen vrchol, kterého proud dosáhne na okamžik. Hřeje tak, jako by stále teklo 10 A stejnosměrných, a právě tuhle hodnotu ukáže ampérmetr. Podle ní se volí i průřez vodičů a jistič."
+    postup: ["Známe Iₘ = 14,1 A.", "Ze vzorce Iₘ = √2 · I plyne I = Iₘ / √2.", "I = 14,1 A / 1,414 = 9,97 A, tedy asi 10 A."]
+    omyly: ["20 vyjde, když odmocninou ze dvou násobíš. Efektivní hodnota je ale menší než maximální.", "7 vyjde, když dělíš dvěma. Správně se dělí odmocninou ze dvou, tedy 1,414.", "14 A je zaokrouhlená maximální hodnota, ta se teprve musí přepočítat."]
+  a08:
+    karty: [va5]
+    proc: "Sinusový průběh má proto, že se magnetické pole rotoru rovnoměrně otáčí vůči vinutí statoru. Indukované napětí se při tom mění přesně podle sinu natočení. V praxi je to výhoda: sinusovka se dobře transformuje a nevytváří rušivé vyšší harmonické kmitočty, které hřejí motory a transformátory."
+    omyly: ["Výkon určuje napětí, proud a cos φ, ne tvar křivky. Stejnosměrný proud stejné efektivní hodnoty hřeje stejně.", "Obdélníkové napětí po drátech přenášet jde, dělají to třeba datové kabely. Jen víc ruší.", "Ztráty ve vedení jsou R · I² i u sinusovky. Dráty se jí hřejí taky."]
+  a09:
+    karty: [va6]
+    proc: "Kmitočtu 50 Hz odpovídá asi 314 rad/s. Za sekundu proběhne padesát kmitů a každý je jako celá otáčka, tedy 2π radiánů. Číslo 314 se vyplatí pamatovat: v evropské síti ho dosazuješ do vzorců pro cívku a kondenzátor místo součinu 2π · f."
+    postup: ["Známe f = 50 Hz.", "ω = 2π · f.", "ω = 2 · 3,14 · 50 = 314 rad/s."]
+    omyly: ["50 je kmitočet v hertzech, tedy počet otáček. Chybí vynásobení 2π radiány na otáčku.", "157 vyjde, když násobíš jen π. Celá otáčka má ale 2π radiánů.", "628 rad/s odpovídá dvojnásobnému kmitočtu, tedy 100 Hz."]
+  a10:
+    karty: [va7]
+    proc: "Dostaneš nulové napětí. Opačná fáze je posun o 180°, takže když jeden zdroj dává +100 V, druhý dává právě −100 V. V sérii se okamžitá napětí sečtou a vyruší se v každém okamžiku, ne jen v průměru. Stejný princip používají sluchátka, která potlačují hluk."
+    omyly: ["Dvojnásobné napětí dají dva zdroje ve fázi, kdy oba vrcholí současně.", "Součet dvou vln stejného kmitočtu má zase stejný kmitočet, nikdy poloviční.", "Stejnosměrné napětí vyrobí usměrňovač. Sečtením dvou stejných sinusovek vznikne jen sinusovka nebo nula."]
+  b01:
+    karty: [vb1]
+    proc: "Cívka má reaktanci asi 31,4 Ω. Proud se v ní při 50 Hz pořád mění a ona se tomu brání indukovaným napětím. S vyšším kmitočtem by se měnil rychleji a reaktance by rostla. Ideální cívka přitom proud omezuje, ale nehřeje se."
+    postup: ["Známe L = 0,1 H a f = 50 Hz.", "X_L = 2π · f · L.", "X_L = 2 · 3,14 · 50 · 0,1 = 31,4 Ω."]
+    omyly: ["5 vyjde, když vynásobíš jen kmitočet a indukčnost a vynecháš 2π.", "0,03 vyjde, když z výsledku uděláš převrácenou hodnotu. Ta patří do vzorce pro kondenzátor.", "314 je jen 2π · f, chybí vynásobení indukčností 0,1 H."]
+  b02:
+    karty: [vb2]
+    proc: "Kondenzátor má reaktanci asi 318 Ω. Při 50 Hz se nabíjí a vybíjí poměrně pomalu, takže jím teče malý proud. Při vyšším kmitočtu by se přeléval rychleji a reaktance by klesla. Největší past je převod: 10 µF je 0,00001 F."
+    postup: ["Převod: 10 µF = 0,00001 F.", "X_C = 1 / (2π · f · C).", "Dole: 2 · 3,14 · 50 · 0,00001 = 0,00314.", "X_C = 1 / 0,00314 = 318 Ω."]
+    omyly: ["3,1 jsou stejné číslice jako ve jmenovateli 0,00314. Chybí převrácená hodnota a čárka je jinde.", "500 vyjde, když vynásobíš jen 50 a 10. Chybí 2π, převod jednotek i převrácená hodnota.", "31 800 Ω je stokrát víc. Takovou reaktanci má při 50 Hz kondenzátor 0,1 µF."]
+  b03:
+    karty: [vb2]
+    proc: "Reaktance klesne na polovinu. Kmitočet je ve vzorci X_C = 1 / (2π · f · C) ve jmenovateli, takže dvojnásobek dole znamená polovinu výsledku. Kondenzátor se nabíjí a vybíjí dvakrát častěji a proud jím teče dvakrát větší. Proto propouští vysoké kmitočty snáz než nízké."
+    omyly: ["Zdvojnásobí se reaktance cívky, protože ta má kmitočet v čitateli.", "Nezměnil by se odpor obyčejného rezistoru. Reaktance na kmitočtu závisí vždy.", "Na čtvrtinu by klesla při čtyřnásobném kmitočtu. Žádná druhá mocnina ve vzorci není."]
+  b04:
+    karty: [vb4]
+    proc: "Impedance je 100 Ω. Napětí na odporu a na reaktanci jsou posunutá o čtvrt periody, takže nikdy nevrcholí naráz. Sčítají se proto do pravého úhlu, jako odvěsny trojúhelníku, a impedance je přepona. Vždy vyjde větší než každá z nich, ale menší než jejich součet."
+    postup: ["Známe R = 60 Ω a X = 80 Ω.", "Z = √(R² + X²).", "60² + 80² = 3 600 + 6 400 = 10 000.", "Z = √10 000 = 100 Ω."]
+    omyly: ["140 je obyčejný součet. Platil by jen pro dva odpory, jejichž napětí vrcholí současně.", "20 je rozdíl. Odečítají se reaktance cívky a kondenzátoru, ne odpor a reaktance.", "48 Ω by vyšlo, kdyby byly obě součástky zapojené vedle sebe, tedy paralelně."]
+  b05:
+    karty: [vb6, vb5]
+    proc: "Činný výkon je nulový, kondenzátor si energii se zdrojem jen vyměňuje. Čtvrt periody se nabíjí a energii bere, další čtvrt periody se vybíjí a celou ji vrací. Napětí a proud jsou posunuté o 90° a kosinus 90° je nula. Skutečné kondenzátory se kvůli malým ztrátám mírně zahřívají."
+    omyly: ["Rezistor energii mění v teplo a nic nevrací. Kondenzátor ji ukládá do elektrického pole a zase odevzdá.", "Ideální cívka má činný výkon taky nulový a dvojnásobek nuly je pořád nula.", "Záporný výkon by znamenal, že kondenzátor energii vyrábí. V součtu za celou periodu ale nedá nic navíc."]
+  b06:
+    karty: [vb5]
+    proc: "Proud se na ideální cívce zpožďuje za napětím o 90°, tedy o čtvrt periody. Změna proudu v cívce indukuje napětí, které jí brání, a tak proud nemůže přeskočit hned. Největší je až ve chvíli, kdy napětí prochází nulou. Na kondenzátoru je to opačně, tam proud předbíhá."
+    omyly: ["O 90° předbíhá proud na kondenzátoru, protože ten se musí nejdřív nabít.", "Ve fázi jsou napětí a proud na rezistoru. Ten žádnou energii neukládá.", "180° by znamenalo, že proud teče pořád proti napětí. Tak se chová zdroj, ne cívka."]
+  b07:
+    karty: [vb6]
+    proc: "Činný výkon je 230 W. Zdroj sice dává 230 V a tečou 2 A, ale kvůli fázovému posunu koná práci jen polovina. Zdánlivý výkon je 460 VA a na něj musí být stavěné vodiče i transformátor. Proto se velký posun v průmyslu vyrovnává kondenzátory."
+    postup: ["Známe U = 230 V, I = 2 A a cos φ = 0,5.", "P = U · I · cos φ.", "P = 230 V · 2 A · 0,5 = 230 W."]
+    omyly: ["460 je zdánlivý výkon ve voltampérech. Chybí vynásobení cos φ.", "115 vyjde, když vynásobíš jen napětí a cos φ a zapomeneš na proud 2 A.", "920 vyjde, když kosinem dělíš místo násobení. Činný výkon nemůže být větší než zdánlivý."]
+  b08:
+    karty: [vb7, vb1]
+    proc: "Cívka v sérii vysoké kmitočty skoro nepropustí. Její reaktance roste s kmitočtem: basům stojí v cestě jen málo, výškám hodně. Do basového reproduktoru tak jdou hlavně nízké tóny, pro které je stavěný. K výškovému patří naopak kondenzátor, který zadrží basy."
+    omyly: ["Výkon zesilovače cívka zvýšit neumí. Je to součástka bez vlastního zdroje, jen vybírá kmitočty.", "Kmitačka se hřeje svým proudem. Cívka ve výhybce ji nechladí, sama se trochu hřeje.", "Střídavý signál na stejnosměrný mění dioda. Stejnosměrný proud by navíc reproduktor jen vychýlil a hřál."]
+  b09:
+    karty: [vb3, vb2]
+    proc: "Reaktance je nekonečná a proud neteče. Kmitočet stejnosměrného napětí je nula, takže zlomek 1 / (2π · f · C) roste do nekonečna. Kondenzátor se nabije na napětí zdroje a izolant mezi deskami už nic nepustí. Proto se používá k oddělení stejnosměrného proudu. Nabitý ale zůstává, než ho něco vybije."
+    omyly: ["Zkrat připomíná jen prázdný kondenzátor v prvním okamžiku. Jakmile se nabije, proud zanikne.", "Odpor přívodů je malý a omezuje jen nabíjecí proud. Po nabití stojí v cestě izolant.", "Reaktance závisí na kmitočtu. Při 50 Hz se kondenzátor stále přebíjí, na stejnosměrném napětí jen jednou."]
+  b10:
+    karty: [vb5, vb6]
+    proc: "Nulový posun znamená, že se zátěž chová jako čistý odpor a cos φ je 1. Napětí a proud vrcholí současně, takže se energie nikdy nevrací do zdroje a všechen proud koná práci. Tak se chová třeba topidlo nebo žárovka. Cívka i kondenzátor posun vytvářejí."
+    omyly: ["V přerušeném obvodu proud neteče, takže není co s napětím porovnávat.", "Čistá cívka má posun 90° a cos φ rovný nule, tedy pravý opak.", "Stejnosměrné napětí nekmitá, o fázi u něj nemá smysl mluvit."]
+  c01:
+    karty: [vc1]
+    proc: "Při rezonanci se reaktance cívky rovná reaktanci kondenzátoru. Obě působí proti sobě, takže se při stejné velikosti vyruší do nuly. Zůstane jen činný odpor, impedance je nejmenší a proud největší. Proto obvod ze směsi kmitočtů vybere právě jeden."
+    omyly: ["Při dvojnásobné reaktanci cívky by se kondenzátorem vyrušila jen její půlka. Zbytek by proud dál brzdil.", "Nekonečný odpor by znamenal přerušený obvod. Při rezonanci je impedance naopak nejmenší a zbude jen odpor.", "Kapacita je ve faradech a indukčnost v henry, rovnat se nemohou. Porovnávají se reaktance v ohmech."]
+  c02:
+    karty: [vc2]
+    proc: "Rezonanční kmitočet je asi 15,9 kHz. Rozhoduje jen součin indukčnosti a kapacity. Pod odmocninou jsou hodně malá čísla, proto nejčastější chyba vzniká v převodu jednotek: 1 mH je tisícina henry a 100 nF je desetina mikrofaradu."
+    postup: ["Převod: L = 0,001 H, C = 0,0000001 F.", "√(L · C) = √(0,001 · 0,0000001) = 0,00001.", "f₀ = 1 / (2 · 3,14 · 0,00001), asi 15 900 Hz.", "15 900 Hz = 15,9 kHz."]
+    omyly: ["159 kHz je desetkrát víc. Vyšlo by s kapacitou stokrát menší, tedy 1 nF.", "1,59 kHz je desetkrát méně. Vyšlo by s kapacitou stokrát větší, tedy 10 µF.", "100 vyjde, když vynecháš 2π a spočítáš jen převrácenou hodnotu odmocniny."]
+  c03:
+    karty: [vc3]
+    proc: "Rezonanční kmitočet klesne na polovinu. Kapacita je ve vzorci pod odmocninou a odmocnina ze čtyř jsou dvě. Dvojka je dole ve zlomku, takže se kmitočet dělí dvěma. Obráceně, na dvojnásobný kmitočet potřebuješ kapacitu čtvrtinovou."
+    postup: ["f₀ = 1 / (2π · √(L · C)).", "Kapacita je čtyřnásobná: √4 = 2.", "Jmenovatel vzroste dvakrát, kmitočet klesne na polovinu."]
+    omyly: ["Na čtvrtinu by klesl, kdyby ve vzorci nebyla odmocnina.", "Zdvojnásobil by se při čtvrtinové kapacitě. Větší kapacita kmitočet vždycky snižuje.", "Nezměnil by se, jen kdyby se zároveň čtyřikrát zmenšila indukčnost. Ta ale zůstala stejná."]
+  c04:
+    karty: [vc4]
+    proc: "V rezonanci teče velký proud a napětí na kondenzátoru je U = X_C · I. Reaktance se navenek vyruší, takže proud omezuje jen malý odpor obvodu. Ten velký proud ale prochází i kondenzátorem a vytvoří na něm napětí třeba mnohonásobně vyšší. Na cívce je stejné, jen opačné. Proto pozor na dotyk."
+    omyly: ["Napětí na cívce a kondenzátoru jsou opačná, takže se odečítají. Vysoké napětí dělá velký proud.", "Napětí zdroje se rezonancí nemění. Mění se proud, který obvod ze zdroje bere.", "V rezonanci mají obě součástky reaktanci stejně velkou. Právě to je podmínka rezonance."]
+  c05:
+    karty: [vc3]
+    proc: "Přijímač ladíš změnou kapacity nebo indukčnosti obvodu. Tím se posune rezonanční kmitočet a obvod začne vybírat jinou stanici, ostatní potlačí. Menší kapacita znamená vyšší kmitočet. Dřív se otáčelo ladicím kondenzátorem, dnes to dělá varikap řízený napětím nebo číslicový obvod."
+    omyly: ["Odpor ve vzorci pro rezonanční kmitočet není. Mění jen to, jak široké pásmo obvod vybírá.", "Napájecí napětí pohání zesilovač. Stanici vybírá cívka s kondenzátorem.", "Hlasitost zesílí to, co je už naladěné. Kmitočet neposune."]
+  c06:
+    karty: [vc5]
+    proc: "Impedance paralelního obvodu je v rezonanci největší. Proudy cívkou a kondenzátorem jsou stejně velké a jdou proti sobě, takže se navenek vyruší. Zdroj dodává jen málo proudu, a to je totéž jako velký odpor. Proto se používá jako zátěž laděných zesilovačů. Sériový obvod to má přesně opačně."
+    omyly: ["Nejmenší impedanci má v rezonanci sériový obvod, tam se vyruší napětí.", "Nulová by znamenala zkrat a obrovský proud ze zdroje. Paralelní obvod v rezonanci odebírá naopak nejméně.", "Samotný odpor drátu zbude v sériovém obvodu. V paralelním je impedance mnohem větší."]
+  c07:
+    karty: [vc6]
+    proc: "Obvod s vysokou jakostí vybírá úzké pásmo a má malé ztráty. Čím menší je odpor cívky, tím méně energie se při každém kmitu ztratí a tím ostřejší je rezonance. Pro příjem je to výhoda, sousední stanice neprojdou. U zvuku se naopak chce plošší průběh, aby se žádný tón nezesílil víc než ostatní."
+    omyly: ["Všechny kmitočty podobně propouští obvod s nízkou jakostí a plochou rezonancí.", "Jakost neurčuje velikost součástek sama o sobě, ale poměr reaktance a ztrátového odporu.", "Zahřívání jsou ztráty. Vysoká jakost znamená právě to, že jsou malé."]
+  c08:
+    karty: [vc4, vc5]
+    proc: "Prorazit ho může při sériové rezonanci. Teče tehdy velký proud a napětí na kondenzátoru je U = X_C · I, klidně mnohokrát vyšší než 10 V ze zdroje. Stačí, aby reaktance byla víc než pětkrát větší než odpor obvodu, a 50 V je překročeno. V ostatních nabízených případech na něm tak velké napětí nevznikne."
+    omyly: ["Hluboko pod rezonancí teče malý proud a na kondenzátoru je skoro přesně napětí zdroje, tady 10 V.", "Při paralelní rezonanci je kondenzátor připojený přímo na zdroj, takže má jeho 10 V.", "Po ustálení se nabije na 10 V a proud přestane téct. Padesát voltů se tam nevezme."]
+  c09:
+    karty: [vc2]
+    proc: "Rezonanční kmitočet je asi 339 kHz. Paralelní obvod má při malých ztrátách stejný vzorec jako sériový. Tenhle obvod by ladil těsně nad pásmem dlouhých vln. Malá kapacita 220 pF znamená vysoký kmitočet."
+    postup: ["Převod: L = 0,001 H, C = 0,00000000022 F.", "L · C = 0,00000000000022.", "Odmocnina je asi 0,000000469.", "f₀ = 1 / (2 · 3,14 · 0,000000469), asi 339 000 Hz.", "339 000 Hz = 339 kHz."]
+    omyly: ["3,4 kHz je stokrát méně. Musela by být kapacita desettisíckrát větší, asi 2,2 µF.", "3,4 MHz je desetkrát víc. Musela by být kapacita stokrát menší, jen 2,2 pF.", "50 kHz by vyšlo s kapacitou asi 10 nF, tedy zhruba pětačtyřicetkrát větší."]
+  c10:
+    karty: [vc7]
+    proc: "Při 100 kHz převáží reaktance cívky a proud klesne. Kmitočet je desetkrát nad rezonancí: X_L je desetkrát větší a X_C desetkrát menší než v rezonanci. Už se nevyruší, obvod se chová jako cívka a klade proudu velký odpor. Pod rezonancí je to naopak, tam převáží kondenzátor."
+    omyly: ["Kondenzátor převáží pod rezonancí, tedy při nižším kmitočtu než 10 kHz. A proud klesá na obě strany.", "Impedance je nejmenší právě při 10 kHz. Dál od rezonance roste.", "Reaktance se vyruší jen při rezonančním kmitočtu 10 kHz, nikde jinde."]

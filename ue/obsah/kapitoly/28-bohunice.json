@@ -1,0 +1,1448 @@
+{
+ "id": "28-bohunice",
+ "poradi": 28,
+ "mestska_cast": "Brno-Bohunice",
+ "nazev": "Nemocnice nesmí zhasnout",
+ "tema": "Záložní napájení",
+ "popis": "O půlnoci mají v nemocnici vyměnit baterie záložního zdroje za staré s novou nálepkou. UPS, dieselagregát, důležité obvody a soustava, která se při první poruše nevypne.",
+ "obtiznost": 3,
+ "rvp": [
+  "26-41-L/01 Mechanik elektrotechnik, okruh Elektrické zdroje: záložní zdroje a akumulátory",
+  "26-51-H/01 Elektrikář, okruh Elektrické rozvody: náhradní zdroje, důležité obvody a rozvody ve zvláštních prostorech"
+ ],
+ "cile": [
+  "vysvětlit rozdíl mezi UPS a dieselagregátem a proč nemocnice potřebuje obojí",
+  "posoudit stav baterií a spočítat dobu zálohování",
+  "rozlišit důležité a méně důležité obvody podle barvy zásuvek",
+  "vysvětlit, proč se zdravotnická IT soustava při první poruše nevypne"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "bohdan",
+   "jmeno": "Bohdan",
+   "role": "energetik nemocnice",
+   "barva": "#1d4ed8"
+  },
+  {
+   "klic": "alena",
+   "jmeno": "Alena",
+   "role": "primářka",
+   "barva": "#be123c"
+  },
+  {
+   "klic": "jana",
+   "jmeno": "Jana",
+   "role": "sálová sestra",
+   "barva": "#0d9488"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Bohunice, nemocnice. Je deset večer a o půlnoci tu mají montéři vyměnit <b>baterie záložního zdroje</b>. Od SidiVoltu."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Tak zavoláme na vrátnici, ať je nepustí."
+  },
+  {
+   "kdo": "marta",
+   "text": "Už se stalo. Jenže první paleta dorazila odpoledne a <b>polovina baterií je uvnitř</b>."
+  },
+  {
+   "kdo": "ty",
+   "text": "Tady nejde o světlo na chodbě. Na záložním zdroji visí operační sály a jednotka intenzivní péče."
+  },
+  {
+   "kdo": "marta",
+   "text": "Přesně tak. Mluvte tiše, pracujte přesně a bez souhlasu energetika nevypínejte <b>vůbec nic</b>."
+  }
+ ],
+ "mise": [
+  {
+   "id": "28-m1",
+   "nazev": "Nálepka přes nálepku",
+   "klient": "Nemocnice v Bohunicích",
+   "misto": {
+    "popis": "místnost záložního zdroje",
+    "typ": "nemocnice",
+    "ulice": "Jihlavská",
+    "lat": 49.174472,
+    "lon": 16.574462,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Bohunice",
+    "zastavka": {
+     "nazev": "Stará nemocnice",
+     "metru": 280,
+     "linky": [
+      "69"
+     ]
+    }
+   },
+   "problem": "Záložní zdroj hlásí po výměně baterií podivnou závadu.",
+   "temata": [
+    "Záložní zdroje"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "bohdan",
+     "text": "Čtyřicet baterií v sérii, každá 12 voltů. Dvacet z nich je z té palety. A přístroj hlásí, že vydrží <b>čtyři minuty</b>. Dřív to bylo čtyřicet."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Čtyřicet krát 12… to je <b>480 voltů</b> stejnosměrných! A to se dá vypnout?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Baterie se vypnout nedá. Žádné prsteny a hodinky, izolované nářadí, štít. Řadu nejdřív rozpojíme na čtyři části po 120 voltech."
+    },
+    {
+     "kdo": "bohdan",
+     "text": "Zátěž jsem převedl na druhý záložní zdroj. Tenhle má vypnutý vstup, výstup i jistič baterií, je <b>zajištěný a ověřený</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Baterie číslo jedna: 12,7 voltu. Dvojka taky. Vždyť jsou úplně v pořádku!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Naprázdno skoro každá. Dej na ni zkoušečku, která ji na chvíli <b>zatíží</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Klesla na <b>8 voltů</b>. A pod nálepkou je druhá… vyrobeno před devíti lety!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Staré olověné baterii vzroste vnitřní odpor. Napětí drží, ale proud nedá. A v sérii <b>nejslabší kus</b> položí celou řadu."
+    },
+    {
+     "kdo": "bohdan",
+     "text": "Původní baterie jsou čtyři roky staré a zkoušku prošly. Těch dvacet mám ještě na chodbě."
+    },
+    {
+     "kdo": "ty",
+     "text": "Tak je vrátíme. A do týdne objednáme celou řadu novou, <b>stejný typ, stejné stáří</b>."
+    }
+   ],
+   "poznamky": [
+    "<b>UPS</b> napájí zátěž z baterie hned při výpadku. <b>On-line</b> UPS napájí přes střídač stále, takže přechod není znát.",
+    "Napětí naprázdno o stavu baterie moc neřekne. Rozhoduje <b>zkouška pod zátěží</b> nebo měření vnitřního odporu.",
+    "V sérii rozhoduje <b>nejslabší baterie</b>. Nemíchej staré s novými.",
+    "Energie baterie: <b>W = U · Q</b>. 12 V a 100 Ah je 1,2 kWh.",
+    "Asi o 10 °C vyšší teplota zkrátí život olověné baterie zhruba <b>na polovinu</b>.",
+    "Řada baterií má nebezpečné <b>stejnosměrné napětí</b> a nedá se vypnout. Izolované nářadí, žádné šperky."
+   ],
+   "kroky": [
+    {
+     "nazev": "Převést zátěž na druhý zdroj",
+     "hlaska": "Sály nic nepoznaly.",
+     "tema": "Záložní zdroje"
+    },
+    {
+     "nazev": "Rozdělit řadu baterií",
+     "hlaska": "Místo 480 V čtyřikrát 120 V.",
+     "tema": "Záložní zdroje"
+    },
+    {
+     "nazev": "Změřit baterie pod zátěží",
+     "hlaska": "12,7 a pak 8. Usvědčeno.",
+     "tema": "Záložní zdroje"
+    },
+    {
+     "nazev": "Vrátit prověřené baterie",
+     "hlaska": "Doba zálohy: 41 minut.",
+     "tema": "Záložní zdroje"
+    }
+   ],
+   "odmena": 6000,
+   "dokonceno": "Záložní zdroj zase zálohuje. Dvacet starých baterií čeká na ekologický odvoz."
+  },
+  {
+   "id": "28-m2",
+   "nazev": "Obr, který nechtěl vstát",
+   "klient": "Nemocnice v Bohunicích",
+   "misto": {
+    "popis": "strojovna dieselagregátu",
+    "typ": "nemocnice",
+    "ulice": "Kamenice",
+    "lat": 49.176726,
+    "lon": 16.572888,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Bohunice",
+    "zastavka": {
+     "nazev": "Kamenice",
+     "metru": 160,
+     "linky": [
+      "69"
+     ]
+    }
+   },
+   "problem": "Dieselagregát při zkoušce jen cvakne a nenastartuje.",
+   "temata": [
+    "Náhradní zdroj a obvody"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "bohdan",
+     "text": "Když vypadne síť, má tenhle motor do <b>patnácti sekund</b> převzít důležité obvody. Teď jen cvaká."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Vždyť má nádrž plnou. A k čemu je tu, když máte ty baterie?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Baterie vydrží desítky minut, diesel <b>hodiny i dny</b>. A diesel zase potřebuje čas na start. Jeden překlene začátek, druhý zbytek."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Svorky startovací baterie: 12,5 voltu. Při startu… <b>6 voltů</b>. A na boku žlutý blesk!"
+    },
+    {
+     "kdo": "bohdan",
+     "text": "Měnili ji minulý týden zdarma, jako pozornost podniku."
+    },
+    {
+     "kdo": "ty",
+     "text": "Drahá pozornost. Nejdřív <b>zablokovat automatický start</b>, ať nám motor nenaskočí pod rukama. Odpojit minus, pak plus, dát novou baterii, očistit svorky a ověřit, že ji nabíječka opravdu dobíjí."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Naskočil! Devět vteřin. Takže až vypadne síť, rozsvítí se od něj všechno?"
+    },
+    {
+     "kdo": "bohdan",
+     "text": "Ne, všechno nemusí. <b>Zelené</b> zásuvky jsou důležité obvody, ty napájí diesel. Bílé a hnědé počkají, až se vrátí síť."
+    },
+    {
+     "kdo": "ty",
+     "text": "A velké stroje se připínají postupně. Kdyby všechny motory naskočily naráz, <b>záběrový proud</b> by generátor položil."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A tenhle velký přepínač?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Hlídá, aby se síť a generátor <b>nikdy nespojily</b>. Nejsou sfázované a proud mezi nimi by zničil obojí. A napětí z generátoru by ve vypnuté síti mohlo zabít toho, kdo opravuje vedení."
+    }
+   ],
+   "poznamky": [
+    "<b>Dieselagregát</b>: naftový motor otáčí generátorem. Startuje automaticky, ale trvá to sekundy.",
+    "<b>Důležité obvody</b>: zelené zásuvky, napájí je při výpadku náhradní zdroj.",
+    "<b>Méně důležité obvody</b>: bílé a hnědé zásuvky, při výpadku čekají na síť. Značení si vždy ověř v místním předpisu.",
+    "Přepínač záskoku nesmí spojit síť s generátorem. Říká se tomu <b>blokování</b>.",
+    "Velké motory se připojují <b>postupně</b>, kvůli záběrovým proudům.",
+    "Agregát se zkouší pravidelně a <b>pod zátěží</b>. Spaliny musí jít ven, obsahují jedovatý oxid uhelnatý."
+   ],
+   "kroky": [
+    {
+     "nazev": "Změřit startovací baterii při startu",
+     "hlaska": "6 V. Na takového obra málo.",
+     "tema": "Náhradní zdroj a obvody"
+    },
+    {
+     "nazev": "Zablokovat start a vyměnit baterii",
+     "hlaska": "13,6 V s nabíječkou. Dobíjí.",
+     "tema": "Náhradní zdroj a obvody"
+    },
+    {
+     "nazev": "Nastartovat a změřit čas",
+     "hlaska": "Devět sekund.",
+     "tema": "Náhradní zdroj a obvody"
+    },
+    {
+     "nazev": "Zkontrolovat rozdělení obvodů",
+     "hlaska": "Zelené na diesel, bílé počkají.",
+     "tema": "Náhradní zdroj a obvody"
+    }
+   ],
+   "odmena": 5800,
+   "dokonceno": "Obr vstává za devět sekund. Bohdan mu poděkoval poklepáním na kapotu."
+  },
+  {
+   "id": "28-m3",
+   "nazev": "Sál číslo tři",
+   "klient": "Nemocnice v Bohunicích",
+   "misto": {
+    "popis": "operační sál",
+    "typ": "nemocnice",
+    "ulice": "Jihlavská",
+    "lat": 49.174472,
+    "lon": 16.574462,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Bohunice",
+    "zastavka": {
+     "nazev": "Stará nemocnice",
+     "metru": 280,
+     "linky": [
+      "69"
+     ]
+    }
+   },
+   "problem": "Na panelu operačního sálu svítí výstraha izolace. Přístroje běží dál.",
+   "temata": [
+    "Zdravotnická IT soustava"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "jana",
+     "text": "Na panelu svítí žlutá výstraha a píská to. Za hodinu tu máme <b>operaci</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Porucha izolace! Kde je chránič? Proč to nevypnul?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Schválně tu není. Představ si, že by se uprostřed operace kvůli malé poruše <b>vypnul přístroj</b>, který za pacienta dýchá."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Takže radši riskují úraz?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Neriskují. Sál má vlastní <b>oddělovací transformátor</b> a jeho vodiče nejsou spojené se zemí. Když se jeden dotkne kostry, proud nemá kudy jít zpátky."
+    },
+    {
+     "kdo": "jana",
+     "text": "A proč to tedy píská?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Protože <b>druhá</b> porucha by už mohla být zkrat. Hlídač izolačního stavu vám dává čas závadu najít, dokud je první."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Odpojuji přístroje jeden po druhém. Lampa, monitor, odsávačka… A je ticho! <b>Odsávačka</b>, prodřený kabel."
+    },
+    {
+     "kdo": "alena",
+     "text": "Vyřadit a přivézt náhradní. A co ten podlahový mycí stroj v <b>oranžové</b> zásuvce?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Tam nepatří. Oranžová je pro přístroje, které drží člověka naživu. Napájí ji záložní zdroj <b>bez přerušení</b> a ten má omezený výkon."
+    }
+   ],
+   "poznamky": [
+    "<b>IT soustava</b>: živé vodiče nejsou přímo spojené se zemí. První porucha nic nevypne.",
+    "<b>Hlídač izolačního stavu</b> měří odpor proti zemi a hlásí první poruchu světlem a zvukem.",
+    "První poruchu odstraň co nejdřív. <b>Druhá</b> už může být zkrat.",
+    "Zásuvky: <b>žlutá</b> je zdravotnická izolovaná soustava. <b>Oranžová</b> jsou velmi důležité obvody: také izolované, navíc zálohované z UPS bez přerušení.",
+    "<b>Pospojování</b>: všechny kovové části kolem pacienta mají stejný potenciál.",
+    "Uvnitř těla už kůže nechrání. Srdci může ublížit i proud <b>menší než miliampér</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Přečíst výstrahu na panelu",
+     "hlaska": "První porucha. Sál běží dál.",
+     "tema": "Zdravotnická IT soustava"
+    },
+    {
+     "nazev": "Odpojovat přístroje po jednom",
+     "hlaska": "Odsávačka. Pískání ustalo.",
+     "tema": "Zdravotnická IT soustava"
+    },
+    {
+     "nazev": "Vyřadit vadný přístroj",
+     "hlaska": "Štítek: nepoužívat.",
+     "tema": "Zdravotnická IT soustava"
+    },
+    {
+     "nazev": "Uvolnit oranžovou zásuvku",
+     "hlaska": "Myčka podlah má bílou.",
+     "tema": "Zdravotnická IT soustava"
+    }
+   ],
+   "odmena": 6200,
+   "dokonceno": "Operace začala na čas. Primářka vám podala ruku. Tedy až po umytí."
+  },
+  {
+   "id": "28-m4",
+   "nazev": "Zhasneme schválně",
+   "klient": "Nemocnice v Bohunicích",
+   "misto": {
+    "popis": "velín nemocnice",
+    "typ": "nemocnice",
+    "ulice": "Kamenice",
+    "lat": 49.176726,
+    "lon": 16.572888,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Bohunice",
+    "zastavka": {
+     "nazev": "Kamenice",
+     "metru": 160,
+     "linky": [
+      "69"
+     ]
+    }
+   },
+   "problem": "Čtyři hodiny ráno, neoperuje se. Je čas na zkoušku, která ukáže pravdu.",
+   "temata": [
+    "Záložní zdroje",
+    "Náhradní zdroj a obvody",
+    "Zdravotnická IT soustava"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "alena",
+     "text": "Neoperujeme, oddělení vědí, sestry stojí u přístrojů. Máte můj souhlas. <b>Jednou</b>."
+    },
+    {
+     "kdo": "bohdan",
+     "text": "Vypínám přívod ze sítě. Tři, dva, jedna…"
+    },
+    {
+     "kdo": "viktor",
+     "text": "Chodba potemněla, svítí jen nouzová svítidla. Ale sály jedou! Ani neblikly."
+    },
+    {
+     "kdo": "ty",
+     "text": "To drží záložní zdroj. Počítej vteřiny."
+    },
+    {
+     "kdo": "viktor",
+     "text": "…osm, devět. Diesel běží! Jedenáct a důležitá světla na chodbě jsou zpátky. A <b>zelené</b> zásuvky taky."
+    },
+    {
+     "kdo": "bohdan",
+     "text": "Baterie klesly sotva o procento a už se zase nabíjejí z agregátu. Hlídač izolace mlčí. Vracím síť."
+    },
+    {
+     "kdo": "alena",
+     "text": "Děkuji. Za třicet let jsem se u zkoušky poprvé nebála."
+    },
+    {
+     "kdo": "marta",
+     "text": "Montéři dorazili o půlnoci a místo baterií našli policii. Jeden z nich mluví: Šidlo dnes večer <b>osobně</b> předává svou největší zakázku."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Kde?"
+    },
+    {
+     "kdo": "marta",
+     "text": "V divadle v centru. Galavečer, světla celého sálu řídí <b>krabice od SidiVoltu</b> a v hledišti bude plno. A my máme den na to, aby to nedopadlo špatně."
+    }
+   ],
+   "poznamky": [
+    "Zkouška výpadku: souhlas provozu, lidé u přístrojů, <b>měřit čas</b> a sledovat baterie.",
+    "UPS drží okamžitě, agregát naskočí do několika sekund, <b>méně důležité</b> obvody čekají.",
+    "Stopa: staré baterie s novou nálepkou, značka <b>SidiVolt</b>. Poslední adresa: <b>divadlo v centru Brna</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Získat souhlas a obsadit přístroje",
+     "hlaska": "Bez souhlasu se nic nevypíná.",
+     "tema": "Náhradní zdroj a obvody"
+    },
+    {
+     "nazev": "Ověřit nabití baterií",
+     "hlaska": "100 %, čtyřicet jedna minut.",
+     "tema": "Záložní zdroje"
+    },
+    {
+     "nazev": "Vypnout přívod ze sítě",
+     "hlaska": "Sály ani neblikly.",
+     "tema": "Záložní zdroje"
+    },
+    {
+     "nazev": "Změřit náběh agregátu",
+     "hlaska": "Devět sekund do napětí.",
+     "tema": "Náhradní zdroj a obvody"
+    },
+    {
+     "nazev": "Zkontrolovat hlídače izolace",
+     "hlaska": "Všechny sály zelené.",
+     "tema": "Zdravotnická IT soustava"
+    },
+    {
+     "nazev": "Vrátit síť a zapsat protokol",
+     "hlaska": "Podpis energetika i primářky.",
+     "tema": "Zdravotnická IT soustava"
+    }
+   ],
+   "odmena": 8000,
+   "dokonceno": "Nemocnice potemněla na jedenáct sekund a nikdo z pacientů se nevzbudil."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "alena",
+   "text": "Až budete někdy něco potřebovat… raději ať nic nepotřebujete. Ale dveře máte otevřené."
+  },
+  {
+   "kdo": "bohdan",
+   "text": "A já dám k dieselu ceduli: startovací baterie jsou taky baterie."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Dvacet osm městských částí. Zbývá <b>jediná</b>."
+  },
+  {
+   "kdo": "marta",
+   "text": "Brno-střed. Divadlo, plné hlediště, kamery a pan Šidlo v první řadě. Vezměte si čisté montérky."
+  },
+  {
+   "kdo": "ty",
+   "text": "A všechno, co jsme se cestou naučili."
+  }
+ ],
+ "vyklad": [
+  {
+   "id": "28-va1",
+   "tema": "Záložní zdroje",
+   "nazev": "Co je UPS",
+   "kdo": "marta",
+   "text": "<b>UPS</b> je zdroj nepřerušovaného napájení. Stojí mezi sítí a přístroji a má v sobě baterii. Dokud síť běží, baterie se dobíjí. Když síť zmizí, UPS okamžitě sáhne do své zásoby. V baterii je ale stejnosměrný proud a přístroje chtějí střídavý. Převádí ho zařízení jménem <b>střídač</b>."
+  },
+  {
+   "id": "28-va2",
+   "tema": "Záložní zdroje",
+   "nazev": "UPS, která nepřepíná",
+   "kdo": "marta",
+   "text": "Jednodušší UPS pouští k přístrojům přímo síť a na baterii přepne, až když síť vypadne. Trvá to několik milisekund. <b>On-line</b> UPS je zapojená jinak. Přístroje pořád napájí střídač, síť mu jen dodává energii a dobíjí baterii. Když síť zmizí, střídač začne brát z baterie a na výstupu se nic nezmění."
+  },
+  {
+   "id": "28-va3",
+   "tema": "Záložní zdroje",
+   "nazev": "Energie baterie a doba zálohy",
+   "kdo": "marta",
+   "text": "Energii baterie spočítáš <b>W = U · Q</b>. Q je kapacita v ampérhodinách (Ah). Volty krát ampérhodiny dají watthodiny a tisíc watthodin je jedna kilowatthodina. Dobu zálohy dostaneš, když energii vydělíš výkonem zátěže: <b>t = W / P</b>. Kilowatthodiny dělené kilowatty dají hodiny. Na minuty je vynásobíš šedesáti.",
+   "priklad": "Baterie 6 V a 50 Ah: 6 V · 50 Ah = 300 Wh = 0,3 kWh. Zátěž 0,4 kW: 0,3 kWh / 0,4 kW = 0,75 h, tedy 45 minut."
+  },
+  {
+   "id": "28-va4",
+   "tema": "Záložní zdroje",
+   "nazev": "Baterie v sérii",
+   "kdo": "marta",
+   "text": "Když spojíš plus jedné baterie s minusem další, jsou <b>v sérii</b> a jejich napětí se sčítají. Jedna dvanáctivoltová baterie tě dotykem neohrozí, dlouhá řada už má životu nebezpečné stejnosměrné napětí. Všemi teče stejný proud, takže celou řadu brzdí nejslabší kus. Staré a nové baterie se proto nemíchají.",
+   "priklad": "Osm baterií po 6 V: 8 · 6 V = 48 V."
+  },
+  {
+   "id": "28-va5",
+   "tema": "Záložní zdroje",
+   "nazev": "Proč nestačí měřit naprázdno",
+   "kdo": "marta",
+   "text": "Naprázdno znamená bez odběru. Každá baterie má v sobě malý <b>vnitřní odpor</b> a ten stárnutím roste. Dokud proud neteče, nic se na něm neztratí a voltmetr ukáže skoro plné napětí. Jakmile připojíš zátěž, část napětí zůstane uvnitř baterie. Čím je baterie starší, tím větší část to je.",
+   "priklad": "Vnitřní odpor 0,05 Ω a proud 40 A: uvnitř se ztratí 0,05 Ω · 40 A = 2 V."
+  },
+  {
+   "id": "28-va6",
+   "tema": "Záložní zdroje",
+   "nazev": "Baterie se nedá vypnout",
+   "kdo": "marta",
+   "text": "Baterie dodává proud, kdykoli je co napájet. Kovový prsten nebo klíč, který spojí oba póly, udělá <b>zkrat</b>: potečou i tisíce ampérů, vznikne oblouk a těžké popáleniny. Baterii má i UPS, takže u ní nestačí vypnout přívod. Před prací se odstaví podle návodu, odpojí se baterie i výstup a měřením se ověří stav. Svorky baterií ale pod napětím zůstávají."
+  },
+  {
+   "id": "28-va7",
+   "tema": "Záložní zdroje",
+   "nazev": "Teplo a plyn v bateriové místnosti",
+   "kdo": "marta",
+   "text": "Olověná baterie v teple rychleji stárne. Trvale asi o 10 °C víc zkrátí její život zhruba <b>na polovinu</b>, proto se místnost chladí. Při nabíjení z ní navíc může unikat <b>vodík</b>. Ten se vzduchem tvoří výbušnou směs, která se nesmí nahromadit. Oheň ani cigareta tu nemají co dělat.",
+   "priklad": "Baterie, která by při 20 °C vydržela osm let, vydrží při 30 °C asi čtyři roky."
+  },
+  {
+   "id": "28-vb1",
+   "tema": "Náhradní zdroj a obvody",
+   "nazev": "Dieselagregát",
+   "kdo": "marta",
+   "text": "<b>Dieselagregát</b> je motor na naftu, který otáčí generátorem. Generátor vyrábí střídavé napětí. Dokud má motor palivo a chlazení, vydrží běžet hodiny i dny. Dobu běhu spočítáš, když objem nafty v litrech vydělíš spotřebou za hodinu.",
+   "priklad": "V nádrži je 400 litrů a motor spálí 25 litrů za hodinu: 400 / 25 = 16, tedy 16 hodin."
+  },
+  {
+   "id": "28-vb2",
+   "tema": "Náhradní zdroj a obvody",
+   "nazev": "Kdo drží první vteřiny a kdo zbytek",
+   "kdo": "marta",
+   "text": "UPS dodá proud hned, ale její zásoba vystačí jen na desítky minut. Agregát utáhne celé hodiny i dny, jenže po výpadku se musí nejdřív <b>nastartovat</b> a rozběhnout, a to trvá několik sekund. Některé přístroje přitom nesmějí zhasnout ani na okamžik. Každý zdroj má slabinu tam, kde je ten druhý silný."
+  },
+  {
+   "id": "28-vb3",
+   "tema": "Náhradní zdroj a obvody",
+   "nazev": "Důležité a méně důležité obvody",
+   "kdo": "marta",
+   "text": "Náhradní zdroj celou budovu neutáhne, proto se předem určí, co musí jet. <b>Důležité obvody</b> mívají v nemocnici <b>zelené</b> zásuvky a při výpadku je převezme agregát. <b>Méně důležité</b> mívají zásuvky bílé nebo hnědé, žádnou zálohu nemají a čekají na síť. Barvy si vždycky ověř v místním předpisu."
+  },
+  {
+   "id": "28-vb4",
+   "tema": "Náhradní zdroj a obvody",
+   "nazev": "Síť a generátor se nesmějí potkat",
+   "kdo": "marta",
+   "text": "Napětí v síti i z generátoru kmitá, ale každé ve svém rytmu. Říká se, že nejsou <b>sfázovaná</b>. Kdyby se zdroje spojily, rozdíl napětí by mezi nimi protlačil obrovský proud. Přepínač záskoku má proto <b>blokování</b> a připojí vždycky jen jeden. Do vypnuté sítě se tak nedostane napětí, které by mohlo zabít někoho při opravě."
+  },
+  {
+   "id": "28-vb5",
+   "tema": "Náhradní zdroj a obvody",
+   "nazev": "Záběrový proud motorů",
+   "kdo": "marta",
+   "text": "Motor si při rozběhu vezme několikanásobek běžného proudu. Je to <b>záběrový proud</b> a trvá jen chvilku. Velká síť to snadno unese, generátor je proti ní slabý. Když po něm odběr skočí příliš, klesne mu napětí i kmitočet a může se zastavit.",
+   "priklad": "Motor na 10 A si při rozběhu řekne třeba o 60 A. Tři takové naráz: 3 · 60 A = 180 A."
+  },
+  {
+   "id": "28-vb6",
+   "tema": "Náhradní zdroj a obvody",
+   "nazev": "Kilovoltampéry a kilowatty",
+   "kdo": "marta",
+   "text": "Generátor má na štítku <b>zdánlivý výkon S</b> v kilovoltampérech (kVA). Práci ale koná jen <b>činný výkon P</b> v kilowattech (kW). Spojuje je účiník cos φ: <b>P = S · cos φ</b>. Účiník je nejvýš 1, takže činný výkon nemůže být větší než zdánlivý.",
+   "priklad": "Generátor 50 kVA při účiníku 0,9: P = 50 kVA · 0,9 = 45 kW."
+  },
+  {
+   "id": "28-vb7",
+   "tema": "Náhradní zdroj a obvody",
+   "nazev": "Zkouška agregátu a jeho spaliny",
+   "kdo": "marta",
+   "text": "Motor naprázdno se skoro nenamáhá. Slabé palivové čerpadlo, vadný regulátor nebo přepínač se ukážou, až když má napájet <b>skutečný odběr</b>. Bez zátěže se motor navíc zanáší. A každý spalovací motor vypouští <b>oxid uhelnatý</b>. Není vidět ani cítit a v uzavřeném prostoru může zabít během minut."
+  },
+  {
+   "id": "28-vc1",
+   "tema": "Zdravotnická IT soustava",
+   "nazev": "Soustava, která není spojená se zemí",
+   "kdo": "marta",
+   "text": "Běžná síť má jeden bod transformátoru spojený se zemí. Když se fáze dotkne kovové kostry, proud se má kudy vrátit a ochrana vypne. V <b>soustavě IT</b> tohle spojení chybí. Při dotyku jednoho vodiče s kostrou se obvod neuzavře a velký proud neteče. Kostry přístrojů jsou přitom na ochranný vodič připojené i tady."
+  },
+  {
+   "id": "28-vc2",
+   "tema": "Zdravotnická IT soustava",
+   "nazev": "Transformátor, který odděluje",
+   "kdo": "marta",
+   "text": "V transformátoru jsou dvě vinutí a energie mezi nimi přechází <b>magnetickým polem</b>. Dráty obou stran se nikde nedotýkají. Když výstup záměrně nespojíš se zemí, začíná za transformátorem malá samostatná síť. Takovému transformátoru se říká <b>oddělovací</b> a na operačním sále z něj vychází zdravotnická soustava IT."
+  },
+  {
+   "id": "28-vc3",
+   "tema": "Zdravotnická IT soustava",
+   "nazev": "Proč se na sále nevypíná",
+   "kdo": "marta",
+   "text": "Chránič člověka chrání tím, že při úniku proudu <b>vypne</b>. V bytě je to správně. Na sále by ale zhasl i přístroj, který za pacienta dýchá. Životně důležité přístroje proto napájí <b>zdravotnická soustava IT</b>. Když se v ní poprvé poruší izolace, nebezpečný proud neteče, přístroje jedou dál a sál jen dostane výstrahu."
+  },
+  {
+   "id": "28-vc4",
+   "tema": "Zdravotnická IT soustava",
+   "nazev": "Hlídač izolačního stavu",
+   "kdo": "marta",
+   "text": "Vodiče v soustavě IT mají být od země dobře izolované. <b>Hlídač izolačního stavu</b> proto bez přestávky měří odpor mezi nimi a zemí. Když klesne pod nastavenou mez, rozsvítí se výstraha a zazní zvuk. Zvuk se smí ztišit, světlo svítí, dokud závada trvá."
+  },
+  {
+   "id": "28-vc5",
+   "tema": "Zdravotnická IT soustava",
+   "nazev": "Když na sále svítí výstraha",
+   "kdo": "marta",
+   "text": "První porucha znamená, že se jeden vodič spojil se zemí. Nic se nevypnulo, ale kdyby se porušil <b>i druhý</b>, proud už má kudy téct. Závada se proto hledá co nejdřív. <b>Technik na sále nic neodpojuje sám.</b> Vždycky až po domluvě se zdravotníky, tady se sálovou sestrou. Na přístroji může viset život."
+  },
+  {
+   "id": "28-vc6",
+   "tema": "Zdravotnická IT soustava",
+   "nazev": "Barvy zásuvek na sále",
+   "kdo": "marta",
+   "text": "<b>Žlutá</b> zásuvka patří zdravotnické izolované soustavě, tedy přístrojům, které se nesmějí vypnout při první závadě izolace. <b>Oranžová</b> je pro přístroje, které drží pacienta naživu. Je také izolovaná a navíc ji bez přerušení zálohuje UPS s omezeným výkonem. <b>Bílá</b> slouží pro úklid a běžné spotřebiče. Značení si ověř na místě."
+  },
+  {
+   "id": "28-vc7",
+   "tema": "Zdravotnická IT soustava",
+   "nazev": "Proud a pacient",
+   "kdo": "marta",
+   "text": "Suchá kůže má velký odpor a proud omezí. Nástroj nebo katetr v těle ji ale obejde a srdci pak může ublížit i <b>méně než miliampér</b>. Proud teče jen mezi místy s různým napětím. Kovové části kolem pacienta se proto vodivě propojí, aby byly všechny na stejném potenciálu. Říká se tomu <b>pospojování</b>."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "28-a01",
+   "tema": "Záložní zdroje",
+   "text": "K čemu je UPS?",
+   "moznosti": [
+    "Při výpadku hned napájí zátěž z baterie",
+    "Snižuje účet za elektřinu v noci",
+    "Mění stejnosměrný proud ze sítě na střídavý",
+    "Zvyšuje výkon připojených přístrojů"
+   ],
+   "spravna": 0,
+   "vysvetleni": "UPS začne při výpadku sítě hned napájet zátěž z baterie. Zkratka znamená zdroj nepřerušovaného napájení. V nemocnici takhle překlene krátký výpadek nebo dobu, než nastartuje dieselagregát. Přístroje na sále díky tomu ani nebliknou.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "28-va1"
+   ],
+   "omyly": [
+    "",
+    "UPS spotřebu nesnižuje. Část energie se v ní naopak ztratí jako teplo při nabíjení a převodu.",
+    "Ze sítě přichází proud střídavý. Na střídavý se převádí stejnosměrný proud z baterie, ne ze sítě.",
+    "Výkon přístroje je daný jeho konstrukcí. UPS mu jen zajistí stejné napětí, jaké by měl ze sítě."
+   ]
+  },
+  {
+   "id": "28-a02",
+   "tema": "Záložní zdroje",
+   "text": "Čím je zvláštní on-line UPS?",
+   "moznosti": [
+    "Zátěž napájí stále přes střídač, takže nepřepíná",
+    "Potřebuje k provozu připojení k internetu",
+    "Baterii připojí ručně obsluha až při výpadku",
+    "Napájí jen přístroje na stejnosměrný proud"
+   ],
+   "spravna": 0,
+   "vysvetleni": "On-line UPS napájí zátěž stále přes střídač, takže při výpadku nemá co přepínat. Síť jen dobíjí baterii a zásobuje střídač. Když vypadne, střídač bere dál z baterie a přístroj nic nepozná. Jednodušší UPS potřebuje na přepnutí několik milisekund, a to citlivému zařízení může vadit.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "28-va2"
+   ],
+   "omyly": [
+    "",
+    "Slovo on-line tu nesouvisí s internetem. Znamená, že střídač je v cestě proudu zapojený pořád.",
+    "Ruční připojení by trvalo minuty a přístroje by mezitím zhasly. UPS musí zareagovat sama.",
+    "Ze střídače vychází střídavý proud, takže napájí běžné přístroje na 230 V."
+   ]
+  },
+  {
+   "id": "28-a03",
+   "tema": "Záložní zdroje",
+   "text": "Baterie má 12 V a kapacitu 100 Ah. Kolik je v ní přibližně energie?",
+   "moznosti": [
+    "1,2 kWh",
+    "0,12 kWh",
+    "12 kWh",
+    "8,3 kWh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V baterii je přibližně 1,2 kWh energie. Každá ampérhodina při napětí 12 V znamená 12 watthodin a takových ampérhodin je sto. Při rychlém vybíjení se ale dá využít jen část, proto se záloha navrhuje s rezervou.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "12 * 100 / 1000",
+   "vyklad": [
+    "28-va3"
+   ],
+   "postup": [
+    "Známe U = 12 V a Q = 100 Ah.",
+    "W = U · Q = 12 V · 100 Ah = 1 200 Wh.",
+    "Převod na kilowatthodiny: 1 200 Wh = 1,2 kWh."
+   ],
+   "omyly": [
+    "",
+    "0,12 kWh je desetkrát méně. Watthodiny se dělily deseti tisíci místo tisícem.",
+    "12 kWh je desetkrát víc. Watthodiny se dělily jen stem.",
+    "8,3 vyjde, když kapacitu napětím vydělíš, 100 / 12. Energie se ale počítá násobením."
+   ]
+  },
+  {
+   "id": "28-a04",
+   "tema": "Záložní zdroje",
+   "text": "Záložní zdroj má v sérii 40 baterií po 12 V. Jaké napětí má celá řada?",
+   "moznosti": [
+    "480 V",
+    "12 V",
+    "52 V",
+    "240 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Celá řada má 480 V. V sérii se napětí všech baterií sčítají a čtyřicet stejných kusů znamená čtyřicet krát 12 V. Je to stejnosměrné napětí nebezpečné životu, i když každá baterie zvlášť dotykem neohrozí. Proto se řada před prací rozpojuje na čtyři části.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "40 * 12",
+   "vyklad": [
+    "28-va4"
+   ],
+   "postup": [
+    "Známe 40 baterií, každá má 12 V.",
+    "V sérii se napětí sčítá: U = 40 · 12 V.",
+    "U = 480 V, a to stejnosměrných."
+   ],
+   "omyly": [
+    "",
+    "12 V má jedna baterie. Tolik by měla i celá sada, kdyby byly všechny zapojené paralelně.",
+    "52 vyjde, když počet a napětí sečteš místo násobení.",
+    "240 V by mělo jen 20 baterií, tedy polovina řady."
+   ]
+  },
+  {
+   "id": "28-a05",
+   "tema": "Záložní zdroje",
+   "text": "Z baterií se dá využít 12 kWh a zátěž bere 24 kW. Jak dlouho záloha vydrží?",
+   "moznosti": [
+    "30 minut",
+    "2 hodiny",
+    "12 minut",
+    "50 minut"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Záloha vydrží 30 minut. Zátěž 24 kW by za celou hodinu spotřebovala 24 kWh, ale v bateriích je jen polovina. Vystačí tedy na půl hodiny. Za ten čas musí naběhnout agregát, nebo se provoz musí bezpečně ukončit.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "12 / 24 * 60",
+   "vyklad": [
+    "28-va3"
+   ],
+   "postup": [
+    "Známe W = 12 kWh a P = 24 kW.",
+    "t = W / P = 12 kWh / 24 kW = 0,5 h.",
+    "Převod na minuty: 0,5 · 60 = 30, tedy 30 minut."
+   ],
+   "omyly": [
+    "",
+    "2 hodiny vyjdou, když dělíš obráceně, výkon energií. Větší zátěž by pak baterii vydržela déle.",
+    "12 minut je jen opsané číslo kilowatthodin. Tak krátce by záloha vydržela při odběru 60 kW.",
+    "50 minut vznikne, když 0,5 h přečteš jako 50 minut. Hodina má ale 60 minut, ne 100."
+   ]
+  },
+  {
+   "id": "28-a06",
+   "tema": "Záložní zdroje",
+   "text": "Stará baterie má naprázdno 12,7 V. Proč to nestačí k tomu, abychom ji prohlásili za dobrou?",
+   "moznosti": [
+    "Při zátěži může její napětí prudce klesnout",
+    "Dobrá baterie má mít naprázdno aspoň 24 V",
+    "Napětí se měří jen u střídavých zdrojů",
+    "Voltmetr ukazuje kapacitu, ne napětí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Napětí staré baterie může při zátěži prudce klesnout, i když naprázdno vypadá zdravě. Stárnutím jí vzrostl vnitřní odpor. Bez proudu se to neprojeví, při odběru se na něm napětí ztratí. Baterie s 12,7 V naprázdno tak může při odběru klesnout třeba na 8 V. Proto se baterie zkouší pod zátěží nebo se měří její vnitřní odpor.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "28-va5"
+   ],
+   "omyly": [
+    "",
+    "Dvanáctivoltová baterie má mít naprázdno kolem 12,7 V. Hodnotu 24 V by daly dvě v sérii.",
+    "Voltmetr měří i stejnosměrné napětí, jen se přepne na správný rozsah.",
+    "Voltmetr ukazuje právě napětí. Kapacitu z něj nepoznáš, ta se zjišťuje řízeným vybíjením."
+   ]
+  },
+  {
+   "id": "28-a07",
+   "tema": "Záložní zdroje",
+   "text": "Olověná baterie vydrží při 25 °C pět let. Kolik asi při trvalých 35 °C?",
+   "moznosti": [
+    "Asi dva a půl roku",
+    "Asi deset let",
+    "Asi pět let",
+    "Asi čtyři a půl roku"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při 35 °C vydrží baterie asi dva a půl roku. Chemické děje, které ji ničí, běží v teple rychleji. Přibližné pravidlo říká, že trvalé zvýšení teploty o 10 °C zkrátí život na polovinu. Proto se místnost s bateriemi chladí a hlídá se v ní teplota.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "28-va7"
+   ],
+   "postup": [
+    "Rozdíl teplot: 35 − 25 = 10 °C.",
+    "Na každých 10 °C navíc klesne život na polovinu.",
+    "5 / 2 = 2,5, tedy asi dva a půl roku."
+   ],
+   "omyly": [
+    "",
+    "Deset let by odpovídalo ochlazení o 10 °C. Teplo život baterie zkracuje, neprodlužuje.",
+    "Pět let platí pro 25 °C. Teplejší místnost stárnutí zrychlí.",
+    "Čtyři a půl roku by znamenalo zkrácení jen o desetinu. Pravidlo mluví o polovině."
+   ]
+  },
+  {
+   "id": "28-a08",
+   "tema": "Záložní zdroje",
+   "text": "Proč se při práci na bateriích UPS sundávají prsteny a používá izolované nářadí?",
+   "moznosti": [
+    "Kov by mohl baterii zkratovat",
+    "Kov by baterii vybil pouhým dotykem",
+    "Kov by se vedle baterie indukcí zahřál",
+    "Nářadí by jinak narušilo signál UPS"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kovový předmět by mohl spojit póly baterie a udělat zkrat. Baterie do něj pošle i tisíce ampérů. Prsten se během okamžiku rozpálí, vznikne oblouk a roztavený kov. Vypnout se baterie nedá, takže tomu zabrání jen to, že kov ke svorkám vůbec nepřijde.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "28-va6"
+   ],
+   "omyly": [
+    "",
+    "Dotyk kovu na jednom místě baterii nevybije. Nebezpečné je, když kov spojí oba póly.",
+    "Indukcí ohřívá kov střídavé magnetické pole, třeba v indukční varné desce. Baterie dává stejnosměrný proud.",
+    "Nářadí žádný signál neruší. Jeho izolace chrání člověka před zkratem a před dotykem svorek."
+   ]
+  },
+  {
+   "id": "28-a09",
+   "tema": "Záložní zdroje",
+   "text": "Přívod do UPS je vypnutý. Je na jejím výstupu bezpečno?",
+   "moznosti": [
+    "Ne, výstup dál napájí baterie",
+    "Ano, bez sítě už nemá co dodávat",
+    "Ano, jakmile zhasne displej",
+    "Ne, ale jen po dobu jedné sekundy"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Bezpečno tam není, výstup dál napájí baterie. Právě to je úkol UPS: když přívod zmizí, drží napětí sama. Před prací se proto musí odstavit podle návodu, odpojit baterie i výstup a napětí na výstupu ověřit zkoušečkou.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "28-va6"
+   ],
+   "omyly": [
+    "",
+    "Dodávat má co, energii má uloženou v baterii. Přesně pro chvíli bez sítě se UPS pořizuje.",
+    "Zhaslý displej nic nedokazuje, může být vadný nebo vypnutý. Napětí se ověřuje měřením.",
+    "Baterie drží výstup minuty až hodiny, ne jednu sekundu. Po celou tu dobu je tam plné napětí."
+   ]
+  },
+  {
+   "id": "28-a10",
+   "tema": "Záložní zdroje",
+   "text": "Proč se místnost s olověnými bateriemi větrá?",
+   "moznosti": [
+    "Při nabíjení může unikat vodík",
+    "Baterie potřebují k nabíjení kyslík",
+    "Bez větrání by baterie ztratily napětí",
+    "Vlhký vzduch zvyšuje jejich napětí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Místnost se větrá, protože při nabíjení může z olověných baterií unikat vodík. Vzniká, když nabíjecí proud rozkládá vodu v elektrolytu. Se vzduchem tvoří výbušnou směs a stačila by jedna jiskra. Větrání ho odvede dřív, než se nahromadí. Proto se tu také nekouří a nepoužívá otevřený oheň.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "28-va7"
+   ],
+   "omyly": [
+    "",
+    "Nabíjení je chemický děj uvnitř baterie a kyslík ze vzduchu k němu potřeba není.",
+    "Napětí určuje chemie článků a jejich nabití. Výměna vzduchu v místnosti ho nemění.",
+    "Vlhkost napětí nezvyšuje. Mohla by jen časem škodit svorkám, které by zkorodovaly."
+   ]
+  },
+  {
+   "id": "28-b01",
+   "tema": "Náhradní zdroj a obvody",
+   "text": "Z čeho se skládá dieselagregát?",
+   "moznosti": [
+    "Z naftového motoru a generátoru",
+    "Z baterie a střídače",
+    "Z transformátoru a usměrňovače",
+    "Z elektromotoru a kompresoru"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Dieselagregát tvoří naftový motor a generátor na společné hřídeli. Motor spaluje naftu a otáčí generátorem, ten mění pohyb na střídavé napětí. Dokud má soustrojí naftu a chlazení, může běžet hodiny i dny. Proto je to hlavní náhradní zdroj nemocnice.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "28-vb1"
+   ],
+   "omyly": [
+    "",
+    "Baterie a střídač jsou uvnitř UPS. Ta nic nevyrábí, jen vydává uloženou energii.",
+    "Transformátor a usměrňovač najdeš v napájecím zdroji. Bez sítě ale napětí nevytvoří.",
+    "Elektromotor s kompresorem pohání třeba chladničku. Elektřinu spotřebuje, nevyrobí."
+   ]
+  },
+  {
+   "id": "28-b02",
+   "tema": "Náhradní zdroj a obvody",
+   "text": "Proč má nemocnice záložní baterie i dieselagregát?",
+   "moznosti": [
+    "Baterie překlenou dobu, než agregát naběhne",
+    "Agregát je jen náhrada pro případ, že se baterie pokazí",
+    "Baterie slouží jen ke startování agregátu",
+    "Každý z nich napájí jinou fázi"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Baterie překlenou dobu, než agregát naběhne. Agregát potřebuje několik sekund na start a některé přístroje nesmějí vypadnout ani na okamžik. Baterie by zase sama vydržela jen desítky minut. Teprve oba zdroje dohromady pokryjí celý výpadek od první chvíle až do konce.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "28-vb2"
+   ],
+   "omyly": [
+    "",
+    "Agregát je hlavní zdroj pro dlouhý výpadek a startuje i tehdy, když jsou baterie v pořádku.",
+    "Startovací baterie je jiná, malá a patří k motoru. Tady jde o baterie UPS, které napájejí přístroje.",
+    "Fáze se mezi ně nedělí. Liší se tím, kdy naskočí a jak dlouho vydrží."
+   ]
+  },
+  {
+   "id": "28-b03",
+   "tema": "Náhradní zdroj a obvody",
+   "text": "Proč přepínač záskoku nesmí spojit síť a generátor dohromady?",
+   "moznosti": [
+    "Nejsou sfázované a proud by je poškodil",
+    "Napětí by se sečetlo na 800 V stejnosměrných",
+    "Generátor by se roztočil na dvojnásobné otáčky",
+    "Elektroměr by přestal měřit spotřebu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Síť a generátor nejsou sfázované a proud mezi nimi by obojí poškodil. Ve chvíli, kdy je jedno napětí nahoře a druhé dole, je mezi zdroji velký rozdíl a skoro nic proud nebrzdí. Generátor by navíc mohl napájet vypnutou síť, na které právě někdo pracuje. Proto má přepínač blokování a pustí vždycky jen jeden zdroj.",
+   "obtiznost": 3,
+   "cas": 60,
+   "vyklad": [
+    "28-vb4"
+   ],
+   "omyly": [
+    "",
+    "Obě napětí jsou střídavá, stejnosměrné z nich spojením nevznikne. Škodí jejich okamžitý rozdíl.",
+    "Síť by se snažila strhnout generátor na svůj kmitočet, ne na dvojnásobek. Nebezpečný je náraz proudu při tom.",
+    "O měření spotřeby tu nejde. Nebezpečný je proud mezi zdroji a napětí ve vypnuté síti."
+   ]
+  },
+  {
+   "id": "28-b04",
+   "tema": "Náhradní zdroj a obvody",
+   "text": "V nemocnici vypadla síť. Která zásuvka podle obvyklého barevného značení patří k obvodům s dieselagregátem?",
+   "moznosti": [
+    "Zelená",
+    "Bílá",
+    "Hnědá",
+    "Šedá"
+   ],
+   "spravna": 0,
+   "vysvetleni": "K obvodům s dieselagregátem patří zelená zásuvka. Označuje důležité obvody, které při výpadku převezme náhradní zdroj. Bílé a hnědé zásuvky jsou méně důležité a čekají na návrat sítě. Zdravotník tak i ve stresu hned vidí, kam přístroj zapojit.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "28-vb3"
+   ],
+   "omyly": [
+    "",
+    "Bílá patří méně důležitým obvodům, třeba pro úklid. Při výpadku zůstane bez napětí.",
+    "Hnědá je také pro méně důležité obvody a čeká na návrat sítě.",
+    "Šedá v tomhle značení zálohu neznamená. Obvody s agregátem mají barvu zelenou."
+   ]
+  },
+  {
+   "id": "28-b05",
+   "tema": "Náhradní zdroj a obvody",
+   "text": "Co se stane při výpadku sítě s méně důležitými obvody?",
+   "moznosti": [
+    "Zůstanou bez napětí, dokud se síť nevrátí",
+    "Přepnou se na baterie záložního zdroje UPS",
+    "Napájí je agregát polovičním napětím",
+    "Zůstanou pod napětím ještě dvě minuty"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Méně důležité obvody zůstanou bez napětí, dokud se síť nevrátí. Náhradní zdroj má omezený výkon, a proto se předem rozhodne, co musí jet a co počká. Kdyby se k němu připojilo všechno, přetížil by se a zhasly by i přístroje, na kterých záleží.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "28-vb3"
+   ],
+   "omyly": [
+    "",
+    "Na UPS jsou jen zařízení, která nesmějí vypadnout ani na okamžik. Všechno ostatní by ji rychle vybilo.",
+    "Agregát dodává napětí plné, ale jen důležitým obvodům. S polovičním by přístroje správně nefungovaly.",
+    "Tyto obvody nemají žádnou zásobu energie. Když síť vypadne, zhasnou hned."
+   ]
+  },
+  {
+   "id": "28-b06",
+   "tema": "Náhradní zdroj a obvody",
+   "text": "Agregát spotřebuje při plné zátěži 50 litrů nafty za hodinu. V nádrži je 600 litrů. Jak dlouho vydrží?",
+   "moznosti": [
+    "12 hodin",
+    "8,3 hodiny",
+    "30 hodin",
+    "6 hodin"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nafta vydrží na 12 hodin běhu při plné zátěži. Každou hodinu ubude 50 litrů a do 600 litrů se takových dávek vejde dvanáct. Dlouhý výpadek může trvat déle, a proto se dopředu plánuje i doplňování paliva.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "600 / 50",
+   "vyklad": [
+    "28-vb1"
+   ],
+   "postup": [
+    "Známe zásobu 600 litrů a spotřebu 50 litrů za hodinu.",
+    "Doba běhu je zásoba dělená spotřebou.",
+    "600 / 50 = 12, tedy 12 hodin."
+   ],
+   "omyly": [
+    "",
+    "8,3 má číslice z obráceného dělení, 50 / 600 je asi 0,083. Desetinná čárka je navíc na špatném místě.",
+    "30 hodin by nádrž vydržela při spotřebě 20 litrů za hodinu.",
+    "6 hodin by vydržela při dvojnásobné spotřebě, tedy 100 litrech za hodinu."
+   ]
+  },
+  {
+   "id": "28-b07",
+   "tema": "Náhradní zdroj a obvody",
+   "text": "Proč se agregát pravidelně zkouší i se skutečnou zátěží?",
+   "moznosti": [
+    "Ukáže se, zda odběr opravdu převezme",
+    "Motor si tím zvyšuje výkon",
+    "Startovací baterie se jinak nedá dobít",
+    "Generátor se tím znovu zmagnetuje na rok"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zkouška se zátěží ukáže, zda agregát odběr opravdu převezme. Při běhu naprázdno se slabé palivové čerpadlo, špatný regulátor ani vadný přepínač neprojeví. Zjistilo by se to až při skutečném výpadku, a to je pozdě. Motor bez zátěže se navíc zanáší nespáleným palivem a sazemi.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "28-vb7"
+   ],
+   "omyly": [
+    "",
+    "Výkon motoru je daný jeho konstrukcí. Zkouškou se nezvýší, jen se ověří.",
+    "Startovací baterii dobíjí nabíječka i tehdy, když motor stojí.",
+    "Magnetické pole v generátoru se vytváří při každém běhu znovu. Do zásoby na rok se nemagnetuje."
+   ]
+  },
+  {
+   "id": "28-b08",
+   "tema": "Náhradní zdroj a obvody",
+   "text": "Proč nesmí přenosná elektrocentrála běžet v garáži nebo ve sklepě?",
+   "moznosti": [
+    "Spaliny obsahují jedovatý oxid uhelnatý",
+    "Uvnitř má napětí nižší kmitočet",
+    "Uvnitř by rušila domovní rozvod",
+    "V chladu generátor nevyrábí střídavý proud"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Spaliny motoru obsahují jedovatý oxid uhelnatý, který se v uzavřeném prostoru hromadí. Není vidět ani cítit, brání krvi přenášet kyslík a zabíjí během minut. Centrála proto patří ven a daleko od oken. K domu se smí připojit jen přes přepínač, aby její napětí nešlo do sítě.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "28-vb7"
+   ],
+   "omyly": [
+    "",
+    "Kmitočet závisí na otáčkách motoru, ne na místě, kde centrála stojí.",
+    "Rušení rozvodu nikoho nezabije. Nebezpečné jsou spaliny, které nemají kudy odejít.",
+    "Generátor vyrábí střídavý proud v teple i v zimě, stačí, že se točí."
+   ]
+  },
+  {
+   "id": "28-b09",
+   "tema": "Náhradní zdroj a obvody",
+   "text": "Agregát má výkon 100 kVA a pracuje s účiníkem 0,8. Jaký činný výkon dodá?",
+   "moznosti": [
+    "80 kW",
+    "100 kW",
+    "125 kW",
+    "60 kW"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Agregát dodá činný výkon 80 kW. Ze zdánlivého výkonu 100 kVA se při účiníku 0,8 mění v užitečnou práci jen osm desetin. Část energie se jen přelévá mezi generátorem a spotřebiči, práci nekoná, ale vodiče i generátor zatěžuje.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "100 * 0.8",
+   "vyklad": [
+    "28-vb6"
+   ],
+   "postup": [
+    "Známe S = 100 kVA a cos φ = 0,8.",
+    "Vzorec: P = S · cos φ.",
+    "P = 100 kVA · 0,8 = 80 kW."
+   ],
+   "omyly": [
+    "",
+    "100 kW by platilo jen při účiníku 1, kdy je činný výkon stejný jako zdánlivý.",
+    "125 vyjde, když účiníkem dělíš místo násobení. Činný výkon by byl větší než zdánlivý, a to nejde.",
+    "60 je jalový výkon v kilovarech, vyjde z √(100² − 80²). Ten užitečnou práci nekoná."
+   ]
+  },
+  {
+   "id": "28-b10",
+   "tema": "Náhradní zdroj a obvody",
+   "text": "Proč se po výpadku připojují velké motory k agregátu postupně?",
+   "moznosti": [
+    "Součet záběrových proudů by ho přetížil",
+    "Motory by se rozběhly opačným směrem",
+    "Agregát umí napájet jen jeden motor",
+    "Baterie by se přitom nestihly nabít"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Součet záběrových proudů by agregát přetížil. Motor bere při rozběhu několikanásobek běžného proudu. Kdyby naskočily všechny naráz, napětí a kmitočet generátoru by se propadly a mohl by se zastavit. Když se připojují jeden po druhém, špička předchozího motoru už mezitím odezní.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "28-vb5"
+   ],
+   "omyly": [
+    "",
+    "Směr otáčení určuje pořadí fází, ne to, kolik motorů se rozbíhá zároveň.",
+    "Agregát napájí i víc motorů najednou, jen se nesmějí rozbíhat ve stejnou chvíli.",
+    "Nabíjení baterií může chvíli počkat. Problém je náraz proudu, který generátor neunese."
+   ]
+  },
+  {
+   "id": "28-c01",
+   "tema": "Zdravotnická IT soustava",
+   "text": "Čím se liší soustava IT od běžné soustavy v domě?",
+   "moznosti": [
+    "Živé vodiče nejsou přímo spojené se zemí",
+    "Nemá žádné ochranné pospojování",
+    "Přenáší data místo elektřiny",
+    "Pracuje se stejnosměrným napětím"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V soustavě IT nejsou živé vodiče přímo spojené se zemí. V domě je uzel transformátoru uzemněný, takže při dotyku fáze s kostrou teče velký proud a ochrana vypne. V soustavě IT se proud nemá kudy vrátit, a proto při první závadě velký proud neteče.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "28-vc1"
+   ],
+   "omyly": [
+    "",
+    "Ochranné pospojování má. Na sále je naopak velmi důležité, protože srovnává potenciál kovových částí.",
+    "IT je tu označení druhu elektrické sítě, s informačními technologiemi nesouvisí. Vede obyčejný proud.",
+    "Napětí je střídavé jako jinde. Stejnosměrný proud by oddělovacím transformátorem neprošel."
+   ]
+  },
+  {
+   "id": "28-c02",
+   "tema": "Zdravotnická IT soustava",
+   "text": "Na operačním sále se porušila izolace jednoho přístroje. Co udělá zdravotnická IT soustava?",
+   "moznosti": [
+    "Běží dál a hlídač ohlásí poruchu",
+    "Hned vypne všechny přístroje na sále",
+    "Přepne sál na dieselagregát",
+    "Sníží napětí na 24 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Soustava běží dál a hlídač ohlásí poruchu světlem a zvukem. Vodič se sice spojil s kostrou, ale síť sálu není uzemněná, takže se obvod neuzavřel. Personál může dokončit výkon. Vadný přístroj se pak najde a vyřadí, ale odpojuje se vždycky až po domluvě se sálovou sestrou, nikdy na vlastní pěst.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "28-vc3",
+    "28-vc5"
+   ],
+   "omyly": [
+    "",
+    "Vypnutí by mohlo ohrozit pacienta. Právě proto má sál soustavu, která první poruchu přečká.",
+    "Na agregát se přechází při výpadku sítě. Porucha izolace v jednom přístroji síť nevypne.",
+    "Napětí se nemění. Přístroje dál potřebují svých 230 V, na 24 V by přestaly fungovat."
+   ]
+  },
+  {
+   "id": "28-c03",
+   "tema": "Zdravotnická IT soustava",
+   "text": "Proč se zásuvky pro životně důležité přístroje na sále nechrání jen obyčejným chráničem?",
+   "moznosti": [
+    "Vypnul by i přístroj, na kterém závisí život",
+    "Chránič se vyrábí jen pro trojfázové obvody",
+    "Lékařské přístroje nemají unikající proud",
+    "Chránič by rušil měření srdeční činnosti"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Obyčejný chránič by při poruše vypnul i přístroj, na kterém závisí život. Chrání totiž tím, že přeruší napájení, a to je tady nebezpečné. Soustava IT dokáže obojí: při první poruše nedovolí, aby tekl nebezpečný proud, a přitom nechá přístroj běžet.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "28-vc3"
+   ],
+   "omyly": [
+    "",
+    "Chrániče se běžně vyrábějí i jednofázové, bývají v každém novějším bytě.",
+    "Malý unikající proud má skoro každý přístroj, i lékařský. Chránič by kvůli němu mohl vypnout i zbytečně.",
+    "Chránič jen porovnává proud tam a zpátky a měření srdce neruší. Vadí to, že vypíná."
+   ]
+  },
+  {
+   "id": "28-c04",
+   "tema": "Zdravotnická IT soustava",
+   "text": "Proč se první porucha v IT soustavě musí co nejdřív odstranit?",
+   "moznosti": [
+    "Druhá porucha už může způsobit zkrat",
+    "Hlídač by se po hodině vypnul i s celým sálem",
+    "Každá porucha zdvojnásobí napětí sítě",
+    "Transformátor by přestal oddělovat fáze"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Druhá porucha už může způsobit zkrat. Po té první je jeden vodič spojený se zemí a soustava přišla o svou hlavní výhodu. Když se poruší i druhý, obvod se uzavře a ochrany přístroje vypnou. Čas mezi oběma poruchami je potřeba využít. Co se odpojí a kdy, se ale vždycky nejdřív domluví se sálovou sestrou.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "28-vc5"
+   ],
+   "omyly": [
+    "",
+    "Hlídač se po hodině nevypíná a sál také ne. Světelná výstraha trvá, dokud trvá závada.",
+    "Porucha izolace napětí mezi vodiči nezvýší. Jen spojí jeden z nich se zemí.",
+    "Transformátor odděluje dál, první porucha ho nepoškodí. Ohrožuje až spojení druhého vodiče."
+   ]
+  },
+  {
+   "id": "28-c05",
+   "tema": "Zdravotnická IT soustava",
+   "text": "Který přístroj vytvoří na sále soustavu oddělenou od země?",
+   "moznosti": [
+    "Oddělovací transformátor",
+    "Hlavní jistič sálu",
+    "Přepěťová ochrana typu 2",
+    "Frekvenční měnič"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Soustavu oddělenou od země vytvoří oddělovací transformátor. Energie přes něj přejde magnetickým polem a vodiče obou stran nikde spojené nejsou. Výstup se se zemí záměrně nespojuje, takže za transformátorem vzniká samostatná síť jen pro sál.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "28-vc2"
+   ],
+   "omyly": [
+    "",
+    "Jistič vypíná při přetížení a zkratu. Dokud je zapnutý, je sál vodivě spojený se sítí.",
+    "Přepěťová ochrana svádí krátké nárazy napětí do země. Síť od země neodděluje.",
+    "Měnič mění kmitočet, třeba aby řídil otáčky motoru. K oddělení sálu od země neslouží."
+   ]
+  },
+  {
+   "id": "28-c06",
+   "tema": "Zdravotnická IT soustava",
+   "text": "Co neustále měří hlídač izolačního stavu?",
+   "moznosti": [
+    "Izolační odpor vodičů proti zemi",
+    "Spotřebu každého přístroje",
+    "Dobu, po kterou trvá operace",
+    "Teplotu oddělovacího transformátoru"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Hlídač neustále měří izolační odpor vodičů proti zemi. Dokud je izolace zdravá, je odpor velký. Když ho prodřený kabel srazí pod nastavenou mez, rozsvítí se výstraha a zazní zvuk. Zvuk se smí ztišit, světlo svítí až do odstranění závady.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "28-vc4"
+   ],
+   "omyly": [
+    "",
+    "Spotřebu počítá elektroměr. O stavu izolace neříká nic.",
+    "Délka operace s izolací nesouvisí. Hlídač měří pořád, i když se zrovna neoperuje.",
+    "Přehřátí transformátoru se také sleduje, ale to je jiný úkol. Tenhle přístroj hlídá izolaci."
+   ]
+  },
+  {
+   "id": "28-c07",
+   "tema": "Zdravotnická IT soustava",
+   "text": "Smí se do oranžové zásuvky na sále zapojit stroj na mytí podlahy?",
+   "moznosti": [
+    "Ne, patří přístrojům pro životní funkce",
+    "Ano, když se právě neoperuje",
+    "Ano, oranžová je určená pro úklid",
+    "Ne, protože je v ní stejnosměrné napětí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nesmí, oranžová zásuvka patří přístrojům pro životní funkce. Jsou to velmi důležité obvody napájené bez přerušení ze zdroje, který má omezený výkon. Mycí stroj by z něj ukusoval zálohu a v nejhorší chvíli by ho mohl přetížit. Úklid patří do bílých zásuvek.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "28-vc6"
+   ],
+   "omyly": [
+    "",
+    "Akutní případ může přijít kdykoli a zapomenutý stroj by zásuvku blokoval. Zákaz proto platí pořád.",
+    "Pro úklid slouží bílá zásuvka. Oranžová označuje velmi důležité obvody.",
+    "Napětí je v ní střídavé jako jinde. Stroj tam nepatří kvůli účelu zásuvky a výkonu zálohy."
+   ]
+  },
+  {
+   "id": "28-c08",
+   "tema": "Zdravotnická IT soustava",
+   "text": "Proč se na sále vodivě propojují všechny kovové části v okolí pacienta?",
+   "moznosti": [
+    "Aby mezi nimi nebyl rozdíl napětí",
+    "Aby na nich nevznikal magnetismus",
+    "Aby se nepřehřívaly od světel",
+    "Aby jimi mohl téct pracovní proud"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Propojují se proto, aby mezi nimi nebyl rozdíl napětí. Bez rozdílu napětí nemá co protlačit proud, ani když se pacient dotýká stolu i přístroje zároveň. I malé napětí by tu mohlo být nebezpečné, proto pospojování drží všechno na stejném potenciálu.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "28-vc7"
+   ],
+   "omyly": [
+    "",
+    "Magnetismus se propojením neodstraní a pacienta neohrožuje. Hlídá se rozdíl napětí.",
+    "S teplem od světel vodivé propojení nepomůže, to řeší chlazení a vhodná svítidla.",
+    "Pracovní proud vedou vodiče v kabelech. Pospojováním za běžného provozu skoro nic neteče."
+   ]
+  },
+  {
+   "id": "28-c09",
+   "tema": "Zdravotnická IT soustava",
+   "text": "Co podle obvyklého barevného značení označuje žlutá zásuvka v nemocnici?",
+   "moznosti": [
+    "Zdravotnickou izolovanou soustavu",
+    "Zásuvku pro úklidové a údržbářské stroje",
+    "Obvod bez záložního napájení",
+    "Zásuvku, která je mimo provoz"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Žlutá zásuvka označuje zdravotnickou izolovanou soustavu. Patří do ní přístroje, které se nesmějí vypnout při první závadě izolace. Úklid a běžné spotřebiče mají zásuvky bílé. Kdyby se barvy pletly, mohl by důležitý přístroj při závadě zhasnout.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "28-vc6"
+   ],
+   "omyly": [
+    "",
+    "Úklidové a údržbářské stroje patří do bílých zásuvek.",
+    "Obvody bez zálohy mívají zásuvky bílé nebo hnědé. Žlutá ukazuje na izolovanou soustavu.",
+    "Zásuvka mimo provoz se označuje štítkem a odpojí se. Barva zásuvky říká, ke které síti patří."
+   ]
+  },
+  {
+   "id": "28-c10",
+   "tema": "Zdravotnická IT soustava",
+   "text": "Proč je pacient při operaci na elektrický proud citlivější než zdravý člověk na chodbě?",
+   "moznosti": [
+    "Nástroje v těle obcházejí kůži, která proud brzdí",
+    "Při operaci má kůže větší odpor",
+    "Operační stůl zesiluje napětí",
+    "Sterilní kůže vede proud lépe než voda"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nástroje v těle obcházejí kůži, která jinak proud brzdí. Suchá kůže má velký odpor a zdravého člověka částečně chrání. Přes katetr nebo nástroj se ale proud může dostat rovnou k srdci a tomu může ublížit i méně než miliampér. Proto mají sály přísnější pravidla než chodba.",
+   "obtiznost": 3,
+   "cas": 60,
+   "vyklad": [
+    "28-vc7"
+   ],
+   "omyly": [
+    "",
+    "Větší odpor kůže by pacienta chránil víc, ne méně. Nástroj v těle kůži úplně obejde.",
+    "Stůl napětí nevyrábí ani nezesiluje. Je propojený s ostatním kovem, aby na něm žádné nebylo.",
+    "Sterilní znamená bez mikrobů a s vodivostí to nesouvisí. Rozhoduje, že nástroj je uvnitř těla."
+   ]
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "ČVUT FBMI: Napájení ve zdravotnických prostorech, barvy zásuvek a IT soustava",
+   "url": "https://cw.felk.cvut.cz/courses/a6m33bez/materialy/stud%20material%20stazeny%20z%20Internetu/zdrav_prostory_elnapajen%ed/1840.pdf"
+  },
+  {
+   "nazev": "TZB-info: Elektrický rozvod v místnostech pro lékařské účely",
+   "url": "https://www.tzb-info.cz/4178-k-priprave-tni-elektricky-rozvod-v-mistnostech-pro-lekarske-ucely"
+  },
+  {
+   "nazev": "Vertiv: Časté chyby u baterií UPS",
+   "url": "https://www.vertiv.com/en-asia/about/news-and-insights/articles/blog-posts/5-common-ups-battery-mistakes-and-how-to-avoid-them/"
+  },
+  {
+   "nazev": "Riello UPS: Jak teplota ovlivňuje baterie",
+   "url": "https://www.riello-ups.com/questions/28-how-does-temperature-affect-batteries"
+  },
+  {
+   "nazev": "ČVUT, BBZ: Bezpečnost v elektrotechnice",
+   "url": "https://cw.felk.cvut.cz/courses/a6m33bez/materialy/stud%20material%20stazeny%20z%20Internetu/el_bezpecnost/BBZ.pdf"
+  }
+ ]
+}

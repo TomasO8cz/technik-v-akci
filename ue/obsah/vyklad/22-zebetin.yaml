@@ -1,0 +1,195 @@
+karty:
+  va1:
+    nazev: "Smysly, hlava a ruce domu"
+    text: "Chytrý dům má tři části jako člověk. <b>Snímač</b> je smysl, zjišťuje, co se děje. <b>Řídicí jednotka</b> je hlava, rozhoduje podle programu. <b>Akční člen</b> je ruka, udělá, co mu jednotka poručí: něco sepne, pootočí nebo rozjede. Závadu hledej ve stejném pořadí: vstup, program, výstup."
+    priklad: "Soumrakové čidlo zjistí tmu, jednotka rozhodne a relé rozsvítí lampu u vrat."
+  va2:
+    nazev: "Pohybové čidlo PIR"
+    text: "Každé teplé tělo vydává <b>tepelné záření</b>, které okem nevidíš. Čidlo <b>PIR</b> samo nic nevysílá, jen hlídá, jestli se tohle záření před ním <b>změní</b>. Proto ho oklame i radiátor nebo slunce. Obyčejné <b>sklo</b> propustí světlo, ale tepelné záření těla skoro všechno zadrží."
+  va3:
+    nazev: "Kontakt, který ovládá magnet"
+    text: "Dveřní čidlo má dvě části. Na křídle je <b>magnet</b>. Na rámu je skleněná trubička a v ní dva pružné plíšky, kterým se říká <b>jazýčkový kontakt</b>. Blízký magnet je k sobě přitáhne a obvod se spojí. Když se vzdálí, plíšky odskočí. Čidlo tak nic neslyší ani nevidí, pozná jen, jestli je magnet blízko."
+  va4:
+    nazev: "Hystereze termostatu"
+    text: "Topení se vypne, když čidlo dosáhne nastavené teploty. Termostat má ale hranice dvě: při nižší teplotě zapíná, při vyšší vypíná. Mezera mezi nimi je <b>hystereze</b>. S jedinou hranicí by stačila změna o setinu stupně a relé by hned zase přepnulo. Každé sepnutí přitom relé i kotel trochu opotřebí."
+    priklad: "Zapne při 19 °C a vypne při 20 °C. Mezi tím nechá všechno, jak je."
+  va5:
+    nazev: "Čidlo zná jen své místo"
+    text: "Čidlo teploty měří jen vzduch <b>kolem sebe</b>. Jednotka mu ale věří a podle něj řídí celý pokoj. Když na něj svítí slunce nebo jde teplo z přístroje, hlásí víc, než v pokoji doopravdy je. Patří proto na vnitřní stěnu, asi do výšky ramen, mimo slunce, průvan a zdroje tepla."
+  va6:
+    nazev: "Od hodnoty ke správné reakci"
+    text: "Čidlo jen hlásí hodnotu, správnou reakci musí určit program. <b>Oxid uhličitý</b>, značka CO₂, vydechují lidé. Když ho přibývá, je vzduch vydýchaný a všichni jsou ospalí. A <b>vítr</b> se do spuštěných žaluzií opře jako do plachty. Tenké lamely vydrží, jen když jsou složené v pouzdru."
+  va7:
+    nazev: "Relé a stykač"
+    text: "<b>Relé</b> je spínač, který ovládá cívka. Jeho kontakty snesou jen proud, který je na něm napsaný, větší by je spálil. Proud spotřebiče spočítáš <b>I = P / U</b>. Na velké proudy je <b>stykač</b>, silnější bratr relé. Relé pak spíná jen jeho cívku a ta bere málo. Jistič tu nepomůže, chrání vodiče a kontakty nezesílí."
+    priklad: "Bojler 2 070 W na 230 V: I = 2 070 W / 230 V = 9 A."
+  vb1:
+    nazev: "Tlačítko posílá zprávu"
+    text: "Klasický vypínač přerušuje fázi ke světlu. V <b>sběrnicové instalaci</b> vedou k tlačítku jen dva tenké vodiče s malým napětím, <b>sběrnice</b>. Přístroje si po ní posílají krátké zprávy. Světlo na 230 V sepne až akční člen v rozvaděči. Co které tlačítko ovládá, určuje <b>program</b>. Silové kabely, jističe a chrániče zůstávají."
+  vb2:
+    nazev: "Tvar sběrnice KNX"
+    text: "Kabel sběrnice KNX se dá větvit skoro libovolně: v jedné dlouhé linii, jako paprsky z jednoho bodu nebo jako větve stromu. Platí jediný zákaz. Každá větev musí mít <b>konec</b>, který se nikam nevrací. Pravidla KNX smyčku nedovolují. Ztěžuje hledání závad a přes spojky mezi liniemi by v ní zprávy mohly obíhat dokola."
+  vb3:
+    nazev: "Kolik přístrojů zdroj utáhne"
+    text: "Přístroje na sběrnici berou napájení přímo z ní. <b>Zdroj sběrnice</b> dá jen omezený proud a každý přístroj si kousek vezme. Kolik jich utáhne, zjistíš tak, že proud zdroje <b>vydělíš</b> odběrem jednoho přístroje. Obě čísla musí být ve stejných jednotkách, třeba v miliampérech."
+    priklad: "Zdroj 320 mA, jeden přístroj 8 mA: 320 mA / 8 mA = 40 přístrojů."
+  vb4:
+    nazev: "Dva druhy adres"
+    text: "Každý přístroj na sběrnici KNX má <b>individuální adresu</b>, jako dům číslo popisné. Podle ní ho najde program při nastavování, proto musí být jen jedna. Povely chodí na <b>skupinovou adresu</b>. Ta je jako kanál vysílačky: slyší ho každý, kdo je na něj naladěný, a může jich být, kolik chceš."
+  vb5:
+    nazev: "Malé napětí vedle velkého"
+    text: "Sběrnice KNX má malé napětí asi <b>30 V</b> a její přístroje na víc stavěné nejsou. V krabicích ale často vedou kousek vedle vodiče na <b>230 V</b>. Izolace se může prodřít nebo vodič vyklouznout ze svorky. Obě napětí proto musí být spolehlivě <b>oddělená</b>, třeba přepážkou nebo vlastní krabicí."
+  vb6:
+    nazev: "Kabel, nebo rádio"
+    text: "Bezdrátový ovladač jen přilepíš na zeď, kabel žádný nepotřebuje. Signál ale slábne se vzdáleností a v <b>železobetonu</b>, a baterie se jednou vybije. Kabel je spolehlivější, jen se musí dostat do zdi. Rádio navíc samo neví, jestli ho druhá strana slyšela. Příjemce proto pošle zpátky krátkou zprávu, že povel <b>dorazil</b>."
+  vb7:
+    nazev: "Centrální jednotka"
+    text: "Sběrnice, Wi-Fi a bezdrátová čidla mluví každé jinou řečí. <b>Centrální jednotka</b> neboli brána je mezi nimi tlumočník. Zároveň si pamatuje, co se má kdy stát, třeba že za tmy a při pohybu se rozsvítí. Silovou část domu neřeší. Jistič, zdroje a záložní baterie jsou jiné přístroje."
+  vc1:
+    nazev: "Heslo z výroby"
+    text: "Nový přístroj má jméno a <b>heslo z výroby</b>. Bývá u všech kusů stejné a najdeš ho v návodu na internetu. Programy útočníků ho zkoušejí jako první, u každého přístroje, na který narazí. Nejlepší obrana je heslo <b>dlouhé a jen pro jeden přístroj</b>. Když pak jedno uteče, ostatní dveře zůstanou zavřené."
+  vc2:
+    nazev: "Žárovka je malý počítač"
+    text: "V chytré žárovce i kameře je <b>malý počítač</b> a mívá slabší ochranu než notebook. Kdo ho ovládne, může z něj zkoušet všechno, co je <b>ve stejné síti</b>. Router ale umí sítí vytvořit víc a cestu mezi nimi zavřít. Heslo a šifrování potřebuje každá z nich."
+  vc3:
+    nazev: "Proč jsou aktualizace důležité"
+    text: "V každém programu se časem najdou chyby. Výrobce je opravuje <b>aktualizací</b>. Když s tím přestane, díry zůstanou otevřené a útočníci si přístroje s nimi na internetu vyhledávají. Restart ani staré nastavení díru nezavře. Zavřít se dá jen <b>cesta</b>, po které by útočník přišel."
+  vc4:
+    nazev: "Co nesmí na ničem záviset"
+    text: "Internet, cizí server i proud jednou vypadnou. Všechno, co k bydlení opravdu potřebuješ, proto řídí jednotka <b>přímo v domě</b> a dá se ovládat i rukou. Internet přidává jen pohodlí. Nejpřísnější je to tam, kde jde o <b>život</b>. Při požáru nesmí cesta ven ani poplach čekat na kód, centrálu, proud nebo síť."
+  vc5:
+    nazev: "Scény a priority"
+    text: "Když chceš jedním stiskem změnit půl domu, uložíš si <b>scénu</b>: seznam, co má které zařízení udělat. Vedle scén běží v domě <b>pravidla</b> a dvě z nich si můžou odporovat. Proto se jim předem určí <b>priorita</b>, tedy kdo má přednost. Co brání škodě nebo úrazu, stojí vždycky výš než pohodlí."
+    priklad: "Scéna Film: světla ztlumit, závěsy zatáhnout, zapnout televizi."
+  vc6:
+    nazev: "Kolik sní chytrý dům"
+    text: "I prvek, který jen čeká na povel, odebírá trochu elektřiny, a to pořád. Energii spočítáš <b>W = P · t</b>. Nejdřív sečti výkon všech prvků ve wattech a potom ho vynásob počtem hodin. Vyjdou watthodiny. Když je vydělíš tisícem, máš <b>kilowatthodiny</b>. Rok má 8 760 hodin."
+    priklad: "Router 5 W: za rok 5 W · 8 760 h = 43 800 Wh, tedy asi 44 kWh."
+  vc7:
+    nazev: "Kam smí koukat kamera"
+    text: "Kamera na domě smí hlídat <b>to, co patří tobě</b>. Lidé za plotem mají právo na soukromí. Nejde jen o to, co s nahrávkou uděláš, ale už o to, že je sleduješ. Okolí smí být v záběru jen v nezbytné míře. Některé kamery umějí část obrazu trvale zakrýt, říká se tomu <b>maska</b>."
+
+otazky:
+  a01:
+    karty: [va1]
+    proc: "Snímač je čidlo pohybu. Jen zjišťuje, co se kolem něj děje, a pošle o tom zprávu. Samo nerozsvítí ani nic nepootočí. Pomůže jednoduchá otázka: přináší ten prvek informaci, nebo něco udělá? Kdo přináší informaci, je snímač."
+    omyly: ["Motor žaluzií něco vykonává, pohybuje lamelami. Je to akční člen.", "Stmívač mění jas světla, tedy koná podle povelu. Je to akční člen.", "Ventil pouští nebo zavírá vodu do topení. Je to akční člen."]
+  a02:
+    karty: [va1]
+    proc: "Akční člen provede povel, třeba otočí ventilem. Sám nic neměří ani nerozhoduje, jen poslechne řídicí jednotku. Patří sem relé, stmívač, motor žaluzií nebo pohon ventilu. Když tedy udělá něco divného, chyba může být už ve snímači nebo v programu."
+    omyly: ["Teplotu měří a hlásí snímač, ten je na začátku celé cesty.", "Podle programu rozhoduje řídicí jednotka. Akční člen její rozhodnutí vykoná.", "Historii měření si ukládá centrální jednotka nebo server, ne prvek, který něco spíná."]
+  a03:
+    karty: [va2]
+    proc: "Čidlo PIR reaguje na změny tepelného záření. Když před ním projde člověk, teplejší skvrna se posune na chladnějším pozadí a čidlo to pozná. Sám pohyb tedy nevidí. Proto ho nemiř na radiátor, který se zahřívá a chladne, ani do slunce."
+    omyly: ["Zvuk by zachytil mikrofon. PIR je hluchý, projdeš kolem něj po špičkách a stejně tě ohlásí.", "Žádný laser nemá. Písmeno P v názvu znamená pasivní, čidlo samo nic nevysílá.", "Otřesy hlídají jiná čidla, třeba na oknech nebo trezorech. PIR podlahu necítí."]
+  a04:
+    karty: [va2]
+    proc: "Sklo tepelné záření téměř nepropustí. Ty člověka za oknem vidíš, protože viditelné světlo sklem projde. Čidlo ale pracuje s dlouhými tepelnými vlnami a ty okno zadrží. Na hlídání venku proto potřebuješ venkovní čidlo namontované venku."
+    omyly: ["Zvuk s tím nesouvisí, PIR neposlouchá. Sleduje jen tepelné záření.", "Viditelné světlo venku nevadí. V noci by čidlo člověka za sklem nevidělo o nic lépe.", "Je to naopak. PIR potřebuje změnu, a tak člověka úplně v klidu spíš přehlédne."]
+  a05:
+    karty: [va3]
+    proc: "Uvnitř je jazýčkový kontakt, který spíná magnet. Dva pružné plíšky ve skleněné trubičce se v magnetickém poli přitáhnou a obvod se spojí. Když se dveře otevřou nebo magnet chybí, plíšky odskočí a dům si myslí, že je otevřeno."
+    omyly: ["Mikrofon tam není. Kontakt zareaguje na magnet i při úplně tichém zavření.", "Křídlo se kontaktu vůbec nedotkne. V tom je jeho výhoda, nic se nemačká a neodírá.", "Fotodioda reaguje na světlo. Tady rozhoduje jen magnet, funguje to i potmě."]
+  a06:
+    karty: [va4]
+    proc: "Hystereze brání tomu, aby topení zapínalo a vypínalo pořád dokola. Teplota se vždycky trochu chvěje. S jedinou hranicí by stačila změna o setinu stupně a relé by přepnulo. Mezera mezi zapnutím a vypnutím dá soustavě klid a relé i kotel déle vydrží."
+    omyly: ["Právě přesně nastavená teplota s ní nebude. Kolísá mezi dvěma hranicemi, obvykle asi o stupeň.", "Čidlo vychladnout nepotřebuje, měří pořád. Mezera chrání relé a kotel.", "Při výpadku proudu hystereze nepomůže. Termostat, čerpadlo i kotel potřebují napájení."]
+  a07:
+    karty: [va5, va4]
+    proc: "Topení se vypne brzy a v pokoji bude chladno. Od radiátoru stoupá horký vzduch přímo k čidlu, to rychle ohlásí nastavenou teplotu a jednotka topení vypne. Zbytek pokoje se přitom nestačil ohřát. Čidlo proto patří na vnitřní stěnu dál od tepla."
+    omyly: ["Přehřívalo by se, kdyby čidlo bylo v chladu, třeba v průvanu u okna. Tady je to naopak.", "Teplota v pokoji stejná není. U radiátoru a u stropu je tepleji než u protější stěny.", "Nad radiátorem je tepleji, takže čidlo ukáže víc, ne méně."]
+  a08:
+    karty: [va6]
+    proc: "Systém má zvýšit větrání. Oxid uhličitý vydechují lidé, takže vysoká hodnota znamená vydýchaný vzduch, ze kterého jsou všichni ospalí. Pomůže jen to, že se vzduch vymění. Ve škole je to důležité, v plné třídě hodnota vyroste během jedné hodiny."
+    omyly: ["Teplejší vzduch bude pořád stejně vydýchaný. Navíc se v horku usíná ještě lépe.", "Tím by se to zhoršilo. Bez výměny vzduchu oxidu uhličitého dál přibývá.", "Požár hlídá hlásič kouře. Vydýchaný vzduch ve třídě je běžná věc a poplach nepotřebuje."]
+  a09:
+    karty: [va7]
+    proc: "Topidlo bere 13 A, a proto dáš za relé stykač. Relé snese jen 10 A a větší proud by mu spálil kontakty. Takhle relé sepne jen cívku stykače a velký proud vedou jeho silné kontakty. Zapojit to smí jen člověk s kvalifikací, na vypnutém a ověřeném zařízení."
+    postup: ["Známe P = 3 000 W a U = 230 V.", "I = P / U = 3 000 W / 230 V = 13 A, zaokrouhleno.", "Relé snese 10 A, a to je méně než 13 A.", "Topidlo proto musí spínat stykač."]
+    omyly: ["7,7 má číslice z obráceného dělení, 230 / 3 000 = 0,077. Skutečný proud je 13 A a relé by spálil.", "Proud je dobře, ale větší jistič kontaktům relé nepomůže. A vodiče by pak neochránil.", "10 A je proud, který snese relé, ne odběr topidla. To bere 13 A."]
+  a10:
+    karty: [va6]
+    proc: "Při silném větru má čidlo vytáhnout žaluzie nahoru. Spuštěné lamely mají velkou plochu a vítr by je vytrhl z vodicích lišt. V pouzdru jsou složené a nic se jim nestane. Proto má vítr přednost i před sluncem, stín jednou počká."
+    omyly: ["Stažené dolů nastaví větru celou plochu. To je ta nejhorší poloha.", "I naplocho natočené lamely vítr rozkmitá a ohne. Mimo pouzdro mohou zůstat jen za klidu.", "Bez pohybu zůstanou viset ve větru. Motor je naopak potřeba, aby je včas vytáhl."]
+  b01:
+    karty: [vb1]
+    proc: "Tlačítko pošle zprávu po sběrnici. Světlo pak sepne až akční člen v rozvaděči, který tu zprávu dostane. Tlačítko je tedy spíš klávesnice než vypínač. Proto k němu stačí dva tenké vodiče a žádných 230 V v něm nenajdeš."
+    omyly: ["Fázi přerušuje klasický vypínač. Tady k tlačítku vůbec nevede.", "Síťové napětí do světla pustí akční člen v rozvaděči. V tlačítku je jen malé napětí sběrnice.", "Střední vodič se samotným spínačem nepřerušuje ani v klasické instalaci. K tlačítku na sběrnici nevede."]
+  b02:
+    karty: [vb1]
+    proc: "Velká výhoda je, že funkci tlačítka lze změnit v programu. V klasickém domě rozhoduje drát ve zdi, a tak změna znamená sekat a zedničit. Tady technik jen přepíše, komu tlačítko posílá zprávu, a za chvíli ovládá třeba žaluzie."
+    omyly: ["Jističe a chrániče chrání vodiče a lidi. Potřebuje je každý dům, i ten chytrý.", "Spotřeba závisí na žárovce. Samotná sběrnice naopak trochu elektřiny odebírá navíc.", "Světla i zásuvky pořád potřebují 230 V, takže silové kabely ve zdech zůstanou."]
+  b03:
+    karty: [vb2]
+    proc: "Zakázaný je kruh. Vznikne, když se konec vedení spojí zpátky s jeho začátkem. Pravidla KNX ho nedovolují, protože se v něm hůř hledá závada. Kdyby smyčka vedla přes spojky mezi liniemi, zprávy by mohly obíhat dokola a zahltit sběrnici. Oprava je jednoduchá: smyčku v jednom místě rozpojit."
+    omyly: ["Hvězda je dovolená. Paprsky z jednoho bodu mají každý svůj konec.", "Strom je dovolený a v domech velmi častý. Větve se rozbíhají a nikde se nespojí.", "Linie je základní tvar sběrnice. Má začátek i konec, takže nic neobíhá."]
+  b04:
+    karty: [vb3]
+    proc: "Zdroj utáhne 64 přístrojů. Každý si vezme svých 10 mA a odběry se sčítají, dokud nedojdou k 640 mA. Není náhoda, že stejně tolik přístrojů smí být na klasickém úseku sběrnice KNX. Novější přístroje jich dovolí víc."
+    postup: ["Zdroj dá 640 mA, jeden přístroj bere 10 mA.", "Počet = proud zdroje děleno odběr jednoho.", "640 mA / 10 mA = 64 přístrojů."]
+    omyly: ["6 vyjde, když dělíš stem místo deseti a zbytek zahodíš.", "128 přístrojů by zdroj utáhl, jen kdyby každý bral polovinu, tedy 5 mA.", "650 je součet obou čísel. Tolik přístrojů by odebíralo 6 500 mA, desetkrát víc, než zdroj dá."]
+  b05:
+    karty: [vb4]
+    proc: "Systém je nerozliší a nejdou spolehlivě nastavit. Individuální adresa je jako číslo domu. Když mají dva domy stejné, program neví, kterému tlačítku nastavení nahrává, a výsledek je zmatek. Pomůže dát jednomu z nich volnou adresu a program nahrát znovu."
+    omyly: ["Rychlost sběrnice je pořád stejná. Dvě stejné adresy naopak dělají zmatek a chyby.", "Tlačítko si samo adresu nevybere. Přidělí mu ji technik v programu.", "Napětí dává zdroj sběrnice, asi 30 V pro všechny. Na adresách nezávisí."]
+  b06:
+    karty: [vb4]
+    proc: "Díky skupinové adrese jeden povel ovládne víc přístrojů naráz. Tlačítko pošle jedinou zprávu a zareaguje každý, kdo na tu adresu poslouchá, třeba všechna světla v přízemí. Technik proto nemusí posílat povel každému světlu zvlášť."
+    omyly: ["Žádný přístroj ostatní nenahradí. Skupina jen poslouchá stejný povel a každý ho vykoná sám.", "Adresa nic neskrývá ani nešifruje. Před cizími lidmi chrání zabezpečení a hesla.", "Pořadí a zpoždění se nastavuje v programu. Na skupinovou adresu reagují všichni hned."]
+  b07:
+    karty: [vb5]
+    proc: "Při poruše by na sběrnici mohlo být 230 V. Stačí prodřená izolace nebo uvolněný vodič. Napětí by se po sběrnici dostalo k tlačítkům v celém domě, zničilo elektroniku a mohlo někoho zabít. Proto se obě napětí spolehlivě oddělují. Do krabice sahá jen člověk s kvalifikací a po vypnutí a ověření."
+    omyly: ["Je to spíš naopak. Rušit by mohly silové vodiče sběrnici, hlavní důvod je ale bezpečnost.", "Sběrnicí teče malý proud a sotva se zahřeje. Teplo tu problém není.", "Po vodičích 230 V zprávy sběrnice nechodí. Oddělení řeší bezpečnost, ne rychlost."]
+  b08:
+    karty: [vb6]
+    proc: "Nejvíc se hodí v hotovém domě, kde nechceš sekat do zdí. Tlačítko prostě přilepíš, kam potřebuješ, a máš hotovo za pár minut. Daní za to jsou baterie a signál, který slábne. Kde na povelu opravdu záleží, vede se kabel."
+    omyly: ["Železobeton rádiový signál silně tlumí, povely by se v takovém domě ztrácely.", "Když už jsou kabely natažené, je škoda je nevyužít. Jsou spolehlivější a nepotřebují baterie.", "Co nesmí selhat, to se vede kabelem. Rádio může zarušit cizí přístroj a baterie se vybije."]
+  b09:
+    karty: [vb6]
+    proc: "Tlačítku přijde potvrzení. Příjemce odpoví krátkou zprávou, že povel dostal, a obě strany to vědí. Když odpověď nedorazí, tlačítko povel samo zopakuje. Podobně to dělá i Wi-Fi nebo pošta s dodejkou."
+    omyly: ["Tlačítko žádné čidlo světla nemá. A ovládat může i topení nebo žaluzie.", "Tlačítko neslyší a relé bývá daleko v rozvaděči.", "Silný signál zvyšuje šanci, ale jistotu nedá. I ten může někdo v tu chvíli zarušit."]
+  b10:
+    karty: [vb7]
+    proc: "Centrální jednotka propojuje přístroje a spouští pravidla. Zprávu z bezdrátového čidla přeloží třeba pro sběrnici a rozhodne, co se má stát. Dobrá jednotka to všechno zvládne přímo v domě, takže běží i bez internetu."
+    omyly: ["Střídavé napětí mění na stejnosměrné napájecí zdroj, usměrňovač. Jednotka sama takový zdroj potřebuje.", "Hlavní jistič chrání přívod do domu před velkým proudem. Počítač ho nahradit nemůže.", "Při výpadku pomáhají záložní baterie nebo elektrocentrála. Jednotka bez proudu sama zhasne."]
+  c01:
+    karty: [vc1]
+    proc: "Jako první nastav vlastní silné heslo. Dvojici admin a admin znají všichni a programy útočníků ji zkoušejí dnem i nocí. Než heslo změníš, může se na kameru dívat kdokoli z internetu. Potom ještě nainstaluj aktualizace."
+    omyly: ["Kamera je sice doma, ale přes internet se k ní může dostat i někdo z druhého konce světa.", "Heslo admin zůstane známé. Uhodnout k němu jméno je pro program chvilka.", "Kdyby heslo z jednoho místa uniklo, otevře útočníkovi kameru i Wi-Fi zároveň. Každé má být jiné."]
+  c02:
+    karty: [vc2]
+    proc: "Z napadené věci se pak útočník nedostane k počítačům. Levná žárovka nebo kamera bývá nejslabší místo domácnosti. Když ji někdo ovládne, zůstane zavřený v síti s ostatními žárovkami. Notebook s bankou je za dveřmi, které router neotevře."
+    omyly: ["Rychlost povelů se oddělením nezmění. Jde o bezpečnost, ne o pohodlí.", "Heslo i šifrování potřebuje každá síť. Rádio slyší i soused.", "Adresy rozdává v síti router tak, aby se nepletly. Kvůli tomu síť dělit nemusíš."]
+  c03:
+    karty: [vc3]
+    proc: "Rozumné je odpojit zámek od internetu nebo ho vyměnit. Nalezené chyby už nikdo neopraví a útočníci takové přístroje sami vyhledávají. Bez internetu k němu na dálku nepřijdou. U zámku je to vážné, vždyť hlídá celý dům."
+    omyly: ["Aktualizace občas zlobí, ale zavírá díry. Starý program s dírami je pro zámek horší.", "Bez šifrování by povely k zámku mohl odposlechnout a zopakovat kdokoli v okolí.", "Restart jen spustí stejný program znovu, i se všemi dírami."]
+  c04:
+    karty: [vc4]
+    proc: "Dál musí fungovat světla, topení i zámek. Řídí je jednotka přímo v domě a dají se ovládat i rukou. Výpadek internetu nebo konec firmy, která provozuje server, tak domácnost nezastaví. Přes internet běží jen dálkový přístup a doplňky."
+    omyly: ["Hlasový asistent většinou internet potřebuje, takže zmlkne jako první. A bez něj se žít dá.", "To je chyba návrhu. Bez světla a tepla se na cizí server čekat nedá.", "Dívat se na kameru na dálku jde právě jen přes internet. K bydlení to není nutné."]
+  c05:
+    karty: [vc4]
+    proc: "Zevnitř jdou dveře vždy otevřít, i bez proudu a bez kódu. Při požáru nebo úrazu rozhodují vteřiny a v kouři nikdo kód zadávat nebude. Proto musí stačit obyčejná klika. Dovnitř se zvenku dostaneš mechanickým klíčem."
+    omyly: ["Dům by se změnil v past. Při požáru by z něj nikdo neutekl.", "Kód se v kouři a ve strachu zadává těžko a klávesnice bez proudu nemusí svítit.", "Pak by stačilo vypnout proud a zloděj je uvnitř. Zvenku má dveře otevřít klíč."]
+  c06:
+    karty: [vc4]
+    proc: "Hlásič kouře houká sám, i bez centrály a sítě. Má vlastní čidlo, sirénu i baterii, takže může spící probudit i při výpadku proudu a sítě. Zpráva do telefonu je dobrý doplněk, když nikdo není doma, ale poplach na ní stát nesmí. Baterii a houkačku pravidelně zkoušej tlačítkem."
+    omyly: ["Server může být vypnutý nebo bez spojení. Na jeho svolení se při požáru čekat nesmí.", "Telefon bývá v noci ztlumený nebo vybitý. Spícího člověka musí probudit siréna v bytě.", "Alarm proti zlodějům se zapíná při odchodu. Hořet ale může, i když jsou všichni doma a spí."]
+  c07:
+    karty: [vc5]
+    proc: "Scéna je nastavení více zařízení jedním povelem. Předem uložíš, co má kdo udělat, a pak stačí jedno tlačítko. Třeba Odchod zhasne světla, ztlumí topení a zapne alarm. Spustit ji může i čas nebo snímač."
+    omyly: ["Záznam z kamery je video. Scéna nic nenahrává, jen nastavuje zařízení.", "To je správa uživatelů a jejich oprávnění. Se scénou nesouvisí.", "Centrální jednotka bývá v rozvaděči nebo na poličce. Scéna není místo, ale uložený povel."]
+  c08:
+    karty: [vc5]
+    proc: "Vyhrát má vítr, ochrana má přednost. Bez stínu bude v pokoji jen trochu tepleji, ale stažené žaluzie by vítr mohl zničit nebo z nich něco utrhnout na lidi pod oknem. Priority se určují předem, aby si dům v bouřce nemusel vybírat."
+    omyly: ["Na pořadí zápisu nezáleží. Rozhoduje, co se stane, když se pravidlo neposlechne.", "Pak by po každém zásvitu slunce žaluzie sjely zpátky do větru. Dům potřebuje pevné pořadí.", "Napůl stažené žaluzie vítr poničí taky a stínit budou jen zpola. Nepomůže to ničemu."]
+  c09:
+    karty: [vc6]
+    proc: "Za rok spotřebují asi 175 kWh. Jeden prvek bere jen půl wattu, ale je jich čtyřicet a běží bez přestávky ve dne v noci. Malý odběr krát hodně hodin dá velké číslo. Proto se u chytrých věcí vyplatí sledovat i spotřebu v klidu."
+    postup: ["Výkon všech prvků: 40 · 0,5 W = 20 W.", "Rok má 8 760 h.", "W = P · t = 20 W · 8 760 h = 175 200 Wh.", "Na kilowatthodiny: 175 200 / 1 000 = 175,2, tedy asi 175 kWh."]
+    omyly: ["20 je výkon všech prvků ve wattech. Chybí ho ještě vynásobit počtem hodin.", "4,4 kWh spotřebuje za rok jediný prvek, 0,5 W · 8 760 h = 4 380 Wh. Prvků je ale čtyřicet.", "1 750 kWh je desetkrát víc, chyba je v převodu watthodin na kilowatthodiny."]
+  c10:
+    karty: [vc7]
+    proc: "Kameru natoč jen na vlastní pozemek. Soused má na své zahradě právo na soukromí a sledovat ho tam nesmíš. Když se jiný úhel najít nedá, pomůže maska, která jeho část obrazu trvale zakryje. Nejlepší je domluvit se s ním a ukázat mu, co kamera vidí."
+    omyly: ["Kamera ti patří, ale soukromí jiných lidí ne. Vlastnictví přístroje právo sledovat je nedává.", "Vadí už samotné sledování. Bez zvuku i s krátkým záznamem je to pořád pohled do cizí zahrady.", "Cedule jen oznámí, že se natáčí. Souhlas souseda ani jeho soukromí nenahradí."]

@@ -1,0 +1,1186 @@
+{
+ "id": "13t",
+ "typ": "tram",
+ "nazev": "Škoda 13T",
+ "delka_cm": 3105,
+ "clanky": [
+  {
+   "fbx": "13t_a.fbx",
+   "delka_cm": 643,
+   "mezera_cm": 88,
+   "podvozky_x_cm": [
+    -144
+   ],
+   "trojuhelniku": 28576,
+   "detail": {
+    "karoserie": "detail/13t_a_kar.fbx",
+    "skla": "detail/13t_a_sklo.fbx",
+    "interier": "detail/13t_a_int.fbx",
+    "kola": [
+     {
+      "poloha_cm": [
+       -238.5,
+       -0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_350_tmave.fbx"
+     },
+     {
+      "poloha_cm": [
+       -48.5,
+       -0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_350_tmave.fbx"
+     }
+    ],
+    "podvozky": [
+     {
+      "poloha_cm": [
+       -143.5,
+       0,
+       0
+      ],
+      "fbx": "dily/podvozek_190_350.fbx"
+     }
+    ],
+    "dvere": [
+     {
+      "strana": "R",
+      "x_cm": [
+       29,
+       118
+      ],
+      "prah_cm": 37,
+      "kridla": [
+       {
+        "poloha_cm": [
+         28.5,
+         122.6,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -87.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/13t_dv1.fbx"
+       }
+      ]
+     }
+    ],
+    "podlaha_cm": [
+     [
+      -322,
+      322,
+      46
+     ]
+    ],
+    "sedadla_cm": [
+     [
+      45,
+      -92,
+      91,
+      0
+     ],
+     [
+      -239,
+      -92,
+      106,
+      180
+     ],
+     [
+      -148,
+      -92,
+      106,
+      180
+     ],
+     [
+      -48,
+      -92,
+      106,
+      0
+     ],
+     [
+      -239,
+      92,
+      106,
+      180
+     ],
+     [
+      -239,
+      46,
+      106,
+      180
+     ],
+     [
+      -148,
+      92,
+      106,
+      180
+     ],
+     [
+      -148,
+      46,
+      106,
+      180
+     ],
+     [
+      -48,
+      92,
+      106,
+      0
+     ],
+     [
+      -48,
+      46,
+      106,
+      0
+     ]
+    ],
+    "ridic_cm": [
+     199,
+     0,
+     96,
+     0
+    ],
+    "trojuhelniku": {
+     "karoserie": 23808,
+     "skla": 1688,
+     "interier": 5712
+    }
+   }
+  },
+  {
+   "fbx": "13t_b.fbx",
+   "delka_cm": 557,
+   "mezera_cm": 89,
+   "trojuhelniku": 5900,
+   "detail": {
+    "karoserie": "detail/13t_b_kar.fbx",
+    "skla": "detail/13t_b_sklo.fbx",
+    "interier": "detail/13t_b_int.fbx",
+    "kola": [],
+    "podvozky": [],
+    "dvere": [
+     {
+      "strana": "R",
+      "x_cm": [
+       87,
+       250
+      ],
+      "prah_cm": 37,
+      "kridla": [
+       {
+        "poloha_cm": [
+         87.0,
+         122.6,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -78.5,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/13t_dv4.fbx"
+       },
+       {
+        "poloha_cm": [
+         168.5,
+         122.6,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           78.5,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/13t_dv5.fbx"
+       }
+      ]
+     },
+     {
+      "strana": "R",
+      "x_cm": [
+       -250,
+       -88
+      ],
+      "prah_cm": 37,
+      "kridla": [
+       {
+        "poloha_cm": [
+         -250.0,
+         122.6,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -78.5,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/13t_dv2.fbx"
+       },
+       {
+        "poloha_cm": [
+         -168.5,
+         122.6,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           78.5,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/13t_dv3.fbx"
+       }
+      ]
+     }
+    ],
+    "podlaha_cm": [
+     [
+      -278,
+      278,
+      36
+     ]
+    ],
+    "sedadla_cm": [
+     [
+      -206,
+      -92,
+      81,
+      0
+     ],
+     [
+      -206,
+      -46,
+      81,
+      0
+     ],
+     [
+      -122,
+      -92,
+      81,
+      0
+     ],
+     [
+      -122,
+      -46,
+      81,
+      0
+     ],
+     [
+      -37,
+      -92,
+      81,
+      0
+     ],
+     [
+      -37,
+      -46,
+      81,
+      0
+     ],
+     [
+      47,
+      -92,
+      81,
+      0
+     ],
+     [
+      47,
+      -46,
+      81,
+      0
+     ],
+     [
+      132,
+      -92,
+      81,
+      0
+     ],
+     [
+      132,
+      -46,
+      81,
+      0
+     ],
+     [
+      216,
+      -92,
+      81,
+      0
+     ],
+     [
+      216,
+      -46,
+      81,
+      0
+     ],
+     [
+      4,
+      92,
+      81,
+      0
+     ]
+    ],
+    "trojuhelniku": {
+     "karoserie": 4202,
+     "skla": 120,
+     "interier": 2812
+    }
+   }
+  },
+  {
+   "fbx": "13t_c.fbx",
+   "delka_cm": 348,
+   "mezera_cm": 90,
+   "podvozky_x_cm": [
+    -4
+   ],
+   "trojuhelniku": 6114,
+   "detail": {
+    "karoserie": "detail/13t_c_kar.fbx",
+    "skla": "detail/13t_c_sklo.fbx",
+    "interier": "detail/13t_c_int.fbx",
+    "kola": [
+     {
+      "poloha_cm": [
+       -99.0,
+       -0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_350_tmave.fbx"
+     },
+     {
+      "poloha_cm": [
+       91.0,
+       -0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_350_tmave.fbx"
+     }
+    ],
+    "podvozky": [
+     {
+      "poloha_cm": [
+       -4.0,
+       0,
+       0
+      ],
+      "fbx": "dily/podvozek_190_350.fbx"
+     }
+    ],
+    "dvere": [],
+    "podlaha_cm": [
+     [
+      -174,
+      174,
+      46
+     ]
+    ],
+    "sedadla_cm": [
+     [
+      -100,
+      -92,
+      106,
+      180
+     ],
+     [
+      -9,
+      -92,
+      106,
+      180
+     ],
+     [
+      92,
+      -92,
+      106,
+      0
+     ],
+     [
+      -100,
+      92,
+      106,
+      180
+     ],
+     [
+      -100,
+      46,
+      106,
+      180
+     ],
+     [
+      -9,
+      92,
+      106,
+      180
+     ],
+     [
+      -9,
+      46,
+      106,
+      180
+     ],
+     [
+      92,
+      92,
+      106,
+      0
+     ],
+     [
+      92,
+      46,
+      106,
+      0
+     ]
+    ],
+    "trojuhelniku": {
+     "karoserie": 3334,
+     "skla": 120,
+     "interier": 1916
+    }
+   }
+  },
+  {
+   "fbx": "13t_d.fbx",
+   "delka_cm": 556,
+   "mezera_cm": 91,
+   "trojuhelniku": 5940,
+   "detail": {
+    "karoserie": "detail/13t_d_kar.fbx",
+    "skla": "detail/13t_d_sklo.fbx",
+    "interier": "detail/13t_d_int.fbx",
+    "kola": [],
+    "podvozky": [],
+    "dvere": [
+     {
+      "strana": "R",
+      "x_cm": [
+       87,
+       250
+      ],
+      "prah_cm": 37,
+      "kridla": [
+       {
+        "poloha_cm": [
+         87.0,
+         122.6,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -78.5,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/13t_dv8.fbx"
+       },
+       {
+        "poloha_cm": [
+         168.5,
+         122.6,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           78.5,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/13t_dv9.fbx"
+       }
+      ]
+     },
+     {
+      "strana": "R",
+      "x_cm": [
+       -250,
+       -87
+      ],
+      "prah_cm": 37,
+      "kridla": [
+       {
+        "poloha_cm": [
+         -250.0,
+         122.6,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -78.5,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/13t_dv6.fbx"
+       },
+       {
+        "poloha_cm": [
+         -168.5,
+         122.6,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           78.5,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/13t_dv7.fbx"
+       }
+      ]
+     }
+    ],
+    "podlaha_cm": [
+     [
+      -278,
+      278,
+      36
+     ]
+    ],
+    "sedadla_cm": [
+     [
+      -206,
+      -92,
+      81,
+      0
+     ],
+     [
+      -206,
+      -46,
+      81,
+      0
+     ],
+     [
+      -122,
+      -92,
+      81,
+      0
+     ],
+     [
+      -122,
+      -46,
+      81,
+      0
+     ],
+     [
+      -37,
+      -92,
+      81,
+      0
+     ],
+     [
+      -37,
+      -46,
+      81,
+      0
+     ],
+     [
+      47,
+      -92,
+      81,
+      0
+     ],
+     [
+      47,
+      -46,
+      81,
+      0
+     ],
+     [
+      132,
+      -92,
+      81,
+      0
+     ],
+     [
+      132,
+      -46,
+      81,
+      0
+     ],
+     [
+      216,
+      -92,
+      81,
+      0
+     ],
+     [
+      216,
+      -46,
+      81,
+      0
+     ],
+     [
+      5,
+      92,
+      81,
+      0
+     ]
+    ],
+    "trojuhelniku": {
+     "karoserie": 4292,
+     "skla": 120,
+     "interier": 2812
+    }
+   }
+  },
+  {
+   "fbx": "13t_e.fbx",
+   "delka_cm": 643,
+   "mezera_cm": 0,
+   "podvozky_x_cm": [
+    144
+   ],
+   "trojuhelniku": 27064,
+   "detail": {
+    "karoserie": "detail/13t_e_kar.fbx",
+    "skla": "detail/13t_e_sklo.fbx",
+    "interier": "detail/13t_e_int.fbx",
+    "kola": [
+     {
+      "poloha_cm": [
+       48.5,
+       -0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_350_tmave.fbx"
+     },
+     {
+      "poloha_cm": [
+       238.5,
+       -0.0,
+       35.0
+      ],
+      "polomer_cm": 35.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_350_tmave.fbx"
+     }
+    ],
+    "podvozky": [
+     {
+      "poloha_cm": [
+       143.5,
+       0,
+       0
+      ],
+      "fbx": "dily/podvozek_190_350.fbx"
+     }
+    ],
+    "dvere": [
+     {
+      "strana": "R",
+      "x_cm": [
+       -118,
+       -28
+      ],
+      "prah_cm": 37,
+      "kridla": [
+       {
+        "poloha_cm": [
+         -118.5,
+         122.6,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           87.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/13t_dv10.fbx"
+       }
+      ]
+     }
+    ],
+    "podlaha_cm": [
+     [
+      -322,
+      322,
+      46
+     ]
+    ],
+    "sedadla_cm": [
+     [
+      -133,
+      -92,
+      91,
+      0
+     ],
+     [
+      -36,
+      -92,
+      91,
+      0
+     ],
+     [
+      48,
+      -92,
+      106,
+      180
+     ],
+     [
+      138,
+      -92,
+      106,
+      180
+     ],
+     [
+      239,
+      -92,
+      106,
+      0
+     ],
+     [
+      48,
+      92,
+      106,
+      180
+     ],
+     [
+      48,
+      46,
+      106,
+      180
+     ],
+     [
+      138,
+      92,
+      106,
+      180
+     ],
+     [
+      138,
+      46,
+      106,
+      180
+     ],
+     [
+      239,
+      92,
+      106,
+      0
+     ],
+     [
+      239,
+      46,
+      106,
+      0
+     ]
+    ],
+    "trojuhelniku": {
+     "karoserie": 22458,
+     "skla": 1630,
+     "interier": 5137
+    }
+   }
+  }
+ ],
+ "displej_celo": {
+  "x": 250,
+  "y": 0,
+  "z": 293,
+  "sirka": 136,
+  "vyska": 26
+ },
+ "displej_bok": {
+  "x": -215,
+  "y": 121,
+  "z": 258,
+  "sirka": 121,
+  "vyska": 23
+ },
+ "pocet_2025": 49,
+ "razeni": [
+  {
+   "clanek": 0,
+   "zpusob": "na_trati",
+   "body_cm": [
+    -54.0,
+    -234.0
+   ]
+  },
+  {
+   "clanek": 2,
+   "zpusob": "pres_clanek",
+   "pres": 1,
+   "soused": 0,
+   "body_cm": [
+    86.0,
+    -94.0
+   ]
+  },
+  {
+   "clanek": 1,
+   "zpusob": "mezi_klouby",
+   "sousedi": [
+    0,
+    2
+   ]
+  },
+  {
+   "clanek": 4,
+   "zpusob": "pres_clanek",
+   "pres": 3,
+   "soused": 2,
+   "body_cm": [
+    234.0,
+    54.0
+   ]
+  },
+  {
+   "clanek": 3,
+   "zpusob": "mezi_klouby",
+   "sousedi": [
+    2,
+    4
+   ]
+  }
+ ],
+ "klouby": [
+  {
+   "clanky": [
+    0,
+    1
+   ],
+   "osa_predni_cm": [
+    -365.5,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    322.5,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 688.0,
+   "delka_mechu_cm": 88.0,
+   "mech": "detail/13t_mech1.fbx",
+   "trojuhelniku": 884,
+   "podlaha_cm": 36,
+   "pruchod_cm": [
+    132,
+    208
+   ]
+  },
+  {
+   "clanky": [
+    1,
+    2
+   ],
+   "osa_predni_cm": [
+    -323.0,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    218.5,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 541.5,
+   "delka_mechu_cm": 89.0,
+   "mech": "detail/13t_mech2.fbx",
+   "trojuhelniku": 884,
+   "podlaha_cm": 36,
+   "pruchod_cm": [
+    132,
+    208
+   ]
+  },
+  {
+   "clanky": [
+    2,
+    3
+   ],
+   "osa_predni_cm": [
+    -219.0,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    323.0,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 542.0,
+   "delka_mechu_cm": 90.0,
+   "mech": "detail/13t_mech3.fbx",
+   "trojuhelniku": 884,
+   "podlaha_cm": 36,
+   "pruchod_cm": [
+    132,
+    208
+   ]
+  },
+  {
+   "clanky": [
+    3,
+    4
+   ],
+   "osa_predni_cm": [
+    -323.5,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    367.0,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 690.5,
+   "delka_mechu_cm": 91.0,
+   "mech": "detail/13t_mech4.fbx",
+   "trojuhelniku": 904,
+   "podlaha_cm": 36,
+   "pruchod_cm": [
+    132,
+    208
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "id": "20-oresin",
+ "nazev": "Pila na konci vedení",
+ "delka_s": 27.417,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 3.68,
+   "text": "Ořešín, malá pila na kraji lesa.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 3.72,
+   "do": 8.08,
+   "text": "Nový motor bručí a neroztočí\nse. A prý smrdí kabel.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 8.13,
+   "do": 11.33,
+   "text": "Tak je vadný motor.\nVyměníme a jdeme na oběd.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 11.38,
+   "do": 12.89,
+   "text": "Motor v dílně běžel.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 12.93,
+   "do": 16.3,
+   "text": "Zlobí až tady, dvě stě metrů od rozvaděče.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 16.35,
+   "do": 18.99,
+   "text": "Dvě stě metrů kabelu má taky svůj odpor.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 19.03,
+   "do": 21.85,
+   "text": "A co se ztratí na něm,\nto na motor nedorazí.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 21.9,
+   "do": 23.51,
+   "text": "Kabel je od SidiVoltu.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 23.55,
+   "do": 26.41,
+   "text": "Nikdo na něj nesahá, dokud ho nevypnete.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "20-uvod-0",
+   "od": 0.7,
+   "delka": 7.08,
+   "kdo": "marta",
+   "text": "Ořešín, malá pila na kraji lesa. Nový motor bručí a neroztočí se. A prý smrdí kabel."
+  },
+  {
+   "id": "20-uvod-1",
+   "od": 8.13,
+   "delka": 2.9,
+   "kdo": "viktor",
+   "text": "Tak je vadný motor. Vyměníme a jdeme na oběd."
+  },
+  {
+   "id": "20-uvod-2",
+   "od": 11.38,
+   "delka": 4.62,
+   "kdo": "marta",
+   "text": "Motor v dílně běžel. Zlobí až tady, dvě stě metrů od rozvaděče."
+  },
+  {
+   "id": "20-uvod-3",
+   "od": 16.35,
+   "delka": 5.2,
+   "kdo": "ty",
+   "text": "Dvě stě metrů kabelu má taky svůj odpor. A co se ztratí na něm, to na motor nedorazí."
+  },
+  {
+   "id": "20-uvod-4",
+   "od": 21.9,
+   "delka": 4.21,
+   "kdo": "marta",
+   "text": "Kabel je od SidiVoltu. Nikdo na něj nesahá, dokud ho nevypnete."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "20-oresin_0.mp4",
+   "od": 0.15,
+   "delka": 3.958
+  },
+  {
+   "replika": "0b",
+   "soubor": "20-oresin_0.mp4",
+   "od": 5.192,
+   "delka": 4.0
+  },
+  {
+   "replika": "1",
+   "soubor": "20-oresin_0.mp4",
+   "od": 9.775,
+   "delka": 3.25
+  },
+  {
+   "replika": "2",
+   "soubor": "20-oresin_1.mp4",
+   "od": 0.15,
+   "delka": 4.958
+  },
+  {
+   "replika": "3",
+   "soubor": "20-oresin_1.mp4",
+   "od": 6.233,
+   "delka": 5.542
+  },
+  {
+   "replika": "4",
+   "soubor": "20-oresin_1.mp4",
+   "od": 12.167,
+   "delka": 5.708
+  }
+ ]
+}

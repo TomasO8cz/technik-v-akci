@@ -1,0 +1,1514 @@
+{
+ "id": "03-medlanky",
+ "poradi": 16,
+ "mestska_cast": "Brno-Medlánky",
+ "nazev": "Adresy v technologickém parku",
+ "tema": "IP adresace a podsítě",
+ "popis": "V technologickém parku se dva počítače hádají o jednu adresu. Nauč se číst IPv4, masku a bránu, rozdělit síť na podsítě a najít, proč nejdou stránky.",
+ "obtiznost": 2,
+ "rvp": [
+  "18-20-M/01 Informační technologie, okruh Počítačové sítě: Adresace v síti, Připojení počítače k lokální síti, Routování mezi sítěmi",
+  "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Principy přenosu informace"
+ ],
+ "cile": [
+  "vysvětlit, k čemu slouží IP adresa, maska a výchozí brána",
+  "poznat soukromé adresy a adresu, kterou si počítač přidělil sám",
+  "spočítat počet zařízení v podsíti a určit adresu sítě a broadcast",
+  "vysvětlit funkci DHCP, DNS a NAT",
+  "postupovat při hledání závady od kabelu po název serveru"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "alena",
+   "jmeno": "Alena Malá",
+   "role": "majitelka herního studia",
+   "barva": "#ec4899"
+  },
+  {
+   "klic": "robotik",
+   "jmeno": "Dr. Havel",
+   "role": "vedoucí robotické laboratoře",
+   "barva": "#22c55e"
+  },
+  {
+   "klic": "petr",
+   "jmeno": "Admin Petr",
+   "role": "správce datového centra NetCore",
+   "barva": "#0ea5e9"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Medlánky, technologický park. Herní studio má výpadky a sousední laboratoř tvrdí, že za ně nemůže."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Prý mají dva počítače v jedné síti stejnou IP adresu. To je jako dva domy s jedním číslem popisným."
+  },
+  {
+   "kdo": "ty",
+   "text": "Přesně tak. Pošťák pak neví, kam s dopisem."
+  },
+  {
+   "kdo": "marta",
+   "text": "<b>IPv4 adresa</b> má <b>32 bitů</b>. Píšeme ji jako čtyři čísla od 0 do 255, protože každé z nich má <b>8 bitů</b>."
+  },
+  {
+   "kdo": "marta",
+   "text": "A pozor, u podsítí se dneska bude i počítat. Vezměte si papír."
+  }
+ ],
+ "mise": [
+  {
+   "id": "03-m1",
+   "nazev": "Dva počítače, jedna adresa",
+   "klient": "Herní studio Pixelka",
+   "misto": {
+    "popis": "kancelář v technologickém parku",
+    "typ": "kancelářská budova",
+    "ulice": "Purkyňova",
+    "lat": 49.231845,
+    "lon": 16.57585,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Medlánky",
+    "zastavka": {
+     "nazev": "Technologický park",
+     "metru": 100,
+     "linky": [
+      "12",
+      "65",
+      "72"
+     ]
+    }
+   },
+   "problem": "Počítač grafika hlásí konflikt IP adres a každou chvíli vypadne.",
+   "temata": [
+    "Adresa a maska"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "alena",
+     "text": "Kolega si adresu nastavil ručně. Prý aby si ji lépe pamatoval. A pak to začalo."
+    },
+    {
+     "kdo": "ty",
+     "text": "V jedné síti musí mít <b>každé zařízení jinou IP adresu</b>. Jinak nastane <b>konflikt adres</b> a vypadávají obě."
+    },
+    {
+     "kdo": "alena",
+     "text": "A kdo ty adresy rozdává normálně?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Server <b>DHCP</b>. Zařízení si při připojení řekne o adresu a dostane i <b>masku</b>, <b>výchozí bránu</b> a adresu <b>DNS</b> serveru."
+    },
+    {
+     "kdo": "viktor",
+     "text": "K čemu je ta maska? Vždycky tam píšu 255.255.255.0 a nepřemýšlím."
+    },
+    {
+     "kdo": "ty",
+     "text": "Maska říká, která část adresy označuje <b>síť</b> a která <b>zařízení</b>. S maskou 255.255.255.0 patří první tři čísla síti a poslední zařízení."
+    },
+    {
+     "kdo": "ty",
+     "text": "Kratší zápis je <b>/24</b>, protože 24 bitů patří síti. Počítače 192.168.1.10 a 192.168.1.20 jsou tedy sousedé."
+    },
+    {
+     "kdo": "alena",
+     "text": "A počítač ve zkušebně má adresu 169.254.něco. To je taky naše síť?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Ne. Tu si přidělil <b>sám</b>, protože se <b>nedovolal DHCP serveru</b>. Je to dobrá stopa: hledej kabel, switch nebo DHCP."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Našel jsem to! Pod stolem je druhý router s nálepkou žlutého blesku. Taky rozdává adresy."
+    },
+    {
+     "kdo": "ty",
+     "text": "Dva DHCP servery v jedné síti, to nemůže dopadnout dobře. Ten navíc odpojíme a adresy necháme na jednom."
+    }
+   ],
+   "poznamky": [
+    "<b>IPv4</b> má 32 bitů: čtyři čísla od 0 do 255.",
+    "V jedné síti smí mít každou adresu jen <b>jedno zařízení</b>.",
+    "<b>Maska</b> odděluje část sítě a část zařízení. 255.255.255.0 je totéž co <b>/24</b>.",
+    "<b>DHCP</b> přidělí adresu, masku, bránu a DNS.",
+    "Adresa <b>169.254.x.x</b> znamená, že DHCP server neodpověděl.",
+    "Soukromé rozsahy: <b>10.0.0.0/8</b>, <b>172.16.0.0/12</b>, <b>192.168.0.0/16</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Vypsat nastavení počítače",
+     "hlaska": "Příkaz ipconfig a hned je jasno.",
+     "tema": "Adresa a maska"
+    },
+    {
+     "nazev": "Najít dvě stejné adresy",
+     "hlaska": "Kdo si ji nastavil ručně?",
+     "tema": "Adresa a maska"
+    },
+    {
+     "nazev": "Odpojit cizí DHCP server",
+     "hlaska": "Dva rozdávající na jednu partii je moc.",
+     "tema": "Adresa a maska"
+    },
+    {
+     "nazev": "Obnovit adresu z DHCP",
+     "hlaska": "Nová adresa, nový život.",
+     "tema": "Adresa a maska"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Grafik zase kreslí. Router s bleskem leží v dodávce vedle krabice s kabelem."
+  },
+  {
+   "id": "03-m2",
+   "nazev": "Síť na porce",
+   "klient": "Robotická laboratoř",
+   "misto": {
+    "popis": "laboratoř v technologickém parku",
+    "typ": "laboratoř",
+    "ulice": "Hudcova",
+    "lat": 49.238087,
+    "lon": 16.575852,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Medlánky",
+    "zastavka": {
+     "nazev": "Medlánky, škola",
+     "metru": 210,
+     "linky": [
+      "41",
+      "65"
+     ]
+    }
+   },
+   "problem": "Roboti, kamery a kanceláře sdílejí jednu síť a navzájem se ruší.",
+   "temata": [
+    "Podsítě"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "robotik",
+     "text": "Dostali jsme síť 192.168.10.0/24. Chci v ní čtyři oddělené části: roboty, kamery, kanceláře a hosty."
+    },
+    {
+     "kdo": "ty",
+     "text": "Tak ji rozdělíme na <b>podsítě</b>. Za každý bit, který síti přidáme, se počet podsítí <b>zdvojnásobí</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Čtyři podsítě, to jsou dva bity. Z /24 bude /26."
+    },
+    {
+     "kdo": "ty",
+     "text": "Přesně. Zařízením zbývá 32 − 26 = 6 bitů a to je 2⁶ = 64 adres v každé podsíti."
+    },
+    {
+     "kdo": "robotik",
+     "text": "Takže šedesát čtyři robotů?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Šedesát dva. <b>První adresa</b> označuje celou <b>síť</b> a <b>poslední</b> je <b>broadcast</b> pro všechny. Proto 2⁶ − 2 = 62."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Podsítě pak začínají po šedesáti čtyřech: 0, 64, 128 a 192."
+    },
+    {
+     "kdo": "robotik",
+     "text": "Kam tedy patří robot s adresou 192.168.10.77?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Do sítě <b>192.168.10.64/26</b>. Ta končí broadcastem 192.168.10.127."
+    },
+    {
+     "kdo": "robotik",
+     "text": "A jak se roboti dovolají do kanceláře, když jsou jinde?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Přes <b>router</b>. Mezi podsítěmi to jinak nejde, a právě tam se dá nastavit, kdo smí kam."
+    }
+   ],
+   "poznamky": [
+    "Počet adres v podsíti je <b>2ⁿ</b>, kde n je počet bitů pro zařízení.",
+    "Pro zařízení zbývá <b>2ⁿ − 2</b>: první adresa je síť, poslední broadcast.",
+    "<b>/24</b> má 254 použitelných adres, <b>/25</b> 126, <b>/26</b> 62, <b>/27</b> 30, <b>/28</b> 14 a <b>/30</b> 2.",
+    "Podsítě /26 začínají na 0, 64, 128 a 192.",
+    "Mezi podsítěmi předává data <b>router</b>. Na společném switchi je navíc oddělí až <b>VLAN</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Spočítat potřebný počet podsítí",
+     "hlaska": "Roboti, kamery, kanceláře, hosté.",
+     "tema": "Podsítě"
+    },
+    {
+     "nazev": "Určit masku a rozsahy",
+     "hlaska": "Kde podsíť začíná a kde končí?",
+     "tema": "Podsítě"
+    },
+    {
+     "nazev": "Nastavit adresy robotům",
+     "hlaska": "Sedmasedmdesátka patří kam?",
+     "tema": "Podsítě"
+    },
+    {
+     "nazev": "Ověřit oddělení podsítí",
+     "hlaska": "Host se k robotovi dostat nemá.",
+     "tema": "Podsítě"
+    }
+   ],
+   "odmena": 4500,
+   "dokonceno": "Roboti jezdí, kamery natáčejí a hosté mají svou vlastní síť."
+  },
+  {
+   "id": "03-m3",
+   "nazev": "Internet jde, stránky ne",
+   "klient": "Kavárna U Parku",
+   "misto": {
+    "popis": "kavárna u náměstí",
+    "typ": "kavárna",
+    "ulice": "náměstí Odboje",
+    "lat": 49.241051,
+    "lon": 16.570598,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Medlánky",
+    "zastavka": {
+     "nazev": "V Újezdech",
+     "metru": 270,
+     "linky": [
+      "65"
+     ]
+    }
+   },
+   "problem": "Hosté jsou připojení, ale neotevřou jedinou stránku.",
+   "temata": [
+    "Cesta do internetu"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "alena",
+     "text": "Chodím sem na oběd. Notebook hlásí připojeno, ale stránky ne a ne naběhnout."
+    },
+    {
+     "kdo": "ty",
+     "text": "Půjdeme po krocích. Nejdřív <b>ping na výchozí bránu</b>. Odpovídá, takže kabel i Wi-Fi jsou v pořádku."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Teď ping na 8.8.8.8, to je server v internetu. Taky odpovídá!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Takže cesta do internetu funguje. A ping na jméno serveru? Neznámý hostitel. Viník je <b>DNS</b>."
+    },
+    {
+     "kdo": "alena",
+     "text": "DNS? To jsem viděla v nastavení."
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>DNS</b> překládá <b>jména na IP adresy</b>. Je to telefonní seznam internetu. Bez něj musíš znát čísla nazpaměť."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Někdo sem ručně napsal adresu DNS serveru, který už neexistuje."
+    },
+    {
+     "kdo": "alena",
+     "text": "A jak můžeme mít všichni v kavárně jednu veřejnou adresu?"
+    },
+    {
+     "kdo": "ty",
+     "text": "To zařídí <b>NAT</b> v routeru. Uvnitř má každý <b>soukromou adresu</b>, ven jdou všichni pod <b>jednou veřejnou</b>. Router si podle <b>portů</b> pamatuje, komu patří odpověď."
+    },
+    {
+     "kdo": "ty",
+     "text": "A <b>výchozí brána</b> je adresa routeru. Posílá se na ni všechno, co nepatří do místní sítě."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Opravuju DNS. Zkus to teď."
+    },
+    {
+     "kdo": "alena",
+     "text": "Jde to! Oběd na mě."
+    }
+   ],
+   "poznamky": [
+    "Postup: kabel a Wi-Fi, vlastní adresa, <b>ping na bránu</b>, ping na IP v internetu, ping na jméno.",
+    "<b>DNS</b> překládá jména na IP adresy.",
+    "<b>Výchozí brána</b> je router, přes který data odcházejí mimo místní síť.",
+    "<b>NAT</b>: mnoho soukromých adres se ven tváří jako jedna veřejná.",
+    "<b>IPv6</b> má 128 bitů, takže adres je dost pro každé zařízení.",
+    "Program <b>tracert</b> ukáže routery po cestě k cíli."
+   ],
+   "kroky": [
+    {
+     "nazev": "Ping na výchozí bránu",
+     "hlaska": "Dostaneme se aspoň k routeru?",
+     "tema": "Cesta do internetu"
+    },
+    {
+     "nazev": "Ping na adresu v internetu",
+     "hlaska": "Osm osm osm osm.",
+     "tema": "Cesta do internetu"
+    },
+    {
+     "nazev": "Ověřit překlad jmen",
+     "hlaska": "Číslo jde, jméno ne.",
+     "tema": "Cesta do internetu"
+    },
+    {
+     "nazev": "Opravit adresu DNS serveru",
+     "hlaska": "Telefonní seznam je zpátky.",
+     "tema": "Cesta do internetu"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Kavárna je online a my máme oběd zdarma."
+  },
+  {
+   "id": "03-m4",
+   "nazev": "Stěhování serverů",
+   "klient": "Datové centrum NetCore",
+   "misto": {
+    "popis": "pobočka datového centra",
+    "typ": "kancelářská budova",
+    "ulice": "Purkyňova",
+    "lat": 49.231368,
+    "lon": 16.576223,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Medlánky",
+    "zastavka": {
+     "nazev": "Technologický park",
+     "metru": 60,
+     "linky": [
+      "12",
+      "65",
+      "72"
+     ]
+    },
+    "cesta": {
+     "minut": 15,
+     "useky": [
+      {
+       "linka": "65",
+       "typ": "autobus",
+       "z": "Medlánky",
+       "do": "Technologický park",
+       "minut": 5
+      }
+     ]
+    }
+   },
+   "problem": "Petr otevírá v parku novou pobočku a potřebuje kompletní plán adres.",
+   "temata": [
+    "Adresa a maska",
+    "Podsítě",
+    "Cesta do internetu"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "petr",
+     "text": "Ahoj! A Viktor taky. Doufám, že dnes nic neshodíš."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Dnes jen počítám podsítě. Čestné slovo."
+    },
+    {
+     "kdo": "petr",
+     "text": "Mám síť 10.20.0.0/24. Potřebuju ji pro servery, správu a zálohy."
+    },
+    {
+     "kdo": "ty",
+     "text": "10.něco je <b>soukromý rozsah</b>, takže do internetu půjde přes <b>NAT</b>. Servery dostanou <b>pevné adresy</b>, ostatní je vezmou z <b>DHCP</b>."
+    },
+    {
+     "kdo": "petr",
+     "text": "Proč ne všechno z DHCP?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Server má být pořád na stejné adrese, aby ho našli ostatní. Pevnou adresu ale vždy vybíráme <b>mimo rozsah, který DHCP rozdává</b>."
+    },
+    {
+     "kdo": "petr",
+     "text": "Správně. A spoj mezi dvěma routery?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Tam stačí <b>/30</b>. Zbývají dvě použitelné adresy, pro každý router jedna."
+    },
+    {
+     "kdo": "petr",
+     "text": "Mimochodem, ty levné routery s bleskem chodí i do datových center. Nikdo pro ně nevydává aktualizace. Mám to hlásit?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Schovej účtenku i krabici. Budeme je potřebovat."
+    }
+   ],
+   "poznamky": [
+    "Servery a tiskárny mívají <b>pevnou adresu</b> mimo rozsah DHCP.",
+    "Pro spoj dvou routerů stačí podsíť <b>/30</b> se dvěma použitelnými adresami.",
+    "Stopa: levné routery <b>SidiVolt</b> bez aktualizací, od Petra máme účtenku."
+   ],
+   "kroky": [
+    {
+     "nazev": "Navrhnout rozsah pro servery",
+     "hlaska": "Pevné adresy mimo DHCP.",
+     "tema": "Adresa a maska"
+    },
+    {
+     "nazev": "Rozdělit síť na podsítě",
+     "hlaska": "Servery, správa, zálohy.",
+     "tema": "Podsítě"
+    },
+    {
+     "nazev": "Nastavit bránu a NAT",
+     "hlaska": "Zevnitř ven, a nic navíc dovnitř.",
+     "tema": "Cesta do internetu"
+    },
+    {
+     "nazev": "Zkontrolovat masky",
+     "hlaska": "Jedna špatná maska a server je ztracený.",
+     "tema": "Podsítě"
+    },
+    {
+     "nazev": "Ověřit DHCP",
+     "hlaska": "Kolik adres zbývá rozdat?",
+     "tema": "Adresa a maska"
+    },
+    {
+     "nazev": "Vyzkoušet přístup podle jména",
+     "hlaska": "DNS odpovídá.",
+     "tema": "Cesta do internetu"
+    }
+   ],
+   "odmena": 7500,
+   "dokonceno": "Pobočka běží. Petr nám dal účtenku od SidiVoltu: další důkaz."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "marta",
+   "text": "Petr volal, že adresní plán je nejhezčí, jaký kdy viděl. To on neříká často."
+  },
+  {
+   "kdo": "viktor",
+   "text": "A máme účtenku od SidiVoltu! Prodávají i routery."
+  },
+  {
+   "kdo": "ty",
+   "text": "Baterie, nabíječky, chrániče, kabely a teď routery. Co bude příště?"
+  },
+  {
+   "kdo": "marta",
+   "text": "Vinohrady. Lidem na sídlišti někdo krade hesla přes Wi-Fi."
+  }
+ ],
+ "vyklad": [
+  {
+   "id": "03-va1",
+   "tema": "Adresa a maska",
+   "nazev": "Jak vypadá adresa IPv4",
+   "kdo": "marta",
+   "text": "<b>IP adresa</b> je číslo, podle kterého se zařízení v síti najde. Adresa <b>IPv4</b> se píše jako <b>čtyři čísla</b> oddělená tečkami. Každé z nich zabírá v paměti <b>8 bitů</b>. Víc než <b>255</b> se do osmi bitů nevejde, a proto smí být každé číslo jen od 0 do 255. Žádné ze čtyř se nesmí vynechat.",
+   "priklad": "Adresa 10.4.250.7 je v pořádku. Adresa 10.4.260.7 ne, protože 260 je víc než 255."
+  },
+  {
+   "id": "03-va2",
+   "tema": "Adresa a maska",
+   "nazev": "Kolik hodnot dají bity",
+   "kdo": "marta",
+   "text": "<b>Bit</b> je nula, nebo jednička. Každý další bit počet možností <b>zdvojnásobí</b>. Jeden bit má dvě hodnoty, dva bity čtyři a <b>n bitů má 2ⁿ</b> hodnot. Počítá se od nuly, proto je největší číslo vždycky o jednu menší než počet hodnot.",
+   "priklad": "Tři bity: 2³ = 8 hodnot, tedy čísla od 0 do 7."
+  },
+  {
+   "id": "03-va3",
+   "tema": "Adresa a maska",
+   "nazev": "Jedna adresa, jedno zařízení",
+   "kdo": "marta",
+   "text": "Data se v síti doručují podle IP adresy, stejně jako dopis podle čísla domu. Když si stejnou adresu vezmou dvě zařízení, mluví se o <b>konfliktu adres</b>. Odpovědi pak chodí chvíli jednomu a chvíli druhému. Proto smí mít v síti každou adresu jen <b>jedno zařízení</b>. A koho mají ostatní najít, ten by ji neměl měnit."
+  },
+  {
+   "id": "03-va4",
+   "tema": "Adresa a maska",
+   "nazev": "Maska podsítě",
+   "kdo": "marta",
+   "text": "<b>Maska</b> rozdělí adresu na dvě části. Kde má v bitech jedničky, tam je číslo <b>sítě</b>, kde má nuly, tam je číslo <b>zařízení</b>. Počítač podle ní pozná, kdo je soused. Zkráceně se píše lomítko a <b>počet jedniček</b>. Číslo 255 je v bitech osm jedniček, číslo 0 osm nul.",
+   "priklad": "Maska 255.255.0.0 má 8 + 8 = 16 jedniček, píše se /16. Síti patří první dvě čísla adresy."
+  },
+  {
+   "id": "03-va5",
+   "tema": "Adresa a maska",
+   "nazev": "DHCP rozdává nastavení",
+   "kdo": "marta",
+   "text": "Počítač musí vědět, jakou má <b>IP adresu</b>, podle <b>masky</b> pozná sousedy, přes <b>výchozí bránu</b> se dostane ven a <b>DNS</b> mu přeloží jména. Ručně to nikdo psát nechce, a tak si o to po připojení řekne serveru <b>DHCP</b>. Adresa od něj je jen půjčená a časem se může změnit. Adresu MAC nerozdává, tu má síťová karta od výrobce."
+  },
+  {
+   "id": "03-va6",
+   "tema": "Adresa a maska",
+   "nazev": "Když se DHCP neozve",
+   "kdo": "marta",
+   "text": "Po připojení počítač volá do sítě, kdo mu půjčí adresu. Když nikdo neodpoví, vymyslí si náhradní <b>sám</b>, vždycky z rozsahu <b>169.254</b>. Do internetu se s ní nedostane. Pro technika je to dobrá stopa: závadu hledej na cestě k serveru, tedy v kabelu, ve switchi nebo v samotném DHCP."
+  },
+  {
+   "id": "03-va7",
+   "tema": "Adresa a maska",
+   "nazev": "Soukromé a veřejné adresy",
+   "kdo": "marta",
+   "text": "<b>Veřejná</b> adresa je na celém světě jen jedna. <b>Soukromé</b> adresy jsou vyhrazené pro vnitřní sítě a v internetu se nepoužívají, takže je může mít každá firma i domácnost znovu. Jsou to tři rozsahy: všechno, co začíná číslem <b>10</b>, potom <b>172.16 až 172.31</b> a nakonec <b>192.168</b>.",
+   "priklad": "Soukromé jsou 10.44.3.9 i 192.168.7.2. Adresa 185.20.3.9 v žádném z rozsahů neleží, je veřejná."
+  },
+  {
+   "id": "03-vb1",
+   "tema": "Podsítě",
+   "nazev": "Bity pro síť a pro zařízení",
+   "kdo": "marta",
+   "text": "Adresa IPv4 má dohromady <b>32 bitů</b>. Číslo za lomítkem říká, kolik z nich patří <b>síti</b>. Co zbude, patří <b>zařízením</b>. Bity pro zařízení proto zjistíš, když číslo za lomítkem odečteš od 32. Čím větší je číslo za lomítkem, tím menší je podsíť.",
+   "priklad": "Síť /22: pro zařízení zbývá 32 − 22 = 10 bitů."
+  },
+  {
+   "id": "03-vb2",
+   "tema": "Podsítě",
+   "nazev": "Kolik zařízení se vejde",
+   "kdo": "marta",
+   "text": "Když zařízením patří n bitů, má podsíť <b>2ⁿ</b> adres. Dvě z nich ale žádné zařízení nedostane: první označuje celou síť a poslední je pro zprávy všem. Zařízením proto zbude <b>2ⁿ − 2</b> adres.",
+   "priklad": "Síť /23: 32 − 23 = 9 bitů, 2⁹ = 512 adres a pro zařízení 512 − 2 = 510."
+  },
+  {
+   "id": "03-vb3",
+   "tema": "Podsítě",
+   "nazev": "První a poslední adresa",
+   "kdo": "marta",
+   "text": "<b>První</b> adresa je jméno celé podsítě. Píše se třeba do tabulek v routeru, ale žádnému počítači se nedává. <b>Poslední</b> adrese se říká <b>broadcast</b>: co se pošle na ni, dostanou všichni v podsíti. Adresy pro zařízení leží mezi nimi. Brána je obyčejné zařízení, takže má také jednu z nich.",
+   "priklad": "Podsíť 10.1.1.0/29 má adresy s koncem 0 až 7. Síť je 10.1.1.0, broadcast 10.1.1.7."
+  },
+  {
+   "id": "03-vb4",
+   "tema": "Podsítě",
+   "nazev": "Dělení sítě na podsítě",
+   "kdo": "marta",
+   "text": "Síť rozdělíš tak, že číslo za lomítkem zvětšíš. Síť dostane bity navíc a zařízením je vezmeš. Každý přidaný bit může být nula, nebo jednička, a proto počet podsítí <b>zdvojnásobí</b>. Pro n přidaných bitů vznikne <b>2ⁿ</b> podsítí.",
+   "priklad": "Ze sítě /20 na /23 přidáš 23 − 20 = 3 bity a vznikne 2³ = 8 podsítí."
+  },
+  {
+   "id": "03-vb5",
+   "tema": "Podsítě",
+   "nazev": "Kde podsíť začíná a končí",
+   "kdo": "marta",
+   "text": "Podsítě leží těsně za sebou a jsou <b>stejně velké</b>. Velikost je <b>2ⁿ</b>, kde n je počet bitů pro zařízení. První začíná nulou, další vždycky o jednu velikost dál. Adresa patří do podsítě, která začíná <b>nejblíž pod ní</b>. Podsíť končí o jedničku před začátkem té další.",
+   "priklad": "Podsíť /27 má 2⁵ = 32 adres. Začátky jsou 0, 32, 64, 96 a dál. Konec 50 patří do podsítě 32, ta končí číslem 63."
+  },
+  {
+   "id": "03-vb6",
+   "tema": "Podsítě",
+   "nazev": "Jak velkou podsíť zvolit",
+   "kdo": "marta",
+   "text": "Podsíť musí mít použitelných adres <b>aspoň tolik</b>, kolik je zařízení. Zbytečně velká zase adresami plýtvá. Začni proto od nejmenší, spočítej 2ⁿ − 2 a vezmi <b>první, která stačí</b>.",
+   "priklad": "Pro 10 zařízení: tři bity dají 2³ − 2 = 6, to je málo. Čtyři bity dají 2⁴ − 2 = 14, to stačí. Maska je 32 − 4 = 28, tedy /28."
+  },
+  {
+   "id": "03-vb7",
+   "tema": "Podsítě",
+   "nazev": "Mezi sítěmi jen přes router",
+   "kdo": "marta",
+   "text": "Než počítač něco pošle, porovná podle masky svou adresu s cílem. Když mají <b>stejnou část sítě</b>, jsou sousedé a stačí jim switch. Když se liší, musí data předat <b>routeru</b>. Že jsou oba kabely v jednom switchi, na tom nic nemění.",
+   "priklad": "S maskou /16 patří síti první dvě čísla. Adresy 10.7.1.5 a 10.7.9.5 jsou sousedé, 10.8.1.5 už je jinde."
+  },
+  {
+   "id": "03-vc1",
+   "tema": "Cesta do internetu",
+   "nazev": "Výchozí brána",
+   "kdo": "marta",
+   "text": "Místní síť je jako dům. Sousedovi v domě pošle počítač data rovnou, všechno ostatní musí projít dveřmi ven. Těmi dveřmi je <b>router</b>. Počítač si jeho adresu pamatuje v nastavení a říká se jí <b>výchozí brána</b>. Když je špatně, místní síť běží, ale ven se nedostaneš."
+  },
+  {
+   "id": "03-vc2",
+   "tema": "Cesta do internetu",
+   "nazev": "DNS, telefonní seznam internetu",
+   "kdo": "marta",
+   "text": "Lidé si pamatují jména, počítače potřebují čísla. <b>DNS</b> je telefonní seznam internetu: prohlížeč se ho zeptá na jméno a dostane <b>IP adresu</b>. Teprve potom se připojí. Když DNS nefunguje, na číselnou adresu se dovoláš dál, jen na jméno ne."
+  },
+  {
+   "id": "03-vc3",
+   "tema": "Cesta do internetu",
+   "nazev": "NAT v routeru",
+   "kdo": "marta",
+   "text": "Soukromé adresy do internetu nesmějí a veřejných je málo. Domácnost proto od poskytovatele dostane obvykle jen jednu. Router u dat, která jdou ven, <b>přepíše adresu odesílatele</b> na tuhle veřejnou. Zapíše si k tomu <b>číslo portu</b> a podle něj pozná, komu doma patří odpověď. Říká se tomu <b>NAT</b>."
+  },
+  {
+   "id": "03-vc4",
+   "tema": "Cesta do internetu",
+   "nazev": "Jak router vybírá cestu",
+   "kdo": "marta",
+   "text": "Data cestují po kouscích, kterým se říká <b>pakety</b>. Na každém je napsáno, odkud a <b>kam</b> jde. Router má <b>směrovací tabulku</b>, tedy seznam sítí a směrů k nim. Najde v ní nejpřesnější řádek pro cíl. Když žádný nesedí, použije výchozí cestu. Adresa MAC platí jen na nejbližším úseku, obsah paketu router neřeší."
+  },
+  {
+   "id": "03-vc5",
+   "tema": "Cesta do internetu",
+   "nazev": "Tři příkazy technika",
+   "kdo": "marta",
+   "text": "Ve Windows ti stačí tři příkazy. <b>ipconfig</b> vypíše síťové nastavení tvého počítače. <b>ping</b> zkusí, jestli cíl odpovídá a za jak dlouho. <b>tracert</b> projde celou cestu k cíli a vypíše každou zastávku, tedy každý router, který odpoví."
+  },
+  {
+   "id": "03-vc6",
+   "tema": "Cesta do internetu",
+   "nazev": "Závadu hledej od nejbližšího",
+   "kdo": "marta",
+   "text": "Cesta na webovou stránku je řetěz. Každý článek potřebuje ty před sebou: nejdřív drát nebo Wi-Fi, pak nastavení počítače, potom router, internet a nakonec překlad jména. Zkoušej je <b>od nejbližšího</b>. Když některý odpoví, je všechno před ním v pořádku. První, který selže, je viník."
+  },
+  {
+   "id": "03-vc7",
+   "tema": "Cesta do internetu",
+   "nazev": "IPv4 a IPv6",
+   "kdo": "marta",
+   "text": "Adres IPv4 je asi 4,3 miliardy, a to je méně než lidí na světě. Každý má přitom telefon, počítač a televizi. Nový protokol <b>IPv6</b> má proto adresy dlouhé <b>128 bitů</b>. Píšou se <b>šestnáctkově</b>, číslicemi a písmeny a až f, ve skupinách oddělených dvojtečkou. Dvě dvojtečky za sebou nahrazují samé nuly.",
+   "priklad": "Zápis fe80::25 je IPv6. Zápis 3C:52:82:11:0A:7F má šest dvojic, to je adresa MAC síťové karty."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "03-a01",
+   "tema": "Adresa a maska",
+   "text": "Kolik bitů má adresa IPv4?",
+   "moznosti": [
+    "32 bitů",
+    "16 bitů",
+    "64 bitů",
+    "128 bitů"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Adresa IPv4 má 32 bitů. Tvoří ji čtyři čísla a každé zabírá 8 bitů, takže se osmička vezme čtyřikrát. Počítač ve skutečnosti pracuje s celou řadou 32 nul a jedniček. Tečky do ní píšeme jen my, aby se dala přečíst.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vypocet": "4*8",
+   "vyklad": [
+    "03-va1"
+   ],
+   "postup": [
+    "Adresa má 4 čísla, každé zabírá 8 bitů.",
+    "4 · 8 = 32 bitů."
+   ],
+   "omyly": [
+    "",
+    "16 bitů by stačilo jen na dvě čísla po osmi bitech. Adresa jich má čtyři.",
+    "64 bitů by mělo osm čísel po osmi bitech, tedy dvakrát víc, než IPv4 má.",
+    "128 bitů má adresa IPv6, novější a čtyřikrát delší."
+   ]
+  },
+  {
+   "id": "03-a02",
+   "tema": "Adresa a maska",
+   "text": "Která z těchto adres je platná adresa IPv4 zařízení?",
+   "moznosti": [
+    "192.168.1.25",
+    "192.168.1.256",
+    "192.168.1",
+    "192.168.300.5"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Platná je adresa 192.168.1.25. Má přesně čtyři čísla a všechna leží mezi 0 a 255. Stačí jediné číslo mimo tento rozsah a adresa neexistuje, protože by se nevešla do svých osmi bitů.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "03-va1"
+   ],
+   "omyly": [
+    "",
+    "Poslední číslo 256 je o jednu větší, než dovolí osm bitů. Nejvíc smí být 255.",
+    "Tady jsou jen tři čísla. Čtvrté chybí, takže není jasné, o které zařízení jde.",
+    "Třetí číslo 300 je větší než 255, do osmi bitů se nevejde."
+   ]
+  },
+  {
+   "id": "03-a03",
+   "tema": "Adresa a maska",
+   "text": "Co se stane, když mají dva počítače v téže síti stejnou IP adresu?",
+   "moznosti": [
+    "Nastane konflikt adres a spojení obou vypadává",
+    "Oba budou mít dvojnásobnou rychlost",
+    "Router je sám spojí do jednoho",
+    "Druhý počítač dostane jinou MAC adresu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nastane konflikt adres a spojení vypadává oběma. Ostatní zařízení nevědí, kterému z dvojice data patří, takže odpovědi skáčou z jednoho na druhé. Typická příčina je adresa napsaná ručně, kterou mezitím DHCP půjčilo někomu jinému.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "03-va3"
+   ],
+   "omyly": [
+    "",
+    "Data se nesčítají, naopak se ztrácejí u toho druhého. Obě spojení se zhorší.",
+    "Router dva počítače v jeden nespojí. Vidí jen, že se o jednu adresu hlásí dva.",
+    "Adresu MAC má síťová karta od výrobce a konflikt IP adres ji nezmění. Právě podle dvou různých MAC adres se viník hledá."
+   ]
+  },
+  {
+   "id": "03-a04",
+   "tema": "Adresa a maska",
+   "text": "Co udává maska podsítě?",
+   "moznosti": [
+    "Která část adresy označuje síť a která zařízení",
+    "Jaké heslo je potřeba k připojení",
+    "Jak rychlá je síťová karta",
+    "Kde na světě počítač stojí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Maska udává, která část adresy označuje síť a která zařízení. Kde má v bitech jedničky, tam se čte síť, zbytek je číslo zařízení. Počítač to potřebuje vědět pokaždé, když něco posílá: sousedovi data předá rovnou, ostatním přes router.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "03-va4"
+   ],
+   "omyly": [
+    "",
+    "Heslo má třeba Wi-Fi a s adresami nesouvisí. Maska není tajná, zná ji každý počítač v síti.",
+    "Rychlost určuje síťová karta, switch a kabel. V masce není.",
+    "Maska jen dělí bity adresy. Kde zařízení opravdu stojí, z ní poznat nejde."
+   ]
+  },
+  {
+   "id": "03-a05",
+   "tema": "Adresa a maska",
+   "text": "Který zkrácený zápis odpovídá masce 255.255.255.0?",
+   "moznosti": [
+    "/24",
+    "/8",
+    "/16",
+    "/32"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Masce 255.255.255.0 odpovídá zápis /24. Lomítko udává počet jedniček v masce. Každé číslo 255 je osm jedniček a nula na konci nepřidá žádnou. Síti tak patří první tři čísla adresy a zařízení to poslední.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vypocet": "3*8",
+   "vyklad": [
+    "03-va4"
+   ],
+   "postup": [
+    "Číslo 255 je v bitech osm jedniček, číslo 0 žádná.",
+    "V masce jsou tři čísla 255.",
+    "3 · 8 = 24, proto /24."
+   ],
+   "omyly": [
+    "",
+    "/8 má jen osm jedniček, to je maska 255.0.0.0.",
+    "/16 má šestnáct jedniček, to je maska 255.255.0.0.",
+    "/32 má samé jedničky, tedy 255.255.255.255. Na zařízení by nezbyl ani bit."
+   ]
+  },
+  {
+   "id": "03-a06",
+   "tema": "Adresa a maska",
+   "text": "Počítač má adresu 169.254.12.7. Co to znamená?",
+   "moznosti": [
+    "Nedovolal se DHCP serveru a adresu si přidělil sám",
+    "Dostal veřejnou adresu od poskytovatele",
+    "Je to adresa výchozí brány",
+    "Je připojený přes optické vlákno"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Počítač se nedovolal DHCP serveru a adresu si přidělil sám. Prozrazuje to začátek 169.254, ze kterého žádný DHCP server běžně nerozdává. Chyba tedy bývá mezi počítačem a serverem: vytažený kabel, vypnutý switch, nebo server neběží.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "03-va6"
+   ],
+   "omyly": [
+    "",
+    "Rozsah 169.254 v internetu neplatí, poskytovatel z něj veřejnou adresu dát nemůže.",
+    "Je to adresa samotného počítače. Bránu při takové závadě většinou vůbec nezná.",
+    "Z adresy se nepozná, jestli vede vlákno, měď nebo Wi-Fi. Na druhu kabelu nezávisí."
+   ]
+  },
+  {
+   "id": "03-a07",
+   "tema": "Adresa a maska",
+   "text": "Která adresa patří mezi soukromé, tedy nesměrované do internetu?",
+   "moznosti": [
+    "172.20.5.1",
+    "172.40.5.1",
+    "8.8.8.8",
+    "193.84.5.1"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Soukromá je adresa 172.20.5.1. Prostřední rozsah jde od 172.16 do 172.31 a dvacítka leží uvnitř. V internetu se taková adresa nepoužívá, proto ji může mít tisíc firem najednou a ven je všechny pustí až NAT v routeru.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "03-va7"
+   ],
+   "omyly": [
+    "",
+    "Začátek 172 klame. Soukromé jsou jen adresy s druhým číslem 16 až 31, čtyřicítka je už mimo.",
+    "8.8.8.8 je veřejná adresa známého DNS serveru v internetu.",
+    "Číslem 193 žádný soukromý rozsah nezačíná. Tahle adresa je veřejná, jen začátek 192.168 je podobný."
+   ]
+  },
+  {
+   "id": "03-a08",
+   "tema": "Adresa a maska",
+   "text": "Co všechno obvykle přidělí DHCP server počítači?",
+   "moznosti": [
+    "IP adresu, masku, výchozí bránu a adresu DNS",
+    "MAC adresu, heslo a jméno uživatele",
+    "Jen rychlost a délku kabelu",
+    "Operační systém a licenci"
+   ],
+   "spravna": 0,
+   "vysvetleni": "DHCP přidělí IP adresu, masku, výchozí bránu a adresu DNS. Tyhle čtyři věci počítač potřebuje, aby věděl, kdo je, kdo jsou sousedé, kudy se jde ven a kdo mu přeloží jména. Proto stačí zapojit kabel a síť jede bez psaní čísel.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "03-va5"
+   ],
+   "omyly": [
+    "",
+    "Adresu MAC má síťová karta od výrobce. Heslo a jméno uživatele s DHCP nesouvisí.",
+    "Rychlost si domluví síťová karta se switchem a délku kabelu nikdo nepřiděluje.",
+    "Systém i licence jsou v počítači dávno předtím, než se připojí do sítě."
+   ]
+  },
+  {
+   "id": "03-a09",
+   "tema": "Adresa a maska",
+   "text": "Proč má síťová tiskárna mít stálou IP adresu?",
+   "moznosti": [
+    "Aby ji počítače našly pořád na stejném místě",
+    "Aby se tisková data posílala mimo switch",
+    "Aby nepotřebovala masku podsítě",
+    "Protože DHCP přiděluje adresy jen počítačům"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Tiskárna má mít stálou adresu, aby ji počítače našly pořád na stejném místě. V počítačích je uložené, na kterou adresu se tiskne. Kdyby DHCP tiskárně půjčilo jinou, úlohy by šly do prázdna. Stálou adresu nastavíš ručně mimo rozsah DHCP, nebo ji v DHCP zarezervuješ.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "03-va3",
+    "03-va5"
+   ],
+   "omyly": [
+    "",
+    "Data k tiskárně jdou přes switch pořád stejně, ať je adresa stálá, nebo půjčená.",
+    "Masku potřebuje každé zařízení v síti, i se stálou adresou.",
+    "DHCP půjčí adresu komukoli, kdo o ni požádá, tedy i tiskárně nebo televizi. Jen se může změnit."
+   ]
+  },
+  {
+   "id": "03-a10",
+   "tema": "Adresa a maska",
+   "text": "Kolik různých hodnot může mít jedno z čísel v adrese IPv4?",
+   "moznosti": [
+    "256",
+    "255",
+    "128",
+    "1 024"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Jedno číslo v adrese může mít 256 různých hodnot. Zabírá osm bitů a každý bit počet možností zdvojnásobí. Pozor na nulu, ta je taky hodnota. Proto čísla končí u 255, ale hodnot je o jednu víc.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vypocet": "2**8",
+   "vyklad": [
+    "03-va2",
+    "03-va1"
+   ],
+   "postup": [
+    "Jedno číslo adresy má 8 bitů.",
+    "Počet hodnot je 2ⁿ, tady 2⁸ = 256.",
+    "Zkouška: čísla od 0 do 255, to je 255 + 1 = 256 hodnot."
+   ],
+   "omyly": [
+    "",
+    "255 je největší číslo, ne počet hodnot. Chybí k nim ještě nula.",
+    "128 hodnot dá jen sedm bitů, 2⁷ = 128. Tady jich je osm.",
+    "1 024 hodnot by dalo deset bitů, 2¹⁰ = 1 024."
+   ]
+  },
+  {
+   "id": "03-b01",
+   "tema": "Podsítě",
+   "text": "Kolik zařízení lze adresovat v síti s maskou /24?",
+   "moznosti": [
+    "254",
+    "255",
+    "256",
+    "128"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V síti /24 dostane adresu 254 zařízení. Síti patří 24 bitů, takže na zařízení jich zbude osm. Osm bitů dá 256 adres, ale první je jméno sítě a poslední je broadcast. Tak velkou síť mívá většina domácností a malých firem.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "2**8-2",
+   "vyklad": [
+    "03-vb1",
+    "03-vb2"
+   ],
+   "postup": [
+    "Bity pro zařízení: 32 − 24 = 8.",
+    "Všech adres je 2⁸ = 256.",
+    "Bez první a poslední: 256 − 2 = 254."
+   ],
+   "omyly": [
+    "",
+    "255 vyjde, když odečteš jen jednu vyhrazenou adresu. Jsou ale dvě, síť a broadcast.",
+    "256 je počet všech adres. Dvě z nich zařízení dostat nesmí.",
+    "128 adres má celá podsíť /25, tedy se sedmi bity pro zařízení."
+   ]
+  },
+  {
+   "id": "03-b02",
+   "tema": "Podsítě",
+   "text": "Kolik použitelných adres pro zařízení má podsíť /26?",
+   "moznosti": [
+    "62",
+    "64",
+    "30",
+    "126"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Podsíť /26 má 62 použitelných adres. Šest bitů, které zařízením zbyly, dá 64 kombinací a dvě krajní jsou vyhrazené. Robotů se tedy do jedné podsítě vejde o dva méně, než kolik má adres.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "2**6-2",
+   "vyklad": [
+    "03-vb1",
+    "03-vb2"
+   ],
+   "postup": [
+    "Bity pro zařízení: 32 − 26 = 6.",
+    "Všech adres je 2⁶ = 64.",
+    "Bez první a poslední: 64 − 2 = 62."
+   ],
+   "omyly": [
+    "",
+    "64 je počet všech adres i s adresou sítě a broadcastem. Ty dvě se odečítají.",
+    "30 použitelných adres má podsíť /27, ta má pro zařízení jen pět bitů.",
+    "126 použitelných adres má podsíť /25, ta má pro zařízení sedm bitů."
+   ]
+  },
+  {
+   "id": "03-b03",
+   "tema": "Podsítě",
+   "text": "Na kolik podsítí /26 rozdělíš síť /24?",
+   "moznosti": [
+    "Na 4",
+    "Na 2",
+    "Na 6",
+    "Na 8"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Ze sítě /24 vzniknou 4 podsítě /26. Síť dostala dva bity navíc a ty mají čtyři kombinace: 00, 01, 10 a 11. Každá kombinace je jedna podsíť. Místo jedné sítě s 256 adresami tak máš čtyři po 64.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "2**(26-24)",
+   "vyklad": [
+    "03-vb4"
+   ],
+   "postup": [
+    "Přidané bity: 26 − 24 = 2.",
+    "Počet podsítí: 2² = 4.",
+    "Zkouška: 4 · 64 = 256 adres, tedy celá síť /24."
+   ],
+   "omyly": [
+    "",
+    "Na 2 podsítě stačí jeden přidaný bit, to by byla maska /25.",
+    "6 je počet bitů, které v podsíti /26 zbudou zařízením. Počet podsítí je vždycky 1, 2, 4, 8 a tak dál.",
+    "Na 8 podsítí jsou potřeba tři přidané bity, to by byla maska /27."
+   ]
+  },
+  {
+   "id": "03-b04",
+   "tema": "Podsítě",
+   "text": "Do které podsítě /26 patří adresa 192.168.10.77?",
+   "moznosti": [
+    "192.168.10.64",
+    "192.168.10.0",
+    "192.168.10.32",
+    "192.168.10.128"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Adresa patří do podsítě 192.168.10.64. Podsítě /26 mají po 64 adresách, takže začínají na 0, 64, 128 a 192. Číslo 77 je víc než 64, ale na 128 ještě nedosáhne. Nejbližší začátek pod ním je tedy 64.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "192; 168; 10; 77//64*64",
+   "vyklad": [
+    "03-vb1",
+    "03-vb5"
+   ],
+   "postup": [
+    "Bity pro zařízení: 32 − 26 = 6.",
+    "Velikost podsítě: 2⁶ = 64, začátky jsou 0, 64, 128 a 192.",
+    "77 leží mezi 64 a 127.",
+    "Podsíť je 192.168.10.64."
+   ],
+   "omyly": [
+    "",
+    "Podsíť s nulou na konci má adresy jen 0 až 63. Číslo 77 je už za ní.",
+    "Na 32 začíná podsíť /27, která má 32 adres. U /26 se začíná po šedesáti čtyřech.",
+    "Podsíť 128 začíná až za číslem 77. Adresa patří vždycky k začátku pod sebou, ne nad sebou."
+   ]
+  },
+  {
+   "id": "03-b05",
+   "tema": "Podsítě",
+   "text": "Jaká je broadcastová adresa sítě 192.168.10.64/26?",
+   "moznosti": [
+    "192.168.10.127",
+    "192.168.10.128",
+    "192.168.10.255",
+    "192.168.10.65"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Broadcast téhle podsítě je 192.168.10.127. Je to její poslední adresa. Podsíť začíná číslem 64 a má 64 adres, další tedy začíná na 128 a ta naše končí o jedničku dřív.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "192; 168; 10; 64+64-1",
+   "vyklad": [
+    "03-vb5",
+    "03-vb3",
+    "03-vb1"
+   ],
+   "postup": [
+    "Velikost podsítě /26: 2⁶ = 64 adres.",
+    "Další podsíť začíná na 64 + 64 = 128.",
+    "Poslední adresa je o jednu níž: 128 − 1 = 127.",
+    "Broadcast je 192.168.10.127."
+   ],
+   "omyly": [
+    "",
+    "128 je už první adresa další podsítě, tedy její jméno. Zapomnělo se na odečtení jedničky.",
+    "255 je konec celé sítě /24, která má 256 adres. Tahle podsíť je jen čtvrtina z ní.",
+    "65 je první adresa, kterou může dostat zařízení. Broadcast je na opačném konci."
+   ]
+  },
+  {
+   "id": "03-b06",
+   "tema": "Podsítě",
+   "text": "Laboratoř potřebuje podsíť pro 25 zařízení. Která maska je nejúspornější?",
+   "moznosti": [
+    "/27, má 30 použitelných adres",
+    "/28, má 14 použitelných adres",
+    "/26, má 62 použitelných adres",
+    "/30, má 2 použitelné adresy"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nejúspornější je /27 s 30 použitelnými adresami. Pro 25 zařízení stačí a zbude i malá rezerva. O velikost menší podsíť už nestačí a větší by zabrala adresy, které se hodí jinde.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vyklad": [
+    "03-vb6",
+    "03-vb2"
+   ],
+   "postup": [
+    "Čtyři bity pro zařízení: 2⁴ − 2 = 14, to je na 25 zařízení málo.",
+    "Pět bitů: 2⁵ − 2 = 30, to stačí.",
+    "Maska: 32 − 5 = 27, tedy /27."
+   ],
+   "omyly": [
+    "",
+    "14 adres je na 25 zařízení málo, jedenáct by jich zůstalo bez adresy.",
+    "62 adres by sice stačilo, ale 37 by jich zůstalo ležet ladem. Úsporná volba to není.",
+    "Dvě adresy stačí jen na spoj dvou routerů, ne na laboratoř."
+   ]
+  },
+  {
+   "id": "03-b07",
+   "tema": "Podsítě",
+   "text": "K čemu slouží první adresa v podsíti, například 192.168.10.0/24?",
+   "moznosti": [
+    "Označuje celou síť, zařízení ji mít nesmí",
+    "Je to adresa výchozí brány",
+    "Posílají se na ni zprávy pro všechna zařízení",
+    "Je to adresa DNS serveru"
+   ],
+   "spravna": 0,
+   "vysvetleni": "První adresa označuje celou síť a zařízení ji mít nesmí. Je to její jméno, routery si ji píšou do směrovacích tabulek jako cíl celé skupiny počítačů. Kdyby ji dostal jeden z nich, nebylo by jasné, jestli myslíš jeho, nebo celou síť.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "03-vb3"
+   ],
+   "omyly": [
+    "",
+    "Brána je router, tedy zařízení, a musí mít obyčejnou adresu. Často dostane hned tu další, s jedničkou na konci.",
+    "Zprávy pro všechny se posílají na poslední adresu podsítě, na broadcast.",
+    "DNS server je zařízení jako každé jiné, první adresu v síti dostat nemůže."
+   ]
+  },
+  {
+   "id": "03-b08",
+   "tema": "Podsítě",
+   "text": "Počítače 10.0.0.5/24 a 10.0.1.5/24 jsou zapojené do jednoho switche. Mohou spolu komunikovat přímo?",
+   "moznosti": [
+    "Ne, jsou v různých sítích a potřebují router",
+    "Ano, switch je propojí vždy",
+    "Ano, protože obě adresy začínají 10",
+    "Ne, protože mají stejnou masku"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Přímo komunikovat nemohou, jsou v různých sítích a potřebují router. S maskou /24 patří síti první tři čísla. Jeden počítač je v síti 10.0.0, druhý v síti 10.0.1. Každý proto pošle data své výchozí bráně, i když jsou kabely v jednom switchi.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "03-vb7",
+    "03-va4"
+   ],
+   "omyly": [
+    "",
+    "Switch spojí kabely, ale počítače se řídí maskou. Cíl v jiné síti nebudou hledat přímo, pošlou data bráně.",
+    "Shodná desítka na začátku nestačí. S maskou /24 musí sedět první tři čísla.",
+    "Stejná maska nevadí, sousedé v jedné síti ji naopak stejnou mít mají. Rozhoduje, že se liší část sítě."
+   ]
+  },
+  {
+   "id": "03-b09",
+   "tema": "Podsítě",
+   "text": "Která maska se hodí pro spoj dvou routerů, kde stačí dvě adresy?",
+   "moznosti": [
+    "/30",
+    "/24",
+    "/27",
+    "/29"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Pro spoj dvou routerů se hodí /30. Zařízením zbudou dva bity, to jsou čtyři adresy a po odečtení krajních dvou přesně dvě použitelné. Každý router dostane jednu a žádná nezůstane navíc.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "03-vb6",
+    "03-vb2",
+    "03-vb1"
+   ],
+   "postup": [
+    "Bity pro zařízení: 32 − 30 = 2.",
+    "Použitelné adresy: 2² − 2 = 2.",
+    "Dva routery, dvě adresy."
+   ],
+   "omyly": [
+    "",
+    "/24 má 254 použitelných adres. Na dva routery je to obrovské plýtvání.",
+    "/27 má 30 použitelných adres, 28 by jich zbylo.",
+    "/29 má 6 použitelných adres. Fungovalo by to, ale čtyři by zůstaly nevyužité."
+   ]
+  },
+  {
+   "id": "03-b10",
+   "tema": "Podsítě",
+   "text": "Kolik bitů zbývá pro zařízení v síti s maskou /20?",
+   "moznosti": [
+    "12 bitů",
+    "20 bitů",
+    "8 bitů",
+    "4 bity"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Pro zařízení zbývá 12 bitů. Celá adresa má 32 bitů a maska /20 jich dvacet dává síti. Je to jako dort: co si nevzala síť, patří zařízením. Z dvanácti bitů už vznikne přes čtyři tisíce adres.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vypocet": "32-20",
+   "vyklad": [
+    "03-vb1"
+   ],
+   "postup": [
+    "Adresa IPv4 má 32 bitů, síti patří 20.",
+    "32 − 20 = 12 bitů."
+   ],
+   "omyly": [
+    "",
+    "20 bitů patří síti, to je číslo za lomítkem. Pro zařízení je teprve zbytek.",
+    "8 bitů zbývá u masky /24, protože 32 − 24 = 8.",
+    "4 bity zbývají u masky /28, protože 32 − 28 = 4."
+   ]
+  },
+  {
+   "id": "03-c01",
+   "tema": "Cesta do internetu",
+   "text": "Co dělá DNS?",
+   "moznosti": [
+    "Překládá jména serverů na IP adresy",
+    "Přiděluje počítačům IP adresy",
+    "Šifruje obsah webových stránek",
+    "Měří rychlost připojení"
+   ],
+   "spravna": 0,
+   "vysvetleni": "DNS překládá jména serverů na IP adresy. Síť umí doručovat jen podle čísel, ale lidé si pamatují slova. Prohlížeč se proto nejdřív zeptá DNS serveru, jaké číslo ke jménu patří, a teprve potom se připojí.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "03-vc2"
+   ],
+   "omyly": [
+    "",
+    "Adresy počítačům přiděluje DHCP. Zkratky se pletou, protože DHCP počítači prozradí i to, kde DNS server najde.",
+    "Obsah stránek šifruje HTTPS. DNS jen řekne, na jaké adrese stránka je.",
+    "Rychlost měří zvláštní programy nebo stránky. DNS o ní nic neví."
+   ]
+  },
+  {
+   "id": "03-c02",
+   "tema": "Cesta do internetu",
+   "text": "Co je výchozí brána?",
+   "moznosti": [
+    "Adresa routeru, přes který data odcházejí z místní sítě",
+    "Adresa nejbližší tiskárny v místní síti",
+    "Heslo pro přihlášení k síti",
+    "První počítač zapnutý v kanceláři"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Výchozí brána je adresa routeru, přes který data odcházejí z místní sítě. Počítač na ni pošle všechno, co nepatří žádnému sousedovi, a router rozhodne, kudy dál. Proto se při hledání závady zkouší ping právě na ni.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "03-vc1"
+   ],
+   "omyly": [
+    "",
+    "Tiskárna je obyčejný soused v síti. Data ven do internetu nepředává.",
+    "Heslo k síti je něco jiného. Brána je adresa a tajná není.",
+    "Na pořadí zapínání nezáleží. Bránou je router, protože jen on spojuje místní síť s okolím."
+   ]
+  },
+  {
+   "id": "03-c03",
+   "tema": "Cesta do internetu",
+   "text": "Ping na 8.8.8.8 funguje, ale stránky podle jména se neotevřou. Kde je nejspíš chyba?",
+   "moznosti": [
+    "V nastavení DNS",
+    "V přerušeném kabelu",
+    "Ve výchozí bráně",
+    "V napájení switche"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Chyba je nejspíš v nastavení DNS. Odpověď z 8.8.8.8 dokazuje, že funguje celá cesta: kabel nebo Wi-Fi, adresa počítače i brána. Číslo tedy jde a jméno ne. Zbývá jediný článek, který jména na čísla překládá, a tím je DNS.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "03-vc2",
+    "03-vc6"
+   ],
+   "omyly": [
+    "",
+    "Přerušeným kabelem by neprošel ani ping na 8.8.8.8, a ten odpověď dostal.",
+    "Bez brány by se počítač do internetu vůbec nedostal. Odpověď z 8.8.8.8 šla právě přes ni.",
+    "Vypnutý switch by zastavil všechno, i ping na číselnou adresu."
+   ]
+  },
+  {
+   "id": "03-c04",
+   "tema": "Cesta do internetu",
+   "text": "Co umožňuje NAT v domácím routeru?",
+   "moznosti": [
+    "Více zařízení sdílí jednu veřejnou IP adresu",
+    "Jedno zařízení má více MAC adres",
+    "Každé zařízení dostane vlastní veřejnou adresu",
+    "Wi-Fi pokryje větší dům"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Díky NAT sdílí více zařízení jednu veřejnou IP adresu. Router přepíše soukromou adresu odesílatele na svou veřejnou a podle čísla portu si pamatuje, komu patří odpověď. Internet tak celou domácnost vidí jako jediné zařízení.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "03-vc3"
+   ],
+   "omyly": [
+    "",
+    "S adresami MAC NAT nepracuje. Přepisuje IP adresy a porty.",
+    "Je to naopak. NAT se používá proto, že veřejných adres pro každé zařízení není dost.",
+    "Dosah Wi-Fi zlepší lepší umístění nebo další přístupový bod. NAT jen přepisuje adresy."
+   ]
+  },
+  {
+   "id": "03-c05",
+   "tema": "Cesta do internetu",
+   "text": "V jakém pořadí je rozumné hledat závadu připojení?",
+   "moznosti": [
+    "Kabel, vlastní adresa, brána, adresa v internetu, jméno",
+    "Jméno, prohlížeč, kabel, brána, adresa",
+    "Brána, jméno, kabel, vlastní adresa, monitor",
+    "Adresa v internetu, kabel, jméno, tiskárna, brána"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Rozumné pořadí je kabel, vlastní adresa, brána, adresa v internetu a nakonec jméno. Jde se od nejbližšího místa k nejvzdálenějšímu a každý krok staví na tom předchozím. Jakmile některý selže, víš, že závada je právě tam, a nemusíš hádat.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "03-vc6"
+   ],
+   "omyly": [
+    "",
+    "Začínat jménem je začínat od konce. Když nejde, může za to kterýkoli článek před ním.",
+    "Bez kabelu neodpoví ani brána, kabel proto patří na začátek. A monitor na připojení vliv nemá.",
+    "Adresa v internetu je skoro na konci řetězu. Tiskárna mezi tebou a internetem vůbec není."
+   ]
+  },
+  {
+   "id": "03-c06",
+   "tema": "Cesta do internetu",
+   "text": "Který příkaz ve Windows vypíše IP adresu, masku a bránu počítače?",
+   "moznosti": [
+    "ipconfig",
+    "ping",
+    "tracert",
+    "format"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nastavení počítače vypíše příkaz ipconfig. Ukáže IP adresu, masku i bránu a s dodatkem /all také DNS a adresu MAC. Hodí se jako první krok: hned je vidět třeba adresa 169.254, tedy že se neozvalo DHCP. V Linuxu ukáže adresu a masku příkaz ip addr, bránu příkaz ip route.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "03-vc5"
+   ],
+   "omyly": [
+    "",
+    "ping jen zkouší, jestli cíl odpovídá. Nastavení tvého počítače nevypíše.",
+    "tracert ukáže routery na cestě k cíli, ne masku a bránu v počítači.",
+    "format smaže disk nebo flešku. Se sítí nemá nic společného, na zkoušku ho nikdy nespouštěj."
+   ]
+  },
+  {
+   "id": "03-c07",
+   "tema": "Cesta do internetu",
+   "text": "Co ukáže příkaz tracert?",
+   "moznosti": [
+    "Routery, přes které data procházejí k cíli",
+    "Hesla uložená v prohlížeči",
+    "Délku kabelu k nejbližšímu switchi",
+    "Seznam nainstalovaných programů"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Příkaz tracert ukáže routery, přes které data procházejí k cíli. U každého přidá i dobu odezvy. Když výpis v půlce skončí nebo se čas najednou prodlouží, víš zhruba, kde cesta vázne. V Linuxu se příkaz jmenuje traceroute.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "03-vc5"
+   ],
+   "omyly": [
+    "",
+    "Hesla si prohlížeč drží v počítači. tracert posílá do sítě jen zkušební zprávy.",
+    "Délku kabelu měří tester kabelů. tracert zná jen čas a adresy na cestě.",
+    "Programy v počítači vypisuje nastavení systému. tracert se dívá ven do sítě."
+   ]
+  },
+  {
+   "id": "03-c08",
+   "tema": "Cesta do internetu",
+   "text": "Proč vznikl protokol IPv6?",
+   "moznosti": [
+    "Adresy IPv4 začaly docházet",
+    "IPv4 neuměl přenášet obrázky",
+    "IPv4 fungoval jen po optice",
+    "IPv6 nepotřebuje routery"
+   ],
+   "spravna": 0,
+   "vysvetleni": "IPv6 vznikl, protože adresy IPv4 začaly docházet. 32 bitů dá asi 4,3 miliardy adres a zařízení na světě je mnohem víc. Zatím to zachraňuje NAT. IPv6 má 128 bitů, a to je tolik adres, že jich má dost každé čidlo i žárovka.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "03-vc7"
+   ],
+   "omyly": [
+    "",
+    "Síť nezná obrázky, jen bity. Obrázky, zvuk i video přenáší IPv4 bez potíží.",
+    "IPv4 běží po mědi, optice i vzduchem. Na druhu vedení mu nezáleží.",
+    "Routery potřebuje i IPv6. Mezi sítěmi musí data někdo předávat vždycky."
+   ]
+  },
+  {
+   "id": "03-c09",
+   "tema": "Cesta do internetu",
+   "text": "Která z těchto adres je adresa IPv6?",
+   "moznosti": [
+    "2001:db8::1",
+    "192.168.0.1",
+    "00:1A:2B:3C:4D:5E",
+    "255.255.0.0"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Adresa IPv6 je 2001:db8::1. Poznáš ji podle skupin oddělených dvojtečkou a podle písmen, protože se píše šestnáctkově. Dvě dvojtečky za sebou nahrazují skupiny samých nul, jinak by zápis měl osm skupin a byl hodně dlouhý.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "03-vc7"
+   ],
+   "omyly": [
+    "",
+    "Čtyři čísla s tečkami má adresa IPv4, tahle je navíc soukromá.",
+    "Šest dvojic znaků je adresa MAC síťové karty. Dvojtečky má taky, ale IPv6 má skupiny až po čtyřech znacích.",
+    "To je maska podsítě IPv4, zkráceně /16. Není to adresa žádného zařízení."
+   ]
+  },
+  {
+   "id": "03-c10",
+   "tema": "Cesta do internetu",
+   "text": "Podle čeho router vybírá, kam paket pošle?",
+   "moznosti": [
+    "Podle cílové IP adresy a směrovací tabulky",
+    "Podle MAC adresy cílového počítače",
+    "Podle zdrojové IP adresy odesílatele",
+    "Podle názvu souboru, který se přenáší"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Router vybírá cestu podle cílové IP adresy a směrovací tabulky. Potřebuje vědět jen to, kam paket jde. V tabulce najde nejpřesnější odpovídající síť a pošle ho příslušným směrem. Když žádná nesedí, použije výchozí cestu.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "03-vc4"
+   ],
+   "omyly": [
+    "",
+    "Adresa MAC platí jen na jednom úseku. Vzdálený router MAC adresu cílového počítače vůbec nezná.",
+    "Zdrojová adresa říká, odkud paket přišel. Hodí se pro odpověď, ale cestu k cíli neurčí.",
+    "Router obsah nečte. Jestli se přenáší obrázek, nebo film, je mu jedno."
+   ]
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "RFC 1918: Address Allocation for Private Internets",
+   "url": "https://www.rfc-editor.org/rfc/rfc1918"
+  },
+  {
+   "nazev": "RFC 3927: Dynamic Configuration of IPv4 Link-Local Addresses",
+   "url": "https://www.rfc-editor.org/rfc/rfc3927"
+  },
+  {
+   "nazev": "RFC 2131: Dynamic Host Configuration Protocol",
+   "url": "https://www.rfc-editor.org/rfc/rfc2131"
+  },
+  {
+   "nazev": "RFC 3849: IPv6 Address Prefix Reserved for Documentation",
+   "url": "https://www.rfc-editor.org/rfc/rfc3849"
+  }
+ ]
+}

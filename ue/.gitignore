@@ -1,0 +1,19 @@
+.venv/
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+*.sln
+# stažená a vygenerovaná data (dají se znovu vytvořit skripty v Tools/)
+_raw/
+Content/Data/
+Content/Generated/
+# obsah Epic Games se do veřejného repa nedává
+Content/Characters/
+# naimportované a zkopírované soubory (vyrobí je import skripty a Tools/sync_data.py)
+Content/Postavy/
+Content/Vozy/
+Content/Auta/
+Content/Doprava/
+Content/Movies/

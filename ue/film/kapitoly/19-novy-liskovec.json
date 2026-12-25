@@ -1,0 +1,153 @@
+{
+ "id": "19-novy-liskovec",
+ "nazev": "Nový rozvaděč v paneláku",
+ "delka_s": 30.417,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 5.58,
+   "text": "Dodávka SidiVoltu stojí na Oblé\na montérka Iva odmítla převzít zboží.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 5.62,
+   "do": 8.21,
+   "text": "Prý jí na těch jističích něco nesedí.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 8.26,
+   "do": 11.95,
+   "text": "Jistič je jistič. Páčka\nnahoru, páčka dolů.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 11.99,
+   "do": 13.58,
+   "text": "Co na něm může nesedět?",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 13.63,
+   "do": 16.12,
+   "text": "Třeba to, že nevypne, když má.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 16.17,
+   "do": 18.78,
+   "text": "Jistič nechrání lampičku ani pračku.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 18.82,
+   "do": 22.03,
+   "text": "Hlavně chrání vedení ve\nzdi, aby se nepřehřálo.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 22.08,
+   "do": 25.96,
+   "text": "Policie už jede. Vy zatím zjistěte,\nco v krabicích opravdu je.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 26.0,
+   "do": 29.41,
+   "text": "A pomozte lidem ze sídliště,\nkterým zlobí elektřina.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "19-uvod-0",
+   "od": 0.7,
+   "delka": 7.21,
+   "kdo": "marta",
+   "text": "Dodávka SidiVoltu stojí na Oblé a montérka Iva odmítla převzít zboží. Prý jí na těch jističích něco nesedí."
+  },
+  {
+   "id": "19-uvod-1",
+   "od": 8.26,
+   "delka": 5.02,
+   "kdo": "viktor",
+   "text": "Jistič je jistič. Páčka nahoru, páčka dolů. Co na něm může nesedět?"
+  },
+  {
+   "id": "19-uvod-2",
+   "od": 13.63,
+   "delka": 2.19,
+   "kdo": "marta",
+   "text": "Třeba to, že nevypne, když má."
+  },
+  {
+   "id": "19-uvod-3",
+   "od": 16.17,
+   "delka": 5.56,
+   "kdo": "ty",
+   "text": "Jistič nechrání lampičku ani pračku. Hlavně chrání vedení ve zdi, aby se nepřehřálo."
+  },
+  {
+   "id": "19-uvod-4",
+   "od": 22.08,
+   "delka": 7.03,
+   "kdo": "marta",
+   "text": "Policie už jede. Vy zatím zjistěte, co v krabicích opravdu je. A pomozte lidem ze sídliště, kterým zlobí elektřina."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "19-novy-liskovec_0.mp4",
+   "od": 0.15,
+   "delka": 4.042
+  },
+  {
+   "replika": "0b",
+   "soubor": "19-novy-liskovec_0.mp4",
+   "od": 5.233,
+   "delka": 4.042
+  },
+  {
+   "replika": "1",
+   "soubor": "19-novy-liskovec_1.mp4",
+   "od": 0.15,
+   "delka": 5.375
+  },
+  {
+   "replika": "2",
+   "soubor": "19-novy-liskovec_1.mp4",
+   "od": 6.525,
+   "delka": 2.542
+  },
+  {
+   "replika": "3",
+   "soubor": "19-novy-liskovec_1.mp4",
+   "od": 9.483,
+   "delka": 5.917
+  },
+  {
+   "replika": "4a",
+   "soubor": "19-novy-liskovec_2.mp4",
+   "od": 0.15,
+   "delka": 4.25
+  },
+  {
+   "replika": "4b",
+   "soubor": "19-novy-liskovec_2.mp4",
+   "od": 5.233,
+   "delka": 4.25
+  }
+ ]
+}

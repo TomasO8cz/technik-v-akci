@@ -1,0 +1,297 @@
+mestska_cast: Brno-Ořešín
+nazev: Pila na konci vedení
+tema: Vedení, průřezy a úbytek napětí
+popis: "Motor pily jen bručí a kabel hřeje. Úbytek napětí, volba průřezu, přípojka a ochranná pásma, kde se nekope bagrem."
+obtiznost: 3
+rvp:
+- "26-51-H/01 Elektrikář, okruh Elektrické rozvody"
+- "26-41-M/01 Elektrotechnika, okruh Elektroinstalace a stejnosměrný proud"
+cile:
+- "vypočítat úbytek napětí na jednofázovém i trojfázovém vedení"
+- "zvolit průřez podle proudu, uložení a úbytku napětí"
+- "ověřit skutečný průřez vodiče měřením"
+- "popsat přípojku a vysvětlit, co se smí v ochranném pásmu"
+postavy:
+  vojta: ["Vojta", "majitel pily", "#b45309"]
+  bara: ["Bára", "bagristka", "#eab308"]
+  jitka: ["Jitka", "technička distribuční sítě", "#2563eb"]
+uvod:
+- marta: "Ořešín, malá pila na kraji lesa. Nový motor bručí a neroztočí se. A prý smrdí kabel."
+- viktor: "Tak je vadný motor. Vyměníme a jdeme na oběd."
+- marta: "Motor v dílně běžel. Zlobí až tady, dvě stě metrů od rozvaděče."
+- ty: "Dvě stě metrů kabelu má taky svůj <b>odpor</b>. A co se ztratí na něm, to na motor nedorazí."
+- marta: "Kabel je od SidiVoltu. Nikdo na něj nesahá, dokud ho nevypnete."
+mise:
+- nazev: Motor, který jen bručí
+  klient: Pila v Ořešíně
+  misto: ["pila na kraji lesa", "dílna"]
+  problem: "Trojfázový motor pily se nerozběhne, i když je na přívodu 400 V."
+  temata: ["Úbytek napětí"]
+  rozhovor:
+  - vojta: "Voltmetr ukazuje čtyři sta. Zapnu motor, bručí jak medvěd, a za chvíli vypne ochrana."
+  - viktor: "Čtyři sta voltů je správně. Takže přívod je v pořádku."
+  - ty: "Měřilo se to <b>naprázdno</b>. Bez proudu žádný úbytek nevznikne. Musíme měřit při rozběhu."
+  - viktor: "Tak zapínám… Jejda. Čtyři sta a najednou <b>315 voltů</b>!"
+  - ty: "Motor při rozběhu bere třeba šestkrát víc než při běhu. A úbytek na vedení je <b>proud krát odpor</b>."
+  - vojta: "No a? Je to o pětinu míň. To by se snad mohl točit pomaleji."
+  - ty: "Jenže <b>moment</b> motoru klesá s druhou mocninou napětí. Na 79 procentech napětí má jen 62 procent síly. Těžký kotouč nerozhýbe."
+  - viktor: "A když se neroztočí, bere pořád ten velký proud. Proto vypíná ochrana."
+  - ty: "Přesně. Motor je v pořádku a ochrana taky. Podezřelý je kabel. Podle potisku má šest milimetrů čtverečních a takový úbytek by dělat neměl."
+  - vojta: "Posledních pár metrů zůstalo smotaných na bubnu. Hřejí tak, že by se na nich dala ohřát večeře."
+  poznamky:
+  - "Jednofázové vedení: <b>ΔU = 2 · ρ · l · I / S</b>. Dvojka je za cestu tam a zpátky."
+  - "Trojfázové vedení: <b>ΔU = √3 · I · R · cos φ</b>, kde R je odpor jedné žíly. Při rozběhu motoru je cos φ malý, tady asi 0,4."
+  - "Měrný odpor mědi: asi <b>0,0178 Ω·mm²/m</b>."
+  - "Úbytek vzniká jen při <b>odběru</b>. Naprázdno naměříš plné napětí."
+  - "Moment asynchronního motoru klesá s <b>druhou mocninou</b> napětí."
+  - "Motor, který stojí pod napětím, bere záběrový proud a přehřívá se. Hned ho <b>vypni</b>."
+  kroky:
+  - ["Změřit napětí naprázdno", "Čtyři sta voltů. Zatím."]
+  - ["Změřit napětí při rozběhu", "Krátce, jen pár sekund."]
+  - ["Přečíst štítek motoru", "7,5 kW, 400 V, 15 A."]
+  - ["Vypnout a zajistit přívod", "Teď se podíváme na kabel."]
+  odmena: 3500
+  dokonceno: "Motor je zdravý. Napětí se ztrácí cestou a stopa vede ke kabelu."
+- nazev: Šest milimetrů na papíře
+  klient: Pila v Ořešíně
+  misto: ["dvůr pily", "venkovní dvůr"]
+  problem: "Kabel je označený 5×6 mm², ale hřeje a má velký odpor."
+  temata: ["Průřezy a kabely"]
+  rozhovor:
+  - viktor: "Na plášti je CYKY-J 5×6. Pět žil po šesti milimetrech čtverečních. Co víc chceš vědět?"
+  - ty: "Kolik mědi je opravdu uvnitř. Kabel je vypnutý, zajištěný a ověřený zkoušečkou. Odstřihnu kousek a změřím <b>průměr</b> žíly."
+  - viktor: "Posuvka říká 1,78 mm."
+  - ty: "Průřez je π · d² / 4. Dosadím průměr 1,78 mm a vyjde <b>2,5 mm²</b>. Místo šesti."
+  - vojta: "Takže jsem zaplatil šest a dostal ani ne polovinu?"
+  - viktor: "Odpor jedné žíly je 0,0178 · 200 / 2,5 = <b>1,42 Ω</b>. S poctivou šestkou by to bylo jen 0,59 Ω."
+  - ty: "A teplo? Už při běžném chodu, 15 ampérů ve třech žilách, je to 3 · 1,42 · 15² = asi 960 wattů. Při marném rozběhu teče proud několikrát větší a kabel topí mnohem víc."
+  - vojta: "A nejvíc hřál ten zbytek na bubnu."
+  - ty: "<b>Smotaný kabel</b> se nemá jak chladit. Proto se i prodlužka na bubnu pro větší odběr odvíjí celá."
+  - viktor: "Dáme tedy pravou šestku?"
+  - ty: "Počítejme i s rozběhem. S <b>10 mm²</b> klesne napětí při rozběhu asi o 22 voltů místo pětaosmdesáti. Průřez se volí podle proudu, uložení i úbytku."
+  poznamky:
+  - "Průřez z průměru: <b>S = π · d² / 4</b>."
+  - "Odpor žíly: <b>R = ρ · l / S</b>. Dvojnásobný průřez, poloviční odpor."
+  - "Teplo ve vedení: <b>P = R · I²</b> pro každou žílu, kterou teče proud."
+  - "Hliník potřebuje pro stejný odpor asi <b>1,6krát</b> větší průřez než měď."
+  - "Kabel ve svazku, v izolaci stěny nebo na bubnu snese <b>menší proud</b>."
+  - "Pravidlo: <b>proud spotřebiče ≤ jistič ≤ dovolený proud vedení</b>."
+  kroky:
+  - ["Ověřit, že kabel je bez napětí", "Jistič, visačka, zkoušečka."]
+  - ["Změřit průměr žíly", "Potisk umí lhát, posuvka ne."]
+  - ["Změřit odpor žíly", "Dvě stě metrů, 1,42 ohmu."]
+  - ["Navrhnout nový průřez", "Deset. A tentokrát i uvnitř."]
+  odmena: 4000
+  dokonceno: "Ošizený kabel jde k důkazům a Vojta objednal poctivý 5×10 od výrobce."
+- nazev: Bagr stát!
+  klient: Pila v Ořešíně
+  misto: ["louka mezi pilou a silnicí", "venkovní prostranství"]
+  problem: "Nový kabel půjde do země. Přes louku ale vede cizí kabel a nad ní vysoké napětí."
+  temata: ["Přípojka a ochranná pásma"]
+  rozhovor:
+  - bara: "Lžíci mám nabroušenou, za hodinu je výkop hotový. Kudy to bude?"
+  - ty: "Zatím nikudy. Máš <b>vyjádření správců sítí</b> a vytyčené kabely?"
+  - bara: "Děda říkal, že tu nic není."
+  - jitka: "Je. Vede tu náš podzemní kabel. <b>Ochranné pásmo</b> má metr na každou stranu a bez našeho souhlasu se v něm nekope."
+  - viktor: "A se souhlasem?"
+  - jitka: "Se souhlasem a <b>ručně</b>. Lžíce bagru přesekne kabel dřív, než si jí obsluha všimne."
+  - viktor: "A nahoře? Těch drátů se bagr přece nedotkne."
+  - jitka: "To je 22 kilovoltů bez izolace. Pásmo je <b>7 metrů</b> od krajního vodiče na obě strany. Vysoké napětí umí přeskočit i vzduchem."
+  - bara: "Takže výložník jen tak daleko, aby do pásma nesahal, ani když se otočím."
+  - ty: "Přesně. A kdyby někde ležel spadlý drát, nikdo k němu nejde. Pryč <b>malými krůčky</b> a volat 112."
+  - viktor: "Krokové napětí. Čím delší krok, tím větší rozdíl mezi botama."
+  - bara: "Dobře. Vypínám motor a beru si lopatu. Kdo jde se mnou?"
+  poznamky:
+  - "Holé vedení nad 1 kV do 35 kV: ochranné pásmo <b>7 m</b> od krajního vodiče na obě strany."
+  - "Podzemní kabel do 110 kV: <b>1 m</b> po obou stranách krajního kabelu."
+  - "V ochranném pásmu se bez souhlasu vlastníka vedení <b>nekope ani nestaví</b>."
+  - "Před výkopem: vyjádření správců, <b>vytyčení</b>, v pásmu kopat ručně."
+  - "Spadlý vodič: nepřibližovat se, odejít <b>malými krůčky</b>, volat 112."
+  - "Přípojka nízkého napětí končí <b>hlavní domovní skříní</b>. Pojistky v ní jistí přívod do domu."
+  kroky:
+  - ["Získat vyjádření o sítích", "Papír dřív než lžíce."]
+  - ["Nechat vytyčit kabel", "Barevné značky na trávě."]
+  - ["Vykopat křížení ručně", "Metr na každou stranu lopatou."]
+  - ["Uložit kabel a výstražnou fólii", "Příští bagr ti poděkuje."]
+  odmena: 3500
+  dokonceno: "Výkop je hotový, cizí kabel celý a Bára má mozoly."
+- nazev: První prkno
+  klient: Pila v Ořešíně
+  misto: ["pila na kraji lesa", "dílna"]
+  problem: "Nový kabel je v zemi. Zbývá osvětlení dvora, výpočty a první rozběh."
+  temata: ["Úbytek napětí", "Průřezy a kabely", "Přípojka a ochranná pásma"]
+  rozhovor:
+  - vojta: "Než to zapnete: chci ještě světlo na konci dvora. Sto dvacet metrů, šest ampérů. Mám tu kabel 1,5."
+  - viktor: "Spočítám to! Dvakrát 0,0178 krát 120 krát 6, děleno 1,5. To je <b>17 voltů</b>."
+  - ty: "Přes sedm procent z 230 voltů. Pro světla se doporučují nejvýš <b>tři</b>."
+  - viktor: "Průřez 2,5: 10,3 V a 4,5 procenta, pořád moc. Se <b>4 mm²</b> vyjde 6,4 V, tedy 2,8 procenta. Vejde se to!"
+  - ty: "Výborně. A jistič?"
+  - viktor: "Desítka. Větší než 6 ampérů a menší, než co snese vedení."
+  - ty: "Revize je podepsaná. Vojto, můžeš."
+  - vojta: "Roztočila se! Za tři sekundy! A kabel je studený."
+  - viktor: "Při rozběhu 378 voltů. Rozdíl je 22, přesně jak to vyšlo na papíře."
+  - vojta: "Ten prodejce kabelu mi nabízel i <b>ochranu proti blesku</b>. Tu si vzal soused z <b>Útěchova</b>, má penzion u lesa. A na večer hlásí bouřky."
+  poznamky:
+  - "Úbytek v procentech: <b>ΔU / U · 100</b>."
+  - "Delší vedení často rozhoduje o průřezu víc než samotný proud."
+  - "Stopa: kabel 2,5 mm² s potiskem 6 mm², značka <b>SidiVolt</b>. Další zboží: ochrana proti blesku v <b>Útěchově</b>."
+  kroky:
+  - ["Spočítat úbytek pro osvětlení", "Tam i zpátky, tedy krát dvě.", "Úbytek napětí"]
+  - ["Zvolit průřez a jistič", "Šest, deset, a teprve pak vedení.", "Průřezy a kabely"]
+  - ["Zkontrolovat uložení kabelu", "Fólie, písek, plán trasy.", "Přípojka a ochranná pásma"]
+  - ["Změřit izolační odpor kabelu", "Před zapnutím, ne po něm.", "Průřezy a kabely"]
+  - ["Změřit napětí při rozběhu", "378 voltů, to už jde.", "Úbytek napětí"]
+  - ["Zakreslit trasu do plánu", "Aby ji příště nikdo nehledal bagrem.", "Přípojka a ochranná pásma"]
+  odmena: 5500
+  dokonceno: "První prkno je na světě. Vojta na něj vypálil: ŠEST JE ŠEST."
+otazky:
+  "Úbytek napětí":
+  - o: "Proč je na konci dlouhého zatíženého vedení menší napětí než na začátku?"
+    s: "Část napětí zůstane na odporu vodičů"
+    n: ["Část proudu se ve vodičích spotřebuje", "Na konci vedení klesá kmitočet sítě", "Jistič na začátku napětí omezuje"]
+    d: 1
+  - o: "Jednofázové vedení k topení je dlouhé 50 m, má měděné vodiče 2,5 mm² a teče jím 10 A. Jaký je úbytek napětí? (ρ = 0,0178 Ω·mm²/m)"
+    s: "Asi 7,1 V"
+    n: ["Asi 3,6 V", "Asi 14,2 V", "Asi 0,7 V"]
+    vyp: "2*0.0178*50*10/2.5"
+    d: 2
+    cas: 120
+  - o: "Proč je ve vzorci pro úbytek na jednofázovém vedení dvojka?"
+    s: "Proud teče dvěma vodiči, tam a zpátky"
+    n: ["Napětí se mění dvakrát za periodu", "Vedení má mít dvojnásobnou rezervu", "Úbytek na mědi je dvakrát větší než na hliníku"]
+    d: 1
+  - o: "Úbytek napětí je 11,5 V při jmenovitém napětí 230 V. Kolik je to procent?"
+    s: "5 %"
+    n: ["2 %", "11,5 %", "20 %"]
+    vyp: "11.5/230*100"
+    d: 1
+  - o: "Trojfázový motor odebírá 15 A při cos φ = 0,85. Jedna žíla přívodu má odpor 0,6 Ω. Jaký je úbytek sdruženého napětí?"
+    s: "Asi 13,2 V"
+    n: ["Asi 7,7 V", "Asi 15,6 V", "Asi 9 V"]
+    vyp: "1.732*15*0.6*0.85"
+    d: 3
+    cas: 120
+  - o: "Vyměníš kabel za jiný s dvojnásobným průřezem. Co se stane s úbytkem napětí?"
+    s: "Klesne na polovinu"
+    n: ["Klesne na čtvrtinu", "Zůstane stejný", "Vzroste na dvojnásobek"]
+    d: 1
+  - o: "Napětí na svorkách motoru klesne při rozběhu na 80 %. Kolik zbude z původního záběrového momentu?"
+    s: "Asi 64 %"
+    n: ["Asi 80 %", "Asi 90 %", "Asi 20 %"]
+    vyp: "0.8*0.8*100"
+    d: 2
+  - o: "Kdy je úbytek napětí na přívodu k motoru největší?"
+    s: "Při rozběhu"
+    n: ["Při běhu naprázdno", "Při vypnutém motoru", "Při jmenovitém zatížení"]
+    d: 1
+  - o: "Vodiče tam i zpět mají dohromady odpor 1,4 Ω a teče jimi 10 A. Jaký tepelný výkon v nich vzniká?"
+    s: "140 W"
+    n: ["14 W", "70 W", "1 400 W"]
+    vyp: "1.4*10*10"
+    d: 2
+  - o: "Halogenový reflektor na konci dlouhé tenké prodlužky svítí slabě. Co pomůže?"
+    s: "Prodlužka s větším průřezem"
+    n: ["Větší jistič v rozvaděči", "Reflektor s větším příkonem", "Prodlužka s tlustší izolací"]
+    d: 2
+  "Průřezy a kabely":
+  - o: "Žíla kabelu má průměr 1,78 mm. Jaký má průřez?"
+    s: "Asi 2,5 mm²"
+    n: ["Asi 5,6 mm²", "Asi 10 mm²", "Asi 1,4 mm²"]
+    vyp: "3.14159*1.78**2/4"
+    d: 2
+    cas: 120
+  - o: "Jaký odpor má jedna měděná žíla 6 mm² dlouhá 200 m? (ρ = 0,0178 Ω·mm²/m)"
+    s: "Asi 0,59 Ω"
+    n: ["Asi 5,9 Ω", "Asi 1,2 Ω", "Asi 0,06 Ω"]
+    vyp: "0.0178*200/6"
+    d: 2
+    cas: 120
+  - o: "Proč se prodlužka na bubnu pro velký odběr musí celá odvinout?"
+    s: "Smotaný kabel se nechladí a může se roztavit"
+    n: ["Závity vytvoří cívku, která proud zesiluje", "Smotaný kabel zvyšuje napětí na spotřebiči", "Závity bubnu by vypnuly proudový chránič"]
+    d: 1
+  - o: "Měděný vodič má 10 mm². Jaký průřez hliníku má přibližně stejný odpor? (ρ mědi 0,0178, hliníku 0,028 Ω·mm²/m)"
+    s: "Asi 16 mm²"
+    n: ["Asi 6 mm²", "Asi 10 mm²", "Asi 28 mm²"]
+    vyp: "10*0.028/0.0178"
+    d: 2
+  - o: "Podle čeho se volí průřez vodiče?"
+    s: "Podle proudu, způsobu uložení a úbytku napětí"
+    n: ["Jen podle napětí, pro 230 V je vždy stejný", "Jen podle délky, na proudu a uložení nezáleží", "Podle proudu, který vypne proudový chránič"]
+    d: 1
+  - o: "Máš podezření, že kabel má menší průřez, než je na potisku. Jak to ověříš?"
+    s: "Změřím průměr žíly nebo odpor známé délky"
+    n: ["Porovnám barvy žil s normou", "Změřím napětí na konci naprázdno", "Změřím tloušťku vnějšího pláště"]
+    d: 2
+  - o: "Kabel vede tepelnou izolací ve stěně. Co to znamená pro jeho zatížení?"
+    s: "Snese menší proud než na povrchu stěny"
+    n: ["Snese větší proud, izolace ho chrání", "Nic, záleží jen na průřezu", "Má menší odpor, protože je v teple"]
+    d: 2
+  - o: "Proč se hliníkový a měděný vodič nesmějí jen zkroutit k sobě?"
+    s: "Spoj koroduje, jeho odpor roste a hřeje"
+    n: ["Proud by se mezi kovy rozdělil nerovně", "Měď má jinou barvu, spletla by se fáze", "Hliník má odpor tak velký, že proud nepustí"]
+    d: 2
+  - o: "Motor bere 15 A a vedení snese trvale 21 A. Jaký jmenovitý proud má mít jistič?"
+    s: "16 A"
+    n: ["10 A", "25 A", "32 A"]
+    d: 2
+  - o: "Třemi žilami kabelu teče po 15 A, každá má odpor 1,42 Ω. Jaký tepelný výkon v kabelu vzniká?"
+    s: "Asi 960 W"
+    n: ["Asi 320 W", "Asi 64 W", "Asi 2 900 W"]
+    vyp: "3*1.42*15*15"
+    d: 3
+    cas: 120
+  "Přípojka a ochranná pásma":
+  - o: "Kde končí přípojka nízkého napětí provedená kabelem?"
+    s: "V hlavní domovní kabelové skříni"
+    n: ["V bytovém rozvaděči za elektroměrem", "Na svorkách transformátoru", "V první zásuvce v domě"]
+    d: 2
+  - o: "Jak široké je ochranné pásmo holého nadzemního vedení 22 kV?"
+    s: "7 m od krajního vodiče na obě strany"
+    n: ["1 m od krajního vodiče na obě strany", "20 m od krajního vodiče na obě strany", "Žádné, platí až od 110 kV"]
+    d: 2
+  - o: "Jak široké je ochranné pásmo podzemního kabelu 22 kV?"
+    s: "1 m po obou stranách krajního kabelu"
+    n: ["7 m po obou stranách krajního kabelu", "3 m po obou stranách krajního kabelu", "10 cm po obou stranách krajního kabelu"]
+    d: 2
+  - o: "Chystáš výkop na louce. Co uděláš jako první?"
+    s: "Zjistím u správců sítí, co tam vede"
+    n: ["Začnu bagrem a budu kopat opatrně", "Zeptám se sousedů, jestli tam něco je", "Vypnu jistič v domě a můžu kopat"]
+    d: 1
+  - o: "K čemu je výstražná fólie uložená nad kabelem?"
+    s: "Varuje při kopání, že pod ní je kabel"
+    n: ["Chrání kabel před spodní vodou", "Odvádí z kabelu teplo do půdy", "Stíní kabel proti rušení rádia"]
+    d: 1
+  - o: "Proč nesmí výložník jeřábu k vedení vysokého napětí, ani když se ho nedotkne?"
+    s: "Proud může přeskočit vzduchem"
+    n: ["Výložník by mohl vypnout ochrany v rozvodně", "Hrozí jen dotyk, větší odstup je pro jistotu", "Motor jeřábu by ve vedení vyvolal zkrat"]
+    d: 1
+  - o: "Stojíš poblíž spadlého vodiče vysokého napětí. Co uděláš?"
+    s: "Odejdu malými krůčky a zavolám 112"
+    n: ["Odběhnu dlouhými skoky a zavolám 112", "Odsunu vodič suchou větví z cesty", "Zůstanu stát a zkusím ho uzemnit"]
+    d: 1
+  - o: "K čemu slouží pojistky v hlavní domovní skříni?"
+    s: "Jistí přívod do domu a dovolí ho odpojit"
+    n: ["Měří spotřebu elektřiny celého domu", "Chrání osoby v bytech před úrazem", "Mění vysoké napětí na nízké"]
+    d: 2
+  - o: "Kdo je podle energetického zákona vlastníkem elektrické přípojky?"
+    s: "Ten, kdo zaplatil její zřízení"
+    n: ["Vždy majitel připojeného domu", "Vždy obec, na jejímž území je", "Vždy výrobce elektřiny"]
+    d: 3
+  - o: "Co je krokové napětí?"
+    s: "Rozdíl napětí mezi nohama na zemi"
+    n: ["Rozdíl napětí mezi vodičem a zemí", "Napětí mezi rukou a nohou", "Napětí krokového motoru"]
+    d: 2
+zaver:
+- vojta: "Prkna jedou. A ten cizí kabel v louce? Bez Jitky by ho Bára přesekla."
+- marta: "Dobrá práce. Kabel 2,5 místo 6 je další bod v obžalobě."
+- viktor: "Napětí se ztrácí cestou. To je jak s mým obědem."
+- ty: "Z <b>Útěchova</b> volali? Prý mají na penzionu novou ochranu proti blesku od Šidla."
+- marta: "A na radaru je bouřka. Musíte tam být dřív než ona."
+zdroje:
+- ["Energetický zákon č. 458/2000 Sb., § 45 přípojka a § 46 ochranná pásma", "https://www.zakonyprolidi.cz/cs/2000-458"]
+- ["ČEZ Distribuce: Podmínky pro činnosti v ochranných pásmech podzemních vedení", "https://www.cezdistribuce.cz/webpublic/file/edee/distribuce/formulare/podminky-pro-provadeni-cinnosti-v-ochrannych-pasmech-podzemnich-vedeni.pdf"]
+- ["ČEZ Distribuce: Podmínky pro činnosti v ochranných pásmech nadzemních vedení", "https://www.cezdistribuce.cz/webpublic/file/edee/distribuce/formulare/podminky-pro-provadeni-cinnosti-v-ochrannych-pasmech-nadzemnich-vedeni.pdf"]
+- ["ČEZ: V blízkosti elektrických zařízení buďte opatrní", "https://www.cez.cz/cs/pro-media/tiskove-zpravy/v-blizkosti-elektrickych-zarizeni-budte-opatrni-varuji-energetici-235970"]
+- ["Mendelova univerzita: výpočet vedení a úbytku napětí (skripta)", "https://web2.mendelu.cz/af_291_projekty2/vseo/files/299/24207.pdf"]
+- ["Encyklopedie fyziky: Trojfázový elektromotor", "http://fyzika.jreichl.com/main.article/view/330-trojfazovy-elektromotor"]

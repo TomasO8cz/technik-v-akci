@@ -1,0 +1,891 @@
+{
+ "popis": "Které vozy jezdí na které lince DPMB. vozy = id z katalog.json, dvě id = spřažená dvojice zepředu dozadu. vaha = kolik takových souprav bylo ten den na lince. soupravy = všední den, svatek = Štědrý den (hodí se i pro neděli).",
+ "zdroje": [
+  {
+   "co": "skutečná vypravenost vozů ve středu 23. 12. 2026 (všední den, linky 1 až 99 včetně nočních)",
+   "url": "https://www.bmhd.cz/vypravenost/vypravenost.php?datum=2026-12-23"
+  },
+  {
+   "co": "skutečná vypravenost vozů ve čtvrtek 24. 12. 2026 (Štědrý den)",
+   "url": "https://www.bmhd.cz/vypravenost/"
+  },
+  {
+   "co": "řady evidenčních čísel podle typu",
+   "url": "https://www.bmhd.cz/evidence-dpmb/prehled.php"
+  },
+  {
+   "co": "linka 8 jen obousměrné vozy, převážně 45T, KT8D5N zakázány; dvojice na lince 1",
+   "url": "https://zastavka.net/fd-cr/brno26.phtml"
+  },
+  {
+   "co": "SOR NS 18 od ledna 2027 na linkách 40, 42, 44, 50, E50, 70, 72, 78 a 84",
+   "url": "https://www.bmhd.cz/"
+  }
+ ],
+ "precteno": "2026-12-24",
+ "rady_cisel": {
+  "variolf2": [
+   [1069, 1132]
+  ],
+  "t6a5": [
+   [1201, 1245]
+  ],
+  "kt8n": [
+   [1729, 1735]
+  ],
+  "kt8": [
+   [1701, 1728],
+   [1736, 1738]
+  ],
+  "k3rn": [
+   [1751, 1754]
+  ],
+  "45t": [
+   [1760, 1799]
+  ],
+  "anitra": [
+   [1805, 1821]
+  ],
+  "evo2": [
+   [1822, 1865]
+  ],
+  "13t": [
+   [1901, 1949]
+  ],
+  "tns12": [
+   [3065, 3076]
+  ],
+  "26tr": [
+   [3301, 3310]
+  ],
+  "32tr": [
+   [3311, 3350]
+  ],
+  "31tr": [
+   [3618, 3647]
+  ],
+  "27tr": [
+   [3648, 3687]
+  ],
+  "uw18": [
+   [2001, 2044]
+  ],
+  "ur18": [
+   [2624, 2657]
+  ],
+  "ur18e6": [
+   [2659, 2691]
+  ],
+  "ns18": [
+   [2801, 2837]
+  ],
+  "citelis": [
+   [7008, 7012]
+  ],
+  "uw12": [
+   [7045, 7100]
+  ],
+  "nbg12": [
+   [7001, 7007],
+   [7013, 7044],
+   [7101, 7116]
+  ],
+  "icn95": [
+   [7527, 7546]
+  ],
+  "uw12d": [
+   [7672, 7686]
+  ],
+  "ns12": [
+   [7687, 7737]
+  ],
+  "crossway": [
+   [2911, 2914],
+   [7826, 7830]
+  ],
+  "variolf": [
+   1497, 1523, 1530, 1539, 1541, 1551, 1553, 1554, 1555, 1556, 1557, 1567, 1573, 1574, 1575, 1580, 1582, 1584, 1586, 1590, 1592, 1596, 1597, 1598, 1599, 1601, 1605, 1616, 1617, 1626, 1627, 1630
+  ],
+  "t3": "ostatní čísla 1501 až 1664"
+ },
+ "mezera_dvojice_cm": {
+  "hodnota": 120,
+  "poznamka": "mezera mezi skříněmi spřažených vozů, u T3 a T6A5 přesněji delka_se_sprahly_cm - delka_cm z katalogu"
+ },
+ "linky": {
+  "1": {
+   "typ": "tram",
+   "soupravy": [
+    {"vozy": ["variolf2", "variolf"], "vaha": 11},
+    {"vozy": ["evo2", "evo2"], "vaha": 10}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["evo2", "evo2"], "vaha": 10},
+    {"vozy": ["variolf2", "variolf"], "vaha": 4}
+   ],
+   "poznamka": "Vždy dvojice."
+  },
+  "2": {
+   "typ": "tram",
+   "soupravy": [
+    {"vozy": ["13t"], "vaha": 12},
+    {"vozy": ["t6a5", "t6a5"], "vaha": 2},
+    {"vozy": ["t3", "t3"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["45t"], "vaha": 4},
+    {"vozy": ["13t"], "vaha": 3},
+    {"vozy": ["evo2"], "vaha": 3},
+    {"vozy": ["variolf2"], "vaha": 1}
+   ]
+  },
+  "3": {
+   "typ": "tram",
+   "soupravy": [
+    {"vozy": ["13t"], "vaha": 7},
+    {"vozy": ["45t"], "vaha": 4},
+    {"vozy": ["kt8"], "vaha": 3},
+    {"vozy": ["t3", "t3"], "vaha": 2}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["45t"], "vaha": 6},
+    {"vozy": ["13t"], "vaha": 4},
+    {"vozy": ["kt8"], "vaha": 1}
+   ]
+  },
+  "4": {
+   "typ": "tram",
+   "soupravy": [
+    {"vozy": ["evo2"], "vaha": 12},
+    {"vozy": ["variolf2"], "vaha": 2}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["evo2"], "vaha": 10}
+   ]
+  },
+  "5": {
+   "typ": "tram",
+   "soupravy": [
+    {"vozy": ["13t"], "vaha": 3},
+    {"vozy": ["anitra"], "vaha": 3},
+    {"vozy": ["k3rn"], "vaha": 3},
+    {"vozy": ["t6a5", "t6a5"], "vaha": 2}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["anitra"], "vaha": 5},
+    {"vozy": ["13t"], "vaha": 2},
+    {"vozy": ["variolf2"], "vaha": 1}
+   ]
+  },
+  "6": {
+   "typ": "tram",
+   "soupravy": [
+    {"vozy": ["13t"], "vaha": 10},
+    {"vozy": ["kt8"], "vaha": 2},
+    {"vozy": ["t3", "t3"], "vaha": 1},
+    {"vozy": ["t6a5", "t6a5"], "vaha": 1},
+    {"vozy": ["variolf", "variolf"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["13t"], "vaha": 5},
+    {"vozy": ["45t"], "vaha": 4},
+    {"vozy": ["variolf", "variolf"], "vaha": 1}
+   ]
+  },
+  "7": {
+   "typ": "tram",
+   "soupravy": [
+    {"vozy": ["13t"], "vaha": 3},
+    {"vozy": ["anitra"], "vaha": 3},
+    {"vozy": ["variolf2"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["evo2"], "vaha": 4}
+   ]
+  },
+  "8": {
+   "typ": "tram",
+   "soupravy": [
+    {"vozy": ["45t"], "vaha": 15},
+    {"vozy": ["kt8"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["45t"], "vaha": 9},
+    {"vozy": ["kt8"], "vaha": 2}
+   ],
+   "jen_obousmerne": true,
+   "poznamka": "Konečné Mifkova a Nemocnice Bohunice nemají smyčku, proto jen obousměrné vozy. KT8D5N na linku nesmí kvůli výsuvným dveřím (zastavka.net, duben 2026)."
+  },
+  "9": {
+   "typ": "tram",
+   "soupravy": [
+    {"vozy": ["45t"], "vaha": 13}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["45t"], "vaha": 9}
+   ]
+  },
+  "10": {
+   "typ": "tram",
+   "soupravy": [
+    {"vozy": ["kt8"], "vaha": 6}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["t3"], "vaha": 1},
+    {"vozy": ["t6a5"], "vaha": 1},
+    {"vozy": ["variolf"], "vaha": 1}
+   ]
+  },
+  "12": {
+   "typ": "tram",
+   "soupravy": [
+    {"vozy": ["variolf2", "variolf"], "vaha": 13}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["13t"], "vaha": 4},
+    {"vozy": ["45t"], "vaha": 4}
+   ],
+   "poznamka": "Ve všední den vždy dvojice Vario LF2R.E + Vario LFR.E."
+  },
+  "21": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["32tr"], "vaha": 4}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["32tr"], "vaha": 3}
+   ]
+  },
+  "25": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["27tr"], "vaha": 7},
+    {"vozy": ["31tr"], "vaha": 4}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["27tr"], "vaha": 8},
+    {"vozy": ["31tr"], "vaha": 2}
+   ]
+  },
+  "26": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["27tr"], "vaha": 5},
+    {"vozy": ["31tr"], "vaha": 3}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["27tr"], "vaha": 4},
+    {"vozy": ["31tr"], "vaha": 1}
+   ]
+  },
+  "27": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["27tr"], "vaha": 3},
+    {"vozy": ["31tr"], "vaha": 3}
+   ],
+   "dolozeno": true
+  },
+  "30": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["26tr"], "vaha": 5},
+    {"vozy": ["32tr"], "vaha": 5}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["26tr"], "vaha": 4},
+    {"vozy": ["32tr"], "vaha": 4}
+   ],
+   "poznamka": "Část trasy bez trolejí, jezdí jen parciální trolejbusy."
+  },
+  "31": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["27tr"], "vaha": 3},
+    {"vozy": ["31tr"], "vaha": 1}
+   ],
+   "dolozeno": false,
+   "odhad": "podle linky 33, která jede stejnou trasou do Slatiny"
+  },
+  "32": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["tns12"], "vaha": 3},
+    {"vozy": ["32tr"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["tns12"], "vaha": 2}
+   ]
+  },
+  "33": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["27tr"], "vaha": 8},
+    {"vozy": ["31tr"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["27tr"], "vaha": 6}
+   ]
+  },
+  "34": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["tns12"], "vaha": 3},
+    {"vozy": ["32tr"], "vaha": 2}
+   ],
+   "dolozeno": true
+  },
+  "35": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["tns12"], "vaha": 3},
+    {"vozy": ["32tr"], "vaha": 2}
+   ],
+   "dolozeno": false,
+   "odhad": "podle linek 32, 34 a 39 ze stejné vozovny Komín"
+  },
+  "36": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["31tr"], "vaha": 3},
+    {"vozy": ["27tr"], "vaha": 2}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["27tr"], "vaha": 3},
+    {"vozy": ["31tr"], "vaha": 2}
+   ]
+  },
+  "37": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["31tr"], "vaha": 5},
+    {"vozy": ["27tr"], "vaha": 2},
+    {"vozy": ["26tr"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["tns12"], "vaha": 5},
+    {"vozy": ["32tr"], "vaha": 1}
+   ]
+  },
+  "38": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["tns12"], "vaha": 3},
+    {"vozy": ["32tr"], "vaha": 2}
+   ],
+   "dolozeno": false,
+   "odhad": "podle linek 32, 34 a 39 ze stejné vozovny Komín"
+  },
+  "39": {
+   "typ": "trolejbus",
+   "soupravy": [
+    {"vozy": ["tns12"], "vaha": 4},
+    {"vozy": ["32tr"], "vaha": 2}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["tns12"], "vaha": 2},
+    {"vozy": ["32tr"], "vaha": 1}
+   ]
+  },
+  "40": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw18"], "vaha": 3},
+    {"vozy": ["ur18"], "vaha": 1},
+    {"vozy": ["ur18e6"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["uw12"], "vaha": 3}
+   ],
+   "od_ledna_2027": [
+    "ns18"
+   ]
+  },
+  "41": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ns12"], "vaha": 5}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["ns12"], "vaha": 1}
+   ]
+  },
+  "42": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ur18e6"], "vaha": 7}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["ns12"], "vaha": 5}
+   ],
+   "od_ledna_2027": [
+    "ns18"
+   ]
+  },
+  "44": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ur18e6"], "vaha": 6},
+    {"vozy": ["ur18"], "vaha": 2}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["ur18e6"], "vaha": 7}
+   ],
+   "od_ledna_2027": [
+    "ns18"
+   ]
+  },
+  "46": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 2},
+    {"vozy": ["ns12"], "vaha": 1}
+   ],
+   "dolozeno": false,
+   "odhad": "běžný 12m autobus"
+  },
+  "47": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 3}
+   ],
+   "dolozeno": true
+  },
+  "48": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["crossway"], "vaha": 1}
+   ],
+   "dolozeno": false,
+   "odhad": "jezdí na ní vozy jiného dopravce bez evidenčního čísla DPMB, typ se nepodařilo zjistit"
+  },
+  "49": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 8},
+    {"vozy": ["uw12d"], "vaha": 2},
+    {"vozy": ["ns12"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["uw12"], "vaha": 5}
+   ]
+  },
+  "50": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ur18e6"], "vaha": 7},
+    {"vozy": ["ur18"], "vaha": 5},
+    {"vozy": ["uw18"], "vaha": 4}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["uw18"], "vaha": 4},
+    {"vozy": ["ur18e6"], "vaha": 3}
+   ],
+   "od_ledna_2027": [
+    "ns18"
+   ]
+  },
+  "52": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ns12"], "vaha": 7},
+    {"vozy": ["uw12"], "vaha": 1},
+    {"vozy": ["uw12d"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["nbg12"], "vaha": 3},
+    {"vozy": ["ns12"], "vaha": 3},
+    {"vozy": ["uw12"], "vaha": 2}
+   ]
+  },
+  "54": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 2},
+    {"vozy": ["ns12"], "vaha": 1}
+   ],
+   "dolozeno": false,
+   "odhad": "běžný 12m autobus"
+  },
+  "55": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 2},
+    {"vozy": ["nbg12"], "vaha": 1}
+   ],
+   "dolozeno": false,
+   "odhad": "běžný 12m autobus"
+  },
+  "57": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ns12"], "vaha": 4},
+    {"vozy": ["uw12"], "vaha": 3},
+    {"vozy": ["uw12d"], "vaha": 3},
+    {"vozy": ["nbg12"], "vaha": 2},
+    {"vozy": ["crossway"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["ns12"], "vaha": 7},
+    {"vozy": ["uw12"], "vaha": 6},
+    {"vozy": ["crossway"], "vaha": 1}
+   ]
+  },
+  "58": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["nbg12"], "vaha": 6},
+    {"vozy": ["uw12"], "vaha": 6}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["uw12"], "vaha": 3}
+   ]
+  },
+  "63": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["icn95"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["icn95"], "vaha": 1}
+   ]
+  },
+  "64": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 6},
+    {"vozy": ["nbg12"], "vaha": 3},
+    {"vozy": ["crossway"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["uw12"], "vaha": 4},
+    {"vozy": ["nbg12"], "vaha": 2}
+   ]
+  },
+  "65": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["icn95"], "vaha": 4}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["icn95"], "vaha": 3}
+   ]
+  },
+  "66": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["icn95"], "vaha": 1}
+   ],
+   "dolozeno": false,
+   "odhad": "malá linka, stejně jako 63, 65 a 68 krátké vozy"
+  },
+  "67": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["nbg12"], "vaha": 10}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["nbg12"], "vaha": 10}
+   ]
+  },
+  "68": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["icn95"], "vaha": 4}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["icn95"], "vaha": 4}
+   ]
+  },
+  "69": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 6}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["uw12"], "vaha": 3},
+    {"vozy": ["icn95"], "vaha": 1}
+   ]
+  },
+  "70": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ur18e6"], "vaha": 2},
+    {"vozy": ["ur18"], "vaha": 2},
+    {"vozy": ["uw18"], "vaha": 1}
+   ],
+   "dolozeno": false,
+   "odhad": "bmhd.cz 23. 12. 2026 ji uvádí mezi linkami s kloubovými autobusy vozovny Medlánky; poměr typů je odhad",
+   "od_ledna_2027": [
+    "ns18"
+   ]
+  },
+  "72": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ur18"], "vaha": 2},
+    {"vozy": ["ur18e6"], "vaha": 2},
+    {"vozy": ["uw18"], "vaha": 2}
+   ],
+   "dolozeno": true,
+   "od_ledna_2027": [
+    "ns18"
+   ]
+  },
+  "73": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 2},
+    {"vozy": ["nbg12"], "vaha": 1}
+   ],
+   "dolozeno": false,
+   "odhad": "běžný 12m autobus"
+  },
+  "74": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["crossway"], "vaha": 1}
+   ],
+   "dolozeno": false,
+   "odhad": "jezdí na ní vozy jiného dopravce bez evidenčního čísla DPMB, typ se nepodařilo zjistit"
+  },
+  "75": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 7}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["uw12"], "vaha": 2},
+    {"vozy": ["crossway"], "vaha": 1}
+   ]
+  },
+  "77": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw18"], "vaha": 5},
+    {"vozy": ["nbg12"], "vaha": 3},
+    {"vozy": ["uw12"], "vaha": 2},
+    {"vozy": ["uw12d"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["uw12"], "vaha": 1}
+   ]
+  },
+  "78": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw18"], "vaha": 7},
+    {"vozy": ["ur18e6"], "vaha": 3}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["uw18"], "vaha": 8},
+    {"vozy": ["ur18e6"], "vaha": 2},
+    {"vozy": ["ur18"], "vaha": 1}
+   ],
+   "od_ledna_2027": [
+    "ns18"
+   ]
+  },
+  "84": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw18"], "vaha": 5},
+    {"vozy": ["ur18"], "vaha": 2},
+    {"vozy": ["ur18e6"], "vaha": 2}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["uw18"], "vaha": 7}
+   ],
+   "od_ledna_2027": [
+    "ns18"
+   ]
+  },
+  "E50": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ur18e6"], "vaha": 7},
+    {"vozy": ["ur18"], "vaha": 5},
+    {"vozy": ["uw18"], "vaha": 4}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["uw18"], "vaha": 4},
+    {"vozy": ["ur18e6"], "vaha": 3}
+   ],
+   "poznamka": "bmhd.cz ji vede pod číslem 50 společně s linkou 50.",
+   "od_ledna_2027": [
+    "ns18"
+   ]
+  },
+  "E56": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ns12"], "vaha": 2},
+    {"vozy": ["crossway"], "vaha": 1},
+    {"vozy": ["uw12"], "vaha": 1},
+    {"vozy": ["uw12d"], "vaha": 1}
+   ],
+   "dolozeno": true,
+   "poznamka": "bmhd.cz ji vede pod číslem 56."
+  },
+  "E75": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 7}
+   ],
+   "dolozeno": true,
+   "svatek": [
+    {"vozy": ["uw12"], "vaha": 2},
+    {"vozy": ["crossway"], "vaha": 1}
+   ],
+   "poznamka": "bmhd.cz ji vede pod číslem 75 společně s linkou 75."
+  },
+  "N89": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ns12"], "vaha": 2},
+    {"vozy": ["uw12"], "vaha": 2}
+   ],
+   "dolozeno": true
+  },
+  "N90": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ns12"], "vaha": 4}
+   ],
+   "dolozeno": true
+  },
+  "N91": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ur18"], "vaha": 3},
+    {"vozy": ["uw18"], "vaha": 1}
+   ],
+   "dolozeno": true
+  },
+  "N92": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ur18"], "vaha": 2},
+    {"vozy": ["uw18"], "vaha": 1}
+   ],
+   "dolozeno": true
+  },
+  "N93": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ns12"], "vaha": 3},
+    {"vozy": ["uw12"], "vaha": 1}
+   ],
+   "dolozeno": true
+  },
+  "N94": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 3}
+   ],
+   "dolozeno": true
+  },
+  "N95": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ns12"], "vaha": 2},
+    {"vozy": ["nbg12"], "vaha": 1}
+   ],
+   "dolozeno": true
+  },
+  "N96": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw18"], "vaha": 3}
+   ],
+   "dolozeno": true
+  },
+  "N97": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["nbg12"], "vaha": 2},
+    {"vozy": ["ns12"], "vaha": 1}
+   ],
+   "dolozeno": true
+  },
+  "N98": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ur18"], "vaha": 2},
+    {"vozy": ["uw18"], "vaha": 2}
+   ],
+   "dolozeno": true
+  },
+  "N99": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["ur18"], "vaha": 2}
+   ],
+   "dolozeno": true
+  },
+  "š85": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 1}
+   ],
+   "dolozeno": false,
+   "odhad": "školní linka"
+  },
+  "š86": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 1}
+   ],
+   "dolozeno": false,
+   "odhad": "školní linka"
+  },
+  "š88": {
+   "typ": "bus",
+   "soupravy": [
+    {"vozy": ["uw12"], "vaha": 1}
+   ],
+   "dolozeno": false,
+   "odhad": "školní linka"
+  }
+ }
+}

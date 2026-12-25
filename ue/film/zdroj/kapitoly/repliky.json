@@ -1,0 +1,1482 @@
+[
+ {
+  "id": "06-zidenice",
+  "poradi": 1,
+  "nazev": "Topidlo, které vyhazuje jističe",
+  "tema": "Ohmův zákon, odpor a výkon",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Vítej ve firmě! Opravujeme elektřinu a sítě po celém Brně. Devětadvacet městských částí, devětadvacet kapitol. Začínáme v Židenicích.",
+    "delka": 9.67,
+    "mluveno": "Vítej ve firmě! Opravujeme elektřinu a sítě po celém Brně. Devětadvacet městských částí, devětadvacet kapitol. Začínáme v Židenicích."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "marta",
+    "text": "Jezdit s tebou bude Viktor Zámek. Je u nás na zkoušku. Jak se k nám dostal, to je příběh na jindy.",
+    "delka": 6.4,
+    "mluveno": "Jezdit s tebou bude Viktor Zámek. Je u nás na zkoušku. Jak se k nám dostal, to je příběh na jindy."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "viktor",
+    "text": "Slíbil jsem, že budu hodný. Co máme na práci?",
+    "delka": 3.27,
+    "mluveno": "Slíbil jsem, že budu hodný. Co máme na práci?"
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "marta",
+    "text": "Turistický oddíl nemůže zatopit, protože mu padá jistič.",
+    "delka": 3.79,
+    "mluveno": "Turistický oddíl nemůže zatopit, protože mu padá jistič."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "viktor",
+    "text": "Tak jim dáme silnější jistič.",
+    "delka": 1.85,
+    "mluveno": "Tak jim dáme silnější jistič."
+   },
+   {
+    "sekce": "uvod",
+    "i": 5,
+    "kdo": "marta",
+    "text": "A pak shoří dráty ve zdi. Jistič nechrání topidlo, chrání vedení.",
+    "delka": 4.91,
+    "mluveno": "A pak shoří dráty ve zdi. Jistič nechrání topidlo, chrání vedení."
+   },
+   {
+    "sekce": "uvod",
+    "i": 6,
+    "kdo": "ty",
+    "text": "Nejdřív spočítáme proud. Stačí nám napětí a výkon.",
+    "delka": 3.87,
+    "mluveno": "Nejdřív spočítáme proud. Stačí nám napětí a výkon."
+   },
+   {
+    "sekce": "uvod",
+    "i": 7,
+    "kdo": "marta",
+    "text": "Přesně. Ohmův zákon budete potřebovat do konce kariéry. A dokud nemáte školení, jen počítáte a měříte bez napětí. Do rozvaděče sahá elektrotechnik.",
+    "delka": 10.63,
+    "mluveno": "Přesně. Ohmův zákon budete potřebovat do konce kariéry. A dokud nemáte školení, jen počítáte a měříte bez napětí. Do rozvaděče sahá elektrotechnik."
+   }
+  ]
+ },
+ {
+  "id": "05-bosonohy",
+  "poradi": 2,
+  "nazev": "Bezpečnost na prvním místě",
+  "tema": "Bezpečnost práce a první pomoc",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Dneska žádné opravy. Jedeme do školních dílen v Bosonohách, kde vás proškolí.",
+    "delka": 5.02,
+    "mluveno": "Dneska žádné opravy. Jedeme do školních dílen v Bosonohách, kde vás proškolí."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Školení? Vždyť už umím spočítat proud.",
+    "delka": 2.77,
+    "mluveno": "Školení? Vždyť už umím spočítat proud."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "To elektřinu nezajímá. Bez zaškolení vás k živému zařízení nepustím ani na metr.",
+    "delka": 5.56,
+    "mluveno": "To elektřinu nezajímá. Bez zaškolení vás k živému zařízení nepustím ani na metr."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "A Viktor bude figurína.",
+    "delka": 1.8,
+    "mluveno": "A Viktor bude figurína."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Od téhle kapitoly platí jedno: co jsme nevypnuli a neověřili, to je pod napětím.",
+    "delka": 5.56,
+    "mluveno": "Od téhle kapitoly platí jedno: co jsme nevypnuli a neověřili, to je pod napětím."
+   }
+  ]
+ },
+ {
+  "id": "07-lisen",
+  "poradi": 3,
+  "nazev": "Světla ve staré tramvaji",
+  "tema": "Kirchhoffovy zákony a řazení rezistorů",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "V Líšni má technické muzeum depozitář historické městské dopravy. Restaurují tam starou tramvaj.",
+    "delka": 6.4,
+    "mluveno": "V Líšni má technické muzeum depozitář historické městské dopravy. Restaurují tam starou tramvaj."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Prý jim nesvítí. Vyměním žárovku a je hotovo.",
+    "delka": 3.34,
+    "mluveno": "Prý jim nesvítí. Vyměním žárovku a je hotovo."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Tu žárovku ale nejdřív najdi. Je jich pět v řadě a zhasly všechny.",
+    "delka": 4.34,
+    "mluveno": "Tu žárovku ale nejdřív najdi. Je jich pět v řadě a zhasly všechny."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Takže zapojení do série. To bude pěkná detektivka.",
+    "delka": 3.87,
+    "mluveno": "Takže zapojení do série. To bude pěkná detektivka."
+   }
+  ]
+ },
+ {
+  "id": "08-kohoutovice",
+  "poradi": 4,
+  "nazev": "Rány z ničeho",
+  "tema": "Elektrostatika a kondenzátory",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Kohoutovice. Firma na elektronové mikroskopy vyhazuje jednu desku za druhou a nikdo neví proč.",
+    "delka": 6.35,
+    "mluveno": "Kohoutovice. Firma na elektronové mikroskopy vyhazuje jednu desku za druhou a nikdo neví proč."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Třetina elektronových mikroskopů na světě prý pochází z Brna. To by byla ostuda, kdyby je zničila mikina.",
+    "delka": 6.82,
+    "mluveno": "Třetina elektronových mikroskopů na světě prý pochází z Brna. To by byla ostuda, kdyby je zničila mikina."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "ty",
+    "text": "Mikina?",
+    "delka": 0.71,
+    "mluveno": "Mikina?"
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "marta",
+    "text": "Fleecová. A suchý vzduch. Statická elektřina zabije čip dřív, než ji vůbec ucítíš.",
+    "delka": 6.01,
+    "mluveno": "Fleecová. A suchý vzduch. Statická elektřina zabije čip dřív, než ji vůbec ucítíš."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "A ještě něco: tentokrát bude nebezpečné i to, co je vypnuté. Kondenzátory si pamatují.",
+    "delka": 6.01,
+    "mluveno": "A ještě něco: tentokrát bude nebezpečné i to, co je vypnuté. Kondenzátory si pamatují."
+   }
+  ]
+ },
+ {
+  "id": "09-bystrc",
+  "poradi": 5,
+  "nazev": "Loď na baterky",
+  "tema": "Akumulátory a nabíjení",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Přístaviště v Bystrci. Dopravní podnik tu jezdí na elektřinu od roku 1946.",
+    "delka": 6.3,
+    "mluveno": "Přístaviště v Bystrci. Dopravní podnik tu jezdí na elektřinu od roku tisíc devět set čtyřicet šest."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Loď na baterky? A to jsem si myslel, že elektromobily jsou novinka.",
+    "delka": 4.15,
+    "mluveno": "Loď na baterky? A to jsem si myslel, že elektromobily jsou novinka."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Půjčovna loděk nám píše, že jejich nová baterie vydrží půlku toho, co slibuje štítek.",
+    "delka": 5.59,
+    "mluveno": "Půjčovna loděk nám píše, že jejich nová baterie vydrží půlku toho, co slibuje štítek."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Kdo ji dodal?",
+    "delka": 0.94,
+    "mluveno": "Kdo ji dodal?"
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Hádej. Žlutý blesk v kolečku.",
+    "delka": 2.43,
+    "mluveno": "Hádej. Žlutý blesk v kolečku."
+   }
+  ]
+ },
+ {
+  "id": "10-kninicky",
+  "poradi": 6,
+  "nazev": "Elektřina z přehrady",
+  "tema": "Magnetické pole a elektromagnetická indukce",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Přehrada v Kníničkách. V hrázi je vodní elektrárna, která tu vyrábí elektřinu od roku 1941.",
+    "delka": 8.23,
+    "mluveno": "Přehrada v Kníničkách. V hrázi je vodní elektrárna, která tu vyrábí elektřinu od roku tisíc devět set čtyřicet jedna."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Voda teče a vzniká proud. To mi vždycky připadalo jako kouzlo.",
+    "delka": 4.57,
+    "mluveno": "Voda teče a vzniká proud. To mi vždycky připadalo jako kouzlo."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "ty",
+    "text": "Je to indukce. Magnet se točí u cívky a v ní se objeví napětí.",
+    "delka": 4.68,
+    "mluveno": "Je to indukce. Magnet se točí u cívky a v ní se objeví napětí."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "marta",
+    "text": "Přesně to dnes uvidíte zblízka. A pozor na předpisy, je to vyhrazené zařízení.",
+    "delka": 5.9,
+    "mluveno": "Přesně to dnes uvidíte zblízka. A pozor na předpisy, je to vyhrazené zařízení."
+   }
+  ]
+ },
+ {
+  "id": "11-malomerice-obrany",
+  "poradi": 7,
+  "nazev": "Špatně naladěno",
+  "tema": "Střídavý proud, cívka, kondenzátor a rezonance",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Obřany a Maloměřice. Nahoře nad lomem stojí vysílač Hády, dole pod ním radioklub, který nic nenaladí.",
+    "delka": 7.76,
+    "mluveno": "Obřany a Maloměřice. Nahoře nad lomem stojí vysílač Hády, dole pod ním radioklub, který nic nenaladí."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Pod vysílačem a nic nenaladí? To je jako žízeň vedle studny.",
+    "delka": 4.02,
+    "mluveno": "Pod vysílačem a nic nenaladí? To je jako žízeň vedle studny."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "ty",
+    "text": "Právě že slyší všechno najednou. Potřebují z toho vybrat jeden jediný kmitočet.",
+    "delka": 5.02,
+    "mluveno": "Právě že slyší všechno najednou. Potřebují z toho vybrat jeden jediný kmitočet."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "marta",
+    "text": "Dneska to bude o střídavém proudu. Cívka a kondenzátor se v něm chovají úplně jinak než na baterii.",
+    "delka": 6.4,
+    "mluveno": "Dneska to bude o střídavém proudu. Cívka a kondenzátor se v něm chovají úplně jinak než na baterii."
+   }
+  ]
+ },
+ {
+  "id": "12-brno-sever",
+  "poradi": 8,
+  "nazev": "Pekárna na tři fáze",
+  "tema": "Trojfázová soustava",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Brno-sever. Pekárna má třífázovou pec a v rozvaděči pálí střední vodič. A v domě vedle odešly tři televize najednou.",
+    "delka": 8.65,
+    "mluveno": "Brno-sever. Pekárna má třífázovou pec a v rozvaděči pálí střední vodič. A v domě vedle odešly tři televize najednou."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Tři fáze? To je jako tři zásuvky?",
+    "delka": 2.51,
+    "mluveno": "Tři fáze? To je jako tři zásuvky?"
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "ty",
+    "text": "Tři napětí posunutá o třetinu periody. Dohromady dávají plynulý výkon a přenesou ho s menším množstvím mědi.",
+    "delka": 7.0,
+    "mluveno": "Tři napětí posunutá o třetinu periody. Dohromady dávají plynulý výkon a přenesou ho s menším množstvím mědi."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "marta",
+    "text": "A pozor, tady už budete mezi živými částmi. Vypnout, zajistit proti zapnutí a teprve pak ověřit, že tam není napětí. Jako v Bosonohách.",
+    "delka": 9.53,
+    "mluveno": "A pozor, tady už budete mezi živými částmi. Vypnout, zajistit proti zapnutí a teprve pak ověřit, že tam není napětí. Jako v Bosonohách."
+   }
+  ]
+ },
+ {
+  "id": "13-zabovresky",
+  "poradi": 9,
+  "nazev": "Komu věřit",
+  "tema": "Elektrická měření",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Žabovřesky. Igor má dva multimetry a každý ukazuje něco jiného. Vrací kvůli tomu dobré spotřebiče jako vadné.",
+    "delka": 7.94,
+    "mluveno": "Žabovřesky. Igor má dva multimetry a každý ukazuje něco jiného. Vrací kvůli tomu dobré spotřebiče jako vadné."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Tak se to zprůměruje.",
+    "delka": 1.23,
+    "mluveno": "Tak se to zprůměruje."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Průměr ze dvou nesmyslů je pořád nesmysl. Měřit znamená vědět, jak moc se mýlíš.",
+    "delka": 6.35,
+    "mluveno": "Průměr ze dvou nesmyslů je pořád nesmysl. Měřit znamená vědět, jak moc se mýlíš."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Vezmu náš ověřený přístroj a porovnáme je.",
+    "delka": 2.82,
+    "mluveno": "Vezmu náš ověřený přístroj a porovnáme je."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "A dívejte se, co je na přístroji napsané. Některá čísla tam jsou proto, aby vás nezabil.",
+    "delka": 5.38,
+    "mluveno": "A dívejte se, co je na přístroji napsané. Některá čísla tam jsou proto, aby vás nezabil."
+   }
+  ]
+ },
+ {
+  "id": "14-jundrov",
+  "poradi": 10,
+  "nazev": "Nabíječka za padesát korun",
+  "tema": "Diody, usměrňovače a napájecí zdroje",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Jundrov. Paní dostala ránu od telefonu, který se nabíjel. Naštěstí jen malou.",
+    "delka": 5.46,
+    "mluveno": "Jundrov. Paní dostala ránu od telefonu, který se nabíjel. Naštěstí jen malou."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Od telefonu? Vždyť na USB je pět voltů!",
+    "delka": 3.21,
+    "mluveno": "Od telefonu? Vždyť na ú es bé je pět voltů!"
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Mělo by být. Přesně to jdete zjistit.",
+    "delka": 2.69,
+    "mluveno": "Mělo by být. Přesně to jdete zjistit."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Uvnitř nabíječky je usměrňovač, měnič a oddělení od sítě. Jestli něco z toho chybí, je zle.",
+    "delka": 6.32,
+    "mluveno": "Uvnitř nabíječky je usměrňovač, měnič a oddělení od sítě. Jestli něco z toho chybí, je zle."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Obchodní inspekce už ví. Rozebrat, změřit, vyfotit. A nic nezapojovat bez oddělovacího transformátoru.",
+    "delka": 7.6,
+    "mluveno": "Obchodní inspekce už ví. Rozebrat, změřit, vyfotit. A nic nezapojovat bez oddělovacího transformátoru."
+   }
+  ]
+ },
+ {
+  "id": "15-kralovo-pole",
+  "poradi": 11,
+  "nazev": "Zkouška u profesora",
+  "tema": "Tranzistory a operační zesilovače",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Královo Pole, kampus. Tři zakázky na jednom kopci a všechny mají společného jmenovatele: tranzistor.",
+    "delka": 7.08,
+    "mluveno": "Královo Pole, kampus. Tři zakázky na jednom kopci a všechny mají společného jmenovatele: tranzistor."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Tři nožičky. Co na tom může být složitého?",
+    "delka": 3.08,
+    "mluveno": "Tři nožičky. Co na tom může být složitého?"
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Přesně na to se tě zeptá profesor Brázda. Kdo mu chce sáhnout na přístroje, musí nejdřív odpovědět.",
+    "delka": 6.03,
+    "mluveno": "Přesně na to se tě zeptá profesor Brázda. Kdo mu chce sáhnout na přístroje, musí nejdřív odpovědět."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "viktor",
+    "text": "Zkouška? Dneska?",
+    "delka": 1.65,
+    "mluveno": "Zkouška? Dneska?"
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "ty",
+    "text": "Klid. Vezmeme to po pořadě: tranzistor jako spínač, tranzistor jako zesilovač a pak operační zesilovač.",
+    "delka": 7.31,
+    "mluveno": "Klid. Vezmeme to po pořadě: tranzistor jako spínač, tranzistor jako zesilovač a pak operační zesilovač."
+   }
+  ]
+ },
+ {
+  "id": "16-chrlice",
+  "poradi": 12,
+  "nazev": "Logika přejezdu",
+  "tema": "Číslicová technika",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Chrlice. Železniční spolek tu má cvičný přejezd pro školy. Závory zůstávají nahoře, i když jede vlak.",
+    "delka": 7.03,
+    "mluveno": "Chrlice. Železniční spolek tu má cvičný přejezd pro školy. Závory zůstávají nahoře, i když jede vlak."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Takže stačí prohodit dva dráty?",
+    "delka": 2.3,
+    "mluveno": "Takže stačí prohodit dva dráty?"
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Možná. A možná je špatně celá logika. Na skutečném přejezdu smějí pracovat jen specialisté dráhy, tady se to můžete v klidu naučit.",
+    "delka": 8.54,
+    "mluveno": "Možná. A možná je špatně celá logika. Na skutečném přejezdu smějí pracovat jen specialisté dráhy, tady se to můžete v klidu naučit."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Jedničky a nuly. Buď to platí, nebo neplatí.",
+    "delka": 3.47,
+    "mluveno": "Jedničky a nuly. Buď to platí, nebo neplatí."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "A mějte oči otevřené. Z Chrlic expeduje SidiVolt.",
+    "delka": 3.5,
+    "mluveno": "A mějte oči otevřené. Z Chrlic expeduje SidiVolt."
+   }
+  ]
+ },
+ {
+  "id": "17-reckovice-mokra-hora",
+  "poradi": 13,
+  "nazev": "Skleník řízený čipem",
+  "tema": "Mikrokontroléry a senzory",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Řečkovice. Alena pěstuje orchideje a od včerejška jí skleník dělá, co chce. Světla, topení, voda, všechno najednou.",
+    "delka": 8.8,
+    "mluveno": "Řečkovice. Alena pěstuje orchideje a od včerejška jí skleník dělá, co chce. Světla, topení, voda, všechno najednou."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Orchideje mají diskotéku.",
+    "delka": 1.65,
+    "mluveno": "Orchideje mají diskotéku."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "A Alena účet. Řídí to krabička s mikrokontrolérem. Hádejte odkud.",
+    "delka": 5.09,
+    "mluveno": "A Alena účet. Řídí to krabička s mikrokontrolérem. Hádejte odkud."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Z prázdného skladu v Chrlicích.",
+    "delka": 1.99,
+    "mluveno": "Z prázdného skladu v Chrlicích."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Podívejte se na vstupy, senzory i program. A pozor, voda a elektřina pod jednou střechou.",
+    "delka": 6.45,
+    "mluveno": "Podívejte se na vstupy, senzory i program. A pozor, voda a elektřina pod jednou střechou."
+   }
+  ]
+ },
+ {
+  "id": "01-slatina",
+  "poradi": 14,
+  "nazev": "Síť ve Slatině",
+  "tema": "Topologie počítačových sítí",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "K e-shopu SidiVoltu vede jediná cesta, přes počítačové sítě. Začneme jejich topologií, a to na případu, který oba znáte.",
+    "delka": 8.18,
+    "mluveno": "K e-shopu SidiVoltu vede jediná cesta, přes počítačové sítě. Začneme jejich topologií, a to na případu, který oba znáte."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Ale ne. Slatinu ne. Tehdy jsem ještě stál na té druhé straně.",
+    "delka": 4.6,
+    "mluveno": "Ale ne. Slatinu ne. Tehdy jsem ještě stál na té druhé straně."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Právě proto. Připomeňte si, jak jsme Viktora potkali. Bylo ráno, telefon nepřestával zvonit a já volala do dílny…",
+    "delka": 7.63,
+    "mluveno": "Právě proto. Připomeňte si, jak jsme Viktora potkali. Bylo ráno, telefon nepřestával zvonit a já volala do dílny…"
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "sefova",
+    "text": "Dobré ráno! Dneska je toho hodně, máš v diáři pět zakázek po celém městě.",
+    "delka": null,
+    "mluveno": null
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "ty",
+    "text": "Dobré ráno, šéfová. O co jde?",
+    "delka": null,
+    "mluveno": null
+   },
+   {
+    "sekce": "uvod",
+    "i": 5,
+    "kdo": "sefova",
+    "text": "Všechno se točí kolem topologií sítí. Topologie popisuje, jak jsou zařízení (uzly) v síti propojena a jak spolu komunikují.",
+    "delka": null,
+    "mluveno": null
+   },
+   {
+    "sekce": "uvod",
+    "i": 6,
+    "kdo": "ty",
+    "text": "Takže jestli jsou počítače zapojené do jednoho switche, do kruhu a tak dál?",
+    "delka": null,
+    "mluveno": null
+   },
+   {
+    "sekce": "uvod",
+    "i": 7,
+    "kdo": "sefova",
+    "text": "Přesně. A pamatuj si dva pojmy: fyzická topologie = jak jsou vedeny kabely. Logická topologie = jak data skutečně putují.",
+    "delka": null,
+    "mluveno": null
+   },
+   {
+    "sekce": "uvod",
+    "i": 8,
+    "kdo": "sefova",
+    "text": "A pozor: ty dvě se nemusí shodovat. Fyzicky může síť vypadat jako hvězda, ale data můžou putovat jinak.",
+    "delka": null,
+    "mluveno": null
+   },
+   {
+    "sekce": "uvod",
+    "i": 9,
+    "kdo": "ty",
+    "text": "Jasně. Kam mám jet nejdřív?",
+    "delka": null,
+    "mluveno": null
+   },
+   {
+    "sekce": "uvod",
+    "i": 10,
+    "kdo": "sefova",
+    "text": "Do účetní kanceláře Bílek, cíl máš na minimapě. A po cestě sbírej modré manuály, při opravě se hodí!",
+    "delka": null,
+    "mluveno": null
+   },
+   {
+    "sekce": "uvod",
+    "i": 11,
+    "kdo": "sefova",
+    "text": "Všechno důležité si zapisuj do zápisníku, otevřeš ho klávesou N. Hodně štěstí!",
+    "delka": null,
+    "mluveno": null
+   }
+  ]
+ },
+ {
+  "id": "02-cernovice",
+  "poradi": 15,
+  "nazev": "Kabely na Terase",
+  "tema": "Kabeláž a síťové prvky",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Černovická terasa. V novém skladu zhasínají kamery, ve výrobě padá linka mezi halami a knihovna je úplně bez sítě.",
+    "delka": 8.05,
+    "mluveno": "Černovická terasa. V novém skladu zhasínají kamery, ve výrobě padá linka mezi halami a knihovna je úplně bez sítě."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "A na krabici od kabelu je žlutý blesk. SidiVolt prodává i sítě!",
+    "delka": 4.57,
+    "mluveno": "A na krabici od kabelu je žlutý blesk. SidiVolt prodává i sítě!"
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "ty",
+    "text": "Topologii už známe. Teď půjde o to, čím a přes co jsou ty hvězdy propojené.",
+    "delka": 5.02,
+    "mluveno": "Topologii už známe. Teď půjde o to, čím a přes co jsou ty hvězdy propojené."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "marta",
+    "text": "Přesně. Pasivní prvky jsou kabely, konektory a zásuvky. Aktivní prvky potřebují napájení a se signálem pracují: switch, router, přístupový bod.",
+    "delka": 10.53,
+    "mluveno": "Přesně. Pasivní prvky jsou kabely, konektory a zásuvky. Aktivní prvky potřebují napájení a se signálem pracují: switch, router, přístupový bod."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Viktore, dávej pozor. A ty dávej pozor na Viktora.",
+    "delka": 3.71,
+    "mluveno": "Viktore, dávej pozor. A ty dávej pozor na Viktora."
+   }
+  ]
+ },
+ {
+  "id": "03-medlanky",
+  "poradi": 16,
+  "nazev": "Adresy v technologickém parku",
+  "tema": "IP adresace a podsítě",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Medlánky, technologický park. Herní studio má výpadky a sousední laboratoř tvrdí, že za ně nemůže.",
+    "delka": 6.82,
+    "mluveno": "Medlánky, technologický park. Herní studio má výpadky a sousední laboratoř tvrdí, že za ně nemůže."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Prý mají dva počítače v jedné síti stejnou IP adresu. To je jako dva domy s jedním číslem popisným.",
+    "delka": 6.77,
+    "mluveno": "Prý mají dva počítače v jedné síti stejnou í pé adresu. To je jako dva domy s jedním číslem popisným."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "ty",
+    "text": "Přesně tak. Pošťák pak neví, kam s dopisem.",
+    "delka": 3.0,
+    "mluveno": "Přesně tak. Pošťák pak neví, kam s dopisem."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "marta",
+    "text": "IPv4 adresa má 32 bitů. Píšeme ji jako čtyři čísla od 0 do 255, protože každé z nich má 8 bitů.",
+    "delka": 9.56,
+    "mluveno": "Adresa í pé vé čtyři má třicet dva bitů. Píšeme ji jako čtyři čísla od nuly do dvou set padesáti pěti, protože každé z nich má osm bitů."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "A pozor, u podsítí se dneska bude i počítat. Vezměte si papír.",
+    "delka": 4.39,
+    "mluveno": "A pozor, u podsítí se dneska bude i počítat. Vezměte si papír."
+   }
+  ]
+ },
+ {
+  "id": "04-vinohrady",
+  "poradi": 17,
+  "nazev": "Zloděj hesel na sídlišti",
+  "tema": "Wi-Fi a bezpečnost sítí",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Vinohrady, sídliště nad Židenicemi. Lidem se seká internet a dvěma někdo ukradl heslo k e-mailu.",
+    "delka": 6.58,
+    "mluveno": "Vinohrady, sídliště nad Židenicemi. Lidem se seká internet a dvěma někdo ukradl heslo k e-mailu."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Klidně přiznám, že o hádání hesel něco vím. Teď je to ale poprvé, co to použiju na správné straně.",
+    "delka": 6.32,
+    "mluveno": "Klidně přiznám, že o hádání hesel něco vím. Teď je to ale poprvé, co to použiju na správné straně."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "ty",
+    "text": "Hodí se to. Musíme přemýšlet jako útočník, abychom ho předběhli.",
+    "delka": 4.15,
+    "mluveno": "Hodí se to. Musíme přemýšlet jako útočník, abychom ho předběhli."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "marta",
+    "text": "Wi-Fi je rádio. Kdo je v dosahu, ten ji slyší. O to víc záleží na šifrování a dobrém hesle.",
+    "delka": 6.4,
+    "mluveno": "Vajfaj je rádio. Kdo je v dosahu, ten ji slyší. O to víc záleží na šifrování a dobrém hesle."
+   }
+  ]
+ },
+ {
+  "id": "18-stary-liskovec",
+  "poradi": 18,
+  "nazev": "Chránič, který nechrání",
+  "tema": "Ochrana před úrazem elektrickým proudem",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Starý Lískovec. Panelák, šedesát bytů, šedesát nových proudových chráničů. A podle všeho ani jeden nefunguje.",
+    "delka": 8.1,
+    "mluveno": "Starý Lískovec. Panelák, šedesát bytů, šedesát nových proudových chráničů. A podle všeho ani jeden nefunguje."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Takže všichni bydlí s ochranou, která je jen namalovaná.",
+    "delka": 3.37,
+    "mluveno": "Takže všichni bydlí s ochranou, která je jen namalovaná."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Přesně. Jede s vámi revizní technička Dana. Co řekne ona, platí.",
+    "delka": 4.39,
+    "mluveno": "Přesně. Jede s vámi revizní technička Dana. Co řekne ona, platí."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Chránič je až doplňková ochrana. Podíváme se i na všechno ostatní, co má lidi chránit.",
+    "delka": 5.28,
+    "mluveno": "Chránič je až doplňková ochrana. Podíváme se i na všechno ostatní, co má lidi chránit."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "A nikdo nikde nic nezapíná, dokud to neproměříte.",
+    "delka": 3.32,
+    "mluveno": "A nikdo nikde nic nezapíná, dokud to neproměříte."
+   }
+  ]
+ },
+ {
+  "id": "19-novy-liskovec",
+  "poradi": 19,
+  "nazev": "Nový rozvaděč v paneláku",
+  "tema": "Domovní instalace a jištění",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Dodávka SidiVoltu stojí na Oblé a montérka Iva odmítla převzít zboží. Prý jí na těch jističích něco nesedí.",
+    "delka": 7.21,
+    "mluveno": "Dodávka SidiVoltu stojí na Oblé a montérka Iva odmítla převzít zboží. Prý jí na těch jističích něco nesedí."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Jistič je jistič. Páčka nahoru, páčka dolů. Co na něm může nesedět?",
+    "delka": 5.02,
+    "mluveno": "Jistič je jistič. Páčka nahoru, páčka dolů. Co na něm může nesedět?"
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Třeba to, že nevypne, když má.",
+    "delka": 2.19,
+    "mluveno": "Třeba to, že nevypne, když má."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Jistič nechrání lampičku ani pračku. Hlavně chrání vedení ve zdi, aby se nepřehřálo.",
+    "delka": 5.56,
+    "mluveno": "Jistič nechrání lampičku ani pračku. Hlavně chrání vedení ve zdi, aby se nepřehřálo."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Policie už jede. Vy zatím zjistěte, co v krabicích opravdu je. A pomozte lidem ze sídliště, kterým zlobí elektřina.",
+    "delka": 7.03,
+    "mluveno": "Policie už jede. Vy zatím zjistěte, co v krabicích opravdu je. A pomozte lidem ze sídliště, kterým zlobí elektřina."
+   }
+  ]
+ },
+ {
+  "id": "20-oresin",
+  "poradi": 20,
+  "nazev": "Pila na konci vedení",
+  "tema": "Vedení, průřezy a úbytek napětí",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Ořešín, malá pila na kraji lesa. Nový motor bručí a neroztočí se. A prý smrdí kabel.",
+    "delka": 7.08,
+    "mluveno": "Ořešín, malá pila na kraji lesa. Nový motor bručí a neroztočí se. A prý smrdí kabel."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Tak je vadný motor. Vyměníme a jdeme na oběd.",
+    "delka": 2.9,
+    "mluveno": "Tak je vadný motor. Vyměníme a jdeme na oběd."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Motor v dílně běžel. Zlobí až tady, dvě stě metrů od rozvaděče.",
+    "delka": 4.62,
+    "mluveno": "Motor v dílně běžel. Zlobí až tady, dvě stě metrů od rozvaděče."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Dvě stě metrů kabelu má taky svůj odpor. A co se ztratí na něm, to na motor nedorazí.",
+    "delka": 5.2,
+    "mluveno": "Dvě stě metrů kabelu má taky svůj odpor. A co se ztratí na něm, to na motor nedorazí."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Kabel je od SidiVoltu. Nikdo na něj nesahá, dokud ho nevypnete.",
+    "delka": 4.21,
+    "mluveno": "Kabel je od SidiVoltu. Nikdo na něj nesahá, dokud ho nevypnete."
+   }
+  ]
+ },
+ {
+  "id": "21-utechov",
+  "poradi": 21,
+  "nazev": "Bouřka nad lesem",
+  "tema": "Ochrana před bleskem a přepětím",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Útěchov leží na kopci mezi lesy, kolem pěti set metrů nad mořem. Když se tu blýská, je to blízko.",
+    "delka": 6.69,
+    "mluveno": "Útěchov leží na kopci mezi lesy, kolem pěti set metrů nad mořem. Když se tu blýská, je to blízko."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Hromosvod přece blesky přitahuje, ne? Tak ho sundáme a je klid.",
+    "delka": 4.23,
+    "mluveno": "Hromosvod přece blesky přitahuje, ne? Tak ho sundáme a je klid."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "ty",
+    "text": "Nepřitahuje je k domu. Blesk, který by do domu stejně uhodil, zachytí a svede do země. Ale jen když je celý.",
+    "delka": 7.16,
+    "mluveno": "Nepřitahuje je k domu. Blesk, který by do domu stejně uhodil, zachytí a svede do země. Ale jen když je celý."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "marta",
+    "text": "Právě. Penzion má novou ochranu od SidiVoltu. A bouřka tu bude za dvě hodiny.",
+    "delka": 5.38,
+    "mluveno": "Právě. Penzion má novou ochranu od SidiVoltu. A bouřka tu bude za dvě hodiny."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Pravidlo číslo jedna: jakmile uslyšíte hřmění, venku nikdo nepracuje. Ani kdyby zbýval poslední šroub.",
+    "delka": 7.21,
+    "mluveno": "Pravidlo číslo jedna: jakmile uslyšíte hřmění, venku nikdo nepracuje. Ani kdyby zbýval poslední šroub."
+   }
+  ]
+ },
+ {
+  "id": "22-zebetin",
+  "poradi": 22,
+  "nazev": "Chytrý dům na omylu",
+  "tema": "Inteligentní elektroinstalace",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Žebětín. Dům má chytrou domácnost od SidiVoltu a Iveta stojí už dvě hodiny před vlastními dveřmi.",
+    "delka": 6.95,
+    "mluveno": "Žebětín. Dům má chytrou domácnost od SidiVoltu a Iveta stojí už dvě hodiny před vlastními dveřmi."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Tak přepíšeme heslo v telefonu a otevřeme na dálku.",
+    "delka": 3.58,
+    "mluveno": "Tak přepíšeme heslo v telefonu a otevřeme na dálku."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Server firmy od rána neodpovídá. A bez něj neběží scény, časy ani ovládání telefonem.",
+    "delka": 6.48,
+    "mluveno": "Server firmy od rána neodpovídá. A bez něj neběží scény, časy ani ovládání telefonem."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Dobrý chytrý dům musí umět být i obyčejný dům. S klíčem, vypínačem a bez internetu.",
+    "delka": 6.03,
+    "mluveno": "Dobrý chytrý dům musí umět být i obyčejný dům. S klíčem, vypínačem a bez internetu."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Přesně to jim vysvětlete. A pak to zařiďte.",
+    "delka": 2.93,
+    "mluveno": "Přesně to jim vysvětlete. A pak to zařiďte."
+   }
+  ]
+ },
+ {
+  "id": "23-brno-jih",
+  "poradi": 23,
+  "nazev": "Rozvodna Komárov",
+  "tema": "Transformátory a rozvod energie",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Komárov, starý tovární areál. Má vlastní trafostanici a ta poslední měsíc hučí tak, že si stěžují i lidé přes ulici.",
+    "delka": 8.41,
+    "mluveno": "Komárov, starý tovární areál. Má vlastní trafostanici a ta poslední měsíc hučí tak, že si stěžují i lidé přes ulici."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Transformátor je přece jen kus železa a drát. Vezmeme klíče a utáhneme mu šrouby.",
+    "delka": 5.41,
+    "mluveno": "Transformátor je přece jen kus železa a drát. Vezmeme klíče a utáhneme mu šrouby."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Je tam 22 000 voltů, Viktore. Nikdo z nás bez doprovodu nevejde. Radka má klíče i oprávnění, Jitka přijede z distribuce.",
+    "delka": 8.78,
+    "mluveno": "Je tam dvacet dva tisíc voltů, Viktore. Nikdo z nás bez doprovodu nevejde. Radka má klíče i oprávnění, Jitka přijede z distribuce."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "A v tom samém areálu má mít SidiVolt servisní dílnu.",
+    "delka": 3.37,
+    "mluveno": "A v tom samém areálu má mít SidiVolt servisní dílnu."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Nejdřív bezpečnost, potom detektivka. Přesně v tomhle pořadí.",
+    "delka": 4.21,
+    "mluveno": "Nejdřív bezpečnost, potom detektivka. Přesně v tomhle pořadí."
+   }
+  ]
+ },
+ {
+  "id": "24-jehnice",
+  "poradi": 24,
+  "nazev": "Motor v pivovaru",
+  "tema": "Asynchronní motory, stykače a PLC",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Jehnice, malý pivovar. Dnes ale stáčejí bezinkovou limonádu pro školní akademii. A linka se nedá zastavit.",
+    "delka": 7.68,
+    "mluveno": "Jehnice, malý pivovar. Dnes ale stáčejí bezinkovou limonádu pro školní akademii. A linka se nedá zastavit."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Nejde zastavit? To je přece splněný sen každého ředitele.",
+    "delka": 4.0,
+    "mluveno": "Nejde zastavit? To je přece splněný sen každého ředitele."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Do té doby, než dojdou lahve. A než někomu vtáhne rukáv.",
+    "delka": 3.76,
+    "mluveno": "Do té doby, než dojdou lahve. A než někomu vtáhne rukáv."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Dodací list ze SidiVoltu: stykače, motor čerpadla a měnič. Všechno tam mají teprve týden.",
+    "delka": 6.5,
+    "mluveno": "Dodací list ze SidiVoltu: stykače, motor čerpadla a měnič. Všechno tam mají teprve týden."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Tak rychle, ale hlavně bezpečně. U strojů se nejdřív zastavuje a teprve potom přemýšlí.",
+    "delka": 5.88,
+    "mluveno": "Tak rychle, ale hlavně bezpečně. U strojů se nejdřív zastavuje a teprve potom přemýšlí."
+   }
+  ]
+ },
+ {
+  "id": "25-komin",
+  "poradi": 25,
+  "nazev": "Trolejbus na zkoušku",
+  "tema": "Trakce a výkonová elektronika",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Vozovna Komín. Opravený trolejbus má vyjet ráno na linku a pět z šesti výkonových modulů v něm je možná od SidiVoltu.",
+    "delka": 8.07,
+    "mluveno": "Vozovna Komín. Opravený trolejbus má vyjet ráno na linku a pět z šesti výkonových modulů v něm je možná od SidiVoltu."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Zkusíme se projet po dvoře. Když to nebouchne, je to v pořádku.",
+    "delka": 3.66,
+    "mluveno": "Zkusíme se projet po dvoře. Když to nebouchne, je to v pořádku."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "mila",
+    "text": "Tady se nic nezkouší tím, že to nebouchne. V troleji je 600 voltů stejnosměrných.",
+    "delka": 5.56,
+    "mluveno": "Tady se nic nezkouší tím, že to nebouchne. V troleji je šest set voltů stejnosměrných."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Nejdřív stáhnout sběrače, zajistit je, počkat na vybití kondenzátorů a měřit. Pak teprve otevřít měnič.",
+    "delka": 7.42,
+    "mluveno": "Nejdřív stáhnout sběrače, zajistit je, počkat na vybití kondenzátorů a měřit. Pak teprve otevřít měnič."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "mila",
+    "text": "Vy se mi líbíte. Vám půjčím i kávovar.",
+    "delka": 2.8,
+    "mluveno": "Vy se mi líbíte. Vám půjčím i kávovar."
+   }
+  ]
+ },
+ {
+  "id": "26-turany",
+  "poradi": 26,
+  "nazev": "Panely u letiště",
+  "tema": "Fotovoltaika",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Tuřany, menší solární park kousek od letiště. Přes dva tisíce panelů a trávu mezi nimi spásají ovce.",
+    "delka": 7.24,
+    "mluveno": "Tuřany, menší solární park kousek od letiště. Přes dva tisíce panelů a trávu mezi nimi spásají ovce."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Ovce? A my jedeme kvůli panelům, nebo kvůli vlně?",
+    "delka": 3.63,
+    "mluveno": "Ovce? A my jedeme kvůli panelům, nebo kvůli vlně?"
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Kvůli konektorům. Lojza hlásí, že jedna řada panelů smrdí spálenou gumou. A ovce tam odmítají chodit.",
+    "delka": 6.82,
+    "mluveno": "Kvůli konektorům. Lojza hlásí, že jedna řada panelů smrdí spálenou gumou. A ovce tam odmítají chodit."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Chytré ovce. Panel vyrábí, dokud na něj svítí slunce. Vypínač na slunce nikdo nemá.",
+    "delka": 5.98,
+    "mluveno": "Chytré ovce. Panel vyrábí, dokud na něj svítí slunce. Vypínač na slunce nikdo nemá."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "A dnes je jasno a mráz. Takže rukavice, hlava studená a žádný spěch.",
+    "delka": 5.02,
+    "mluveno": "A dnes je jasno a mráz. Takže rukavice, hlava studená a žádný spěch."
+   }
+  ]
+ },
+ {
+  "id": "27-ivanovice",
+  "poradi": 27,
+  "nazev": "Nabíječka u obchoďáku",
+  "tema": "Elektromobilita a nabíjení",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Ivanovice, obchodní centrum na severu Brna. Slaví se tu den elektromobility, přijely desítky aut a všechna chtějí nabíjet.",
+    "delka": 8.54,
+    "mluveno": "Ivanovice, obchodní centrum na severu Brna. Slaví se tu den elektromobility, přijely desítky aut a všechna chtějí nabíjet."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Co je na tom složitého? Zástrčka, zásuvka, káva, hotovo.",
+    "delka": 4.13,
+    "mluveno": "Co je na tom složitého? Zástrčka, zásuvka, káva, hotovo."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Zástrčka pálí, zásuvka taky a káva se nevaří, protože vypadl hlavní jistič.",
+    "delka": 5.64,
+    "mluveno": "Zástrčka pálí, zásuvka taky a káva se nevaří, protože vypadl hlavní jistič."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Auto bere hodiny v kuse tolik co celý dům. Co u lampičky projde, tady shoří.",
+    "delka": 5.3,
+    "mluveno": "Auto bere hodiny v kuse tolik co celý dům. Co u lampičky projde, tady shoří."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "A stánek se žlutým bleskem prodává kabely s padesátiprocentní slevou. Prosím, rychle a slušně.",
+    "delka": 6.77,
+    "mluveno": "A stánek se žlutým bleskem prodává kabely s padesátiprocentní slevou. Prosím, rychle a slušně."
+   }
+  ]
+ },
+ {
+  "id": "28-bohunice",
+  "poradi": 28,
+  "nazev": "Nemocnice nesmí zhasnout",
+  "tema": "Záložní napájení",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Bohunice, nemocnice. Je deset večer a o půlnoci tu mají montéři vyměnit baterie záložního zdroje. Od SidiVoltu.",
+    "delka": 8.49,
+    "mluveno": "Bohunice, nemocnice. Je deset večer a o půlnoci tu mají montéři vyměnit baterie záložního zdroje. Od SidiVoltu."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Tak zavoláme na vrátnici, ať je nepustí.",
+    "delka": 2.38,
+    "mluveno": "Tak zavoláme na vrátnici, ať je nepustí."
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Už se stalo. Jenže první paleta dorazila odpoledne a polovina baterií je uvnitř.",
+    "delka": 5.54,
+    "mluveno": "Už se stalo. Jenže první paleta dorazila odpoledne a polovina baterií je uvnitř."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Tady nejde o světlo na chodbě. Na záložním zdroji visí operační sály a jednotka intenzivní péče.",
+    "delka": 6.06,
+    "mluveno": "Tady nejde o světlo na chodbě. Na záložním zdroji visí operační sály a jednotka intenzivní péče."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Přesně tak. Mluvte tiše, pracujte přesně a bez souhlasu energetika nevypínejte vůbec nic.",
+    "delka": 6.95,
+    "mluveno": "Přesně tak. Mluvte tiše, pracujte přesně a bez souhlasu energetika nevypínejte vůbec nic."
+   }
+  ]
+ },
+ {
+  "id": "29-brno-stred",
+  "poradi": 29,
+  "nazev": "Světla v divadle",
+  "tema": "Světelná technika a velké opakování",
+  "repliky": [
+   {
+    "sekce": "uvod",
+    "i": 0,
+    "kdo": "marta",
+    "text": "Brno-střed. Divadlo je na večer vyprodané a první řada patří panu Šidlovi. Sponzor večera.",
+    "delka": 6.64,
+    "mluveno": "Brno-střed. Divadlo je na večer vyprodané a první řada patří panu Šidlovi. Sponzor večera."
+   },
+   {
+    "sekce": "uvod",
+    "i": 1,
+    "kdo": "viktor",
+    "text": "Tak ho chytíme hned u šatny!",
+    "delka": 1.67,
+    "mluveno": "Tak ho chytíme hned u šatny!"
+   },
+   {
+    "sekce": "uvod",
+    "i": 2,
+    "kdo": "marta",
+    "text": "Na to je tu inspekce s policií. Přijdou, až budou mít v ruce poslední důkaz. My jsme tu kvůli něčemu jinému.",
+    "delka": 7.03,
+    "mluveno": "Na to je tu inspekce s policií. Přijdou, až budou mít v ruce poslední důkaz. My jsme tu kvůli něčemu jinému."
+   },
+   {
+    "sekce": "uvod",
+    "i": 3,
+    "kdo": "ty",
+    "text": "Kvůli lidem v hledišti. Aby se rozsvítilo, když má, a hlavně aby se dalo odejít, kdyby zhaslo všechno.",
+    "delka": 6.71,
+    "mluveno": "Kvůli lidem v hledišti. Aby se rozsvítilo, když má, a hlavně aby se dalo odejít, kdyby zhaslo všechno."
+   },
+   {
+    "sekce": "uvod",
+    "i": 4,
+    "kdo": "marta",
+    "text": "Máme čas do sedmi večer. Tohle je velká zkouška. Ze všeho, co jste se po Brně naučili.",
+    "delka": 5.98,
+    "mluveno": "Máme čas do sedmi večer. Tohle je velká zkouška. Ze všeho, co jste se po Brně naučili."
+   },
+   {
+    "sekce": "zaver",
+    "i": 0,
+    "kdo": "zuzana",
+    "text": "Galavečer skončil a já mám nový nápis na zdi. Pod rokem 1882 stojí vaše jména.",
+    "delka": 7.08,
+    "mluveno": "Galavečer skončil a já mám nový nápis na zdi. Pod rokem tisíc osm set osmdesát dva stojí vaše jména."
+   },
+   {
+    "sekce": "zaver",
+    "i": 1,
+    "kdo": "inspektorka",
+    "text": "Všechno zboží SidiVoltu jde z prodeje. Kdo ho koupil, dostane zprávu.",
+    "delka": 4.65,
+    "mluveno": "Všechno zboží SidiVoltu jde z prodeje. Kdo ho koupil, dostane zprávu."
+   },
+   {
+    "sekce": "zaver",
+    "i": 2,
+    "kdo": "viktor",
+    "text": "Dvacet devět městských částí. A já vím, že nejdřív se vypíná, potom zajišťuje, potom ověřuje…",
+    "delka": 7.63,
+    "mluveno": "Dvacet devět městských částí. A já vím, že nejdřív se vypíná, potom zajišťuje, potom ověřuje…"
+   },
+   {
+    "sekce": "zaver",
+    "i": 3,
+    "kdo": "marta",
+    "text": "…a potom se jde na večeři. Dneska platí firma.",
+    "delka": 3.16,
+    "mluveno": "…a potom se jde na večeři. Dneska platí firma."
+   },
+   {
+    "sekce": "zaver",
+    "i": 4,
+    "kdo": "ty",
+    "text": "Telefon. Někomu v Brně právě vypadl jistič.",
+    "delka": 3.11,
+    "mluveno": "Telefon. Někomu v Brně právě vypadl jistič."
+   },
+   {
+    "sekce": "zaver",
+    "i": 5,
+    "kdo": "marta",
+    "text": "Tak vezmi nářadí. Brno na tebe čeká.",
+    "delka": 2.59,
+    "mluveno": "Tak vezmi nářadí. Brno na tebe čeká."
+   }
+  ]
+ }
+]

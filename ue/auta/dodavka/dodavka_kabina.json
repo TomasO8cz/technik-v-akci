@@ -1,0 +1,32 @@
+{
+ "fbx": "dodavka_kabina.fbx",
+ "volant_fbx": "../volant.fbx",
+ "rucicka_fbx": "../rucicka.fbx",
+ "trojuhelniku": 5184,
+ "oko_cm": {
+  "x": 55.0,
+  "y": 45.0,
+  "z": 178.0
+ },
+ "volant": {
+  "x": 100.0,
+  "y": 45.0,
+  "z": 127.0,
+  "sklon": 22,
+  "meritko": 1.1
+ },
+ "rucicka": {
+  "x": 119.8,
+  "y": 38.2,
+  "z": 121.8,
+  "sklon": 12,
+  "uhel_0": -120,
+  "uhel_max": 120,
+  "max_kmh": 220
+ },
+ "ue_kamera_od_korene_actoru_cm": {
+  "x": 55.0,
+  "y": -45.0,
+  "z": 83.0
+ }
+}

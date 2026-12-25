@@ -1,0 +1,152 @@
+{
+ "id": "12-brno-sever",
+ "nazev": "Pekárna na tři fáze",
+ "delka_s": 30.75,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 1.94,
+   "text": "Brno-sever.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 1.98,
+   "do": 6.38,
+   "text": "Pekárna má třífázovou pec\na v rozvaděči pálí střední vodič.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 6.42,
+   "do": 9.65,
+   "text": "A v domě vedle odešly\ntři televize najednou.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 9.7,
+   "do": 12.51,
+   "text": "Tři fáze? To je jako tři zásuvky?",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 12.56,
+   "do": 15.18,
+   "text": "Tři napětí posunutá o třetinu periody.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 15.22,
+   "do": 19.86,
+   "text": "Dohromady dávají plynulý výkon\na přenesou ho s menším množstvím mědi.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 19.91,
+   "do": 22.96,
+   "text": "A pozor, tady už budete\nmezi živými částmi.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 23.0,
+   "do": 28.21,
+   "text": "Vypnout, zajistit proti zapnutí a teprve\npak ověřit, že tam není napětí.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 28.25,
+   "do": 29.74,
+   "text": "Jako v Bosonohách.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "12-uvod-0",
+   "od": 0.7,
+   "delka": 8.65,
+   "kdo": "marta",
+   "text": "Brno-sever. Pekárna má třífázovou pec a v rozvaděči pálí střední vodič. A v domě vedle odešly tři televize najednou."
+  },
+  {
+   "id": "12-uvod-1",
+   "od": 9.7,
+   "delka": 2.51,
+   "kdo": "viktor",
+   "text": "Tři fáze? To je jako tři zásuvky?"
+  },
+  {
+   "id": "12-uvod-2",
+   "od": 12.56,
+   "delka": 7.0,
+   "kdo": "ty",
+   "text": "Tři napětí posunutá o třetinu periody. Dohromady dávají plynulý výkon a přenesou ho s menším množstvím mědi."
+  },
+  {
+   "id": "12-uvod-3",
+   "od": 19.91,
+   "delka": 9.53,
+   "kdo": "marta",
+   "text": "A pozor, tady už budete mezi živými částmi. Vypnout, zajistit proti zapnutí a teprve pak ověřit, že tam není napětí. Jako v Bosonohách."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "12-brno-sever_0.mp4",
+   "od": 0.15,
+   "delka": 3.167
+  },
+  {
+   "replika": "0b",
+   "soubor": "12-brno-sever_0.mp4",
+   "od": 4.233,
+   "delka": 3.167
+  },
+  {
+   "replika": "0c",
+   "soubor": "12-brno-sever_0.mp4",
+   "od": 8.567,
+   "delka": 3.208
+  },
+  {
+   "replika": "1",
+   "soubor": "12-brno-sever_1.mp4",
+   "od": 0.15,
+   "delka": 2.833
+  },
+  {
+   "replika": "2a",
+   "soubor": "12-brno-sever_1.mp4",
+   "od": 4.083,
+   "delka": 3.667
+  },
+  {
+   "replika": "2b",
+   "soubor": "12-brno-sever_1.mp4",
+   "od": 8.083,
+   "delka": 3.708
+  },
+  {
+   "replika": "3a",
+   "soubor": "12-brno-sever_2.mp4",
+   "od": 0.15,
+   "delka": 5.5
+  },
+  {
+   "replika": "3b",
+   "soubor": "12-brno-sever_2.mp4",
+   "od": 6.375,
+   "delka": 5.5
+  }
+ ]
+}

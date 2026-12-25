@@ -1,0 +1,99 @@
+{
+ "id": "01-slatina",
+ "nazev": "Síť ve Slatině",
+ "delka_s": 23.125,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 5.01,
+   "text": "K e-shopu SidiVoltu vede jediná\ncesta, přes počítačové sítě.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 5.05,
+   "do": 9.18,
+   "text": "Začneme jejich topologií, a to\nna případu, který oba znáte.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 9.23,
+   "do": 14.13,
+   "text": "Ale ne. Slatinu ne. Tehdy jsem\nještě stál na té druhé straně.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 14.18,
+   "do": 17.48,
+   "text": "Právě proto. Připomeňte si,\njak jsme Viktora potkali.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 17.52,
+   "do": 22.11,
+   "text": "Bylo ráno, telefon nepřestával\nzvonit a já volala do dílny…",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "01-uvod-0",
+   "od": 0.7,
+   "delka": 8.18,
+   "kdo": "marta",
+   "text": "K e-shopu SidiVoltu vede jediná cesta, přes počítačové sítě. Začneme jejich topologií, a to na případu, který oba znáte."
+  },
+  {
+   "id": "01-uvod-1",
+   "od": 9.23,
+   "delka": 4.6,
+   "kdo": "viktor",
+   "text": "Ale ne. Slatinu ne. Tehdy jsem ještě stál na té druhé straně."
+  },
+  {
+   "id": "01-uvod-2",
+   "od": 14.18,
+   "delka": 7.63,
+   "kdo": "marta",
+   "text": "Právě proto. Připomeňte si, jak jsme Viktora potkali. Bylo ráno, telefon nepřestával zvonit a já volala do dílny…"
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "01-slatina_0.mp4",
+   "od": 0.15,
+   "delka": 4.542
+  },
+  {
+   "replika": "0b",
+   "soubor": "01-slatina_0.mp4",
+   "od": 5.233,
+   "delka": 4.5
+  },
+  {
+   "replika": "1",
+   "soubor": "01-slatina_0.mp4",
+   "od": 10.233,
+   "delka": 4.958
+  },
+  {
+   "replika": "2a",
+   "soubor": "01-slatina_1.mp4",
+   "od": 0.15,
+   "delka": 4.542
+  },
+  {
+   "replika": "2b",
+   "soubor": "01-slatina_1.mp4",
+   "od": 5.375,
+   "delka": 4.583
+  }
+ ]
+}
