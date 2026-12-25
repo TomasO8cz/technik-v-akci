@@ -277,7 +277,7 @@ export class Mise {
     const G = this.G;
     const o = G.hud.okno('Zápisník technika', { siroke: true });
     const spravne = save.odpovedi.filter((x) => x[3]).length;
-    const jmeno = el('input', { type: 'text', value: save.jmeno || '', placeholder: 'tvoje jméno (do výsledků)', onchange: (e) => { save.jmeno = e.target.value.slice(0, 60); uloz(); }, onkeydown: (e) => e.stopPropagation() });
+    const jmeno = el('input', { type: 'text', value: save.jmeno || '', placeholder: 'tvoje jméno', onchange: (e) => { save.jmeno = e.target.value.slice(0, 60); uloz(); }, onkeydown: (e) => e.stopPropagation() });
     o.telo.append(el('div', { class: 'denik-hlava' },
       el('span', {}, `Splněno ${this.kapitoly.filter((k) => this.hotova(k)).length} z ${this.kapitoly.length} kapitol · odpovědi ${spravne}/${save.odpovedi.length}`),
       jmeno, el('button', { onclick: () => this.csv() }, 'Stáhnout výsledky (CSV)')));
@@ -302,8 +302,7 @@ export class Mise {
             el('button', { onclick: () => { o.zavri(); this.zkousej(k); } }, 'Zkouška')),
           (k.vyklad || []).some((c) => save.karty[c.id]) ? el('details', { class: 'vyklad' }, el('summary', {}, `Výklad od Marty (${k.vyklad.filter((c) => save.karty[c.id]).length} z ${k.vyklad.length})`), k.vyklad.filter((c) => save.karty[c.id]).map(textKarty)) : null,
           el('b', {}, 'Cíle'), el('ul', {}, (k.cile || []).map((c) => html('li', c))),
-          el('b', {}, 'Mise'), el('ul', {}, k.mise.map((m) => el('li', {}, `${save.hotovo[m.id] ? '✓ ' : ''}${m.nazev} (${m.misto.ulice || m.misto.popis})`, save.hotovo[m.id] ? el('ul', {}, (m.poznamky || []).map((p) => html('li', p))) : null))),
-          el('b', {}, 'Zdroje'), el('ul', {}, (k.zdroje || []).map((z) => el('li', {}, z.url ? el('a', { href: z.url, target: '_blank', rel: 'noopener' }, z.nazev) : z.nazev || String(z)))));
+          el('b', {}, 'Mise'), el('ul', {}, k.mise.map((m) => el('li', {}, `${save.hotovo[m.id] ? '✓ ' : ''}${m.nazev} (${m.misto.ulice || m.misto.popis})`, save.hotovo[m.id] ? el('ul', {}, (m.poznamky || []).map((p) => html('li', p))) : null))));
       };
       det.addEventListener('toggle', () => { if (det.open && det.childElementCount === 1) obsah(); });
       if (k === akt) det.open = true;
