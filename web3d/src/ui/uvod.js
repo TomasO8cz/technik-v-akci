@@ -45,7 +45,7 @@ export function spustKapitolu({ id, nazev, hratText = 'Přeskočit', ...o }) {
 }
 
 export function spustUvod({ kam = document.body, cesta = './', scena = 'uvod', nazev = 'Technik v akci', zdroje = null, vzdy = false, maSmycku = true,
-  hratText = 'Hrát', hotovoText = 'Hra je načtená', onKonec = () => {} } = {}) {
+  bezTlacitka = false, hratText = 'Hrát', hotovoText = 'Hra je načtená', onKonec = () => {} } = {}) {
   zdroje ??= { film: `${cesta}${scena}.mp4`, smycka: `${cesta}${scena}_smycka.mp4`, obrazek: `${cesta}${scena}.jpg` };
   if (!document.getElementById('uvod-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'uvod-css', textContent: CSS }));
   const klic = `tva_film_${scena}`;
@@ -69,6 +69,7 @@ export function spustUvod({ kam = document.body, cesta = './', scena = 'uvod', n
   const obnov = () => {
     if (hotovo) { popis.textContent = hotovoText; i.style.width = '100%'; dal.textContent = hratText; dal.classList.toggle('u-hrat', maSmycku); dal.hidden = false; }
     else dal.hidden = vSmycce;
+    if (bezTlacitka) dal.hidden = true;                        // hra se spustí sama
   };
   const ukonci = () => {
     if (konec) return; konec = true;
@@ -92,6 +93,10 @@ export function spustUvod({ kam = document.body, cesta = './', scena = 'uvod', n
   dal.onclick = () => hotovo ? ukonci() : doSmycky();
   zvuk.onclick = () => { film.muted = !film.muted; zvuk.textContent = film.muted ? 'Zapnout zvuk' : 'Ztlumit'; };
   addEventListener('keydown', klavesa, true);
+  if (bezTlacitka) {
+    dal.hidden = true;
+    b.onclick = e => { if (e.target !== zvuk && film.muted) zvuk.click(); };   // zvuk prohlížeč pustí až po kliknutí
+  }
   film.onended = doSmycky; film.onerror = doSmycky;
   film.onplaying = () => film.classList.add('ukaz');
   let raf = 0, ted; const titulek = () => {
@@ -108,7 +113,7 @@ export function spustUvod({ kam = document.body, cesta = './', scena = 'uvod', n
     .catch(() => { film.muted = true; zvuk.hidden = false; return film.play(); }).catch(doSmycky);
   return {
     prubeh(p, co) { if (hotovo) return; const n = Math.round(Math.min(1, Math.max(0, p)) * 100); i.style.width = `${n}%`; bar.setAttribute('aria-valuenow', n); popis.textContent = co ? `Načítám: ${co} (${n} %)` : `Načítám ${n} %`; },
-    nacteno() { hotovo = true; if (vSmycce) ukonci(); else obnov(); },
+    nacteno() { hotovo = true; if (vSmycce) ukonci(); else { obnov(); if (bezTlacitka) setTimeout(ukonci, ((film.duration || 60) - film.currentTime + 15) * 1000); } },
     chyba(text) { doSmycky(); popis.textContent = text; bar.hidden = true; },
     prvek: b,
   };

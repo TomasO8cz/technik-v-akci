@@ -159,7 +159,7 @@ async function start() {
     G.film = await nactiFilm();
     G.filmy = nactiFilmyKapitol();
     G.uvodBezi = true;
-    G.uvod = spustUvod({ zdroje: G.film, onKonec: uvodKonec });
+    G.uvod = spustUvod({ zdroje: G.film, vzdy: true, bezTlacitka: true, onKonec: uvodKonec });
   } catch (e) { console.warn('úvod', e); uvodKonec(); }
   const prubeh = (p, n) => { bar.style.width = `${Math.round(p * 100)}%`; popis.textContent = `Načítám: ${n}…`; G.uvod?.prubeh(p, n); };
   const data = await nactiData((p, n) => prubeh(p * 0.3, n));
