@@ -37,12 +37,43 @@ Souřadnice v katalogu jsou jako v modelu (y kladně **doleva**); v Unrealu po i
 - **Vzdálenost:** LOD0 zhruba do 25 m, LOD1 do 80 m, dál LOD2. Zaparkovaným autům stačí LOD1 a LOD2.
 - **Parkování:** místa s natočením dodává vrstva `mobiliar` (`typ = parkovaci_misto`) z `ue/mapa`.
 
+## Nákladní auta (`nakladni/`)
+
+Tahač, skříňový a sklápěcí vůz ve stylu Scania (bez log) a dva návěsy (plachtový a cisternový). Formát je stejný
+jako u osobních aut; vlastní katalog je `nakladni/kamiony.json`.
+
+| Soubor | Co to je |
+|---|---|
+| `<id>.fbx` | vůz s kabinou bez kol (návěs je bez kol taky) |
+| `<id>_lod1.fbx`, `<id>_lod2.fbx` | zjednodušené verze s koly |
+| `kolo_507_315.fbx`, `kolo_507_dvoj.fbx`, `kolo_536_385.fbx` | přední kolo, zadní dvojmontáž, kolo návěsu |
+| `glb/<id>.glb` | totéž pro HTML (`lod0`: `karoserie`, `kolo_…`, u tahačů a sólo vozů i `volant`, `rucicka`) |
+
+- **Návěs:** jeho `cep_cm` se klade na `tocnice_cm` tahače. Za jízdy se čep hýbe s tahačem a zadek návěsu ho
+  následuje: směr návěsu je od středu náprav (`cep_k_naprave_cm` za čepem) k čepu; každý krok posunout střed
+  náprav po této přímce tak, aby vzdálenost od čepu zůstala stejná. Tahač bez návěsu je taky v pořádku.
+- **Kde jezdí:** podíl nákladních na každém úseku je v `ue/doprava/sit.json` (pole `nakladni`, v procentech).
+  Kamion je širší a delší než auto, v obytných ulicích ho negenerovat. Váhy typů v katalogu jsou odhad.
+- **Barvy:** `lak` podle `barvy`, plachta návěsu (materiál `plachta`) podle `plachty`.
+- **Pohled zevnitř:** `kabina` jako u aut; volant je `volant.fbx` zvětšený o `meritko`, se sklonem `sklon` z katalogu.
+
+## Kabina servisní dodávky (`dodavka/`)
+
+Dodávka hráče v UE je procedurální karoserie v `ATVACar::BuildBody` bez interiéru. `dodavka/dodavka_kabina.fbx`
+do ní zevnitř sedí (stejný počátek a okna): stačí ji přidat jako StaticMesh pod komponentu `Body` s nulovým
+posunem, na `volant` a `rucicka` z `dodavka_kabina.json` vložit `volant.fbx` (měřítko `meritko`) a `rucicka.fbx`
+a přidat kameru na `ue_kamera_od_korene_actoru_cm` (relativně ke `Box`, FOV 80–90). Procedurální karoserie
+zůstane viditelná, zevnitř se její jednostranné plochy neukazují; kdyby byl materiál oboustranný, v pohledu
+zevnitř ji skrýt. V HTML je dodávka hráče model `transporter`, ten kabinu už má.
+
 ## Přestavba
 
 ```
 pip install "bpy==5.1.0" "numpy<2" scipy shapely pillow
 python3 nastroje/postav.py            # všechno; nebo jen vybraná id
 python3 nastroje/postav.py --jen-nahled --nahled /tmp/n --zabery predek,bok,zadek golf
+python3 nastroje/postav_nakladni.py   # kamiony a návěsy
+python3 nastroje/dodavka.py           # kabina dodávky
 python3 nastroje/zkontroluj.py
 python3 nastroje/zebricek.py "6. rm_zn_typ_dr_kat_2026_06.csv"
 ```

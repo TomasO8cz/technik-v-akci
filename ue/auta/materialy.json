@@ -131,5 +131,40 @@
   "kov": 0.0,
   "svitivost": 0.6,
   "nepruhlednost": 1.0
+ },
+ "ocel": {
+  "barva": "#2b2d31",
+  "drsnost": 0.55,
+  "kov": 0.6,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "hlinik": {
+  "barva": "#b7bbc0",
+  "drsnost": 0.38,
+  "kov": 0.85,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "plachta": {
+  "barva": "#1f4a85",
+  "drsnost": 0.55,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "korba": {
+  "barva": "#c98d17",
+  "drsnost": 0.45,
+  "kov": 0.3,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "korba_skrin": {
+  "barva": "#e6e7e3",
+  "drsnost": 0.42,
+  "kov": 0.1,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
  }
 }
