@@ -681,7 +681,7 @@ def tram_tracks(terrain, under):
     print(f"  tramvajových kolejí {len(out)}", flush=True)
     return out
 
-def load_osm(terrain):
+def load_osm(terrain, buildings):
     from pyproj import Transformer
     from shapely.geometry import LineString, Polygon
     t = Transformer.from_crs("EPSG:4326", "EPSG:5514", always_xy=True)
@@ -735,8 +735,8 @@ def load_osm(terrain):
             else:
                 z = lambda side, _i, d=h[a:b], lift=lift: d + lift
             code = 255
-            if kind in ("motorway", "trunk", "primary", "secondary", "tertiary"):
-                code = int(round(width * 10))
+            if kind in ("motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential"):
+                code = int(round(width * 10))  # alfa = šířka v dm → vodorovné značení
             elif kind in ("footway", "pedestrian"):
                 code = 1
             v, idx = ribbon(seg, z, width, color, code=code)
@@ -759,21 +759,12 @@ def load_osm(terrain):
         for key, v, idx in bridge_mesh(span, terrain):
             flat[key].append((v, idx))
     print(f"  železničních mostů: {len(spans)}", flush=True)
-    # tramvajové kolejnice leží na stejné ose a ve stejné výšce, po které hra vede šaliny
-    for pts, h, k in tram_tracks(terrain, rail_over):
-        if k.get("tunel"):
-            continue
-        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
-        for key, a, b in split_by_tile(pts):
-            seg = pts[a:b]
-            if len(seg) < 2:
-                continue
-            for off in (-0.72, 0.72):
-                z = lambda side, _i, d=h[a:b]: d + 0.29
-                v, idx = ribbon(seg, z, 0.16, (176, 176, 182), off)
-                v["p"][:, 0] -= key[0] * TILE
-                v["p"][:, 1] -= key[1] * TILE
-                flat[key].append((v, orient_up(v, idx)))
+    # tramvajová kolej leží na stejné ose a ve stejné výšce, po které hra vede šaliny
+    import tramtrack
+    tracks = [(pts, h) for pts, h, k in tram_tracks(terrain, rail_over) if not k.get("tunel")]
+    streets_wide = [(ways[i][5], ways[i][2] / 2) for i in drive]
+    for key, parts in tramtrack.build(tracks, streets_wide, TILE, VDT).items():
+        flat[key].extend(parts)
 
     for w in rails:
         tags = w.get("tags", {})
@@ -794,6 +785,26 @@ def load_osm(terrain):
                 v["p"][:, 0] -= key[0] * TILE
                 v["p"][:, 1] -= key[1] * TILE
                 flat[key].append((v, orient_up(v, idx)))
+
+    # vyvýšené chodníky s obrubníkem v zástavbě
+    import sidewalks
+    roads, clip = [], []
+    for i in drive:
+        w, kind, width, color, lift, pts, bridge = ways[i]
+        if bridge:
+            continue
+        clip.append((pts, width / 2))
+        which = sidewalks.sides(w.get("tags", {})) if kind in sidewalks.WIDTH else ()
+        if which:
+            roads.append((pts, heights[i], width / 2, lift, which, sidewalks.WIDTH[kind]))
+    track = [(densify(way_xy(w, t), 3.0), 1.8 if w["tags"].get("railway") == "tram" else 2.4) for w in rails
+             if len(w.get("geometry", [])) > 1 and w.get("tags", {}).get("tunnel") != "yes"
+             and w["tags"].get("bridge") in (None, "no")]
+    boxes = [(*tris.reshape(-1, 3)[:, :2].min(0), *tris.reshape(-1, 3)[:, :2].max(0))
+             for blds in buildings.values() for tris, _, _ in blds]
+    track = [(pts, half) for pts, half in track if len(pts) >= 2]
+    for key, parts in sidewalks.build(roads, clip, track, boxes, TILE, VDT).items():
+        flat[key].extend(parts)
 
     import mapbox_earcut as earcut
     import shapely
@@ -1008,7 +1019,7 @@ def main():
     print("budovy...", flush=True)
     buildings = load_buildings()
     print("OSM...", flush=True)
-    flat, water, streets, trees, all_streets = load_osm(terrain)
+    flat, water, streets, trees, all_streets = load_osm(terrain, buildings)
 
     only = None
     if args.only:

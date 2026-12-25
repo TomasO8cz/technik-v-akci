@@ -1201,6 +1201,54 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
     }
 
     // ------------------------------------------------------------ provoz: auta jedou, stojí na světlech, neprolínají se
+    // ------------------------------------------------------------ chodníky: obrubníky a čáry z ulice a shora
+    if (CheckMode == TEXT("chodniky"))
+    {
+        if (Check.Step == 0)
+        {
+            StartChapter(GI->Chapters.IndexOfByPredicate([](const FTVAChapter& C) { return C.bReady; }));
+            for (int32 I = 0; I < 30 && Screen == ETVAScreen::Dialog; ++I) { NextLine(); }
+            Next(4.f);
+            return;
+        }
+        static const double KerbSpots[][2] = {{49.193682, 16.639786}, {49.194650, 16.642300}, {49.196300, 16.637400}, {49.192300, 16.643800}};
+        const int32 Spot = (Check.Step - 1) / 4, Phase = (Check.Step - 1) % 4;
+        if (Spot >= UE_ARRAY_COUNT(KerbSpots))
+        {
+            Save(TEXT("chodniky.txt"));
+            Quit();
+            Check.Wait = 1e6f;
+            return;
+        }
+        if (Screen == ETVAScreen::Dialog) { NextLine(); Check.Wait = 0.2f; return; }
+        static FVector2D Axis, Along;
+        if (Phase == 0)
+        {
+            Axis = TVAData::FromLatLon(KerbSpots[Spot][0], KerbSpots[Spot][1]);
+            Along = FVector2D(1, 0);
+            FVector2D At, Dir;
+            if (City->NearestRoad(Axis, 6000.0, At, Dir)) { Axis = At; Along = Dir.GetSafeNormal(); }
+            FastTravel(Axis);
+            Next(9.f);
+            return;
+        }
+        const FVector Ground = RoadAt(Axis, false), Ahead(Along.X, Along.Y, 0), Side(-Along.Y, Along.X, 0);
+        const FVector Eye = Phase == 1 ? Ground - Ahead * 500.f + Side * 330.f + FVector(0, 0, 200.f) : Ground - Ahead * 1500.f + Side * 300.f + FVector(0, 0, 1400.f);
+        const FVector Look = Phase == 1 ? Ground + Ahead * 900.f : Ground + Ahead * 500.f;
+        ViewCam->SetActorLocationAndRotation(Eye, (Look - Eye).Rotation());
+        SetViewTarget(ViewCam);
+        if (Phase == 3)
+        {
+            Check.Report += FString::Printf(TEXT("místo %d: %.0f %.0f\r\n"), Spot + 1, Axis.X, Axis.Y);
+            Next(0.5f);
+            return;
+        }
+        Next(1.5f);
+        const FString Name = FString::Printf(TEXT("Kontrola/chodnik_%d%s.png"), Spot + 1, Phase == 1 ? TEXT("_ulice") : TEXT("_shora"));
+        FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / Name), true, false);
+        return;
+    }
+
     if (CheckMode == TEXT("provoz"))
     {
         auto Shot = [](const FString& Name)
