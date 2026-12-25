@@ -11,13 +11,446 @@
    "podvozky_x_cm": [
     -118
    ],
-   "trojuhelniku": 22820
+   "trojuhelniku": 22820,
+   "detail": {
+    "karoserie": "detail/anitra_a_kar.fbx",
+    "skla": "detail/anitra_a_sklo.fbx",
+    "interier": "detail/anitra_a_int.fbx",
+    "kola": [
+     {
+      "poloha_cm": [
+       -213.5,
+       -0.0,
+       31.0
+      ],
+      "polomer_cm": 31.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_310_tmave.fbx"
+     },
+     {
+      "poloha_cm": [
+       -23.5,
+       -0.0,
+       31.0
+      ],
+      "polomer_cm": 31.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_310_tmave.fbx"
+     }
+    ],
+    "podvozky": [
+     {
+      "poloha_cm": [
+       -118.5,
+       0,
+       0
+      ],
+      "fbx": "dily/podvozek_190_310.fbx"
+     }
+    ],
+    "dvere": [
+     {
+      "strana": "R",
+      "x_cm": [
+       33,
+       118
+      ],
+      "prah_cm": 36,
+      "kridla": [
+       {
+        "poloha_cm": [
+         32.5,
+         122.7,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -82.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/anitra_dv1.fbx"
+       }
+      ]
+     }
+    ],
+    "podlaha_cm": [
+     [
+      -288,
+      -258,
+      36
+     ],
+     [
+      -258,
+      -226,
+      61
+     ],
+     [
+      -226,
+      289,
+      86
+     ]
+    ],
+    "sedadla_cm": [
+     [
+      -182,
+      -92,
+      131,
+      0
+     ],
+     [
+      -104,
+      -92,
+      131,
+      0
+     ],
+     [
+      -26,
+      -92,
+      131,
+      0
+     ],
+     [
+      52,
+      -92,
+      131,
+      0
+     ],
+     [
+      -181,
+      92,
+      131,
+      0
+     ],
+     [
+      -100,
+      92,
+      131,
+      0
+     ],
+     [
+      -19,
+      92,
+      131,
+      0
+     ]
+    ],
+    "ridic_cm": [
+     164,
+     -10,
+     128,
+     0
+    ],
+    "trojuhelniku": {
+     "karoserie": 18414,
+     "skla": 1397,
+     "interier": 4974
+    }
+   }
   },
   {
    "fbx": "anitra_b.fbx",
    "delka_cm": 677,
    "mezera_cm": 85,
-   "trojuhelniku": 5870
+   "trojuhelniku": 5870,
+   "detail": {
+    "karoserie": "detail/anitra_b_kar.fbx",
+    "skla": "detail/anitra_b_sklo.fbx",
+    "interier": "detail/anitra_b_int.fbx",
+    "kola": [],
+    "podvozky": [],
+    "dvere": [
+     {
+      "strana": "R",
+      "x_cm": [
+       152,
+       306
+      ],
+      "prah_cm": 36,
+      "kridla": [
+       {
+        "poloha_cm": [
+         151.5,
+         122.7,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -74.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/anitra_dv4.fbx"
+       },
+       {
+        "poloha_cm": [
+         228.5,
+         122.7,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           74.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/anitra_dv5.fbx"
+       }
+      ]
+     },
+     {
+      "strana": "R",
+      "x_cm": [
+       -303,
+       -147
+      ],
+      "prah_cm": 36,
+      "kridla": [
+       {
+        "poloha_cm": [
+         -303.5,
+         122.7,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           -2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           -75.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/anitra_dv2.fbx"
+       },
+       {
+        "poloha_cm": [
+         -225.5,
+         122.7,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           75.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/anitra_dv3.fbx"
+       }
+      ]
+     }
+    ],
+    "podlaha_cm": [
+     [
+      -338,
+      338,
+      36
+     ]
+    ],
+    "sedadla_cm": [
+     [
+      -269,
+      -92,
+      81,
+      0
+     ],
+     [
+      -191,
+      -92,
+      81,
+      0
+     ],
+     [
+      -113,
+      -92,
+      81,
+      0
+     ],
+     [
+      -34,
+      -92,
+      81,
+      0
+     ],
+     [
+      44,
+      -92,
+      81,
+      0
+     ],
+     [
+      123,
+      -92,
+      81,
+      0
+     ],
+     [
+      201,
+      -92,
+      81,
+      0
+     ],
+     [
+      279,
+      -92,
+      81,
+      0
+     ],
+     [
+      -82,
+      92,
+      81,
+      0
+     ],
+     [
+      -82,
+      46,
+      81,
+      0
+     ],
+     [
+      7,
+      92,
+      81,
+      0
+     ],
+     [
+      7,
+      46,
+      81,
+      0
+     ],
+     [
+      96,
+      92,
+      81,
+      0
+     ],
+     [
+      96,
+      46,
+      81,
+      0
+     ]
+    ],
+    "trojuhelniku": {
+     "karoserie": 4126,
+     "skla": 156,
+     "interier": 2988
+    }
+   }
   },
   {
    "fbx": "anitra_c.fbx",
@@ -26,7 +459,159 @@
    "podvozky_x_cm": [
     120
    ],
-   "trojuhelniku": 20364
+   "trojuhelniku": 20364,
+   "detail": {
+    "karoserie": "detail/anitra_c_kar.fbx",
+    "skla": "detail/anitra_c_sklo.fbx",
+    "interier": "detail/anitra_c_int.fbx",
+    "kola": [
+     {
+      "poloha_cm": [
+       25.5,
+       -0.0,
+       31.0
+      ],
+      "polomer_cm": 31.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_310_tmave.fbx"
+     },
+     {
+      "poloha_cm": [
+       215.5,
+       -0.0,
+       31.0
+      ],
+      "polomer_cm": 31.0,
+      "podvozek": 0,
+      "fbx": "dily/dvojkoli_310_tmave.fbx"
+     }
+    ],
+    "podvozky": [
+     {
+      "poloha_cm": [
+       120.5,
+       0,
+       0
+      ],
+      "fbx": "dily/podvozek_190_310.fbx"
+     }
+    ],
+    "dvere": [
+     {
+      "strana": "R",
+      "x_cm": [
+       -116,
+       -29
+      ],
+      "prah_cm": 36,
+      "kridla": [
+       {
+        "poloha_cm": [
+         -115.5,
+         121.7,
+         0
+        ],
+        "otevreni": [
+         {
+          "t": 0,
+          "posun_cm": [
+           0,
+           0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 0.25,
+          "posun_cm": [
+           2.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         },
+         {
+          "t": 1,
+          "posun_cm": [
+           83.0,
+           7.0,
+           0
+          ],
+          "yaw": 0
+         }
+        ],
+        "fbx": "detail/anitra_dv6.fbx"
+       }
+      ]
+     }
+    ],
+    "podlaha_cm": [
+     [
+      -292,
+      232,
+      86
+     ],
+     [
+      232,
+      264,
+      61
+     ],
+     [
+      264,
+      292,
+      36
+     ]
+    ],
+    "sedadla_cm": [
+     [
+      -77,
+      -92,
+      131,
+      0
+     ],
+     [
+      12,
+      -92,
+      131,
+      0
+     ],
+     [
+      102,
+      -92,
+      131,
+      0
+     ],
+     [
+      192,
+      -92,
+      131,
+      0
+     ],
+     [
+      32,
+      92,
+      131,
+      0
+     ],
+     [
+      114,
+      92,
+      131,
+      0
+     ],
+     [
+      196,
+      92,
+      131,
+      0
+     ]
+    ],
+    "trojuhelniku": {
+     "karoserie": 16495,
+     "skla": 1012,
+     "interier": 4347
+    }
+   }
   }
  ],
  "displej_celo": {
@@ -43,5 +628,85 @@
   "sirka": 120,
   "vyska": 22
  },
- "pocet_2025": 13
+ "pocet_2025": 13,
+ "razeni": [
+  {
+   "clanek": 0,
+   "zpusob": "na_trati",
+   "body_cm": [
+    -28.0,
+    -208.0
+   ]
+  },
+  {
+   "clanek": 2,
+   "zpusob": "pres_clanek",
+   "pres": 1,
+   "soused": 0,
+   "body_cm": [
+    210.0,
+    30.0
+   ]
+  },
+  {
+   "clanek": 1,
+   "zpusob": "mezi_klouby",
+   "sousedi": [
+    0,
+    2
+   ]
+  }
+ ],
+ "klouby": [
+  {
+   "clanky": [
+    0,
+    1
+   ],
+   "osa_predni_cm": [
+    -332.0,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    382.0,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 714.0,
+   "delka_mechu_cm": 87.0,
+   "mech": "detail/anitra_mech1.fbx",
+   "trojuhelniku": 820,
+   "podlaha_cm": 36,
+   "pruchod_cm": [
+    120,
+    208
+   ]
+  },
+  {
+   "clanky": [
+    1,
+    2
+   ],
+   "osa_predni_cm": [
+    -381.0,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    334.0,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 715.0,
+   "delka_mechu_cm": 85.0,
+   "mech": "detail/anitra_mech2.fbx",
+   "trojuhelniku": 820,
+   "podlaha_cm": 36,
+   "pruchod_cm": [
+    120,
+    208
+   ]
+  }
+ ]
 }
