@@ -35,6 +35,16 @@ struct FTVALine
     FString Voice;   // klíč nahrávky, může být prázdný
 };
 
+/** Karta výkladu: co hráč uslyší před otázkou, která z ní vychází. */
+struct FTVACard
+{
+    FString Id;          // zároveň klíč nahrávky
+    FString Name;
+    FString Who;
+    FString Text;
+    FString Example;     // jen se čte
+};
+
 struct FTVAQuestion
 {
     FString Id;
@@ -42,6 +52,9 @@ struct FTVAQuestion
     FString Text;
     FString Explanation;
     TArray<FString> Options;
+    TArray<FString> Cards;      // karty výkladu, které musí hráč vidět předem
+    TArray<FString> Steps;      // postup výpočtu
+    TArray<FString> Mistakes;   // proč neplatí jednotlivé možnosti (stejné pořadí jako Options)
     int32 Correct = 0;
     int32 Difficulty = 1;
 };
@@ -96,7 +109,9 @@ struct FTVAChapter
     TArray<FTVAMission> Missions;
     TArray<FTVALine> Outro;
     TArray<FTVAQuestion> Questions;
+    TArray<FTVACard> Cards;
     TArray<FString> Sources;
+    const FTVACard* FindCard(const FString& CardId) const;
     FString PersonName(const FString& Key) const;
     FLinearColor PersonColor(const FString& Key) const;
 };

@@ -1128,6 +1128,7 @@ TSharedRef<SWidget> STVARoot::Sources()
     Add(TEXT("Jízdní řády a trasy MHD"), TEXT("Jízdní řády: KORDIS JMK (CC BY 4.0). Trasy linek, ulice a městské části: statutární město Brno, data.brno.cz (CC BY-SA a CC BY 4.0). Upraveno; data MHD ve hře jsou pod CC BY-SA 4.0.\n") + PC->GetTransit()->Info);
     Add(TEXT("Postavy a animace"), TEXT("Těla, oblečení a vlasy: MakeHuman (CC0). Animace: Quaternius, Universal Animation Library (CC0). Postavy jsou smyšlené."));
     Add(TEXT("Vozidla"), TEXT("Vlastní modely podle skutečných brněnských vozů, bez log dopravce a výrobců."));
+    Add(TEXT("Hlasy"), TEXT("Hlasy vytvořila umělá inteligence (ElevenLabs a Supertonic 3)."));
     Add(TEXT("Herní engine"), TEXT("Unreal® Engine, © Epic Games, Inc. Unreal je ochranná známka společnosti Epic Games."));
     for (const FTVAChapter& C : PC->Game()->Chapters)
     {
@@ -1258,6 +1259,21 @@ TSharedRef<SWidget> STVARoot::Notebook()
                 List->AddSlot().Padding(8, 2)[RichText(TEXT("•  ") + G, 16)];
             }
         }
+        bool bHead = false;
+        for (const FTVACard& K : C->Cards)
+        {
+            if (!GI->Save->SeenCards.Contains(K.Id))
+            {
+                continue;
+            }
+            if (!bHead)
+            {
+                bHead = true;
+                List->AddSlot().Padding(0, 16, 0, 0)[Label(TEXT("Výklad"), 20, TVAStyle::Gold, "Bold")];
+            }
+            List->AddSlot().Padding(0, 10, 0, 2)[Label(K.Name, 18, TVAStyle::Gold, "Bold")];
+            List->AddSlot().Padding(8, 0)[RichText(K.Example.IsEmpty() ? K.Text : K.Text + TEXT("\n<b>Příklad:</b> ") + K.Example, 16)];
+        }
         const FTVAProgress* P = GI->Save->Chapters.Find(C->Id);
         for (const FTVAMission& M : C->Missions)
         {
@@ -1323,6 +1339,10 @@ TSharedRef<SWidget> STVARoot::Quiz()
     for (int32 I = 0; I < Q.Order.Num(); ++I)
     {
         const bool bCorrect = Q.Order[I] == Q.Q.Correct;
+        if (Q.Answered() && !bCorrect && I != Q.Chosen)
+        {
+            continue; // po odpovědi zůstanou jen ty dvě, o kterých je řeč
+        }
         const FButtonStyle* Style = TVAStyle::Plain();
         FString Mark;
         if (Q.Answered() && bCorrect)
@@ -1344,15 +1364,57 @@ TSharedRef<SWidget> STVARoot::Quiz()
     {
         V->AddSlot().AutoHeight().Padding(0, 16, 0, 0)
         [Label(Q.Right() ? TEXT("Správně!") : TEXT("Tohle není ono."), 20, Q.Right() ? FLinearColor(0.2f, 0.8f, 0.25f) : FLinearColor(1.f, 0.3f, 0.25f), "Bold")];
-        V->AddSlot().AutoHeight().Padding(0, 6, 0, 14)[RichText(Q.Q.Explanation, 18)];
+        const int32 Picked = Q.Order[Q.Chosen];
+        if (!Q.Right() && Q.Q.Mistakes.IsValidIndex(Picked) && !Q.Q.Mistakes[Picked].IsEmpty())
+        {
+            V->AddSlot().AutoHeight().Padding(0, 6, 0, 0)[RichText(TEXT("<b>Proč ne:</b> ") + Q.Q.Mistakes[Picked], 18)];
+        }
+        V->AddSlot().AutoHeight().Padding(0, 6, 0, 0)
+        [RichText(Q.Right() ? Q.Q.Explanation : TEXT("<b>Jak je to správně:</b> ") + Q.Q.Explanation, 18)];
+        if (!Q.Right())
+        {
+            for (int32 I = 0; I < Q.Q.Steps.Num(); ++I)
+            {
+                V->AddSlot().AutoHeight().Padding(12, I ? 3 : 10, 0, 0)[RichText(FString::Printf(TEXT("%d.  %s"), I + 1, *Q.Q.Steps[I]), 17)];
+            }
+        }
+        const FTVAChapter* C = PC->Chapter();
+        if (!Q.Right() && Q.bCards && C)
+        {
+            for (const FString& CardId : Q.Q.Cards)
+            {
+                if (const FTVACard* K = C->FindCard(CardId))
+                {
+                    V->AddSlot().AutoHeight().Padding(0, 14, 0, 0)[Label(K->Name, 18, TVAStyle::Gold, "Bold")];
+                    V->AddSlot().AutoHeight()[RichText(K->Example.IsEmpty() ? K->Text : K->Text + TEXT("\n<b>Příklad:</b> ") + K->Example, 16)];
+                }
+            }
+        }
+    }
+    TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
+    if (Q.Answered())
+    {
         const bool bStep = Q.Title != TEXT("Procvičování");
-        V->AddSlot().AutoHeight().HAlign(HAlign_Right)
+        if (!Q.Right() && Q.Q.Cards.Num())
+        {
+            Row->AddSlot().AutoWidth()
+            [Button(Q.bCards ? TEXT("Skrýt výklad") : TEXT("Ukázat výklad znovu"), [this]() { PC->Quiz.bCards = !PC->Quiz.bCards; Refresh(); }, TVAStyle::Plain(), 17)];
+        }
+        Row->AddSlot().FillWidth(1)[SNullWidget::NullWidget];
+        Row->AddSlot().AutoWidth()
         [Button(!Q.Right() && bStep ? TEXT("Zkusit jinou otázku  (Enter)") : TEXT("Pokračovat  (Enter)"), [this]() { PC->QuizContinue(); }, TVAStyle::Primary(), 17)];
     }
     // dlouhá otázka s vysvětlením se na nízkém okně nevejde: pak se posouvá kolečkem
     TSharedRef<SScrollBox> Scroll = SNew(SScrollBox) + SScrollBox::Slot()[V];
     return SNew(SBorder).BorderImage(TVAStyle::ShadeBrush()).HAlign(HAlign_Center).VAlign(VAlign_Center)
-        [SNew(SBox).WidthOverride(1000).MaxDesiredHeight(1040)[Box(Scroll, nullptr, FMargin(32, 26))]];
+        [
+            SNew(SBox).WidthOverride(1000).MaxDesiredHeight(1040)
+            [
+                Box(SNew(SVerticalBox)
+                    + SVerticalBox::Slot().FillHeight(1)[Scroll]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0, 14, 0, 0)[Row], nullptr, FMargin(32, 26))
+            ]
+        ];
 }
 
 TSharedRef<SWidget> STVARoot::Video()

@@ -108,6 +108,7 @@ void UTVAGameInstance::ResetProgress()
     Save->Owned.Empty();
     Save->Chapters.Empty();
     Save->Log.Empty();
+    Save->SeenCards.Empty();
     Save->PlayerName.Empty();
     Save->Skin = Skins.Num() ? Skins[0].Id : FString();
     Write();
@@ -809,6 +810,40 @@ void ATVAPlayerController::NextLine()
 
 void ATVAPlayerController::Ask(const FTVAQuestion& Q, const FString& Title, TFunction<void(bool)> Done)
 {
+    // hra se neptá na nic, co předem nevysvětlila
+    TArray<FTVALine> Lesson;
+    TArray<FString> New;
+    if (const FTVAChapter* C = Chapter())
+    {
+        for (const FString& CardId : Q.Cards)
+        {
+            const FTVACard* K = C->FindCard(CardId);
+            if (!K || GI->Save->SeenCards.Contains(CardId))
+            {
+                continue;
+            }
+            FString Text = FString::Printf(TEXT("<b>%s</b>\n%s"), *K->Name, *K->Text);
+            if (!K->Example.IsEmpty())
+            {
+                Text += TEXT("\n\n<b>Příklad:</b> ") + K->Example;
+            }
+            Lesson.Add({K->Who, Text, K->Id});
+            New.Add(CardId);
+        }
+    }
+    if (Lesson.Num())
+    {
+        Say(Lesson, [this, Q, Title, Done, New]()
+        {
+            for (const FString& CardId : New)
+            {
+                GI->Save->SeenCards.AddUnique(CardId);
+            }
+            GI->Write();
+            Ask(Q, Title, Done);
+        });
+        return;
+    }
     Quiz = FTVAQuiz();
     Quiz.Q = Q;
     Quiz.Title = Title;

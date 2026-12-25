@@ -1166,6 +1166,7 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
                 return N;
             };
             for (const FTVAQuestion& Q : C.Questions) { if (!Long || Size(Q) > Size(*Long)) { Long = &Q; } }
+            for (const FString& CardId : Long->Cards) { GI->Save->SeenCards.AddUnique(CardId); }
             Ask(*Long, C.Name, [](bool) {});
             Choose(Quiz.Order.IndexOfByPredicate([&](int32 O) { return O != Quiz.Q.Correct; }));
             Check.Report += FString::Printf(TEXT("kapitola %d: otázek %d, zakázek %d, nejdelší otázka %s (%d znaků)\r\n"),
@@ -1180,6 +1181,7 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             auto Take = [&Long](const TArray<FTVALine>& Lines) { for (const FTVALine& L : Lines) { if (L.Text.Len() > Long.Text.Len()) { Long = L; } } };
             Take(C.Intro);
             Take(C.Outro);
+            for (const FTVACard& K : C.Cards) { Take({{K.Who, FString::Printf(TEXT("<b>%s</b>\n%s\n\n<b>Příklad:</b> %s"), *K.Name, *K.Text, *K.Example), K.Id}}); }
             for (const FTVAMission& M : C.Missions) { Take(M.Talk); Take(M.DoneLines); }
             Dialog = FTVADialog();
             Dialog.Lines = {Long};
@@ -1192,6 +1194,89 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             Show(ETVAScreen::Play);
             ++Check.Index;
             Check.Step = 0;
+            break;
+        }
+        return;
+    }
+
+    // ------------------------------------------------------------ vyklad: karty před otázkou, rozbor po chybě, nahrávky
+    if (CheckMode == TEXT("vyklad"))
+    {
+        auto Shot = [](const TCHAR* Name)
+        {
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Kontrola") / Name) + TEXT(".png"), true, false);
+        };
+        auto Result = [this](const FString& What, bool bOk)
+        {
+            Check.Report += FString::Printf(TEXT("%s: %s\r\n"), *What, bOk ? TEXT("OK") : TEXT("CHYBA"));
+        };
+        const int32 First = GI->Chapters.IndexOfByPredicate([](const FTVAChapter& C) { return C.bReady; });
+        const auto SkipTalk = [this]() { for (int32 I = 0; I < 30 && Screen == ETVAScreen::Dialog; ++I) { NextLine(); } };
+        switch (Check.Step)
+        {
+        case 0:
+        {
+            int32 Questions = 0, Cards = 0, BadCards = 0, BadTexts = 0, NoVoice = 0;
+            for (const FTVAChapter& C : GI->Chapters)
+            {
+                if (!C.bReady) { continue; }
+                for (const FTVAQuestion& Q : C.Questions)
+                {
+                    ++Questions;
+                    for (const FString& CardId : Q.Cards) { BadCards += C.FindCard(CardId) ? 0 : 1; }
+                    BadCards += Q.Cards.Num() ? 0 : 1;
+                    BadTexts += Q.Mistakes.Num() == Q.Options.Num() && !Q.Explanation.IsEmpty() ? 0 : 1;
+                }
+                for (const FTVACard& K : C.Cards)
+                {
+                    ++Cards;
+                    NoVoice += FPaths::FileExists(TVAData::Dir() / TEXT("voice") / K.Id + TEXT(".wav")) ? 0 : 1;
+                }
+            }
+            Result(FString::Printf(TEXT("%d otázek má výklad (%d chyb) a rozbor (%d chyb)"), Questions, BadCards, BadTexts), !BadCards && !BadTexts);
+            Result(FString::Printf(TEXT("%d karet má nahrávku (%d chybí)"), Cards, NoVoice), !NoVoice);
+            StartChapter(First);
+            Next(2.f);
+            break;
+        }
+        case 1:
+        {
+            SkipTalk();
+            GI->Save->SeenCards.Empty();
+            const FTVAQuestion* Pick = nullptr;
+            for (const FTVAQuestion& Q : GI->Chapters[First].Questions) { if (Q.Steps.Num() && Q.Cards.Num() > 1) { Pick = &Q; break; } }
+            if (!Pick) { Pick = &GI->Chapters[First].Questions[0]; }
+            Ask(*Pick, TEXT("Zkouška výkladu"), [](bool) {});
+            Result(TEXT("před otázkou běží výklad"), Screen == ETVAScreen::Dialog && Dialog.Lines.Num() == Pick->Cards.Num());
+            Next(1.f);
+            break;
+        }
+        case 2: Shot(TEXT("vyklad_1_karta")); Next(1.f); break;
+        case 3:
+            SkipTalk();
+            Result(TEXT("po výkladu přijde otázka"), Screen == ETVAScreen::Quiz && !Quiz.Answered());
+            Result(TEXT("karty jsou zapsané jako slyšené"), GI->Save->SeenCards.Num() == Quiz.Q.Cards.Num());
+            Choose(Quiz.Order.IndexOfByPredicate([&](int32 O) { return O != Quiz.Q.Correct; }));
+            Next(1.f);
+            break;
+        case 4: Shot(TEXT("vyklad_2_chyba")); Next(1.f); break;
+        case 5: Quiz.bCards = true; Root->Refresh(); Next(1.f); break;
+        case 6: Shot(TEXT("vyklad_3_znovu")); Next(1.f); break;
+        case 7:
+        {
+            const FTVAQuestion Again = Quiz.Q;
+            QuizContinue();
+            Ask(Again, TEXT("Zkouška výkladu"), [](bool) {});
+            Result(TEXT("podruhé už se výklad neopakuje"), Screen == ETVAScreen::Quiz);
+            Show(ETVAScreen::Notebook);
+            Next(1.f);
+            break;
+        }
+        case 8: Shot(TEXT("vyklad_4_zapisnik")); Next(1.f); break;
+        default:
+            Save(TEXT("vyklad.txt"));
+            Quit();
+            Check.Step = 99;
             break;
         }
         return;

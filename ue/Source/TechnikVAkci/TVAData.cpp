@@ -37,6 +37,11 @@ const FTVADistrict* FTVACityMeta::FindDistrict(const FString& Name) const
     return Districts.FindByPredicate([&](const FTVADistrict& D) { return D.Name == Name || D.Short == Name; });
 }
 
+const FTVACard* FTVAChapter::FindCard(const FString& CardId) const
+{
+    return Cards.FindByPredicate([&](const FTVACard& K) { return K.Id == CardId; });
+}
+
 FString FTVAChapter::PersonName(const FString& Key) const
 {
     if (const FTVAPerson* P = People.Find(Key))
@@ -172,6 +177,9 @@ namespace
         Out.Text = Str(Q, TEXT("text"));
         Out.Explanation = Str(Q, TEXT("vysvetleni"));
         Out.Options = Strings(Arr(Q, TEXT("moznosti")));
+        Out.Cards = Strings(Arr(Q, TEXT("vyklad")));
+        Out.Steps = Strings(Arr(Q, TEXT("postup")));
+        Out.Mistakes = Strings(Arr(Q, TEXT("omyly")));
         Out.Correct = FMath::Clamp((int32)Num(Q, TEXT("spravna")), 0, FMath::Max(0, Out.Options.Num() - 1));
         Out.Difficulty = (int32)Num(Q, TEXT("obtiznost"), 1);
         return Out;
@@ -193,6 +201,11 @@ namespace
                 Person.Color = FLinearColor(FColor::FromHex(Color));
             }
             C.People.Add(Str(P, TEXT("klic")), Person);
+        }
+        for (const auto& V : Arr(Root, TEXT("vyklad")))
+        {
+            FObj K = Obj(V);
+            C.Cards.Add({Str(K, TEXT("id")), Str(K, TEXT("nazev")), Str(K, TEXT("kdo")), Str(K, TEXT("text")), Str(K, TEXT("priklad"))});
         }
         C.Intro = Lines(Root, TEXT("uvod"));
         C.Outro = Lines(Root, TEXT("zaver"));

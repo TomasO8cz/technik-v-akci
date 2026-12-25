@@ -52,6 +52,7 @@ public:
     UPROPERTY() FString Skin;
     UPROPERTY() TMap<FString, FTVAProgress> Chapters;
     UPROPERTY() TArray<FTVAAnswer> Log;
+    UPROPERTY() TArray<FString> SeenCards;   // výklad, který už žák slyšel
     UPROPERTY() FString PlayerName;
     UPROPERTY() float Volume = 1.f;
     UPROPERTY() float Sensitivity = 1.f;
@@ -106,6 +107,7 @@ struct FTVAQuiz
     FString Title;
     TArray<int32> Order; // pořadí zobrazených možností (správná je v datech vždy první)
     int32 Chosen = -1;   // index v Order
+    bool bCards = false; // po chybě: rozbalený výklad
     TFunction<void(bool)> Done;
 
     bool Answered() const { return Chosen >= 0; }
