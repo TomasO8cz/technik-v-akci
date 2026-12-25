@@ -1,0 +1,166 @@
+{
+ "id": "28-bohunice",
+ "nazev": "Nemocnice nesmí zhasnout",
+ "delka_s": 32.833,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 2.84,
+   "text": "Bohunice, nemocnice.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 2.88,
+   "do": 8.13,
+   "text": "Je deset večer a o půlnoci tu mají\nmontéři vyměnit baterie záložního zdroje.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 8.17,
+   "do": 9.49,
+   "text": "Od SidiVoltu.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 9.54,
+   "do": 12.22,
+   "text": "Tak zavoláme na vrátnici, ať je nepustí.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 12.27,
+   "do": 13.25,
+   "text": "Už se stalo.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 13.29,
+   "do": 18.11,
+   "text": "Jenže první paleta dorazila odpoledne\na polovina baterií je uvnitř.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 18.16,
+   "do": 19.98,
+   "text": "Tady nejde o světlo na chodbě.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 20.02,
+   "do": 24.52,
+   "text": "Na záložním zdroji visí operační\nsály a jednotka intenzivní péče.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 24.57,
+   "do": 25.51,
+   "text": "Přesně tak.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 25.55,
+   "do": 31.82,
+   "text": "Mluvte tiše, pracujte přesně a bez\nsouhlasu energetika nevypínejte vůbec nic.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "28-uvod-0",
+   "od": 0.7,
+   "delka": 8.49,
+   "kdo": "marta",
+   "text": "Bohunice, nemocnice. Je deset večer a o půlnoci tu mají montéři vyměnit baterie záložního zdroje. Od SidiVoltu."
+  },
+  {
+   "id": "28-uvod-1",
+   "od": 9.54,
+   "delka": 2.38,
+   "kdo": "viktor",
+   "text": "Tak zavoláme na vrátnici, ať je nepustí."
+  },
+  {
+   "id": "28-uvod-2",
+   "od": 12.27,
+   "delka": 5.54,
+   "kdo": "marta",
+   "text": "Už se stalo. Jenže první paleta dorazila odpoledne a polovina baterií je uvnitř."
+  },
+  {
+   "id": "28-uvod-3",
+   "od": 18.16,
+   "delka": 6.06,
+   "kdo": "ty",
+   "text": "Tady nejde o světlo na chodbě. Na záložním zdroji visí operační sály a jednotka intenzivní péče."
+  },
+  {
+   "id": "28-uvod-4",
+   "od": 24.57,
+   "delka": 6.95,
+   "kdo": "marta",
+   "text": "Přesně tak. Mluvte tiše, pracujte přesně a bez souhlasu energetika nevypínejte vůbec nic."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "28-bohunice_0.mp4",
+   "od": 0.0,
+   "delka": 4.667
+  },
+  {
+   "replika": "0b",
+   "soubor": "28-bohunice_0.mp4",
+   "od": 4.5,
+   "delka": 4.708
+  },
+  {
+   "replika": "1",
+   "soubor": "28-bohunice_0.mp4",
+   "od": 8.733,
+   "delka": 2.708
+  },
+  {
+   "replika": "2",
+   "soubor": "28-bohunice_1.mp4",
+   "od": 0.0,
+   "delka": 5.917
+  },
+  {
+   "replika": "3a",
+   "soubor": "28-bohunice_1.mp4",
+   "od": 6.233,
+   "delka": 3.208
+  },
+  {
+   "replika": "3b",
+   "soubor": "28-bohunice_2.mp4",
+   "od": 0.15,
+   "delka": 3.167
+  },
+  {
+   "replika": "4a",
+   "soubor": "28-bohunice_2.mp4",
+   "od": 4.233,
+   "delka": 4.25
+  },
+  {
+   "replika": "4b",
+   "soubor": "28-bohunice_2.mp4",
+   "od": 9.192,
+   "delka": 4.208
+  }
+ ]
+}

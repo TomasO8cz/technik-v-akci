@@ -1,0 +1,989 @@
+{
+ "Idle": {
+  "soubor": "animace/A_Idle.fbx",
+  "snimky": 76,
+  "delka_s": 2.5,
+  "smycka": true,
+  "k_cemu": "klid ve stoje"
+ },
+ "Walk": {
+  "soubor": "animace/A_Walk.fbx",
+  "snimky": 41,
+  "delka_s": 1.333,
+  "smycka": true,
+  "k_cemu": "chůze"
+ },
+ "Run": {
+  "soubor": "animace/A_Run.fbx",
+  "snimky": 29,
+  "delka_s": 0.933,
+  "smycka": true,
+  "k_cemu": "běh"
+ },
+ "Sprint": {
+  "soubor": "animace/A_Sprint.fbx",
+  "snimky": 21,
+  "delka_s": 0.667,
+  "smycka": true,
+  "k_cemu": "sprint"
+ },
+ "JumpStart": {
+  "soubor": "animace/A_JumpStart.fbx",
+  "snimky": 41,
+  "delka_s": 1.333,
+  "smycka": false,
+  "k_cemu": "odraz"
+ },
+ "JumpLoop": {
+  "soubor": "animace/A_JumpLoop.fbx",
+  "snimky": 76,
+  "delka_s": 2.5,
+  "smycka": true,
+  "k_cemu": "let vzduchem"
+ },
+ "JumpLand": {
+  "soubor": "animace/A_JumpLand.fbx",
+  "snimky": 39,
+  "delka_s": 1.267,
+  "smycka": false,
+  "k_cemu": "dopad"
+ },
+ "Interact": {
+  "soubor": "animace/A_Interact.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": false,
+  "k_cemu": "stisk tlačítka, použití věci"
+ },
+ "Talk": {
+  "soubor": "animace/A_Talk.fbx",
+  "snimky": 89,
+  "delka_s": 2.933,
+  "smycka": true,
+  "k_cemu": "rozhovor"
+ },
+ "Drive": {
+  "soubor": "animace/A_Drive.fbx",
+  "snimky": 51,
+  "delka_s": 1.667,
+  "smycka": true,
+  "k_cemu": "řízení auta rovně"
+ },
+ "Sit": {
+  "soubor": "animace/A_Sit.fbx",
+  "snimky": 51,
+  "delka_s": 1.667,
+  "smycka": true,
+  "k_cemu": "sezení",
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
+ },
+ "Repair": {
+  "soubor": "animace/A_Repair.fbx",
+  "snimky": 157,
+  "delka_s": 5.2,
+  "smycka": false,
+  "k_cemu": "klekne, opraví a vstane"
+ },
+ "PickUp": {
+  "soubor": "animace/A_PickUp.fbx",
+  "snimky": 26,
+  "delka_s": 0.833,
+  "smycka": false,
+  "k_cemu": "zvednutí věci ze stolu"
+ },
+ "Phone": {
+  "soubor": "animace/A_Phone.fbx",
+  "snimky": 89,
+  "delka_s": 2.933,
+  "smycka": true,
+  "k_cemu": "telefonování ve stoje",
+  "v_ruce": [
+   {
+    "model": "SM_Mobil",
+    "kost": "hand_r"
+   }
+  ]
+ },
+ "Carry": {
+  "soubor": "animace/A_Carry.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": true,
+  "k_cemu": "nesení krabice"
+ },
+ "Yes": {
+  "soubor": "animace/A_Yes.fbx",
+  "snimky": 76,
+  "delka_s": 2.5,
+  "smycka": false,
+  "k_cemu": "souhlas"
+ },
+ "No": {
+  "soubor": "animace/A_No.fbx",
+  "snimky": 76,
+  "delka_s": 2.5,
+  "smycka": true,
+  "k_cemu": "nesouhlas"
+ },
+ "Wait": {
+  "soubor": "animace/A_Wait.fbx",
+  "snimky": 76,
+  "delka_s": 2.5,
+  "smycka": true,
+  "k_cemu": "čekání se založenýma rukama"
+ },
+ "Dance": {
+  "soubor": "animace/A_Dance.fbx",
+  "snimky": 31,
+  "delka_s": 1.0,
+  "smycka": true,
+  "k_cemu": "tanec"
+ },
+ "SitDown": {
+  "soubor": "animace/A_SitDown.fbx",
+  "snimky": 40,
+  "delka_s": 1.3,
+  "smycka": false,
+  "k_cemu": "sednutí ze stoje, navazuje na Idle a Sit",
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
+ },
+ "StandUp": {
+  "soubor": "animace/A_StandUp.fbx",
+  "snimky": 32,
+  "delka_s": 1.033,
+  "smycka": false,
+  "k_cemu": "vstávání, navazuje na Sit a Idle",
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
+ },
+ "SitTalk": {
+  "soubor": "animace/A_SitTalk.fbx",
+  "snimky": 89,
+  "delka_s": 2.933,
+  "smycka": true,
+  "k_cemu": "rozhovor vsedě",
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
+ },
+ "WalkFormal": {
+  "soubor": "animace/A_WalkFormal.fbx",
+  "snimky": 41,
+  "delka_s": 1.333,
+  "smycka": true,
+  "k_cemu": "klidná vzpřímená chůze, chodci v obleku"
+ },
+ "Push": {
+  "soubor": "animace/A_Push.fbx",
+  "snimky": 81,
+  "delka_s": 2.667,
+  "smycka": true,
+  "k_cemu": "tlačení těžké věci nebo zaseklého vozíku"
+ },
+ "LeanRail": {
+  "soubor": "animace/A_LeanRail.fbx",
+  "snimky": 76,
+  "delka_s": 2.5,
+  "smycka": true,
+  "k_cemu": "opření o zábradlí, čekání na mostě nebo na zastávce"
+ },
+ "OpenToolbox": {
+  "soubor": "animace/A_OpenToolbox.fbx",
+  "snimky": 42,
+  "delka_s": 1.367,
+  "smycka": false,
+  "k_cemu": "sehne se a otevře bednu s nářadím"
+ },
+ "Measure": {
+  "soubor": "animace/A_Measure.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "měření multimetrem: oba hroty na svorkách v rozvaděči, pohled na displej a zpět",
+  "v_ruce": [
+   {
+    "model": "SM_Hrot_R",
+    "kost": "hand_r"
+   },
+   {
+    "model": "SM_Hrot_L",
+    "kost": "hand_l"
+   }
+  ],
+  "okoli_cm": {
+   "stena_y": 60.0
+  }
+ },
+ "MeterHold": {
+  "soubor": "animace/A_MeterHold.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "drží multimetr, otáčí voličem a čte hodnotu",
+  "v_ruce": [
+   {
+    "model": "SM_Multimetr",
+    "kost": "hand_l"
+   }
+  ]
+ },
+ "Screw": {
+  "soubor": "animace/A_Screw.fbx",
+  "snimky": 73,
+  "delka_s": 2.4,
+  "smycka": true,
+  "k_cemu": "šroubování šroubovákem do svorky nebo krabice před sebou",
+  "v_ruce": [
+   {
+    "model": "SM_Sroubovak",
+    "kost": "hand_r"
+   }
+  ],
+  "okoli_cm": {
+   "stena_y": 60.0
+  }
+ },
+ "Wire": {
+  "soubor": "animace/A_Wire.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "zapojování: rovná vodiče, zastrkává je do svorek a zatáhne za ně",
+  "v_ruce": [
+   {
+    "model": "SM_Vodic_R",
+    "kost": "hand_r"
+   },
+   {
+    "model": "SM_Vodic_L",
+    "kost": "hand_l"
+   }
+  ],
+  "okoli_cm": {
+   "stena_y": 60.0
+  }
+ },
+ "Crimp": {
+  "soubor": "animace/A_Crimp.fbx",
+  "snimky": 73,
+  "delka_s": 2.4,
+  "smycka": true,
+  "k_cemu": "krimpování a stříhání kabelu kleštěmi před sebou",
+  "v_ruce": [
+   {
+    "model": "SM_Kleste",
+    "kost": "hand_r"
+   },
+   {
+    "model": "SM_Vodic_L",
+    "kost": "hand_l"
+   }
+  ]
+ },
+ "Drill": {
+  "soubor": "animace/A_Drill.fbx",
+  "snimky": 49,
+  "delka_s": 1.6,
+  "smycka": true,
+  "k_cemu": "vrtání vrtačkou do zdi oběma rukama",
+  "v_ruce": [
+   {
+    "model": "SM_Vrtacka",
+    "kost": "hand_r"
+   }
+  ],
+  "okoli_cm": {
+   "stena_y": 68
+  }
+ },
+ "Breaker": {
+  "soubor": "animace/A_Breaker.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": false,
+  "k_cemu": "zapnutí nebo vypnutí jističe v rozvaděči",
+  "okoli_cm": {
+   "jistic": [
+    -8,
+    55,
+    144
+   ]
+  }
+ },
+ "Typing": {
+  "soubor": "animace/A_Typing.fbx",
+  "snimky": 91,
+  "delka_s": 3.0,
+  "smycka": true,
+  "k_cemu": "psaní na klávesnici nebo ovládání panelu vestoje"
+ },
+ "Tablet": {
+  "soubor": "animace/A_Tablet.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "kontrola schématu na tabletu, občas ťukne",
+  "v_ruce": [
+   {
+    "model": "SM_Tablet",
+    "kost": "hand_l"
+   }
+  ]
+ },
+ "RepairLoop": {
+  "soubor": "animace/A_RepairLoop.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "oprava zásuvky nebo krabice u podlahy vkleče, dokola",
+  "v_ruce": [
+   {
+    "model": "SM_Sroubovak",
+    "kost": "hand_r"
+   }
+  ],
+  "okoli_cm": {
+   "krabice": [
+    0,
+    70,
+    52
+   ]
+  }
+ },
+ "LadderUp": {
+  "soubor": "animace/A_LadderUp.fbx",
+  "snimky": 37,
+  "delka_s": 1.2,
+  "smycka": true,
+  "k_cemu": "lezení po žebříku nahoru, na místě; za jednu smyčku o 56 cm výš",
+  "okoli_cm": {
+   "zebrik_y": 37.0,
+   "prvni_pricka_z": 15,
+   "roztec_pricek": 28.0,
+   "posun_za_smycku": 56.0
+  }
+ },
+ "LadderDown": {
+  "soubor": "animace/A_LadderDown.fbx",
+  "snimky": 37,
+  "delka_s": 1.2,
+  "smycka": true,
+  "k_cemu": "lezení po žebříku dolů, na místě; za jednu smyčku o 56 cm níž",
+  "okoli_cm": {
+   "zebrik_y": 37.0,
+   "prvni_pricka_z": 15,
+   "roztec_pricek": 28.0,
+   "posun_za_smycku": -56.0
+  }
+ },
+ "LadderWork": {
+  "soubor": "animace/A_LadderWork.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "práce na žebříku: levá drží, pravá šroubuje nad hlavou",
+  "v_ruce": [
+   {
+    "model": "SM_Sroubovak",
+    "kost": "hand_r"
+   }
+  ],
+  "okoli_cm": {
+   "zebrik_y": 37.0,
+   "prvni_pricka_z": 15,
+   "roztec_pricek": 28.0,
+   "posun_za_smycku": 0.0
+  }
+ },
+ "CablePull": {
+  "soubor": "animace/A_CablePull.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": true,
+  "k_cemu": "tahání kabelu ručkováním"
+ },
+ "Shock": {
+  "soubor": "animace/A_Shock.fbx",
+  "snimky": 73,
+  "delka_s": 2.4,
+  "smycka": false,
+  "k_cemu": "ucuknutí po ráně: odtáhne ruku a třepe s ní"
+ },
+ "Flashlight": {
+  "soubor": "animace/A_Flashlight.fbx",
+  "snimky": 151,
+  "delka_s": 5.0,
+  "smycka": true,
+  "k_cemu": "svítí baterkou a rozhlíží se po tmavé místnosti",
+  "v_ruce": [
+   {
+    "model": "SM_Baterka",
+    "kost": "hand_r"
+   }
+  ]
+ },
+ "Drink": {
+  "soubor": "animace/A_Drink.fbx",
+  "snimky": 97,
+  "delka_s": 3.2,
+  "smycka": false,
+  "k_cemu": "napije se z hrnku",
+  "v_ruce": [
+   {
+    "model": "SM_Hrnek",
+    "kost": "hand_r"
+   }
+  ]
+ },
+ "DriveLeft": {
+  "soubor": "animace/A_DriveLeft.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": true,
+  "k_cemu": "řízení auta, volant doleva",
+  "okoli_cm": {
+   "volant_stred": [
+    0,
+    17.0,
+    93.0
+   ],
+   "volant_polomer": 18.5,
+   "sklon_od_svisle": 28
+  }
+ },
+ "DriveRight": {
+  "soubor": "animace/A_DriveRight.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": true,
+  "k_cemu": "řízení auta, volant doprava",
+  "okoli_cm": {
+   "volant_stred": [
+    0,
+    17.0,
+    93.0
+   ],
+   "volant_polomer": 18.5,
+   "sklon_od_svisle": 28
+  }
+ },
+ "DriveBus": {
+  "soubor": "animace/A_DriveBus.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "řízení autobusu a trolejbusu: velký ležatý volant, pohled do zrcátka",
+  "okoli_cm": {
+   "volant_stred": [
+    0,
+    17.0,
+    88.5
+   ],
+   "volant_polomer": 22.5,
+   "sklon_od_svisle": 62
+  }
+ },
+ "DriveTram": {
+  "soubor": "animace/A_DriveTram.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "řízení šaliny: levá ruka na jízdní páce, pravá na pultu, občas do zrcátka",
+  "okoli_cm": {
+   "paka": [
+    27,
+    13,
+    88
+   ]
+  }
+ },
+ "SitRide": {
+  "soubor": "animace/A_SitRide.fbx",
+  "snimky": 151,
+  "delka_s": 5.0,
+  "smycka": true,
+  "k_cemu": "sezení v MHD: tělo se houpe s vozem, kouká z okna",
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
+ },
+ "SitPhone": {
+  "soubor": "animace/A_SitPhone.fbx",
+  "snimky": 151,
+  "delka_s": 5.0,
+  "smycka": true,
+  "k_cemu": "sezení v MHD s mobilem v ruce",
+  "v_ruce": [
+   {
+    "model": "SM_Mobil",
+    "kost": "hand_r"
+   }
+  ],
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
+ },
+ "HoldPole": {
+  "soubor": "animace/A_HoldPole.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "stání v MHD, pravou rukou se drží svislé tyče a houpe se s vozem",
+  "okoli_cm": {
+   "tyc": [
+    -27.0,
+    33.0
+   ]
+  }
+ },
+ "HoldBar": {
+  "soubor": "animace/A_HoldBar.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "stání v MHD, drží se madla nad hlavou",
+  "okoli_cm": {
+   "madlo": [
+    -20,
+    20,
+    184
+   ]
+  }
+ },
+ "HoldBrake": {
+  "soubor": "animace/A_HoldBrake.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": false,
+  "k_cemu": "vůz zabrzdí: postava u tyče se předkloní, udělá krok a srovná se",
+  "okoli_cm": {
+   "tyc": [
+    -27.0,
+    33.0
+   ]
+  }
+ },
+ "Validate": {
+  "soubor": "animace/A_Validate.fbx",
+  "snimky": 67,
+  "delka_s": 2.2,
+  "smycka": false,
+  "k_cemu": "pípnutí karty na označovači ve voze nebo na zastávce",
+  "v_ruce": [
+   {
+    "model": "SM_Karta",
+    "kost": "hand_r"
+   }
+  ],
+  "okoli_cm": {
+   "oznacovac": [
+    -12,
+    52,
+    122
+   ]
+  }
+ },
+ "Hail": {
+  "soubor": "animace/A_Hail.fbx",
+  "snimky": 73,
+  "delka_s": 2.4,
+  "smycka": false,
+  "k_cemu": "mávnutí na přijíždějící spoj"
+ },
+ "RideWalk": {
+  "soubor": "animace/A_RideWalk.fbx",
+  "snimky": 46,
+  "delka_s": 1.5,
+  "smycka": true,
+  "k_cemu": "chůze uličkou jedoucího vozu: nohy víc od sebe, tělo vyrovnává houpání, ruce hledají oporu"
+ },
+ "HoldPoleL": {
+  "soubor": "animace/A_HoldPoleL.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "stání v MHD, levou rukou se drží svislé tyče",
+  "okoli_cm": {
+   "tyc": [
+    27.0,
+    33.0
+   ]
+  }
+ },
+ "HoldSeat": {
+  "soubor": "animace/A_HoldSeat.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "stání v uličce, pravou rukou se drží madla na opěradle sedadla",
+  "okoli_cm": {
+   "madlo": [
+    -33,
+    20,
+    103
+   ]
+  }
+ },
+ "SideStepL": {
+  "soubor": "animace/A_SideStepL.fbx",
+  "snimky": 31,
+  "delka_s": 1.0,
+  "smycka": true,
+  "k_cemu": "úkroky doleva mezi sedadly k místu u okna, na místě",
+  "okoli_cm": {
+   "posun_za_smycku": [
+    40.0,
+    0,
+    0
+   ]
+  }
+ },
+ "SideStepR": {
+  "soubor": "animace/A_SideStepR.fbx",
+  "snimky": 31,
+  "delka_s": 1.0,
+  "smycka": true,
+  "k_cemu": "úkroky doprava mezi sedadly k místu u okna, na místě",
+  "okoli_cm": {
+   "posun_za_smycku": [
+    -40.0,
+    0,
+    0
+   ]
+  }
+ },
+ "TurnL": {
+  "soubor": "animace/A_TurnL.fbx",
+  "snimky": 28,
+  "delka_s": 0.9,
+  "smycka": true,
+  "k_cemu": "otočení na místě o 90° doleva, třeba zády k sedadlu",
+  "okoli_cm": {
+   "otoceni_za_smycku": 90
+  }
+ },
+ "TurnR": {
+  "soubor": "animace/A_TurnR.fbx",
+  "snimky": 28,
+  "delka_s": 0.9,
+  "smycka": true,
+  "k_cemu": "otočení na místě o 90° doprava, třeba zády k sedadlu",
+  "okoli_cm": {
+   "otoceni_za_smycku": -90
+  }
+ },
+ "StairsUp": {
+  "soubor": "animace/A_StairsUp.fbx",
+  "snimky": 40,
+  "delka_s": 1.3,
+  "smycka": true,
+  "k_cemu": "schody nahoru do vozu, pravá ruka na madle, na místě; za jednu smyčku dva schody",
+  "okoli_cm": {
+   "posun_za_smycku": [
+    0,
+    56.0,
+    44.0
+   ],
+   "schod": [
+    28.0,
+    22.0
+   ]
+  }
+ },
+ "StairsDown": {
+  "soubor": "animace/A_StairsDown.fbx",
+  "snimky": 40,
+  "delka_s": 1.3,
+  "smycka": true,
+  "k_cemu": "schody dolů z vozu, pravá ruka na madle, na místě; za jednu smyčku dva schody",
+  "okoli_cm": {
+   "posun_za_smycku": [
+    0,
+    56.0,
+    -44.0
+   ],
+   "schod": [
+    28.0,
+    22.0
+   ]
+  }
+ },
+ "SitDoze": {
+  "soubor": "animace/A_SitDoze.fbx",
+  "snimky": 181,
+  "delka_s": 6.0,
+  "smycka": true,
+  "k_cemu": "cestující dřímá na sedadle, hlava mu padá a zase se narovná",
+  "okoli_cm": {
+   "sedak_z": 45.0,
+   "stred_sedaku_y": -27.0
+  }
+ },
+ "CarIn": {
+  "soubor": "animace/A_CarIn.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": false,
+  "k_cemu": "nasednutí do auta zleva: levá ruka na dveřích, pravá noha dovnitř, navazuje na Idle vedle auta a Drive",
+  "okoli_cm": {
+   "zacatek": [
+    74,
+    0,
+    0
+   ]
+  }
+ },
+ "CarOut": {
+  "soubor": "animace/A_CarOut.fbx",
+  "snimky": 55,
+  "delka_s": 1.8,
+  "smycka": false,
+  "k_cemu": "vystoupení z auta doleva, navazuje na Drive a Idle vedle auta",
+  "okoli_cm": {
+   "konec": [
+    74,
+    0,
+    0
+   ]
+  }
+ },
+ "Wave": {
+  "soubor": "animace/A_Wave.fbx",
+  "snimky": 73,
+  "delka_s": 2.4,
+  "smycka": false,
+  "k_cemu": "zamávání na pozdrav"
+ },
+ "Clap": {
+  "soubor": "animace/A_Clap.fbx",
+  "snimky": 49,
+  "delka_s": 1.6,
+  "smycka": true,
+  "k_cemu": "potlesk"
+ },
+ "ThumbsUp": {
+  "soubor": "animace/A_ThumbsUp.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": false,
+  "k_cemu": "palec nahoru"
+ },
+ "Cheer": {
+  "soubor": "animace/A_Cheer.fbx",
+  "snimky": 79,
+  "delka_s": 2.6,
+  "smycka": false,
+  "k_cemu": "radost po splněné misi: výskok s rukama nahoru a vítězná pěst"
+ },
+ "FistPump": {
+  "soubor": "animace/A_FistPump.fbx",
+  "snimky": 55,
+  "delka_s": 1.8,
+  "smycka": false,
+  "k_cemu": "krátké vítězné gesto pěstí"
+ },
+ "Facepalm": {
+  "soubor": "animace/A_Facepalm.fbx",
+  "snimky": 91,
+  "delka_s": 3.0,
+  "smycka": false,
+  "k_cemu": "plácnutí do čela, když se mise nepovede"
+ },
+ "Shrug": {
+  "soubor": "animace/A_Shrug.fbx",
+  "snimky": 55,
+  "delka_s": 1.8,
+  "smycka": false,
+  "k_cemu": "pokrčení rameny: nevím"
+ },
+ "Think": {
+  "soubor": "animace/A_Think.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "přemýšlení s rukou na bradě"
+ },
+ "Point": {
+  "soubor": "animace/A_Point.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": false,
+  "k_cemu": "ukázání směru dopředu"
+ },
+ "Handshake": {
+  "soubor": "animace/A_Handshake.fbx",
+  "snimky": 79,
+  "delka_s": 2.6,
+  "smycka": false,
+  "k_cemu": "podání ruky zákazníkovi"
+ },
+ "Listen": {
+  "soubor": "animace/A_Listen.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "poslouchá a přikyvuje, ruce sepnuté před sebou"
+ },
+ "Explain": {
+  "soubor": "animace/A_Explain.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "vysvětluje rukama, co je potřeba opravit"
+ },
+ "Complain": {
+  "soubor": "animace/A_Complain.fbx",
+  "snimky": 91,
+  "delka_s": 3.0,
+  "smycka": true,
+  "k_cemu": "rozčilený zákazník: rozhazuje rukama"
+ },
+ "HandsOnHips": {
+  "soubor": "animace/A_HandsOnHips.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "čekání s rukama v bok"
+ },
+ "Laugh": {
+  "soubor": "animace/A_Laugh.fbx",
+  "snimky": 73,
+  "delka_s": 2.4,
+  "smycka": true,
+  "k_cemu": "smích, chytá se za břicho"
+ },
+ "CheckWatch": {
+  "soubor": "animace/A_CheckWatch.fbx",
+  "snimky": 79,
+  "delka_s": 2.6,
+  "smycka": false,
+  "k_cemu": "podívá se na hodinky"
+ },
+ "Stretch": {
+  "soubor": "animace/A_Stretch.fbx",
+  "snimky": 103,
+  "delka_s": 3.4,
+  "smycka": false,
+  "k_cemu": "protáhnutí a zívnutí po dlouhé práci"
+ },
+ "Startled": {
+  "soubor": "animace/A_Startled.fbx",
+  "snimky": 49,
+  "delka_s": 1.6,
+  "smycka": false,
+  "k_cemu": "leknutí, když vypadne jistič"
+ },
+ "Bow": {
+  "soubor": "animace/A_Bow.fbx",
+  "snimky": 79,
+  "delka_s": 2.6,
+  "smycka": false,
+  "k_cemu": "poklona"
+ },
+ "Salute": {
+  "soubor": "animace/A_Salute.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": false,
+  "k_cemu": "zasalutování"
+ },
+ "RobotDance": {
+  "soubor": "animace/A_RobotDance.fbx",
+  "snimky": 121,
+  "delka_s": 4.0,
+  "smycka": true,
+  "k_cemu": "tanec robota, trhané pohyby"
+ },
+ "AirGuitar": {
+  "soubor": "animace/A_AirGuitar.fbx",
+  "snimky": 49,
+  "delka_s": 1.6,
+  "smycka": true,
+  "k_cemu": "kytara s multimetrem, taneček po misi"
+ },
+ "Disco": {
+  "soubor": "animace/A_Disco.fbx",
+  "snimky": 61,
+  "delka_s": 2.0,
+  "smycka": true,
+  "k_cemu": "disko: ruka střídavě nahoru a dolů, boky do rytmu"
+ },
+ "LookAround": {
+  "soubor": "animace/A_LookAround.fbx",
+  "snimky": 151,
+  "delka_s": 5.0,
+  "smycka": true,
+  "k_cemu": "rozhlíží se kolem sebe, hledá adresu"
+ },
+ "WalkPhone": {
+  "soubor": "animace/A_WalkPhone.fbx",
+  "snimky": 37,
+  "delka_s": 1.2,
+  "smycka": true,
+  "k_cemu": "chůze s očima v mobilu",
+  "v_ruce": [
+   {
+    "model": "SM_Mobil",
+    "kost": "hand_r"
+   }
+  ]
+ },
+ "WalkOld": {
+  "soubor": "animace/A_WalkOld.fbx",
+  "snimky": 52,
+  "delka_s": 1.7,
+  "smycka": true,
+  "k_cemu": "pomalá chůze staršího člověka s hůlkou v pravé ruce",
+  "v_ruce": [
+   {
+    "model": "SM_Hulka",
+    "kost": "hand_r"
+   }
+  ]
+ },
+ "WalkHurry": {
+  "soubor": "animace/A_WalkHurry.fbx",
+  "snimky": 27,
+  "delka_s": 0.867,
+  "smycka": true,
+  "k_cemu": "spěchá na spoj: rychlá chůze, předklon, kouká na hodinky"
+ },
+ "WalkBag": {
+  "soubor": "animace/A_WalkBag.fbx",
+  "snimky": 37,
+  "delka_s": 1.2,
+  "smycka": true,
+  "k_cemu": "chůze s taškou nebo kufříkem s nářadím v pravé ruce",
+  "v_ruce": [
+   {
+    "model": "SM_Kufrik",
+    "kost": "hand_r"
+   }
+  ]
+ },
+ "WalkHappy": {
+  "soubor": "animace/A_WalkHappy.fbx",
+  "snimky": 37,
+  "delka_s": 1.2,
+  "smycka": true,
+  "k_cemu": "veselá pružná chůze po splněné misi"
+ },
+ "WalkTired": {
+  "soubor": "animace/A_WalkTired.fbx",
+  "snimky": 49,
+  "delka_s": 1.6,
+  "smycka": true,
+  "k_cemu": "unavená chůze se svěšenými rameny"
+ }
+}

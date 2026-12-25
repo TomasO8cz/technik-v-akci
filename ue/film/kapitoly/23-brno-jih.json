@@ -1,0 +1,160 @@
+{
+ "id": "23-brno-jih",
+ "nazev": "Rozvodna Komárov",
+ "delka_s": 33.583,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 3.25,
+   "text": "Komárov, starý tovární areál.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 3.29,
+   "do": 6.65,
+   "text": "Má vlastní trafostanici a ta\nposlední měsíc hučí tak,",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 6.69,
+   "do": 9.41,
+   "text": "že si stěžují i lidé přes ulici.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 9.46,
+   "do": 12.28,
+   "text": "Transformátor je přece\njen kus železa a drát.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 12.32,
+   "do": 15.17,
+   "text": "Vezmeme klíče a utáhneme mu šrouby.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 15.22,
+   "do": 17.82,
+   "text": "Je tam 22 000 voltů, Viktore.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 17.86,
+   "do": 20.16,
+   "text": "Nikdo z nás bez doprovodu nevejde.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 20.2,
+   "do": 24.3,
+   "text": "Radka má klíče i oprávnění,\nJitka přijede z distribuce.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 24.35,
+   "do": 28.02,
+   "text": "A v tom samém areálu má mít\nSidiVolt servisní dílnu.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 28.07,
+   "do": 32.58,
+   "text": "Nejdřív bezpečnost, potom\ndetektivka. Přesně v tomhle pořadí.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "23-uvod-0",
+   "od": 0.7,
+   "delka": 8.41,
+   "kdo": "marta",
+   "text": "Komárov, starý tovární areál. Má vlastní trafostanici a ta poslední měsíc hučí tak, že si stěžují i lidé přes ulici."
+  },
+  {
+   "id": "23-uvod-1",
+   "od": 9.46,
+   "delka": 5.41,
+   "kdo": "viktor",
+   "text": "Transformátor je přece jen kus železa a drát. Vezmeme klíče a utáhneme mu šrouby."
+  },
+  {
+   "id": "23-uvod-2",
+   "od": 15.22,
+   "delka": 8.78,
+   "kdo": "marta",
+   "text": "Je tam 22 000 voltů, Viktore. Nikdo z nás bez doprovodu nevejde. Radka má klíče i oprávnění, Jitka přijede z distribuce."
+  },
+  {
+   "id": "23-uvod-3",
+   "od": 24.35,
+   "delka": 3.37,
+   "kdo": "ty",
+   "text": "A v tom samém areálu má mít SidiVolt servisní dílnu."
+  },
+  {
+   "id": "23-uvod-4",
+   "od": 28.07,
+   "delka": 4.21,
+   "kdo": "marta",
+   "text": "Nejdřív bezpečnost, potom detektivka. Přesně v tomhle pořadí."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "23-brno-jih_0.mp4",
+   "od": 0.15,
+   "delka": 4.625
+  },
+  {
+   "replika": "0b",
+   "soubor": "23-brno-jih_0.mp4",
+   "od": 5.375,
+   "delka": 4.667
+  },
+  {
+   "replika": "1",
+   "soubor": "23-brno-jih_1.mp4",
+   "od": 0.0,
+   "delka": 5.75
+  },
+  {
+   "replika": "2a",
+   "soubor": "23-brno-jih_1.mp4",
+   "od": 5.775,
+   "delka": 4.583
+  },
+  {
+   "replika": "2b",
+   "soubor": "23-brno-jih_1.mp4",
+   "od": 11.025,
+   "delka": 4.542
+  },
+  {
+   "replika": "3",
+   "soubor": "23-brno-jih_2.mp4",
+   "od": 0.0,
+   "delka": 3.708
+  },
+  {
+   "replika": "4",
+   "soubor": "23-brno-jih_2.mp4",
+   "od": 4.083,
+   "delka": 5.708
+  }
+ ]
+}

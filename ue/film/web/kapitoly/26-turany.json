@@ -1,0 +1,160 @@
+{
+ "id": "26-turany",
+ "nazev": "Panely u letiště",
+ "delka_s": 32.083,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 4.09,
+   "text": "Tuřany, menší solární\npark kousek od letiště.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 4.13,
+   "do": 8.24,
+   "text": "Přes dva tisíce panelů a trávu\nmezi nimi spásají ovce.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 8.29,
+   "do": 12.22,
+   "text": "Ovce? A my jedeme kvůli\npanelům, nebo kvůli vlně?",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 12.27,
+   "do": 13.48,
+   "text": "Kvůli konektorům.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 13.52,
+   "do": 17.24,
+   "text": "Lojza hlásí, že jedna řada\npanelů smrdí spálenou gumou.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 17.28,
+   "do": 19.39,
+   "text": "A ovce tam odmítají chodit.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 19.44,
+   "do": 23.22,
+   "text": "Chytré ovce. Panel vyrábí,\ndokud na něj svítí slunce.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 23.26,
+   "do": 25.72,
+   "text": "Vypínač na slunce nikdo nemá.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 25.77,
+   "do": 27.59,
+   "text": "A dnes je jasno a mráz.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 27.63,
+   "do": 31.09,
+   "text": "Takže rukavice, hlava\nstudená a žádný spěch.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "26-uvod-0",
+   "od": 0.7,
+   "delka": 7.24,
+   "kdo": "marta",
+   "text": "Tuřany, menší solární park kousek od letiště. Přes dva tisíce panelů a trávu mezi nimi spásají ovce."
+  },
+  {
+   "id": "26-uvod-1",
+   "od": 8.29,
+   "delka": 3.63,
+   "kdo": "viktor",
+   "text": "Ovce? A my jedeme kvůli panelům, nebo kvůli vlně?"
+  },
+  {
+   "id": "26-uvod-2",
+   "od": 12.27,
+   "delka": 6.82,
+   "kdo": "marta",
+   "text": "Kvůli konektorům. Lojza hlásí, že jedna řada panelů smrdí spálenou gumou. A ovce tam odmítají chodit."
+  },
+  {
+   "id": "26-uvod-3",
+   "od": 19.44,
+   "delka": 5.98,
+   "kdo": "ty",
+   "text": "Chytré ovce. Panel vyrábí, dokud na něj svítí slunce. Vypínač na slunce nikdo nemá."
+  },
+  {
+   "id": "26-uvod-4",
+   "od": 25.77,
+   "delka": 5.02,
+   "kdo": "marta",
+   "text": "A dnes je jasno a mráz. Takže rukavice, hlava studená a žádný spěch."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "26-turany_0.mp4",
+   "od": 0.15,
+   "delka": 4.042
+  },
+  {
+   "replika": "0b",
+   "soubor": "26-turany_0.mp4",
+   "od": 5.192,
+   "delka": 4.083
+  },
+  {
+   "replika": "1",
+   "soubor": "26-turany_1.mp4",
+   "od": 0.0,
+   "delka": 3.958
+  },
+  {
+   "replika": "2a",
+   "soubor": "26-turany_1.mp4",
+   "od": 4.483,
+   "delka": 3.583
+  },
+  {
+   "replika": "2b",
+   "soubor": "26-turany_1.mp4",
+   "od": 8.9,
+   "delka": 3.583
+  },
+  {
+   "replika": "3",
+   "soubor": "26-turany_2.mp4",
+   "od": 0.15,
+   "delka": 6.333
+  },
+  {
+   "replika": "4",
+   "soubor": "26-turany_2.mp4",
+   "od": 7.233,
+   "delka": 6.5
+  }
+ ]
+}

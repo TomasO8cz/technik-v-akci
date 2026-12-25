@@ -1,0 +1,139 @@
+{
+ "id": "04-vinohrady",
+ "nazev": "Zloděj hesel na sídlišti",
+ "delka_s": 26.5,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 3.24,
+   "text": "Vinohrady, sídliště nad Židenicemi.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 3.28,
+   "do": 7.58,
+   "text": "Lidem se seká internet a dvěma\nněkdo ukradl heslo k e-mailu.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 7.63,
+   "do": 10.8,
+   "text": "Klidně přiznám, že\no hádání hesel něco vím.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 10.84,
+   "do": 14.25,
+   "text": "Teď je to ale poprvé, co to\npoužiju na správné straně.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 14.3,
+   "do": 15.33,
+   "text": "Hodí se to.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 15.37,
+   "do": 18.75,
+   "text": "Musíme přemýšlet jako útočník,\nabychom ho předběhli.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 18.8,
+   "do": 21.98,
+   "text": "Wi-Fi je rádio. Kdo je\nv dosahu, ten ji slyší.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 22.02,
+   "do": 25.5,
+   "text": "O to víc záleží na\nšifrování a dobrém hesle.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "04-uvod-0",
+   "od": 0.7,
+   "delka": 6.58,
+   "kdo": "marta",
+   "text": "Vinohrady, sídliště nad Židenicemi. Lidem se seká internet a dvěma někdo ukradl heslo k e-mailu."
+  },
+  {
+   "id": "04-uvod-1",
+   "od": 7.63,
+   "delka": 6.32,
+   "kdo": "viktor",
+   "text": "Klidně přiznám, že o hádání hesel něco vím. Teď je to ale poprvé, co to použiju na správné straně."
+  },
+  {
+   "id": "04-uvod-2",
+   "od": 14.3,
+   "delka": 4.15,
+   "kdo": "ty",
+   "text": "Hodí se to. Musíme přemýšlet jako útočník, abychom ho předběhli."
+  },
+  {
+   "id": "04-uvod-3",
+   "od": 18.8,
+   "delka": 6.4,
+   "kdo": "marta",
+   "text": "Wi-Fi je rádio. Kdo je v dosahu, ten ji slyší. O to víc záleží na šifrování a dobrém hesle."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "04-vinohrady_0.mp4",
+   "od": 0.0,
+   "delka": 3.708
+  },
+  {
+   "replika": "0b",
+   "soubor": "04-vinohrady_0.mp4",
+   "od": 4.233,
+   "delka": 3.75
+  },
+  {
+   "replika": "1a",
+   "soubor": "04-vinohrady_0.mp4",
+   "od": 8.417,
+   "delka": 3.333
+  },
+  {
+   "replika": "1b",
+   "soubor": "04-vinohrady_0.mp4",
+   "od": 11.775,
+   "delka": 3.333
+  },
+  {
+   "replika": "2",
+   "soubor": "04-vinohrady_1.mp4",
+   "od": 0.0,
+   "delka": 4.5
+  },
+  {
+   "replika": "3a",
+   "soubor": "04-vinohrady_1.mp4",
+   "od": 4.9,
+   "delka": 3.917
+  },
+  {
+   "replika": "3b",
+   "soubor": "04-vinohrady_1.mp4",
+   "od": 10.275,
+   "delka": 3.958
+  }
+ ]
+}

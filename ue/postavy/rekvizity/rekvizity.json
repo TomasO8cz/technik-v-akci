@@ -1,0 +1,261 @@
+{
+ "materialy": {
+  "M_Cerna": {
+   "barva": [
+    0.02,
+    0.02,
+    0.022
+   ],
+   "drsnost": 0.55,
+   "kov": 0
+  },
+  "M_Seda": {
+   "barva": [
+    0.22,
+    0.23,
+    0.25
+   ],
+   "drsnost": 0.5,
+   "kov": 0
+  },
+  "M_Kov": {
+   "barva": [
+    0.62,
+    0.64,
+    0.67
+   ],
+   "drsnost": 0.28,
+   "kov": 1
+  },
+  "M_Cervena": {
+   "barva": [
+    0.62,
+    0.03,
+    0.03
+   ],
+   "drsnost": 0.45,
+   "kov": 0
+  },
+  "M_Zluta": {
+   "barva": [
+    0.86,
+    0.55,
+    0.02
+   ],
+   "drsnost": 0.45,
+   "kov": 0
+  },
+  "M_Tyrkys": {
+   "barva": [
+    0.0,
+    0.42,
+    0.46
+   ],
+   "drsnost": 0.45,
+   "kov": 0
+  },
+  "M_Bila": {
+   "barva": [
+    0.85,
+    0.85,
+    0.83
+   ],
+   "drsnost": 0.5,
+   "kov": 0
+  },
+  "M_Displej": {
+   "barva": [
+    0.38,
+    0.52,
+    0.34
+   ],
+   "drsnost": 0.25,
+   "kov": 0
+  },
+  "M_Obraz": {
+   "barva": [
+    0.03,
+    0.16,
+    0.3
+   ],
+   "drsnost": 0.15,
+   "kov": 0
+  },
+  "M_Drevo": {
+   "barva": [
+    0.3,
+    0.15,
+    0.06
+   ],
+   "drsnost": 0.6,
+   "kov": 0
+  },
+  "M_Med": {
+   "barva": [
+    0.72,
+    0.3,
+    0.12
+   ],
+   "drsnost": 0.35,
+   "kov": 1
+  },
+  "M_Modra": {
+   "barva": [
+    0.03,
+    0.12,
+    0.55
+   ],
+   "drsnost": 0.45,
+   "kov": 0
+  },
+  "M_Svetlo": {
+   "barva": [
+    1.0,
+    0.95,
+    0.75
+   ],
+   "drsnost": 0.2,
+   "kov": 0
+  }
+ },
+ "modely": {
+  "SM_Hrot_R": {
+   "soubor": "rekvizity/SM_Hrot_R.fbx",
+   "sloty": [
+    "M_Cervena",
+    "M_Kov"
+   ],
+   "kost": "hand_r"
+  },
+  "SM_Hrot_L": {
+   "soubor": "rekvizity/SM_Hrot_L.fbx",
+   "sloty": [
+    "M_Cerna",
+    "M_Kov"
+   ],
+   "kost": "hand_l"
+  },
+  "SM_Vodic_R": {
+   "soubor": "rekvizity/SM_Vodic_R.fbx",
+   "sloty": [
+    "M_Drevo",
+    "M_Med"
+   ],
+   "kost": "hand_r"
+  },
+  "SM_Vodic_L": {
+   "soubor": "rekvizity/SM_Vodic_L.fbx",
+   "sloty": [
+    "M_Modra",
+    "M_Med"
+   ],
+   "kost": "hand_l"
+  },
+  "SM_Multimetr": {
+   "soubor": "rekvizity/SM_Multimetr.fbx",
+   "sloty": [
+    "M_Zluta",
+    "M_Cerna",
+    "M_Displej",
+    "M_Seda",
+    "M_Bila",
+    "M_Cervena"
+   ],
+   "kost": "hand_l"
+  },
+  "SM_Sroubovak": {
+   "soubor": "rekvizity/SM_Sroubovak.fbx",
+   "sloty": [
+    "M_Tyrkys",
+    "M_Cerna",
+    "M_Kov"
+   ],
+   "kost": "hand_r"
+  },
+  "SM_Kleste": {
+   "soubor": "rekvizity/SM_Kleste.fbx",
+   "sloty": [
+    "M_Cervena",
+    "M_Kov"
+   ],
+   "kost": "hand_r"
+  },
+  "SM_Vrtacka": {
+   "soubor": "rekvizity/SM_Vrtacka.fbx",
+   "sloty": [
+    "M_Cerna",
+    "M_Tyrkys",
+    "M_Kov",
+    "M_Cervena"
+   ],
+   "kost": "hand_r"
+  },
+  "SM_Mobil": {
+   "soubor": "rekvizity/SM_Mobil.fbx",
+   "sloty": [
+    "M_Cerna",
+    "M_Obraz"
+   ],
+   "kost": "hand_r"
+  },
+  "SM_Tablet": {
+   "soubor": "rekvizity/SM_Tablet.fbx",
+   "sloty": [
+    "M_Cerna",
+    "M_Obraz",
+    "M_Bila",
+    "M_Zluta"
+   ],
+   "kost": "hand_l"
+  },
+  "SM_Baterka": {
+   "soubor": "rekvizity/SM_Baterka.fbx",
+   "sloty": [
+    "M_Cerna",
+    "M_Seda",
+    "M_Svetlo"
+   ],
+   "kost": "hand_r"
+  },
+  "SM_Hrnek": {
+   "soubor": "rekvizity/SM_Hrnek.fbx",
+   "sloty": [
+    "M_Tyrkys",
+    "M_Drevo"
+   ],
+   "kost": "hand_r"
+  },
+  "SM_Hulka": {
+   "soubor": "rekvizity/SM_Hulka.fbx",
+   "sloty": [
+    "M_Drevo",
+    "M_Cerna"
+   ],
+   "kost": "hand_r"
+  },
+  "SM_Kufrik": {
+   "soubor": "rekvizity/SM_Kufrik.fbx",
+   "sloty": [
+    "M_Cerna",
+    "M_Tyrkys",
+    "M_Kov"
+   ],
+   "kost": "hand_r"
+  },
+  "SM_Karta": {
+   "soubor": "rekvizity/SM_Karta.fbx",
+   "sloty": [
+    "M_Bila",
+    "M_Cervena"
+   ],
+   "kost": "hand_r"
+  },
+  "SM_Zebrik": {
+   "soubor": "rekvizity/SM_Zebrik.fbx",
+   "sloty": [
+    "M_Kov"
+   ],
+   "kost": null
+  }
+ }
+}

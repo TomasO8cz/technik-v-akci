@@ -1,0 +1,160 @@
+{
+ "id": "02-cernovice",
+ "nazev": "Kabely na Terase",
+ "delka_s": 35.292,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 4.33,
+   "text": "Černovická terasa. V novém\nskladu zhasínají kamery,",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 4.37,
+   "do": 9.05,
+   "text": "ve výrobě padá linka mezi halami\na knihovna je úplně bez sítě.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 9.1,
+   "do": 11.62,
+   "text": "A na krabici od kabelu je žlutý blesk.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 11.66,
+   "do": 13.97,
+   "text": "SidiVolt prodává i sítě!",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 14.02,
+   "do": 15.33,
+   "text": "Topologii už známe.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 15.37,
+   "do": 19.34,
+   "text": "Teď půjde o to, čím a přes\nco jsou ty hvězdy propojené.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 19.39,
+   "do": 23.66,
+   "text": "Přesně. Pasivní prvky jsou\nkabely, konektory a zásuvky.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 23.7,
+   "do": 27.53,
+   "text": "Aktivní prvky potřebují\nnapájení a se signálem pracují:",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 27.57,
+   "do": 30.22,
+   "text": "switch, router, přístupový bod.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 30.27,
+   "do": 34.28,
+   "text": "Viktore, dávej pozor. A ty\ndávej pozor na Viktora.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "02-uvod-0",
+   "od": 0.7,
+   "delka": 8.05,
+   "kdo": "marta",
+   "text": "Černovická terasa. V novém skladu zhasínají kamery, ve výrobě padá linka mezi halami a knihovna je úplně bez sítě."
+  },
+  {
+   "id": "02-uvod-1",
+   "od": 9.1,
+   "delka": 4.57,
+   "kdo": "viktor",
+   "text": "A na krabici od kabelu je žlutý blesk. SidiVolt prodává i sítě!"
+  },
+  {
+   "id": "02-uvod-2",
+   "od": 14.02,
+   "delka": 5.02,
+   "kdo": "ty",
+   "text": "Topologii už známe. Teď půjde o to, čím a přes co jsou ty hvězdy propojené."
+  },
+  {
+   "id": "02-uvod-3",
+   "od": 19.39,
+   "delka": 10.53,
+   "kdo": "marta",
+   "text": "Přesně. Pasivní prvky jsou kabely, konektory a zásuvky. Aktivní prvky potřebují napájení a se signálem pracují: switch, router, přístupový bod."
+  },
+  {
+   "id": "02-uvod-4",
+   "od": 30.27,
+   "delka": 3.71,
+   "kdo": "marta",
+   "text": "Viktore, dávej pozor. A ty dávej pozor na Viktora."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "02-cernovice_0.mp4",
+   "od": 0.15,
+   "delka": 4.458
+  },
+  {
+   "replika": "0b",
+   "soubor": "02-cernovice_0.mp4",
+   "od": 5.233,
+   "delka": 4.458
+  },
+  {
+   "replika": "1",
+   "soubor": "02-cernovice_0.mp4",
+   "od": 10.317,
+   "delka": 4.917
+  },
+  {
+   "replika": "2",
+   "soubor": "02-cernovice_1.mp4",
+   "od": 0.15,
+   "delka": 5.375
+  },
+  {
+   "replika": "3a",
+   "soubor": "02-cernovice_1.mp4",
+   "od": 6.375,
+   "delka": 5.458
+  },
+  {
+   "replika": "3b",
+   "soubor": "02-cernovice_3.mp4",
+   "od": 0.1,
+   "delka": 5.417
+  },
+  {
+   "replika": "4",
+   "soubor": "02-cernovice_2.mp4",
+   "od": 5.775,
+   "delka": 5.208
+  }
+ ]
+}

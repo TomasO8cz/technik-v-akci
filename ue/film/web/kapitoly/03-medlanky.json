@@ -1,0 +1,146 @@
+{
+ "id": "03-medlanky",
+ "nazev": "Adresy v technologickém parku",
+ "delka_s": 33.958,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 2.95,
+   "text": "Medlánky, technologický park.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 2.99,
+   "do": 7.82,
+   "text": "Herní studio má výpadky a sousední\nlaboratoř tvrdí, že za ně nemůže.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 7.87,
+   "do": 12.04,
+   "text": "Prý mají dva počítače v jedné\nsíti stejnou IP adresu.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 12.08,
+   "do": 14.94,
+   "text": "To je jako dva domy\ns jedním číslem popisným.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 14.99,
+   "do": 18.29,
+   "text": "Přesně tak. Pošťák pak\nneví, kam s dopisem.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 18.34,
+   "do": 21.38,
+   "text": "IPv4 adresa má 32 bitů.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 21.42,
+   "do": 28.2,
+   "text": "Píšeme ji jako čtyři čísla od 0 do\n255, protože každé z nich má 8 bitů.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 28.25,
+   "do": 32.94,
+   "text": "A pozor, u podsítí se dneska bude\ni počítat. Vezměte si papír.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "03-uvod-0",
+   "od": 0.7,
+   "delka": 6.82,
+   "kdo": "marta",
+   "text": "Medlánky, technologický park. Herní studio má výpadky a sousední laboratoř tvrdí, že za ně nemůže."
+  },
+  {
+   "id": "03-uvod-1",
+   "od": 7.87,
+   "delka": 6.77,
+   "kdo": "viktor",
+   "text": "Prý mají dva počítače v jedné síti stejnou IP adresu. To je jako dva domy s jedním číslem popisným."
+  },
+  {
+   "id": "03-uvod-2",
+   "od": 14.99,
+   "delka": 3.0,
+   "kdo": "ty",
+   "text": "Přesně tak. Pošťák pak neví, kam s dopisem."
+  },
+  {
+   "id": "03-uvod-3",
+   "od": 18.34,
+   "delka": 9.56,
+   "kdo": "marta",
+   "text": "IPv4 adresa má 32 bitů. Píšeme ji jako čtyři čísla od 0 do 255, protože každé z nich má 8 bitů."
+  },
+  {
+   "id": "03-uvod-4",
+   "od": 28.25,
+   "delka": 4.39,
+   "kdo": "marta",
+   "text": "A pozor, u podsítí se dneska bude i počítat. Vezměte si papír."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "03-medlanky_0.mp4",
+   "od": 0.15,
+   "delka": 3.833
+  },
+  {
+   "replika": "0b",
+   "soubor": "03-medlanky_0.mp4",
+   "od": 5.525,
+   "delka": 3.875
+  },
+  {
+   "replika": "1a",
+   "soubor": "03-medlanky_0.mp4",
+   "od": 10.067,
+   "delka": 3.542
+  },
+  {
+   "replika": "1b+2",
+   "soubor": "03-medlanky_1.mp4",
+   "od": 0.15,
+   "delka": 6.917
+  },
+  {
+   "replika": "3a",
+   "soubor": "03-medlanky_1.mp4",
+   "od": 8.608,
+   "delka": 4.958
+  },
+  {
+   "replika": "3b",
+   "soubor": "03-medlanky_2.mp4",
+   "od": 0.15,
+   "delka": 4.958
+  },
+  {
+   "replika": "4",
+   "soubor": "03-medlanky_2.mp4",
+   "od": 6.525,
+   "delka": 5.875
+  }
+ ]
+}

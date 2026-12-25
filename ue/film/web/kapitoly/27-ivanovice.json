@@ -1,0 +1,152 @@
+{
+ "id": "27-ivanovice",
+ "nazev": "Nabíječka u obchoďáku",
+ "delka_s": 33.792,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 3.92,
+   "text": "Ivanovice, obchodní\ncentrum na severu Brna.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 3.96,
+   "do": 9.54,
+   "text": "Slaví se tu den elektromobility, přijely\ndesítky aut a všechna chtějí nabíjet.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 9.59,
+   "do": 14.02,
+   "text": "Co je na tom složitého?\nZástrčka, zásuvka, káva, hotovo.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 14.07,
+   "do": 20.01,
+   "text": "Zástrčka pálí, zásuvka taky a káva se\nnevaří, protože vypadl hlavní jistič.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 20.06,
+   "do": 22.84,
+   "text": "Auto bere hodiny v kuse tolik co celý dům.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 22.88,
+   "do": 25.66,
+   "text": "Co u lampičky projde, tady shoří.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 25.71,
+   "do": 30.42,
+   "text": "A stánek se žlutým bleskem prodává\nkabely s padesátiprocentní slevou.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 30.46,
+   "do": 32.78,
+   "text": "Prosím, rychle a slušně.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "27-uvod-0",
+   "od": 0.7,
+   "delka": 8.54,
+   "kdo": "marta",
+   "text": "Ivanovice, obchodní centrum na severu Brna. Slaví se tu den elektromobility, přijely desítky aut a všechna chtějí nabíjet."
+  },
+  {
+   "id": "27-uvod-1",
+   "od": 9.59,
+   "delka": 4.13,
+   "kdo": "viktor",
+   "text": "Co je na tom složitého? Zástrčka, zásuvka, káva, hotovo."
+  },
+  {
+   "id": "27-uvod-2",
+   "od": 14.07,
+   "delka": 5.64,
+   "kdo": "marta",
+   "text": "Zástrčka pálí, zásuvka taky a káva se nevaří, protože vypadl hlavní jistič."
+  },
+  {
+   "id": "27-uvod-3",
+   "od": 20.06,
+   "delka": 5.3,
+   "kdo": "ty",
+   "text": "Auto bere hodiny v kuse tolik co celý dům. Co u lampičky projde, tady shoří."
+  },
+  {
+   "id": "27-uvod-4",
+   "od": 25.71,
+   "delka": 6.77,
+   "kdo": "marta",
+   "text": "A stánek se žlutým bleskem prodává kabely s padesátiprocentní slevou. Prosím, rychle a slušně."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "27-ivanovice_0.mp4",
+   "od": 0.0,
+   "delka": 4.708
+  },
+  {
+   "replika": "0b",
+   "soubor": "27-ivanovice_0.mp4",
+   "od": 5.042,
+   "delka": 4.708
+  },
+  {
+   "replika": "1",
+   "soubor": "27-ivanovice_0.mp4",
+   "od": 10.275,
+   "delka": 4.458
+  },
+  {
+   "replika": "2a",
+   "soubor": "27-ivanovice_1.mp4",
+   "od": 0.15,
+   "delka": 3.0
+  },
+  {
+   "replika": "2b",
+   "soubor": "27-ivanovice_1.mp4",
+   "od": 4.775,
+   "delka": 3.0
+  },
+  {
+   "replika": "3",
+   "soubor": "27-ivanovice_1.mp4",
+   "od": 9.417,
+   "delka": 5.667
+  },
+  {
+   "replika": "4a",
+   "soubor": "27-ivanovice_3.mp4",
+   "od": 0.1,
+   "delka": 4.125
+  },
+  {
+   "replika": "4b",
+   "soubor": "27-ivanovice_2.mp4",
+   "od": 5.233,
+   "delka": 4.125
+  }
+ ]
+}

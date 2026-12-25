@@ -1,0 +1,159 @@
+{
+ "id": "17-reckovice-mokra-hora",
+ "nazev": "Skleník řízený čipem",
+ "delka_s": 27.375,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 1.85,
+   "text": "Řečkovice.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 1.89,
+   "do": 6.17,
+   "text": "Alena pěstuje orchideje a od\nvčerejška jí skleník dělá, co chce.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 6.21,
+   "do": 9.8,
+   "text": "Světla, topení, voda, všechno najednou.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 9.85,
+   "do": 11.8,
+   "text": "Orchideje mají diskotéku.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 11.85,
+   "do": 15.82,
+   "text": "A Alena účet. Řídí to\nkrabička s mikrokontrolérem.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 15.86,
+   "do": 17.24,
+   "text": "Hádejte odkud.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 17.29,
+   "do": 19.58,
+   "text": "Z prázdného skladu v Chrlicích.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 19.63,
+   "do": 22.69,
+   "text": "Podívejte se na vstupy, senzory i program.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 22.73,
+   "do": 26.38,
+   "text": "A pozor, voda a elektřina\npod jednou střechou.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "17-uvod-0",
+   "od": 0.7,
+   "delka": 8.8,
+   "kdo": "marta",
+   "text": "Řečkovice. Alena pěstuje orchideje a od včerejška jí skleník dělá, co chce. Světla, topení, voda, všechno najednou."
+  },
+  {
+   "id": "17-uvod-1",
+   "od": 9.85,
+   "delka": 1.65,
+   "kdo": "viktor",
+   "text": "Orchideje mají diskotéku."
+  },
+  {
+   "id": "17-uvod-2",
+   "od": 11.85,
+   "delka": 5.09,
+   "kdo": "marta",
+   "text": "A Alena účet. Řídí to krabička s mikrokontrolérem. Hádejte odkud."
+  },
+  {
+   "id": "17-uvod-3",
+   "od": 17.29,
+   "delka": 1.99,
+   "kdo": "ty",
+   "text": "Z prázdného skladu v Chrlicích."
+  },
+  {
+   "id": "17-uvod-4",
+   "od": 19.63,
+   "delka": 6.45,
+   "kdo": "marta",
+   "text": "Podívejte se na vstupy, senzory i program. A pozor, voda a elektřina pod jednou střechou."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "17-reckovice-mokra-hora_0.mp4",
+   "od": 0.15,
+   "delka": 3.208
+  },
+  {
+   "replika": "0b",
+   "soubor": "17-reckovice-mokra-hora_0.mp4",
+   "od": 3.917,
+   "delka": 3.25
+  },
+  {
+   "replika": "0c",
+   "soubor": "17-reckovice-mokra-hora_0.mp4",
+   "od": 7.692,
+   "delka": 3.208
+  },
+  {
+   "replika": "1",
+   "soubor": "17-reckovice-mokra-hora_0.mp4",
+   "od": 11.442,
+   "delka": 2.0
+  },
+  {
+   "replika": "2",
+   "soubor": "17-reckovice-mokra-hora_1.mp4",
+   "od": 0.0,
+   "delka": 5.458
+  },
+  {
+   "replika": "3",
+   "soubor": "17-reckovice-mokra-hora_1.mp4",
+   "od": 5.233,
+   "delka": 2.333
+  },
+  {
+   "replika": "4a",
+   "soubor": "17-reckovice-mokra-hora_1.mp4",
+   "od": 9.375,
+   "delka": 3.958
+  },
+  {
+   "replika": "4b",
+   "soubor": "17-reckovice-mokra-hora_1.mp4",
+   "od": 12.983,
+   "delka": 3.958
+  }
+ ]
+}

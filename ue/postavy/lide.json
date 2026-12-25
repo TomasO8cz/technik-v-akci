@@ -1,0 +1,3973 @@
+{
+ "popis": "Náhodní lidé do města. Hra vybere člověka podle místa a typu, vylosuje měřítko a barvy. Postup je v README.",
+ "textura": "textury/T_Lide_BC.jpg",
+ "material": "M_Lide",
+ "seda_linearni": 0.515,
+ "oblasti": {
+  "vlasy": "R",
+  "vrch": "G",
+  "spodek": "B",
+  "doplnek": "A"
+ },
+ "pravidla": {
+  "sezona_zima": {
+   "zima": 0.92,
+   "lehke": 0.08
+  },
+  "sezona_leto": {
+   "zima": 0,
+   "lehke": 1
+  },
+  "sezona_uvnitr": {
+   "zima": 0.7,
+   "lehke": 0.3
+  },
+  "stejny_clovek_nejblize_m": 35,
+  "naposledy_neopakovat": 14,
+  "lod_m": [
+   0,
+   14,
+   35,
+   80
+  ],
+  "animace_rychlost": "skutečná rychlost / (rychlost pohybu × měřítko)",
+  "deti": "děti do 10 let jen ve dne a poblíž dospělého (do 6 m), večer po 20:00 vůbec",
+  "dvojice": "dva lidé 0,9 m proti sobě, jeden Talk, druhý Listen, po 4 až 8 s se vystřídají"
+ },
+ "rychlost_ms": {
+  "Walk": 0.97,
+  "WalkFormal": 0.97,
+  "WalkPhone": 1.07,
+  "WalkOld": 0.41,
+  "WalkHurry": 1.48,
+  "WalkBag": 1.07,
+  "WalkHappy": 1.07,
+  "WalkTired": 0.8,
+  "Run": 5.68,
+  "Carry": 0.67,
+  "RideWalk": 0.74
+ },
+ "typy": {
+  "zena": {
+   "meritko": [
+    0.92,
+    0.99
+   ],
+   "chuze": [
+    {
+     "pohyb": "Walk",
+     "vaha": 45,
+     "od_ms": 1.05,
+     "do_ms": 1.35
+    },
+    {
+     "pohyb": "WalkPhone",
+     "vaha": 15,
+     "od_ms": 0.95,
+     "do_ms": 1.15
+    },
+    {
+     "pohyb": "WalkHurry",
+     "vaha": 14,
+     "od_ms": 1.45,
+     "do_ms": 1.75
+    },
+    {
+     "pohyb": "WalkBag",
+     "vaha": 12,
+     "od_ms": 1.0,
+     "do_ms": 1.25
+    },
+    {
+     "pohyb": "WalkHappy",
+     "vaha": 8,
+     "od_ms": 1.1,
+     "do_ms": 1.35
+    },
+    {
+     "pohyb": "WalkTired",
+     "vaha": 6,
+     "od_ms": 0.75,
+     "do_ms": 0.95
+    }
+   ]
+  },
+  "muz": {
+   "meritko": [
+    0.97,
+    1.05
+   ],
+   "chuze": [
+    {
+     "pohyb": "Walk",
+     "vaha": 40,
+     "od_ms": 1.1,
+     "do_ms": 1.4
+    },
+    {
+     "pohyb": "WalkFormal",
+     "vaha": 12,
+     "od_ms": 1.05,
+     "do_ms": 1.3
+    },
+    {
+     "pohyb": "WalkPhone",
+     "vaha": 14,
+     "od_ms": 0.95,
+     "do_ms": 1.15
+    },
+    {
+     "pohyb": "WalkHurry",
+     "vaha": 16,
+     "od_ms": 1.5,
+     "do_ms": 1.85
+    },
+    {
+     "pohyb": "WalkBag",
+     "vaha": 10,
+     "od_ms": 1.05,
+     "do_ms": 1.3
+    },
+    {
+     "pohyb": "WalkTired",
+     "vaha": 8,
+     "od_ms": 0.75,
+     "do_ms": 0.95
+    }
+   ]
+  },
+  "seniorka": {
+   "meritko": [
+    0.87,
+    0.94
+   ],
+   "chuze": [
+    {
+     "pohyb": "WalkOld",
+     "vaha": 60,
+     "od_ms": 0.4,
+     "do_ms": 0.55
+    },
+    {
+     "pohyb": "WalkTired",
+     "vaha": 25,
+     "od_ms": 0.65,
+     "do_ms": 0.85
+    },
+    {
+     "pohyb": "WalkBag",
+     "vaha": 15,
+     "od_ms": 0.75,
+     "do_ms": 0.95
+    }
+   ]
+  },
+  "senior": {
+   "meritko": [
+    0.92,
+    0.99
+   ],
+   "chuze": [
+    {
+     "pohyb": "WalkOld",
+     "vaha": 60,
+     "od_ms": 0.4,
+     "do_ms": 0.55
+    },
+    {
+     "pohyb": "WalkTired",
+     "vaha": 30,
+     "od_ms": 0.65,
+     "do_ms": 0.85
+    },
+    {
+     "pohyb": "WalkFormal",
+     "vaha": 10,
+     "od_ms": 0.8,
+     "do_ms": 0.95
+    }
+   ]
+  },
+  "holka": {
+   "meritko": [
+    0.66,
+    0.82
+   ],
+   "chuze": [
+    {
+     "pohyb": "WalkHappy",
+     "vaha": 50,
+     "od_ms": 0.85,
+     "do_ms": 1.1
+    },
+    {
+     "pohyb": "Walk",
+     "vaha": 40,
+     "od_ms": 0.8,
+     "do_ms": 1.0
+    },
+    {
+     "pohyb": "Run",
+     "vaha": 10,
+     "od_ms": 2.6,
+     "do_ms": 3.2
+    }
+   ]
+  },
+  "kluk": {
+   "meritko": [
+    0.66,
+    0.84
+   ],
+   "chuze": [
+    {
+     "pohyb": "WalkHappy",
+     "vaha": 40,
+     "od_ms": 0.85,
+     "do_ms": 1.1
+    },
+    {
+     "pohyb": "Walk",
+     "vaha": 45,
+     "od_ms": 0.8,
+     "do_ms": 1.0
+    },
+    {
+     "pohyb": "Run",
+     "vaha": 15,
+     "od_ms": 2.6,
+     "do_ms": 3.2
+    }
+   ]
+  },
+  "student": {
+   "meritko": [
+    0.95,
+    1.03
+   ],
+   "chuze": [
+    {
+     "pohyb": "Walk",
+     "vaha": 35,
+     "od_ms": 1.1,
+     "do_ms": 1.35
+    },
+    {
+     "pohyb": "WalkPhone",
+     "vaha": 35,
+     "od_ms": 0.95,
+     "do_ms": 1.15
+    },
+    {
+     "pohyb": "WalkHappy",
+     "vaha": 15,
+     "od_ms": 1.1,
+     "do_ms": 1.35
+    },
+    {
+     "pohyb": "WalkTired",
+     "vaha": 10,
+     "od_ms": 0.75,
+     "do_ms": 0.95
+    },
+    {
+     "pohyb": "WalkHurry",
+     "vaha": 5,
+     "od_ms": 1.5,
+     "do_ms": 1.8
+    }
+   ]
+  },
+  "ridic": {
+   "meritko": [
+    0.96,
+    1.03
+   ],
+   "chuze": [
+    {
+     "pohyb": "WalkFormal",
+     "vaha": 60,
+     "od_ms": 1.0,
+     "do_ms": 1.25
+    },
+    {
+     "pohyb": "WalkTired",
+     "vaha": 40,
+     "od_ms": 0.75,
+     "do_ms": 0.95
+    }
+   ]
+  },
+  "revizor": {
+   "meritko": [
+    0.95,
+    1.03
+   ],
+   "chuze": [
+    {
+     "pohyb": "WalkFormal",
+     "vaha": 100,
+     "od_ms": 0.85,
+     "do_ms": 1.1
+    }
+   ]
+  },
+  "prodavac": {
+   "meritko": [
+    0.94,
+    1.02
+   ],
+   "chuze": [
+    {
+     "pohyb": "Walk",
+     "vaha": 100,
+     "od_ms": 0.9,
+     "do_ms": 1.2
+    }
+   ]
+  },
+  "straznik": {
+   "meritko": [
+    0.98,
+    1.05
+   ],
+   "chuze": [
+    {
+     "pohyb": "WalkFormal",
+     "vaha": 100,
+     "od_ms": 0.85,
+     "do_ms": 1.1
+    }
+   ]
+  },
+  "delnik": {
+   "meritko": [
+    0.96,
+    1.04
+   ],
+   "chuze": [
+    {
+     "pohyb": "Walk",
+     "vaha": 60,
+     "od_ms": 0.95,
+     "do_ms": 1.2
+    },
+    {
+     "pohyb": "Carry",
+     "vaha": 40,
+     "od_ms": 0.6,
+     "do_ms": 0.75
+    }
+   ]
+  }
+ },
+ "mista": {
+  "chodnik": {
+   "popis": "ulice a chodníky",
+   "typy": {
+    "zena": 30,
+    "muz": 30,
+    "seniorka": 8,
+    "senior": 8,
+    "holka": 3,
+    "kluk": 3,
+    "student": 14,
+    "delnik": 2,
+    "straznik": 1,
+    "prodavac": 1
+   },
+   "chodi": 0.93,
+   "na_100m": 5,
+   "stoji": [
+    {
+     "pohyb": "Phone",
+     "vaha": 40
+    },
+    {
+     "pohyb": "LookAround",
+     "vaha": 25
+    },
+    {
+     "pohyb": "Talk",
+     "vaha": 20
+    },
+    {
+     "pohyb": "CheckWatch",
+     "vaha": 15
+    }
+   ],
+   "dvojice": 0.12
+  },
+  "zastavka": {
+   "popis": "nástupiště a okolí označníku",
+   "typy": {
+    "zena": 30,
+    "muz": 28,
+    "seniorka": 12,
+    "senior": 9,
+    "holka": 3,
+    "kluk": 3,
+    "student": 15
+   },
+   "chodi": 0.12,
+   "pocet": [
+    1,
+    9
+   ],
+   "stoji": [
+    {
+     "pohyb": "Wait",
+     "vaha": 28
+    },
+    {
+     "pohyb": "Phone",
+     "vaha": 28
+    },
+    {
+     "pohyb": "LookAround",
+     "vaha": 14
+    },
+    {
+     "pohyb": "CheckWatch",
+     "vaha": 10
+    },
+    {
+     "pohyb": "Idle",
+     "vaha": 8
+    },
+    {
+     "pohyb": "HandsOnHips",
+     "vaha": 4
+    },
+    {
+     "pohyb": "Drink",
+     "vaha": 4
+    },
+    {
+     "pohyb": "Stretch",
+     "vaha": 2
+    }
+   ],
+   "dvojice": 0.18,
+   "prijezd": [
+    {
+     "pohyb": "LookAround",
+     "vaha": 70
+    },
+    {
+     "pohyb": "Hail",
+     "vaha": 10
+    },
+    {
+     "pohyb": "Point",
+     "vaha": 20
+    }
+   ],
+   "jen_smyslene": "Hail jen u zastávky na znamení a jen jeden člověk"
+  },
+  "ve_voze": {
+   "popis": "uvnitř šaliny, autobusu a trolejbusu",
+   "typy": {
+    "zena": 29,
+    "muz": 27,
+    "seniorka": 12,
+    "senior": 9,
+    "holka": 4,
+    "kluk": 4,
+    "student": 14,
+    "revizor": 1
+   },
+   "sedi": [
+    {
+     "pohyb": "SitRide",
+     "vaha": 52
+    },
+    {
+     "pohyb": "SitPhone",
+     "vaha": 30
+    },
+    {
+     "pohyb": "SitTalk",
+     "vaha": 12
+    },
+    {
+     "pohyb": "SitDoze",
+     "vaha": 6
+    }
+   ],
+   "stoji": [
+    {
+     "pohyb": "HoldPole",
+     "vaha": 34
+    },
+    {
+     "pohyb": "HoldPoleL",
+     "vaha": 26
+    },
+    {
+     "pohyb": "HoldBar",
+     "vaha": 20
+    },
+    {
+     "pohyb": "HoldSeat",
+     "vaha": 14
+    },
+    {
+     "pohyb": "Phone",
+     "vaha": 6
+    }
+   ],
+   "brzdeni": "HoldBrake",
+   "nastup": [
+    "Walk",
+    "Validate"
+   ],
+   "schody": [
+    "StairsUp",
+    "StairsDown"
+   ],
+   "ulicka": "RideWalk",
+   "k_oknu": [
+    "SideStepL",
+    "SideStepR"
+   ],
+   "otocka": [
+    "TurnL",
+    "TurnR"
+   ],
+   "usednuti": [
+    "SitDown",
+    "StandUp"
+   ],
+   "prednost_sedadla": [
+    "seniorka",
+    "senior"
+   ],
+   "obsazenost": {
+    "rano": [
+     0.5,
+     0.95
+    ],
+    "den": [
+     0.2,
+     0.6
+    ],
+    "vecer": [
+     0.05,
+     0.3
+    ]
+   }
+  },
+  "namesti": {
+   "popis": "náměstí Svobody, Zelný trh, nádraží, trhy",
+   "typy": {
+    "zena": 30,
+    "muz": 29,
+    "seniorka": 8,
+    "senior": 8,
+    "holka": 5,
+    "kluk": 5,
+    "student": 12,
+    "straznik": 2,
+    "delnik": 1
+   },
+   "chodi": 0.62,
+   "na_100m2": 1.2,
+   "stoji": [
+    {
+     "pohyb": "Talk",
+     "vaha": 22
+    },
+    {
+     "pohyb": "Listen",
+     "vaha": 14
+    },
+    {
+     "pohyb": "Phone",
+     "vaha": 18
+    },
+    {
+     "pohyb": "LookAround",
+     "vaha": 14
+    },
+    {
+     "pohyb": "Laugh",
+     "vaha": 8
+    },
+    {
+     "pohyb": "Drink",
+     "vaha": 10
+    },
+    {
+     "pohyb": "Point",
+     "vaha": 5
+    },
+    {
+     "pohyb": "Clap",
+     "vaha": 3
+    },
+    {
+     "pohyb": "Explain",
+     "vaha": 6
+    }
+   ],
+   "dvojice": 0.35
+  },
+  "u_skoly": {
+   "popis": "do 80 m od školy",
+   "typy": {
+    "student": 48,
+    "holka": 14,
+    "kluk": 14,
+    "zena": 12,
+    "muz": 9,
+    "seniorka": 3
+   },
+   "chodi": 0.55,
+   "casy": [
+    "7:20-8:05",
+    "12:30-15:30"
+   ],
+   "stoji": [
+    {
+     "pohyb": "Talk",
+     "vaha": 26
+    },
+    {
+     "pohyb": "Phone",
+     "vaha": 24
+    },
+    {
+     "pohyb": "Laugh",
+     "vaha": 14
+    },
+    {
+     "pohyb": "Listen",
+     "vaha": 12
+    },
+    {
+     "pohyb": "Wave",
+     "vaha": 8
+    },
+    {
+     "pohyb": "Shrug",
+     "vaha": 5
+    },
+    {
+     "pohyb": "Drink",
+     "vaha": 6
+    },
+    {
+     "pohyb": "LookAround",
+     "vaha": 5
+    }
+   ],
+   "dvojice": 0.5
+  },
+  "obchod": {
+   "popis": "před obchodem a u pultu",
+   "typy": {
+    "zena": 36,
+    "muz": 28,
+    "seniorka": 14,
+    "senior": 8,
+    "student": 9,
+    "prodavac": 5
+   },
+   "chodi": 0.5,
+   "stoji": [
+    {
+     "pohyb": "LookAround",
+     "vaha": 40
+    },
+    {
+     "pohyb": "Phone",
+     "vaha": 25
+    },
+    {
+     "pohyb": "Talk",
+     "vaha": 20
+    },
+    {
+     "pohyb": "Think",
+     "vaha": 15
+    }
+   ],
+   "dvojice": 0.2
+  },
+  "stavba": {
+   "popis": "výkopy a opravy sítí",
+   "typy": {
+    "delnik": 100
+   },
+   "chodi": 0.3,
+   "pocet": [
+    2,
+    4
+   ],
+   "stoji": [
+    {
+     "pohyb": "RepairLoop",
+     "vaha": 30
+    },
+    {
+     "pohyb": "CablePull",
+     "vaha": 20
+    },
+    {
+     "pohyb": "HandsOnHips",
+     "vaha": 15
+    },
+    {
+     "pohyb": "Point",
+     "vaha": 15
+    },
+    {
+     "pohyb": "Drill",
+     "vaha": 10
+    },
+    {
+     "pohyb": "Drink",
+     "vaha": 10
+    }
+   ],
+   "dvojice": 0
+  }
+ },
+ "prace": {
+  "ridic": {
+   "kde": "v kabině vozu DPMB, na konečné vedle vozu",
+   "pohyby": {
+    "salina": "DriveTram",
+    "autobus": "DriveBus",
+    "trolejbus": "DriveBus"
+   },
+   "prestavka": [
+    "Drink",
+    "Phone",
+    "Stretch",
+    "Talk"
+   ]
+  },
+  "revizor": {
+   "kde": "ve voze, dvojice, nejvýš v jednom z dvaceti spojů",
+   "pohyby": [
+    "WalkFormal",
+    "Talk",
+    "Listen",
+    "Yes",
+    "No",
+    "HoldPole"
+   ]
+  },
+  "prodavac": {
+   "kde": "za pultem nebo před obchodem",
+   "pohyby": [
+    "Idle",
+    "Talk",
+    "Explain",
+    "Yes",
+    "Wave",
+    "HandsOnHips"
+   ]
+  },
+  "straznik": {
+   "kde": "náměstí, okolí nádraží, u školy na přechodu",
+   "pohyby": [
+    "WalkFormal",
+    "LookAround",
+    "HandsOnHips",
+    "Talk",
+    "Point",
+    "Salute"
+   ]
+  },
+  "delnik": {
+   "kde": "výkopy, opravy tratí a rozvaděčů",
+   "pohyby": [
+    "RepairLoop",
+    "CablePull",
+    "Drill",
+    "Carry",
+    "Point"
+   ]
+  }
+ },
+ "lide": [
+  {
+   "id": "Zena01",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena01.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9835,
+   "vyska_cm": 179.2
+  },
+  {
+   "id": "Zena02",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena02.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9841,
+   "vyska_cm": 171.8
+  },
+  {
+   "id": "Zena03",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena03.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#8d8983"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10698,
+   "vyska_cm": 174.2
+  },
+  {
+   "id": "Zena04",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena04.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 11237,
+   "vyska_cm": 172.2
+  },
+  {
+   "id": "Zena05",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena05.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9907,
+   "vyska_cm": 175.6
+  },
+  {
+   "id": "Zena06",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena06.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#8d8983"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9670,
+   "vyska_cm": 173.7
+  },
+  {
+   "id": "Zena07",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena07.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#14100f",
+     "#1c1613",
+     "#241a16"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10886,
+   "vyska_cm": 172.7
+  },
+  {
+   "id": "Zena08",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena08.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#14100f",
+     "#1c1613",
+     "#241a16"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9479,
+   "vyska_cm": 176.6
+  },
+  {
+   "id": "Zena09",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena09.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#7a4a78",
+     "#d48a94",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9530,
+   "vyska_cm": 173.6
+  },
+  {
+   "id": "Zena10",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena10.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#8d8983"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#7a4a78",
+     "#d48a94",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9791,
+   "vyska_cm": 173.3
+  },
+  {
+   "id": "Zena11",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena11.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#7a4a78",
+     "#d48a94",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10105,
+   "vyska_cm": 176.0
+  },
+  {
+   "id": "Zena12",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena12.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#23262c",
+     "#2a3350",
+     "#4a4d54",
+     "#5b4a3e",
+     "#6a6f78"
+    ],
+    "spodek": [
+     "#23262c",
+     "#2a3350",
+     "#4a4d54",
+     "#5b4a3e",
+     "#6a6f78"
+    ]
+   },
+   "oblek": true,
+   "trojuhelniky": 9528,
+   "vyska_cm": 174.7
+  },
+  {
+   "id": "Zena13",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena13.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#14100f",
+     "#1c1613",
+     "#241a16"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#7a4a78",
+     "#d48a94",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9781,
+   "vyska_cm": 173.6
+  },
+  {
+   "id": "Zena14",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena14.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#8d8983"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10608,
+   "vyska_cm": 175.4
+  },
+  {
+   "id": "Zena15",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena15.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10094,
+   "vyska_cm": 180.4
+  },
+  {
+   "id": "Zena16",
+   "typ": "zena",
+   "mesh": "lide/SK_Lide_Zena16.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#7a4a78",
+     "#d48a94",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10088,
+   "vyska_cm": 172.5
+  },
+  {
+   "id": "Muz01",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz01.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 8415,
+   "vyska_cm": 174.8
+  },
+  {
+   "id": "Muz02",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz02.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 11140,
+   "vyska_cm": 173.7
+  },
+  {
+   "id": "Muz03",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz03.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#8d8983"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10596,
+   "vyska_cm": 174.5
+  },
+  {
+   "id": "Muz04",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz04.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 7873,
+   "vyska_cm": 173.7
+  },
+  {
+   "id": "Muz05",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz05.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10821,
+   "vyska_cm": 175.6
+  },
+  {
+   "id": "Muz06",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz06.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 8102,
+   "vyska_cm": 175.6
+  },
+  {
+   "id": "Muz07",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz07.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#14100f",
+     "#1c1613",
+     "#241a16"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9691,
+   "vyska_cm": 174.8
+  },
+  {
+   "id": "Muz08",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz08.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#14100f",
+     "#1c1613",
+     "#241a16"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9335,
+   "vyska_cm": 175.6
+  },
+  {
+   "id": "Muz09",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz09.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10640,
+   "vyska_cm": 174.6
+  },
+  {
+   "id": "Muz10",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz10.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 8430,
+   "vyska_cm": 173.4
+  },
+  {
+   "id": "Muz11",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz11.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 8699,
+   "vyska_cm": 170.9
+  },
+  {
+   "id": "Muz12",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz12.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#8d8983"
+    ],
+    "vrch": [
+     "#23262c",
+     "#2a3350",
+     "#4a4d54",
+     "#5b4a3e",
+     "#6a6f78"
+    ],
+    "spodek": [
+     "#23262c",
+     "#2a3350",
+     "#4a4d54",
+     "#5b4a3e",
+     "#6a6f78"
+    ]
+   },
+   "oblek": true,
+   "trojuhelniky": 9534,
+   "vyska_cm": 174.5
+  },
+  {
+   "id": "Muz13",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz13.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9167,
+   "vyska_cm": 172.7
+  },
+  {
+   "id": "Muz14",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz14.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9715,
+   "vyska_cm": 171.9
+  },
+  {
+   "id": "Muz15",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz15.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#14100f",
+     "#1c1613",
+     "#241a16"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 7347,
+   "vyska_cm": 173.7
+  },
+  {
+   "id": "Muz16",
+   "typ": "muz",
+   "mesh": "lide/SK_Lide_Muz16.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 8258,
+   "vyska_cm": 175.3
+  },
+  {
+   "id": "Seniorka01",
+   "typ": "seniorka",
+   "mesh": "lide/SK_Lide_Seniorka01.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#8d8983",
+     "#a9a5a0",
+     "#c4c0ba",
+     "#dad7d1"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10622,
+   "vyska_cm": 176.5
+  },
+  {
+   "id": "Seniorka02",
+   "typ": "seniorka",
+   "mesh": "lide/SK_Lide_Seniorka02.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#8d8983",
+     "#a9a5a0",
+     "#c4c0ba",
+     "#dad7d1"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10594,
+   "vyska_cm": 176.9
+  },
+  {
+   "id": "Seniorka03",
+   "typ": "seniorka",
+   "mesh": "lide/SK_Lide_Seniorka03.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#8d8983",
+     "#a9a5a0",
+     "#c4c0ba",
+     "#dad7d1"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#7a4a78",
+     "#d48a94",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9431,
+   "vyska_cm": 174.4
+  },
+  {
+   "id": "Seniorka04",
+   "typ": "seniorka",
+   "mesh": "lide/SK_Lide_Seniorka04.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#8d8983",
+     "#a9a5a0",
+     "#c4c0ba",
+     "#dad7d1"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#3a3630",
+     "#5a5046",
+     "#2a2c30",
+     "#6b5f4d"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10994,
+   "vyska_cm": 177.4
+  },
+  {
+   "id": "Senior01",
+   "typ": "senior",
+   "mesh": "lide/SK_Lide_Senior01.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#3a3630",
+     "#5a5046",
+     "#2a2c30",
+     "#6b5f4d"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 8844,
+   "vyska_cm": 176.3
+  },
+  {
+   "id": "Senior02",
+   "typ": "senior",
+   "mesh": "lide/SK_Lide_Senior02.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#8d8983",
+     "#a9a5a0",
+     "#c4c0ba",
+     "#dad7d1"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 8028,
+   "vyska_cm": 175.0
+  },
+  {
+   "id": "Senior03",
+   "typ": "senior",
+   "mesh": "lide/SK_Lide_Senior03.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 8330,
+   "vyska_cm": 171.2
+  },
+  {
+   "id": "Senior04",
+   "typ": "senior",
+   "mesh": "lide/SK_Lide_Senior04.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#3a3630",
+     "#5a5046",
+     "#2a2c30",
+     "#6b5f4d"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9346,
+   "vyska_cm": 175.4
+  },
+  {
+   "id": "Holka01",
+   "typ": "holka",
+   "mesh": "lide/SK_Lide_Holka01.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#d23c3c",
+     "#2f73c4",
+     "#f0a62a",
+     "#3a9a5c",
+     "#8a4fb0",
+     "#e0608c",
+     "#28a0a8",
+     "#2b3a63",
+     "#e8703a"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 11482,
+   "vyska_cm": 183.0
+  },
+  {
+   "id": "Holka02",
+   "typ": "holka",
+   "mesh": "lide/SK_Lide_Holka02.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#d23c3c",
+     "#2f73c4",
+     "#f0a62a",
+     "#3a9a5c",
+     "#8a4fb0",
+     "#e0608c",
+     "#28a0a8",
+     "#2b3a63",
+     "#e8703a"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9521,
+   "vyska_cm": 178.5
+  },
+  {
+   "id": "Holka03",
+   "typ": "holka",
+   "mesh": "lide/SK_Lide_Holka03.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#14100f",
+     "#1c1613",
+     "#241a16"
+    ],
+    "vrch": [
+     "#d23c3c",
+     "#2f73c4",
+     "#f0a62a",
+     "#3a9a5c",
+     "#8a4fb0",
+     "#e0608c",
+     "#28a0a8",
+     "#2b3a63",
+     "#e8703a"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 11395,
+   "vyska_cm": 177.9
+  },
+  {
+   "id": "Holka04",
+   "typ": "holka",
+   "mesh": "lide/SK_Lide_Holka04.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#d23c3c",
+     "#2f73c4",
+     "#f0a62a",
+     "#3a9a5c",
+     "#8a4fb0",
+     "#e0608c",
+     "#28a0a8",
+     "#2b3a63",
+     "#e8703a"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9168,
+   "vyska_cm": 178.6
+  },
+  {
+   "id": "Kluk01",
+   "typ": "kluk",
+   "mesh": "lide/SK_Lide_Kluk01.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#d23c3c",
+     "#2f73c4",
+     "#f0a62a",
+     "#3a9a5c",
+     "#8a4fb0",
+     "#e0608c",
+     "#28a0a8",
+     "#2b3a63",
+     "#e8703a"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10114,
+   "vyska_cm": 185.5
+  },
+  {
+   "id": "Kluk02",
+   "typ": "kluk",
+   "mesh": "lide/SK_Lide_Kluk02.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#d23c3c",
+     "#2f73c4",
+     "#f0a62a",
+     "#3a9a5c",
+     "#8a4fb0",
+     "#e0608c",
+     "#28a0a8",
+     "#2b3a63",
+     "#e8703a"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10124,
+   "vyska_cm": 179.6
+  },
+  {
+   "id": "Kluk03",
+   "typ": "kluk",
+   "mesh": "lide/SK_Lide_Kluk03.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#d23c3c",
+     "#2f73c4",
+     "#f0a62a",
+     "#3a9a5c",
+     "#8a4fb0",
+     "#e0608c",
+     "#28a0a8",
+     "#2b3a63",
+     "#e8703a"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9170,
+   "vyska_cm": 180.1
+  },
+  {
+   "id": "Kluk04",
+   "typ": "kluk",
+   "mesh": "lide/SK_Lide_Kluk04.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#14100f",
+     "#1c1613",
+     "#241a16"
+    ],
+    "vrch": [
+     "#d23c3c",
+     "#2f73c4",
+     "#f0a62a",
+     "#3a9a5c",
+     "#8a4fb0",
+     "#e0608c",
+     "#28a0a8",
+     "#2b3a63",
+     "#e8703a"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9818,
+   "vyska_cm": 180.7
+  },
+  {
+   "id": "Student01",
+   "typ": "student",
+   "mesh": "lide/SK_Lide_Student01.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#7b3fa0",
+     "#2f7f8f",
+     "#c04a78",
+     "#a03028"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 12457,
+   "vyska_cm": 175.6
+  },
+  {
+   "id": "Student02",
+   "typ": "student",
+   "mesh": "lide/SK_Lide_Student02.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#7b3fa0",
+     "#2f7f8f",
+     "#c04a78",
+     "#a03028"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 8732,
+   "vyska_cm": 175.3
+  },
+  {
+   "id": "Studentka01",
+   "typ": "student",
+   "mesh": "lide/SK_Lide_Studentka01.fbx",
+   "sezona": "lehke",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#7b3fa0",
+     "#2f7f8f",
+     "#c04a78",
+     "#a03028"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33",
+     "#24406b",
+     "#4f7fa8",
+     "#8fb0c4",
+     "#4b6b4a",
+     "#a8b58a",
+     "#b04438",
+     "#d9a43b",
+     "#7a4a78",
+     "#d48a94",
+     "#3c4a5c",
+     "#8a7a66"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 11348,
+   "vyska_cm": 175.3
+  },
+  {
+   "id": "Studentka02",
+   "typ": "student",
+   "mesh": "lide/SK_Lide_Studentka02.fbx",
+   "sezona": "zima",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#7b3fa0",
+     "#2f7f8f",
+     "#c04a78",
+     "#a03028"
+    ],
+    "vrch": [
+     "#1e2126",
+     "#2b3140",
+     "#24304e",
+     "#3a4048",
+     "#5a5f66",
+     "#3f4a35",
+     "#5b5636",
+     "#6e2430",
+     "#8c2f2f",
+     "#a8662b",
+     "#b98a3a",
+     "#2f5a5f",
+     "#3d6e8c",
+     "#7c6a58",
+     "#b8a98f",
+     "#d9d4c8",
+     "#6b4a6e",
+     "#a34d63"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038",
+     "#3b3f47",
+     "#4a4238",
+     "#6b5f4d",
+     "#8a7c65",
+     "#2a3148"
+    ],
+    "doplnek": [
+     "#1f2227",
+     "#8c2f2f",
+     "#c23b3b",
+     "#d9a43b",
+     "#2f5a8c",
+     "#3f7d6a",
+     "#e6e0d2",
+     "#7a6a9a",
+     "#b9b4a8",
+     "#6b4a35",
+     "#d07a3a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 11392,
+   "vyska_cm": 181.0
+  },
+  {
+   "id": "RidicMHD01",
+   "typ": "ridic",
+   "mesh": "lide/SK_Lide_RidicMHD01.fbx",
+   "sezona": "vzdy",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#8d8983"
+    ],
+    "vrch": [
+     "#a9c4dc",
+     "#dfe6ec"
+    ],
+    "spodek": [
+     "#20283a"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 12129,
+   "vyska_cm": 174.6
+  },
+  {
+   "id": "RidicMHD02",
+   "typ": "ridic",
+   "mesh": "lide/SK_Lide_RidicMHD02.fbx",
+   "sezona": "vzdy",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#8d8983"
+    ],
+    "vrch": [
+     "#a9c4dc",
+     "#dfe6ec"
+    ],
+    "spodek": [
+     "#20283a"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 12000,
+   "vyska_cm": 173.9
+  },
+  {
+   "id": "Revizor01",
+   "typ": "revizor",
+   "mesh": "lide/SK_Lide_Revizor01.fbx",
+   "sezona": "vzdy",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#2c3138",
+     "#3a4048",
+     "#2b3140"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10883,
+   "vyska_cm": 174.3
+  },
+  {
+   "id": "Revizor02",
+   "typ": "revizor",
+   "mesh": "lide/SK_Lide_Revizor02.fbx",
+   "sezona": "vzdy",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#2c3138",
+     "#3a4048",
+     "#2b3140"
+    ],
+    "spodek": [
+     "#1f2126",
+     "#2c3038"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10967,
+   "vyska_cm": 174.7
+  },
+  {
+   "id": "Prodavac01",
+   "typ": "prodavac",
+   "mesh": "lide/SK_Lide_Prodavac01.fbx",
+   "sezona": "vzdy",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#3f7d4a",
+     "#b03a34",
+     "#2f5a8c",
+     "#d07a3a"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 8474,
+   "vyska_cm": 172.7
+  },
+  {
+   "id": "Prodavac02",
+   "typ": "prodavac",
+   "mesh": "lide/SK_Lide_Prodavac02.fbx",
+   "sezona": "vzdy",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#8d8983"
+    ],
+    "vrch": [
+     "#f0efea",
+     "#d5d8db",
+     "#2a2d33"
+    ],
+    "spodek": [
+     "#2b3a55",
+     "#39496b",
+     "#4a6088",
+     "#6a82a6",
+     "#23262d",
+     "#55585e"
+    ],
+    "doplnek": [
+     "#3f7d4a",
+     "#b03a34",
+     "#2f5a8c",
+     "#d07a3a"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9671,
+   "vyska_cm": 172.6
+  },
+  {
+   "id": "Straznik01",
+   "typ": "straznik",
+   "mesh": "lide/SK_Lide_Straznik01.fbx",
+   "sezona": "vzdy",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#1c2438"
+    ],
+    "spodek": [
+     "#1b2130"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9227,
+   "vyska_cm": 175.2
+  },
+  {
+   "id": "Straznik02",
+   "typ": "straznik",
+   "mesh": "lide/SK_Lide_Straznik02.fbx",
+   "sezona": "vzdy",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#1c2438"
+    ],
+    "spodek": [
+     "#1b2130"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 9836,
+   "vyska_cm": 174.7
+  },
+  {
+   "id": "Delnik01",
+   "typ": "delnik",
+   "mesh": "lide/SK_Lide_Delnik01.fbx",
+   "sezona": "vzdy",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#e8e6e0",
+     "#5a5f66",
+     "#2a2d33"
+    ],
+    "spodek": [
+     "#2f5590",
+     "#34495e",
+     "#c4682a",
+     "#4a4f57"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 11920,
+   "vyska_cm": 177.1
+  },
+  {
+   "id": "Delnik02",
+   "typ": "delnik",
+   "mesh": "lide/SK_Lide_Delnik02.fbx",
+   "sezona": "vzdy",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20"
+    ],
+    "vrch": [
+     "#3a4048",
+     "#24304e",
+     "#4a4238"
+    ],
+    "spodek": [
+     "#2c3038",
+     "#4a4238",
+     "#34495e"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 10026,
+   "vyska_cm": 175.8
+  },
+  {
+   "id": "Delnik03",
+   "typ": "delnik",
+   "mesh": "lide/SK_Lide_Delnik03.fbx",
+   "sezona": "vzdy",
+   "barvy": {
+    "vlasy": [
+     "#1c1613",
+     "#2a1d15",
+     "#3b2a1e",
+     "#4d3524",
+     "#5f432b",
+     "#7a5636",
+     "#9a7347",
+     "#b8925c",
+     "#7d3b20",
+     "#8d8983"
+    ],
+    "vrch": [
+     "#3a4048",
+     "#24304e",
+     "#4a4238"
+    ],
+    "spodek": [
+     "#2c3038",
+     "#4a4238",
+     "#34495e"
+    ]
+   },
+   "oblek": false,
+   "trojuhelniky": 11508,
+   "vyska_cm": 175.2
+  }
+ ],
+ "veci": {
+  "SM_Mobil": [
+   "#272729",
+   "#306f95"
+  ],
+  "SM_Hrnek": [
+   "#00adb5",
+   "#956c45"
+  ],
+  "SM_Hulka": [
+   "#956c45",
+   "#272729"
+  ],
+  "SM_Kufrik": [
+   "#272729",
+   "#00adb5",
+   "#ced1d6"
+  ],
+  "SM_Sroubovak": [
+   "#00adb5",
+   "#272729",
+   "#ced1d6"
+  ],
+  "SM_Vrtacka": [
+   "#272729",
+   "#00adb5",
+   "#ced1d6",
+   "#ce3030"
+  ],
+  "SM_Karta": [
+   "#ededeb",
+   "#ce3030"
+  ],
+  "SM_Tablet": [
+   "#272729",
+   "#306f95",
+   "#ededeb",
+   "#efc427"
+  ]
+ },
+ "v_ruce": {
+  "Phone": "SM_Mobil",
+  "Screw": "SM_Sroubovak",
+  "Drill": "SM_Vrtacka",
+  "Tablet": "SM_Tablet",
+  "RepairLoop": "SM_Sroubovak",
+  "LadderWork": "SM_Sroubovak",
+  "Drink": "SM_Hrnek",
+  "SitPhone": "SM_Mobil",
+  "Validate": "SM_Karta",
+  "WalkPhone": "SM_Mobil",
+  "WalkOld": "SM_Hulka",
+  "WalkBag": "SM_Kufrik"
+ },
+ "kombinaci": 310952
+}

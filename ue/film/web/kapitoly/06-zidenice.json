@@ -1,0 +1,218 @@
+{
+ "id": "06-zidenice",
+ "nazev": "Topidlo, které vyhazuje jističe",
+ "delka_s": 42.083,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 4.95,
+   "text": "Vítej ve firmě! Opravujeme\nelektřinu a sítě po celém Brně.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 4.99,
+   "do": 8.81,
+   "text": "Devětadvacet městských\nčástí, devětadvacet kapitol.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 8.85,
+   "do": 10.67,
+   "text": "Začínáme v Židenicích.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 10.72,
+   "do": 14.29,
+   "text": "Slíbil jsem, že budu\nhodný. Co máme na práci?",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 14.34,
+   "do": 18.43,
+   "text": "Turistický oddíl nemůže zatopit,\nprotože mu padá jistič.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 18.48,
+   "do": 20.63,
+   "text": "Tak jim dáme silnější jistič.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 20.68,
+   "do": 22.67,
+   "text": "A pak shoří dráty ve zdi.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 22.71,
+   "do": 25.89,
+   "text": "Jistič nechrání topidlo, chrání vedení.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 25.94,
+   "do": 30.11,
+   "text": "Nejdřív spočítáme proud.\nStačí nám napětí a výkon.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 30.16,
+   "do": 34.13,
+   "text": "Přesně. Ohmův zákon budete\npotřebovat do konce kariéry.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 34.17,
+   "do": 38.52,
+   "text": "A dokud nemáte školení, jen\npočítáte a měříte bez napětí.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 38.56,
+   "do": 41.09,
+   "text": "Do rozvaděče sahá elektrotechnik.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "06-uvod-0",
+   "od": 0.7,
+   "delka": 9.67,
+   "kdo": "marta",
+   "text": "Vítej ve firmě! Opravujeme elektřinu a sítě po celém Brně. Devětadvacet městských částí, devětadvacet kapitol. Začínáme v Židenicích."
+  },
+  {
+   "id": "06-uvod-2",
+   "od": 10.72,
+   "delka": 3.27,
+   "kdo": "viktor",
+   "text": "Slíbil jsem, že budu hodný. Co máme na práci?"
+  },
+  {
+   "id": "06-uvod-3",
+   "od": 14.34,
+   "delka": 3.79,
+   "kdo": "marta",
+   "text": "Turistický oddíl nemůže zatopit, protože mu padá jistič."
+  },
+  {
+   "id": "06-uvod-4",
+   "od": 18.48,
+   "delka": 1.85,
+   "kdo": "viktor",
+   "text": "Tak jim dáme silnější jistič."
+  },
+  {
+   "id": "06-uvod-5",
+   "od": 20.68,
+   "delka": 4.91,
+   "kdo": "marta",
+   "text": "A pak shoří dráty ve zdi. Jistič nechrání topidlo, chrání vedení."
+  },
+  {
+   "id": "06-uvod-6",
+   "od": 25.94,
+   "delka": 3.87,
+   "kdo": "ty",
+   "text": "Nejdřív spočítáme proud. Stačí nám napětí a výkon."
+  },
+  {
+   "id": "06-uvod-7",
+   "od": 30.16,
+   "delka": 10.63,
+   "kdo": "marta",
+   "text": "Přesně. Ohmův zákon budete potřebovat do konce kariéry. A dokud nemáte školení, jen počítáte a měříte bez napětí. Do rozvaděče sahá elektrotechnik."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "06-zidenice_0.mp4",
+   "od": 0.15,
+   "delka": 3.5
+  },
+  {
+   "replika": "0b",
+   "soubor": "06-zidenice_0.mp4",
+   "od": 4.233,
+   "delka": 3.542
+  },
+  {
+   "replika": "0c",
+   "soubor": "06-zidenice_0.mp4",
+   "od": 8.167,
+   "delka": 3.5
+  },
+  {
+   "replika": "1",
+   "soubor": "06-zidenice_0.mp4",
+   "od": 12.192,
+   "delka": 3.625
+  },
+  {
+   "replika": "2",
+   "soubor": "06-zidenice_1.mp4",
+   "od": 0.15,
+   "delka": 4.125
+  },
+  {
+   "replika": "3",
+   "soubor": "06-zidenice_1.mp4",
+   "od": 5.233,
+   "delka": 2.208
+  },
+  {
+   "replika": "4a",
+   "soubor": "06-zidenice_1.mp4",
+   "od": 8.375,
+   "delka": 2.625
+  },
+  {
+   "replika": "4b",
+   "soubor": "06-zidenice_1.mp4",
+   "od": 11.275,
+   "delka": 2.625
+  },
+  {
+   "replika": "5",
+   "soubor": "06-zidenice_1.mp4",
+   "od": 15.125,
+   "delka": 4.25
+  },
+  {
+   "replika": "6a",
+   "soubor": "06-zidenice_2.mp4",
+   "od": 0.15,
+   "delka": 4.0
+  },
+  {
+   "replika": "6b",
+   "soubor": "06-zidenice_2.mp4",
+   "od": 5.233,
+   "delka": 4.042
+  },
+  {
+   "replika": "6c",
+   "soubor": "06-zidenice_2.mp4",
+   "od": 10.317,
+   "delka": 4.042
+  }
+ ]
+}

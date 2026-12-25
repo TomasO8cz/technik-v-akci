@@ -1,0 +1,146 @@
+{
+ "id": "15-kralovo-pole",
+ "nazev": "Zkouška u profesora",
+ "delka_s": 28.542,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 2.58,
+   "text": "Královo Pole, kampus.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 2.62,
+   "do": 8.08,
+   "text": "Tři zakázky na jednom kopci a všechny\nmají společného jmenovatele: tranzistor.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 8.13,
+   "do": 11.51,
+   "text": "Tři nožičky. Co na tom může být složitého?",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 11.56,
+   "do": 14.23,
+   "text": "Přesně na to se tě zeptá profesor Brázda.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 14.27,
+   "do": 17.89,
+   "text": "Kdo mu chce sáhnout na přístroje,\nmusí nejdřív odpovědět.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 17.94,
+   "do": 19.89,
+   "text": "Zkouška? Dneska?",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 19.94,
+   "do": 23.76,
+   "text": "Klid. Vezmeme to po pořadě:\ntranzistor jako spínač,",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 23.8,
+   "do": 27.55,
+   "text": "tranzistor jako zesilovač\na pak operační zesilovač.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "15-uvod-0",
+   "od": 0.7,
+   "delka": 7.08,
+   "kdo": "marta",
+   "text": "Královo Pole, kampus. Tři zakázky na jednom kopci a všechny mají společného jmenovatele: tranzistor."
+  },
+  {
+   "id": "15-uvod-1",
+   "od": 8.13,
+   "delka": 3.08,
+   "kdo": "viktor",
+   "text": "Tři nožičky. Co na tom může být složitého?"
+  },
+  {
+   "id": "15-uvod-2",
+   "od": 11.56,
+   "delka": 6.03,
+   "kdo": "marta",
+   "text": "Přesně na to se tě zeptá profesor Brázda. Kdo mu chce sáhnout na přístroje, musí nejdřív odpovědět."
+  },
+  {
+   "id": "15-uvod-3",
+   "od": 17.94,
+   "delka": 1.65,
+   "kdo": "viktor",
+   "text": "Zkouška? Dneska?"
+  },
+  {
+   "id": "15-uvod-4",
+   "od": 19.94,
+   "delka": 7.31,
+   "kdo": "ty",
+   "text": "Klid. Vezmeme to po pořadě: tranzistor jako spínač, tranzistor jako zesilovač a pak operační zesilovač."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "15-kralovo-pole_0.mp4",
+   "od": 0.15,
+   "delka": 3.958
+  },
+  {
+   "replika": "0b",
+   "soubor": "15-kralovo-pole_0.mp4",
+   "od": 4.733,
+   "delka": 4.0
+  },
+  {
+   "replika": "1",
+   "soubor": "15-kralovo-pole_0.mp4",
+   "od": 9.733,
+   "delka": 3.417
+  },
+  {
+   "replika": "2",
+   "soubor": "15-kralovo-pole_1.mp4",
+   "od": 0.0,
+   "delka": 6.375
+  },
+  {
+   "replika": "3",
+   "soubor": "15-kralovo-pole_1.mp4",
+   "od": 6.108,
+   "delka": 2.0
+  },
+  {
+   "replika": "4a",
+   "soubor": "15-kralovo-pole_1.mp4",
+   "od": 9.625,
+   "delka": 4.417
+  },
+  {
+   "replika": "4b",
+   "soubor": "15-kralovo-pole_1.mp4",
+   "od": 14.108,
+   "delka": 4.375
+  }
+ ]
+}
