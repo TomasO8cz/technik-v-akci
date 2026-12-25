@@ -14,7 +14,8 @@ export class Auta {
       const o = { color: new THREE.Color(m.barva) };
       if (m.nepruhlednost < 1) Object.assign(o, { transparent: true, opacity: Math.max(0.3, m.nepruhlednost), depthWrite: false });
       if (m.svitivost) Object.assign(o, { emissive: new THREE.Color(m.barva), emissiveIntensity: m.svitivost });
-      this.mat[jm] = new THREE.MeshStandardMaterial({ ...o, roughness: m.drsnost, metalness: m.kov * 0.6, side: jm === 'sklo' ? THREE.DoubleSide : THREE.FrontSide });
+      // sklo je jednostranné, aby se zevnitř dívalo čistě ven
+      this.mat[jm] = new THREE.MeshStandardMaterial({ ...o, roughness: m.drsnost, metalness: m.kov * 0.6 });
     }
     const celkem = this.h.auta.reduce((s, a) => s + a.vaha, 0);
     let c = 0;
@@ -25,7 +26,9 @@ export class Auta {
   }
   nahodne(r = Math.random()) { return (this.kum.find((k) => r <= k[0]) || this.kum[0])[1]; }
   barva(r = Math.random()) { return (this.barvy.find((k) => r <= k[0]) || this.barvy[0])[1]; }
-  info(id) { return this.h.auta.find((a) => a.id === id); }
+  info(id) { return this.h.auta.find((a) => a.id === id) || this.h.kamiony.find((a) => a.id === id) || this.h.navesy.find((a) => a.id === id); }
+  // kamion, návěs a jejich barvy podle četnosti
+  zVahy(l, r = Math.random()) { let x = r * l.reduce((s, a) => s + a.vaha, 0); return l.find((a) => (x -= a.vaha) <= 0) || l[0]; }
   lak(hex) {
     let m = this.laky.get(hex);
     if (!m) { m = this.mat.lak.clone(); m.color.set(hex); this.laky.set(hex, m); }
@@ -45,7 +48,7 @@ export class Auta {
     const a = this.info(id);
     const auto = new Auto(a, hex);
     this.sablona(id).then((s) => {
-      const nahrad = (o) => { if (o.isMesh) { const n = o.material.name; o.material = n === 'lak' ? this.lak(hex) : this.mat[n] || this.mat.plast; o.castShadow = true; } };
+      const nahrad = (o) => { if (o.isMesh) { const n = o.material.name; o.material = n === 'lak' || n === 'plachta' ? this.lak(hex) : this.mat[n] || this.mat.plast; o.castShadow = true; } };
       const lod0 = s.getObjectByName('lod0'), lod1 = s.getObjectByName('lod1');
       const near = new THREE.Group(), far = lod1.clone(true);
       far.traverse(nahrad);
@@ -59,12 +62,28 @@ export class Auta {
           otoc.position.copy(o.position);
           o.position.set(0, 0, 0);
           spin.add(o); otoc.add(spin); k.add(otoc);
-          // jméno kolo_XY: X = strana (L/P), Y = náprava (P přední, Z zadní)
-          kola.push({ otoc, spin, x: otoc.position.x, z: otoc.position.z, predni: o.name[6] === 'P' });
+          const q = a.kola.find((x) => `kolo_${x.n}` === o.name);
+          kola.push({ otoc, spin, x: otoc.position.x, z: otoc.position.z, r: q?.r || a.r, predni: !!q?.ridi });
         }
         near.add(k);
         auto.kola = kola;
         auto.telo = k.getObjectByName('karoserie') || k;
+        // kabina: interiér se kreslí jen zblízka, volant a ručička se točí kolem svých os (uzly modelu je po zabalení nemají)
+        const interier = k.getObjectByName('interier');
+        if (interier) interier.traverse((o) => { o.castShadow = false; });
+        auto.interier = interier;
+        k.updateMatrixWorld(true);
+        for (const jm of ['volant', 'rucicka']) {
+          const o = k.getObjectByName(jm), d = a[jm];
+          if (!o || !d?.p) continue;
+          const osa = new THREE.Group(), toc = new THREE.Group();
+          osa.position.fromArray(d.p); osa.rotation.z = -THREE.MathUtils.degToRad(d.sklon); osa.add(toc); k.add(osa);
+          k.updateMatrixWorld(true);
+          toc.attach(o);
+          o.traverse((q) => { q.castShadow = false; });
+          auto[jm] = toc;
+          (auto.drobne ||= []).push(osa);
+        }
       }
       auto.near = near; auto.far = far;
       auto.root.add(near, far);
@@ -90,13 +109,18 @@ export class Auto {
     const blizko = d < 45;
     this.near.visible = blizko;
     this.far.visible = !blizko;
+    if (this.interier) this.interier.visible = d < 22;
+    for (const o of this.drobne || []) o.visible = d < 22;
   }
-  toc(ujeto, rizeni) {
+  toc(ujeto, rizeni, kmh) {
     this.uhel -= ujeto / this.r;
     for (const k of this.kola) {
-      k.spin.rotation.z = this.uhel % (Math.PI * 2);
+      k.spin.rotation.z = (this.uhel * this.r / k.r) % (Math.PI * 2);
       if (k.predni) k.otoc.rotation.y = -rizeni;
     }
+    if (this.volant) this.volant.rotation.x = Math.max(-2.4, Math.min(2.4, rizeni * 7));
+    const u = this.info.rucicka;
+    if (this.rucicka && kmh !== undefined) this.rucicka.rotation.x = THREE.MathUtils.degToRad(u.uhel0 + (u.uhelMax - u.uhel0) * Math.min(1, kmh / u.max));
   }
   zrus() { this.root.removeFromParent(); }
 }
@@ -235,6 +259,6 @@ export class Fyzika {
     root.rotateZ(this.sklon);
     root.rotateX(this.naklon);
     if (this.a.telo) this.a.telo.rotation.set(-p.r, 0, p.p);
-    this.a.toc(this.v * dt, this.rizeni);
+    this.a.toc(this.v * dt, this.rizeni, this.rychlost);
   }
 }

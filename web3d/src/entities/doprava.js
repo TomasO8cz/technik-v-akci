@@ -36,7 +36,7 @@ class Hromadne {
         }
         if (src.index) g.setIndex(new THREE.BufferAttribute(Uint32Array.from(src.index.array), 1));
         g.applyMatrix4(o.matrixWorld);
-        const n = o.material.name === 'lak' ? 'lak' : 'zbytek';
+        const n = o.material.name === 'lak' || o.material.name === 'plachta' ? 'lak' : 'zbytek';
         const h = src.index ? g.toNonIndexed() : g;
         if (n === 'zbytek') {
           const c = o.material.name === 'sklo' ? new THREE.Color('#27313b') : (this.auta.mat[o.material.name] || this.auta.mat.plast).color;
@@ -267,7 +267,8 @@ export class Doprava {
     for (const e of a.obr ? U[7] : U[8]) {
       const u = e >> 1, o = e & 1, V = this.d.useky[u];
       if (u === a.u || V[12] & 5 || !(o ? V[5] : V[4])) continue;
-      const w = V[11] + 3;
+      // kamion se drží silnic, kde nákladní doprava jezdí
+      const w = (V[11] + 3) * (a.info.druh && !(V[3] >= 55 && V[15] > 0) ? 0.03 : 1);
       moz.push([u, o, w]); celkem += w;
     }
     if (!moz.length) return null;
@@ -278,11 +279,19 @@ export class Doprava {
 
   nove(u, obr, s0) {
     const U = this.d.useky[u], n = obr ? U[5] : U[4];
-    const model = this.G.auta.nahodne(), hex = this.G.auta.barva();
-    const info = this.G.auta.info(model);
+    const auta = this.G.auta;
+    // kamiony jen na širších silnicích a podle podílu nákladní dopravy na úseku
+    const kamion = U[3] >= 55 && Math.random() * 100 < (U[15] || 0) && auta.zVahy(auta.h.kamiony);
+    const model = kamion ? kamion.id : auta.nahodne(), hex = kamion ? auta.zVahy(auta.h.barvyKamionu).barva : auta.barva();
+    const info = auta.info(model);
     const a = { nr: ++this.id, model, info, hex, barva: new THREE.Color(hex), cesta: new Cesta(), udalosti: [], pomalu: [], styl: 0.85 + Math.random() * 0.18, v: 0, s: 0, y: undefined, stoji: 0, prorazi: 0, sklon: 0, klakson: 0 };
+    if (info.tocnice != null) {                 // tahač veze návěs
+      a.naves = auta.zVahy(auta.h.navesy);
+      a.hexN = auta.zVahy(auta.h.plachty).barva;
+      a.barvaN = new THREE.Color(a.hexN);
+    }
     this.pridej(a, u, obr, (Math.random() * n) | 0);
-    a.s = Math.max(info.delka / 2, s0 * a.cesta.delka);
+    a.s = Math.max(info.delka / 2 + (a.naves ? 12 : 0), s0 * a.cesta.delka);
     a.v = a.vmaxU * 0.6;
     return a;
   }
@@ -311,7 +320,7 @@ export class Doprava {
       if (d > 280 || d < (prazdno ? 30 : 110)) continue;
       const a = this.nove(u, obr, Math.random());
       const q = a.cesta.bod(a.s, {});
-      if (G.world.teren(q.x, q.z) === null || this.auta.some((b) => Math.hypot(b.x - q.x, b.z - q.z) < 14)) continue;
+      if (G.world.teren(q.x, q.z) === null || this.auta.some((b) => Math.hypot(b.x - q.x, b.z - q.z) < (a.naves || b.naves ? 22 : 14))) continue;
       a.x = q.x; a.z = q.z;
       this.auta.push(a);
       pridano++;
@@ -323,7 +332,7 @@ export class Doprava {
     for (let k = 2; k < p.length; k += 2) L += Math.hypot(p[k] - p[k - 2], p[k + 1] - p[k - 1]);
     return L;
   }
-  odeber(i) { this.auta[i].auto?.zrus(); this.auta.splice(i, 1); }
+  odeber(i) { this.auta[i].auto?.zrus(); this.auta[i].autoN?.zrus(); this.auta.splice(i, 1); }
 
   // ------------------------------------------------------------ překážky pro auta
   vloz(x, z, r, kdo, auto) {
@@ -339,7 +348,10 @@ export class Doprava {
   sestavPrekazky() {
     const G = this.G, h = G.hrac;
     this.hash.clear();
-    for (const a of this.auta) if (a.yaw !== undefined) this.vlozAuto(a.x, a.z, a.yaw, a.info.delka, a, true);
+    for (const a of this.auta) if (a.yaw !== undefined) {
+      this.vlozAuto(a.x, a.z, a.yaw, a.info.delka, a, true);
+      if (a.naves) this.vlozAuto(a.nx, a.nz, a.nyaw, a.naves.delka, a, true);
+    }
     for (const s of G.mhd.spoje.values()) {
       if (!s.vuz || s.d > 300) continue;
       for (const c of s.vuz.clanky) {
@@ -424,6 +436,14 @@ export class Doprava {
     const y = w.povrch(x, z, a.y !== undefined ? a.y + 1.5 : Infinity);
     a.otaceni = a.yaw === undefined || a.v < 0.3 ? 0 : uhel(yaw - a.yaw) / Math.max(0.02, a.v * dt);
     a.x = x; a.z = z; a.y = y; a.yaw = yaw;
+    if (!a.naves) return;
+    // návěs: čep jede s točnicí tahače, střed náprav se za ním vleče
+    const nv = a.naves, c = Math.cos(yaw), s = Math.sin(yaw), kx = x + c * a.info.tocnice, kz = z + s * a.info.tocnice;
+    if (a.ax === undefined) { a.ax = kx - c * nv.cepNaprava; a.az = kz - s * nv.cepNaprava; }
+    const L = Math.hypot(kx - a.ax, kz - a.az) || 1, ux = (kx - a.ax) / L, uz = (kz - a.az) / L;
+    a.ax = kx - ux * nv.cepNaprava; a.az = kz - uz * nv.cepNaprava;
+    a.nx = kx - ux * nv.cep; a.nz = kz - uz * nv.cep; a.nyaw = Math.atan2(uz, ux);
+    a.ny = w.povrch(a.nx, a.nz, y + 1.5);
   }
 
   // ------------------------------------------------------------ zaparkovaná auta
@@ -494,8 +514,8 @@ export class Doprava {
   vytlac(x, z, r) {
     const V = this.G.vytlacAuto;
     for (const a of this.auta) {
-      if (a.yaw === undefined || Math.abs(a.x - x) > 5 || Math.abs(a.z - z) > 5) continue;
-      const q = V({ x: a.x, z: a.z, yaw: a.yaw, auto: a }, x, z, r);
+      if (a.yaw === undefined || Math.abs(a.x - x) > 18 || Math.abs(a.z - z) > 18) continue;
+      const q = V({ x: a.x, z: a.z, yaw: a.yaw, auto: a }, x, z, r) || (a.naves && V({ x: a.nx, z: a.nz, yaw: a.nyaw, auto: { info: a.naves } }, x, z, r));
       if (q) { if (this.G.hrac.rezim === 'auto') { a.v = 0; a.stoji = 0; } return q; }
     }
     for (const a of this.blizko) {
@@ -557,13 +577,20 @@ export class Doprava {
       if (d > 340 || i >= max || (a.stoji >= 5 && a.prorazi <= 0 && d > 80) || !this.jed(a, dt)) { this.odeber(i); continue; }
       this.umisti(a, dt);
       const dc = Math.hypot(a.x - cam.x, a.z - cam.z);
-      if (dc < 40 && !a.auto) a.auto = G.auta.vytvor(a.model, a.hex), G.scene.add(a.auto.root);
-      else if (a.auto && dc > 55) { a.auto.zrus(); a.auto = null; }
-      if (a.auto?.near) {
-        a.auto.root.position.set(a.x, a.y, a.z);
-        a.auto.root.rotation.set(0, -a.yaw, 0);
-        a.auto.toc(a.v * dt, Math.max(-0.6, Math.min(0.6, Math.atan(a.info.rozvor * a.otaceni))));
-      } else if (dc < 420) this.hromadne.pridej(a.model, dc < 90 ? 'lod1' : 'lod2', matice(a.x, a.y, a.z, a.yaw, 0, this.m), a.barva);
+      if (dc < 40 && !a.auto) {
+        a.auto = G.auta.vytvor(a.model, a.hex); G.scene.add(a.auto.root);
+        if (a.naves) { a.autoN = G.auta.vytvor(a.naves.id, a.hexN); G.scene.add(a.autoN.root); }
+      } else if (a.auto && dc > 55) { a.auto.zrus(); a.autoN?.zrus(); a.auto = a.autoN = null; }
+      const kresli = (auto, model, x, y, z, yaw, rejd, barva) => {
+        if (auto?.near) {
+          auto.root.position.set(x, y, z);
+          auto.root.rotation.set(0, -yaw, 0);
+          auto.toc(a.v * dt, rejd);
+          auto.lod(dc);
+        } else if (dc < 420) this.hromadne.pridej(model, dc < 90 ? 'lod1' : 'lod2', matice(x, y, z, yaw, 0, this.m), barva);
+      };
+      kresli(a.auto, a.model, a.x, a.y, a.z, a.yaw, Math.max(-0.6, Math.min(0.6, Math.atan(a.info.rozvor * a.otaceni))), a.barva);
+      if (a.naves) kresli(a.autoN, a.naves.id, a.nx, a.ny, a.nz, a.nyaw, 0, a.barvaN);
       if (d < nd && a.v > 1) { nd = d; nej = a; }
     }
     for (const p of this.blizko) {

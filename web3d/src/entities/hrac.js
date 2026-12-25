@@ -187,9 +187,9 @@ export class Hrac {
 
   oci() {
     if (this.rezim === 'auto') {
-      const v = this.vozidlo, f = v.fyz, [rx, ry, rz] = v.auto.info.ridic;
+      const v = this.vozidlo, f = v.fyz, [rx, ry, rz] = v.auto.info.oko;          // oči řidiče podle kabiny modelu
       const c = Math.cos(f.yaw), s = Math.sin(f.yaw);
-      return { x: f.x + c * (rx + 0.05) - s * rz, y: f.y + ry + 0.5, z: f.z + s * (rx + 0.05) + c * rz };
+      return { x: f.x + c * rx - s * rz, y: f.y + ry, z: f.z + s * rx + c * rz };
     }
     return { x: this.x + Math.cos(this.yaw) * 0.15, y: this.y + 1.65, z: this.z + Math.sin(this.yaw) * 0.15 };
   }
