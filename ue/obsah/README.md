@@ -106,13 +106,13 @@ Klíč nahrávky je id karty. Namlouvá se jen `text`, ne příklad ani vysvětl
 
 ## Zápisník jako materiál k výuce
 
-Ke každé kapitole je v `zapisnik/` hotový studijní zápis, který dává smysl i bez hry. PDF, Word (většinou 7 stran A4) a JSON mají stejný obsah, jen řešení otázek k opakování je pouze v JSON. Strany se nečíslují.
+Ke každé kapitole je v `zapisnik/` hotový studijní zápis, který dává smysl i bez hry. PDF, Word (většinou 8 stran A4, s obrázkem ke každému tématu) a JSON mají stejný obsah, jen řešení otázek k opakování je pouze v JSON. Strany se nečíslují.
 Zápis neobsahuje příběh ani odkazy na zdroje, ty zůstávají v `kapitoly/`.
 
 | Pole v `zapisnik/NN-*.json` | Obsah |
 |---|---|
 | `id`, `poradi`, `nazev`, `mestska_cast`, `cile` | nadpis a co hráč po kapitole umí |
-| `temata[]` | `nazev` a `vyklad[]` (`id` karty, `nazev`, `text`, nepovinný `priklad`) |
+| `temata[]` | `nazev`, `obrazek` (`soubor` v `obrazky/`, `popisek`, `vyska` při šířce 16) a `vyklad[]` (`id` karty, `nazev`, `text`, nepovinný `priklad`) |
 | `vzorce[]` | `nazev`, `vzorec`, `veliciny[]` (`znacka`, `nazev`, `jednotka`) |
 | `priklady[]` | `zadani`, `postup[]`, `vysledek`, `vysvetleni` |
 | `bezpecnost[]`, `shrnuti[]` | krátké body |
@@ -127,7 +127,7 @@ Co má udělat hra:
 4. HTML hra má PDF a DOCX stahovat až po kliknutí, ne při načítání.
 5. Řešení otázek v zápisníku ani v exportu neukazovat, v datech zůstává pro učitele (`spravna`, `vysvetleni`). Vysvětlení po odpovědi ve hře tím dotčené není. Odkazy na zdroje v zápisníku neukazovat.
 
-Po změně učiva pustit `sestav.py` a potom `zapisnik.py`.
+Po změně učiva pustit `sestav.py` a potom `zapisnik.py`. Obrázky jsou vlastní schémata a grafy z `nastroje/obrazky*.py` (potřebují matplotlib), `zapisnik.py` je kreslí sám.
 
 ## Stav kapitol
 

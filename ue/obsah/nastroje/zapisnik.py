@@ -8,6 +8,8 @@ Spouštět po sestav.py. Potřebuje PyYAML, reportlab, python-docx a písmo Deja
 """
 import datetime, glob, json, os, random, re, sys
 import yaml
+
+import obrazky
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
@@ -20,7 +22,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import CondPageBreak, Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 KOREN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIL = os.path.join(KOREN, "zapisnik")
@@ -89,9 +91,6 @@ def legenda(v):
     return "; ".join(f"{x['znacka']} … {x['nazev']}" + ("" if x["jednotka"] == "bez jednotky" else f" ({x['jednotka']})") for x in v["veliciny"])
 
 
-POZN = "Studijní zápis ze hry Technik v akci. Před použitím ve výuce ho má zkontrolovat učitel."
-
-
 # ---------------------------------------------------------------- PDF
 def pdf(z, cesta):
     if "DV" not in pdfmetrics.getRegisteredFontNames():
@@ -99,13 +98,14 @@ def pdf(z, cesta):
             pdfmetrics.registerFont(TTFont(n, f"/usr/share/fonts/truetype/dejavu/{f}.ttf"))
         pdfmetrics.registerFontFamily("DV", normal="DV", bold="DVB", italic="DV", boldItalic="DVB")
     modra = colors.HexColor("#" + MODRA)
-    s = lambda n, **a: ParagraphStyle(n, **{**dict(fontName="DV", fontSize=9.5, leading=13.5, alignment=TA_LEFT, spaceAfter=4), **a})
-    T, M = s("t"), s("m", fontSize=8.5, leading=12)
+    s = lambda n, **a: ParagraphStyle(n, **{**dict(fontName="DV", fontSize=10.5, leading=15.5, alignment=TA_LEFT, spaceAfter=5), **a})
+    T, M = s("t"), s("m", fontSize=9.5, leading=13.5)
     H0 = s("h0", fontName="DVB", fontSize=19, leading=24, textColor=modra, spaceAfter=2)
     H1 = s("h1", fontName="DVB", fontSize=13.5, leading=17, textColor=modra, spaceBefore=12, spaceAfter=6, keepWithNext=1)
     H2 = s("h2", fontName="DVB", fontSize=11, leading=14, spaceBefore=8, spaceAfter=4, keepWithNext=1)
     H3 = s("h3", fontName="DVB", spaceBefore=4, spaceAfter=1, keepWithNext=1)
     B = s("b", leftIndent=12, bulletIndent=2, spaceAfter=2)
+    OB = s("o", fontSize=9, leading=12, textColor=colors.HexColor("#555555"), alignment=1, spaceAfter=10)
     PR = s("p", leftIndent=8, borderPadding=5, backColor=colors.HexColor("#EEF4FA"), spaceBefore=3, spaceAfter=9)
     e = lambda t: INDEX.sub(r"\1<sub>\2</sub>", re.sub(r"&lt;(/?b)&gt;", r"<\1>", t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")))
     P = lambda t, st=T, **a: Paragraph(e(t), st, **a)
@@ -113,7 +113,10 @@ def pdf(z, cesta):
     x += [P(c, B, bulletText="•") for c in z["cile"]]
     x.append(P("Výklad", H1))
     for t in z["temata"]:
-        x.append(P(t["nazev"], H2))
+        o = t["obrazek"]
+        w, h = 16.6 * cm, 16.6 * cm * o["vyska"] / 16
+        x.append(CondPageBreak(h + 3 * cm))
+        x += [P(t["nazev"], H2), Image(os.path.join(CIL, o["soubor"]), width=w, height=h), P(o["popisek"], OB)]
         for c in t["vyklad"]:
             x.append(KeepTogether([P(c["nazev"], H3), P(c["text"])] + ([P("<b>Příklad:</b> " + c["priklad"], PR)] if c.get("priklad") else [])))
     x.append(P("Vzorce", H1))
@@ -128,15 +131,10 @@ def pdf(z, cesta):
     x += [P(c, B, bulletText="!") for c in z["bezpecnost"]]
     x.append(P("Shrnutí", H1))
     x += [P(c, B, bulletText="•") for c in z["shrnuti"]]
-    x.append(PageBreak())
     for i, q in enumerate(z["otazky"], 1):
         x.append(KeepTogether([P("Otázky k opakování", H1)] * (i == 1) + [P(f"{i}. {q['text']}", H3)] + [P(f"{'abcd'[j]}) {m}", B) for j, m in enumerate(q["moznosti"])]))
 
-    def pata(c, d):
-        c.setFont("DV", 7.5)
-        c.setFillColor(colors.HexColor("#555555"))
-        c.drawString(2 * cm, 1.1 * cm, POZN)
-    SimpleDocTemplate(cesta, pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm, bottomMargin=1.9 * cm, title=nadpis(z), author="Technik v akci", lang="cs", invariant=1).build(x, onFirstPage=pata, onLaterPages=pata)
+    SimpleDocTemplate(cesta, pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm, bottomMargin=1.9 * cm, title=nadpis(z), author="", lang="cs", invariant=1).build(x)
 
 
 # ---------------------------------------------------------------- Word
@@ -146,10 +144,10 @@ def docx(z, cesta):
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
     sec.left_margin = sec.right_margin = Cm(2)
     sec.top_margin = sec.bottom_margin = Cm(1.8)
-    d.core_properties.title, d.core_properties.author, d.core_properties.language = nadpis(z), "Technik v akci", "cs-CZ"
+    d.core_properties.title, d.core_properties.author, d.core_properties.language = nadpis(z), "", "cs-CZ"
     d.core_properties.created = d.core_properties.modified = datetime.datetime(2026, 1, 1)
     st = d.styles
-    for n, v in (("Normal", 10.5), ("Title", 22), ("Heading 1", 15), ("Heading 2", 12.5), ("Heading 3", 11)):
+    for n, v in (("Normal", 11.5), ("Title", 22), ("Heading 1", 15), ("Heading 2", 12.5), ("Heading 3", 11)):
         f = st[n].font
         f.name, f.size = "Calibri", Pt(v)
         rf = st[n].element.get_or_add_rPr().get_or_add_rFonts()
@@ -183,6 +181,12 @@ def docx(z, cesta):
     d.add_heading("Výklad", 1)
     for t in z["temata"]:
         d.add_heading(t["nazev"], 2)
+        o = t["obrazek"]
+        d.add_picture(os.path.join(CIL, o["soubor"]), width=Cm(16.6))
+        d.paragraphs[-1].paragraph_format.keep_with_next = True
+        p = P(o["popisek"])
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.runs[0].font.size = Pt(9)
         for c in t["vyklad"]:
             d.add_heading(c["nazev"], 3)
             P(c["text"])
@@ -213,7 +217,7 @@ def docx(z, cesta):
     d.add_heading("Shrnutí", 1)
     for c in z["shrnuti"]:
         P(c, "List Bullet")
-    d.add_heading("Otázky k opakování", 1).paragraph_format.page_break_before = True
+    d.add_heading("Otázky k opakování", 1)
     for i, q in enumerate(z["otazky"], 1):
         d.add_heading(f"{i}. {q['text']}", 3)
         for j, m in enumerate(q["moznosti"]):
@@ -221,9 +225,6 @@ def docx(z, cesta):
             p.paragraph_format.left_indent = Cm(0.7)
             p.paragraph_format.space_after = Pt(0)
             p.paragraph_format.keep_with_next = j < 3
-    p = sec.footer.paragraphs[0]
-    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    p.add_run(POZN).font.size = Pt(8)
     d.save(cesta)
 
 
@@ -235,6 +236,10 @@ if __name__ == "__main__":
         if sys.argv[1:] and z["id"][:2] not in sys.argv[1:]:
             continue
         zaklad = os.path.join(CIL, z["id"])
+        for i, t in enumerate(z["temata"]):
+            soubor = f"obrazky/{z['id'][:2]}-{i}.png"
+            popisek, vyska = obrazky.nakresli((z["id"][:2], i), os.path.join(CIL, soubor))
+            t["obrazek"] = {"soubor": soubor, "popisek": popisek, "vyska": vyska}
         json.dump(z, open(zaklad + ".json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         pdf(z, zaklad + ".pdf")
         docx(z, zaklad + ".docx")
