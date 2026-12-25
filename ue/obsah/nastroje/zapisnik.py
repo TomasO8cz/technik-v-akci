@@ -144,9 +144,6 @@ def pdf(z, cesta):
     x += oddil("Otázky k opakování")
     for i, q in enumerate(z["otazky"], 1):
         x.append(KeepTogether([P(f"{i}. {q['text']}", H3)] + volby(moznosti(q))))
-    x += oddil("Řešení otázek")
-    for i, q in enumerate(z["otazky"], 1):
-        x.append(P(f"<b>{i}. {'abcd'[q['spravna']]})</b> {q['vysvetleni']}", M))
 
     def pata(c, d):
         c.setFont("DV", 7.5)
@@ -248,9 +245,6 @@ def docx(z, cesta):
             p.paragraph_format.tab_stops.add_tab_stop(Cm(9))
             p.paragraph_format.space_after = Pt(0)
             p.paragraph_format.keep_with_next = j < len(radky) - 1
-    oddil("Řešení otázek")
-    for i, q in enumerate(z["otazky"], 1):
-        P(f"<b>{i}. {'abcd'[q['spravna']]})</b> {q['vysvetleni']}")
     p = sec.footer.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p.add_run(POZN).font.size = Pt(8)
