@@ -3,7 +3,7 @@
 import { el, $ } from '../ui/hud.js';
 import { input, stisk, drzi, osaX, osaY } from '../core/input.js';
 import { save, uloz } from '../core/save.js';
-import { Modely, Vuz } from './vozidla.js';
+import { Modely, Vuz, stojiV, podlahaV } from './vozidla.js';
 
 const PRIDEJ = 1.25, BRZDI = 2.6;
 const VMAX = { tram: 16.7, trolejbus: 18, bus: 22 };
@@ -52,7 +52,6 @@ function vyhlad(pts) {
   return Float64Array.from(out);
 }
 
-const VPREDU = 3.3;          // tak blízko kabině [m od přídě] jde převzít řízení
 
 export class MHD {
   constructor(G) {
@@ -167,7 +166,7 @@ export class MHD {
 
   vytvorVuz(s) {
     const typ = s.linka.typ;
-    const id = this.modely.vyber(typ, s.j);
+    const id = this.modely.vyber(s.linka.cislo, typ, s.j, this.G.cas.den === 'vsedni');
     const vuz = new Vuz(this.modely, id);
     const cil = s.v[2];
     vuz.displej(s.linka.cislo, cil);
@@ -179,8 +178,8 @@ export class MHD {
     s.pas = [];
     let n = 0;
     vuz.clanky.forEach((c, i) => {
-      for (const m of c.s.sedadla) if (hash(s.j * 31 + n++) < obsazeni) s.pas.push({ i, x: m[0], y: m[1], z: m[2], sedi: true, c: this.clovekPro(s.j * 97 + n) });
-      for (const m of c.s.stani) if (hash(s.j * 53 + n++) < obsazeni * 0.45) s.pas.push({ i, x: m[0], y: m[1], z: m[2], sedi: false, c: this.clovekPro(s.j * 89 + n), yaw: hash(n) * 6.28 });
+      c.s.sedadla.forEach((m, j) => { if (hash(s.j * 31 + n++) < obsazeni) s.pas.push({ i, j, ...m, sedi: true, c: this.clovekPro(s.j * 97 + n) }); });
+      for (const m of c.s.stani) if (hash(s.j * 53 + n++) < obsazeni * 0.45) s.pas.push({ i, ...m, sedi: false, c: this.clovekPro(s.j * 89 + n), yaw: hash(n) * 6.28 });
     });
   }
   clovekPro(k) { let i = k; return this.G.lide.nahodny(() => hash(i++ * 13 + 5), 've_voze'); }
@@ -207,7 +206,7 @@ export class MHD {
       const vz = s.vuz;
       if (!vz) continue;
       if (!rizeny) {
-        vz.umisti(s.bod, s.s + 1);
+        vz.umisti(s.bod, s.s + 1, (q, out) => s.cesta.bod(q, out));
         vz.pohyb(s.rych * dt, dt, s.dvereOtevrene);
       }
       vz.detail(moje ? 0 : d);
@@ -264,13 +263,13 @@ export class MHD {
       vz.doSveta(c.i, c.x, c.y, c.z, p);
       // kdo stojí těsně u hráče, by zakryl výhled
       if (s === this.cestujici?.spoj && !c.sedi && Math.hypot(p.x - hr.x, p.z - hr.z) < 1.1) continue;
-      const yaw = vz.clanky[c.i].yaw + (c.sedi ? 0 : c.yaw);
+      const yaw = vz.clanky[c.i].yaw + c.yaw;
       L.clovek(c.c, p.x, p.y, p.z, yaw, c.sedi ? c.c.sed : c.c.stoj, Math.hypot(p.x - cam.x, p.z - cam.z));
     }
     // řidič
     const r = vz.clanky[0].s.ridic;
     if (r && s !== this.ridim?.spoj) {
-      vz.doSveta(0, r[0], r[1], r[2], p);
+      vz.doSveta(0, r.x, r.y, r.z, p);
       s.ridicC ||= this.G.lide.nahodny(() => hash(s.j * 7 + 3), 've_voze', 'ridic');
       L.clovek(s.ridicC, p.x, p.y, p.z, vz.clanky[0].yaw, s.linka.typ === 'tram' ? 'DriveTram' : 'DriveBus', Math.hypot(p.x - cam.x, p.z - cam.z));
     }
@@ -323,83 +322,116 @@ export class MHD {
       if (!s.vuz) return;
       const sedadlo = this.volneSedadlo();
       if (sedadlo) G.hud.nabidni(sedadlo.vzd, 'Sednout si', () => this.sednout(sedadlo));
-      const doDveri = Math.min(...s.vuz.dvere.map((d) => Math.abs(s.vuz.clanky[d.clanek].stred - d.x - c.d)));
+      const doDveri = Math.min(10, ...s.vuz.dvere.filter((d) => d.clanek === c.i).map((d) => Math.abs(d.x - c.x)));
       if (s.dvereOtevrene) G.hud.nabidni(doDveri < 1.2 ? 0.1 : 3, 'Vystoupit', () => this.vystoupit());
       else G.hud.nabidni(5, venku, prepni);
       // řízení jde převzít jen vepředu u kabiny
-      if (s.rych < 0.3 && c.d < VPREDU) G.hud.nabidni2('Převzít řízení', () => this.prevzit());
+      const k = s.vuz.clanky[c.i].s.poh.kabina;
+      if (s.rych < 0.3 && c.i === 0 && k?.konec === 'A' && c.x >= k.zona[0] && c.x <= k.zona[1] && c.z >= k.zona[2] && c.z <= k.zona[3]) G.hud.nabidni2('Převzít řízení', () => this.prevzit());
     }
   }
 
   // ------------------------------------------------------------ sedání
-  clanekHrace() {
-    const c = this.cestujici, vz = c.spoj.vuz;
-    let i = 0;
-    while (i + 1 < vz.clanky.length && c.d > vz.clanky[i].stred + vz.clanky[i].delka / 2) i++;
-    return i;
-  }
   volneSedadlo() {
-    const c = this.cestujici, s = c.spoj, vz = s.vuz, i = this.clanekHrace(), cl = vz.clanky[i];
-    const x = cl.stred - c.d;
+    const c = this.cestujici, s = c.spoj, poh = s.vuz.clanky[c.i].s.poh;
     let nej = null;
-    for (const m of cl.s.sedadla) {
-      const vzd = Math.hypot(m[0] - 0.27 - x, Math.max(0, Math.abs(m[2] - c.z) - 0.3));
-      if (vzd > 0.9 || (nej && vzd >= nej.vzd)) continue;
-      if (s.pas.some((q) => q.sedi && q.i === i && q.x === m[0] && q.z === m[2])) continue;
-      nej = { vzd, i, m };
-    }
+    poh.sedadla.forEach((m, j) => {
+      const vzd = Math.hypot(m.pristup.x - c.x, m.pristup.z - c.z);
+      if (vzd > 0.9 || (nej && vzd >= nej.vzd) || s.pas.some((q) => q.sedi && q.i === c.i && q.j === j)) return;
+      nej = { vzd, i: c.i, j };
+    });
     return nej;
   }
-  sednout({ i, m }) {
+  sednout({ i, j }) {
     const c = this.cestujici;
-    c.sed = { i, m, faze: 'jde', t: 0 };
+    c.sed = { i, j, faze: 'jde', t: 0 };
   }
   vstat() { const c = this.cestujici; if (c.sed?.faze === 'sedi') Object.assign(c.sed, { faze: 'vstava', t: 0 }); }
 
-  // fáze: dojít uličkou k řadě, úkrok na místo, dosednout; zpátky opačně
+  // fáze: dojít k řadě, úkrok na místo, dosednout; zpátky opačně
   sezeni(dt) {
-    const c = this.cestujici, q = c.sed, vz = c.spoj.vuz, cl = vz.clanky[q.i], p = this.G.hrac.p;
-    const [mx, , mz] = q.m;
-    const ulicka = Math.max(cl.s.ulicka[0], Math.min(cl.s.ulicka[1], mz));
+    const c = this.cestujici, q = c.sed, cl = c.spoj.vuz.clanky[q.i], p = this.G.hrac.p;
+    const m = cl.s.poh.sedadla[q.j], koren = cl.s.sedadla[q.j];
     q.t += dt;
     let anim = 'SitRide', volby = {};
+    // posun k bodu; vrací true, když tam je
+    const k = (x, z, rychlost) => {
+      const dx = x - c.x, dz = z - c.z, d = Math.hypot(dx, dz), krok = rychlost * dt;
+      if (d <= krok) { c.x = x; c.z = z; return true; }
+      c.x += (dx / d) * krok; c.z += (dz / d) * krok;
+      return false;
+    };
+    const bokem = (x, z) => (-(x - c.x) * Math.sin(m.yaw) + (z - c.z) * Math.cos(m.yaw) > 0 ? 'SideStepR' : 'SideStepL');
     if (q.faze === 'jde') {
-      const cilD = cl.stred - mx, dd = cilD - c.d, dz = ulicka - c.z, d = Math.hypot(dd, dz), krok = 1.1 * dt;
       anim = 'RideWalk';
-      if (d <= krok) { c.d = cilD; c.z = ulicka; c.yaw = 0; q.faze = 'ukrok'; }
-      else { c.d += (dd / d) * krok; c.z += (dz / d) * krok; c.yaw = Math.atan2(dz, -dd); }
-    } else if (q.faze === 'ukrok' || q.faze === 'zpet') {
-      const cil = q.faze === 'ukrok' ? mz : ulicka, dz = cil - c.z, krok = 0.4 * dt;
-      anim = dz > 0 ? 'SideStepR' : 'SideStepL';
-      c.yaw = 0;
-      if (Math.abs(dz) <= krok) {
-        c.z = cil;
-        if (q.faze === 'ukrok') Object.assign(q, { faze: 'dosedne', t: 0 });
-        else c.sed = null;
-      } else c.z += Math.sign(dz) * krok;
+      c.yaw = Math.atan2(m.pristup.z - c.z, m.pristup.x - c.x);
+      if (k(m.pristup.x, m.pristup.z, 1.1)) q.faze = 'ukrok';
+      c.y = podlahaV(cl.s.poh, c.x, c.z) ?? c.y;
+    } else if (q.faze === 'ukrok') {
+      anim = bokem(koren.x, koren.z);
+      c.yaw = m.yaw;
+      if (k(koren.x, koren.z, 0.5)) Object.assign(q, { faze: 'dosedne', t: 0 });
     } else if (q.faze === 'dosedne') {
       anim = 'SitDown'; volby = { jednou: true };
+      c.y = koren.y; c.yaw = m.yaw;
       if (q.t > (p?.trvani('SitDown') || 1.2) - 0.1) q.faze = 'sedi';
-    } else if (q.faze === 'vstava') {
+    } else if (q.faze === 'sedi') { c.y = koren.y; c.yaw = m.yaw; }
+    else if (q.faze === 'vstava') {
       anim = 'StandUp'; volby = { jednou: true };
       if (q.t > (p?.trvani('StandUp') || 1.2) - 0.1) q.faze = 'zpet';
+    } else {
+      anim = bokem(m.pristup.x, m.pristup.z);
+      c.y = m.pristup.y;
+      if (k(m.pristup.x, m.pristup.z, 0.5)) c.sed = null;
     }
     return { anim, volby };
   }
 
   nastoupit(s, dv, tichy = false) {
     const G = this.G, h = G.hrac;
-    const od = s.vuz.clanky[dv.clanek].stred - dv.x;
-    const ulicka = s.vuz.clanky[dv.clanek].s.ulicka;
-    this.cestujici = { spoj: s, d: od, z: Math.max(ulicka[0], Math.min(ulicka[1], 0.3)), yaw: Math.PI, zast: s.zast, hlaseno: -1, chciVen: false, sed: null };
+    const cl = s.vuz.clanky[dv.clanek];
+    const d = cl.s.poh.dvere.filter((d) => d.strana === 'R').sort((a, b) => Math.abs(a.uvnitr.x - dv.x) - Math.abs(b.uvnitr.x - dv.x))[0];
+    const x = d ? d.uvnitr.x : dv.x, z = d ? d.uvnitr.z : 0.4;
+    this.cestujici = { spoj: s, i: dv.clanek, x, z, y: podlahaV(cl.s.poh, x, z) ?? 0.4, yaw: -Math.PI / 2, zast: s.zast, hlaseno: -1, chciVen: false, sed: null };
     h.rezim = 'mhd';
     G.kamera.pohled = 0;
-    G.kamera.yaw = s.vuz.clanky[0].yaw - 0.55;
+    G.kamera.yaw = cl.yaw - 0.55;
     G.kamera.pitch = 0.3;
-    this.yawMinuly = s.vuz.clanky[0].yaw;
+    this.yawMinuly = cl.yaw;
     if (!tichy) {
       G.audio.hlaseni([['spolecne', 'gong'], ['linky', s.linka.cislo], ['smery', s.v[2]]]);
       G.hud.zprava(input.dotyk ? 'U sedadla se dá sednout. Vepředu u kabiny jde převzít řízení.' : 'WASD: chodíš po voze, u sedadla si sedneš (E). V: pohled. Řízení jde převzít vepředu.', 5);
+    }
+  }
+
+  // jeden krok po voze: nejdřív po délce, pak do stran (u překážky se po ní klouže)
+  chuze(c, dx, dz) {
+    const poh = c.spoj.vuz.clanky[c.i].s.poh;
+    const zkus = (x, z) => { const y = stojiV(poh, x, z, c.y); if (y === null) return false; c.x = x; c.z = z; c.y = y; return true; };
+    if (!zkus(c.x + dx, c.z + dz) && !(Math.abs(dx) > Math.abs(dz) && zkus(c.x + dx, c.z))) {
+      // o sedadlo nebo sloupek se postava neopře, ale obejde ho směrem k uličce nebo na druhou stranu
+      const krok = Math.hypot(dx, dz);
+      if (Math.abs(dx) > Math.abs(dz)) {
+        const s = c.z > 0.02 ? -1 : c.z < -0.02 ? 1 : 0;
+        for (const q of s ? [s, -s] : [1, -1]) if (zkus(c.x + dx * 0.5, c.z + q * krok * 0.8) || zkus(c.x, c.z + q * krok * 0.8)) break;
+      } else if (!zkus(c.x, c.z + dz)) zkus(c.x + dx, c.z);
+    }
+    // kloubem do dalšího článku
+    const vz = c.spoj.vuz;
+    for (const k of vz.klouby) {
+      // podlaha článku končí v ose kloubu, proto se přechází už kousek před ní a ve směru chůze
+      const dopredu = k.b === c.i && c.x > k.xb - 0.08 && dx > 0, dozadu = k.a === c.i && c.x < k.xa + 0.08 && dx < 0;
+      if (!dopredu && !dozadu) continue;
+      const od = vz.clanky[c.i], na = vz.clanky[dozadu ? k.b : k.a], o = od.yaw - na.yaw;
+      const px = c.x - (dozadu ? k.xa : k.xb), pz = c.z;
+      const x = (dozadu ? k.xb : k.xa) + px * Math.cos(o) - pz * Math.sin(o);
+      c.x = dozadu ? Math.min(x, k.xb - 0.1) : Math.max(x, k.xa + 0.1);
+      c.z = Math.max(-0.55, Math.min(0.55, px * Math.sin(o) + pz * Math.cos(o)));
+      c.i = dozadu ? k.b : k.a;
+      c.yaw += o;
+      c.y = podlahaV(na.s.poh, c.x, c.z) ?? c.y;
+      this.yawMinuly = na.yaw;
+      break;
     }
   }
 
@@ -407,8 +439,7 @@ export class MHD {
     const G = this.G, h = G.hrac, c = this.cestujici, s = c.spoj, vz = s.vuz;
     if (!vz) return;
     const kam = G.kamera;
-    const delka = vz.delka;
-    const yaw0 = vz.clanky[0].yaw;
+    const yaw0 = vz.clanky[c.i].yaw;
     let dy = Math.atan2(Math.sin(yaw0 - this.yawMinuly), Math.cos(yaw0 - this.yawMinuly));
     this.yawMinuly = yaw0;
     kam.yaw += dy;
@@ -420,26 +451,18 @@ export class MHD {
       if (tlaci) this.vstat();                // pohyb páčkou nebo klávesami postaví ze sedadla
       ({ anim, volby } = this.sezeni(dt));
     }
-    let i = this.clanekHrace();
-    let cl = vz.clanky[i];
     const chodi = tlaci && !c.sed;
     if (chodi) {
-      const rel = kam.yaw + Math.atan2(mx, my) - cl.yaw;
-      c.d -= Math.cos(rel) * 1.4 * dt;
-      c.z += Math.sin(rel) * 1.4 * dt;
+      const rel = kam.yaw + Math.atan2(mx, my) - vz.clanky[c.i].yaw;
       c.yaw = rel;
-      c.d = Math.max(1.9, Math.min(delka - 0.8, c.d));
-      i = this.clanekHrace(); cl = vz.clanky[i];
-      // chodí se uličkou; u dveří se dá dojít až ke křídlům
-      const x = cl.stred - c.d, uDveri = cl.s.dvereX.some(([dx, w]) => Math.abs(x - dx) < w / 2);
-      c.z = Math.max(cl.s.ulicka[0], Math.min(uDveri ? cl.s.sirka - 0.45 : cl.s.ulicka[1], c.z));
+      this.chuze(c, Math.cos(rel) * 1.4 * dt, Math.sin(rel) * 1.4 * dt);
     }
     const p = h.p;
+    const cl = vz.clanky[c.i];
     const r = vz.clanky[0].s.ridic;
-    const patro = cl.s.podlaha + (c.sed && c.sed.faze !== 'jde' ? 0.015 : 0);
-    const poz = this.ridim && r ? vz.doSveta(0, r[0], r[1], r[2]) : vz.doSveta(i, cl.stred - c.d, patro, c.z);
+    const poz = this.ridim && r ? vz.doSveta(0, r.x, r.y, r.z) : vz.doSveta(c.i, c.x, c.y, c.z);
     h.x = poz.x; h.y = poz.y; h.z = poz.z;
-    h.yaw = this.ridim ? cl.yaw : cl.yaw + c.yaw;
+    h.yaw = this.ridim ? vz.clanky[0].yaw : cl.yaw + c.yaw;
     if (p) {
       p.root.position.set(h.x, h.y, h.z);
       p.yaw = h.yaw;
@@ -474,9 +497,11 @@ export class MHD {
     this.cestujici = null;
     h.rezim = 'pesky';
     if (vz) {
-      let nej = null, nd = Infinity;
-      for (const d of vz.dvere) { const od = vz.clanky[d.clanek].stred - d.x; if (Math.abs(od - c.d) < nd) { nd = Math.abs(od - c.d); nej = d; } }
-      const p = vz.doSveta(nej.clanek, nej.x, 0, nej.y + 1.1);
+      // nejbližší dveře k nástupišti: ve stejném článku, jinak po délce vozu
+      const podel = (i, x) => vz.clanky[i].stred - x;
+      const nej = [...vz.dvere].sort((a, b) => Math.abs(podel(a.clanek, a.x) - podel(c.i, c.x)) - Math.abs(podel(b.clanek, b.x) - podel(c.i, c.x)))[0];
+      const venku = vz.clanky[nej.clanek].s.poh.dvere.filter((d) => d.strana === 'R').sort((a, b) => Math.abs(a.venku.x - nej.x) - Math.abs(b.venku.x - nej.x))[0]?.venku;
+      const p = vz.doSveta(nej.clanek, nej.x, 0, venku ? venku.z : nej.y + 1.1);
       h.x = p.x; h.z = p.z; h.y = G.world.povrch(p.x, p.z, p.y + 1);
       h.yaw = vz.clanky[nej.clanek].yaw + Math.PI / 2;
     }
@@ -488,15 +513,17 @@ export class MHD {
   kamera(dt) {
     const G = this.G, kam = G.kamera, s = this.cestujici?.spoj, h = G.hrac;
     if (!s?.vuz) return;
-    const vz = s.vuz, cl = vz.clanky[0];
+    const vz = s.vuz, cl = vz.clanky[this.cestujici.i];
     const sedi = this.cestujici.sed && this.cestujici.sed.faze !== 'jde';
     // po přepnutí pohledu z očí a po dosednutí se dívá, kam míří postava
     const oci1 = kam.pohled === 1 && !this.ridim ? (sedi ? 'sed' : 'stoj') : null;
     if (oci1 && oci1 !== this.ociMinule) { kam.yaw = h.yaw; kam.pitch = 0.2; }
     this.ociMinule = oci1;
     if (kam.pohled === 1) {
-      const r = cl.s.ridic;
-      const oci = this.ridim && r ? vz.doSveta(0, r[0] + 0.25, r[1] + 1.25, r[2]) : { x: h.x, y: h.y + (sedi ? 1.18 : 1.6), z: h.z };
+      const r = vz.clanky[0].s.ridic;
+      const c = this.cestujici;                                       // vsedě u okna se oči posunou kousek do vozu
+      const oci = this.ridim && r ? vz.doSveta(0, r.x + 0.25, r.y + 1.25, r.z)
+        : sedi ? vz.doSveta(c.i, c.x, c.y + 1.18, Math.max(-0.8, Math.min(0.8, c.z))) : { x: h.x, y: h.y + 1.6, z: h.z };
       kam.sleduj(dt, oci.x, oci.y, oci.z, 1, undefined, 0, oci);
     } else {
       const delka = Math.min(30, vz.delka);
@@ -642,6 +669,7 @@ export class MHD {
       s.cesta.pridej(x, z);
       // za poslední bod stopy se míří podle natočení
       const fx = Math.cos(r.yaw), fz = Math.sin(r.yaw), c = s.cesta, fn = this.bodFn(c);
+      s.bod2 = (q, out) => { if (q <= c.delka) return c.bod(q, out); out.x = r.x + fx * (q - c.delka); out.z = r.z + fz * (q - c.delka); return out; };
       s.bod = (q, out) => {
         if (q <= c.delka) return fn(q, out);
         out.x = r.x + fx * (q - c.delka); out.z = r.z + fz * (q - c.delka);
@@ -651,7 +679,7 @@ export class MHD {
       s.s = c.delka + 1.6;
       if (stisk('q') || stisk('r')) G.hud.zprava('Výhybky se přehazují jen u šaliny.', 2);
     }
-    vz.umisti(s.bod, s.s + (tram ? 1 : 0.4));
+    vz.umisti(s.bod, s.s + (tram ? 1 : 0.4), s.bod2 || s.bod);
     vz.pohyb(ujeto, dt, s.dvereOtevrene);
     s.rych = Math.abs(r.v);
     if (stisk('o')) this.prepniDvere();

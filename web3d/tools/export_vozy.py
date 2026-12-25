@@ -76,9 +76,9 @@ def komponenty(me, M):
     return out
 
 
-def preved(objs, kola_ano):
-    """Vrátí {(část, materiál): (pozice, normály, indexy)}, seznam kol a dveří."""
-    vysl = collections.defaultdict(lambda: ([], [], [], {}))
+def preved(objs, kola_ano, ohyb=False):
+    """Vrátí {(část, materiál): (pozice, normály, indexy)}, seznam kol a dveří. ohyb: navíc váha měchu z UV "ohyb"."""
+    vysl = collections.defaultdict(lambda: ([], [], [], {}, []))
     kola, sklo_nizko = [], []
     for o in objs:
         me, M = o.data, o.matrix_world
@@ -108,10 +108,11 @@ def preved(objs, kola_ano):
                 if min(c.z for c in co) < 1.0 and (all(c.y > 0.9 for c in co) or all(c.y < -0.9 for c in co)):
                     sklo_nizko.append((1 if co[0].y < 0 else -1, min(c.x for c in co), max(c.x for c in co),
                                        min(c.z for c in co), max(c.z for c in co), abs(co[0].y)))
+        uvw = me.uv_layers["ohyb"].data if ohyb else None
         for lt in me.loop_triangles:
             cast = cast_plochy.get(lt.polygon_index, 0)
             mat = mats[lt.material_index]
-            pos, nor, ind, mapa = vysl[(cast, mat)]
+            pos, nor, ind, mapa, vahy = vysl[(cast, mat)]
             for li, vi in zip(lt.loops, lt.vertices):
                 v = P[vi]
                 n = (N @ cn[li].vector).normalized()
@@ -120,13 +121,15 @@ def preved(objs, kola_ano):
                     k = kola[cast - 1]
                     p3 = (p3[0] - k[0], p3[1] - k[1], p3[2] - k[2])
                 n3 = (n.x, n.z, -n.y)
+                w = float(uvw[li].uv[0]) if ohyb else 0.0
                 key = (round(p3[0] * 500), round(p3[1] * 500), round(p3[2] * 500),
-                       round(n3[0] * 12), round(n3[1] * 12), round(n3[2] * 12))
+                       round(n3[0] * 12), round(n3[1] * 12), round(n3[2] * 12), round(w * 200))
                 j = mapa.get(key)
                 if j is None:
                     j = mapa[key] = len(pos)
                     pos.append(p3)
                     nor.append(n3)
+                    vahy.append(w)
                 ind.append(j)
     # dveře: sloučit nízká skla vedle sebe
     dvere = []
@@ -149,16 +152,44 @@ def preved(objs, kola_ano):
     return vysl, kola, dvere
 
 
-def uloz(jmeno, vysl, kola, dvere, extra):
+def uloz(jmeno, vysl, kola, dvere, extra, ohyb=False):
     casti, blob = [], io.BytesIO()
-    for (cast, mat), (pos, nor, ind, _) in sorted(vysl.items()):
-        casti.append({"kolo": cast, "mat": mat, "v": len(pos), "i": len(ind), "off": blob.tell()})
+    for (cast, mat), (pos, nor, ind, _, vahy) in sorted(vysl.items()):
+        casti.append({"kolo": cast, "mat": mat, "v": len(pos), "i": len(ind), "off": blob.tell(), "w": ohyb})
         blob.write(np.array(pos, np.float32).tobytes())
         blob.write(np.array(nor, np.float32).tobytes())
         blob.write(np.array(ind, np.uint32).tobytes())
+        if ohyb:
+            blob.write(np.array(vahy, np.float32).tobytes())
     open(os.path.join(VYSTUP, jmeno + ".bin"), "wb").write(blob.getvalue())
     json.dump({"casti": casti, "kola": kola, "dvere": dvere, **extra},
               open(os.path.join(VYSTUP, jmeno + ".json"), "w"), ensure_ascii=False)
+
+
+def dily(slozka, katalog):
+    """Díly vozů zblízka (karoserie, skla, interiér, kola, podvozky, křídla dveří, měchy): det_<jméno>."""
+    hotove = set()
+
+    def dil(cesta, ohyb=False):
+        jmeno = "det_" + os.path.basename(cesta)[:-4]
+        if jmeno not in hotove:
+            vysl, _, _ = preved(nacti(os.path.join(slozka, cesta)), False, ohyb)
+            uloz(jmeno, vysl, [], [], {}, ohyb)
+            hotove.add(jmeno)
+
+    for v in katalog:
+        for cl in v["clanky"]:
+            d = cl["detail"]
+            for k in ("karoserie", "skla", "interier"):
+                dil(d[k])
+            for q in d.get("kola", []) + d.get("podvozky", []):
+                dil(q["fbx"])
+            for dv in d.get("dvere", []):
+                for kr in dv["kridla"]:
+                    dil(kr["fbx"])
+        for kl in v.get("klouby", []):
+            dil(kl["mech"], True)
+    print("dílů zblízka", len(hotove))
 
 
 def main():
@@ -174,6 +205,9 @@ def main():
             uloz(f"vuz_{v['id']}_{i}", vysl, kola, dvere, {})
             print(v["id"], i, "kol", len(kola), "dveří", len(dvere), flush=True)
     json.dump(katalog, open(os.path.join(VYSTUP, "vozy_katalog.json"), "w"), ensure_ascii=False)
+    dily(slozka, katalog)
+    for f in ("pohyb.json", "linky.json"):
+        shutil.copy(os.path.join(slozka, f), os.path.join(VYSTUP, "vozy_" + f))
     shutil.copy(os.path.join(slozka, "materialy.json"), os.path.join(VYSTUP, "vozy_materialy.json"))
     # vybavení zastávek
     try:
