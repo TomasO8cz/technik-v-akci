@@ -45,7 +45,7 @@ export function spustKapitolu({ id, nazev, hratText = 'Přeskočit', ...o }) {
 }
 
 export function spustUvod({ kam = document.body, cesta = './', scena = 'uvod', nazev = 'Technik v akci', zdroje = null, vzdy = false, maSmycku = true,
-  bezTlacitka = false, hratText = 'Hrát', hotovoText = 'Hra je načtená', onKonec = () => {} } = {}) {
+  bezTlacitka = false, hratText = 'Hrát', hotovoText = 'Hra je načtená', onKonec = () => {}, onVideno = () => {} } = {}) {
   zdroje ??= { film: `${cesta}${scena}.mp4`, smycka: `${cesta}${scena}_smycka.mp4`, obrazek: `${cesta}${scena}.jpg` };
   if (!document.getElementById('uvod-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'uvod-css', textContent: CSS }));
   const klic = `tva_film_${scena}`;
@@ -97,7 +97,7 @@ export function spustUvod({ kam = document.body, cesta = './', scena = 'uvod', n
     dal.hidden = true;
     b.onclick = e => { if (e.target !== zvuk && film.muted) zvuk.click(); };   // zvuk prohlížeč pustí až po kliknutí
   }
-  film.onended = doSmycky; film.onerror = doSmycky;
+  film.onended = () => { onVideno(); doSmycky(); }; film.onerror = doSmycky;
   film.onplaying = () => film.classList.add('ukaz');
   let raf = 0, ted; const titulek = () => {
     if (!vSmycce) {

@@ -242,9 +242,9 @@ def media(obsah_b):
 
 
 def film():
-    """Úvodní scéna k načítání: soubory pro prohlížeč z větve postav."""
+    """Čekací smyčka k načítání (před ní běží film k Židenicím)."""
     velikost = 0
-    for zdroj, cil in (("uvod.mp4", "film.mp4"), ("uvod_smycka.mp4", "film_smycka.mp4"), ("uvod.jpg", "film.jpg"), ("uvod.json", "film.json")):
+    for zdroj, cil in (("uvod_smycka.mp4", "film_smycka.mp4"),):
         b = git_bytes("film", "ue/film/web/" + zdroj)
         open(os.path.join(BUILD, cil), "wb").write(b)
         velikost += len(b)

@@ -102,6 +102,7 @@ export class Mise {
       const rozhovor = (repliky) => { this.privolejMartu(repliky); this.dialog(k, repliky, hotovo); };
       const film = this.G.filmy?.filmy[k.id];
       if (!film) return rozhovor(k.uvod || []);
+      if (k.id === '06-zidenice' && this.G.videlUvod) return hotovo();      // právě ho viděl při načítání
       // film úvodní rozhovor nahrazuje; jen u Slatiny po něm zazní repliky, které ve filmu nejsou
       this.film(k.id, `Kapitola ${k.poradi} · ${k.nazev}`, () => {
         const zbytek = k.id === '01-slatina' ? (k.uvod || []).filter((r) => !film.hlas.includes(r.hlas)) : [];

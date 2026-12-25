@@ -156,10 +156,11 @@ async function start() {
   let uvodKonec;
   const poUvodu = new Promise((r) => { uvodKonec = () => { G.uvodBezi = false; r(); }; });
   try {
-    G.film = await nactiFilm();
     G.filmy = nactiFilmyKapitol();
+    // při načítání běží film k 1. kapitole (Židenice), po něm tichá čekací smyčka
+    G.film = { ...G.filmy.zdroje('06-zidenice'), ...(await nactiFilm()) };
     G.uvodBezi = true;
-    G.uvod = spustUvod({ zdroje: G.film, vzdy: true, bezTlacitka: true, onKonec: uvodKonec });
+    G.uvod = spustUvod({ zdroje: G.film, vzdy: true, bezTlacitka: true, onVideno: () => { G.videlUvod = true; }, onKonec: uvodKonec });
   } catch (e) { console.warn('úvod', e); uvodKonec(); }
   const prubeh = (p, n) => { bar.style.width = `${Math.round(p * 100)}%`; popis.textContent = `Načítám: ${n}…`; G.uvod?.prubeh(p, n); };
   const data = await nactiData((p, n) => prubeh(p * 0.3, n));
