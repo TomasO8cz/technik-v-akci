@@ -1,4 +1,4 @@
-﻿// Kontrolní režimy hry (parametr -TVACheck=vozy|fps|zvuk|most|mise|ovladani|texty|nad|auto|jizda|ridic). Výstupy jdou do Saved/Kontrola.
+﻿// Kontrolní režimy hry (parametr -TVACheck=vozy|fps|zvuk|most|mise|klepani|ovladani|texty|nad|auto|jizda|ridic). Výstupy jdou do Saved/Kontrola.
 #include "ProceduralMeshComponent.h"
 #include "TVAGame.h"
 #include "TVACity.h"
@@ -391,15 +391,19 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             // nejbližší zastávka, odkud za chvíli něco jede; přednostně šalina
             int32 Stop = -1;
             double Best = 1e18;
-            for (int32 I = 0; I < Transit->GetStops().Num(); ++I)
+            for (const TCHAR* Type : {TEXT("tram"), static_cast<const TCHAR*>(nullptr)})
             {
-                const double D = FVector2D::Distance(Transit->GetStops()[I].Pos, FVector2D(PlayerPos()));
-                const float Wait = Transit->SecondsToDeparture(I, GameSeconds);
-                if (D < 300000.0 && D < Best && Wait > 25.f && Wait < 170.f)
+                for (int32 I = 0; I < Transit->GetStops().Num(); ++I)
                 {
-                    Best = D;
-                    Stop = I;
+                    const double D = FVector2D::Distance(Transit->GetStops()[I].Pos, FVector2D(PlayerPos()));
+                    const float Wait = Transit->SecondsToDeparture(I, GameSeconds, Type);
+                    if (D < 300000.0 && D < Best && Wait > 25.f && Wait < 170.f)
+                    {
+                        Best = D;
+                        Stop = I;
+                    }
                 }
+                if (Stop >= 0) { break; }
             }
             Note(TEXT("zastavka s odjezdem"), Stop >= 0, Stop >= 0 ? Transit->GetStops()[Stop].Name : FString());
             if (Stop < 0) { Check.Step = 99; Save(TEXT("ridic.txt")); Quit(); break; }
@@ -438,6 +442,14 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             // řídí se klávesami jako hráč (volání Drive by se sčítalo s ovládáním z klávesnice)
             SendKey(EKeys::W, Want > 0.f);
             SendKey(EKeys::S, Want < 0.f);
+            {
+                double Ahead = 0.0;
+                int32 Set = 0, Need = 0;
+                if (Transit->SwitchAhead(Ahead, Set, Need) && Set != Need && Ahead < 10000.0)
+                {
+                    Tap(Need < Set ? EKeys::A : EKeys::D);
+                }
+            }
             if ((int32)(Check.Time / 10.f) != (int32)((Check.Time - DeltaSeconds) / 10.f))
             {
                 Check.Report += FString::Printf(TEXT("      t=%.0f V=%.0f Off=%.0f m blok=%d dvere=%d dalsi=%d minul=%d obrazovka=%d jede=%d zpozdeni=%.0f\r\n"), Check.Time, V, Off / 100.0,
@@ -465,12 +477,87 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             break;
         }
         case 7: Shot(TEXT("ridic_3_dvere")); Next(0.5f); break;
-        case 8:
+        case 8: // šalina: přejet špatně nastavenou výhybku, vrátit se a přejet správně
+        {
+            if (Transit->Driving().bDoors) { Interact(); }
+            if (!Transit->Driving().bTracks || !Transit->JumpToSwitch(2500.0))
+            {
+                Note(TEXT("vyhybka, kde se musi prehodit"), !Transit->Driving().bTracks, TEXT("na trase zadna neni, nebo to neni salina"));
+                Check.Step = 14;
+                break;
+            }
+            double Ahead = 0.0;
+            int32 Set = 0, Need = 0;
+            // když výhybka stojí dobře, zkouška ji přehodí špatně
+            if (Transit->SwitchAhead(Ahead, Set, Need) && Set == Need) { Tap(Need > 0 ? EKeys::A : EKeys::D); }
+            Check.Index = 0;
+            Next(1.f);
+            break;
+        }
+        case 9: // jet bez přehození, až vůz sjede z trasy, a zastavit
+            Show(ETVAScreen::Play);
+            if (Check.Index == 0)
+            {
+                Check.Index = 1;
+                double Ahead = 0.0;
+                int32 Set = 0, Need = 0;
+                const bool bOk = Transit->SwitchAhead(Ahead, Set, Need);
+                Note(TEXT("vyhybka stoji jinam, nez jede linka"), bOk && Set != Need, FString::Printf(TEXT("za %.0f m, stoji %d, linka %d | %s"), Ahead / 100.0, Set, Need, *Transit->DriveStatus(GameSeconds)));
+            }
+            SendKey(EKeys::W, !Transit->Driving().bOffRoute);
+            SendKey(EKeys::S, Transit->Driving().bOffRoute);
+            Check.Wait = 0.f;
+            if ((Transit->Driving().bOffRoute && Transit->Driving().Speed < 1.f) || Check.Time > 40.f)
+            {
+                SendKey(EKeys::W, false);
+                SendKey(EKeys::S, false);
+                Note(TEXT("spatna vyhybka = mimo trasu"), Transit->Driving().bOffRoute, Transit->DriveStatus(GameSeconds));
+                Shot(TEXT("ridic_4_mimo"));
+                Next(1.f);
+            }
+            break;
+        case 10: Tap(EKeys::R); Next(0.7f); break;
+        case 11:
+        {
+            double Ahead = 0.0;
+            int32 Set = 0, Need = 0;
+            const bool bOk = !Transit->Driving().bOffRoute && Transit->SwitchAhead(Ahead, Set, Need);
+            Note(TEXT("R = navrat pred vyhybku"), bOk && Ahead > 0.0, FString::Printf(TEXT("vyhybka za %.0f m"), Ahead / 100.0));
+            if (bOk && Set != Need) { Tap(Need < Set ? EKeys::A : EKeys::D); }
+            Next(0.7f);
+            break;
+        }
+        case 12:
+        {
+            double Ahead = 0.0;
+            int32 Set = 0, Need = 0;
+            const bool bOk = Transit->SwitchAhead(Ahead, Set, Need);
+            Note(TEXT("A/D = prehozeni"), bOk && Set == Need, Transit->DriveStatus(GameSeconds));
+            Shot(TEXT("ridic_5_vyhybka"));
+            Next(1.f);
+            break;
+        }
+        case 13: // přejet přehozenou výhybku
+            Show(ETVAScreen::Play);
+            SendKey(EKeys::W, true);
+            Check.Wait = 0.f;
+            if (Check.Time > 9.f)
+            {
+                SendKey(EKeys::W, false);
+                Note(TEXT("po prehozeni zustava na trase"), !Transit->Driving().bOffRoute && Transit->Driving().Speed > 100.f, Transit->DriveStatus(GameSeconds));
+                Next(1.f);
+            }
+            break;
+        case 14:
         {
             const int32 Trip = Transit->Driving().Trip;
             FVector Before, After;
             float Yaw;
             int32 Dwell, NextStop;
+            Transit->State(Trip, GameSeconds, Before, Yaw, Dwell, NextStop);
+            SendKey(EKeys::SpaceBar, true);
+            Transit->Drive(0.f, 0.f, true, GameSeconds, 20.f); // zastavit, za jízdy se řízení nepředává
+            SendKey(EKeys::SpaceBar, false);
             Transit->State(Trip, GameSeconds, Before, Yaw, Dwell, NextStop);
             KeyTakeOver();
             const bool bState = Transit->State(Trip, GameSeconds, After, Yaw, Dwell, NextStop);
@@ -866,6 +953,26 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
                                             bFree ? 1 : 0, Off / 100.0, (G.Z - Ground) / 100.f);
         }
         Check.Wait = 0.f;
+        return;
+    }
+
+    // ------------------------------------------------------------ klepání šaliny: skoky článků po trase
+    if (CheckMode == TEXT("klepani"))
+    {
+        if (Check.Step == 0)
+        {
+            StartChapter(0);
+            Show(ETVAScreen::Play);
+            Next(8.f);
+            return;
+        }
+        for (const TCHAR* Line : {TEXT("8"), TEXT("9"), TEXT("2")})
+        {
+            Check.Report += Transit->Smoothness(Line);
+        }
+        Save(TEXT("klepani.txt"));
+        Quit();
+        Check.Wait = 1e6f;
         return;
     }
 

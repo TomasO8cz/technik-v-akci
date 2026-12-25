@@ -39,6 +39,7 @@ def katalogy():
     copy(UE / "dpmb" / "dpmb.json", DATA / "dpmb" / "dpmb.json")
     copy(UE / "postavy" / "katalog.json", DATA / "postavy" / "katalog.json")
     copy(UE / "vozy" / "katalog.json", DATA / "vozy" / "katalog.json")
+    copy(UE / "doprava" / "koleje.json", DATA / "doprava" / "koleje.json")
 
 
 def zvuky():

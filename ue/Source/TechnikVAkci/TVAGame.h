@@ -213,6 +213,7 @@ private:
     void KeyHelp();
     void KeyCar();
     void KeyTakeOver();
+    void KeyReturn();
     void KeyEmote();
     UPROPERTY() class ATVACrowd* Crowd = nullptr;
     UPROPERTY() class ATVASound* Sounds = nullptr;

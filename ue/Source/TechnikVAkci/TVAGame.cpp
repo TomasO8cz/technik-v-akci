@@ -290,6 +290,7 @@ void ATVAPlayerController::SetupInputComponent()
     Bind(EKeys::F1, &ATVAPlayerController::KeyHelp);
     Bind(EKeys::V, &ATVAPlayerController::KeyCar);
     Bind(EKeys::F, &ATVAPlayerController::KeyTakeOver);
+    Bind(EKeys::R, &ATVAPlayerController::KeyReturn);
     Bind(EKeys::G, &ATVAPlayerController::KeyEmote);
     Bind(EKeys::Gamepad_FaceButton_Top, &ATVAPlayerController::KeyTakeOver);
     Bind(EKeys::One, &ATVAPlayerController::Key1);
@@ -1248,6 +1249,14 @@ void ATVAPlayerController::KeyEmote()
     }
 }
 
+void ATVAPlayerController::KeyReturn()
+{
+    if (Screen == ETVAScreen::Play && IsRiding() && Transit->IsDriven())
+    {
+        Transit->ReturnToLine();
+    }
+}
+
 void ATVAPlayerController::KeyTakeOver()
 {
     if (Screen != ETVAScreen::Play || !Hero || IsDriving())
@@ -1281,7 +1290,7 @@ void ATVAPlayerController::KeyTakeOver()
         Hero->Arm->TargetArmLength = 2000.f;
         SetControlRotation(FRotator(-14.f, GetControlRotation().Yaw, 0));
         LastLook = 0.f;
-        Toast(TEXT("Řídíš! W jízda, S brzda, mezerník záchranná brzda, A/D vyhýbání (trolejbus a autobus), E dveře, F předat."), 10.f);
+        Toast(TEXT("Řídíš! W jízda, S brzda, mezerník záchranná brzda, A/D u šaliny přehazuje výhybky (R vrátí před špatnou), u autobusu vyhýbání, E dveře, F předat."), 10.f);
     }
 }
 

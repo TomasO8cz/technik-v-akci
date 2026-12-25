@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "TVATracks.h"
 #include "TVATransit.generated.h"
 
 class ATVACity;
@@ -20,14 +21,11 @@ struct FTVABusLine
     FString Type; // tram | trolejbus | bus
 };
 
-struct FTVARoute
+/** Úseky kolejí, ze kterých je složená trasa šaliny. */
+struct FTVARouteWays
 {
-    TArray<FVector2D> Pts;
-    TArray<double> Len; // ujetá vzdálenost k bodu (cm)
-    TArray<FVector2D> Hidden; // úseky v tunelu [od, do] v cm po trase
-    FVector2D At(double S, FVector2D& Dir) const;
-    bool bOnRail = false; // body jsou přichycené na koleje, vůz se neodsazuje od osy
-    bool IsHidden(double S) const { return Hidden.ContainsByPredicate([S](const FVector2D& H) { return S >= H.X && S <= H.Y; }); }
+    TArray<FTVAWay> Ways;
+    TArray<double> Starts; // kde úsek na trase začíná (cm)
 };
 
 struct FTVAPattern
@@ -88,6 +86,16 @@ struct FTVADriveState
     bool bBlocked = false;
     int32 Served = 0, Missed = 0, OnTime = 0;
     FString Notice; // hláška pro hráče, hra ji vyzvedne
+
+    // ---- šalina: cesta po výhybkách
+    bool bTracks = false;
+    FTVARoute Path;         // kudy vůz opravdu jede
+    FTVARouteWays Ways;
+    int32 Switch = -1;      // úsek, na jehož konci je nejbližší výhybka před vozem
+    int32 Branch = 0;       // nastavená větev
+    int32 LastSide = 0;     // kvůli přehození jedním stiskem
+    bool bOffRoute = false; // za špatně nastavenou výhybkou
+    double Back = 0.0;      // kam se odtud vrátit
 };
 
 /** Vůz v doslechu. */
@@ -120,7 +128,7 @@ public:
     int32 NearestStop(const FVector2D& Pos, double MaxDist) const;
     FString Departures(int32 Stop, float Time, int32 Count) const;
     /** Za kolik sekund odjede ze zastávky nejbližší spoj (pro automatickou zkoušku). */
-    float SecondsToDeparture(int32 Stop, float Time) const;
+    float SecondsToDeparture(int32 Stop, float Time, const TCHAR* Type = nullptr) const;
     /** Zasahuje bod do vozu? Out = o kolik ho odsunout stranou. */
     bool Push(const FVector& Pos, float Radius, FVector& Out) const;
 
@@ -134,6 +142,14 @@ public:
     /** Otevře nebo zavře dveře; Reward = koruny za obslouženou zastávku. */
     FString ToggleDoors(float Time, int32& Reward);
     bool IsDriven() const { return Driver.Trip >= 0; }
+    /** Po špatné výhybce vrátí stojící šalinu před ni. */
+    bool ReturnToLine();
+    /** Nejbližší výhybka před řízenou šalinou: vzdálenost v cm, nastavený a potřebný směr (-1, 0, 1). */
+    bool SwitchAhead(double& Dist, int32& Side, int32& Wanted) const;
+    /** Přesune řízenou šalinu těsně před nejbližší výhybku, kde linka potřebuje přehodit (pro zkoušku). */
+    bool JumpToSwitch(double Before);
+    /** Posune vůz po trasách linky po 15 cm a změří skoky článků (pro zkoušku klepání). */
+    FString Smoothness(const FString& Line);
     bool Finished() const;
     const FTVADriveState& Driving() const { return Driver; }
     /** Trasa řízeného spoje před vozem (pro navigaci). */
@@ -161,6 +177,14 @@ private:
     void Arrange(FTVAVehicleActor& V, const FTVARoute& R, double S, float Lateral = 0.f, float Rear = 0.f);
     double TotalLength(int32 Model) const;
     FTVADriveState Driver;
+    FTVATracks Tracks;
+    TMap<int32, FTVARouteWays> RouteWays; // index trasy -> koleje
+    void BuildTrackRoutes();
+    void UpdateSwitch();
+    void SetBranch(int32 Branch);
+    double Bogie() const; // poloha předního podvozku řízeného vozu na trase
+    double NodeAt(int32 Way) const { return Driver.Ways.Starts[Way] + Tracks.Length(Driver.Ways.Ways[Way]); }
+    const FTVARoute& RouteOf(int32 Trip) const;
     void Destroy(FTVAVehicleActor& V);
     UPROPERTY() FTVAVehicleActor Shown;
     void LoadModels();
