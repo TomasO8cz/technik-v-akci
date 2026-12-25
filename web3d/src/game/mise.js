@@ -103,21 +103,21 @@ export class Mise {
       const film = this.G.filmy?.filmy[k.id];
       if (!film) return rozhovor(k.uvod || []);
       // film úvodní rozhovor nahrazuje; jen u Slatiny po něm zazní repliky, které ve filmu nejsou
-      this.film(k, () => {
+      this.film(k.id, `Kapitola ${k.poradi} · ${k.nazev}`, () => {
         const zbytek = k.id === '01-slatina' ? (k.uvod || []).filter((r) => !film.hlas.includes(r.hlas)) : [];
         if (zbytek.length) rozhovor(zbytek); else hotovo();
       });
     } else if (nova) pokracuj();
     else this.ukol();
   }
-  // filmový úvod kapitoly: hra pod ním stojí, jde přeskočit
-  film(k, konec) {
+  // filmový úvod kapitoly nebo finále: hra pod ním stojí, jde přeskočit
+  film(id, nazev, konec) {
     const G = this.G;
     if (this.hrajeFilm) return;
-    const zdroje = G.filmy.zdroje(k.id);
+    const zdroje = G.filmy.zdroje(id);
     this.hrajeFilm = true;
     G.zamkni(true); G.audio.ztichni(); G.audio.ctx?.suspend(); G.uvodBezi = true; G.bezKresleni = true;
-    spustKapitolu({ id: k.id, nazev: `Kapitola ${k.poradi} · ${k.nazev}`, zdroje, onKonec: () => {
+    spustKapitolu({ id, nazev, zdroje, onKonec: () => {
       this.hrajeFilm = false; G.uvodBezi = false; G.bezKresleni = false; G.audio.ctx?.resume(); G.zamkni(false);
       setTimeout(() => { URL.revokeObjectURL(zdroje.film); URL.revokeObjectURL(zdroje.obrazek); }, 1500);
       konec();
@@ -248,8 +248,12 @@ export class Mise {
   }
 
   async konecKapitoly(k) {
-    this.privolejMartu(k.zaver);
-    await new Promise((res) => this.dialog(k, k.zaver || [], res));
+    // po poslední misi v Brně-středu nahrazuje závěrečný rozhovor filmové finále
+    if (k.id === '29-brno-stred' && this.G.filmy?.filmy.finale) await new Promise((res) => this.film('finale', 'Finále', res));
+    else {
+      this.privolejMartu(k.zaver);
+      await new Promise((res) => this.dialog(k, k.zaver || [], res));
+    }
     await this.zkousej(k);
   }
   async zkousej(k) {
