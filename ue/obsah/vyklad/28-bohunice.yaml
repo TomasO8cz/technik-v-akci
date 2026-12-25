@@ -96,7 +96,7 @@ otazky:
     omyly: ["2 hodiny vyjdou, když dělíš obráceně, výkon energií. Větší zátěž by pak baterii vydržela déle.", "12 minut je jen opsané číslo kilowatthodin. Tak krátce by záloha vydržela při odběru 60 kW.", "50 minut vznikne, když 0,5 h přečteš jako 50 minut. Hodina má ale 60 minut, ne 100."]
   a06:
     karty: [va5]
-    proc: "Napětí staré baterie může při zátěži prudce klesnout, i když naprázdno vypadá zdravě. Stárnutím jí vzrostl vnitřní odpor. Bez proudu se to neprojeví, při odběru se na něm napětí ztratí. Viktor to viděl na vlastní oči: z 12,7 V zbylo 8 V. Proto se baterie zkouší pod zátěží nebo se měří její vnitřní odpor."
+    proc: "Napětí staré baterie může při zátěži prudce klesnout, i když naprázdno vypadá zdravě. Stárnutím jí vzrostl vnitřní odpor. Bez proudu se to neprojeví, při odběru se na něm napětí ztratí. Baterie s 12,7 V naprázdno tak může při odběru klesnout třeba na 8 V. Proto se baterie zkouší pod zátěží nebo se měří její vnitřní odpor."
     omyly: ["Dvanáctivoltová baterie má mít naprázdno kolem 12,7 V. Hodnotu 24 V by daly dvě v sérii.", "Voltmetr měří i stejnosměrné napětí, jen se přepne na správný rozsah.", "Voltmetr ukazuje právě napětí. Kapacitu z něj nepoznáš, ta se zjišťuje řízeným vybíjením."]
   a07:
     karty: [va7]

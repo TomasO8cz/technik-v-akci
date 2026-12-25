@@ -40,4 +40,11 @@ private:
     TSharedPtr<SBox> Content;
     FString ExportedPath;
     bool bConfirmReset = false;
+    FString CamKind = TEXT("auto");
+    int32 NoteChapter = -1;            // kapitola otevřená v zápisníku
+
+public:
+    static FString NoteDir();
+    static FString ExportDir();
+    bool SaveNote(const FString& File);
 };

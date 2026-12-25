@@ -32,6 +32,12 @@
 #include "Widgets/Input/SEditableTextBox.h"
 #include "Widgets/Input/SSlider.h"
 #include "Widgets/Images/SImage.h"
+#include "ImageUtils.h"
+#include "Dom/JsonObject.h"
+#include "Serialization/JsonSerializer.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "HAL/FileManager.h"
 
 namespace TVAStyle
 {
@@ -756,12 +762,6 @@ TSharedRef<SWidget> STVARoot::Hud()
     };
 
     return SNew(SOverlay).Visibility(EVisibility::SelfHitTestInvisible)
-        + SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(0, 0, 24, 0)
-        [
-            SNew(SBorder).BorderImage(TVAStyle::CardBrush()).Padding(FMargin(20, 14))
-            .Visibility(Shown([this]() { return !PC->CameraPanel().IsEmpty(); }))
-            [Dyn([this]() { return PC->CameraPanel(); }, 17, TVAStyle::Ink, "Regular")]
-        ]
         + SOverlay::Slot()
         [
             SNew(SBox).Visibility(Shown(Always))[SNew(STVAMarker).Owner(PC)]
@@ -849,10 +849,6 @@ TSharedRef<SWidget> STVARoot::Loading()
         if (PC->bIntroFilm)
         {
             Buttons->AddSlot().AutoWidth().Padding(0, 0, 12, 0)[Button(TEXT("Přeskočit (Esc)"), [this]() { PC->SkipIntroFilm(); }, nullptr, 16)];
-            if (PC->bLoadReady)
-            {
-                Buttons->AddSlot().AutoWidth()[Button(TEXT("Hrát  (Enter)"), [this]() { PC->FinishLoading(); }, TVAStyle::Primary(), 18)];
-            }
         }
         return SNew(SOverlay)
             + SOverlay::Slot()[Film()]
@@ -1061,6 +1057,60 @@ TSharedRef<SWidget> STVARoot::Settings()
         [this, S]() { S->bVoice = !S->bVoice; PC->StopVoice(); Refresh(); }, nullptr, 15));
     Row(TEXT("Zobrazení"), Button(S->bFullscreen ? TEXT("Celá obrazovka") : TEXT("Okno"),
         [this, S]() { S->bFullscreen = !S->bFullscreen; PC->ApplySettings(); Refresh(); }, nullptr, 15));
+    // ---- kamera ve vozidle: zvlášť pro každý druh, změny jsou hned vidět za oknem
+    const FString Driven = PC->CameraKind();
+    if (!Driven.IsEmpty())
+    {
+        CamKind = Driven;
+    }
+    V->AddSlot().AutoHeight().Padding(0, 24, 0, 4)[Label(TEXT("Kamera ve vozidle"), 21, TVAStyle::Gold, "Bold")];
+    TSharedRef<SHorizontalBox> Kinds = SNew(SHorizontalBox);
+    for (const TCHAR* Kind : {TEXT("auto"), TEXT("šalina"), TEXT("autobus"), TEXT("trolejbus")})
+    {
+        const FString Name = Kind;
+        Kinds->AddSlot().FillWidth(1).Padding(3, 0)
+        [Button(Name, [this, Name]() { CamKind = Name; Refresh(); }, CamKind == Name ? TVAStyle::Primary() : nullptr, 14, Driven.IsEmpty() || Driven == Name)];
+    }
+    V->AddSlot().AutoHeight().Padding(0, 4)[Kinds];
+    const FString Kind = CamKind;
+    auto Cam = [S, Kind]() -> FTVACam& { return S->Cams.FindOrAdd(Kind); };
+    auto Slide = [&](const FString& Name, float Min, float Max, TFunction<float&()> Field, float Scale, const TCHAR* Unit)
+    {
+        Row(Name, SNew(SHorizontalBox)
+            + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
+            [
+                SNew(SSlider).IsFocusable(false)
+                .Value_Lambda([Field, Min, Max]() { return (Field() - Min) / (Max - Min); })
+                .OnValueChanged_Lambda([Field, Min, Max](float X) { Field() = Min + X * (Max - Min); })
+            ]
+            + SHorizontalBox::Slot().AutoWidth().Padding(10, 0, 0, 0)
+            [
+                SNew(SBox).WidthOverride(72)
+                [
+                    SNew(STextBlock).Font(TVAStyle::Font(14, "Regular")).ColorAndOpacity(TVAStyle::Dim)
+                    .Text_Lambda([Field, Scale, Unit]() { return T(FString::Printf(TEXT("%d %s"), FMath::RoundToInt(Field() * Scale), Unit)); })
+                ]
+            ]);
+    };
+    Slide(TEXT("Vzdálenost za vozem"), 0.4f, 2.5f, [Cam]() -> float& { return Cam().Dist; }, 100.f, TEXT("%"));
+    Slide(TEXT("Výška kamery"), -100.f, 400.f, [Cam]() -> float& { return Cam().Height; }, 1.f, TEXT("cm"));
+    Slide(TEXT("Náklon"), -24.f, 24.f, [Cam]() -> float& { return Cam().Tilt; }, 1.f, TEXT("°"));
+    Slide(TEXT("Zorné pole"), -30.f, 30.f, [Cam]() -> float& { return Cam().Fov; }, 1.f, TEXT("°"));
+    Slide(TEXT("Citlivost za jízdy"), 0.2f, 2.5f, [Cam]() -> float& { return Cam().Sens; }, 100.f, TEXT("%"));
+    Row(TEXT("Otáčení kamery za vozem"), Button(Cam().bAuto ? TEXT("Zapnuté") : TEXT("Vypnuté"),
+        [this, Cam]() { Cam().bAuto = !Cam().bAuto; Refresh(); }, nullptr, 15));
+    if (Kind == TEXT("auto"))
+    {
+        Slide(TEXT("Sedačka vpřed / vzad"), -40.f, 40.f, [Cam]() -> float& { return reinterpret_cast<float&>(Cam().Seat.X); }, 1.f, TEXT("cm"));
+    }
+    V->AddSlot().AutoHeight().Padding(0, 8)
+    [Button(TEXT("Výchozí kamera"), [this, Cam]() { Cam() = FTVACam(); Refresh(); }, nullptr, 15)];
+    if (Driven == TEXT("auto"))
+    {
+        V->AddSlot().AutoHeight().Padding(0, 4)
+        [Button(TEXT("Přepnout pohled: z kabiny / zvenku"), [this]() { PC->ToggleCab(); Refresh(); }, nullptr, 15)];
+    }
+
     V->AddSlot().AutoHeight().Padding(0, 30, 0, 0)
     [Label(TEXT("Pro dalšího žáka na stejném počítači: nejdřív exportuj výsledky, pak smaž postup."), 14, TVAStyle::Dim)];
     V->AddSlot().AutoHeight().Padding(0, 8)
@@ -1081,7 +1131,25 @@ TSharedRef<SWidget> STVARoot::Settings()
             Refresh();
         }, bConfirmReset ? TVAStyle::Wrong() : nullptr, 15)
     ];
-    return Window(TEXT("Nastavení"), V, [this]() { bConfirmReset = false; PC->Game()->Write(); PC->Back(); }, 820, 800);
+    TSharedRef<SScrollBox> Scroll = SNew(SScrollBox);
+    Scroll->AddSlot().Padding(0, 0, 14, 0)[V];
+    auto Close = [this]() { bConfirmReset = false; PC->Game()->Write(); PC->Back(); };
+    if (Driven.IsEmpty())
+    {
+        return Window(TEXT("Nastavení"), Scroll, Close, 820, 860);
+    }
+    // za jízdy okno uhne doprava a nestíní, aby byla změna kamery vidět
+    return SNew(SOverlay)
+        + SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Fill).Padding(16)
+        [
+            SNew(SBox).WidthOverride(560)
+            [
+                Box(SNew(SVerticalBox)
+                    + SVerticalBox::Slot().AutoHeight()[Label(TEXT("Nastavení"), 24, TVAStyle::Gold, "Bold")]
+                    + SVerticalBox::Slot().FillHeight(1).Padding(0, 10)[Scroll]
+                    + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right)[Button(TEXT("Zpět"), Close, TVAStyle::Primary(), 17)])
+            ]
+        ];
 }
 
 TSharedRef<SWidget> STVARoot::Results()
@@ -1176,7 +1244,7 @@ TSharedRef<SWidget> STVARoot::Help()
         {TEXT("F"), TEXT("převzít řízení: ve voze z kabiny úplně vpředu")},
         {TEXT("uvnitř vozu"), TEXT("W A S D chůze, E sednout, vstát nebo vystoupit dveřmi v zastávce")},
         {TEXT("A / D"), TEXT("při řízení šaliny přehodit výhybku")}, {TEXT("R"), TEXT("za špatnou výhybkou: vrátit šalinu před ni")},
-        {TEXT("V"), TEXT("přivolat auto")}, {TEXT("C"), TEXT("v autě: pohled řidiče / zvenku")}, {TEXT("K"), TEXT("nastavení kamery při řízení")}, {TEXT("G"), TEXT("zatancovat")}, {TEXT("B"), TEXT("klakson")}, {TEXT("M"), TEXT("mapa a rychlý přesun")}, {TEXT("N"), TEXT("zápisník")},
+        {TEXT("V"), TEXT("přivolat auto")}, {TEXT("C"), TEXT("v autě: pohled řidiče / zvenku")}, {TEXT("G"), TEXT("zatancovat")}, {TEXT("B"), TEXT("klakson")}, {TEXT("M"), TEXT("mapa a rychlý přesun")}, {TEXT("N"), TEXT("zápisník")},
         {TEXT("1 – 4"), TEXT("odpověď na otázku")}, {TEXT("Esc / P"), TEXT("pauza")}, {TEXT("H"), TEXT("tato nápověda")}};
     TSharedRef<SVerticalBox> V = SNew(SVerticalBox);
     for (const auto& R : Rows)
@@ -1271,54 +1339,238 @@ TSharedRef<SWidget> STVARoot::Map()
     return Window(TEXT("Mapa Brna"), V, [this]() { PC->Back(); }, 1500, 940);
 }
 
+/** Schéma k tématu ze souboru PNG; textury zůstávají načtené, ať se při listování nenačítají znovu. */
+static const FSlateBrush* NoteImage(const FString& Path)
+{
+    static TMap<FString, TSharedPtr<FSlateBrush>> Cache;
+    if (const TSharedPtr<FSlateBrush>* Found = Cache.Find(Path))
+    {
+        return Found->Get();
+    }
+    TSharedPtr<FSlateBrush> Brush;
+    if (UTexture2D* Tex = FImageUtils::ImportFileAsTexture2D(Path))
+    {
+        Tex->AddToRoot();
+        Brush = MakeShared<FSlateBrush>();
+        Brush->SetResourceObject(Tex);
+        const float W = FMath::Min(Tex->GetSizeX(), 860);
+        Brush->ImageSize = FVector2D(W, W * Tex->GetSizeY() / Tex->GetSizeX());
+    }
+    Cache.Add(Path, Brush);
+    return Brush.Get();
+}
+
 TSharedRef<SWidget> STVARoot::Notebook()
 {
-    TSharedRef<SScrollBox> List = SNew(SScrollBox);
     UTVAGameInstance* GI = PC->Game();
-    const FTVAChapter* C = PC->Chapter();
-    if (C)
+    TSharedRef<SScrollBox> List = SNew(SScrollBox);
+
+    // v nabídce jsou jen kapitoly, ze kterých už žák něco má
+    TArray<int32> Open;
+    for (int32 I = 0; I < GI->Chapters.Num(); ++I)
     {
-        if (C->Goals.Num())
+        const FTVAChapter& K = GI->Chapters[I];
+        const bool bSeen = K.Cards.ContainsByPredicate([GI](const FTVACard& Card) { return GI->Save->SeenCards.Contains(Card.Id); });
+        if (K.bReady && (bSeen || GI->DoneCount(K) > 0 || PC->Chapter() == &K))
         {
-            List->AddSlot().Padding(0, 0, 0, 6)[Label(TEXT("Co se v kapitole naučíš"), 20, TVAStyle::Gold, "Bold")];
-            for (const FString& G : C->Goals)
-            {
-                List->AddSlot().Padding(8, 2)[RichText(TEXT("•  ") + G, 16)];
-            }
+            Open.Add(I);
         }
-        bool bHead = false;
-        for (const FTVACard& K : C->Cards)
+    }
+    if (!Open.Contains(NoteChapter))
+    {
+        const int32 Current = Open.IndexOfByPredicate([this, GI](int32 I) { return PC->Chapter() == &GI->Chapters[I]; });
+        NoteChapter = Open.Num() ? Open[FMath::Max(Current, 0)] : -1;
+    }
+    if (NoteChapter < 0)
+    {
+        List->AddSlot()[Label(TEXT("Zápisník se plní, když plníš zakázky."), 17, TVAStyle::Dim)];
+        return Window(TEXT("Zápisník"), List, [this]() { PC->Back(); }, 1000, 900);
+    }
+    const FTVAChapter& C = GI->Chapters[NoteChapter];
+    const bool bFull = C.Missions.Num() > 0 && GI->DoneCount(C) >= C.Missions.Num();
+
+    TSharedPtr<FJsonObject> Note;
+    FString Json;
+    if (FFileHelper::LoadFileToString(Json, *(NoteDir() / C.Id + TEXT(".json"))))
+    {
+        FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json), Note);
+    }
+
+    auto Add = [&](const TSharedRef<SWidget>& W, float Top = 2.f, float Left = 8.f)
+    {
+        List->AddSlot().Padding(Left, Top, 8, 2)[W];
+    };
+    auto Head = [&](const FString& S) { Add(Label(S, 20, TVAStyle::Gold, "Bold"), 18.f, 0.f); };
+    // X_L ve vzorcích znamená dolní index, Slate ho neumí, píše se dohromady
+    auto Text = [&](const FString& S, float Top = 2.f) { Add(RichText(S.Replace(TEXT("_"), TEXT("")), 16), Top); };
+    auto Field = [](const TSharedPtr<FJsonObject>& O, const TCHAR* Key) { FString S; O->TryGetStringField(Key, S); return S; };
+    auto Array = [](const TSharedPtr<FJsonObject>& O, const TCHAR* Key)
+    {
+        const TArray<TSharedPtr<FJsonValue>>* A = nullptr;
+        return O->TryGetArrayField(Key, A) ? *A : TArray<TSharedPtr<FJsonValue>>();
+    };
+
+    // listování mezi kapitolami
+    const int32 At = Open.IndexOfByKey(NoteChapter);
+    if (Open.Num() > 1)
+    {
+        TSharedRef<SHorizontalBox> Nav = SNew(SHorizontalBox);
+        auto Go = [this, Open](int32 To) { NoteChapter = Open[(To + Open.Num()) % Open.Num()]; Refresh(); };
+        Nav->AddSlot().AutoWidth()[Button(TEXT("◄ předchozí"), [Go, At]() { Go(At - 1); }, nullptr, 15)];
+        Nav->AddSlot().FillWidth(1)[SNew(SSpacer)];
+        Nav->AddSlot().AutoWidth()[Button(TEXT("další ►"), [Go, At]() { Go(At + 1); }, nullptr, 15)];
+        Add(Nav, 0.f, 0.f);
+    }
+
+    if (bFull && Note.IsValid())
+    {
+        TSharedRef<SHorizontalBox> Save = SNew(SHorizontalBox);
+        const FString Pdf = Field(Note, TEXT("pdf")), Docx = Field(Note, TEXT("docx"));
+        Save->AddSlot().AutoWidth().Padding(0, 0, 8, 0)[Button(TEXT("Uložit PDF"), [this, Pdf]() { SaveNote(Pdf); }, TVAStyle::Primary(), 16)];
+        Save->AddSlot().AutoWidth().Padding(0, 0, 8, 0)[Button(TEXT("Uložit Word"), [this, Docx]() { SaveNote(Docx); }, TVAStyle::Primary(), 16)];
+        Save->AddSlot().AutoWidth()[Button(TEXT("Otevřít složku"), [this]()
         {
-            if (!GI->Save->SeenCards.Contains(K.Id))
+            IFileManager::Get().MakeDirectory(*ExportDir(), true);
+            FPlatformProcess::ExploreFolder(*ExportDir());
+        }, nullptr, 16)];
+        Add(Save, 8.f, 0.f);
+        if (!ExportedPath.IsEmpty())
+        {
+            Add(Label(TEXT("Uloženo: ") + ExportedPath, 14, TVAStyle::Dim), 2.f, 0.f);
+        }
+    }
+    else
+    {
+        Add(Label(TEXT("Po dokončení kapitoly se tu objeví celý zápis a půjde uložit jako PDF nebo Word."), 15, TVAStyle::Dim), 6.f, 0.f);
+    }
+
+    if (!Note.IsValid())
+    {
+        Add(Label(TEXT("Zápis k této kapitole chybí."), 16, TVAStyle::Dim));
+        return Window(TEXT("Zápisník – ") + C.Name, List, [this]() { PC->Back(); }, 1000, 900);
+    }
+
+    if (Array(Note, TEXT("cile")).Num())
+    {
+        Head(TEXT("Co se v kapitole naučíš"));
+        for (const auto& V : Array(Note, TEXT("cile"))) { Text(TEXT("•  ") + V->AsString()); }
+    }
+    for (const auto& T : Array(Note, TEXT("temata")))
+    {
+        const TSharedPtr<FJsonObject> Topic = T->AsObject();
+        bool bHead = false;
+        for (const auto& V : Array(Topic, TEXT("vyklad")))
+        {
+            const TSharedPtr<FJsonObject> K = V->AsObject();
+            if (!bFull && !GI->Save->SeenCards.Contains(Field(K, TEXT("id"))))
             {
                 continue;
             }
             if (!bHead)
             {
                 bHead = true;
-                List->AddSlot().Padding(0, 16, 0, 0)[Label(TEXT("Výklad"), 20, TVAStyle::Gold, "Bold")];
-            }
-            List->AddSlot().Padding(0, 10, 0, 2)[Label(K.Name, 18, TVAStyle::Gold, "Bold")];
-            List->AddSlot().Padding(8, 0)[RichText(K.Example.IsEmpty() ? K.Text : K.Text + TEXT("\n<b>Příklad:</b> ") + K.Example, 16)];
-        }
-        const FTVAProgress* P = GI->Save->Chapters.Find(C->Id);
-        for (const FTVAMission& M : C->Missions)
-        {
-            if (P && P->Done.Contains(M.Id) && M.Notes.Num())
-            {
-                List->AddSlot().Padding(0, 16, 0, 6)[Label(M.Name, 19, TVAStyle::Gold, "Bold")];
-                for (const FString& N : M.Notes)
+                Head(Field(Topic, TEXT("nazev")));
+                const TSharedPtr<FJsonObject>* Picture = nullptr;
+                if (Topic->TryGetObjectField(TEXT("obrazek"), Picture))
                 {
-                    List->AddSlot().Padding(8, 3)[RichText(TEXT("•  ") + N, 16)];
+                    if (const FSlateBrush* Brush = NoteImage(NoteDir() / Field(*Picture, TEXT("soubor"))))
+                    {
+                        Add(SNew(SBox).HAlign(HAlign_Left)[SNew(SImage).Image(Brush)], 6.f, 0.f);
+                        Add(Label(Field(*Picture, TEXT("popisek")), 13, TVAStyle::Dim), 2.f, 0.f);
+                    }
+                }
+            }
+            Add(Label(Field(K, TEXT("nazev")), 17, TVAStyle::Gold, "Bold"), 8.f, 0.f);
+            Text(Field(K, TEXT("text")));
+            if (!Field(K, TEXT("priklad")).IsEmpty()) { Text(TEXT("<b>Příklad:</b> ") + Field(K, TEXT("priklad"))); }
+        }
+    }
+    if (bFull)
+    {
+        if (Array(Note, TEXT("vzorce")).Num())
+        {
+            Head(TEXT("Vzorce"));
+            for (const auto& V : Array(Note, TEXT("vzorce")))
+            {
+                const TSharedPtr<FJsonObject> F = V->AsObject();
+                Text(TEXT("<b>") + Field(F, TEXT("vzorec")) + TEXT("</b>   ") + Field(F, TEXT("nazev")), 8.f);
+                for (const auto& Q : Array(F, TEXT("veliciny")))
+                {
+                    const TSharedPtr<FJsonObject> M = Q->AsObject();
+                    Text(FString::Printf(TEXT("      %s – %s (%s)"), *Field(M, TEXT("znacka")), *Field(M, TEXT("nazev")), *Field(M, TEXT("jednotka"))));
+                }
+            }
+        }
+        if (Array(Note, TEXT("priklady")).Num())
+        {
+            Head(TEXT("Řešené příklady"));
+            for (const auto& V : Array(Note, TEXT("priklady")))
+            {
+                const TSharedPtr<FJsonObject> P = V->AsObject();
+                Text(TEXT("<b>") + Field(P, TEXT("zadani")) + TEXT("</b>"), 10.f);
+                for (const auto& Step : Array(P, TEXT("postup"))) { Text(TEXT("•  ") + Step->AsString()); }
+                Text(TEXT("<b>Výsledek:</b> ") + Field(P, TEXT("vysledek")));
+                Text(Field(P, TEXT("vysvetleni")));
+            }
+        }
+        auto Points = [&](const TCHAR* Key, const TCHAR* Title)
+        {
+            if (Array(Note, Key).Num())
+            {
+                Head(Title);
+                for (const auto& V : Array(Note, Key)) { Text(TEXT("•  ") + V->AsString()); }
+            }
+        };
+        Points(TEXT("bezpecnost"), TEXT("Bezpečnost"));
+        Points(TEXT("shrnuti"), TEXT("Shrnutí"));
+        if (Array(Note, TEXT("otazky")).Num())
+        {
+            Head(TEXT("Otázky k procvičení"));
+            int32 N = 0;
+            for (const auto& V : Array(Note, TEXT("otazky")))
+            {
+                const TSharedPtr<FJsonObject> Q = V->AsObject();
+                Text(FString::Printf(TEXT("<b>%d. %s</b>"), ++N, *Field(Q, TEXT("text"))), 10.f);
+                const TArray<TSharedPtr<FJsonValue>> Options = Array(Q, TEXT("moznosti"));
+                for (int32 I = 0; I < Options.Num(); ++I)
+                {
+                    Text(FString::Printf(TEXT("    %c) %s"), TEXT('a') + I, *Options[I]->AsString()));
                 }
             }
         }
     }
-    if (!C || !C->bReady)
+    return Window(TEXT("Zápisník – ") + C.Name, List, [this]() { PC->Back(); }, 1000, 900);
+}
+
+FString STVARoot::NoteDir()
+{
+    return FPaths::ProjectContentDir() / TEXT("Data/obsah/zapisnik");
+}
+
+FString STVARoot::ExportDir()
+{
+    // Dokumenty mívá Windows chráněné proti zápisu z neznámých programů (Řízený přístup ke složkám),
+    // proto se tam jen zkusí zapsat a jinak se použije složka Stažené soubory
+    static FString Dir;
+    if (Dir.IsEmpty())
     {
-        List->AddSlot()[Label(TEXT("Zápisník se plní, když plníš zakázky."), 17, TVAStyle::Dim)];
+        const FString Docs = FPaths::ConvertRelativePathToFull(FString(FPlatformProcess::UserDir()) / TEXT("Technik v akci"));
+        const FString Test = Docs / TEXT("zkouska.tmp");
+        const bool bDocs = IFileManager::Get().MakeDirectory(*Docs, true) && FFileHelper::SaveStringToFile(TEXT("ok"), *Test);
+        if (bDocs) { IFileManager::Get().Delete(*Test); }
+        Dir = bDocs ? Docs : FPlatformMisc::GetEnvironmentVariable(TEXT("USERPROFILE")).Replace(TEXT("\\"), TEXT("/")) / TEXT("Downloads/Technik v akci");
     }
-    return Window(C ? TEXT("Zápisník – ") + C->Name : FString(TEXT("Zápisník")), List, [this]() { PC->Back(); }, 1000, 900);
+    return Dir;
+}
+
+bool STVARoot::SaveNote(const FString& File)
+{
+    const FString To = ExportDir() / File;
+    IFileManager::Get().MakeDirectory(*ExportDir(), true);
+    const bool bOk = !File.IsEmpty() && IFileManager::Get().Copy(*To, *(NoteDir() / File)) == COPY_OK;
+    ExportedPath = bOk ? To : FString();
+    PC->Toast(bOk ? TEXT("Uloženo: ") + To : TEXT("Soubor se nepodařilo uložit."), 8.f);
+    return bOk;
 }
 
 TSharedRef<SWidget> STVARoot::Dialog()

@@ -227,6 +227,9 @@ public:
     bool bTrafficTried = false;
     void BeginLoading(TFunction<void()> Then);
     void TickLoading(float DeltaSeconds);
+    void PreloadModels();
+    bool ModelsLoaded() const;
+    float LoadingSmooth = 0.f;
     void BeginChapter();
     float LoadingShown = 0.f; // 0 až 1
     float LoadingTime = 0.f, LoadingStill = 0.f, LoadingYaw = 0.f;
@@ -274,15 +277,13 @@ private:
     void KeyView();
     // ---- kamera ve vozidle (TVACamera.cpp)
 public:
-    /** Text panelu nastavení kamery; prázdný, když je zavřený. */
-    FString CameraPanel() const;
-private:
     FString CameraKind() const;        // "auto", "šalina", "autobus", "trolejbus"; prázdné, když neřídí
     FTVACam CameraSet() const;
-    void KeyCamera();
+    void ToggleCab() { KeyViewNow(); }
+private:
+    void KeyViewNow();
     void TickCamera();
-    bool bCamPanel = false, bCamApplied = false;
-    int32 CamRow = 0;
+    bool bCamApplied = false;
     float CamTilt = 0.f;               // náklon už přičtený k pohledu z kabiny
     float CarYaw = 0.f; // natočení auta v minulém snímku (pohled řidiče jede s autem)
     void KeyTakeOver();
@@ -319,6 +320,7 @@ private:
     void PlayVideo(const FString& Name, TFunction<void()> Done);
     void TickAutotest(float DeltaSeconds);
     void TickCheck(float DeltaSeconds); // TVACheck.cpp
+    void TickPerf(float DeltaSeconds);
     bool GroundAt(const FVector2D& P, FVector& Out) const;
     /** Povrch vozovky: na mostě nejvyšší plocha nad terénem, jinak u země. */
     FVector RoadAt(const FVector2D& P, bool bBridge) const;

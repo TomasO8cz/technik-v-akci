@@ -815,7 +815,7 @@
     "Voltmetr ukazuje kapacitu, ne napětí"
    ],
    "spravna": 0,
-   "vysvetleni": "Napětí staré baterie může při zátěži prudce klesnout, i když naprázdno vypadá zdravě. Stárnutím jí vzrostl vnitřní odpor. Bez proudu se to neprojeví, při odběru se na něm napětí ztratí. Viktor to viděl na vlastní oči: z 12,7 V zbylo 8 V. Proto se baterie zkouší pod zátěží nebo se měří její vnitřní odpor.",
+   "vysvetleni": "Napětí staré baterie může při zátěži prudce klesnout, i když naprázdno vypadá zdravě. Stárnutím jí vzrostl vnitřní odpor. Bez proudu se to neprojeví, při odběru se na něm napětí ztratí. Baterie s 12,7 V naprázdno tak může při odběru klesnout třeba na 8 V. Proto se baterie zkouší pod zátěží nebo se měří její vnitřní odpor.",
    "obtiznost": 2,
    "cas": 60,
    "vyklad": [

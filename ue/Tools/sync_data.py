@@ -34,6 +34,12 @@ def obsah():
             hotove += 1
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+    # zápisník jako materiál k výuce: text pro hru a hotové PDF a Word k uložení
+    for f in (UE / "obsah" / "zapisnik").iterdir():
+        if f.suffix in (".json", ".pdf", ".docx"):
+            copy(f, out / "zapisnik" / f.name)
+    for f in (UE / "obsah" / "zapisnik" / "obrazky").glob("*.png"):
+        copy(f, out / "zapisnik" / "obrazky" / f.name)
     print("kapitol s učivem:", hotove)
 
 

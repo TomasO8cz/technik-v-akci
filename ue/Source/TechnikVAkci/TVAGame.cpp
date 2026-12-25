@@ -19,6 +19,9 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/GameUserSettings.h"
+#include "Engine/StreamableManager.h"
+#include "TVAPerf.h"
+#include "AssetRegistry/AssetRegistryModule.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Sound/SoundWaveProcedural.h"
 #include "MediaPlayer.h"
@@ -293,7 +296,6 @@ void ATVAPlayerController::SetupInputComponent()
     Bind(EKeys::F1, &ATVAPlayerController::KeyHelp);
     Bind(EKeys::V, &ATVAPlayerController::KeyCar);
     Bind(EKeys::C, &ATVAPlayerController::KeyView);
-    Bind(EKeys::K, &ATVAPlayerController::KeyCamera);
     Bind(EKeys::F, &ATVAPlayerController::KeyTakeOver);
     Bind(EKeys::R, &ATVAPlayerController::KeyReturn);
     Bind(EKeys::G, &ATVAPlayerController::KeyEmote);
@@ -731,15 +733,47 @@ void ATVAPlayerController::BeginLoading(TFunction<void()> Then)
     LoadingShown = LoadingTime = LoadingStill = 0.f;
     LoadingTotal = FMath::Max(1, City->Missing(PlayerPos()));
     LoadingYaw = GetControlRotation().Yaw;
-    // poprvé celá úvodní scéna, příště jen čekací smyčka
+    // při každém načítání běží úvodní scéna; když skončí dřív než načítání, pokračuje čekací smyčka
     bLoadFilm = bIntroFilm = bLoadReady = false;
     if (HasFilm(TEXT("uvod")))
     {
-        const bool bFirst = !GI->Save->bFilmSeen;
-        bLoadFilm = OpenMovie(bFirst ? TEXT("uvod") : TEXT("uvod_smycka"), !bFirst);
-        bIntroFilm = bLoadFilm && bFirst;
+        bLoadFilm = bIntroFilm = OpenMovie(TEXT("uvod"), false);
     }
+    LoadingSmooth = 0.f;
+    PreloadModels();
     Show(ETVAScreen::Loading);
+}
+
+static TSharedPtr<FStreamableHandle> GModels;
+
+void ATVAPlayerController::PreloadModels()
+{
+    // vozy, auta, značky a postavy se jinak načítají až za jízdy a hra se při tom zasekne
+    if (GModels.IsValid())
+    {
+        return;
+    }
+    static FStreamableManager Manager;
+    TArray<FAssetData> Assets;
+    IAssetRegistry& Registry = FModuleManager::LoadModuleChecked<FAssetRegistryModule>(TEXT("AssetRegistry")).Get();
+    for (const TCHAR* Folder : {TEXT("/Game/Auta"), TEXT("/Game/Vozy"), TEXT("/Game/Doprava"), TEXT("/Game/Postavy")})
+    {
+        Registry.GetAssetsByPath(Folder, Assets, true);
+    }
+    TArray<FSoftObjectPath> Paths;
+    for (const FAssetData& A : Assets)
+    {
+        Paths.Add(A.ToSoftObjectPath());
+    }
+    if (Paths.Num())
+    {
+        GModels = Manager.RequestAsyncLoad(Paths, FStreamableDelegate(), FStreamableManager::DefaultAsyncLoadPriority, true);
+    }
+}
+
+bool ATVAPlayerController::ModelsLoaded() const
+{
+    return !GModels.IsValid() || GModels->HasLoadCompleted();
 }
 
 void ATVAPlayerController::TickLoading(float DeltaSeconds)
@@ -751,15 +785,14 @@ void ATVAPlayerController::TickLoading(float DeltaSeconds)
     if (!bLoadReady)
     {
         // kamera se za obrazovkou jednou otočí dokola, ať se materiály a modely připraví předem
-        SetControlRotation(FRotator(-10.f, LoadingYaw + FMath::Min(LoadingTime / 3.f, 1.f) * 360.f, 0));
-        if ((LoadingTime > 4.f && LoadingStill > 1.5f) || LoadingTime > 60.f)
+        SetControlRotation(FRotator(LoadingTime < 5.f ? -10.f : -25.f, LoadingYaw + LoadingTime * 80.f, 0));
+        // hotovo, až je okolí i modely v paměti a snímky se přestanou zadrhávat
+        const bool bLoaded = LoadingStill > 1.5f && ModelsLoaded();
+        LoadingSmooth = bLoaded && DeltaSeconds < 0.045f ? LoadingSmooth + DeltaSeconds : 0.f;
+        if ((LoadingTime > 10.f && LoadingSmooth > 2.5f) || (bLoaded && LoadingTime > 30.f) || LoadingTime > 90.f)
         {
             bLoadReady = true;
             SetControlRotation(FRotator(-10.f, LoadingYaw, 0));
-            if (bIntroFilm)
-            {
-                Root->Refresh(); // objeví se tlačítko Hrát
-            }
         }
     }
     if (bIntroFilm)
@@ -1241,6 +1274,7 @@ void ATVAPlayerController::FinishChapter()
         {
             Show(ETVAScreen::Play);
             Show(ETVAScreen::Results);
+            Toast(TEXT("Zápis ke kapitole je celý v zápisníku (N). Jde uložit jako PDF nebo Word."), 12.f);
         });
     };
     if (C->Id == TEXT("29-brno-stred") && HasFilm(TEXT("film_finale")))
@@ -1250,6 +1284,7 @@ void ATVAPlayerController::FinishChapter()
         {
             Show(ETVAScreen::Play);
             Show(ETVAScreen::Results);
+            Toast(TEXT("Zápis ke kapitole je celý v zápisníku (N). Jde uložit jako PDF nebo Word."), 12.f);
         });
     }
     else if (C->Id == TEXT("01-slatina"))
@@ -1912,6 +1947,16 @@ void ATVAPlayerController::KeyView()
     }
 }
 
+void ATVAPlayerController::KeyViewNow()
+{
+    if (IsDriving() && Car->HasCab())
+    {
+        Car->SetCab(!Car->InCab());
+        CarYaw = Car->GetActorRotation().Yaw;
+        SetControlRotation(FRotator(Car->InCab() ? -8.f : -12.f, CarYaw, 0));
+    }
+}
+
 // ---------------------------------------------------------------- tick
 
 void ATVAPlayerController::MenuCamera(float DeltaSeconds)
@@ -1932,9 +1977,8 @@ void ATVAPlayerController::MovePlayer(float DeltaSeconds)
     {
         return (IsInputKeyDown(Plus) || IsInputKeyDown(Alt) ? 1.f : 0.f) - (IsInputKeyDown(Minus) || IsInputKeyDown(AltMinus) ? 1.f : 0.f);
     };
-    // při otevřeném nastavení kamery patří šipky jemu, řídí se jen WASD
-    float Fwd = Axis(EKeys::W, bCamPanel ? EKeys::W : EKeys::Up, EKeys::S, bCamPanel ? EKeys::S : EKeys::Down);
-    float Right = Axis(EKeys::D, bCamPanel ? EKeys::D : EKeys::Right, EKeys::A, bCamPanel ? EKeys::A : EKeys::Left);
+    float Fwd = Axis(EKeys::W, EKeys::Up, EKeys::S, EKeys::Down);
+    float Right = Axis(EKeys::D, EKeys::Right, EKeys::A, EKeys::Left);
     const float LX = GetInputAnalogKeyState(EKeys::Gamepad_LeftX), LY = GetInputAnalogKeyState(EKeys::Gamepad_LeftY);
     const float RX = GetInputAnalogKeyState(EKeys::Gamepad_RightX), RY = GetInputAnalogKeyState(EKeys::Gamepad_RightY);
     if (FMath::Abs(LX) > 0.2f) { Right = LX; }
@@ -2274,6 +2318,10 @@ void ATVAPlayerController::UpdateHud(float DeltaSeconds)
 void ATVAPlayerController::PlayerTick(float DeltaSeconds)
 {
     Super::PlayerTick(DeltaSeconds);
+    if (Screen == ETVAScreen::Play || Screen == ETVAScreen::Settings)
+    {
+        TickCamera();
+    }
     if (!GI || !City)
     {
         return;
@@ -2291,7 +2339,6 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
     else if (Screen == ETVAScreen::Play)
     {
         MovePlayer(DeltaSeconds);
-        TickCamera();
     }
     else if (Screen == ETVAScreen::Loading)
     {
@@ -2336,8 +2383,8 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
     {
         Transit->Release(GameSeconds); // hráč z vozu odešel jinudy (mapa, menu, nová kapitola)
     }
-    Transit->Update(GameSeconds, PlayerPos());
-    UpdateTraffic(DeltaSeconds);
+    { FTVAPerfScope Perf(FTVAPerf::Transit); Transit->Update(GameSeconds, PlayerPos()); }
+    { FTVAPerfScope Perf(FTVAPerf::Traffic); UpdateTraffic(DeltaSeconds); }
     UpdateInside(DeltaSeconds); // až po posunu vozu, ať se pohled netřese
     if (!Crowd && Transit->IsLoaded())
     {
@@ -2350,7 +2397,7 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
     {
         // chodci jen ve hře; v nabídce a mapě stojí, po odchodu do menu zmizí
         if (!Hero) { Crowd->Clear(); }
-        else if (Screen == ETVAScreen::Play || Screen == ETVAScreen::Loading) { Crowd->Limit = CrowdLimit(); Crowd->Update(FMath::Min(DeltaSeconds, 0.05f), PlayerPos(), GI->Save->Skin, Client); }
+        else if (Screen == ETVAScreen::Play || Screen == ETVAScreen::Loading) { Crowd->Limit = CrowdLimit(); FTVAPerfScope Perf(FTVAPerf::Crowd); Crowd->Update(FMath::Min(DeltaSeconds, 0.05f), PlayerPos(), GI->Save->Skin, Client); }
     }
     if (!Sounds)
     {
@@ -2361,6 +2408,7 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
     const bool bTalk = Screen == ETVAScreen::Dialog || Screen == ETVAScreen::Quiz;
     if (Hero && GI->Save->Volume > 0.f && (Screen == ETVAScreen::Play || bTalk))
     {
+        FTVAPerfScope Perf(FTVAPerf::Sound);
         Sounds->Tick3D(FMath::Min(DeltaSeconds, 0.1f), this, bTalk ? 0.3f : 1.f);
     }
     else

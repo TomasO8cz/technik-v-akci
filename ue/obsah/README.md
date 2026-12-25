@@ -14,6 +14,7 @@ pořadí v `poradi.yaml`.
 | `doprava.json` | městská část, zastávka a spojení MHD ke každé misi, vyrábí `doprava.py` |
 | `kapitoly/NN-*.json`, `index.json`, `minihry.json` | data pro hru, vyrábí je skript, ručně neupravovat |
 | `dabing_vyklad.json` | karty výkladu k namluvení v pořadí, v jakém je hráč potká |
+| `zapisnik/NN-*.json`, `.pdf`, `.docx`, `index.json` | studijní zápis ke každé kapitole, vyrábí `zapisnik.py`; ručně se píše jen `doplnky.yaml` |
 | `nastroje/` | skripty |
 
 ## Pořadí kapitol
@@ -103,6 +104,31 @@ Klíč nahrávky je id karty. Namlouvá se jen `text`, ne příklad ani vysvětl
 
 `sestav.py` hlídá, že každá otázka má kartu, vysvětlení, rozbor všech tří omylů a u výpočtů postup, který končí správným výsledkem.
 
+## Zápisník jako materiál k výuce
+
+Ke každé kapitole je v `zapisnik/` hotový studijní zápis, který dává smysl i bez hry. PDF, Word (většinou 8 stran A4, s obrázkem ke každému tématu) a JSON mají stejný obsah, jen řešení otázek k opakování je pouze v JSON. Strany se nečíslují.
+Zápis neobsahuje příběh ani odkazy na zdroje, ty zůstávají v `kapitoly/`.
+
+| Pole v `zapisnik/NN-*.json` | Obsah |
+|---|---|
+| `id`, `poradi`, `nazev`, `mestska_cast`, `cile` | nadpis a co hráč po kapitole umí |
+| `temata[]` | `nazev`, `obrazek` (`soubor` v `obrazky/`, `popisek`, `vyska` při šířce 16) a `vyklad[]` (`id` karty, `nazev`, `text`, nepovinný `priklad`) |
+| `vzorce[]` | `nazev`, `vzorec`, `veliciny[]` (`znacka`, `nazev`, `jednotka`) |
+| `priklady[]` | `zadani`, `postup[]`, `vysledek`, `vysvetleni` |
+| `bezpecnost[]`, `shrnuti[]` | krátké body |
+| `otazky[]` | `text`, `moznosti[4]` už zamíchané, `spravna` (index), `vysvetleni` |
+| `pdf`, `docx` | názvy hotových souborů ve stejné složce |
+
+Co má udělat hra:
+
+1. Zápisník ukáže kapitoly podle `index.json` a obsah v pořadí tabulky. Jediná značka je `<b>`, `X_L` znamená X s dolním indexem L.
+2. Během kapitoly jsou vidět jen karty, které už hráč četl. Po dokončení kapitoly celý zápis.
+3. Po dokončení kapitoly nabídne tlačítka „Uložit PDF“ a „Uložit Word“. Hra jen zkopíruje nebo stáhne hotový soubor, nic negeneruje.
+4. HTML hra má PDF a DOCX stahovat až po kliknutí, ne při načítání.
+5. Řešení otázek v zápisníku ani v exportu neukazovat, v datech zůstává pro učitele (`spravna`, `vysvetleni`). Vysvětlení po odpovědi ve hře tím dotčené není. Odkazy na zdroje v zápisníku neukazovat.
+
+Po změně učiva pustit `sestav.py` a potom `zapisnik.py`. Obrázky jsou vlastní schémata a grafy z `nastroje/obrazky*.py` (potřebují matplotlib), `zapisnik.py` je kreslí sám.
+
 ## Stav kapitol
 
 Stav k 25. 12. 2026: všech 29 kapitol, 120 misí, 925 otázek s výkladem a vysvětlením.
@@ -138,6 +164,7 @@ Před použitím ve výuce má texty přečíst učitel elektro předmětů. O v
 ```
 python3 ue/obsah/nastroje/sestav.py               # zdroj -> JSON a všechny kontroly
 python3 ue/obsah/nastroje/sestav.py --kontrola    # jen kontrola, nic nezapíše
+python3 ue/obsah/nastroje/zapisnik.py             # studijní zápisy: JSON, PDF, Word (po sestav.py)
 python3 ue/obsah/nastroje/sestav.py --jen 06      # vypíše nálezy jedné kapitoly
 node ue/obsah/nastroje/prevod_slatina.mjs        # znovu převede Slatinu z webové hry, potom spusť sestav.py
 python3 ue/obsah/nastroje/mista.py               # po změně mista.yaml: najde body na chodníku (potřebuje podklady mapy, viz začátek skriptu)

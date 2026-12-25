@@ -9,6 +9,9 @@
 #include "IImageWrapperModule.h"
 #include "Modules/ModuleManager.h"
 #include "Async/Async.h"
+#include "TVAPerf.h"
+
+FTVAPerf GTVAPerf;
 
 namespace
 {
@@ -623,6 +626,7 @@ void ATVACity::Tick(float DeltaSeconds)
         Pending.Remove(Data->Key);
         if (Dist(Data->Key) <= LoadRadius + S * 0.5)
         {
+            FTVAPerfScope Perf(FTVAPerf::Tiles);
             ApplyTile(Data, false);
         }
     }

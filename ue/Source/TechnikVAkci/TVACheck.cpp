@@ -2,6 +2,9 @@
 #include "ProceduralMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "TVAGame.h"
+#include "TVAPerf.h"
+#include "RHI.h"
+#include "RenderCore.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "MediaPlayer.h"
 #include "TVACity.h"
@@ -166,10 +169,94 @@ namespace
     }
 }
 
+void ATVAPlayerController::TickPerf(float DeltaSeconds)
+{
+    struct FPhase
+    {
+        TArray<float> Frames;
+        double Game = 0, Render = 0, Gpu = 0;
+    };
+    static FPhase Phase;
+    static float Time = 0.f;
+    static FVector2D Pos, Dir(1, 0);
+    static int32 Step = 0;
+    auto Report = [this](const TCHAR* Name)
+    {
+        TArray<float> F = Phase.Frames;
+        F.Sort();
+        if (F.Num())
+        {
+            double Sum = 0;
+            int32 Slow = 0;
+            for (float V : F) { Sum += V; Slow += V > 50.f; }
+            Check.Report += FString::Printf(TEXT("%s: snímků %d, průměr %.1f ms (%.0f fps), medián %.1f, 99 %% %.1f, nejhorší %.0f, nad 50 ms %d; hra %.1f, vykreslování %.1f, grafika %.1f ms; %s\r\n"),
+                Name, F.Num(), Sum / F.Num(), 1000.0 * F.Num() / Sum, F[F.Num() / 2], F[F.Num() * 99 / 100], F.Last(), Slow,
+                Phase.Game / F.Num(), Phase.Render / F.Num(), Phase.Gpu / F.Num(), *GTVAPerf.Take());
+        }
+        Phase = FPhase();
+        Save(TEXT("vykon.txt"));
+    };
+    Time += DeltaSeconds;
+    if (Step == 0)
+    {
+        if (Time < 3.f) { return; }
+        StartChapter(GI->Chapters.IndexOfByPredicate([](const FTVAChapter& C) { return C.bReady; }));
+        Step = 1;
+        Time = 0.f;
+        return;
+    }
+    for (int32 I = 0; I < 30 && Screen == ETVAScreen::Dialog; ++I) { NextLine(); }
+    if (Screen != ETVAScreen::Play || !Hero) { return; }
+    Phase.Frames.Add(DeltaSeconds * 1000.f);
+    Phase.Game += FPlatformTime::ToMilliseconds(GGameThreadTime);
+    Phase.Render += FPlatformTime::ToMilliseconds(GRenderThreadTime);
+    Phase.Gpu += FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles());
+    if (Step == 1)
+    {
+        Step = 2;
+        Time = 0.f;
+        Phase = FPhase();
+        Pos = FVector2D(PlayerPos());
+        GTVAPerf.Take();
+    }
+    else if (Step == 2)
+    {
+        AddYawInput(DeltaSeconds * 12.f);
+        if (Time > 30.f) { Report(TEXT("stání po startu")); Step = 3; Time = 0.f; }
+    }
+    else if (Step <= 5)
+    {
+        // přesun 50 km/h po městě, ať se načítají nové dlaždice
+        Pos += Dir * 1400.f * DeltaSeconds;
+        float Z;
+        if (City->HeightAt(Pos, Z))
+        {
+            Hero->SetActorLocation(FVector(Pos.X, Pos.Y, Z + 150.f), false, nullptr, ETeleportType::TeleportPhysics);
+        }
+        SetControlRotation(FRotator(-10.f, FVector(Dir.X, Dir.Y, 0).Rotation().Yaw, 0));
+        if (Time > 60.f)
+        {
+            Report(*FString::Printf(TEXT("přesun %d. minuta"), Step - 2));
+            Dir = FVector2D(-Dir.Y, Dir.X);
+            ++Step;
+            Time = 0.f;
+        }
+    }
+    else
+    {
+        UKismetSystemLibrary::QuitGame(this, this, EQuitPreference::Quit, false);
+    }
+}
+
 void ATVAPlayerController::TickCheck(float DeltaSeconds)
 {
     Check.Time += DeltaSeconds;
     Check.Wait -= DeltaSeconds;
+    if (CheckMode == TEXT("vykon"))
+    {
+        TickPerf(DeltaSeconds);
+        return;
+    }
     if (Check.Wait > 0.f)
     {
         return;
@@ -1348,6 +1435,73 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
     }
 
     // ------------------------------------------------------------ kabina: auto technika zevnitř i zvenku
+    // ------------------------------------------------------------ zapisnik: zápis během kapitoly, po dokončení a uložení
+    if (CheckMode == TEXT("zapisnik"))
+    {
+        auto Shot = [](const FString& Name)
+        {
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Kontrola") / Name) + TEXT(".png"), true, false);
+        };
+        auto Result = [this](const FString& What, bool bOk)
+        {
+            Check.Report += FString::Printf(TEXT("%s: %s\r\n"), *What, bOk ? TEXT("OK") : TEXT("CHYBA"));
+        };
+        const int32 First = GI->Chapters.IndexOfByPredicate([](const FTVAChapter& C) { return C.bReady; });
+        switch (Check.Step)
+        {
+        case 0:
+            StartChapter(First);
+            for (int32 I = 0; I < 30 && Screen == ETVAScreen::Dialog; ++I) { NextLine(); }
+            Next(4.f);
+            break;
+        case 1:
+        {
+            if (Screen == ETVAScreen::Dialog) { NextLine(); Check.Wait = 0.2f; break; }
+            const FTVAChapter& C = GI->Chapters[First];
+            for (int32 I = 0; I < FMath::Min(3, C.Cards.Num()); ++I) { GI->Save->SeenCards.AddUnique(C.Cards[I].Id); }
+            Show(ETVAScreen::Notebook);
+            Next(2.f);
+            break;
+        }
+        case 2:
+            Shot(TEXT("zapisnik_behem"));
+            Next(1.f);
+            break;
+        case 3:
+            Back();
+            for (const FTVAMission& M : GI->Chapters[First].Missions) { GI->Progress(GI->Chapters[First].Id).Done.Add(M.Id); }
+            Show(ETVAScreen::Notebook);
+            Next(2.f);
+            break;
+        case 4:
+            Shot(TEXT("zapisnik_cely"));
+            Next(1.f);
+            break;
+        case 5:
+        {
+            int32 Chapters = 0, Files = 0;
+            for (const FTVAChapter& C : GI->Chapters)
+            {
+                if (!C.bReady) { continue; }
+                ++Chapters;
+                const FString Base = STVARoot::NoteDir() / C.Id;
+                Files += FPaths::FileExists(Base + TEXT(".json")) && FPaths::FileExists(Base + TEXT(".pdf")) && FPaths::FileExists(Base + TEXT(".docx"));
+            }
+            Result(FString::Printf(TEXT("zápis v JSON, PDF a Wordu má %d z %d kapitol"), Files, Chapters), Files == Chapters);
+            const FString Name = GI->Chapters[First].Id + TEXT(".pdf");
+            const FString To = STVARoot::ExportDir() / Name;
+            const bool bHad = FPaths::FileExists(To);
+            Result(TEXT("PDF se uloží do ") + STVARoot::ExportDir(), Root.IsValid() && Root->SaveNote(Name) && FPaths::FileExists(To));
+            if (!bHad) { IFileManager::Get().Delete(*To); }
+            Save(TEXT("zapisnik.txt"));
+            Quit();
+            Check.Step = 99;
+            break;
+        }
+        default: break;
+        }
+        return;
+    }
     if (CheckMode == TEXT("kabina"))
     {
         auto Shot = [](const FString& Name)
@@ -1414,25 +1568,27 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             break;
         case 11:
             GI->Save->Cams.Reset();
-            Tap(EKeys::K);
-            Next(0.5f);
-            break;
-        case 12:
-            Tap(EKeys::Right);
+            KeyInteract();
+            KeyInteract();
+            Show(ETVAScreen::Settings);
             Next(1.f);
             break;
+        case 12:
+            GI->Save->Cams.FindOrAdd(TEXT("auto")).Dist = 1.6f;
+            Next(1.5f);
+            break;
         case 13:
-            Result(TEXT("K a šipka oddálí kameru"), Car->FindComponentByClass<USpringArmComponent>()->TargetArmLength > 750.f);
-            Shot(TEXT("kamera_panel"));
+            Result(TEXT("v Nastavení se kamera mění hned"), IsDriving() && Car->FindComponentByClass<USpringArmComponent>()->TargetArmLength > 1000.f);
+            Shot(TEXT("kamera_nastaveni"));
             Next(1.f);
             break;
         case 14:
-            Tap(EKeys::BackSpace);
-            Next(0.5f);
+            GI->Save->Cams.Reset();
+            Next(1.f);
             break;
         case 15:
-            Result(TEXT("Backspace vrátí výchozí"), FMath::IsNearlyEqual(Car->FindComponentByClass<USpringArmComponent>()->TargetArmLength, 720.f, 1.f));
-            Tap(EKeys::K);
+            Result(TEXT("výchozí kamera se vrátí"), FMath::IsNearlyEqual(Car->FindComponentByClass<USpringArmComponent>()->TargetArmLength, 720.f, 1.f));
+            Back();
             Next(0.5f);
             break;
         default:
@@ -1469,13 +1625,13 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
         case 1: Shot(TEXT("film_1_uvod")); Next(1.f); break;
         case 2:
             if (!bLoadReady && Check.Index < 80) { ++Check.Index; Check.Wait = 1.f; break; }
-            Result(TEXT("po načtení scéna běží dál a čeká na Hrát"), Screen == ETVAScreen::Loading && bLoadReady && bIntroFilm);
+            Result(TEXT("po načtení scéna dohrává"), Screen == ETVAScreen::Loading && bLoadReady && bIntroFilm);
             Next(1.f);
             break;
         case 3: Shot(TEXT("film_2_hrat")); Next(1.f); break;
         case 4:
             FinishLoading();
-            Result(TEXT("po Hrát jde film kapitoly"), Screen == ETVAScreen::Video);
+            Result(TEXT("po scéně jde film kapitoly"), Screen == ETVAScreen::Video);
             Next(3.f);
             break;
         case 5: Shot(TEXT("film_3_kapitola")); Next(1.f); break;
@@ -1488,7 +1644,7 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             break;
         case 7:
             StartChapter(With);
-            Result(TEXT("podruhé běží jen smyčka"), Screen == ETVAScreen::Loading && bLoadFilm && !bIntroFilm);
+            Result(TEXT("i podruhé běží úvodní scéna"), Screen == ETVAScreen::Loading && bLoadFilm && bIntroFilm);
             Next(2.f);
             break;
         case 8: Shot(TEXT("film_4_smycka")); Next(1.f); break;

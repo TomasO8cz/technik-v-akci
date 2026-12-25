@@ -8,7 +8,7 @@ public class TechnikVAkci : ModuleRules
         bEnableUndefinedIdentifierWarnings = false;
         PublicDependencyModuleNames.AddRange(new string[] {
             "Core", "CoreUObject", "Engine", "InputCore", "Slate", "SlateCore",
-            "ProceduralMeshComponent", "Json", "ImageWrapper", "MediaAssets", "AudioMixer", "RenderCore", "RHI"
+            "ProceduralMeshComponent", "Json", "ImageWrapper", "MediaAssets", "AudioMixer", "RenderCore", "RHI", "AssetRegistry"
         });
     }
 }
