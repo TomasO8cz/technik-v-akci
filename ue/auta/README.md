@@ -66,6 +66,12 @@ a přidat kameru na `ue_kamera_od_korene_actoru_cm` (relativně ke `Box`, FOV 80
 zůstane viditelná, zevnitř se její jednostranné plochy neukazují; kdyby byl materiál oboustranný, v pohledu
 zevnitř ji skrýt. V HTML je dodávka hráče model `transporter`, ten kabinu už má.
 
+### Zblízka se zapečeným světlem (rozpracováno)
+
+`nastroje/zapect.py` vyrobí `dodavka/dodavka_kabina_hd.fbx` (sražené hrany, asi 12 tisíc ploch, UV1 = atlas), `textury/dodavka_svetlo.png` a náhled. Materiály v `dodavka/materialy_int.json`, stejná pravidla jako u vozů MHD (při importu vypnout Generate Lightmap UVs).
+
+**Chybí:** importní skript pro Unreal, obsah kabiny (vybavení elektrikáře, strukturované sedačky a palubka) a kabiny osobních aut a kamionů. Do hry zatím nezapojovat, proti úvodnímu filmu je pořád chudá.
+
 ## Přestavba
 
 ```
