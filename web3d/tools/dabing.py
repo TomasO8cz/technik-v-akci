@@ -1,7 +1,7 @@
 """Namluvené repliky (ue/dabing) -> _build/hlasy.bin + hlasy.json a klíče "hlas" v učivu.
 
-Nahrávky se převádějí na Opus 16 kb/s ve WebM, aby jediný HTML soubor nenarostl víc, než musí.
-Replika se zapojí jen tehdy, když se její text od nahrání nezměnil.
+Nahrávky (repliky i karty výkladu, klíč karty je její id) se převádějí na Opus 12 kb/s ve WebM, aby jediný HTML
+soubor nenarostl víc, než musí. Nahrávka se zapojí jen tehdy, když se její text od nahrání nezměnil.
 """
 import json
 import os
@@ -41,11 +41,14 @@ def mista(kapitola):
     return out
 
 
-def pripoj(kapitoly):
+def pripoj(kapitoly, minihry):
     """Doplní klíče nahrávek do kapitol a zapíše nahrávky. Volá se z build_data.obsah()."""
-    katalog = json.loads(git_text(VETEV, "ue/dabing/katalog.json"))["repliky"]
+    cely = json.loads(git_text(VETEV, "ue/dabing/katalog.json"))
+    katalog = cely["repliky"]
     podle = {k["id"]: mista(k) for k in kapitoly}
     karty = {c["id"]: c["text"] for k in kapitoly for c in k.get("vyklad") or []}
+    mini = [minihry[h]["karta"] for h in ("pravidla", "multimetr", "vodice", "soucastky")] + [t["karta"] for t in minihry["topologie"].values()]
+    karty.update({c["id"]: c["text"] for c in mini})
     platne, zmenene = [], []
     for z in katalog:
         text, obj, klic = podle.get(z["kapitola"], {}).get((z["sekce"], z["index"]), (None, None, None))
@@ -58,6 +61,12 @@ def pripoj(kapitoly):
         if not obj.get(klic):
             obj[klic] = z["id"]
             platne.append(z["id"])
+    hotove = set(platne)
+    for z in cely.get("karty", []):
+        if z["id"] in karty and z["id"] not in hotove:
+            (platne if cisty(karty[z["id"]]) == cisty(z["text"]) else zmenene).append(z["id"])
+    bez = [i for i in karty if i not in set(platne)]
+    print(f"karty výkladu: {len(karty)}, bez nahrávky {len(bez)} {bez[:8]}")
     cache = os.path.join(BUILD, "hlasy")
     os.makedirs(cache, exist_ok=True)
 
@@ -65,13 +74,14 @@ def pripoj(kapitoly):
         cil = os.path.join(cache, i + ".webm")
         sha = git(["rev-parse", f"{VETVE[VETEV]}:ue/dabing/web/{i}.mp3"]).decode().strip()
         znamka = cil + ".sha"
-        if not (os.path.exists(cil) and os.path.exists(znamka) and open(znamka).read() == sha):
+        stav = sha + " 12k"
+        if not (os.path.exists(cil) and os.path.exists(znamka) and open(znamka).read() == stav):
             with tempfile.NamedTemporaryFile(suffix=".mp3") as t:
                 t.write(git(["cat-file", "blob", sha]))
                 t.flush()
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", t.name, "-ac", "1", "-c:a", "libopus",
-                                "-b:a", "16k", "-application", "voip", "-map_metadata", "-1", cil], check=True)
-            open(znamka, "w").write(sha)
+                                "-b:a", "12k", "-application", "voip", "-map_metadata", "-1", cil], check=True)
+            open(znamka, "w").write(stav)
         return open(cil, "rb").read()
 
     with ThreadPoolExecutor(8) as pool:

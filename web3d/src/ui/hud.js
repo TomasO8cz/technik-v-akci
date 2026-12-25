@@ -105,6 +105,7 @@ export class Hud {
       obal.innerHTML = '';
       this.aktualniOkno = null;
       this.G.zamkni(false);
+      if (this.G.audio?.karta) this.G.audio.ztichni();
       poZavreni?.();
     };
     const panel = el('div', { class: siroke ? 'panel siroky' : 'panel' },

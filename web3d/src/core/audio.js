@@ -135,6 +135,7 @@ export class Audio2 {
     }
   }
   ztichni() {
+    this.karta = false;
     if (this.rec) { this.rec.pause(); URL.revokeObjectURL(this.rec.src); this.rec = null; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
   }

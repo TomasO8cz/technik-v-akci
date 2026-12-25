@@ -14,7 +14,7 @@ const ZDROJE = [
   ['Postavy a animace', 'MakeHuman (CC0), Quaternius Universal Animation Library (CC0), vlastní'],
   ['Vozy DPMB a auta', 'vlastní modely podle skutečných, bez log'],
   ['Zvuky', 'vlastní syntéza, OpenGameArt (CC0), USC Optical Sound Effects (CC0), radio aporee (Public Domain Mark)'],
-  ['Dabing postav', 'hlasy ElevenLabs'],
+  ['Dabing postav a výkladu', 'umělé hlasy: ElevenLabs, část karet výkladu Supertonic 3'],
   ['Filmové scény a hlasy', 'vytvořila umělá inteligence (Higgsfield, ElevenLabs, Supertonic)'],
   ['Hlášení zastávek', 'syntetický hlas Piper cs_CZ jirka (CC0; model z Hi-Fi TTS, CC BY 4.0)'],
   ['Knihovny', 'three.js (MIT), earcut (ISC), meshoptimizer (MIT)'],

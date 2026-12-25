@@ -16,7 +16,7 @@ Stejný přehled je ve hře v nabídce „O hře a zdroje“.
 | Animace | Quaternius, Universal Animation Library; vlastní | CC0 |
 | Vozidla a auta | vlastní modely podle skutečných, bez log | vlastní |
 | Zvuky | vlastní syntéza; OpenGameArt; USC Optical Sound Effects Library; radio aporee (maciej janasik) | CC0 a Public Domain Mark |
-| Dabing postav | hlasy ElevenLabs (větev ue/dabing) | podle podmínek ElevenLabs, tarif Creator |
+| Dabing postav a karet výkladu | umělé hlasy ElevenLabs; část karet výkladu Supertonic 3, hlas F4 (větev ue/dabing) | ElevenLabs tarif Creator; Supertonic OpenRAIL-M, hlas přiznán jako umělý |
 | Filmové scény (úvod k načítání a úvody kapitol) | vytvořila umělá inteligence: obraz Higgsfield, hlasy ElevenLabs a Supertonic (větev ue/film) | ve hře označeno |
 | Hlášení zastávek | syntetický hlas Piper, cs_CZ jirka | CC0 (model doladěný z hlasu trénovaného na Hi-Fi TTS, CC BY 4.0) |
 | Knihovny | three.js (MIT), earcut (ISC), meshoptimizer (MIT) | viz licence |

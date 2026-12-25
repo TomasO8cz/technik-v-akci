@@ -152,8 +152,9 @@ def obsah():
             if "lat" in mi:
                 mi["x"], mi["z"] = lokal(mi["lat"], mi["lon"])
         kapitoly.append(d)
-    dabing.pripoj(kapitoly)
-    gz("obsah.bin", {"hra": index.get("hra"), "kapitoly": kapitoly, "minihry": json.loads(git_text("obsah", "ue/obsah/minihry.json"))})
+    minihry = json.loads(git_text("obsah", "ue/obsah/minihry.json"))
+    dabing.pripoj(kapitoly, minihry)
+    gz("obsah.bin", {"hra": index.get("hra"), "kapitoly": kapitoly, "minihry": minihry})
 
 
 def zast():

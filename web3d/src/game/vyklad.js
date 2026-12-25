@@ -30,7 +30,7 @@ export function ukazKarty(G, telo, karty, pak, { konec = 'Rozumím, ukaž otázk
       el('div', { class: 'karta' }, obr ? el('img', { src: obr, alt: '' }) : null, el('div', {}, el('b', { class: 'kdo' }, 'Šéfová Marta'), textKarty(k))),
       el('button', { class: 'hlavni', onclick: dalsi }, i < karty.length ? 'Další karta' : konec));
     telo.scrollTop = 0;
-    if (G.audio.nahravka(k.id)) G.audio.hlas(k.id);   // jen nahrávka, bez hlasu prohlížeče
+    if (G.audio.nahravka(k.id)) { G.audio.hlas(k.id); G.audio.karta = true; }   // jen nahrávka, bez hlasu prohlížeče
   };
   dalsi();
 }
@@ -54,7 +54,7 @@ export function rozbor(G, kapitola, q, ok, zvolena = null) {
   const karty = kartyOtazky(kapitola, q);
   if (karty.length) {
     const det = el('details', { class: 'znovu' }, el('summary', {}, 'Ukázat výklad znovu'), karty.map(textKarty));
-    det.addEventListener('toggle', () => { if (det.open && G.audio.nahravka(karty[0].id)) G.audio.hlas(karty[0].id); else G.audio.ztichni(); });
+    det.addEventListener('toggle', () => { if (det.open && G.audio.nahravka(karty[0].id)) { G.audio.hlas(karty[0].id); G.audio.karta = true; } else G.audio.ztichni(); });
     d.append(det);
   }
   return d;
