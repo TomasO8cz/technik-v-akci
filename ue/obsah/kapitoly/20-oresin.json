@@ -1,0 +1,1493 @@
+{
+ "id": "20-oresin",
+ "poradi": 20,
+ "mestska_cast": "Brno-Ořešín",
+ "nazev": "Pila na konci vedení",
+ "tema": "Vedení, průřezy a úbytek napětí",
+ "popis": "Motor pily jen bručí a kabel hřeje. Úbytek napětí, volba průřezu, přípojka a ochranná pásma, kde se nekope bagrem.",
+ "obtiznost": 3,
+ "rvp": [
+  "26-51-H/01 Elektrikář, okruh Elektrické rozvody",
+  "26-41-M/01 Elektrotechnika, okruh Elektroinstalace a stejnosměrný proud"
+ ],
+ "cile": [
+  "vypočítat úbytek napětí na jednofázovém i trojfázovém vedení",
+  "zvolit průřez podle proudu, uložení a úbytku napětí",
+  "ověřit skutečný průřez vodiče měřením",
+  "popsat přípojku a vysvětlit, co se smí v ochranném pásmu"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "vojta",
+   "jmeno": "Vojta",
+   "role": "majitel pily",
+   "barva": "#b45309"
+  },
+  {
+   "klic": "bara",
+   "jmeno": "Bára",
+   "role": "bagristka",
+   "barva": "#eab308"
+  },
+  {
+   "klic": "jitka",
+   "jmeno": "Jitka",
+   "role": "technička distribuční sítě",
+   "barva": "#2563eb"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Ořešín, malá pila na kraji lesa. Nový motor bručí a neroztočí se. A prý smrdí kabel."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Tak je vadný motor. Vyměníme a jdeme na oběd."
+  },
+  {
+   "kdo": "marta",
+   "text": "Motor v dílně běžel. Zlobí až tady, dvě stě metrů od rozvaděče."
+  },
+  {
+   "kdo": "ty",
+   "text": "Dvě stě metrů kabelu má taky svůj <b>odpor</b>. A co se ztratí na něm, to na motor nedorazí."
+  },
+  {
+   "kdo": "marta",
+   "text": "Kabel je od SidiVoltu. Nikdo na něj nesahá, dokud ho nevypnete."
+  }
+ ],
+ "mise": [
+  {
+   "id": "20-m1",
+   "nazev": "Motor, který jen bručí",
+   "klient": "Pila v Ořešíně",
+   "misto": {
+    "popis": "pila na kraji lesa",
+    "typ": "dílna",
+    "ulice": "Klimešova",
+    "lat": 49.28226,
+    "lon": 16.609964,
+    "povrch": "kraj_cesty",
+    "mestska_cast": "Brno-Ořešín",
+    "zastavka": {
+     "nazev": "Ořešín",
+     "metru": 880,
+     "linky": [
+      "70"
+     ]
+    }
+   },
+   "problem": "Trojfázový motor pily se nerozběhne, i když je na přívodu 400 V.",
+   "temata": [
+    "Úbytek napětí"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "vojta",
+     "text": "Voltmetr ukazuje čtyři sta. Zapnu motor, bručí jak medvěd, a za chvíli vypne ochrana."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Čtyři sta voltů je správně. Takže přívod je v pořádku."
+    },
+    {
+     "kdo": "ty",
+     "text": "Měřilo se to <b>naprázdno</b>. Bez proudu žádný úbytek nevznikne. Musíme měřit při rozběhu."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Tak zapínám… Jejda. Čtyři sta a najednou <b>315 voltů</b>!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Motor při rozběhu bere třeba šestkrát víc než při běhu. A úbytek na vedení je <b>proud krát odpor</b>."
+    },
+    {
+     "kdo": "vojta",
+     "text": "No a? Je to o pětinu míň. To by se snad mohl točit pomaleji."
+    },
+    {
+     "kdo": "ty",
+     "text": "Jenže <b>moment</b> motoru klesá s druhou mocninou napětí. Na 79 procentech napětí má jen 62 procent síly. Těžký kotouč nerozhýbe."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A když se neroztočí, bere pořád ten velký proud. Proto vypíná ochrana."
+    },
+    {
+     "kdo": "ty",
+     "text": "Přesně. Motor je v pořádku a ochrana taky. Podezřelý je kabel. Podle potisku má šest milimetrů čtverečních a takový úbytek by dělat neměl."
+    },
+    {
+     "kdo": "vojta",
+     "text": "Posledních pár metrů zůstalo smotaných na bubnu. Hřejí tak, že by se na nich dala ohřát večeře."
+    }
+   ],
+   "poznamky": [
+    "Jednofázové vedení: <b>ΔU = 2 · ρ · l · I / S</b>. Dvojka je za cestu tam a zpátky.",
+    "Trojfázové vedení: <b>ΔU = √3 · I · R · cos φ</b>, kde R je odpor jedné žíly. Při rozběhu motoru je cos φ malý, tady asi 0,4.",
+    "Měrný odpor mědi: asi <b>0,0178 Ω·mm²/m</b>.",
+    "Úbytek vzniká jen při <b>odběru</b>. Naprázdno naměříš plné napětí.",
+    "Moment asynchronního motoru klesá s <b>druhou mocninou</b> napětí.",
+    "Motor, který stojí pod napětím, bere záběrový proud a přehřívá se. Hned ho <b>vypni</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Změřit napětí naprázdno",
+     "hlaska": "Čtyři sta voltů. Zatím.",
+     "tema": "Úbytek napětí"
+    },
+    {
+     "nazev": "Změřit napětí při rozběhu",
+     "hlaska": "Krátce, jen pár sekund.",
+     "tema": "Úbytek napětí"
+    },
+    {
+     "nazev": "Přečíst štítek motoru",
+     "hlaska": "7,5 kW, 400 V, 15 A.",
+     "tema": "Úbytek napětí"
+    },
+    {
+     "nazev": "Vypnout a zajistit přívod",
+     "hlaska": "Teď se podíváme na kabel.",
+     "tema": "Úbytek napětí"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Motor je zdravý. Napětí se ztrácí cestou a stopa vede ke kabelu."
+  },
+  {
+   "id": "20-m2",
+   "nazev": "Šest milimetrů na papíře",
+   "klient": "Pila v Ořešíně",
+   "misto": {
+    "popis": "dvůr pily",
+    "typ": "venkovní dvůr",
+    "ulice": "Klimešova",
+    "lat": 49.28226,
+    "lon": 16.609964,
+    "povrch": "kraj_cesty",
+    "mestska_cast": "Brno-Ořešín",
+    "zastavka": {
+     "nazev": "Ořešín",
+     "metru": 880,
+     "linky": [
+      "70"
+     ]
+    }
+   },
+   "problem": "Kabel je označený 5×6 mm², ale hřeje a má velký odpor.",
+   "temata": [
+    "Průřezy a kabely"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "viktor",
+     "text": "Na plášti je CYKY-J 5×6. Pět žil po šesti milimetrech čtverečních. Co víc chceš vědět?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Kolik mědi je opravdu uvnitř. Kabel je vypnutý, zajištěný a ověřený zkoušečkou. Odstřihnu kousek a změřím <b>průměr</b> žíly."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Posuvka říká 1,78 mm."
+    },
+    {
+     "kdo": "ty",
+     "text": "Průřez je π · d² / 4. Dosadím průměr 1,78 mm a vyjde <b>2,5 mm²</b>. Místo šesti."
+    },
+    {
+     "kdo": "vojta",
+     "text": "Takže jsem zaplatil šest a dostal ani ne polovinu?"
+    },
+    {
+     "kdo": "viktor",
+     "text": "Odpor jedné žíly je 0,0178 · 200 / 2,5 = <b>1,42 Ω</b>. S poctivou šestkou by to bylo jen 0,59 Ω."
+    },
+    {
+     "kdo": "ty",
+     "text": "A teplo? Už při běžném chodu, 15 ampérů ve třech žilách, je to 3 · 1,42 · 15² = asi 960 wattů. Při marném rozběhu teče proud několikrát větší a kabel topí mnohem víc."
+    },
+    {
+     "kdo": "vojta",
+     "text": "A nejvíc hřál ten zbytek na bubnu."
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Smotaný kabel</b> se nemá jak chladit. Proto se i prodlužka na bubnu pro větší odběr odvíjí celá."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Dáme tedy pravou šestku?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Počítejme i s rozběhem. S <b>10 mm²</b> klesne napětí při rozběhu asi o 22 voltů místo pětaosmdesáti. Průřez se volí podle proudu, uložení i úbytku."
+    }
+   ],
+   "poznamky": [
+    "Průřez z průměru: <b>S = π · d² / 4</b>.",
+    "Odpor žíly: <b>R = ρ · l / S</b>. Dvojnásobný průřez, poloviční odpor.",
+    "Teplo ve vedení: <b>P = R · I²</b> pro každou žílu, kterou teče proud.",
+    "Hliník potřebuje pro stejný odpor asi <b>1,6krát</b> větší průřez než měď.",
+    "Kabel ve svazku, v izolaci stěny nebo na bubnu snese <b>menší proud</b>.",
+    "Pravidlo: <b>proud spotřebiče ≤ jistič ≤ dovolený proud vedení</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Ověřit, že kabel je bez napětí",
+     "hlaska": "Jistič, visačka, zkoušečka.",
+     "tema": "Průřezy a kabely"
+    },
+    {
+     "nazev": "Změřit průměr žíly",
+     "hlaska": "Potisk umí lhát, posuvka ne.",
+     "tema": "Průřezy a kabely"
+    },
+    {
+     "nazev": "Změřit odpor žíly",
+     "hlaska": "Dvě stě metrů, 1,42 ohmu.",
+     "tema": "Průřezy a kabely"
+    },
+    {
+     "nazev": "Navrhnout nový průřez",
+     "hlaska": "Deset. A tentokrát i uvnitř.",
+     "tema": "Průřezy a kabely"
+    }
+   ],
+   "odmena": 4000,
+   "dokonceno": "Ošizený kabel jde k důkazům a Vojta objednal poctivý 5×10 od výrobce."
+  },
+  {
+   "id": "20-m3",
+   "nazev": "Bagr stát!",
+   "klient": "Pila v Ořešíně",
+   "misto": {
+    "popis": "louka mezi pilou a silnicí",
+    "typ": "venkovní prostranství",
+    "ulice": "Klimešova",
+    "lat": 49.280933,
+    "lon": 16.608569,
+    "povrch": "kraj_cesty",
+    "mestska_cast": "Brno-Ořešín",
+    "zastavka": {
+     "nazev": "Ořešín",
+     "metru": 660,
+     "linky": [
+      "70"
+     ]
+    }
+   },
+   "problem": "Nový kabel půjde do země. Přes louku ale vede cizí kabel a nad ní vysoké napětí.",
+   "temata": [
+    "Přípojka a ochranná pásma"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "bara",
+     "text": "Lžíci mám nabroušenou, za hodinu je výkop hotový. Kudy to bude?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Zatím nikudy. Máš <b>vyjádření správců sítí</b> a vytyčené kabely?"
+    },
+    {
+     "kdo": "bara",
+     "text": "Děda říkal, že tu nic není."
+    },
+    {
+     "kdo": "jitka",
+     "text": "Je. Vede tu náš podzemní kabel. <b>Ochranné pásmo</b> má metr na každou stranu a bez našeho souhlasu se v něm nekope."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A se souhlasem?"
+    },
+    {
+     "kdo": "jitka",
+     "text": "Se souhlasem a <b>ručně</b>. Lžíce bagru přesekne kabel dřív, než si jí obsluha všimne."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A nahoře? Těch drátů se bagr přece nedotkne."
+    },
+    {
+     "kdo": "jitka",
+     "text": "To je 22 kilovoltů bez izolace. Pásmo je <b>7 metrů</b> od krajního vodiče na obě strany. Vysoké napětí umí přeskočit i vzduchem."
+    },
+    {
+     "kdo": "bara",
+     "text": "Takže výložník jen tak daleko, aby do pásma nesahal, ani když se otočím."
+    },
+    {
+     "kdo": "ty",
+     "text": "Přesně. A kdyby někde ležel spadlý drát, nikdo k němu nejde. Pryč <b>malými krůčky</b> a volat 112."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Krokové napětí. Čím delší krok, tím větší rozdíl mezi botama."
+    },
+    {
+     "kdo": "bara",
+     "text": "Dobře. Vypínám motor a beru si lopatu. Kdo jde se mnou?"
+    }
+   ],
+   "poznamky": [
+    "Holé vedení nad 1 kV do 35 kV: ochranné pásmo <b>7 m</b> od krajního vodiče na obě strany.",
+    "Podzemní kabel do 110 kV: <b>1 m</b> po obou stranách krajního kabelu.",
+    "V ochranném pásmu se bez souhlasu vlastníka vedení <b>nekope ani nestaví</b>.",
+    "Před výkopem: vyjádření správců, <b>vytyčení</b>, v pásmu kopat ručně.",
+    "Spadlý vodič: nepřibližovat se, odejít <b>malými krůčky</b>, volat 112.",
+    "Přípojka nízkého napětí končí <b>hlavní domovní skříní</b>. Pojistky v ní jistí přívod do domu."
+   ],
+   "kroky": [
+    {
+     "nazev": "Získat vyjádření o sítích",
+     "hlaska": "Papír dřív než lžíce.",
+     "tema": "Přípojka a ochranná pásma"
+    },
+    {
+     "nazev": "Nechat vytyčit kabel",
+     "hlaska": "Barevné značky na trávě.",
+     "tema": "Přípojka a ochranná pásma"
+    },
+    {
+     "nazev": "Vykopat křížení ručně",
+     "hlaska": "Metr na každou stranu lopatou.",
+     "tema": "Přípojka a ochranná pásma"
+    },
+    {
+     "nazev": "Uložit kabel a výstražnou fólii",
+     "hlaska": "Příští bagr ti poděkuje.",
+     "tema": "Přípojka a ochranná pásma"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Výkop je hotový, cizí kabel celý a Bára má mozoly."
+  },
+  {
+   "id": "20-m4",
+   "nazev": "První prkno",
+   "klient": "Pila v Ořešíně",
+   "misto": {
+    "popis": "pila na kraji lesa",
+    "typ": "dílna",
+    "ulice": "Klimešova",
+    "lat": 49.28226,
+    "lon": 16.609964,
+    "povrch": "kraj_cesty",
+    "mestska_cast": "Brno-Ořešín",
+    "zastavka": {
+     "nazev": "Ořešín",
+     "metru": 880,
+     "linky": [
+      "70"
+     ]
+    }
+   },
+   "problem": "Nový kabel je v zemi. Zbývá osvětlení dvora, výpočty a první rozběh.",
+   "temata": [
+    "Úbytek napětí",
+    "Průřezy a kabely",
+    "Přípojka a ochranná pásma"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "vojta",
+     "text": "Než to zapnete: chci ještě světlo na konci dvora. Sto dvacet metrů, šest ampérů. Mám tu kabel 1,5."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Spočítám to! Dvakrát 0,0178 krát 120 krát 6, děleno 1,5. To je <b>17 voltů</b>."
+    },
+    {
+     "kdo": "ty",
+     "text": "Přes sedm procent z 230 voltů. Pro světla se doporučují nejvýš <b>tři</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Průřez 2,5: 10,3 V a 4,5 procenta, pořád moc. Se <b>4 mm²</b> vyjde 6,4 V, tedy 2,8 procenta. Vejde se to!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Výborně. A jistič?"
+    },
+    {
+     "kdo": "viktor",
+     "text": "Desítka. Větší než 6 ampérů a menší, než co snese vedení."
+    },
+    {
+     "kdo": "ty",
+     "text": "Revize je podepsaná. Vojto, můžeš."
+    },
+    {
+     "kdo": "vojta",
+     "text": "Roztočila se! Za tři sekundy! A kabel je studený."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Při rozběhu 378 voltů. Rozdíl je 22, přesně jak to vyšlo na papíře."
+    },
+    {
+     "kdo": "vojta",
+     "text": "Ten prodejce kabelu mi nabízel i <b>ochranu proti blesku</b>. Tu si vzal soused z <b>Útěchova</b>, má penzion u lesa. A na večer hlásí bouřky."
+    }
+   ],
+   "poznamky": [
+    "Úbytek v procentech: <b>ΔU / U · 100</b>.",
+    "Delší vedení často rozhoduje o průřezu víc než samotný proud.",
+    "Stopa: kabel 2,5 mm² s potiskem 6 mm², značka <b>SidiVolt</b>. Další zboží: ochrana proti blesku v <b>Útěchově</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Spočítat úbytek pro osvětlení",
+     "hlaska": "Tam i zpátky, tedy krát dvě.",
+     "tema": "Úbytek napětí"
+    },
+    {
+     "nazev": "Zvolit průřez a jistič",
+     "hlaska": "Šest, deset, a teprve pak vedení.",
+     "tema": "Průřezy a kabely"
+    },
+    {
+     "nazev": "Zkontrolovat uložení kabelu",
+     "hlaska": "Fólie, písek, plán trasy.",
+     "tema": "Přípojka a ochranná pásma"
+    },
+    {
+     "nazev": "Změřit izolační odpor kabelu",
+     "hlaska": "Před zapnutím, ne po něm.",
+     "tema": "Průřezy a kabely"
+    },
+    {
+     "nazev": "Změřit napětí při rozběhu",
+     "hlaska": "378 voltů, to už jde.",
+     "tema": "Úbytek napětí"
+    },
+    {
+     "nazev": "Zakreslit trasu do plánu",
+     "hlaska": "Aby ji příště nikdo nehledal bagrem.",
+     "tema": "Přípojka a ochranná pásma"
+    }
+   ],
+   "odmena": 5500,
+   "dokonceno": "První prkno je na světě. Vojta na něj vypálil: ŠEST JE ŠEST."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "vojta",
+   "text": "Prkna jedou. A ten cizí kabel v louce? Bez Jitky by ho Bára přesekla."
+  },
+  {
+   "kdo": "marta",
+   "text": "Dobrá práce. Kabel 2,5 místo 6 je další bod v obžalobě."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Napětí se ztrácí cestou. To je jak s mým obědem."
+  },
+  {
+   "kdo": "ty",
+   "text": "Z <b>Útěchova</b> volali? Prý mají na penzionu novou ochranu proti blesku od Šidla."
+  },
+  {
+   "kdo": "marta",
+   "text": "A na radaru je bouřka. Musíte tam být dřív než ona."
+  }
+ ],
+ "vyklad": [
+  {
+   "id": "20-va1",
+   "tema": "Úbytek napětí",
+   "nazev": "Kam se ztratí napětí",
+   "kdo": "marta",
+   "text": "I dobrý vodič má odpor. Když jím teče proud, vznikne na něm podle Ohmova zákona <b>úbytek napětí ΔU = R · I</b>. O ten má spotřebič na konci méně. Ztrácí se jen napětí, <b>proud</b> je na začátku i na konci stejný. Bez odběru proud neteče, úbytek je nulový a voltmetr na konci ukáže plné napětí."
+  },
+  {
+   "id": "20-va2",
+   "tema": "Úbytek napětí",
+   "nazev": "Úbytek na jednofázovém vedení",
+   "kdo": "marta",
+   "text": "Počítá se <b>ΔU = 2 · ρ · l · I / S</b>. Písmeno ρ (ró) je měrný odpor, u mědi 0,0178, l je délka kabelu v metrech, I proud v ampérech a S průřez v mm². Proud jde ke spotřebiči fází a <b>vrací se</b> středním vodičem. Napětí se ztrácí na obou, proto se délka kabelu počítá dvakrát.",
+   "priklad": "Měď, 20 m, 1,5 mm², 6 A: ΔU = 2 · 0,0178 · 20 · 6 / 1,5 = 2,85 V."
+  },
+  {
+   "id": "20-va3",
+   "tema": "Úbytek napětí",
+   "nazev": "Úbytek v procentech",
+   "kdo": "marta",
+   "text": "Jestli je úbytek velký, poznáš, až ho porovnáš s napětím sítě. <b>Vyděl</b> úbytek jmenovitým napětím a výsledek vynásob stem. Pro světla se doporučují nejvýš tři procenta, protože na nízké napětí jsou citlivá.",
+   "priklad": "6,9 V / 230 V = 0,03, tedy 3 %."
+  },
+  {
+   "id": "20-va4",
+   "tema": "Úbytek napětí",
+   "nazev": "Úbytek na trojfázovém vedení",
+   "kdo": "marta",
+   "text": "U trojfázového motoru platí <b>ΔU = √3 · I · R · cos φ</b>. R je odpor jedné žíly a I proud v ní. Odmocnina ze tří, asi 1,732, převádí úbytek na <b>sdružené napětí</b>, tedy mezi dvěma fázemi. <b>Cos φ</b> je účiník ze štítku motoru. Dvojka tu není, protože při stejné zátěži všech fází středním vodičem nic neteče.",
+   "priklad": "10 A, žíla 0,5 Ω, cos φ 0,8: 1,732 · 10 · 0,5 · 0,8 = 6,93 V."
+  },
+  {
+   "id": "20-va5",
+   "tema": "Úbytek napětí",
+   "nazev": "Rozběh motoru",
+   "kdo": "marta",
+   "text": "Motor při rozběhu bere krátce <b>několikanásobek</b> běžného proudu, třeba šestkrát víc. Jeho síla při otáčení se jmenuje <b>moment</b> a klesá s <b>druhou mocninou</b> napětí. Zbylou část napětí tedy vynásob samu sebou. Když se motor neroztočí, bere velký proud pořád a přehřívá se. Hned ho vypni.",
+   "priklad": "Na 70 % napětí: 0,7 · 0,7 = 0,49, tedy moment jen 49 %."
+  },
+  {
+   "id": "20-va6",
+   "tema": "Úbytek napětí",
+   "nazev": "Jak úbytek zmenšit",
+   "kdo": "marta",
+   "text": "Úbytek je odpor krát proud, takže pomůže jen <b>menší odpor</b> nebo <b>menší proud</b>. Odpor vodiče roste s délkou a klesá s průřezem. Kolikrát zvětšíš <b>průřez</b>, tolikrát se odpor zmenší. Silnější spotřebič si vezme větší proud. Jistič ani tloušťka izolace na odporu mědi nic nezmění.",
+   "priklad": "Místo 1,5 mm² dáš 4,5 mm², tedy trojnásobek. Odpor i úbytek budou třetinové."
+  },
+  {
+   "id": "20-va7",
+   "tema": "Úbytek napětí",
+   "nazev": "Teplo ve vodičích",
+   "kdo": "marta",
+   "text": "Ztracená energie se změní v teplo. Jeho výkon spočítáš <b>P = R · I²</b> a vyjde ve wattech. Na druhou je <b>jen proud</b>. Samotné R · I je úbytek ve voltech, ne výkon. Když teče proud několika žilami, spočítej jednu a výsledek <b>vynásob jejich počtem</b>.",
+   "priklad": "Žíla 0,8 Ω a proud 5 A: P = 0,8 · 5² = 20 W. Dvě takové žíly topí 40 W."
+  },
+  {
+   "id": "20-vb1",
+   "tema": "Průřezy a kabely",
+   "nazev": "Průřez z průměru",
+   "kdo": "marta",
+   "text": "Žíla je kulatá a její průřez je <b>plocha kruhu</b>: <b>S = π · d² / 4</b>. Písmeno d je průměr v milimetrech, naměříš ho posuvkou na holé mědi kabelu, který je vypnutý a ověřený. Nejdřív umocni průměr na druhou, potom násob π, tedy asi 3,14, a nakonec děl čtyřmi. Výsledek je v mm².",
+   "priklad": "Průměr 2,26 mm: S = 3,14 · 2,26² / 4 = 4,01, tedy asi 4 mm²."
+  },
+  {
+   "id": "20-vb2",
+   "tema": "Průřezy a kabely",
+   "nazev": "Odpor jedné žíly",
+   "kdo": "marta",
+   "text": "Odpor žíly je <b>R = ρ · l / S</b>. Písmeno ρ (ró) je měrný odpor, tedy kolik ohmů má metr vodiče o průřezu 1 mm². Délka l je v metrech a průřez S v mm². Delší žíla má odpor větší, tlustší menší. Počítáš-li jen <b>jednu žílu</b>, dosaď její délku jen jednou.",
+   "priklad": "Měď 100 m, 4 mm²: R = 0,0178 · 100 / 4 = 0,445 Ω."
+  },
+  {
+   "id": "20-vb3",
+   "tema": "Průřezy a kabely",
+   "nazev": "Hliník místo mědi",
+   "kdo": "marta",
+   "text": "Hliník je lehčí a levnější, ale má větší měrný odpor. Aby měl vodič <b>stejný odpor</b>, musí být jeho průřez větší ve stejném poměru, v jakém jsou oba měrné odpory. Výsledek pak srovnej s <b>řadou průřezů</b>, které se vyrábějí: 1,5, 2,5, 4, 6, 10, 16, 25, 35 mm².",
+   "priklad": "0,028 / 0,0178 = 1,57. Místo mědi 2,5 mm² je potřeba 2,5 · 1,57 = 3,9, zvolíš hliník 4 mm²."
+  },
+  {
+   "id": "20-vb4",
+   "tema": "Průřezy a kabely",
+   "nazev": "Jak vybrat průřez a jistič",
+   "kdo": "marta",
+   "text": "Vedení musí splnit tři věci. Nesmí se přehřát, a to záleží na <b>proudu</b> i na tom, <b>kde a jak leží</b>. Musí ho ochránit jistič. A na konci musí zbýt <b>dost napětí</b>, o tom často rozhodne délka. Pro proudy platí pravidlo: <b>proud spotřebiče ≤ jistič ≤ dovolený proud vedení</b>.",
+   "priklad": "Spotřebič bere 8 A, vedení snese 14 A. Mezi ně se vejde jistič 10 A."
+  },
+  {
+   "id": "20-vb5",
+   "tema": "Průřezy a kabely",
+   "nazev": "Kabel se musí chladit",
+   "kdo": "marta",
+   "text": "Každý kabel průchodem proudu trochu hřeje a teplo musí odejít do okolí. Volně ležící kabel ho předá vzduchu. Když je <b>smotaný</b>, ve svazku nebo obalený <b>tepelnou izolací</b>, teplo zůstane uvnitř, i když proud, napětí i průřez jsou stejné. Proto tabulky dovolených proudů rozlišují <b>způsob uložení</b>."
+  },
+  {
+   "id": "20-vb6",
+   "tema": "Průřezy a kabely",
+   "nazev": "Měď a hliník v jednom spoji",
+   "kdo": "marta",
+   "text": "Dva různé kovy a trocha vlhkosti vytvoří malý <b>elektrochemický článek</b> a hliník se začne rozrušovat. Hliník navíc pod tlakem pomalu povoluje. Spoj se tak časem zhoršuje a proudu klade čím dál větší překážku. Měď s hliníkem proto patří jen do svorek, které jsou pro ně <b>určené</b>."
+  },
+  {
+   "id": "20-vb7",
+   "tema": "Průřezy a kabely",
+   "nazev": "Jak poznat ošizený kabel",
+   "kdo": "marta",
+   "text": "Potisk může napsat kdokoli, důležité je, <b>kolik mědi</b> je uvnitř. To prozradí rozměr samotné žíly. Prozradí to i její odpor, protože tenčí žíla ho má při stejné délce větší. Plášť ani barvy o mědi nic neřeknou. Naprázdno neteče proud, takže i špatný kabel ukáže plné napětí. Měří se jen na vypnutém a ověřeném kabelu."
+  },
+  {
+   "id": "20-vc1",
+   "tema": "Přípojka a ochranná pásma",
+   "nazev": "Kde končí přípojka",
+   "kdo": "marta",
+   "text": "<b>Přípojka</b> spojuje dům s distribuční sítí. Kabelová přípojka nízkého napětí končí <b>hlavní domovní skříní</b> na domě nebo na hranici pozemku. Skříň k ní ještě patří, všechno za ní už je věc domu. <b>Pojistky</b> v ní chrání před velkým proudem vedení, které jde dál dovnitř, a dovolí ho odpojit. Sahat na ně smí jen oprávněná osoba."
+  },
+  {
+   "id": "20-vc2",
+   "tema": "Přípojka a ochranná pásma",
+   "nazev": "Čí je přípojka",
+   "kdo": "marta",
+   "text": "Podle energetického zákona nerozhoduje, komu patří dům nebo na čí půdě přípojka leží. Rozhoduje, <b>kdo zaplatil její zřízení</b>. Může to být distribuční společnost i zákazník. Vlastník se pak musí postarat o provoz, údržbu a opravy. O tu práci může za úplatu požádat provozovatele distribuční soustavy."
+  },
+  {
+   "id": "20-vc3",
+   "tema": "Přípojka a ochranná pásma",
+   "nazev": "Pásmo vedení ve vzduchu",
+   "kdo": "marta",
+   "text": "Kolem venkovního vedení je <b>ochranné pásmo</b>. Měří se vodorovně od <b>krajního vodiče</b> na obě strany. U vodičů bez izolace má <b>7 metrů</b> při napětí nad 1 kV do 35 kV, <b>12 metrů</b> do 110 kV a u vyšších napětí ještě víc. Starší vedení mohou mít pásmo širší, proto se ptej provozovatele."
+  },
+  {
+   "id": "20-vc4",
+   "tema": "Přípojka a ochranná pásma",
+   "nazev": "Pásmo kabelu v zemi",
+   "kdo": "marta",
+   "text": "I podzemní kabel má ochranné pásmo. Je užší než u drátů ve vzduchu, protože kabel má izolaci. Měří se od krajního kabelu na obě strany: do 110 kV včetně <b>jeden metr</b>, nad 110 kV <b>tři metry</b>. Bez souhlasu vlastníka vedení se v něm nekope ani nestaví. Se souhlasem se kope ručně."
+  },
+  {
+   "id": "20-vc5",
+   "tema": "Přípojka a ochranná pásma",
+   "nazev": "Než se začne kopat",
+   "kdo": "marta",
+   "text": "V zemi bývají kabely, plyn i voda a na povrchu to nepoznáš. Přesně to vědí jen <b>správci sítí</b>. Vydají vyjádření a trasu vytyčí na místě. Domovní jistič cizí kabel nevypne. Nad kabel se do výkopu dává barevná <b>výstražná fólie</b>, kterou lžíce nebo lopata najde dřív než kabel. Kabel nijak nechrání, je to vzkaz pro toho, kdo kope."
+  },
+  {
+   "id": "20-vc6",
+   "tema": "Přípojka a ochranná pásma",
+   "nazev": "Výboj bez dotyku",
+   "kdo": "marta",
+   "text": "Vzduch izoluje jen do určitého napětí. Když je napětí <b>vysoké</b> a mezera malá, vznikne <b>výboj</b> i bez dotyku. Kovový výložník, žebřík nebo člověk pak proudu poslouží jako cesta do země. Proto se k takovému vedení nesmí nic přiblížit a platí kolem něj ochranné pásmo."
+  },
+  {
+   "id": "20-vc7",
+   "tema": "Přípojka a ochranná pásma",
+   "nazev": "Napětí v zemi kolem drátu",
+   "kdo": "marta",
+   "text": "Kde proud vtéká do země, třeba u spadlého drátu, má povrch <b>na každém místě jiné napětí</b>. Nejvyšší je u drátu. Každá noha pak stojí na jiném napětí. Rozdílu mezi nimi se říká <b>krokové napětí</b> a s délkou kroku roste, proto se odchází drobnými krůčky. K drátu se nepřibližuj a ničím na něj nesahej. Odpojí ho jen provozovatel, tísňová linka je 112."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "20-a01",
+   "tema": "Úbytek napětí",
+   "text": "Proč je na konci dlouhého zatíženého vedení menší napětí než na začátku?",
+   "moznosti": [
+    "Část napětí zůstane na odporu vodičů",
+    "Část proudu se ve vodičích spotřebuje",
+    "Na konci vedení klesá kmitočet sítě",
+    "Jistič na začátku napětí omezuje"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Na konci je napětí menší, protože jeho část zůstane na odporu vodičů. Vodič se chová jako další rezistor zapojený před spotřebičem. Čím větší proud teče a čím je vedení delší nebo tenčí, tím víc napětí si vezme. Ztracená energie se změní v teplo, proto přetížený kabel hřeje.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "20-va1"
+   ],
+   "omyly": [
+    "",
+    "Proud se nespotřebovává. Kolik ampérů do vedení vteče, tolik se jich zase vrátí. Ubývá napětí.",
+    "Kmitočet je v celé síti stejný, 50 Hz, na začátku i na konci vedení.",
+    "Jistič napětí neomezuje. Jen vypne, když teče moc velký proud."
+   ]
+  },
+  {
+   "id": "20-a02",
+   "tema": "Úbytek napětí",
+   "text": "Jednofázové vedení k topení je dlouhé 50 m, má měděné vodiče 2,5 mm² a teče jím 10 A. Jaký je úbytek napětí? (ρ = 0,0178 Ω·mm²/m)",
+   "moznosti": [
+    "Asi 7,1 V",
+    "Asi 3,6 V",
+    "Asi 14,2 V",
+    "Asi 0,7 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Úbytek je asi 7,1 V. Padesátimetrový kabel znamená sto metrů mědi, padesát tam a padesát zpátky, a na celé té cestě se napětí ztrácí. Z 230 V dorazí k topení asi 223 V, takže bude hřát o něco méně.",
+   "obtiznost": 2,
+   "cas": 120,
+   "vypocet": "2*0.0178*50*10/2.5",
+   "vyklad": [
+    "20-va2"
+   ],
+   "postup": [
+    "Známe l = 50 m, S = 2,5 mm², I = 10 A, ρ = 0,0178.",
+    "ΔU = 2 · ρ · l · I / S.",
+    "ΔU = 2 · 0,0178 · 50 · 10 / 2,5.",
+    "ΔU = 17,8 / 2,5 = 7,12 V, zaokrouhleno asi 7,1 V."
+   ],
+   "omyly": [
+    "",
+    "3,6 V vyjde, když zapomeneš na cestu zpátky, tedy na dvojku ve vzorci.",
+    "14,2 V vyjde, když dvojku započítáš dvakrát, třeba když dosadíš 100 m a ještě násobíš dvěma.",
+    "0,7 V je desetkrát méně, ujela desetinná čárka."
+   ]
+  },
+  {
+   "id": "20-a03",
+   "tema": "Úbytek napětí",
+   "text": "Proč je ve vzorci pro úbytek na jednofázovém vedení dvojka?",
+   "moznosti": [
+    "Proud teče dvěma vodiči, tam a zpátky",
+    "Napětí se mění dvakrát za periodu",
+    "Vedení má mít dvojnásobnou rezervu",
+    "Úbytek na mědi je dvakrát větší než na hliníku"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Dvojka je tam proto, že proud teče dvěma vodiči, tam a zpátky. Úbytek vznikne na fázovém i na středním vodiči a oba se sečtou. U souměrné trojfázové zátěže středním vodičem proud neteče, proto tam dvojka není. Úbytek na jedné žíle se ve sdruženém napětí projeví √3krát víc.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "20-va2"
+   ],
+   "omyly": [
+    "",
+    "Střídavé napětí během periody opravdu dvakrát projde nulou, ale na odpor vedení to vliv nemá.",
+    "Vzorec počítá skutečný úbytek, ne rezervu. Ta se přidává až při volbě průřezu.",
+    "Je to naopak, měď má úbytek menší než hliník. Materiál je ve vzorci schovaný v písmenu ρ."
+   ]
+  },
+  {
+   "id": "20-a04",
+   "tema": "Úbytek napětí",
+   "text": "Úbytek napětí je 11,5 V při jmenovitém napětí 230 V. Kolik je to procent?",
+   "moznosti": [
+    "5 %",
+    "2 %",
+    "11,5 %",
+    "20 %"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Je to 5 %. Procenta říkají, jak velká část napětí se cestou ztratila. Z 230 V na konci zbylo 218,5 V. Pro světla by to bylo moc, doporučují se nejvýš tři procenta, takže by pomohl větší průřez.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "11.5/230*100",
+   "vyklad": [
+    "20-va3"
+   ],
+   "postup": [
+    "Známe ΔU = 11,5 V a U = 230 V.",
+    "11,5 V / 230 V = 0,05.",
+    "0,05 = 5 %."
+   ],
+   "omyly": [
+    "",
+    "2 % z 230 V by bylo jen 4,6 V, a tady chybí 11,5 V.",
+    "11,5 jsou volty, ne procenta. Nejdřív je musíš porovnat s napětím 230 V.",
+    "20 vyjde, když dělíš obráceně, 230 V / 11,5 V = 20. Úbytek 20 % by byl 46 V."
+   ]
+  },
+  {
+   "id": "20-a05",
+   "tema": "Úbytek napětí",
+   "text": "Trojfázový motor odebírá 15 A při cos φ = 0,85. Jedna žíla přívodu má odpor 0,6 Ω. Jaký je úbytek sdruženého napětí?",
+   "moznosti": [
+    "Asi 13,2 V",
+    "Asi 7,7 V",
+    "Asi 15,6 V",
+    "Asi 9 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Sdružené napětí klesne asi o 13,2 V. Na jedné žíle se ztratí 9 V, jenže motor je připojený mezi fáze a tam se úbytek projeví √3krát víc. Účiník výsledek trochu zmenší, protože proud motoru není s napětím úplně v kroku. Indukčnost kabelu se u malých průřezů zanedbává.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "1.732*15*0.6*0.85",
+   "vyklad": [
+    "20-va4"
+   ],
+   "postup": [
+    "Známe I = 15 A, R = 0,6 Ω, cos φ = 0,85.",
+    "ΔU = √3 · I · R · cos φ.",
+    "Nejdřív jedna žíla: 15 A · 0,6 Ω = 9 V.",
+    "1,732 · 9 · 0,85 = 13,2 V."
+   ],
+   "omyly": [
+    "",
+    "7,7 vyjde, když vynecháš √3. Úbytek sdruženého napětí je ale 1,732krát větší než na jedné žíle.",
+    "15,6 vyjde, když vynecháš cos φ.",
+    "9 V je jen součin proudu a odporu jedné žíly. Chybí √3 i cos φ."
+   ]
+  },
+  {
+   "id": "20-a06",
+   "tema": "Úbytek napětí",
+   "text": "Vyměníš kabel za jiný s dvojnásobným průřezem. Co se stane s úbytkem napětí?",
+   "moznosti": [
+    "Klesne na polovinu",
+    "Klesne na čtvrtinu",
+    "Zůstane stejný",
+    "Vzroste na dvojnásobek"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Úbytek klesne na polovinu. V dvakrát tlustším vodiči má proud dvakrát víc místa, odpor je proto poloviční. Proud se nemění, takže stejně klesne i součin odporu a proudu. Zároveň se kabel i méně zahřívá.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "20-va6"
+   ],
+   "omyly": [
+    "",
+    "Na čtvrtinu by úbytek klesl při dvojnásobném průměru žíly, protože ten dává čtyřnásobný průřez.",
+    "Stejný by zůstal, jen kdyby se nezměnil průřez, délka, materiál ani proud.",
+    "Na dvojnásobek by vzrostl s dvojnásobnou délkou nebo proudem. Větší průřez ho naopak zmenší."
+   ]
+  },
+  {
+   "id": "20-a07",
+   "tema": "Úbytek napětí",
+   "text": "Napětí na svorkách motoru klesne při rozběhu na 80 %. Kolik zbude z původního záběrového momentu?",
+   "moznosti": [
+    "Asi 64 %",
+    "Asi 80 %",
+    "Asi 90 %",
+    "Asi 20 %"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zbude asi 64 % momentu. Síla motoru závisí na magnetickém poli i na proudu v rotoru a nižší napětí oslabí obojí naráz, proto je tam druhá mocnina. Napětí se tak zdá skoro v pořádku, ale motor přišel o víc než třetinu síly a těžký kotouč se nemusí vůbec roztočit.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "0.8*0.8*100",
+   "vyklad": [
+    "20-va5"
+   ],
+   "postup": [
+    "Napětí je 80 %, tedy 0,8.",
+    "Moment: 0,8 · 0,8 = 0,64.",
+    "0,64 = 64 %."
+   ],
+   "omyly": [
+    "",
+    "80 % zbylo z napětí. Moment klesá rychleji, s druhou mocninou.",
+    "90 vyjde zhruba tehdy, když z 0,8 uděláš odmocninu místo druhé mocniny.",
+    "20 % je to, o co kleslo napětí, ne zbylý moment."
+   ]
+  },
+  {
+   "id": "20-a08",
+   "tema": "Úbytek napětí",
+   "text": "Kdy je úbytek napětí na přívodu k motoru největší?",
+   "moznosti": [
+    "Při rozběhu",
+    "Při běhu naprázdno",
+    "Při vypnutém motoru",
+    "Při jmenovitém zatížení"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Největší úbytek je při rozběhu. Stojící motor odebírá několikanásobek jmenovitého proudu a úbytek roste stejně jako proud. Proto se napětí na dlouhém přívodu měří právě při rozběhu. Měření naprázdno by ukázalo plné napětí a kabel by vypadal v pořádku.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "20-va5",
+    "20-va1"
+   ],
+   "omyly": [
+    "",
+    "Naprázdno motor nic netáhne a bere menší proud než při práci, úbytek je proto taky menší.",
+    "Vypnutý motor žádný proud nebere, takže je úbytek nulový.",
+    "Při jmenovitém zatížení teče jmenovitý proud. Při rozběhu je ale třeba šestkrát větší."
+   ]
+  },
+  {
+   "id": "20-a09",
+   "tema": "Úbytek napětí",
+   "text": "Vodiče tam i zpět mají dohromady odpor 1,4 Ω a teče jimi 10 A. Jaký tepelný výkon v nich vzniká?",
+   "moznosti": [
+    "140 W",
+    "14 W",
+    "70 W",
+    "1 400 W"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Ve vodičích vzniká 140 W tepla. Větší proud ztratí na odporu víc napětí a zároveň ho tam víc teče, proto se počítá na druhou. Vodiče topí jako několik starých žárovek a tahle energie se platí, i když k ničemu není.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "1.4*10*10",
+   "vyklad": [
+    "20-va7"
+   ],
+   "postup": [
+    "Známe R = 1,4 Ω a I = 10 A.",
+    "P = R · I².",
+    "Mocnina: 10² = 100.",
+    "P = 1,4 · 100 = 140 W."
+   ],
+   "omyly": [
+    "",
+    "14 je úbytek napětí ve voltech, 1,4 Ω · 10 A. Výkon dostaneš, až ho ještě jednou vynásobíš proudem.",
+    "70 W by vyšlo jen pro jeden ze dvou vodičů. Odpor 1,4 Ω ale platí pro oba dohromady.",
+    "1 400 W je desetkrát víc, vyjde třeba, když proud umocníš na třetí."
+   ]
+  },
+  {
+   "id": "20-a10",
+   "tema": "Úbytek napětí",
+   "text": "Halogenový reflektor na konci dlouhé tenké prodlužky svítí slabě. Co pomůže?",
+   "moznosti": [
+    "Prodlužka s větším průřezem",
+    "Větší jistič v rozvaděči",
+    "Reflektor s větším příkonem",
+    "Prodlužka s tlustší izolací"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Pomůže prodlužka s větším průřezem. Tlustší žíly mají menší odpor, cestou se ztratí méně napětí a reflektor dostane skoro celých 230 V. Pomohla by i kratší prodlužka, protože odpor roste s délkou. Kabel na bubnu se přitom vždycky celý rozvine.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "20-va6"
+   ],
+   "omyly": [
+    "",
+    "Větší jistič napětí nezvýší, odpor prodlužky zůstane stejný. Vedení by navíc přišlo o správnou ochranu.",
+    "Reflektor s větším příkonem si vezme větší proud, takže úbytek ještě vzroste.",
+    "Izolace proud nevede. Na odporu má vliv jen měď uvnitř."
+   ]
+  },
+  {
+   "id": "20-b01",
+   "tema": "Průřezy a kabely",
+   "text": "Žíla kabelu má průměr 1,78 mm. Jaký má průřez?",
+   "moznosti": [
+    "Asi 2,5 mm²",
+    "Asi 5,6 mm²",
+    "Asi 10 mm²",
+    "Asi 1,4 mm²"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Žíla má průřez asi 2,5 mm². Průřez je plocha kruhu, který uvidíš, když se na uříznutý drát podíváš z čela. Na kabelu přitom bylo napsáno 6 mm², takže mědi je uvnitř méně než polovina. Právě proto se vyplatí změřit žílu a nevěřit jen potisku.",
+   "obtiznost": 2,
+   "cas": 120,
+   "vypocet": "3.14159*1.78**2/4",
+   "vyklad": [
+    "20-vb1"
+   ],
+   "postup": [
+    "S = π · d² / 4, kde d = 1,78 mm.",
+    "Mocnina: 1,78² = 3,17.",
+    "Krát π: 3,14 · 3,17 = 9,95.",
+    "Děleno čtyřmi: 9,95 / 4 = 2,49, zaokrouhleno asi 2,5 mm²."
+   ],
+   "omyly": [
+    "",
+    "5,6 je obvod kruhu v milimetrech, π krát průměr. Průřez je plocha.",
+    "10 vyjde, když zapomeneš dělit čtyřmi. Ve vzorci je průměr, ne poloměr.",
+    "1,4 vyjde, když průměr zapomeneš umocnit na druhou."
+   ]
+  },
+  {
+   "id": "20-b02",
+   "tema": "Průřezy a kabely",
+   "text": "Jaký odpor má jedna měděná žíla 6 mm² dlouhá 200 m? (ρ = 0,0178 Ω·mm²/m)",
+   "moznosti": [
+    "Asi 0,59 Ω",
+    "Asi 5,9 Ω",
+    "Asi 1,2 Ω",
+    "Asi 0,06 Ω"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Žíla má odpor asi 0,59 Ω. Dvě stě metrů odpor zvětší dvěstěkrát, průřez 6 mm² ho šestkrát zmenší. S touhle hodnotou se pak dá porovnat měření: když ohmmetr ukáže třeba dvojnásobek, je ve žíle jen polovina mědi.",
+   "obtiznost": 2,
+   "cas": 120,
+   "vypocet": "0.0178*200/6",
+   "vyklad": [
+    "20-vb2"
+   ],
+   "postup": [
+    "Známe l = 200 m, S = 6 mm², ρ = 0,0178.",
+    "R = ρ · l / S.",
+    "R = 0,0178 · 200 / 6 = 3,56 / 6 = 0,59 Ω."
+   ],
+   "omyly": [
+    "",
+    "5,9 Ω je desetkrát víc, ujela desetinná čárka.",
+    "1,2 vyjde, když délku započítáš dvakrát. To platí pro cestu tam i zpátky, tady jde o jednu žílu.",
+    "0,06 Ω je desetkrát méně, zase chyba v desetinné čárce."
+   ]
+  },
+  {
+   "id": "20-b03",
+   "tema": "Průřezy a kabely",
+   "text": "Proč se prodlužka na bubnu pro velký odběr musí celá odvinout?",
+   "moznosti": [
+    "Smotaný kabel se nechladí a může se roztavit",
+    "Závity vytvoří cívku, která proud zesiluje",
+    "Smotaný kabel zvyšuje napětí na spotřebiči",
+    "Závity bubnu by vypnuly proudový chránič"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Smotaný kabel se nemá jak chladit a může se roztavit. Vnitřní závity ohřívají jeden druhý a teplo neodejde. Odpor kabelu se smotáním nezmění, zhorší se jen chlazení. Na bubnu proto bývají dva výkony: menší platí pro navinutý kabel, větší pro celý rozvinutý.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "20-vb5"
+   ],
+   "omyly": [
+    "",
+    "Cívka proud nezesílí. Fází teče proud tam a středním vodičem zpátky, takže se jejich magnetická pole skoro vyruší.",
+    "Napětí na spotřebiči určuje síť a úbytek v kabelu. Smotáním se nezvýší.",
+    "Chránič reaguje na rozdíl proudů tam a zpátky. Navinutím kabelu žádný rozdíl nevznikne."
+   ]
+  },
+  {
+   "id": "20-b04",
+   "tema": "Průřezy a kabely",
+   "text": "Měděný vodič má 10 mm². Jaký průřez hliníku má přibližně stejný odpor? (ρ mědi 0,0178, hliníku 0,028 Ω·mm²/m)",
+   "moznosti": [
+    "Asi 16 mm²",
+    "Asi 6 mm²",
+    "Asi 10 mm²",
+    "Asi 28 mm²"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Stejný odpor bude mít hliník s průřezem asi 16 mm². Jeho měrný odpor je asi 1,6krát větší než u mědi, a to se musí vyrovnat stejně větším průřezem. Přesně vyjde 15,7 mm², v řadě vyráběných průřezů je nejblíž 16. I tak bude hliníkový vodič lehčí než měděný.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "10*0.028/0.0178",
+   "vyklad": [
+    "20-vb3"
+   ],
+   "postup": [
+    "Stejný odpor znamená S₂ = S₁ · ρ₂ / ρ₁.",
+    "Poměr měrných odporů: 0,028 / 0,0178 = 1,57.",
+    "S₂ = 10 · 1,57 = 15,7.",
+    "Nejbližší v řadě průřezů je 16 mm²."
+   ],
+   "omyly": [
+    "",
+    "6 vyjde, když poměr otočíš. Hliník vede hůř, musí být tlustší, ne tenčí.",
+    "Hliník 10 mm² by měl odpor asi 1,6krát větší než stejně tlustá měď.",
+    "28 jsou jen číslice z měrného odporu hliníku 0,028. Správný poměr k mědi je asi 1,6, ne 2,8."
+   ]
+  },
+  {
+   "id": "20-b05",
+   "tema": "Průřezy a kabely",
+   "text": "Podle čeho se volí průřez vodiče?",
+   "moznosti": [
+    "Podle proudu, způsobu uložení a úbytku napětí",
+    "Jen podle napětí, pro 230 V je vždy stejný",
+    "Jen podle délky, na proudu a uložení nezáleží",
+    "Podle proudu, který vypne proudový chránič"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Průřez se volí podle proudu, způsobu uložení a úbytku napětí. Proud a uložení rozhodnou, jestli se vodič nepřehřeje, úbytek zase, jestli na konci zbude dost napětí. U krátkého vedení bývá přísnější proud, u dlouhého často úbytek. Vybere se vždycky ten větší průřez.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "20-vb4"
+   ],
+   "omyly": [
+    "",
+    "Na 230 V se používají vodiče 1,5 i 10 mm². Podle napětí se volí hlavně izolace.",
+    "Délka rozhoduje o úbytku, ale jestli se vodič přehřeje, záleží na proudu a uložení.",
+    "Chránič reaguje na únik v miliampérech a s průřezem nesouvisí. Vedení chrání jistič."
+   ]
+  },
+  {
+   "id": "20-b06",
+   "tema": "Průřezy a kabely",
+   "text": "Máš podezření, že kabel má menší průřez, než je na potisku. Jak to ověříš?",
+   "moznosti": [
+    "Změřím průměr žíly nebo odpor známé délky",
+    "Porovnám barvy žil s normou",
+    "Změřím napětí na konci naprázdno",
+    "Změřím tloušťku vnějšího pláště"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Změříš průměr žíly, nebo odpor známé délky. Obojí ukáže, kolik mědi v kabelu opravdu je: z průměru spočítáš průřez a z odporu poznáš, jestli odpovídá popisu. Potisk ani vzhled pláště nic nedokazují. Kabel musí být při měření vypnutý, zajištěný a ověřený zkoušečkou.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "20-vb7",
+    "20-vb1"
+   ],
+   "omyly": [
+    "",
+    "Barvy jen říkají, ke které svorce žíla patří. Správné je mívá i ošizený kabel.",
+    "Naprázdno neteče proud, úbytek je nulový a i tenký kabel ukáže plné napětí.",
+    "Tlustý plášť může zakrýt tenké žíly. Proud vede měď, ne plášť."
+   ]
+  },
+  {
+   "id": "20-b07",
+   "tema": "Průřezy a kabely",
+   "text": "Kabel vede tepelnou izolací ve stěně. Co to znamená pro jeho zatížení?",
+   "moznosti": [
+    "Snese menší proud než na povrchu stěny",
+    "Snese větší proud, izolace ho chrání",
+    "Nic, záleží jen na průřezu",
+    "Má menší odpor, protože je v teple"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kabel v tepelné izolaci snese menší proud než na povrchu stěny. Izolace, která drží teplo v domě, ho drží i kolem kabelu, takže se vodič při stejném proudu zahřeje víc. Projektant proto podle způsobu uložení vybere větší průřez nebo menší jistič.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "20-vb5"
+   ],
+   "omyly": [
+    "",
+    "Tepelná izolace kabel nechrání, naopak mu brání v chlazení.",
+    "Na průřezu záleží, ale nestačí. Stejný kabel může na vzduchu být v pořádku a v izolaci se přehřívat.",
+    "Teplejší měď má odpor o něco větší, ne menší. Kabel pak topí ještě víc."
+   ]
+  },
+  {
+   "id": "20-b08",
+   "tema": "Průřezy a kabely",
+   "text": "Proč se hliníkový a měděný vodič nesmějí jen zkroutit k sobě?",
+   "moznosti": [
+    "Spoj koroduje, jeho odpor roste a hřeje",
+    "Proud by se mezi kovy rozdělil nerovně",
+    "Měď má jinou barvu, spletla by se fáze",
+    "Hliník má odpor tak velký, že proud nepustí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zkroucený spoj mědi s hliníkem koroduje, jeho odpor roste a spoj hřeje. Větší odpor znamená víc tepla, teplo spoj dál poškozuje a nakonec může začít hořet. Zvenku to v krabici nikdo nevidí. Proto se používají jen svorky určené pro spojení mědi s hliníkem.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "20-vb6"
+   ],
+   "omyly": [
+    "",
+    "Proud se tu nemá mezi co dělit. Teče z jednoho vodiče do druhého a v obou je stejný.",
+    "Fázi poznáš podle barvy izolace a hlavně zkoušečkou, ne podle barvy kovu.",
+    "Hliník vede jen asi o třetinu hůř než měď. Jsou z něj i velká venkovní vedení."
+   ]
+  },
+  {
+   "id": "20-b09",
+   "tema": "Průřezy a kabely",
+   "text": "Motor bere 15 A a vedení snese trvale 21 A. Jaký jmenovitý proud má mít jistič?",
+   "moznosti": [
+    "16 A",
+    "10 A",
+    "25 A",
+    "32 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Hodí se jistič 16 A. Musí pustit 15 A, které motor potřebuje, a zároveň nesmí dovolit víc než 21 A, které snese vedení. Z nabízených hodnot leží mezi nimi jen šestnáctka. U motoru se ještě vybírá charakteristika podle záběrového proudu, často C.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "20-vb4"
+   ],
+   "postup": [
+    "Pravidlo: proud spotřebiče ≤ jistič ≤ dovolený proud vedení.",
+    "Dosazení: 15 A ≤ jistič ≤ 21 A.",
+    "Vyhovuje 16 A."
+   ],
+   "omyly": [
+    "",
+    "10 A je méně, než motor bere. Jistič by při práci pořád vypínal.",
+    "25 A je víc, než vedení trvale snese. Při proudu 24 A by se přehřívalo a jistič by to nechal být.",
+    "32 A je ještě horší. Vedení na 21 A by mohlo hořet dřív, než jistič vypne."
+   ]
+  },
+  {
+   "id": "20-b10",
+   "tema": "Průřezy a kabely",
+   "text": "Třemi žilami kabelu teče po 15 A, každá má odpor 1,42 Ω. Jaký tepelný výkon v kabelu vzniká?",
+   "moznosti": [
+    "Asi 960 W",
+    "Asi 320 W",
+    "Asi 64 W",
+    "Asi 2 900 W"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V kabelu vzniká asi 960 W tepla. Každá ze tří žil topí 320 W a teplo se sčítá, protože jsou všechny v jednom plášti. Je to výkon malého přímotopu, proto kabel hřeje i při běžném chodu. Smotaný na bubnu by takové teplo vůbec nestačil odvést.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "3*1.42*15*15",
+   "vyklad": [
+    "20-va7"
+   ],
+   "postup": [
+    "Mocnina proudu: 15² = 225.",
+    "Jedna žíla: P = 1,42 · 225 = 319,5 W.",
+    "Tři žíly: 3 · 319,5 W = 958,5 W, zaokrouhleno asi 960 W."
+   ],
+   "omyly": [
+    "",
+    "320 W platí jen pro jednu žílu. Proud ale teče třemi.",
+    "64 vyjde, když proud zapomeneš umocnit na druhou.",
+    "2 900 vyjde zhruba tehdy, když proudy žil sečteš na 45 A a teprve pak umocníš. Každá žíla se počítá zvlášť."
+   ]
+  },
+  {
+   "id": "20-c01",
+   "tema": "Přípojka a ochranná pásma",
+   "text": "Kde končí přípojka nízkého napětí provedená kabelem?",
+   "moznosti": [
+    "V hlavní domovní kabelové skříni",
+    "V bytovém rozvaděči za elektroměrem",
+    "Na svorkách transformátoru",
+    "V první zásuvce v domě"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kabelová přípojka nízkého napětí končí v hlavní domovní kabelové skříni. Skříň je její poslední součástí. Vedení, které jde ze skříně dál do domu, už patří k odběrnému zařízení zákazníka. Podle téhle hranice se pozná, kdo má co opravovat.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "20-vc1"
+   ],
+   "omyly": [
+    "",
+    "Bytový rozvaděč je až hluboko uvnitř domu, dávno za koncem přípojky.",
+    "U transformátoru distribuční síť nízkého napětí začíná. Přípojka je až poslední úsek k domu.",
+    "Zásuvka patří k vnitřní instalaci. Mezi ní a přípojkou je ještě elektroměr a rozvaděč."
+   ]
+  },
+  {
+   "id": "20-c02",
+   "tema": "Přípojka a ochranná pásma",
+   "text": "Jak široké je ochranné pásmo holého nadzemního vedení 22 kV?",
+   "moznosti": [
+    "7 m od krajního vodiče na obě strany",
+    "1 m od krajního vodiče na obě strany",
+    "20 m od krajního vodiče na obě strany",
+    "Žádné, platí až od 110 kV"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Holé vedení 22 kV má ochranné pásmo 7 m od krajního vodiče na obě strany. Patří mezi napětí nad 1 kV do 35 kV. Vodiče nemají izolaci a vysoké napětí umí přeskočit i vzduchem, proto takový odstup. Některá starší vedení mají pásmo ještě širší, takže se vždycky ptej provozovatele.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "20-vc3"
+   ],
+   "omyly": [
+    "",
+    "1 m mají podzemní kabely do 110 kV. Holé dráty ve vzduchu potřebují mnohem víc.",
+    "20 m platí až pro vedení nad 220 kV do 400 kV.",
+    "Ochranné pásmo mají holá vedení už nad 1 kV. Vedení 22 kV je vysoké napětí a pásmo má."
+   ]
+  },
+  {
+   "id": "20-c03",
+   "tema": "Přípojka a ochranná pásma",
+   "text": "Jak široké je ochranné pásmo podzemního kabelu 22 kV?",
+   "moznosti": [
+    "1 m po obou stranách krajního kabelu",
+    "7 m po obou stranách krajního kabelu",
+    "3 m po obou stranách krajního kabelu",
+    "10 cm po obou stranách krajního kabelu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Podzemní kabel 22 kV má ochranné pásmo 1 m po obou stranách krajního kabelu. Spadá do skupiny do 110 kV. Stačí méně než u holých drátů, protože žíly mají izolaci a leží v zemi. V pásmu se kope jen se souhlasem vlastníka vedení a ručně, lžíce bagru by kabel přesekla dřív, než ho někdo uvidí.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "20-vc4"
+   ],
+   "omyly": [
+    "",
+    "7 m platí pro holé dráty ve vzduchu nad 1 kV do 35 kV, ne pro kabel v zemi.",
+    "3 m mají podzemní kabely nad 110 kV. Kabel 22 kV je hluboko pod touto hranicí.",
+    "10 cm je desetkrát méně, než žádá zákon. Vytyčení i lžíce bagru mají větší nepřesnost."
+   ]
+  },
+  {
+   "id": "20-c04",
+   "tema": "Přípojka a ochranná pásma",
+   "text": "Chystáš výkop na louce. Co uděláš jako první?",
+   "moznosti": [
+    "Zjistím u správců sítí, co tam vede",
+    "Začnu bagrem a budu kopat opatrně",
+    "Zeptám se sousedů, jestli tam něco je",
+    "Vypnu jistič v domě a můžu kopat"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nejdřív zjistíš u správců sítí, co na místě vede. Teprve podle jejich vyjádření a vytyčené trasy se dá naplánovat, kde kopat strojem a kde jen ručně. Přeseknutý kabel může zabít obsluhu a nechat bez proudu celou obec, u plynu hrozí výbuch.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "20-vc5"
+   ],
+   "omyly": [
+    "",
+    "Opatrnost nestačí. Lžíce kabel přesekne dřív, než ho obsluha uvidí.",
+    "Sousedé si pamatují leccos, ale o všech kabelech vědět nemusí. Závazné je jen vyjádření správců.",
+    "Domovní jistič vypne jen dům. Cizí kabel v zemi zůstane pod napětím."
+   ]
+  },
+  {
+   "id": "20-c05",
+   "tema": "Přípojka a ochranná pásma",
+   "text": "K čemu je výstražná fólie uložená nad kabelem?",
+   "moznosti": [
+    "Varuje při kopání, že pod ní je kabel",
+    "Chrání kabel před spodní vodou",
+    "Odvádí z kabelu teplo do půdy",
+    "Stíní kabel proti rušení rádia"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Výstražná fólie varuje toho, kdo kope, že pod ní leží kabel. Je barevná a leží nad kabelem, takže na ni lopata nebo lžíce narazí jako první. Kdo ji uvidí, má hned přestat a zjistit, co je pod ní. Nespoléhej ale jen na ni, u starých kabelů nemusí být.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "20-vc5"
+   ],
+   "omyly": [
+    "",
+    "Fólie vodu od kabelu nezadrží. Proti vlhkosti ho chrání jeho vlastní plášť.",
+    "Teplo odvádí půda a písek kolem kabelu. Fólie s chlazením nepomáhá.",
+    "Plastová fólie rušení nestíní. Na to by musela být kovová a obalovat celý kabel."
+   ]
+  },
+  {
+   "id": "20-c06",
+   "tema": "Přípojka a ochranná pásma",
+   "text": "Proč nesmí výložník jeřábu k vedení vysokého napětí, ani když se ho nedotkne?",
+   "moznosti": [
+    "Proud může přeskočit vzduchem",
+    "Výložník by mohl vypnout ochrany v rozvodně",
+    "Hrozí jen dotyk, větší odstup je pro jistotu",
+    "Motor jeřábu by ve vedení vyvolal zkrat"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Proud může přeskočit vzduchem, proto výložník nesmí ani do blízkosti vedení. Čím vyšší napětí, tím delší mezeru výboj překoná. Jeřáb se pak dostane pod napětí a ohrozí obsluhu i každého, kdo stojí vedle. Proto platí bezpečné vzdálenosti a ochranné pásmo.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "20-vc6"
+   ],
+   "omyly": [
+    "",
+    "Vypnutí v rozvodně by přišlo až po výboji. Nebezpečný je samotný výboj, který projde strojem a lidmi.",
+    "Dotyk potřeba není, výboj překoná i mezeru ve vzduchu. Odstup proto není jen pro jistotu.",
+    "Motor jeřábu s vedením nijak spojený není. Zkrat by způsobil až výboj přes kovový výložník."
+   ]
+  },
+  {
+   "id": "20-c07",
+   "tema": "Přípojka a ochranná pásma",
+   "text": "Stojíš poblíž spadlého vodiče vysokého napětí. Co uděláš?",
+   "moznosti": [
+    "Odejdu malými krůčky a zavolám 112",
+    "Odběhnu dlouhými skoky a zavolám 112",
+    "Odsunu vodič suchou větví z cesty",
+    "Zůstanu stát a zkusím ho uzemnit"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Odejdeš malými krůčky a zavoláš 112. V zemi kolem vodiče je na každém místě jiné napětí, a když máš nohy blízko u sebe, je rozdíl mezi nimi malý. Varuj i ostatní, ať se nepřibližují. K vodiči se smí jít, až ho provozovatel vypne a potvrdí to.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "20-vc7"
+   ],
+   "omyly": [
+    "",
+    "Při skoku a běhu jsou nohy daleko od sebe, takže je mezi nimi mnohem větší napětí.",
+    "Vysoké napětí může projít i větví, dřevo tě neochrání. A k vodiči by se musel někdo přiblížit.",
+    "K živému vodiči se nikdo nepřibližuje, ani s dobrým úmyslem. Vypnout a uzemnit ho smí jen provozovatel."
+   ]
+  },
+  {
+   "id": "20-c08",
+   "tema": "Přípojka a ochranná pásma",
+   "text": "K čemu slouží pojistky v hlavní domovní skříni?",
+   "moznosti": [
+    "Jistí přívod do domu a dovolí ho odpojit",
+    "Měří spotřebu elektřiny celého domu",
+    "Chrání osoby v bytech před úrazem",
+    "Mění vysoké napětí na nízké"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Pojistky v hlavní domovní skříni jistí přívod do domu a dovolí ho odpojit. Při přetížení nebo zkratu se přepálí a vedení se nepřehřeje. Když je potřeba pracovat na hlavním rozvodu, oprávněná osoba je vyjme. Nikdo jiný na ně sahat nesmí, protože svorky od sítě jsou pod napětím, i když jsou pojistky venku.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "20-vc1"
+   ],
+   "omyly": [
+    "",
+    "Spotřebu měří elektroměr. Pojistka nic nepočítá, jen se při velkém proudu přepálí.",
+    "Proud nebezpečný pro člověka je mnohem menší než ten, na který pojistka reaguje. Lidi chrání jiná opatření.",
+    "Vysoké napětí na nízké mění transformátor v trafostanici. Do domovní skříně už přijde nízké."
+   ]
+  },
+  {
+   "id": "20-c09",
+   "tema": "Přípojka a ochranná pásma",
+   "text": "Kdo je podle energetického zákona vlastníkem elektrické přípojky?",
+   "moznosti": [
+    "Ten, kdo zaplatil její zřízení",
+    "Vždy majitel připojeného domu",
+    "Vždy obec, na jejímž území je",
+    "Vždy výrobce elektřiny"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vlastníkem přípojky je ten, kdo zaplatil její zřízení. Často je to distribuční společnost, u delších nebo zvláštních přípojek i zákazník. Vlastník odpovídá za provoz a údržbu. Může ale požádat provozovatele distribuční soustavy, aby se o přípojku za úplatu staral za něj.",
+   "obtiznost": 3,
+   "cas": 60,
+   "vyklad": [
+    "20-vc2"
+   ],
+   "omyly": [
+    "",
+    "Majitel domu ji vlastní jen tehdy, když ji zaplatil. Vždycky to tak není.",
+    "Obec přípojku nezíská tím, že leží na jejím území. Rozhoduje, kdo ji zaplatil.",
+    "Výrobce dodává elektřinu do sítě. Přípojky jednotlivých domů s jeho elektrárnou nesouvisí."
+   ]
+  },
+  {
+   "id": "20-c10",
+   "tema": "Přípojka a ochranná pásma",
+   "text": "Co je krokové napětí?",
+   "moznosti": [
+    "Rozdíl napětí mezi nohama na zemi",
+    "Rozdíl napětí mezi vodičem a zemí",
+    "Napětí mezi rukou a nohou",
+    "Napětí krokového motoru"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Krokové napětí je rozdíl napětí mezi nohama na zemi. Vzniká kolem místa, kde proud vtéká do země, třeba u spadlého vodiče nebo při úderu blesku. Délka kroku rozhoduje, kolik voltů mezi nohama bude. Proto pomáhá mít nohy u sebe a odcházet malými krůčky.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "20-vc7"
+   ],
+   "omyly": [
+    "",
+    "To je napětí vodiče proti zemi. Krokové napětí je mezi dvěma místy na povrchu země.",
+    "Napětí mezi rukou a nohou vzniká při dotyku něčeho živého a říká se mu dotykové.",
+    "Krokový motor je motor, který se otáčí po malých krocích. S napětím v zemi má společné jen slovo."
+   ]
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "Energetický zákon č. 458/2000 Sb., § 45 přípojka a § 46 ochranná pásma",
+   "url": "https://www.zakonyprolidi.cz/cs/2000-458"
+  },
+  {
+   "nazev": "ČEZ Distribuce: Podmínky pro činnosti v ochranných pásmech podzemních vedení",
+   "url": "https://www.cezdistribuce.cz/webpublic/file/edee/distribuce/formulare/podminky-pro-provadeni-cinnosti-v-ochrannych-pasmech-podzemnich-vedeni.pdf"
+  },
+  {
+   "nazev": "ČEZ Distribuce: Podmínky pro činnosti v ochranných pásmech nadzemních vedení",
+   "url": "https://www.cezdistribuce.cz/webpublic/file/edee/distribuce/formulare/podminky-pro-provadeni-cinnosti-v-ochrannych-pasmech-nadzemnich-vedeni.pdf"
+  },
+  {
+   "nazev": "ČEZ: V blízkosti elektrických zařízení buďte opatrní",
+   "url": "https://www.cez.cz/cs/pro-media/tiskove-zpravy/v-blizkosti-elektrickych-zarizeni-budte-opatrni-varuji-energetici-235970"
+  },
+  {
+   "nazev": "Mendelova univerzita: výpočet vedení a úbytku napětí (skripta)",
+   "url": "https://web2.mendelu.cz/af_291_projekty2/vseo/files/299/24207.pdf"
+  },
+  {
+   "nazev": "Encyklopedie fyziky: Trojfázový elektromotor",
+   "url": "http://fyzika.jreichl.com/main.article/view/330-trojfazovy-elektromotor"
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+mestska_cast: Brno-Medlánky
+nazev: Adresy v technologickém parku
+tema: IP adresace a podsítě
+popis: "V technologickém parku se dva počítače hádají o jednu adresu. Nauč se číst IPv4, masku a bránu, rozdělit síť na podsítě a najít, proč nejdou stránky."
+obtiznost: 2
+rvp:
+- "18-20-M/01 Informační technologie, okruh Počítačové sítě: Adresace v síti, Připojení počítače k lokální síti, Routování mezi sítěmi"
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Principy přenosu informace"
+cile:
+- "vysvětlit, k čemu slouží IP adresa, maska a výchozí brána"
+- "poznat soukromé adresy a adresu, kterou si počítač přidělil sám"
+- "spočítat počet zařízení v podsíti a určit adresu sítě a broadcast"
+- "vysvětlit funkci DHCP, DNS a NAT"
+- "postupovat při hledání závady od kabelu po název serveru"
+postavy:
+  alena: ["Alena Malá", "majitelka herního studia", "#ec4899"]
+  robotik: ["Dr. Havel", "vedoucí robotické laboratoře", "#22c55e"]
+  petr: ["Admin Petr", "správce datového centra NetCore", "#0ea5e9"]
+uvod:
+- marta: "Medlánky, technologický park. Herní studio má výpadky a sousední laboratoř tvrdí, že za ně nemůže."
+- viktor: "Prý mají dva počítače v jedné síti stejnou IP adresu. To je jako dva domy s jedním číslem popisným."
+- ty: "Přesně tak. Pošťák pak neví, kam s dopisem."
+- marta: "<b>IPv4 adresa</b> má <b>32 bitů</b>. Píšeme ji jako čtyři čísla od 0 do 255, protože každé z nich má <b>8 bitů</b>."
+- marta: "A pozor, u podsítí se dneska bude i počítat. Vezměte si papír."
+mise:
+- nazev: Dva počítače, jedna adresa
+  klient: Herní studio Pixelka
+  misto: ["kancelář v technologickém parku", "kancelářská budova"]
+  problem: "Počítač grafika hlásí konflikt IP adres a každou chvíli vypadne."
+  temata: ["Adresa a maska"]
+  rozhovor:
+  - alena: "Kolega si adresu nastavil ručně. Prý aby si ji lépe pamatoval. A pak to začalo."
+  - ty: "V jedné síti musí mít <b>každé zařízení jinou IP adresu</b>. Jinak nastane <b>konflikt adres</b> a vypadávají obě."
+  - alena: "A kdo ty adresy rozdává normálně?"
+  - ty: "Server <b>DHCP</b>. Zařízení si při připojení řekne o adresu a dostane i <b>masku</b>, <b>výchozí bránu</b> a adresu <b>DNS</b> serveru."
+  - viktor: "K čemu je ta maska? Vždycky tam píšu 255.255.255.0 a nepřemýšlím."
+  - ty: "Maska říká, která část adresy označuje <b>síť</b> a která <b>zařízení</b>. S maskou 255.255.255.0 patří první tři čísla síti a poslední zařízení."
+  - ty: "Kratší zápis je <b>/24</b>, protože 24 bitů patří síti. Počítače 192.168.1.10 a 192.168.1.20 jsou tedy sousedé."
+  - alena: "A počítač ve zkušebně má adresu 169.254.něco. To je taky naše síť?"
+  - ty: "Ne. Tu si přidělil <b>sám</b>, protože se <b>nedovolal DHCP serveru</b>. Je to dobrá stopa: hledej kabel, switch nebo DHCP."
+  - viktor: "Našel jsem to! Pod stolem je druhý router s nálepkou žlutého blesku. Taky rozdává adresy."
+  - ty: "Dva DHCP servery v jedné síti, to nemůže dopadnout dobře. Ten navíc odpojíme a adresy necháme na jednom."
+  poznamky:
+  - "<b>IPv4</b> má 32 bitů: čtyři čísla od 0 do 255."
+  - "V jedné síti smí mít každou adresu jen <b>jedno zařízení</b>."
+  - "<b>Maska</b> odděluje část sítě a část zařízení. 255.255.255.0 je totéž co <b>/24</b>."
+  - "<b>DHCP</b> přidělí adresu, masku, bránu a DNS."
+  - "Adresa <b>169.254.x.x</b> znamená, že DHCP server neodpověděl."
+  - "Soukromé rozsahy: <b>10.0.0.0/8</b>, <b>172.16.0.0/12</b>, <b>192.168.0.0/16</b>."
+  kroky:
+  - ["Vypsat nastavení počítače", "Příkaz ipconfig a hned je jasno."]
+  - ["Najít dvě stejné adresy", "Kdo si ji nastavil ručně?"]
+  - ["Odpojit cizí DHCP server", "Dva rozdávající na jednu partii je moc."]
+  - ["Obnovit adresu z DHCP", "Nová adresa, nový život."]
+  odmena: 3500
+  dokonceno: "Grafik zase kreslí. Router s bleskem leží v dodávce vedle krabice s kabelem."
+- nazev: Síť na porce
+  klient: Robotická laboratoř
+  misto: ["laboratoř v technologickém parku", "laboratoř"]
+  problem: "Roboti, kamery a kanceláře sdílejí jednu síť a navzájem se ruší."
+  temata: ["Podsítě"]
+  rozhovor:
+  - robotik: "Dostali jsme síť 192.168.10.0/24. Chci v ní čtyři oddělené části: roboty, kamery, kanceláře a hosty."
+  - ty: "Tak ji rozdělíme na <b>podsítě</b>. Za každý bit, který síti přidáme, se počet podsítí <b>zdvojnásobí</b>."
+  - viktor: "Čtyři podsítě, to jsou dva bity. Z /24 bude /26."
+  - ty: "Přesně. Zařízením zbývá 32 − 26 = 6 bitů a to je 2⁶ = 64 adres v každé podsíti."
+  - robotik: "Takže šedesát čtyři robotů?"
+  - ty: "Šedesát dva. <b>První adresa</b> označuje celou <b>síť</b> a <b>poslední</b> je <b>broadcast</b> pro všechny. Proto 2⁶ − 2 = 62."
+  - viktor: "Podsítě pak začínají po šedesáti čtyřech: 0, 64, 128 a 192."
+  - robotik: "Kam tedy patří robot s adresou 192.168.10.77?"
+  - ty: "Do sítě <b>192.168.10.64/26</b>. Ta končí broadcastem 192.168.10.127."
+  - robotik: "A jak se roboti dovolají do kanceláře, když jsou jinde?"
+  - ty: "Přes <b>router</b>. Mezi podsítěmi to jinak nejde, a právě tam se dá nastavit, kdo smí kam."
+  poznamky:
+  - "Počet adres v podsíti je <b>2ⁿ</b>, kde n je počet bitů pro zařízení."
+  - "Pro zařízení zbývá <b>2ⁿ − 2</b>: první adresa je síť, poslední broadcast."
+  - "<b>/24</b> má 254 použitelných adres, <b>/25</b> 126, <b>/26</b> 62, <b>/27</b> 30, <b>/28</b> 14 a <b>/30</b> 2."
+  - "Podsítě /26 začínají na 0, 64, 128 a 192."
+  - "Mezi podsítěmi předává data <b>router</b>. Na společném switchi je navíc oddělí až <b>VLAN</b>."
+  kroky:
+  - ["Spočítat potřebný počet podsítí", "Roboti, kamery, kanceláře, hosté."]
+  - ["Určit masku a rozsahy", "Kde podsíť začíná a kde končí?"]
+  - ["Nastavit adresy robotům", "Sedmasedmdesátka patří kam?"]
+  - ["Ověřit oddělení podsítí", "Host se k robotovi dostat nemá."]
+  odmena: 4500
+  dokonceno: "Roboti jezdí, kamery natáčejí a hosté mají svou vlastní síť."
+- nazev: Internet jde, stránky ne
+  klient: Kavárna U Parku
+  misto: ["kavárna u náměstí", "kavárna"]
+  problem: "Hosté jsou připojení, ale neotevřou jedinou stránku."
+  temata: ["Cesta do internetu"]
+  rozhovor:
+  - alena: "Chodím sem na oběd. Notebook hlásí připojeno, ale stránky ne a ne naběhnout."
+  - ty: "Půjdeme po krocích. Nejdřív <b>ping na výchozí bránu</b>. Odpovídá, takže kabel i Wi-Fi jsou v pořádku."
+  - viktor: "Teď ping na 8.8.8.8, to je server v internetu. Taky odpovídá!"
+  - ty: "Takže cesta do internetu funguje. A ping na jméno serveru? Neznámý hostitel. Viník je <b>DNS</b>."
+  - alena: "DNS? To jsem viděla v nastavení."
+  - ty: "<b>DNS</b> překládá <b>jména na IP adresy</b>. Je to telefonní seznam internetu. Bez něj musíš znát čísla nazpaměť."
+  - viktor: "Někdo sem ručně napsal adresu DNS serveru, který už neexistuje."
+  - alena: "A jak můžeme mít všichni v kavárně jednu veřejnou adresu?"
+  - ty: "To zařídí <b>NAT</b> v routeru. Uvnitř má každý <b>soukromou adresu</b>, ven jdou všichni pod <b>jednou veřejnou</b>. Router si podle <b>portů</b> pamatuje, komu patří odpověď."
+  - ty: "A <b>výchozí brána</b> je adresa routeru. Posílá se na ni všechno, co nepatří do místní sítě."
+  - viktor: "Opravuju DNS. Zkus to teď."
+  - alena: "Jde to! Oběd na mě."
+  poznamky:
+  - "Postup: kabel a Wi-Fi, vlastní adresa, <b>ping na bránu</b>, ping na IP v internetu, ping na jméno."
+  - "<b>DNS</b> překládá jména na IP adresy."
+  - "<b>Výchozí brána</b> je router, přes který data odcházejí mimo místní síť."
+  - "<b>NAT</b>: mnoho soukromých adres se ven tváří jako jedna veřejná."
+  - "<b>IPv6</b> má 128 bitů, takže adres je dost pro každé zařízení."
+  - "Program <b>tracert</b> ukáže routery po cestě k cíli."
+  kroky:
+  - ["Ping na výchozí bránu", "Dostaneme se aspoň k routeru?"]
+  - ["Ping na adresu v internetu", "Osm osm osm osm."]
+  - ["Ověřit překlad jmen", "Číslo jde, jméno ne."]
+  - ["Opravit adresu DNS serveru", "Telefonní seznam je zpátky."]
+  odmena: 3500
+  dokonceno: "Kavárna je online a my máme oběd zdarma."
+- nazev: Stěhování serverů
+  klient: Datové centrum NetCore
+  misto: ["pobočka datového centra", "kancelářská budova"]
+  problem: "Petr otevírá v parku novou pobočku a potřebuje kompletní plán adres."
+  temata: ["Adresa a maska", "Podsítě", "Cesta do internetu"]
+  rozhovor:
+  - petr: "Ahoj! A Viktor taky. Doufám, že dnes nic neshodíš."
+  - viktor: "Dnes jen počítám podsítě. Čestné slovo."
+  - petr: "Mám síť 10.20.0.0/24. Potřebuju ji pro servery, správu a zálohy."
+  - ty: "10.něco je <b>soukromý rozsah</b>, takže do internetu půjde přes <b>NAT</b>. Servery dostanou <b>pevné adresy</b>, ostatní je vezmou z <b>DHCP</b>."
+  - petr: "Proč ne všechno z DHCP?"
+  - ty: "Server má být pořád na stejné adrese, aby ho našli ostatní. Pevnou adresu ale vždy vybíráme <b>mimo rozsah, který DHCP rozdává</b>."
+  - petr: "Správně. A spoj mezi dvěma routery?"
+  - ty: "Tam stačí <b>/30</b>. Zbývají dvě použitelné adresy, pro každý router jedna."
+  - petr: "Mimochodem, ty levné routery s bleskem chodí i do datových center. Nikdo pro ně nevydává aktualizace. Mám to hlásit?"
+  - ty: "Schovej účtenku i krabici. Budeme je potřebovat."
+  poznamky:
+  - "Servery a tiskárny mívají <b>pevnou adresu</b> mimo rozsah DHCP."
+  - "Pro spoj dvou routerů stačí podsíť <b>/30</b> se dvěma použitelnými adresami."
+  - "Stopa: levné routery <b>SidiVolt</b> bez aktualizací, od Petra máme účtenku."
+  kroky:
+  - ["Navrhnout rozsah pro servery", "Pevné adresy mimo DHCP.", "Adresa a maska"]
+  - ["Rozdělit síť na podsítě", "Servery, správa, zálohy.", "Podsítě"]
+  - ["Nastavit bránu a NAT", "Zevnitř ven, a nic navíc dovnitř.", "Cesta do internetu"]
+  - ["Zkontrolovat masky", "Jedna špatná maska a server je ztracený.", "Podsítě"]
+  - ["Ověřit DHCP", "Kolik adres zbývá rozdat?", "Adresa a maska"]
+  - ["Vyzkoušet přístup podle jména", "DNS odpovídá.", "Cesta do internetu"]
+  odmena: 7500
+  dokonceno: "Pobočka běží. Petr nám dal účtenku od SidiVoltu: další důkaz."
+otazky:
+  "Adresa a maska":
+  - o: "Kolik bitů má adresa IPv4?"
+    s: "32 bitů"
+    n: ["16 bitů", "64 bitů", "128 bitů"]
+    vyp: "4*8"
+    cas: 60
+  - o: "Která z těchto adres je platná adresa IPv4 zařízení?"
+    s: "192.168.1.25"
+    n: ["192.168.1.256", "192.168.1", "192.168.300.5"]
+  - o: "Co se stane, když mají dva počítače v téže síti stejnou IP adresu?"
+    s: "Nastane konflikt adres a spojení obou vypadává"
+    n: ["Oba budou mít dvojnásobnou rychlost", "Router je sám spojí do jednoho", "Druhý počítač dostane jinou MAC adresu"]
+  - o: "Co udává maska podsítě?"
+    s: "Která část adresy označuje síť a která zařízení"
+    n: ["Jaké heslo je potřeba k připojení", "Jak rychlá je síťová karta", "Kde na světě počítač stojí"]
+  - o: "Který zkrácený zápis odpovídá masce 255.255.255.0?"
+    s: "/24"
+    n: ["/8", "/16", "/32"]
+    vyp: "3*8"
+    cas: 60
+  - o: "Počítač má adresu 169.254.12.7. Co to znamená?"
+    s: "Nedovolal se DHCP serveru a adresu si přidělil sám"
+    n: ["Dostal veřejnou adresu od poskytovatele", "Je to adresa výchozí brány", "Je připojený přes optické vlákno"]
+    d: 2
+  - o: "Která adresa patří mezi soukromé, tedy nesměrované do internetu?"
+    s: "172.20.5.1"
+    n: ["172.40.5.1", "8.8.8.8", "193.84.5.1"]
+    d: 2
+  - o: "Co všechno obvykle přidělí DHCP server počítači?"
+    s: "IP adresu, masku, výchozí bránu a adresu DNS"
+    n: ["MAC adresu, heslo a jméno uživatele", "Jen rychlost a délku kabelu", "Operační systém a licenci"]
+  - o: "Proč má síťová tiskárna mít stálou IP adresu?"
+    s: "Aby ji počítače našly pořád na stejném místě"
+    n: ["Aby se tisková data posílala mimo switch", "Aby nepotřebovala masku podsítě", "Protože DHCP přiděluje adresy jen počítačům"]
+  - o: "Kolik různých hodnot může mít jedno z čísel v adrese IPv4?"
+    s: "256"
+    n: ["255", "128", "1 024"]
+    vyp: "2**8"
+    cas: 60
+    d: 2
+  "Podsítě":
+  - o: "Kolik zařízení lze adresovat v síti s maskou /24?"
+    s: "254"
+    n: ["255", "256", "128"]
+    vyp: "2**8-2"
+  - o: "Kolik použitelných adres pro zařízení má podsíť /26?"
+    s: "62"
+    n: ["64", "30", "126"]
+    vyp: "2**6-2"
+    d: 2
+  - o: "Na kolik podsítí /26 rozdělíš síť /24?"
+    s: "Na 4"
+    n: ["Na 2", "Na 6", "Na 8"]
+    vyp: "2**(26-24)"
+    d: 2
+  - o: "Do které podsítě /26 patří adresa 192.168.10.77?"
+    s: "192.168.10.64"
+    n: ["192.168.10.0", "192.168.10.32", "192.168.10.128"]
+    vyp: ["192", "168", "10", "77//64*64"]
+    d: 3
+    cas: 120
+  - o: "Jaká je broadcastová adresa sítě 192.168.10.64/26?"
+    s: "192.168.10.127"
+    n: ["192.168.10.128", "192.168.10.255", "192.168.10.65"]
+    vyp: ["192", "168", "10", "64+64-1"]
+    d: 3
+    cas: 120
+  - o: "Laboratoř potřebuje podsíť pro 25 zařízení. Která maska je nejúspornější?"
+    s: "/27, má 30 použitelných adres"
+    n: ["/28, má 14 použitelných adres", "/26, má 62 použitelných adres", "/30, má 2 použitelné adresy"]
+    d: 3
+    cas: 90
+  - o: "K čemu slouží první adresa v podsíti, například 192.168.10.0/24?"
+    s: "Označuje celou síť, zařízení ji mít nesmí"
+    n: ["Je to adresa výchozí brány", "Posílají se na ni zprávy pro všechna zařízení", "Je to adresa DNS serveru"]
+  - o: "Počítače 10.0.0.5/24 a 10.0.1.5/24 jsou zapojené do jednoho switche. Mohou spolu komunikovat přímo?"
+    s: "Ne, jsou v různých sítích a potřebují router"
+    n: ["Ano, switch je propojí vždy", "Ano, protože obě adresy začínají 10", "Ne, protože mají stejnou masku"]
+    d: 2
+  - o: "Která maska se hodí pro spoj dvou routerů, kde stačí dvě adresy?"
+    s: "/30"
+    n: ["/24", "/27", "/29"]
+    d: 2
+  - o: "Kolik bitů zbývá pro zařízení v síti s maskou /20?"
+    s: "12 bitů"
+    n: ["20 bitů", "8 bitů", "4 bity"]
+    vyp: "32-20"
+    cas: 60
+  "Cesta do internetu":
+  - o: "Co dělá DNS?"
+    s: "Překládá jména serverů na IP adresy"
+    n: ["Přiděluje počítačům IP adresy", "Šifruje obsah webových stránek", "Měří rychlost připojení"]
+  - o: "Co je výchozí brána?"
+    s: "Adresa routeru, přes který data odcházejí z místní sítě"
+    n: ["Adresa nejbližší tiskárny v místní síti", "Heslo pro přihlášení k síti", "První počítač zapnutý v kanceláři"]
+  - o: "Ping na 8.8.8.8 funguje, ale stránky podle jména se neotevřou. Kde je nejspíš chyba?"
+    s: "V nastavení DNS"
+    n: ["V přerušeném kabelu", "Ve výchozí bráně", "V napájení switche"]
+    d: 2
+  - o: "Co umožňuje NAT v domácím routeru?"
+    s: "Více zařízení sdílí jednu veřejnou IP adresu"
+    n: ["Jedno zařízení má více MAC adres", "Každé zařízení dostane vlastní veřejnou adresu", "Wi-Fi pokryje větší dům"]
+  - o: "V jakém pořadí je rozumné hledat závadu připojení?"
+    s: "Kabel, vlastní adresa, brána, adresa v internetu, jméno"
+    n: ["Jméno, prohlížeč, kabel, brána, adresa", "Brána, jméno, kabel, vlastní adresa, monitor", "Adresa v internetu, kabel, jméno, tiskárna, brána"]
+    d: 2
+  - o: "Který příkaz ve Windows vypíše IP adresu, masku a bránu počítače?"
+    s: "ipconfig"
+    n: ["ping", "tracert", "format"]
+  - o: "Co ukáže příkaz tracert?"
+    s: "Routery, přes které data procházejí k cíli"
+    n: ["Hesla uložená v prohlížeči", "Délku kabelu k nejbližšímu switchi", "Seznam nainstalovaných programů"]
+  - o: "Proč vznikl protokol IPv6?"
+    s: "Adresy IPv4 začaly docházet"
+    n: ["IPv4 neuměl přenášet obrázky", "IPv4 fungoval jen po optice", "IPv6 nepotřebuje routery"]
+  - o: "Která z těchto adres je adresa IPv6?"
+    s: "2001:db8::1"
+    n: ["192.168.0.1", "00:1A:2B:3C:4D:5E", "255.255.0.0"]
+    d: 2
+  - o: "Podle čeho router vybírá, kam paket pošle?"
+    s: "Podle cílové IP adresy a směrovací tabulky"
+    n: ["Podle MAC adresy cílového počítače", "Podle zdrojové IP adresy odesílatele", "Podle názvu souboru, který se přenáší"]
+    d: 2
+zaver:
+- marta: "Petr volal, že adresní plán je nejhezčí, jaký kdy viděl. To on neříká často."
+- viktor: "A máme účtenku od SidiVoltu! Prodávají i routery."
+- ty: "Baterie, nabíječky, chrániče, kabely a teď routery. Co bude příště?"
+- marta: "Vinohrady. Lidem na sídlišti někdo krade hesla přes Wi-Fi."
+zdroje:
+- ["RFC 1918: Address Allocation for Private Internets", "https://www.rfc-editor.org/rfc/rfc1918"]
+- ["RFC 3927: Dynamic Configuration of IPv4 Link-Local Addresses", "https://www.rfc-editor.org/rfc/rfc3927"]
+- ["RFC 2131: Dynamic Host Configuration Protocol", "https://www.rfc-editor.org/rfc/rfc2131"]
+- ["RFC 3849: IPv6 Address Prefix Reserved for Documentation", "https://www.rfc-editor.org/rfc/rfc3849"]

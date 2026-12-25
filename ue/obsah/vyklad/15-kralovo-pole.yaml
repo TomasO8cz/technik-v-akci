@@ -1,0 +1,206 @@
+karty:
+  va1:
+    nazev: "Tři vývody tranzistoru"
+    text: "Bipolární tranzistor je kohoutek na proud. Malý proud, který pustíš do <b>báze</b>, otevře cestu velkému proudu. Ten u nejběžnějšího typu NPN vtéká <b>kolektorem</b> a vytéká <b>emitorem</b>. Jiné součástky mají vývody pojmenované jinak, třeba dioda má anodu a katodu."
+  va2:
+    nazev: "Dioda v bázi a její rezistor"
+    text: "Mezi bází a emitorem je uvnitř křemíková <b>dioda</b> v propustném směru. Když vede, zůstane na ní asi <b>0,7 V</b>. Zbytek napětí z výstupu čipu musí zachytit <b>rezistor do báze</b>, jinak by tekl příliš velký proud. Jeho odpor je tedy <b>napětí výstupu bez 0,7 V, děleno proudem báze</b>. Proud dosaď v ampérech, 1 mA = 0,001 A."
+    priklad: "Výstup 3,3 V, proud 1 mA: R = (3,3 V − 0,7 V) / 0,001 A = 2 600 Ω."
+  va3:
+    nazev: "Proudové zesílení"
+    text: "<b>Proudové zesílení</b>, značka β, čti beta, říká, kolikrát větší proud pustí kolektor, než kolik teče do báze. Nejmenší potřebný proud báze je proto <b>proud kolektoru děleno β</b>. V praxi se do báze pouští několikrát víc, aby tranzistor sepnul opravdu naplno."
+    priklad: "Cívka relé bere 80 mA a β je 100: I_B = 80 mA / 100 = 0,8 mA."
+  va4:
+    nazev: "Cívka se brání vypnutí"
+    text: "Relé i motor mají uvnitř <b>cívku</b> a ta ukládá energii do magnetického pole. Když proud naráz přerušíš, cívka se ho snaží udržet a vyrobí napětí klidně stovky voltů. Vedle cívky na stejnosměrné napětí proto patří <b>ochranná dioda</b>. Za provozu je v závěrném směru a nevede. Otevře se až tomu obrácenému napětí a energie se přes ni vybije."
+  va5:
+    nazev: "MOSFET, kohoutek na napětí"
+    text: "Tranzistor <b>MOSFET</b> má vývody gate, drain a source. Gate je od zbytku izolovaný, takže do něj v klidu neteče skoro žádný proud. O otevření rozhoduje <b>napětí mezi gate a source</b>. Čím je větší, tím víc se tranzistor otevře, naplno až při hodnotě od výrobce, často 10 V. Pro slabé výstupy čipů se vyrábějí typy pro logické úrovně."
+  va6:
+    nazev: "Teplo v MOSFETu"
+    text: "Sepnutý MOSFET se chová jako malý <b>odpor</b>, najdeš ho v katalogu. Teplo, které v něm vzniká, spočítáš <b>P = R · I²</b>. Proud napřed umocni na druhou, pak násob odporem. Tranzistor, který není otevřený naplno, má odpor mnohem větší a tepla v něm vzniká víc."
+    priklad: "Odpor 0,03 Ω, proud 5 A: 5² = 25, P = 0,03 · 25 = 0,75 W."
+  va7:
+    nazev: "Zapnuto, nebo vypnuto, nic mezi"
+    text: "Teplo v tranzistoru je napětí na něm krát proud, který jím teče. Naplno otevřený bipolární tranzistor je v <b>saturaci</b>: má na sobě jen 0,1 až 0,3 V a málo hřeje. Vypnutým zase neteče proud. Nejvíc hřeje napůl otevřený. Výkon se proto řídí rychlým střídáním zapnuto a vypnuto, zkratkou <b>PWM</b>. Čím delší část času je zapnuto, tím větší výkon."
+  vb1:
+    nazev: "Zesílení a decibely"
+    text: "<b>Zesílení napětí</b> říká, kolikrát je výstup větší než vstup: <b>A = U₂ / U₁</b>, obě napětí ve voltech, 1 mV = 0,001 V. Udává se i v <b>decibelech</b>: dvacetkrát logaritmus zesílení. Logaritmus u čísel jako 10 nebo 1 000 prostě spočítá nuly, vyjde tedy 1 a 3."
+    priklad: "Vstup 20 mV, výstup 20 V: A = 20 V / 0,02 V = 1 000. Logaritmus je 3 a 20 · 3 = 60 dB."
+  vb2:
+    nazev: "Pracovní bod a kraje rozsahu"
+    text: "Výstup zesilovače se může hýbat jen mezi krajními napětími svého <b>napájení</b>. Napětí, na kterém stojí, když nic nehraje, určuje <b>pracovní bod</b>. Signál kolem něj kmitá nahoru a dolů. Jakmile vlna dojede na kraj, dál nemůže a její vrchol se uřízne do roviny. Zvuk je pak ostrý a zkreslený."
+  vb3:
+    nazev: "Kondenzátor a zvuk"
+    text: "<b>Kondenzátor</b> má mezi deskami izolaci. Stálé napětí ho jen jednou nabije a dál už proud neteče. Střídavé napětí ho pořád nabíjí a vybíjí, takže se změny přenášejí na druhou stranu. Zvuk je střídavý, pracovní bod zesilovače je stálé napětí. Mezi přístroji a stupni proto bývá <b>vazební kondenzátor</b>."
+  vb4:
+    nazev: "Třídy zesilovačů A, B a AB"
+    text: "Ve třídě <b>A</b> teče tranzistorem velký proud pořád, i když nic nehraje. Ve třídě <b>B</b> se střídají dva tranzistory, každý má jednu půlvlnu. Pod asi 0,7 V na bázi ale tranzistor nevede, a tak kolem nuly vzniká mezera, <b>přechodové zkreslení</b>. Třída <b>AB</b> oba předem trochu pootevře malým <b>klidovým proudem</b> a mezera zmizí. Proud bez signálu se celý mění v teplo."
+  vb5:
+    nazev: "Jak horký je čip"
+    text: "Tranzistor hřeje svým ztrátovým výkonem ve wattech. <b>Tepelný odpor</b> v kelvinech na watt říká, o kolik stupňů se čip ohřeje na každý watt. Vynásob je a dostaneš oteplení, tedy o kolik je čip teplejší než okolí. Potom ještě <b>přičti teplotu okolí</b>. Rozdíl jednoho kelvinu je stejný jako jednoho stupně Celsia."
+    priklad: "Výkon 10 W, tepelný odpor 5 K/W, okolí 20 °C: 20 + 10 · 5 = 70 °C."
+  vb6:
+    nazev: "Vzduch mezi kovy"
+    text: "I hladký kov je zblízka hrbolatý. Tranzistor se proto chladiče dotýká jen místy a jinde je <b>vzduch</b>, který teplo vede velmi špatně. <b>Teplovodivá pasta</b> vede teplo líp než vzduch, ale hůř než kov. Nanáší se proto jen tence a tranzistor se k chladiči pořád musí přitlačit."
+  vb7:
+    nazev: "Výkon do reproduktoru"
+    text: "Střídavé napětí se pořád mění, proto se udává jeho <b>efektivní hodnota</b>. To je napětí, které by dalo stejný výkon, kdyby bylo stejnosměrné, takže s ním počítáš jako obvykle. Výkon na odporu je <b>P = U² / R</b>. Reproduktor má svůj odpor napsaný na zadní straně, přesněji se mu říká impedance."
+    priklad: "Reproduktor 4 Ω, efektivní napětí 6 V: P = 6² / 4 = 9 W."
+  vc1:
+    nazev: "Co je operační zesilovač"
+    text: "Operační zesilovač má dva vstupy, plus a minus, a zesiluje <b>rozdíl</b> napětí mezi nimi. Zesílení je obrovské, třeba stotisíckrát. Vstupy mají tak velký odpor, že do nich skoro neteče proud. Při návrhu se počítá s <b>ideálním</b> typem. To je představa, ve které jsou obě tyto vlastnosti dotažené až na úplný kraj."
+  vc2:
+    nazev: "Kam až dosáhne výstup"
+    text: "Operační zesilovač napětí nevyrábí, jen ho pouští ze svého <b>napájení</b>. Výstup se proto nikdy nedostane přes napájecí napětí a u běžných typů skončí ještě o 1 až 2 V dřív. Když výpočet chce víc, výstup zůstane stát u kraje. Říká se tomu <b>saturace</b>."
+    priklad: "Napájení ±9 V, výpočet chce 15 V: výstup se zastaví někde mezi 7 a 8 V."
+  vc3:
+    nazev: "Zpětná vazba"
+    text: "Při <b>záporné zpětné vazbě</b> se část výstupu vrací na vstup minus. Když výstup uteče nahoru, vrácený signál ho hned stáhne zpátky, a obvod tak opravuje vlastní chyby. Zaplatí za to menším zesílením, o kterém pak rozhodují jen <b>rezistory</b>. Vazba na vstup plus je kladná. Ta odchylku naopak zvětšuje a obvod se překlápí nebo kmitá."
+  vc4:
+    nazev: "Invertující a neinvertující zapojení"
+    text: "Když signál jde na vstup minus, je zapojení <b>invertující</b>: <b>A = −R2 / R1</b> a výstup má opačné znaménko. Když jde na vstup plus, je <b>neinvertující</b>: <b>A = 1 + R2 / R1</b>. R2 je rezistor ve zpětné vazbě, R1 vede od vstupu minus. Napětí na výstupu je vstupní napětí krát A."
+    priklad: "R1 = 10 kΩ, R2 = 30 kΩ, vstup 0,5 V. Invertující: A = −30 / 10 = −3, výstup −1,5 V. Neinvertující: A = 1 + 30 / 10 = 4, výstup 2 V."
+  vc5:
+    nazev: "Napěťový sledovač"
+    text: "Když výstup spojíš rovnou se vstupem minus, výstup jen <b>opakuje</b> napětí ze vstupu plus. Říká se tomu sledovač. Ze snímače nebere skoro žádný proud, sám ho ale dodat umí. To se hodí, protože slabému snímači nebo děliči by napětí po připojení dalšího obvodu kleslo."
+  vc6:
+    nazev: "Sčítání a odčítání signálů"
+    text: "<b>Součtový</b> invertující zesilovač má víc vstupů. Když jsou všechny rezistory stejné, sečte vstupní napětí a výsledku obrátí znaménko. <b>Rozdílový</b> zesilovač naopak odečítá napětí dvou vodičů a zesílí jen to, čím se liší. Rušení se přitom do obou vodičů dostane skoro stejné."
+    priklad: "Součtový, na vstupech 0,5 V a 1,5 V: součet je 2 V a na výstupu −2 V. Rozdílový, vodiče 3,02 V a 3 V: zesílí se jen rozdíl 0,02 V."
+  vc7:
+    nazev: "Komparátor a hystereze"
+    text: "<b>Komparátor</b> jen porovnává. Když je vyšší napětí na vstupu plus, výstup je nahoře, když na vstupu minus, je dole. Skutečný signál se ale pořád trochu chvěje a u hranice by ji překračoval sem a tam. <b>Hystereze</b> proto dává hranice dvě, jednu pro zapnutí a druhou pro vypnutí."
+    priklad: "Topení zapne, když teplota klesne na 19 °C, a vypne až při 21 °C. Mezi tím se nic nemění."
+
+otazky:
+  a01:
+    karty: [va1]
+    proc: "Vývody se jmenují báze, kolektor a emitor. Báze je řídicí, malý proud do ní otevírá cestu velkému proudu z kolektoru do emitoru. Na schématu a v katalogu hledej písmena B, C a E. Pořadí nožiček se u různých typů liší, proto ho před zapojením vždycky ověř."
+    omyly: ["Gate, drain a source má tranzistor MOSFET, který se řídí napětím, ne proudem do báze.", "Anodu, katodu a řídicí elektrodu má tyristor. Ten se pulzem zapne a zůstane sepnutý, dokud proud skoro neklesne na nulu.", "Vstup, výstup a zem má třeba stabilizátor napětí. Vypadá podobně, ale tranzistor se takhle neoznačuje."]
+  a02:
+    karty: [va2]
+    proc: "Mezi bází a emitorem je asi 0,7 V. Uvnitř je křemíková dioda v propustném směru a ta si nechá skoro stejné napětí, ať jí teče malý, nebo větší proud. Proto se 0,7 V odečítá při výpočtu rezistoru do báze. Využívá se to i při hledání závad: když tranzistor nevede a na bázi 0,7 V není, chyba bývá v jejím řízení."
+    omyly: ["5 V je napětí na výstupu čipu. Bez rezistoru by přechodem tekl tak velký proud, že by se tranzistor nebo čip zničil.", "Při 0,02 V dioda uvnitř ještě nevede, tranzistor by zůstal zavřený.", "Celé napájecí napětí je mezi kolektorem a emitorem, když je tranzistor vypnutý. Přechod v bázi by ho nevydržel."]
+  a03:
+    karty: [va3]
+    proc: "Do báze musí téct aspoň 0,3 mA. Kolektorem projde dvousetkrát větší proud, než jaký teče do báze, takže stačí dvousetina proudu relé. Je to ale úplné minimum. Zesílení se kus od kusu liší a mění se s teplotou i proudem, proto se do báze dává třeba pětkrát víc."
+    postup: ["Známe proud relé I_C = 60 mA a zesílení β = 200.", "Platí I_C = β · I_B, a tedy I_B = I_C / β.", "I_B = 60 mA / 200 = 0,3 mA."]
+    omyly: ["Číslo 12 vyjde, když násobíš místo dělení. A ještě ujede jednotka: 60 mA · 200 = 12 000 mA, tedy nesmyslných 12 A.", "3 mA je desetkrát víc, než je nutné. Jako proud s rezervou by se hodil, otázka se ale ptá na nejmenší.", "S 0,12 mA by kolektor pustil jen 24 mA. Relé potřebuje 60 mA, takže by nesepnulo."]
+  a04:
+    karty: [va4]
+    proc: "Dioda zachytí napěťovou špičku při vypnutí. Proud v cívce nemůže skončit naráz. Když ho tranzistor přeruší, cívka si vyrobí vysoké napětí obrácené polarity, a to diodu otevře. Proud pak chvíli krouží mezi cívkou a diodou, až se energie spotřebuje. Bez diody by špička prorazila tranzistor."
+    omyly: ["Při zapnutí je dioda v závěrném směru a nevede, takže přitažení kotvy nijak neovlivní.", "Proud cívky určuje její odpor a napájecí napětí. Dioda, která nevede, na něm nic nezmění.", "Cívka už dostává stejnosměrné napětí, není co usměrňovat. Usměrňovací dioda by navíc byla v cestě proudu, ne vedle cívky."]
+  a05:
+    karty: [va2]
+    proc: "Potřebuješ rezistor 2 150 Ω. Z pěti voltů si 0,7 V nechá přechod v tranzistoru, na rezistor tedy zbude 4,3 V. A těch 4,3 V má protlačit právě 2 mA, což je obyčejný Ohmův zákon. V praxi vezmeš nejbližší menší hodnotu z řady E12, tedy 1,8 kΩ, aby byl proud o trochu větší a tranzistor sepnul jistě."
+    postup: ["Na rezistoru zůstane 5 V − 0,7 V = 4,3 V.", "Převod: 2 mA = 0,002 A.", "R = 4,3 V / 0,002 A = 2 150 Ω."]
+    omyly: ["2 500 vyjde, když zapomeneš odečíst 0,7 V: 5 V / 0,002 A = 2 500 Ω.", "350 vyjde, když do vzorce dosadíš jen 0,7 V. To je ale napětí na přechodu, ne na rezistoru.", "2 850 vyjde, když 0,7 V přičteš místo odečtení."]
+  a06:
+    karty: [va5]
+    proc: "MOSFET se řídí napětím mezi gate a source. Gate je od kanálu oddělený tenkou vrstvou oxidu, takže se chová jako malý kondenzátor. Stačí ho nabít a jeho elektrické pole otevře cestu mezi drain a source. V ustáleném stavu do něj neteče skoro žádný proud, jen při přepínání se krátce nabíjí a vybíjí."
+    omyly: ["Gate je izolovaný, proud do něj teče jen krátce při nabíjení. O otevření rozhoduje napětí.", "Na gate se napětí opravdu přivádí, ale počítá se proti source. Napětí na drain se mění podle zátěže.", "Proudem do báze se řídí bipolární tranzistor. MOSFET bázi vůbec nemá."]
+  a07:
+    karty: [va6]
+    proc: "V tranzistoru se mění v teplo 2 W. Sepnutý MOSFET je vlastně malý rezistor a při 10 A na něm zůstane 0,2 V. Proud je ve vzorci na druhou, protože s ním roste i napětí na tom odporu. Dva watty už malé pouzdro pořádně zahřejí, takže je potřeba chladič nebo velká plocha mědi na desce."
+    postup: ["P = R · I².", "Nejdřív mocnina: 10² = 100.", "P = 0,02 · 100 = 2 W."]
+    omyly: ["0,2 vyjde, když proud zapomeneš umocnit. Je to napětí na tranzistoru ve voltech, ne výkon.", "20 W je desetkrát víc, jako by měl tranzistor odpor 0,2 Ω.", "500 vyjde, když proud odporem dělíš. Takový výkon by malý tranzistor okamžitě spálil."]
+  a08:
+    karty: [va5, va6]
+    proc: "Tranzistor se otevře jen zčásti a přehřeje se. S 3,3 V na gate má mnohem větší odpor než naplno otevřený. Zůstane na něm velké napětí, zároveň jím teče proud a jejich součin je teplo. Zvenku to vypadá, že obvod funguje, jen motor je slabý a tranzistor pálí. Pomůže typ pro logické úrovně nebo budič, který na gate přivede 10 V."
+    omyly: ["Nejde o čas. S 3,3 V zůstane přivřený, ať čekáš jakkoli dlouho.", "Izolaci gate prorazí příliš vysoké napětí, u běžných typů nad asi 20 V. Nízké jí neublíží.", "Směr proudu určuje, jak je zapojený zdroj a zátěž, ne velikost napětí na gate."]
+  a09:
+    karty: [va7]
+    proc: "Mezi kolektorem a emitorem je jen několik desetin voltu. Tranzistor v saturaci je otevřený naplno, skoro jako sepnutý kontakt, takže téměř celé napájecí napětí dostane spotřebič. Malé napětí znamená málo tepla. Když na spínacím tranzistoru naměříš volty, není plně otevřený a do báze teče málo proudu."
+    omyly: ["Celé napájecí napětí je na tranzistoru, který je vypnutý a neteče jím proud.", "Kolem poloviny napájení se nastavuje zesilovač, aby měl signál místo na obě strany. Spínač má být otevřený úplně.", "V zesilovači je tranzistor pootevřený schválně. Spínač by s několika volty a velkým proudem jen zbytečně hřál."]
+  a10:
+    karty: [va7]
+    proc: "Tranzistor pásek rychle spíná a mění poměr doby zapnutí a vypnutí. Oko tak rychlé blikání nepozná a vidí jen průměrný jas. Zapnutý tranzistor má na sobě malé napětí a vypnutým neteče proud, takže v obou stavech skoro nehřeje. Říká se tomu pulzně šířková modulace, PWM, a stejně se řídí otáčky motorků."
+    omyly: ["Jas by se tím také snížil, jenže zbylé napětí krát proud by se v tranzistoru měnilo v teplo. A malé ztráty jsou podmínka.", "Kmitočet sítě je pevně 50 Hz. Pásek navíc běží na stejnosměrném napětí ze zdroje.", "LED vede jen jedním směrem. Při obrácené polaritě by pásek nesvítil a mohl by se poškodit."]
+  b01:
+    karty: [vb1]
+    proc: "Zesílení je 40, na výstupu je tedy čtyřicetkrát větší napětí než na vstupu. Je to podíl dvou napětí, a proto nemá žádnou jednotku. Obě hodnoty ale musí být ve stejných jednotkách, jinak se výsledek splete tisíckrát."
+    postup: ["Převod: 50 mV = 0,05 V.", "A = U₂ / U₁.", "A = 2 V / 0,05 V = 40."]
+    omyly: ["100 vyjde, když čísla 50 a 2 vynásobíš. Zesílení je ale podíl, ne součin.", "25 vyjde z 50 / 2. To je dělení obráceně, a ještě bez převodu milivoltů na volty.", "0,025 je obrácený podíl, vstup dělený výstupem. Číslo menší než jedna by znamenalo zeslabení."]
+  b02:
+    karty: [vb1]
+    proc: "Zesílení 100 je 40 dB. Logaritmus říká, na kolikátou se musí umocnit deset, aby vyšlo dané číslo. Sto je deset na druhou, takže logaritmus je 2 a krát dvacet to dá čtyřicet. Decibely se používají proto, že zkracují velká čísla a u stupňů zapojených za sebou se jen sčítají."
+    postup: ["Zesílení v decibelech je 20 · log A.", "100 je 10², logaritmus je tedy 2.", "20 · 2 = 40 dB."]
+    omyly: ["20 dB odpovídá zesílení 10. Sto je o jedno desetinásobení víc, tedy o dalších 20 dB.", "100 je samotné zesílení. Do decibelů se ještě musí převést logaritmem.", "200 vyjde, když místo logaritmu použiješ odmocninu ze sta: 20 · 10 = 200."]
+  b03:
+    karty: [vb3]
+    proc: "Vazební kondenzátor propustí signál a zadrží stejnosměrné napětí. Zvuk se pořád mění, kondenzátor se s ním nabíjí a vybíjí a změny předává dál. Stálé napětí ho jen jednou nabije. Díky tomu napětí z předchozího přístroje neposune pracovní bod zesilovače a zvuk zůstane čistý."
+    omyly: ["Je to přesně obráceně. Stálému proudu stojí v cestě izolace mezi deskami, střídavý signál se přenese.", "Kondenzátor sám nezesiluje, nemá odkud brát energii. Zesiluje tranzistor s napájením.", "Energii pro hlasité tóny ukládají velké kondenzátory v napájecím zdroji. Vazební je v cestě signálu."]
+  b04:
+    karty: [vb2]
+    proc: "Pracovní bod se nastavuje proto, aby měl signál prostor nahoru i dolů a neořezával se. Bez hudby má výstup stát zhruba uprostřed rozsahu. Kladná půlvlna ho pak vychýlí nahoru a záporná dolů. Kdyby stál blízko kraje, jedna z půlvln by na něj brzy narazila a zvuk by byl zkreslený."
+    omyly: ["Velký proud ze zdroje není cíl, jen zbytečně hřeje. Nastavuje se takový, při kterém signál není zkreslený.", "S jednou půlvlnou by polovina zvuku chyběla. Pracovní bod má naopak zachovat obě.", "Úplně zavřený tranzistor by na slabý signál vůbec nereagoval. Pracovní bod ho proto pootevře předem."]
+  b05:
+    karty: [vb4]
+    proc: "Zkreslení vzniká, protože kolem nuly nevede ani jeden z tranzistorů. Každý potřebuje na bázi asi 0,7 V, aby se otevřel. Když vlna prochází nulou, jeden už zavřel a druhý ještě neotevřel, takže kousek signálu chybí. Tiché tóny jsou celé blízko nuly, a proto chrčí nejvíc. Pomůže malý klidový proud, tedy třída AB."
+    omyly: ["Kdyby oba vedly pořád, navazovaly by na sebe hladce. Schod u nuly by nevznikl, jen by hodně hřály.", "Velký odpor reproduktoru zmenší proud a hlasitost, ale kousek signálu u nuly kvůli němu nezmizí.", "Napájecí napětí rozhoduje o tom, kde se ořežou vrcholy vlny. Se schodem kolem nuly nesouvisí."]
+  b06:
+    karty: [vb4]
+    proc: "Třída AB má mnohem menší ztráty v klidu a lepší účinnost. Ve třídě A teče velký proud i v úplném tichu a celý se mění v teplo. Třída AB nechá v klidu téct jen malý proud a větší si vezme, až když ho signál potřebuje. Proto ji najdeš v mnoha zvukových zesilovačích, kde jde o čistý zvuk a rozumné teplo."
+    omyly: ["Úplně bez zkreslení není žádný zesilovač. Nejčistší bývá právě třída A, jen za to platí teplem.", "Při plném výkonu hřeje i třída AB a chladič potřebuje. Ušetří hlavně v klidu a při tiché hudbě.", "S jediným tranzistorem vystačí třída A. Třída AB potřebuje dva, každý pro jednu půlvlnu."]
+  b07:
+    karty: [vb5]
+    proc: "Čip má 85 °C. Každý watt ho ohřeje o 4 stupně nad okolí, patnáct wattů tedy o 60 stupňů. K tomu se přičte teplota vzduchu, protože od ní oteplení začíná. V rozpáleném pokoji by byl čip ještě teplejší, a proto se chlazení navrhuje pro nejhorší případ."
+    postup: ["Oteplení: 15 · 4 = 60, čip je o 60 stupňů teplejší než okolí.", "Okolí má 25 °C.", "25 + 60 = 85, čip má tedy 85 °C."]
+    omyly: ["60 je jen oteplení, tedy rozdíl proti okolí. Teplotu okolí je potřeba ještě přičíst.", "100 vyjde, když tepelným odporem násobíš teplotu okolí: 25 · 4 = 100. Násobit se má výkon.", "40 vyjde, když k teplotě okolí přičteš watty a na tepelný odpor zapomeneš."]
+  b08:
+    karty: [vb6]
+    proc: "Pasta vyplní drobné mezery a zlepší odvod tepla. Bez ní je mezi tranzistorem a chladičem vzduch a teplo prochází jen těmi místy, kde se kovy opravdu dotýkají. Čip by pak byl zbytečně horký. Stačí tenká vrstva. Tlustá odvod zhorší, protože pasta vede teplo hůř než kov."
+    omyly: ["Pasta není lepidlo. Tranzistor musí k chladiči přitlačit šroub nebo spona.", "Běžná pasta elektřinu nevede a spojovat kolektor s chladičem se většinou ani nesmí. Často je tam navíc izolační podložka.", "Pasta teplo nepohltí, jen ho pustí dál. Chladič ho pořád musí odevzdat vzduchu, takže menší být nemůže."]
+  b09:
+    karty: [vb2]
+    proc: "Výstup narazil na napájecí napětí. Při velké hlasitosti by podle zesílení mělo být na výstupu vyšší napětí, než jaké dává zdroj, a to není možné. Vrchol vlny se proto srovná do roviny. Zní to ostře a v takovém signálu přibydou vysoké tóny, které mohou zničit výškové reproduktory. Nejjednodušší pomoc je ztlumit."
+    omyly: ["Slabý vstup dá slabý výstup a ten má ke krajům daleko. Ořezává se naopak moc silný signál.", "Velká impedance znamená menší proud, zesilovač má práci lehčí. Vrcholy kvůli tomu neořeže.", "Nízký klidový proud dělá schod kolem nuly a je slyšet hlavně potichu. S vrcholy nesouvisí."]
+  b10:
+    karty: [vb7]
+    proc: "Zesilovač dodává 32 W. S efektivní hodnotou napětí se počítá stejně jako se stejnosměrným napětím. Napětí je ve vzorci na druhou, protože vyšší napětí protlačí reproduktorem i větší proud. Tady jsou to 2 A a 16 V krát 2 A dá zase 32 W."
+    postup: ["P = U² / R.", "Nejdřív mocnina: 16² = 256.", "P = 256 / 8 = 32 W."]
+    omyly: ["2 je proud v ampérech, 16 V / 8 Ω. Výkon dostaneš, až ho vynásobíš napětím.", "128 vyjde, když napětí odporem násobíš a zapomeneš na druhou mocninu.", "64 W by odebíral reproduktor 4 Ω. Tenhle má 8 Ω, takže jím teče jen poloviční proud."]
+  c01:
+    karty: [vc1]
+    proc: "Ideální operační zesilovač má nekonečné zesílení a nekonečný vstupní odpor. Nekonečný odpor vstupů znamená, že do nich neteče žádný proud a snímač se nezatěžuje. Nekonečné zesílení znamená, že stačí nepatrný rozdíl napětí mezi vstupy. Skutečné typy se ideálu blíží, a proto podle něj vychází návrh dobře."
+    omyly: ["Nulový vstupní odpor by byl zkrat, zesilovač by snímači jeho napětí srazil na nulu.", "Zesílení 1 má sledovač, to je jen jedno ze zapojení. Nekonečný výstupní odpor by zase nepustil proud do zátěže.", "S nulovým zesílením by na výstupu nebylo nic. Nulový výstupní odpor k ideálu patří, ale sám nestačí."]
+  c02:
+    karty: [vc4]
+    proc: "Na výstupu je −0,94 V. Signál jde přes R1 na vstup minus, proto se jeho polarita obrátí. O velikosti rozhoduje jen poměr rezistorů, tady 47 ku 10, takže kiloohmy není nutné převádět. Aby výstup mohl jít pod nulu, musí mít obvod i záporné napájení."
+    postup: ["Zesílení: A = −R2 / R1 = −47 / 10 = −4,7.", "Výstup je vstupní napětí krát A.", "U₂ = −4,7 · 0,2 V = −0,94 V."]
+    omyly: ["Velikost sedí, ale chybí minus. Invertující zapojení polaritu vždycky obrací.", "1,14 vyjde pro neinvertující zapojení: 5,7 · 0,2 V = 1,14 V.", "−4,7 je samotné zesílení. Ještě se musí vynásobit vstupním napětím 0,2 V."]
+  c03:
+    karty: [vc4]
+    proc: "Zesílení je 10. Rezistory vracejí na vstup minus jen část výstupu, 2 kΩ z celkových 20 kΩ, tedy desetinu. Zesilovač proto výstup zvedne desetkrát nad vstup, aby se napětí na obou jeho vstupech vyrovnala. Signál jde na vstup plus, takže polarita zůstane stejná."
+    postup: ["A = 1 + R2 / R1.", "Podíl odporů: 18 / 2 = 9.", "A = 1 + 9 = 10."]
+    omyly: ["9 je jen podíl odporů. V neinvertujícím zapojení se k němu přičítá jednička.", "−9 by mělo zapojení invertující, kde signál vstupuje na minus.", "20 je součet obou odporů v kiloohmech. Zesílení se počítá z jejich poměru."]
+  c04:
+    karty: [vc5]
+    proc: "Sledovač oddělí zdroj signálu od zátěže a zesílení má 1. Jeho vstup má obrovský odpor, takže snímač skoro nezatíží. Výstup naopak proud dodat umí, a proto se napětí po připojení dalšího obvodu nepohne. Hodí se za snímače a děliče, kterým by zátěž napětí stáhla dolů a měření by lhalo."
+    omyly: ["Sledovač napětí jen zopakuje, nezvětší ho a neobrátí. Polaritu obrací invertující zapojení.", "Usměrnit signál bez úbytku umí jiný obvod s diodami, přesný usměrňovač. Sledovač nechá signál beze změny.", "Dvě napětí porovnává komparátor. Sledovač má zpětnou vazbu a výstup plynule kopíruje vstup."]
+  c05:
+    karty: [vc2]
+    proc: "Naměříš méně než 12 V, protože výstup je v saturaci. Zesilovač může pustit jen napětí, které sám dostává. Výpočet žádá 20 V, ale horní kraj je 12 V a běžný typ skončí ještě o 1 až 2 V dřív, takže se zastaví někde mezi 10 a 11 V. Výsledek výpočtu proto vždycky porovnej s napájením."
+    omyly: ["Zvýšit napětí umí měnič nebo u střídavého proudu transformátor. Operační zesilovač ho vyrobit neumí.", "24 V je napětí mezi oběma větvemi napájení. Výstup se ale měří proti zemi a přes +12 V se nedostane.", "Zesilovač se nevypne. Zůstane stát u kraje napájení a na první pohled se tváří, že měří."]
+  c06:
+    karty: [vc7]
+    proc: "Výstup bude v nízké úrovni, protože vyšší napětí je na vstupu minus. Komparátor zajímá jediná věc: jestli je na plusu víc než na minusu. Tady jsou na plusu 2 V a na minusu 3 V, takže není. O kolik se napětí liší, je mu jedno, má jen dva stavy."
+    omyly: ["Vyšší napětí na vstupu minus opravdu je, ale právě to stáhne výstup dolů. Nahoru jde, když je víc na plusu.", "Rozdíl napětí počítá rozdílový zesilovač s rezistory ve zpětné vazbě. Komparátor jen řekne, kdo je větší.", "Součet dává součtový zesilovač. Komparátor nic nesčítá, má jen dva výsledky."]
+  c07:
+    karty: [vc7]
+    proc: "Hystereze brání tomu, aby výstup kmital, když je signál blízko prahu. Každý signál trochu šumí a jedinou hranici by překračoval pořád dokola. Relé by drnčelo a brzy by se opotřebovalo. Se dvěma hranicemi musí hodnota po zapnutí klesnout o pořádný kus, než se obvod zase vypne, a šum na to nestačí."
+    omyly: ["Posouvat se práh podle okolí nemá, to by byla závada. Hystereze má dvě pevné hranice.", "Je to naopak. Hystereze malé změny schválně přehlíží, aby výstup neposkakoval.", "Napájecí napětí určuje zdroj. Hystereze jen vrací kousek výstupu zpátky na vstup plus."]
+  c08:
+    karty: [vc3]
+    proc: "Záporná zpětná vazba zmenší zesílení, ale ustálí ho a zmenší zkreslení. Výstup se vrací proti vstupu, takže se každá odchylka sama opraví. Samotný čip zesiluje třeba stotisíckrát, ale pokaždé trochu jinak podle kusu a teploty. Se zpětnou vazbou rozhoduje poměr dvou rezistorů, a ten je přesný a stálý."
+    omyly: ["To popisuje kladnou zpětnou vazbu. Odchylka se při ní sama zvětšuje a obvod se rozkmitá nebo překlopí.", "Polaritu obrací to, že signál jde na vstup minus. Zpětnou vazbu má i neinvertující zapojení, a to nic neobrací.", "Zkreslení naopak klesne, protože se chyby průběžně opravují. Úspora energie s tím nesouvisí."]
+  c09:
+    karty: [vc6]
+    proc: "Hodí se na zesílení malého rozdílu napětí a na potlačení rušení. Rušení ze sítě se naindukuje do obou vodičů skoro stejně, takže při odečítání zmizí. Užitečný signál se v obou vodičích liší, proto zůstane a zesílí se. Používá se u tenzometrů, které měří nepatrné prohnutí, a při snímání EKG."
+    omyly: ["Několik mikrofonů sečte součtový zesilovač, základ mixážního pultu.", "Síťové napětí snižuje transformátor. Běžný operační zesilovač by 230 V na vstupu zničilo.", "Bezpečné oddělení od sítě zajistí transformátor nebo optočlen. Vstupy zesilovače zůstávají s obvodem vodivě spojené."]
+  c10:
+    karty: [vc6]
+    proc: "Na výstupu je −3,5 V. Všechny rezistory jsou stejné, takže se každý vstup zesílí přesně s hodnotou −1. Obě napětí se proto jen sečtou a součet dostane opačné znaménko. Kdyby byl jeden vstupní rezistor menší, jeho signál by se započítal víc, a tak se v mixážním pultu nastavuje hlasitost."
+    postup: ["Stejné rezistory, každý vstup má zesílení −1.", "Součet vstupů: 1 V + 2,5 V = 3,5 V.", "Znaménko se obrátí, výstup je −3,5 V."]
+    omyly: ["Součet je správně, ale chybí minus. Zapojení je invertující.", "−1,5 vyjde, když napětí odečteš: 1 V − 2,5 V = −1,5 V. Tady se ale sčítá.", "−2,5 V by dal druhý vstup sám. První volt se musí přičíst také."]

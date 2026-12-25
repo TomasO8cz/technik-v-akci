@@ -1,0 +1,1500 @@
+{
+ "id": "19-novy-liskovec",
+ "poradi": 19,
+ "mestska_cast": "Brno-Nový Lískovec",
+ "nazev": "Nový rozvaděč v paneláku",
+ "tema": "Domovní instalace a jištění",
+ "popis": "Dodávka je ještě na parkovišti a jističe v ní mají přelepené štítky. Vodiče a barvy, jističe, zásuvkové obvody, koupelna a revize.",
+ "obtiznost": 2,
+ "rvp": [
+  "26-41-M/01 Elektrotechnika, okruh Elektroinstalace",
+  "26-51-H/01 Elektrikář, okruh Elektrické instalace, montáže a opravy"
+ ],
+ "cile": [
+  "přiřadit vodičům barvy a správně zapojit zásuvku a vypínač",
+  "zvolit jistič podle vedení a vysvětlit charakteristiky B a C",
+  "vysvětlit, kam v koupelně smí zásuvka 230 V a proč",
+  "popsat, jak probíhá revize nové instalace"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "iva",
+   "jmeno": "Iva",
+   "role": "montérka rozvaděčů",
+   "barva": "#ea580c"
+  },
+  {
+   "klic": "lubos",
+   "jmeno": "Luboš",
+   "role": "řidič dodávky",
+   "barva": "#64748b"
+  },
+  {
+   "klic": "horak",
+   "jmeno": "Pan Horák",
+   "role": "nájemník",
+   "barva": "#0f766e"
+  },
+  {
+   "klic": "dana",
+   "jmeno": "Dana",
+   "role": "revizní technička",
+   "barva": "#dc2626"
+  },
+  {
+   "klic": "klara",
+   "jmeno": "Klára",
+   "role": "studentka",
+   "barva": "#a855f7"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Dodávka SidiVoltu stojí na Oblé a montérka Iva odmítla převzít zboží. Prý jí na těch jističích něco nesedí."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Jistič je jistič. Páčka nahoru, páčka dolů. Co na něm může nesedět?"
+  },
+  {
+   "kdo": "marta",
+   "text": "Třeba to, že nevypne, když má."
+  },
+  {
+   "kdo": "ty",
+   "text": "Jistič nechrání lampičku ani pračku. Hlavně chrání <b>vedení ve zdi</b>, aby se nepřehřálo."
+  },
+  {
+   "kdo": "marta",
+   "text": "Policie už jede. Vy zatím zjistěte, co v krabicích opravdu je. A pomozte lidem ze sídliště, kterým zlobí elektřina."
+  }
+ ],
+ "mise": [
+  {
+   "id": "19-m1",
+   "nazev": "Štítek pod štítkem",
+   "klient": "Panelový dům na Oblé",
+   "misto": {
+    "popis": "technická místnost v přízemí",
+    "typ": "panelový dům",
+    "ulice": "Oblá",
+    "lat": 49.176327,
+    "lon": 16.555163,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Nový Lískovec",
+    "zastavka": {
+     "nazev": "Oblá",
+     "metru": 290,
+     "linky": [
+      "26",
+      "37",
+      "50"
+     ]
+    }
+   },
+   "problem": "Jističe v nové dodávce mají podezřele nalepené štítky.",
+   "temata": [
+    "Jističe a rozvaděč"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "iva",
+     "text": "Podívejte. Štítek <b>B16</b>, ale je papírový a křivě. Výrobce tisk nelepí, má ho přímo na krytu."
+    },
+    {
+     "kdo": "lubos",
+     "text": "Já jen vozím. Pan Šidlo říkal: odevzdat, podepsat, jet dál."
+    },
+    {
+     "kdo": "ty",
+     "text": "Odlepíme jeden. Pod ním je <b>C40</b>. Někdo přelepil jističe na čtyřicet ampérů."
+    },
+    {
+     "kdo": "viktor",
+     "text": "To je snad dobře, ne? Čtyřicítka vydrží víc a nebude pořád padat."
+    },
+    {
+     "kdo": "ty",
+     "text": "Jistič má právě vypnout dřív, než se přehřeje vedení. Zásuvkový kabel <b>2,5 mm²</b> 40 ampérů trvale nesnese. Izolace by se škvařila a jistič by čekal."
+    },
+    {
+     "kdo": "iva",
+     "text": "Přesně. Zásuvky 2,5 mm² jistím šestnáctkou, světla 1,5 mm² desítkou."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A to písmenko před číslem?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Říká, při kolikanásobku jmenovitého proudu zabere hned. <b>B</b> vypne okamžitě při 3 až 5násobku, <b>C</b> při 5 až 10násobku. C je pro motory a jiné spotřebiče s velkým záběrem."
+    },
+    {
+     "kdo": "iva",
+     "text": "Uvnitř jsou dvě spouště. <b>Bimetal</b> hlídá přetížení, je pomalý. <b>Cívka</b> hlídá zkrat, ta je bleskurychlá."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Takže falešná B16 by u zkratu na konci dlouhého kabelu klidně váhala."
+    },
+    {
+     "kdo": "lubos",
+     "text": "Tak to já nikam dál nejedu. Kde mám podepsat výpověď?"
+    }
+   ],
+   "poznamky": [
+    "Jistič chrání hlavně <b>vedení</b>. Jeho proud nesmí být větší, než snese vodič.",
+    "Obvykle: zásuvky <b>2,5 mm² a B16</b>, světla <b>1,5 mm² a B10</b>.",
+    "<b>Bimetal</b> vypíná přetížení pomalu, <b>elektromagnet</b> vypíná zkrat okamžitě.",
+    "Okamžité vypnutí: <b>B</b> při 3 až 5násobku Iₙ, <b>C</b> při 5 až 10násobku Iₙ.",
+    "Číslo <b>6000</b> v obdélníku je největší zkratový proud v ampérech, který jistič bezpečně vypne.",
+    "Výkon na jednom obvodu: 230 V · 16 A = <b>3 680 W</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Prohlédnout značení jističe",
+     "hlaska": "Proud, charakteristika, výrobce, norma.",
+     "tema": "Jističe a rozvaděč"
+    },
+    {
+     "nazev": "Odlepit štítek před svědky",
+     "hlaska": "Pod B16 se skrývá C40.",
+     "tema": "Jističe a rozvaděč"
+    },
+    {
+     "nazev": "Spočítat kusy a šarže",
+     "hlaska": "Sto dvacet jističů, všechny stejné.",
+     "tema": "Jističe a rozvaděč"
+    },
+    {
+     "nazev": "Zapečetit krabice pro policii",
+     "hlaska": "Důkaz se nevrací prodejci.",
+     "tema": "Jističe a rozvaděč"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Sto dvacet přelepených jističů nikdo nenamontuje. Luboš dává policii adresu skladu i rozpis jízd."
+  },
+  {
+   "id": "19-m2",
+   "nazev": "Modrá není vždycky nula",
+   "klient": "Pan Horák",
+   "misto": {
+    "popis": "kuchyň v rekonstrukci",
+    "typ": "byt",
+    "ulice": "Kamínky",
+    "lat": 49.178135,
+    "lon": 16.559966,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Nový Lískovec",
+    "zastavka": {
+     "nazev": "Čtvrtě",
+     "metru": 150,
+     "linky": [
+      "25",
+      "26",
+      "37",
+      "50"
+     ]
+    }
+   },
+   "problem": "Po výměně vypínače kope objímka lampy, i když je zhasnuto.",
+   "temata": [
+    "Vodiče a zapojení"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "horak",
+     "text": "Lustr svítí i zhasíná. Ale když jsem měnil žárovku, dostal jsem ránu. A přitom bylo zhasnuto!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Vypnutý vypínač ještě neznamená vypnutý obvod. Nejdřív <b>jistič</b>, zajistit proti zapnutí a ověřit zkoušečkou, že tu napětí není."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Do vypínače jde modrý vodič a z něj modrý ven. Hnědý vede rovnou do lustru."
+    },
+    {
+     "kdo": "ty",
+     "text": "Tady je chyba. Vypínač přerušuje <b>střední vodič</b>. Žárovka zhasne, ale fáze zůstane v objímce."
+    },
+    {
+     "kdo": "horak",
+     "text": "Takže celou dobu visela fáze nad stolem?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Ano. A s tou ránou zajděte k lékaři, i když se cítíte dobře. Vypínač musí přerušit <b>fázi</b>. Ta navíc patří na střední kontakt objímky, ne na závit, kterého se člověk snadno dotkne."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Barvy si pamatuju. Hnědá, černá, šedá jsou fáze, světle modrá N, zelenožlutá ochranný."
+    },
+    {
+     "kdo": "ty",
+     "text": "A zelenožlutá se nikdy nepoužije na nic jiného. Ani na chvíli, ani když dojde hnědá."
+    },
+    {
+     "kdo": "horak",
+     "text": "A zásuvky? Dělal je soused, prý je jedno, kam co dá."
+    },
+    {
+     "kdo": "ty",
+     "text": "Ochranný kolík nahoru, <b>fáze vlevo</b>, střední vpravo, ochranný na kolík. Soused to má obráceně v půlce kuchyně."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Kabel je popsaný <b>CYKY-J 3×2,5</b>. Tři žíly po 2,5 milimetru čtverečním a to J znamená, že je mezi nimi zelenožlutá."
+    },
+    {
+     "kdo": "ty",
+     "text": "Opravíme to a potom všechno proměříme. A barvám nikdy nevěřit naslepo, vždycky <b>ověřit zkoušečkou</b>."
+    }
+   ],
+   "poznamky": [
+    "Fáze <b>L</b>: hnědá, černá, šedá. Střední <b>N</b>: světle modrá. Ochranný <b>PE</b>: zelenožlutá.",
+    "Vypínač světla přerušuje vždy <b>fázi</b>.",
+    "Zásuvka čelem, kolík nahoře: <b>L vlevo, N vpravo</b>, PE na kolík.",
+    "<b>CYKY-J 3×2,5</b>: měděné jádro, izolace i plášť PVC, tři žíly 2,5 mm², jedna zelenožlutá.",
+    "Barva nestačí. Před prací vypni, zajisti a <b>ověř dvoupólovou zkoušečkou</b>.",
+    "Vodič <b>PE</b> nesmí vést přes vypínač ani pojistku."
+   ],
+   "kroky": [
+    {
+     "nazev": "Vypnout jistič a zajistit ho",
+     "hlaska": "Visačka: nezapínat, pracuje se.",
+     "tema": "Vodiče a zapojení"
+    },
+    {
+     "nazev": "Ověřit, že obvod je bez napětí",
+     "hlaska": "Zkoušečka nejdřív na živém, pak tady.",
+     "tema": "Vodiče a zapojení"
+    },
+    {
+     "nazev": "Přepojit vypínač do fáze",
+     "hlaska": "Modré spojit, hnědou přes vypínač.",
+     "tema": "Vodiče a zapojení"
+    },
+    {
+     "nazev": "Opravit zásuvky a proměřit",
+     "hlaska": "Kolík nahoru, fáze vlevo.",
+     "tema": "Vodiče a zapojení"
+    }
+   ],
+   "odmena": 3000,
+   "dokonceno": "Lustr je po zhasnutí opravdu bez napětí. Pan Horák už ví, proč na instalaci patří elektrotechnik, a ne soused."
+  },
+  {
+   "id": "19-m3",
+   "nazev": "Fén nad vanou",
+   "klient": "Klára a spolubydlící",
+   "misto": {
+    "popis": "koupelna studentského bytu",
+    "typ": "byt",
+    "ulice": "Veveří",
+    "lat": 49.205633,
+    "lon": 16.594111,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Rybkova",
+     "metru": 60,
+     "linky": [
+      "3",
+      "10"
+     ]
+    },
+    "cesta": {
+     "minut": 27,
+     "useky": [
+      {
+       "linka": "25",
+       "typ": "trolejbus",
+       "z": "Čtvrtě",
+       "do": "Čápkova",
+       "minut": 16
+      }
+     ]
+    }
+   },
+   "problem": "Klára studuje a bydlí s kamarádkami v podnájmu na Veveří. V koupelně mají zásuvku třicet centimetrů od vany.",
+   "temata": [
+    "Koupelna a revize"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "klara",
+     "text": "Majitel nám dal zásuvku k vaně, ať máme kam s fénem. Teď se bojíme koupat."
+    },
+    {
+     "kdo": "ty",
+     "text": "Správně se bojíte. Než zásuvku přemístíme, fén patří ven z koupelny a tenhle obvod <b>vypneme</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Mokré ruce vedou lépe, to je celé, ne?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Nejen to. Mokrá kůže má mnohem menší odpor a člověk ve vaně se dotýká vody i uzemněných trubek. Stejné napětí protlačí tělem <b>větší proud</b>."
+    },
+    {
+     "kdo": "klara",
+     "text": "A kde tedy zásuvka být smí?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Koupelna se dělí na <b>zóny</b>. Zóna 0 je uvnitř vany, zóna 1 nad ní do výšky 225 cm, zóna 2 je pás 60 cm kolem. Běžná zásuvka 230 V smí být až <b>za zónou 2</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Takže posunout o třicet centimetrů a hotovo."
+    },
+    {
+     "kdo": "ty",
+     "text": "Aspoň o třicet. A navíc musí mít <b>chránič 30 mA</b> a v koupelně se propojí kovové části, aby mezi nimi nevzniklo nebezpečné napětí."
+    },
+    {
+     "kdo": "klara",
+     "text": "Majitel říkal, že si to klidně přendá sám."
+    },
+    {
+     "kdo": "ty",
+     "text": "Nemůže. Práce na instalaci patří <b>elektrotechnikovi</b>. A po ní přijde revizní technička, která to zkontroluje a napíše zprávu."
+    },
+    {
+     "kdo": "klara",
+     "text": "Pošlu mu fotku té zásuvky a vaši větu. Slovo od slova."
+    }
+   ],
+   "poznamky": [
+    "<b>Zóna 0</b>: uvnitř vany. <b>Zóna 1</b>: nad vanou do 225 cm. <b>Zóna 2</b>: dalších 60 cm do stran.",
+    "Běžná zásuvka <b>230 V</b> smí být až mimo zóny 0, 1 a 2.",
+    "Zásuvky v koupelně musí chránit <b>chránič 30 mA</b>.",
+    "<b>Pospojování</b> vyrovná potenciál kovových částí v koupelně.",
+    "Mokrá kůže má menší odpor, proto stejné napětí vyvolá <b>větší proud</b>.",
+    "Na instalaci pracuje <b>elektrotechnik</b>. Osoba poučená jen podle pokynů a v rozsahu poučení."
+   ],
+   "kroky": [
+    {
+     "nazev": "Vypnout obvod koupelny",
+     "hlaska": "Fén jde na chodbu.",
+     "tema": "Koupelna a revize"
+    },
+    {
+     "nazev": "Vyměřit zóny od okraje vany",
+     "hlaska": "Šedesát centimetrů, ne odhadem.",
+     "tema": "Koupelna a revize"
+    },
+    {
+     "nazev": "Přemístit zásuvku mimo zóny",
+     "hlaska": "Dál od vany a přes chránič.",
+     "tema": "Koupelna a revize"
+    },
+    {
+     "nazev": "Zkontrolovat pospojování",
+     "hlaska": "Trubky, vana, žebřík, vše spojené.",
+     "tema": "Koupelna a revize"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Zásuvka je na opačné stěně za chráničem 30 mA. Klára se poprvé za měsíc vykoupala v klidu."
+  },
+  {
+   "id": "19-m4",
+   "nazev": "Zpráva o revizi",
+   "klient": "Panelový dům na Oblé",
+   "misto": {
+    "popis": "technická místnost v přízemí",
+    "typ": "panelový dům",
+    "ulice": "Oblá",
+    "lat": 49.176327,
+    "lon": 16.555163,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Nový Lískovec",
+    "zastavka": {
+     "nazev": "Oblá",
+     "metru": 290,
+     "linky": [
+      "26",
+      "37",
+      "50"
+     ]
+    },
+    "cesta": {
+     "minut": 29,
+     "useky": [
+      {
+       "linka": "26",
+       "typ": "trolejbus",
+       "z": "Konečného náměstí",
+       "do": "Koniklecová",
+       "minut": 19
+      }
+     ]
+    }
+   },
+   "problem": "Nový rozvaděč s pravými jističi čeká na výchozí revizi.",
+   "temata": [
+    "Jističe a rozvaděč",
+    "Vodiče a zapojení",
+    "Koupelna a revize"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "dana",
+     "text": "Zase já. Pravé jističe jsou uvnitř? Dobře. Začnu tím, co se dělá očima. <b>Prohlídka</b> bez napětí."
+    },
+    {
+     "kdo": "iva",
+     "text": "Popsané obvody, utažené svorky, zelenožluté na liště PE, modré na liště N."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A proč jsou lišty dvě, když jsou stejně někde spojené?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Spojené jsou jen v jednom bodě, kde se rozděluje PEN. Dál už <b>nikdy</b>. Jinak by se pracovní proud vracel i ochranným vodičem a chrániče by vypínaly."
+    },
+    {
+     "kdo": "dana",
+     "text": "Měření. Spojitost ochranného vodiče dobrá. Izolační odpor měřím stejnosměrným napětím 500 V a vyšlo <b>200 MΩ</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Norma chce nejmíň 1 megaohm. Tak to máme dvěstěkrát lepší!"
+    },
+    {
+     "kdo": "dana",
+     "text": "Teď zkouška přetížení z naší dílny. Falešná B16 pod proudem 24 A?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Ani po hodině nevypnula. Pravá B16 musí do hodiny vypnout při 1,45násobku, tedy při 16 A · 1,45 = <b>23,2 A</b>. Důkaz pro policii."
+    },
+    {
+     "kdo": "dana",
+     "text": "Zařízení je schopné bezpečného provozu. Podepisuju. Jeden výtisk zprávy zůstává v domě."
+    },
+    {
+     "kdo": "lubos",
+     "text": "Policie si opsala můj rozpis. Minulý týden tam byl <b>Ořešín</b>. Pila, dvě stě metrů kabelu. Ten už mají natažený."
+    }
+   ],
+   "poznamky": [
+    "Pořadí revize: <b>prohlídka, měření a zkoušky, zpráva</b>.",
+    "Izolační odpor obvodů 230/400 V se měří napětím <b>500 V DC</b> a má být nejméně 1 MΩ.",
+    "Jistič musí při <b>1,45násobku</b> jmenovitého proudu vypnout do jedné hodiny.",
+    "Stopa: jističe C40 přelepené na B16, značka <b>SidiVolt</b>. Další zboží: kabel pro pilu v <b>Ořešíně</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Prohlédnout rozvaděč",
+     "hlaska": "Popisky, svorky, kryty.",
+     "tema": "Jističe a rozvaděč"
+    },
+    {
+     "nazev": "Zkontrolovat barvy a lišty N a PE",
+     "hlaska": "Modrá k modré, zelenožlutá k PE.",
+     "tema": "Vodiče a zapojení"
+    },
+    {
+     "nazev": "Změřit spojitost ochranného vodiče",
+     "hlaska": "Od lišty až ke kolíku zásuvky.",
+     "tema": "Vodiče a zapojení"
+    },
+    {
+     "nazev": "Změřit izolační odpor",
+     "hlaska": "Vypnuto, spotřebiče odpojené.",
+     "tema": "Koupelna a revize"
+    },
+    {
+     "nazev": "Vyzkoušet jističe a chránič",
+     "hlaska": "TEST, čas, vypínací proud.",
+     "tema": "Jističe a rozvaděč"
+    },
+    {
+     "nazev": "Převzít revizní zprávu",
+     "hlaska": "Bez podpisu se nezapíná.",
+     "tema": "Koupelna a revize"
+    }
+   ],
+   "odmena": 6000,
+   "dokonceno": "Dům na Oblé má první rozvaděč, kterému se dá věřit. A policie má rozpis jízd až do Ořešína."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "iva",
+   "text": "Kdybych ten křivý štítek přehlédla, byly by dnes ty jističe v desítkách bytů."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Už nikdy neřeknu, že jistič je jen páčka. Je to hlídač drátu."
+  },
+  {
+   "kdo": "marta",
+   "text": "Dobrá práce. Šidlův řidič mluví, sklad už prohledává policie. Ale zboží, které už rozvezl, musíme najít my."
+  },
+  {
+   "kdo": "ty",
+   "text": "Třeba kabel pro pilu v <b>Ořešíně</b>. Dvě stě metrů."
+  },
+  {
+   "kdo": "marta",
+   "text": "Z pily už volali. Motor se prý nerozjede a kabel hřeje. Vyrazte."
+  }
+ ],
+ "vyklad": [
+  {
+   "id": "19-va1",
+   "tema": "Jističe a rozvaděč",
+   "nazev": "Jistič hlídá vedení",
+   "kdo": "marta",
+   "text": "Jistič vypne, když obvodem teče moc velký proud. Buď je zapojeno příliš mnoho spotřebičů, to je <b>přetížení</b>, nebo se vodiče dotkly, to je <b>zkrat</b>. Jeho proud se volí podle <b>průřezu vodičů</b>, aby vypnul dřív, než se přehřejí. Napětí jistič nemění. Únik proudu přes člověka nepozná, na to je proudový chránič."
+  },
+  {
+   "id": "19-va2",
+   "tema": "Jističe a rozvaděč",
+   "nazev": "Kolik unese jeden obvod",
+   "kdo": "marta",
+   "text": "Výkon je napětí krát proud: <b>P = U · I</b>. Když do vzorce dáš jmenovitý proud jističe, vyjde největší trvalý výkon obvodu. Obráceně z výkonu spočítáš proud: <b>I = P / U</b>. Spotřebiče na jednom obvodu běží vedle sebe, takže jejich výkony nejdřív <b>sečti</b>.",
+   "priklad": "Jistič 25 A: 230 V · 25 A = 5 750 W. Vysavač 900 W a topidlo 1 400 W: I = 2 300 W / 230 V = 10 A."
+  },
+  {
+   "id": "19-va3",
+   "tema": "Jističe a rozvaděč",
+   "nazev": "Dvě spouště v jističi",
+   "kdo": "marta",
+   "text": "<b>Bimetal</b> je pásek ze dvou kovů. Proud ho ohřívá, pásek se ohýbá a po čase jistič vypne. Hlídá <b>přetížení</b> a je pomalý, trvá mu to i desítky minut. Při 1,45násobku jmenovitého proudu musí vypnout nejpozději <b>do hodiny</b>. <b>Elektromagnet</b> je cívka. Při obrovském proudu, tedy při <b>zkratu</b>, vypne hned.",
+   "priklad": "Jistič 10 A: 1,45 · 10 A = 14,5 A. S tímhle proudem může pracovat i dlouhé minuty, ale do hodiny vypne."
+  },
+  {
+   "id": "19-va4",
+   "tema": "Jističe a rozvaděč",
+   "nazev": "Písmeno B nebo C",
+   "kdo": "marta",
+   "text": "Písmeno říká, při jakém násobku jmenovitého proudu vypne jistič <b>okamžitě</b>. Typ <b>B</b> mezi troj a pětinásobkem, typ <b>C</b> mezi pěti a desetinásobkem. Pod dolní mezí hned nevypne, <b>jistota</b> je až od horní. Motor bere při rozběhu krátce několikanásobek. Céčko to snese, ale potřebuje větší zkratový proud, a ten na dlouhém vedení být nemusí.",
+   "priklad": "Jistič B10 vypne hned jistě od 5 · 10 A = 50 A, jistič C10 až od 10 · 10 A = 100 A."
+  },
+  {
+   "id": "19-va5",
+   "tema": "Jističe a rozvaděč",
+   "nazev": "Zkrat a vypínací schopnost",
+   "kdo": "marta",
+   "text": "Při zkratu může téct i několik tisíc ampérů. Když se kontakty jističe rozpojí, vznikne mezi nimi <b>oblouk</b> a jistič ho musí uhasit. Každý jistič to dokáže jen do určitého proudu. Říká se tomu <b>vypínací schopnost</b> a výrobce ji tiskne na kryt v ampérech, jako číslo v obdélníku.",
+   "priklad": "Číslo 10000 v obdélníku znamená 10 000 A neboli 10 kA."
+  },
+  {
+   "id": "19-va6",
+   "tema": "Jističe a rozvaděč",
+   "nazev": "Jistič, který nechce držet",
+   "kdo": "marta",
+   "text": "Když jistič vypne hned po zapnutí, hlásí velký proud, nejspíš <b>zkrat</b>. Páčku nemá smysl držet, mechanismus se uvnitř rozpojí i tak. Každý další pokus pustí do závady nový zkratový proud. Jistič je tu jen posel, závada je v obvodu: ve spotřebiči, zásuvce nebo vedení. Obvod proměřuje elektrotechnik."
+  },
+  {
+   "id": "19-va7",
+   "tema": "Jističe a rozvaděč",
+   "nazev": "Ochrany za sebou",
+   "kdo": "marta",
+   "text": "Mezi elektroměrem a zásuvkou je víc ochran za sebou. Při poruše má vypnout <b>jen ta nejblíž závadě</b>, aby zbytek bytu zůstal pod napětím. Této vlastnosti se říká <b>selektivita</b>, z latinského slova pro výběr. Dva obyčejné jističe za sebou ji při velkém zkratu obvykle nezaručí."
+  },
+  {
+   "id": "19-vb1",
+   "tema": "Vodiče a zapojení",
+   "nazev": "Barvy vodičů",
+   "kdo": "marta",
+   "text": "<b>Fáze L</b> je hnědá, černá nebo šedá. <b>Střední vodič N</b> je světle modrý. <b>Ochranný vodič PE</b> je zelenožlutý. Zelenožlutá je vyhrazená jen pro ochranu, vždycky a v každém obvodu. Kdo ji uvidí, bude ji považovat za bezpečnou, a páska na konci vodiče se časem odlepí nebo ji někdo přehlédne."
+  },
+  {
+   "id": "19-vb2",
+   "tema": "Vodiče a zapojení",
+   "nazev": "Lampa a její vypínač",
+   "kdo": "marta",
+   "text": "Lampa zhasne, ať vypínač přeruší kterýkoli pracovní vodič. Nebezpečný je ale jen <b>ten s napětím</b> a k zhasnuté lampě se už dostat nemá. Objímka má dva kontakty: <b>závit</b>, na který při výměně žárovky snadno sáhneš, a <b>střední kontakt</b> schovaný na dně. Žárovce je jedno, na kterém je fáze. Člověku ne."
+  },
+  {
+   "id": "19-vb3",
+   "tema": "Vodiče a zapojení",
+   "nazev": "Zásuvka zepředu",
+   "kdo": "marta",
+   "text": "Dívej se na zásuvku zepředu, s kolíkem nahoře. <b>Fáze</b> patří vlevo, <b>střední vodič</b> vpravo a <b>ochranný vodič</b> na kolík. Kolík se přes vidlici spojí s kovovým krytem spotřebiče třídy I. Co je na kolíku, to je tedy i na krytu. Proto se každá zásuvka po zapojení měří."
+  },
+  {
+   "id": "19-vb4",
+   "tema": "Vodiče a zapojení",
+   "nazev": "Jak číst popis kabelu",
+   "kdo": "marta",
+   "text": "<b>CYKY</b> je pevný instalační kabel: C je měděné jádro, Y izolace z PVC, K kabel a druhé Y plášť z PVC. Písmeno za pomlčkou mluví o <b>zelenožluté žíle</b>: J znamená, že v kabelu je, O že není. Potom přijde <b>počet žil</b> a jejich <b>průřez</b> v milimetrech čtverečních.",
+   "priklad": "CYKY-O 2×1,5 má dvě žíly po 1,5 mm² a zelenožlutá mezi nimi není."
+  },
+  {
+   "id": "19-vb5",
+   "tema": "Vodiče a zapojení",
+   "nazev": "Než sáhneš na vodiče",
+   "kdo": "marta",
+   "text": "Vypnutý jistič nestačí. Může být špatně popsaný a někdo ho může zase zapnout. Proto ho <b>zajisti</b> a pověs na něj visačku. Potom dvoupólovou zkoušečkou <b>ověř</b>, že na vodičích napětí není. Zkoušečku předtím i potom vyzkoušej tam, kde napětí určitě je. Barvy, zhasnuté světlo ani popisek nejsou důkaz."
+  },
+  {
+   "id": "19-vb6",
+   "tema": "Vodiče a zapojení",
+   "nazev": "Kde se dělí vodič PEN",
+   "kdo": "marta",
+   "text": "Do domu často přichází společný vodič <b>PEN</b>, který je střední i ochranný zároveň. V rozvaděči se <b>jednou</b> rozdělí na N a PE a dál vedou zvlášť. Kdyby se za tím místem znovu potkaly, část pracovního proudu by se vracela ochranným vodičem. Proudový chránič by to vyhodnotil jako únik a vypnul by."
+  },
+  {
+   "id": "19-vb7",
+   "tema": "Vodiče a zapojení",
+   "nazev": "Jaký jistič k jakému průřezu",
+   "kdo": "marta",
+   "text": "Tenčí vodič snese menší proud, proto k němu patří menší jistič. V bytech se obvykle dává ke světlům s vodiči 1,5 mm² jistič <b>10 A</b> a k zásuvkám s vodiči 2,5 mm² jistič <b>16 A</b>. Přesnou hodnotu určí způsob uložení a teplota okolí. Pro běžné byty stačí charakteristika B."
+  },
+  {
+   "id": "19-vc1",
+   "tema": "Koupelna a revize",
+   "nazev": "Zóny v koupelně",
+   "kdo": "marta",
+   "text": "Koupelna se dělí na zóny podle blízkosti vody. <b>Zóna 0</b> je uvnitř vany nebo vaničky. <b>Zóna 1</b> je prostor nad ní do výšky 225 cm od podlahy. <b>Zóna 2</b> je pás dalších 60 cm do stran. Čím nižší číslo, tím přísnější pravidla. Běžná zásuvka 230 V nesmí být v <b>žádné</b> z nich a krytí proti vodě na tom nic nemění."
+  },
+  {
+   "id": "19-vc2",
+   "tema": "Koupelna a revize",
+   "nazev": "Mokrá kůže a proud",
+   "kdo": "marta",
+   "text": "Proud tělem závisí na napětí a na odporu: <b>I = U / R</b>. Napětí v zásuvkách je v celém bytě stejné. Velký rozdíl je v odporu kůže: suchá proud dost brzdí, mokrá mnohem méně. Ve vaně se navíc člověk dotýká vody a často i uzemněných kovových trubek, takže proud má kudy odtéct.",
+   "priklad": "Pro představu: 230 V / 4 600 Ω = 0,05 A, ale 230 V / 1 150 Ω = 0,2 A, čtyřikrát víc."
+  },
+  {
+   "id": "19-vc3",
+   "tema": "Koupelna a revize",
+   "nazev": "Pospojování v koupelně",
+   "kdo": "marta",
+   "text": "<b>Pospojování</b> vodivě propojí kovové trubky, vanu a další kovové části. Mají pak stejný <b>potenciál</b> a mezi nimi není napětí, které by protlačilo proud člověkem. Doplňující pospojování v koupelně jde za určitých podmínek vynechat, třeba když jsou všechny obvody za chráničem a kovové části na hlavním pospojování. Rozhoduje projekt a revize."
+  },
+  {
+   "id": "19-vc4",
+   "tema": "Koupelna a revize",
+   "nazev": "Chránič v koupelně",
+   "kdo": "marta",
+   "text": "Na chrániči najdeš dva různé proudy. <b>Jmenovitý proud</b> v ampérech říká, kolik snese přístroj. <b>Reziduální proud</b> v miliampérech říká, při jakém úniku vypne. Tomu druhému se říká citlivost. Lidi chrání citlivost <b>30 mA</b> nebo ještě jemnější a zásuvky v koupelně ji mít musí. Hodnota 300 mA je hlavně proti požáru."
+  },
+  {
+   "id": "19-vc5",
+   "tema": "Koupelna a revize",
+   "nazev": "Jak probíhá revize",
+   "kdo": "marta",
+   "text": "<b>Výchozí revize</b> má dokázat, že nová instalace je bezpečná, dřív než ji začnou lidé používat. Revizní technik nejdřív všechno <b>prohlédne</b> bez napětí. Chybějící kryt nebo volnou svorku najde očima. Teprve potom <b>zkouší a měří</b>. Výsledky nakonec zapíše do <b>zprávy</b>. Během provozu pak následují pravidelné revize."
+  },
+  {
+   "id": "19-vc6",
+   "tema": "Koupelna a revize",
+   "nazev": "Izolační odpor",
+   "kdo": "marta",
+   "text": "Izolace má proud zadržet, proto má mít odpor <b>co největší</b>. U obvodů 230/400 V musí být nejméně <b>1 MΩ</b>, tedy milion ohmů. Měří se na vypnutém obvodu s odpojenými spotřebiči, a to <b>stejnosměrným napětím 500 V</b>. Vyšší napětí odhalí slabé místo a stejnosměrné se volí, aby výsledek nezkreslila kapacita vodičů.",
+   "priklad": "200 MΩ je dvěstěkrát víc, než se žádá. Když vyjde málo, bývá na vině vlhkost, poškozený kabel nebo zapomenutý spotřebič."
+  },
+  {
+   "id": "19-vc7",
+   "tema": "Koupelna a revize",
+   "nazev": "Kdo smí pracovat na instalaci",
+   "kdo": "marta",
+   "text": "Rozhoduje <b>odborná způsobilost</b>, ne to, komu byt patří. Samostatně pracuje na instalaci <b>elektrotechnik</b> s odborným vzděláním a zkouškou. <b>Osoba poučená</b> prošla jen poučením a smí dělat pouze to, v čem byla poučena, třeba zařízení obsluhovat. Po montáži přijde ještě revizní technik."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "19-a01",
+   "tema": "Jističe a rozvaděč",
+   "text": "Co má jistič v domovní instalaci chránit především?",
+   "moznosti": [
+    "Vedení před přetížením a zkratem",
+    "Člověka před úrazem při dotyku fáze",
+    "Spotřebiče před bouřkou",
+    "Spotřebiče před kolísáním napětí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Jistič chrání především vedení před přetížením a zkratem. Vodiče ve zdi nevidíš, a kdyby se přehřály, začne hořet právě tam. Proto se jmenovitý proud jističe volí podle nich. Před dotykem živé části chrání izolace a kryty a jako doplněk proudový chránič.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-va1"
+   ],
+   "omyly": [
+    "",
+    "Tělem teče při úrazu jen zlomek ampéru, třeba 0,1 A. Jistič 16 A takový proud vůbec nepozná.",
+    "Proti přepětí z bouřky slouží přepěťová ochrana. Jistič na vysoké napětí nereaguje.",
+    "Kolísání napětí jistič nevyrovná ani nehlídá. Reaguje jen na velikost proudu."
+   ]
+  },
+  {
+   "id": "19-a02",
+   "tema": "Jističe a rozvaděč",
+   "text": "Zásuvkový obvod s vodiči 2,5 mm² pořád vypíná jistič B16. Soused radí dát B32. Proč to nejde?",
+   "moznosti": [
+    "Vedení se může přehřát dřív, než vypne",
+    "Do rozvaděče se rozměrově nevejde",
+    "Větší jistič by zvýšil napětí v zásuvkách",
+    "Vypíná při ještě menším proudu než B16"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vedení by se mohlo přehřát dřív, než B32 vypne. Vodiče 2,5 mm² v bytě se obvykle jistí 16 ampéry, silnější jistič by jimi pustil trvale až dvojnásobek. Když B16 pořád vypíná, je potřeba najít příčinu: přetížení, zkrat nebo vadný spotřebič. Větší jistič patří jen k vedení, které takový proud snese.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-va1"
+   ],
+   "omyly": [
+    "",
+    "Rozměrově by se vešel, jističe pro byty mívají stejnou šířku. Právě proto je ta výměna lákavá a nebezpečná.",
+    "Napětí v zásuvkách určuje síť. Jistič ho nezvýší ani nesníží.",
+    "Je to naopak. B32 vypíná při dvakrát větším proudu než B16, a v tom je celé nebezpečí."
+   ]
+  },
+  {
+   "id": "19-a03",
+   "tema": "Jističe a rozvaděč",
+   "text": "Kolik wattů můžeš trvale odebírat z obvodu 230 V s jističem 16 A?",
+   "moznosti": [
+    "3 680 W",
+    "1 440 W",
+    "2 300 W",
+    "5 520 W"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Z obvodu můžeš trvale odebírat nejvýš 3 680 W. Jistič 16 A je hranice proudu a napětí je v zásuvce 230 V, takže výkon je jejich součin. Platí to pro odporovou zátěž, třeba topení nebo konvici. Dvě silná topidla se na jeden obvod nevejdou.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "230*16",
+   "vyklad": [
+    "19-va2"
+   ],
+   "postup": [
+    "Známe U = 230 V a I = 16 A.",
+    "P = U · I.",
+    "P = 230 V · 16 A = 3 680 W."
+   ],
+   "omyly": [
+    "",
+    "Při 1 440 W by obvodem teklo jen něco přes 6 A. Jistič 16 A dovolí mnohem víc.",
+    "2 300 W odpovídá jističi 10 A, protože 230 V · 10 A = 2 300 W.",
+    "5 520 W by znamenalo proud 24 A. Tolik jistič 16 A trvale nepustí."
+   ]
+  },
+  {
+   "id": "19-a04",
+   "tema": "Jističe a rozvaděč",
+   "text": "Na jednom obvodu B16 běží trouba 3 500 W a konvice 2 400 W. Napětí je 230 V. Co se stane?",
+   "moznosti": [
+    "Poteče asi 25,7 A a jistič po čase vypne",
+    "Poteče asi 12,8 A a jistič zůstane zapnutý",
+    "Poteče asi 25,7 A a jistič vypne okamžitě",
+    "Poteče asi 5,9 A a jistič zůstane zapnutý"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Obvodem poteče asi 25,7 A a jistič po čase vypne. Je to asi 1,6násobek jmenovitého proudu, tedy přetížení, ne zkrat. Elektromagnet se nehne a pracuje jen pomalý bimetal, takže to může trvat několik minut i desítek minut. Pomůže jeden ze spotřebičů přepojit na jiný obvod.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "5900/230",
+   "vyklad": [
+    "19-va2",
+    "19-va3",
+    "19-va4"
+   ],
+   "postup": [
+    "Výkony sečti: 3 500 W + 2 400 W = 5 900 W.",
+    "I = P / U = 5 900 W / 230 V = 25,65 A, asi 25,7 A.",
+    "Porovnání s jističem: 25,7 / 16 = 1,6, tedy přetížení."
+   ],
+   "omyly": [
+    "",
+    "12,8 A je průměr proudů obou spotřebičů. Oba ale běží naráz, takže se proudy sčítají.",
+    "Proud sedí, ale okamžitě vypíná B16 jistě až od 80 A. Při 25,7 A se teprve ohřívá bimetal.",
+    "5,9 je součet výkonů v kilowattech, ne proud v ampérech. Ještě ho musíš vydělit napětím."
+   ]
+  },
+  {
+   "id": "19-a05",
+   "tema": "Jističe a rozvaděč",
+   "text": "Která část jističe vypíná při zkratu?",
+   "moznosti": [
+    "Elektromagnetická spoušť",
+    "Bimetalový pásek",
+    "Součtový transformátor",
+    "Tavný drátek"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při zkratu vypíná elektromagnetická spoušť. Zkratový proud v její cívce vytvoří tak silné magnetické pole, že kotva okamžitě přiskočí a rozpojí kontakty. Čekat na ohřátí pásku by bylo příliš pomalé, vedení by se mezitím mohlo spálit.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-va3"
+   ],
+   "omyly": [
+    "",
+    "Bimetalový pásek se musí nejdřív ohřát, a to trvá. Hlídá proto přetížení, ne zkrat.",
+    "Součtový transformátor je v proudovém chrániči. Porovnává proud tam a zpátky.",
+    "Tavný drátek je v pojistce. Při velkém proudu se přepálí a pojistka se musí vyměnit."
+   ]
+  },
+  {
+   "id": "19-a06",
+   "tema": "Jističe a rozvaděč",
+   "text": "Od jakého nejmenšího proudu vypne jistič B16 zaručeně okamžitě?",
+   "moznosti": [
+    "Od 80 A",
+    "Od 16 A",
+    "Od 23 A",
+    "Od 160 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Jistič B16 vypne zaručeně okamžitě od 80 A, tedy od pětinásobku jmenovitého proudu. Mezi trojnásobkem a pětinásobkem vypnout hned může, ale nemusí, záleží na konkrétním kusu. Proto se při návrhu počítá vždycky s horní mezí.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "5*16",
+   "vyklad": [
+    "19-va4"
+   ],
+   "postup": [
+    "Typ B vypne jistě okamžitě při 5 · Iₙ.",
+    "Iₙ = 16 A.",
+    "5 · 16 A = 80 A."
+   ],
+   "omyly": [
+    "",
+    "16 A je jmenovitý proud. Ten jistič vede trvale a vypnout při něm nemá.",
+    "Kolem 23 A, tedy při 1,45násobku, vypne taky, ale klidně až za hodinu a pomalým bimetalem.",
+    "160 A je desetinásobek a to je horní mez typu C, ne B."
+   ]
+  },
+  {
+   "id": "19-a07",
+   "tema": "Jističe a rozvaděč",
+   "text": "Kde se nejlépe hodí jistič s charakteristikou C?",
+   "moznosti": [
+    "U motoru s velkým záběrovým proudem",
+    "U dlouhého vedení s malým zkratovým proudem",
+    "U rychlovarné konvice, protože bere velký proud",
+    "U tenkých vodičů, které se rychle ohřejí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Charakteristika C se hodí k motoru s velkým záběrovým proudem. Motor při rozběhu na chvíli bere několikanásobek běžného proudu a jistič typu B by mohl zbytečně vypnout. Typ C snese krátký náraz až do pětinásobku. Musí se ale ověřit, že při zkratu poteče dost velký proud, aby vypnul hned.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "19-va4"
+   ],
+   "omyly": [
+    "",
+    "Tam se C hodí nejméně. Malý zkratový proud nemusí dosáhnout desetinásobku a jistič by nevypnul hned.",
+    "Konvice bere proud stálý, při zapnutí skoro žádný náraz nemá. Stačí jí typ B.",
+    "Typ C neznamená rychlejší ochranu. Při zkratu potřebuje větší proud než B, tenkým vodičům tedy nepomůže."
+   ]
+  },
+  {
+   "id": "19-a08",
+   "tema": "Jističe a rozvaděč",
+   "text": "Na jističi je v obdélníku číslo 6000. Co znamená?",
+   "moznosti": [
+    "Zkratový proud, který ještě bezpečně vypne",
+    "Počet zapnutí a vypnutí, který vydrží",
+    "Největší výkon ve wattech, který obvod unese",
+    "Napětí, které vydrží jeho izolace"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Číslo 6000 je zkratový proud v ampérech, který jistič ještě bezpečně vypne. Při větším proudu by oblouk mezi kontakty nemusel uhasit a mohl by se zničit nebo začít hořet. Proto se musí zjistit, jak velký zkratový proud může v místě instalace téct, a jistič se podle toho vybere.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "19-va5"
+   ],
+   "omyly": [
+    "",
+    "Kolik sepnutí jistič vydrží, najdeš v katalogu výrobce. Číslo v obdélníku o tom nemluví.",
+    "Výkon obvodu plyne z napětí a jmenovitého proudu. U jističe 16 A je to 3 680 W.",
+    "Napětí je na jističi napsané zvlášť, třeba 230/400 V. Číslo v obdélníku je v ampérech."
+   ]
+  },
+  {
+   "id": "19-a09",
+   "tema": "Jističe a rozvaděč",
+   "text": "Jistič po zapnutí hned zase vypne. Co je správný postup?",
+   "moznosti": [
+    "Nechat ho vypnutý a hledat příčinu",
+    "Podržet páčku nahoře, až se chytne",
+    "Zapínat ho, dokud závada nezmizí",
+    "Vyměnit ho za typ s větším proudem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Správné je nechat jistič vypnutý a hledat příčinu. Okamžité vypnutí skoro vždycky znamená zkrat. Nejdřív se odpojí spotřebiče, protože vadný bývá často jeden z nich. Když ani to nepomůže, obvod proměří elektrotechnik. Jistič udělal přesně to, co má.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-va6"
+   ],
+   "omyly": [
+    "",
+    "Páčka se nechytne. Mechanismus se při zkratu uvnitř rozpojí, i když ji někdo drží nahoře.",
+    "Závada sama nezmizí. Každé zapnutí do ní pošle zkratový proud a poškozené místo se může vznítit.",
+    "Větší jistič zkrat neodstraní. Vedení by jen přišlo o ochranu, která je pro něj správně zvolená."
+   ]
+  },
+  {
+   "id": "19-a10",
+   "tema": "Jističe a rozvaděč",
+   "text": "V bytě je zkrat v zásuvce. Vypne jen jistič tohoto obvodu, ochrany před ním zůstanou zapnuté. Jak se tomu říká?",
+   "moznosti": [
+    "Selektivita",
+    "Symetrie",
+    "Redundance",
+    "Pospojování"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Říká se tomu selektivita: vypne jen ochrana nejblíž poruše a ostatní zůstanou zapnuté. Díky tomu kvůli jedné zásuvce nezhasne celý byt a závada se rychleji najde. Samo to ale nepřijde. Dva jističe za sebou, třeba B16 a B25, mohou při zkratu vypnout oba, protože oba pracují okamžitě.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "19-va7"
+   ],
+   "omyly": [
+    "",
+    "Symetrie u třífázové sítě znamená, že jsou všechny fáze zatížené stejně. O vypínání neříká nic.",
+    "Redundance je záloha, třeba druhý zdroj, který převezme práci toho porouchaného.",
+    "Pospojování vodivě spojuje kovové části, aby mezi nimi nebylo napětí."
+   ]
+  },
+  {
+   "id": "19-b01",
+   "tema": "Vodiče a zapojení",
+   "text": "Jakou barvu má v nové instalaci střední vodič N?",
+   "moznosti": [
+    "Světle modrou",
+    "Hnědou",
+    "Zelenožlutou",
+    "Černou"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Střední vodič N je v nové instalaci světle modrý. Vrací se jím proud od spotřebiče ke zdroji. Díky stejným barvám v každém domě se v rozvaděči vyzná i ten, kdo ho vidí poprvé. Přesto barva není důkaz, před prací se vždycky ověřuje zkoušečkou.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vb1"
+   ],
+   "omyly": [
+    "",
+    "Hnědá patří fázi, tedy vodiči, na kterém je proti zemi 230 V.",
+    "Zelenožlutá je vyhrazená jen ochrannému vodiči PE.",
+    "Černá se používá pro fázi, stejně jako hnědá a šedá."
+   ]
+  },
+  {
+   "id": "19-b02",
+   "tema": "Vodiče a zapojení",
+   "text": "Došel hnědý vodič. Můžeš jako fázi použít zelenožlutý?",
+   "moznosti": [
+    "Ne, zelenožlutá patří jen ochrannému vodiči",
+    "Ano, když jeho konce označím hnědou páskou",
+    "Ano, ale jen v obvodu pro osvětlení",
+    "Ano, když je obvod za proudovým chráničem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nemůžeš, zelenožlutá patří jen ochrannému vodiči. Kdo příště otevře krabici, bude ji považovat za bezpečnou, a přitom na ní bude 230 V. Taková záměna už lidi zabíjela. Když dojde hnědý vodič, použije se černý nebo šedý, nebo se počká.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vb1"
+   ],
+   "omyly": [
+    "",
+    "Páska se odlepí nebo ji někdo přehlédne. Přeznačit zelenožlutou na fázi se proto nesmí.",
+    "V obvodu pro osvětlení je stejných 230 V jako v zásuvce. Pravidlo platí všude.",
+    "Chránič může při úrazu pomoct, ale záměně barev nezabrání. Je to až doplňková ochrana."
+   ]
+  },
+  {
+   "id": "19-b03",
+   "tema": "Vodiče a zapojení",
+   "text": "Který vodič musí přerušit vypínač světla?",
+   "moznosti": [
+    "Fázový",
+    "Střední",
+    "Ochranný",
+    "Je to jedno, zhasne vždycky"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vypínač světla musí přerušit fázový vodič. Jen tak je lampa po zhasnutí opravdu bez napětí proti zemi. Kdyby vypínač přerušil střední vodič, světlo by taky zhaslo, ale v objímce by dál byla fáze a při výměně žárovky by hrozil úraz. Před prací na lampě se i tak vypíná jistič.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vb2"
+   ],
+   "omyly": [
+    "",
+    "S přerušeným středním vodičem světlo zhasne, ale fáze zůstane v objímce a čeká na dotyk.",
+    "Ochranný vodič se nesmí přerušit nikdy. Světlo by navíc svítilo dál, protože jím pracovní proud neteče.",
+    "Zhasne opravdu vždycky, ale bezpečné je to jen s přerušenou fází. Zhasnuto neznamená bez napětí."
+   ]
+  },
+  {
+   "id": "19-b04",
+   "tema": "Vodiče a zapojení",
+   "text": "Zásuvku vidíš zepředu a ochranný kolík je nahoře. Kam patří fáze?",
+   "moznosti": [
+    "Do levé zdířky",
+    "Do pravé zdířky",
+    "Na ochranný kolík",
+    "Do obou zdířek"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Fáze patří do levé zdířky, když se na zásuvku díváš zepředu a ochranný kolík je nahoře. Spotřebič by běžel i obráceně, ale díky jednotnému zapojení každý ví, kde co čekat. Před prací se to stejně ověří zkoušečkou, protože ne každá zásuvka je zapojená správně.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vb3"
+   ],
+   "omyly": [
+    "",
+    "Vpravo patří střední vodič N. Obráceně to v bytech občas bývá, ale je to chyba.",
+    "Na kolík patří jen ochranný vodič. S fází by na krytu spotřebiče bylo 230 V.",
+    "Bez středního vodiče by se proud neměl kudy vrátit a spotřebič by neběžel."
+   ]
+  },
+  {
+   "id": "19-b05",
+   "tema": "Vodiče a zapojení",
+   "text": "Co znamená písmeno J v označení CYKY-J 3×2,5?",
+   "moznosti": [
+    "Jedna z žil je zelenožlutá",
+    "Jádro je z jemných drátků",
+    "Kabel je jen pro jednu fázi",
+    "Kabel má kovové stínění"
+   ],
+   "spravna": 0,
+   "vysvetleni": "J znamená, že jedna z žil je zelenožlutá, tedy určená pro ochranný vodič. Varianta O ji nemá a do zásuvkového obvodu s ochranným kolíkem se nehodí. Zbytek popisu 3×2,5 říká, že kabel má tři žíly a každá má průřez 2,5 mm².",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vb4"
+   ],
+   "omyly": [
+    "",
+    "Jádro z jemných drátků mají ohebné kabely, třeba prodlužky. CYKY je pevný kabel a J o jádru nemluví.",
+    "Počet fází z písmene nepoznáš. J mají i pětižilové kabely pro třífázové zásuvky.",
+    "Kovové stínění kabel CYKY nemá, má jen izolaci a plášť z PVC."
+   ]
+  },
+  {
+   "id": "19-b06",
+   "tema": "Vodiče a zapojení",
+   "text": "Proč fáze v objímce žárovky patří na střední kontakt, a ne na závit?",
+   "moznosti": [
+    "Závitu se člověk snadněji dotkne",
+    "Závit má větší odpor a hřál by se",
+    "Žárovka by na závitu svítila slaběji",
+    "Střední kontakt snese vyšší napětí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Závitu se člověk snadněji dotkne, proto na něj fáze nepatří. Při šroubování žárovky má prsty hned u něj, kdežto střední kontakt je schovaný na dně objímky. Správné zapojení je ale jen pojistka navíc, před výměnou žárovky se lampa vždycky vypíná.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "19-vb2"
+   ],
+   "omyly": [
+    "",
+    "Oba kontakty jsou z dobře vodivého kovu a jejich odpor je zanedbatelný. Prohozením vodičů se nic nezahřeje.",
+    "Žárovka svítí stejně. Vláknu je jedno, kterým koncem proud vtéká.",
+    "Mezi oběma kontakty je pořád stejných 230 V. Nejde o to, co snesou, ale jak snadno na ně sáhneš."
+   ]
+  },
+  {
+   "id": "19-b07",
+   "tema": "Vodiče a zapojení",
+   "text": "Obvod má vypnutý jistič. Co uděláš, než sáhneš na vodiče?",
+   "moznosti": [
+    "Zajistím jistič a ověřím, že tu není napětí",
+    "Vodičů se krátce dotknu hřbetem ruky",
+    "Zhasnu vypínač a zkontroluji, že světlo nesvítí",
+    "Podle barev poznám, kterých se nesmím dotknout"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nejdřív zajistíš jistič proti zapnutí a potom zkoušečkou ověříš, že na vodičích napětí není. Popisek v rozvaděči může lhát a soused může jistič v dobré víře zapnout. Zkoušečka se zkouší před měřením i po něm na živém místě, protože rozbitá by ukázala klid všude.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vb5"
+   ],
+   "omyly": [
+    "",
+    "Dotyk ruky není zkouška, ale úraz. Proud projde i hřbetem ruky a může zabít.",
+    "Zhasnuté světlo nic nedokazuje. Žárovka může být prasklá nebo vypínač přerušuje střední vodič a fáze tu zůstala.",
+    "Barvy mohl někdo splést. Pod napětím může být i modrý vodič, a pohledem to nepoznáš."
+   ]
+  },
+  {
+   "id": "19-b08",
+   "tema": "Vodiče a zapojení",
+   "text": "Co se stane, když v zásuvce prohodíš ochranný vodič a fázi?",
+   "moznosti": [
+    "Kryt spotřebiče třídy I bude pod napětím",
+    "Nic, spotřebič poběží dál a je bezpečný",
+    "Jen se prohodí směr proudu a motor se točí obráceně",
+    "Spotřebič poběží jen na poloviční výkon"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kryt spotřebiče třídy I bude pod napětím, protože je spojený s ochranným kolíkem a na tom je teď fáze. Na kovu je plných 230 V hned po zasunutí vidlice, i když je spotřebič vypnutý. Proto se zapojení každé zásuvky po montáži ověřuje měřením.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "19-vb3"
+   ],
+   "omyly": [
+    "",
+    "Bezpečný rozhodně není, kryt je na fázi. A ani nepoběží, protože ve zdířkách zůstal jen střední a ochranný vodič.",
+    "Směr se u střídavého proudu mění stokrát za sekundu sám. Prohozením vodičů v zásuvce se motor neobrátí.",
+    "Nepoběží vůbec. Mezi středním a ochranným vodičem, které zůstaly ve zdířkách, skoro žádné napětí není."
+   ]
+  },
+  {
+   "id": "19-b09",
+   "tema": "Vodiče a zapojení",
+   "text": "Kde se smí spojit vodiče N a PE?",
+   "moznosti": [
+    "Jen v místě, kde se rozděluje PEN",
+    "V každé zásuvce, zvýší to bezpečnost",
+    "V každém dalším rozvaděči, pro jistotu",
+    "Nikde, ani na začátku instalace"
+   ],
+   "spravna": 0,
+   "vysvetleni": "N a PE se smějí spojit jen v místě, kde se rozděluje PEN. Tam mají oba společný začátek. Za ním už musí vést odděleně, jinak by pracovní proud tekl i ochranným vodičem a přes kryty a chránič by vypínal. V rozvaděči jsou na to dvě samostatné lišty.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "19-vb6"
+   ],
+   "omyly": [
+    "",
+    "Propojka v zásuvce bezpečnost zhorší. Část pracovního proudu by tekla ochranným vodičem a chránič by vypínal.",
+    "V dalších rozvaděčích už musí být lišty N a PE zvlášť. Druhé spojení by otevřelo proudu cestu přes PE.",
+    "Na začátku spojené být musí, protože oba vodiče vycházejí ze společného PEN. Ale jen jednou."
+   ]
+  },
+  {
+   "id": "19-b10",
+   "tema": "Vodiče a zapojení",
+   "text": "Zásuvkový obvod je z mědi 2,5 mm². Jaký jistič se k němu obvykle volí?",
+   "moznosti": [
+    "B16",
+    "B10",
+    "B25",
+    "B32"
+   ],
+   "spravna": 0,
+   "vysvetleni": "K vodičům 2,5 mm² se u zásuvek obvykle volí jistič B16. Vedení snese při běžném uložení 16 A s rezervou, takže jistič vypne dřív, než se přehřeje. Zároveň obvod unese běžné spotřebiče do 3 680 W. Když vede kabel třeba tepelnou izolací, musí se to znovu posoudit.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vb7"
+   ],
+   "omyly": [
+    "",
+    "B10 by vedení ochránil taky, ale zásuvky by stačily jen na 2 300 W. Dává se ke světlům s vodiči 1,5 mm².",
+    "B25 by vodičům 2,5 mm² dovolil trvale proud, na který v běžném uložení nemusí stačit.",
+    "B32 pustí dvojnásobek proti B16. Vodiče 2,5 mm² by se přehřívaly a jistič by nevypnul."
+   ]
+  },
+  {
+   "id": "19-c01",
+   "tema": "Koupelna a revize",
+   "text": "Kde v koupelně smí být běžná zásuvka 230 V?",
+   "moznosti": [
+    "Víc než 60 cm od okraje vany",
+    "Kdekoli, když má krytí proti stříkající vodě",
+    "Přímo nad vanou, ale nejméně ve výšce 150 cm",
+    "Nejvýš 60 cm od vany, aby dosáhl kabel fénu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zásuvka 230 V smí být až víc než 60 cm od okraje vany. V té vzdálenosti končí zóna 2, tedy nejbližší okolí vany, kam se snadno dostane voda i mokrá ruka. Ani dál to není bez podmínek, zásuvka musí mít chránič 30 mA. Přesné místo určí projekt a po montáži ho zkontroluje revize.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vc1"
+   ],
+   "omyly": [
+    "",
+    "Krytí brání vodě dovnitř zásuvky, ale vzdálenost nenahradí. Rozhoduje zóna.",
+    "Nad vanou je zóna 1 až do výšky 225 cm. Výška 150 cm je pořád uvnitř a zásuvka 230 V tam být nesmí.",
+    "Do 60 cm od vany je zóna 2 a tam zásuvka 230 V nepatří. Když fén do vany nedosáhne, je to jen dobře."
+   ]
+  },
+  {
+   "id": "19-c02",
+   "tema": "Koupelna a revize",
+   "text": "Co je zóna 0?",
+   "moznosti": [
+    "Vnitřek vany nebo vaničky",
+    "Prostor za dveřmi koupelny",
+    "Pás 60 cm kolem vany",
+    "Prostor nad vanou do výšky 225 cm"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zóna 0 je vnitřek vany nebo vaničky, tedy místo, kde bývá voda. Platí tam nejpřísnější pravidla, protože ponořené tělo klade proudu nejmenší odpor. Čísla zón rostou směrem od vody: 0 je uvnitř, 1 nad vanou a 2 kolem ní.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "19-vc1"
+   ],
+   "omyly": [
+    "",
+    "Zóny se počítají od vany nebo sprchy, ne ode dveří. Prostor u dveří bývá mimo ně.",
+    "Pás 60 cm kolem vany je zóna 2.",
+    "Prostor nad vanou do výšky 225 cm je zóna 1."
+   ]
+  },
+  {
+   "id": "19-c03",
+   "tema": "Koupelna a revize",
+   "text": "Proč je stejné napětí v koupelně nebezpečnější než v suchém pokoji?",
+   "moznosti": [
+    "Mokrá kůže klade proudu menší odpor",
+    "Voda zvyšuje napětí v zásuvkách",
+    "Pára zpomaluje vypnutí jističe",
+    "Teplý vzduch zmenšuje odpor vodičů ve zdi"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Mokrá kůže klade proudu menší odpor. Podle Ohmova zákona pak stejných 230 V protlačí tělem větší proud, a právě ten zabíjí. V koupelně se navíc snadno dotkneš uzemněných kovových částí, takže proud má kudy odtéct. Proto tu platí zóny, chránič 30 mA a pospojování.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vc2",
+    "19-vc3"
+   ],
+   "omyly": [
+    "",
+    "Voda napětí nezvýší, v zásuvce je pořád 230 V. Mění se odpor těla.",
+    "Jistič reaguje na proud ve vedení, pára s ním nic neudělá. Proud tělem by navíc nepoznal ani v suchu.",
+    "Teplejší měď má odpor o trochu větší, ne menší. A na proud tělem to skoro žádný vliv nemá."
+   ]
+  },
+  {
+   "id": "19-c04",
+   "tema": "Koupelna a revize",
+   "text": "Jaký chránič musí mít zásuvka v koupelně?",
+   "moznosti": [
+    "Se jmenovitým reziduálním proudem nejvýš 30 mA",
+    "Se jmenovitým reziduálním proudem nejméně 300 mA",
+    "Žádný, stačí jistič s charakteristikou B",
+    "Se jmenovitým proudem nejvýš 30 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zásuvka v koupelně musí mít chránič se jmenovitým reziduálním proudem nejvýš 30 mA. Při takovém úniku, třeba přes člověka, obvod rychle odpojí. Větší citlivost, tedy menší číslo, je taky v pořádku. Chránič je ale jen doplněk, vzdálenost od vany nahradit nemůže.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vc4"
+   ],
+   "omyly": [
+    "",
+    "Chránič 300 mA smí čekat až na desetkrát větší únik. Hlídá hlavně požár a člověka nemusí zachránit.",
+    "Jistič B16 trvale pustí 16 A. Únik několika desítek miliampérů vůbec nepozná.",
+    "Jmenovitý proud 30 A říká, kolik přístroj snese. O citlivosti na únik neříká nic."
+   ]
+  },
+  {
+   "id": "19-c05",
+   "tema": "Koupelna a revize",
+   "text": "Kdy se dělá výchozí revize?",
+   "moznosti": [
+    "Po montáži, před uvedením do provozu",
+    "Až po prvním úrazu nebo požáru",
+    "Před montáží, podle projektu",
+    "Po roce provozu, až se instalace usadí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Výchozí revize se dělá po montáži, ale ještě před uvedením do provozu. Hledá chyby dřív, než mohou někomu ublížit. Revizní zpráva je pak doklad, že zařízení je schopné bezpečného provozu. Během dalších let se dělají pravidelné revize, protože spoje a izolace stárnou.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vc5"
+   ],
+   "omyly": [
+    "",
+    "Po úrazu je pozdě. Revize má právě takovým úrazům a požárům předejít.",
+    "Před montáží není co měřit. Projekt je jen plán, kontroluje se až to, co je opravdu zapojené.",
+    "Rok provozu bez kontroly by znamenal rok, kdy o chybě nikdo neví. Chyba v zapojení se sama nespraví."
+   ]
+  },
+  {
+   "id": "19-c06",
+   "tema": "Koupelna a revize",
+   "text": "Které pořadí při revizi je správné?",
+   "moznosti": [
+    "Prohlídka, měření, zpráva",
+    "Měření, zpráva, prohlídka",
+    "Zpráva, prohlídka, měření",
+    "Zapnutí, zpráva, prohlídka"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Správné pořadí je prohlídka, měření, zpráva. Prohlídka je první, protože volnou svorku nebo chybějící kryt najdou oči bez přístroje, a na takovém zařízení by měření pod napětím bylo nebezpečné. Zpráva je poslední, protože shrnuje, co se zjistilo.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vc5"
+   ],
+   "omyly": [
+    "",
+    "Měření bez prohlídky je risk. Volná svorka nebo chybějící kryt se má najít dřív, než se pustí napětí.",
+    "Zpráva nemůže být první. Není do ní co napsat, dokud se nic nezjistilo.",
+    "Do provozu se zapíná až po revizi. Neprohlédnuté zařízení může při zapnutí někoho zranit."
+   ]
+  },
+  {
+   "id": "19-c07",
+   "tema": "Koupelna a revize",
+   "text": "Jakým napětím se měří izolační odpor obvodu 230 V?",
+   "moznosti": [
+    "Stejnosměrným 500 V",
+    "Střídavým 230 V",
+    "Stejnosměrným 9 V",
+    "Střídavým 50 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Izolační odpor obvodu 230 V se měří stejnosměrným napětím 500 V. Izolace se tak zkouší přísněji než v běžném provozu a slabé místo se prozradí. Stejnosměrné napětí se používá proto, že u střídavého by proud tekl i přes kapacitu vodičů a výsledek by nebyl pravdivý.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "19-vc6"
+   ],
+   "omyly": [
+    "",
+    "Běžné provozní napětí slabé místo prozradit nemusí a střídavý proud by navíc tekl i kapacitou vodičů.",
+    "9 V dává baterie. Tak malé napětí snese i poškozená izolace a závada by zůstala skrytá.",
+    "50 V je mnohem méně než napětí, které bude na vodičích v provozu. Zkouška by nic nedokázala."
+   ]
+  },
+  {
+   "id": "19-c08",
+   "tema": "Koupelna a revize",
+   "text": "Izolační odpor obvodu 230 V vyšel 0,2 MΩ. Co to znamená?",
+   "moznosti": [
+    "Málo, má být nejméně 1 MΩ",
+    "V pořádku, stačí 0,1 MΩ",
+    "V pořádku, čím méně, tím lépe",
+    "Moc, má být nejvýš 0,1 MΩ"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Je to málo, izolační odpor má být nejméně 1 MΩ a tady je jen pětina. Izolací někde prosakuje proud. Příčinou bývá vlhkost, poškozený kabel nebo spotřebič, který někdo zapomněl odpojit. Obvod se rozdělí na části a měří se znovu, dokud se slabé místo nenajde.",
+   "obtiznost": 2,
+   "cas": 60,
+   "vyklad": [
+    "19-vc6"
+   ],
+   "omyly": [
+    "",
+    "0,1 MΩ je desetkrát méně než požadovaný 1 MΩ. Tak nízká hodnota nestačí.",
+    "Je to naopak. Čím větší izolační odpor, tím méně proudu izolací uniká.",
+    "Horní hranice žádná není. Dobrá izolace má klidně stovky megaohmů."
+   ]
+  },
+  {
+   "id": "19-c09",
+   "tema": "Koupelna a revize",
+   "text": "Jistič s nápisem B16 vydržel hodinu proud 24 A. Proč je to důkaz vady?",
+   "moznosti": [
+    "Do hodiny má vypnout při 23,2 A",
+    "Okamžitě má vypnout při 16,1 A",
+    "Trvale smí vést nejvýš 10 A",
+    "Do hodiny má vypnout až při 80 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Jistič B16 má do hodiny vypnout při 23,2 A, a tenhle celou hodinu vydržel ještě větší proud, 24 A. Bimetal uvnitř tedy patří k silnějšímu jističi. Opravdu to byl C40 s přelepeným štítkem. Ve zdi by nechal přehřívat vodiče a nikdo by o tom nevěděl.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vypocet": "1.45*16",
+   "vyklad": [
+    "19-va3"
+   ],
+   "postup": [
+    "Do hodiny musí jistič vypnout při 1,45 · Iₙ.",
+    "1,45 · 16 A = 23,2 A.",
+    "Zkouška byla s 24 A, to je víc než 23,2 A, a jistič nevypnul."
+   ],
+   "omyly": [
+    "",
+    "16,1 A je skoro přesně jmenovitý proud. Ten má B16 vést trvale, vypnout při něm nemá.",
+    "10 A trvale vede jistič B10. Číslo za písmenem B je jmenovitý proud, tady 16 A.",
+    "Při 80 A má B16 vypnout okamžitě, ne do hodiny. Hodina platí pro 1,45násobek."
+   ]
+  },
+  {
+   "id": "19-c10",
+   "tema": "Koupelna a revize",
+   "text": "Kdo smí samostatně přidat zásuvku do domovní instalace?",
+   "moznosti": [
+    "Elektrotechnik s potřebnou kvalifikací",
+    "Majitel bytu, je to jeho majetek",
+    "Kdokoli, kdo nejdřív vypne jistič",
+    "Osoba poučená, stačí jí krátké školení"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zásuvku smí samostatně přidat jen elektrotechnik s potřebnou kvalifikací. Musí umět zvolit vedení a jistič, správně zapojit ochranný vodič a výsledek proměřit. Chyba se nemusí projevit hned, ale třeba za rok jako požár nebo úraz. Po montáži následuje ještě revize.",
+   "obtiznost": 1,
+   "cas": 60,
+   "vyklad": [
+    "19-vc7"
+   ],
+   "omyly": [
+    "",
+    "Vlastnictví bytu odbornost nenahradí. Špatně zapojená zásuvka ohrozí i sousedy a návštěvy.",
+    "Vypnutý jistič chrání při práci, ale nenaučí nikoho zásuvku správně zapojit a proměřit.",
+    "Osoba poučená smí jen to, v čem byla poučena, třeba zařízení obsluhovat. Samostatná montáž to není."
+   ]
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "ČVUT FEL: Bezpečnost v elektrotechnice (skripta)",
+   "url": "https://cw.felk.cvut.cz/courses/a6m33bez/materialy/stud%20material%20stazeny%20z%20Internetu/el_bezpecnost/BBZ.pdf"
+  },
+  {
+   "nazev": "Wikipedie: Jistič",
+   "url": "https://cs.wikipedia.org/wiki/Jisti%C4%8D"
+  },
+  {
+   "nazev": "TZB-info: ČSN 33 2130, vnitřní elektrické rozvody (anotace)",
+   "url": "https://www.tzb-info.cz/normy/csn-33-2130-ed-4-2024-12"
+  },
+  {
+   "nazev": "TZB-info: ČSN 33 2000-7-701, prostory s vanou nebo sprchou (anotace)",
+   "url": "https://www.tzb-info.cz/normy/csn-33-2000-7-701-ed-3-2025-06"
+  },
+  {
+   "nazev": "TZB-info: Provozovatel a revize elektroinstalací",
+   "url": "https://www.tzb-info.cz/facility-management/18484-provozovatel-a-revize-elektroinstalaci-dle-csn-33-2000-6-ed-2"
+  },
+  {
+   "nazev": "Nařízení vlády 194/2022 Sb., odborná způsobilost v elektrotechnice",
+   "url": "https://www.zakonyprolidi.cz/cs/2022-194"
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+mestska_cast: Brno-Bystrc
+nazev: Loď na baterky
+tema: Akumulátory a nabíjení
+popis: "Na přehradě se jezdí na elektřinu už desítky let. Zjisti, proč loďka z půjčovny nedojede, spočítej kapacitu a nauč se zacházet s lithiem i olovem."
+obtiznost: 2
+rvp:
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Základy elektrochemie"
+- "26-41-L/01 Mechanik elektrotechnik, okruh Elektrotechnický základ: Elektrochemie"
+cile:
+- "rozlišit primární a sekundární články"
+- "spočítat kapacitu, energii a dobu provozu akumulátoru"
+- "porovnat olověný a lithiový akumulátor"
+- "bezpečně nabíjet a poznat poškozenou baterii"
+postavy:
+  kapitan: ["Kapitánka Dana", "kapitánka lodi", "#0ea5e9"]
+  pujcovna: ["Radek", "majitel půjčovny loděk", "#f97316"]
+  hasic: ["Hasič Marek", "velitel zásahu", "#dc2626"]
+uvod:
+- marta: "Přístaviště v Bystrci. Dopravní podnik tu jezdí na elektřinu od roku <b>1946</b>."
+- viktor: "Loď na baterky? A to jsem si myslel, že elektromobily jsou novinka."
+- marta: "Půjčovna loděk nám píše, že jejich nová baterie vydrží půlku toho, co slibuje štítek."
+- ty: "Kdo ji dodal?"
+- marta: "Hádej. Žlutý blesk v kolečku."
+mise:
+- nazev: Co je v baterii
+  klient: Lodní doprava
+  misto: ["přístaviště lodí", "přístaviště"]
+  problem: "Před sezonou je potřeba zkontrolovat akumulátory na lodi a vysvětlit posádce, co hlídat."
+  temata: ["Články a chemie"]
+  rozhovor:
+  - kapitan: "Pod palubou máme pohon na akumulátory. Žádný dým, žádný hluk. Turisti slyší kachny."
+  - ty: "Akumulátor je z <b>článků</b>. V každém probíhá <b>chemická reakce</b>, která tlačí elektrony z jedné elektrody na druhou."
+  - viktor: "Olověný článek dává asi <b>2 volty</b>. Autobaterie má tedy šest článků v sérii: 6 · 2 V = 12 V."
+  - kapitan: "A proč ho jde nabíjet a tužkovku z rádia ne?"
+  - ty: "Obyčejná tužková baterie je <b>primární</b> článek, reakce v ní probíhá jen jedním směrem. Akumulátor je <b>sekundární</b>, proudem ji otočíme zpátky."
+  - viktor: "Klasický olověný při nabíjení bublá. Co to je?"
+  - ty: "<b>Vodík a kyslík</b> z vody v elektrolytu. Proto se tu <b>větrá</b>, nekouří a nejiskří. Vodík se vzduchem vybuchuje."
+  - kapitan: "Kyselinu tu máme v kanystru. Jak s ní zacházet?"
+  - ty: "Brýle a rukavice. A když se ředí: <b>kyselina do vody</b>, nikdy obráceně. Voda nalitá do kyseliny se vaří a prská."
+  - kapitan: "Tak vyplouváme. A kachny zůstanou v klidu."
+  poznamky:
+  - "<b>Primární</b> článek se nabíjet nesmí, <b>sekundární</b> (akumulátor) ano."
+  - "Olověný článek má jmenovitě <b>2 V</b>, šest v sérii dá 12 V."
+  - "Li-ion článek má <b>3,6 až 3,7 V</b>, LFP článek <b>3,2 V</b>, NiMH <b>1,2 V</b>."
+  - "Při nabíjení olova vzniká <b>vodík</b>: větrat, nekouřit, nejiskřit."
+  - "Ředění: <b>kyselina do vody</b>, nikdy naopak."
+  kroky:
+  - ["Zkontrolovat větrání prostoru", "Vodík nemá rád zavřená okna."]
+  - ["Změřit napětí článků", "Který z nich zaostává?"]
+  - ["Zkontrolovat hladinu elektrolytu", "Dolévá se destilovaná voda."]
+  - ["Dotáhnout svorky izolovaným klíčem", "Klíč přes obě svorky je zkrat."]
+  odmena: 3000
+  dokonceno: "Loď vyplula a pod palubou to voní čistotou, ne vodíkem."
+- nazev: Loďka, která nedojede
+  klient: Půjčovna loděk Radek
+  misto: ["půjčovna loděk", "půjčovna"]
+  problem: "Loďka má jezdit čtyři hodiny, ale zákazníky vrací po hodině a půl vesly."
+  temata: ["Kapacita a energie"]
+  rozhovor:
+  - pujcovna: "Podle štítku má baterie 100 ampérhodin. Motor bere 25 ampérů. Měla by vydržet čtyři hodiny."
+  - ty: "To máš správně. <b>Doba = kapacita / proud</b>: 100 Ah / 25 A = 4 h. Teoreticky."
+  - viktor: "Zapojíme zátěž a měříme. Uděláme zkušební vybití."
+  - ty: "Vydržela hodinu a půl. Skutečná kapacita je 25 A · 1,5 h = 37,5 Ah. Ani polovina slíbené."
+  - pujcovna: "Takže mě někdo okradl?"
+  - viktor: "Koukni na články uvnitř: nápis 9 900 mAh. Válečky téhle velikosti s takovou kapacitou nikdo nevyrábí. SidiVolt!"
+  - ty: "A počítej i s <b>energií</b>: W = U · Q. Tahle baterie má 12,8 V · 100 Ah = 1 280 Wh, podle štítku. Ve skutečnosti jen asi 480 Wh."
+  - pujcovna: "A když pojedu pomaleji?"
+  - ty: "Dojedeš dál. Poloviční výkon znamená poloviční proud a dvojnásobnou dobu. A v <b>chladu</b> vydrží každá baterie míň."
+  - pujcovna: "Dobře. Loďky dostanou pořádné baterie a zákazníci si vesla nechají jen pro radost."
+  poznamky:
+  - "Kapacita: <b>Q = I · t</b>, jednotka ampérhodina (Ah)."
+  - "Doba provozu: <b>t = Q / I</b>. Počítej s rezervou."
+  - "Energie: <b>W = U · Q</b>, jednotka watthodina (Wh)."
+  - "Sériově zapojené články: součet napětí. Paralelní: součet kapacit."
+  - "Kapacita klesá s chladem, stářím a velkým proudem."
+  - "Podezřele velká kapacita za málo peněz = padělek."
+  kroky:
+  - ["Změřit kapacitu vybíjením", "Zátěž běží, stopky taky."]
+  - ["Spočítat skutečnou kapacitu", "Ampéry krát hodiny."]
+  - ["Porovnat s údajem výrobce", "Papír versus skutečnost."]
+  - ["Navrhnout baterii s rezervou", "Aby nikdo nevesloval domů."]
+  odmena: 3500
+  dokonceno: "Loďky jezdí čtyři hodiny. Falešné články jsou v krabici s důkazy."
+- nazev: Kouř na břehu
+  klient: Kemp u přehrady
+  misto: ["kemp u přehrady", "kemp"]
+  problem: "Ve stanu hoří nabíjená baterie elektrokoloběžky a lidé ji zkouší uhasit ručníkem."
+  temata: ["Nabíjení a bezpečnost"]
+  rozhovor:
+  - hasic: "Zásah skončil. Hořela baterie koloběžky, nabíjela se na spacáku a nikdo u ní nebyl."
+  - viktor: "Lithium zase? Vždyť je to jen koloběžka."
+  - hasic: "Lithiový článek, když se poškodí nebo přebije, se začne sám ohřívat. Teplo spustí další články. Jmenuje se to <b>tepelný únik</b>."
+  - ty: "Proto má baterie <b>BMS</b>. Hlídá napětí každého článku, proud i teplotu a při potížích ji odpojí."
+  - hasic: "V téhle žádná nebyla. A nabíječka taky ne ta správná. Ta druhá prý byla levnější."
+  - viktor: "Lithiový článek se nabíjí nejvýš na <b>4,2 V</b>. Nabíječka na olovo ho klidně přebije."
+  - hasic: "A když už hoří: <b>lidi pryč</b> a zavolat <b>150</b>. Nabíječku ze zásuvky jen tehdy, když je to bezpečné. Chlazení velkým množstvím vody nechte na nás, články se samy znovu zahřívají."
+  - ty: "Takže nabíjet na nehořlavém podkladu, ne přes noc, ne na únikové cestě a vždycky tou správnou nabíječkou."
+  - hasic: "A nafouklou, horkou nebo promáčknutou baterii už nikdy nenabíjet. Odevzdat do sběru."
+  poznamky:
+  - "Li-ion článek se nabíjí nejvýš na <b>4,2 V</b>, LFP na <b>3,65 V</b>."
+  - "<b>BMS</b> hlídá napětí článků, proud a teplotu."
+  - "Nabíjej <b>pod dohledem</b>, na nehořlavém podkladu, ne na chodbě."
+  - "Nafouklou, horkou nebo mechanicky poškozenou baterii <b>nenabíjej</b>."
+  - "Požár baterie: lidi pryč, volat <b>150</b>, nabíječku odpojit jen když je to bezpečné. Hašení nech na hasičích."
+  - "Vysloužilé baterie patří do <b>sběru</b>, ne do koše."
+  kroky:
+  - ["Zkontrolovat nabíječku", "Napětí i konektor musí sedět."]
+  - ["Zkontrolovat baterie v kempu", "Nafouklé hned vyřadit."]
+  - ["Zřídit nabíjecí místo", "Beton, větrání, dohled."]
+  - ["Vysvětlit pravidla kempu", "Spacák není nabíjecí stanice."]
+  odmena: 3000
+  dokonceno: "Kemp má nabíjecí místo s dohledem. Od té doby tam nic nehořelo."
+- nazev: Parník bez páry
+  klient: Lodní doprava
+  misto: ["přístaviště lodí", "přístaviště"]
+  problem: "Dana chce připravit náhradní zdroj a nabíjecí místo pro celou sezonu."
+  temata: ["Články a chemie", "Kapacita a energie", "Nabíjení a bezpečnost"]
+  rozhovor:
+  - kapitan: "Potřebujeme zálohu pro osvětlení a vysílačku. A místo, kde se budou baterie nabíjet."
+  - ty: "Vysílačka a osvětlení berou 120 W po osm hodin. To je 0,12 kW · 8 h = 0,96 kWh."
+  - viktor: "Na 24 voltech: 960 Wh / 24 V = 40 Ah. S rezervou vezmu dvojnásobek."
+  - ty: "A baterii nikdy nevybíjet do dna. Olovu škodí hluboké vybití, lithiu zase úplné vybití a dlouhé skladování v plně nabitém stavu."
+  - kapitan: "Kam tu nabíječku?"
+  - ty: "Do odděleného větraného prostoru, na nehořlavý podklad, s hlásičem kouře. A jen nabíječka pro <b>stejnou chemii</b>."
+  - viktor: "A na štítek napíšeme, co je to za typ. Aby někdo nenabíjel lithium jako olovo."
+  - kapitan: "Připlouváme. Loď Dallas zdraví."
+  poznamky:
+  - "Energie zálohy: <b>výkon krát doba</b>, kapacita pak <b>Q = W / U</b>."
+  - "Nabíječka musí odpovídat <b>typu</b> baterie i napětí."
+  - "Stopa: články <b>SidiVolt</b> s nápisem 9 900 mAh."
+  kroky:
+  - ["Spočítat energii zálohy", "Watty krát hodiny.", "Kapacita a energie"]
+  - ["Navrhnout kapacitu", "S rezervou, vždycky.", "Kapacita a energie"]
+  - ["Zkontrolovat chemii článků", "Olovo není lithium.", "Články a chemie"]
+  - ["Změřit napětí na článcích", "Kdo je slabší?", "Články a chemie"]
+  - ["Zařídit nabíjecí prostor", "Vzduch, beton, hlásič.", "Nabíjení a bezpečnost"]
+  - ["Nastavit správnou nabíječku", "Špatná nabíječka je zápalka.", "Nabíjení a bezpečnost"]
+  odmena: 6000
+  dokonceno: "Záloha drží celý večer a loď je připravená na sezonu."
+otazky:
+  "Články a chemie":
+  - o: "Jaké jmenovité napětí má olověný článek?"
+    s: "Asi 2 V"
+    n: ["1,2 V", "3,7 V", "12 V"]
+  - o: "Kolik článků má olověný akumulátor 12 V?"
+    s: "6"
+    n: ["3", "12", "10"]
+    vyp: "12/2"
+    cas: 60
+  - o: "Čím se liší primární článek od akumulátoru?"
+    s: "Primární se nesmí nabíjet, akumulátor ano"
+    n: ["Primární má vždy vyšší napětí", "Akumulátor nemá elektrolyt", "Primární dává střídavý proud"]
+  - o: "Který plyn vzniká při nabíjení olověného akumulátoru a hrozí výbuchem?"
+    s: "Vodík"
+    n: ["Dusík", "Oxid uhličitý", "Helium"]
+  - o: "Jak správně ředíš kyselinu sírovou?"
+    s: "Kyselinu liju do vody, pomalu a za míchání"
+    n: ["Vodu liju do kyseliny, co nejrychleji", "Obojí smíchám naráz v uzavřené láhvi", "Kyselinu ředím lihem"]
+    d: 2
+  - o: "Proč se klemy autobaterie odpojují nejdřív od záporného pólu?"
+    s: "Aby klíč při dotyku karoserie nezkratoval baterii"
+    n: ["Aby se baterie mezitím nabila", "Aby kyselina stekla na jednu stranu", "Aby se nevybil alternátor"]
+    d: 2
+  - o: "Která baterie má v běžném provedení nejvyšší napětí na jeden článek?"
+    s: "Lithium-iontová"
+    n: ["Olověná", "Niklmetalhydridová", "Niklkadmiová"]
+    d: 2
+  - o: "Tři články Li-ion 3,6 V zapojíš do série. Jaké dostaneš napětí?"
+    s: "10,8 V"
+    n: ["3,6 V", "1,2 V", "7,2 V"]
+    vyp: "3*3.6"
+  - o: "Co se kontroluje a doplňuje v olověném akumulátoru s odšroubovatelnými zátkami?"
+    s: "Hladina elektrolytu, dolévá se destilovaná voda"
+    n: ["Hladina elektrolytu, dolévá se voda z kohoutku", "Hladina elektrolytu, dolévá se koncentrovaná kyselina", "Hustota olova, dosypává se prášek"]
+  - o: "Kde v akumulátoru probíhá chemická reakce?"
+    s: "Mezi elektrodami a elektrolytem"
+    n: ["Jen v kabelu mezi svorkami", "V plastovém obalu", "Ve vzduchu nad článkem"]
+  "Kapacita a energie":
+  - o: "Akumulátor 60 Ah napájí spotřebič proudem 5 A. Jak dlouho vydrží?"
+    s: "12 h"
+    n: ["300 h", "0,08 h", "55 h"]
+    vyp: "60/5"
+  - o: "Baterie dodávala 8 A po dobu 3 hodin, než se vybila. Jaká je její kapacita?"
+    s: "24 Ah"
+    n: ["2,7 Ah", "11 Ah", "240 Ah"]
+    vyp: "8*3"
+  - o: "Baterie má 48 V a 20 Ah. Kolik energie obsahuje?"
+    s: "960 Wh"
+    n: ["2,4 Wh", "68 Wh", "9 600 Wh"]
+    vyp: "48*20"
+  - o: "Notebook má baterii 15 V a 60 Wh. Jaká je její kapacita?"
+    s: "4 Ah"
+    n: ["900 Ah", "0,25 Ah", "45 Ah"]
+    vyp: "60/15"
+    d: 2
+  - o: "Elektromotor loďky má příkon 500 W. Na kolik hodin jí vystačí 1,5 kWh?"
+    s: "3 h"
+    n: ["0,33 h", "7,5 h", "33 h"]
+    vyp: "1.5/0.5"
+  - o: "Článek o velikosti tužkové baterie má prý kapacitu 9 900 mAh. Co si o tom myslíš?"
+    s: "Údaj je nesmyslný, takový článek neexistuje"
+    n: ["Je to běžná hodnota pro lithium", "Článek bude mít dvojnásobné napětí", "Článek vydrží dvakrát tolik nabití"]
+    d: 2
+  - o: "Co se stane s kapacitou akumulátoru v mrazu?"
+    s: "Klesne, reakce běží pomaleji"
+    n: ["Vzroste, protože je sucho", "Zůstane úplně stejná", "Změní se na střídavou"]
+  - o: "Dva akumulátory 12 V a 100 Ah zapojíš do série. Kolik energie mají dohromady?"
+    s: "2 400 Wh"
+    n: ["1 200 Wh", "24 Wh", "4 800 Wh"]
+    vyp: "2*12*100"
+    d: 3
+  - o: "Spotřebič bere 30 W z baterie 12 V. Jaký proud teče?"
+    s: "2,5 A"
+    n: ["0,4 A", "360 A", "42 A"]
+    vyp: "30/12"
+  - o: "Zařízení o příkonu 24 W má pracovat 10 h z baterie 24 V. Jakou kapacitu zvolíš s rezervou 50 %?"
+    s: "15 Ah"
+    n: ["10 Ah", "240 Ah", "5 Ah"]
+    vyp: "24*10/24*1.5"
+    d: 3
+    cas: 120
+  "Nabíjení a bezpečnost":
+  - o: "Na jaké nejvyšší napětí se nabíjí běžný Li-ion článek?"
+    s: "4,2 V"
+    n: ["3,2 V", "5 V", "12 V"]
+    d: 2
+  - o: "Co dělá BMS v lithiové baterii?"
+    s: "Hlídá články a odpojí baterii při nebezpečí"
+    n: ["Mění baterii na střídavou", "Zvyšuje kapacitu na dvojnásobek", "Ohřívá baterii v zimě přes síť"]
+  - o: "Proč baterii elektrokoloběžky nenabíjíš přes noc na chodbě?"
+    s: "Hoří prudce a chodba je úniková cesta"
+    n: ["V noci je nižší napětí v zásuvce", "Baterie potřebuje denní světlo", "Na chodbě je chladno"]
+  - o: "Baterie je po pádu vyboulená, ale studená. Co uděláš?"
+    s: "Nenabíjím ji, dám ji na nehořlavé místo a odevzdám do sběru"
+    n: ["Zatlačím ji zpátky a nabiju ji", "Schovám ji do zásuvky do rána", "Propíchnu ji, ať vyfoukne"]
+  - o: "Lithiová baterie začne hořet. Co uděláš?"
+    s: "Jde-li to bezpečně, vypnu nabíjení, volám 150 a držím odstup"
+    n: ["Přikryju ji dekou a počkám, až oheň sám uhasne", "Vezmu ji do ruky a vynesu ji na chodbu", "Odejdu a počkám, až se baterie sama vybije"]
+  - o: "Proč se na lithiovou baterii nehodí nabíječka na olovo?"
+    s: "Má jiné napětí i průběh nabíjení a baterii přebije"
+    n: ["Dává střídavé napětí", "Nabíjí vždy příliš malým proudem", "Má vždy obrácenou polaritu"]
+    d: 2
+  - o: "Proč článkům Li-ion škodí úplné vybití pod dovolenou mez?"
+    s: "Měď z elektrody se rozpustí a článek může zkratovat"
+    n: ["Článek zvýší napětí nad 5 V", "Elektrolyt změní barvu a zhoustne", "Kapacita se zdvojnásobí a přetíží vodiče"]
+    d: 3
+  - o: "Kam patří vysloužilý akumulátor?"
+    s: "Do sběru baterií"
+    n: ["Do směsného odpadu", "Do kovového šrotu za domem", "Do kontejneru na plasty"]
+  - o: "Baterie 100 Ah se nabíjí proudem 20 A. Jak dlouho trvá nabíjení, když je úplně prázdná? (ztráty zanedbej)"
+    s: "5 h"
+    n: ["0,2 h", "2 h", "20 h"]
+    vyp: "100/20"
+  - o: "Které místo je nejbezpečnější pro nabíjení více baterií najednou?"
+    s: "Nehořlavý podklad s větráním a dohledem"
+    n: ["Dřevěná police nad postelí", "Kartonová krabice pod schody", "Zavřená skříň na chodbě"]
+    d: 2
+zaver:
+- marta: "Lodě plují, kemp nabíjí bezpečně a my máme další falešné baterie."
+- viktor: "Kdyby někdo jel na tomhle padělku přes přehradu, uvízl by uprostřed. To už není legrace."
+- ty: "Proto na SidiVolt musí někdo přijít. Zatím pořád jen sbíráme důkazy."
+- marta: "Kousek od nás je hráz a v ní elektrárna. Kníničky. Tam se elektřina rodí z vody."
+zdroje:
+- ["Encyklopedie fyziky: Olověný akumulátor", "http://fyzika.jreichl.com/main.article/view/1707-oloveny-akumulator"]
+- ["Encyklopedie fyziky: Lithiové akumulátory", "http://fyzika.jreichl.com/main.article/view/1708-lithiove-akumulatory"]
+- ["Battery University: Charging Lithium-ion", "https://batteryuniversity.com/article/bu-409-charging-lithium-ion"]
+- ["DPMB: Lodní doprava", "https://www.dpmb.cz/"]
+- ["U.S. Fire Administration: Lithium-ion batteries, risks and response strategies", "https://www.usfa.fema.gov/a-z/lithium-ion-batteries/risks-and-response-strategies/"]

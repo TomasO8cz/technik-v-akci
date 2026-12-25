@@ -1,0 +1,205 @@
+[
+ {
+  "id": "06-zidenice",
+  "poradi": 1,
+  "nazev": "Ohmův zákon, odpor a výkon",
+  "pdf": "06-zidenice.pdf",
+  "docx": "06-zidenice.docx"
+ },
+ {
+  "id": "05-bosonohy",
+  "poradi": 2,
+  "nazev": "Bezpečnost práce a první pomoc",
+  "pdf": "05-bosonohy.pdf",
+  "docx": "05-bosonohy.docx"
+ },
+ {
+  "id": "07-lisen",
+  "poradi": 3,
+  "nazev": "Kirchhoffovy zákony a řazení rezistorů",
+  "pdf": "07-lisen.pdf",
+  "docx": "07-lisen.docx"
+ },
+ {
+  "id": "08-kohoutovice",
+  "poradi": 4,
+  "nazev": "Elektrostatika a kondenzátory",
+  "pdf": "08-kohoutovice.pdf",
+  "docx": "08-kohoutovice.docx"
+ },
+ {
+  "id": "09-bystrc",
+  "poradi": 5,
+  "nazev": "Akumulátory a nabíjení",
+  "pdf": "09-bystrc.pdf",
+  "docx": "09-bystrc.docx"
+ },
+ {
+  "id": "10-kninicky",
+  "poradi": 6,
+  "nazev": "Magnetické pole a elektromagnetická indukce",
+  "pdf": "10-kninicky.pdf",
+  "docx": "10-kninicky.docx"
+ },
+ {
+  "id": "11-malomerice-obrany",
+  "poradi": 7,
+  "nazev": "Střídavý proud, cívka, kondenzátor a rezonance",
+  "pdf": "11-malomerice-obrany.pdf",
+  "docx": "11-malomerice-obrany.docx"
+ },
+ {
+  "id": "12-brno-sever",
+  "poradi": 8,
+  "nazev": "Trojfázová soustava",
+  "pdf": "12-brno-sever.pdf",
+  "docx": "12-brno-sever.docx"
+ },
+ {
+  "id": "13-zabovresky",
+  "poradi": 9,
+  "nazev": "Elektrická měření",
+  "pdf": "13-zabovresky.pdf",
+  "docx": "13-zabovresky.docx"
+ },
+ {
+  "id": "14-jundrov",
+  "poradi": 10,
+  "nazev": "Diody, usměrňovače a napájecí zdroje",
+  "pdf": "14-jundrov.pdf",
+  "docx": "14-jundrov.docx"
+ },
+ {
+  "id": "15-kralovo-pole",
+  "poradi": 11,
+  "nazev": "Tranzistory a operační zesilovače",
+  "pdf": "15-kralovo-pole.pdf",
+  "docx": "15-kralovo-pole.docx"
+ },
+ {
+  "id": "16-chrlice",
+  "poradi": 12,
+  "nazev": "Číslicová technika",
+  "pdf": "16-chrlice.pdf",
+  "docx": "16-chrlice.docx"
+ },
+ {
+  "id": "17-reckovice-mokra-hora",
+  "poradi": 13,
+  "nazev": "Mikrokontroléry a senzory",
+  "pdf": "17-reckovice-mokra-hora.pdf",
+  "docx": "17-reckovice-mokra-hora.docx"
+ },
+ {
+  "id": "01-slatina",
+  "poradi": 14,
+  "nazev": "Topologie počítačových sítí",
+  "pdf": "01-slatina.pdf",
+  "docx": "01-slatina.docx"
+ },
+ {
+  "id": "02-cernovice",
+  "poradi": 15,
+  "nazev": "Kabeláž a síťové prvky",
+  "pdf": "02-cernovice.pdf",
+  "docx": "02-cernovice.docx"
+ },
+ {
+  "id": "03-medlanky",
+  "poradi": 16,
+  "nazev": "IP adresace a podsítě",
+  "pdf": "03-medlanky.pdf",
+  "docx": "03-medlanky.docx"
+ },
+ {
+  "id": "04-vinohrady",
+  "poradi": 17,
+  "nazev": "Wi-Fi a bezpečnost sítí",
+  "pdf": "04-vinohrady.pdf",
+  "docx": "04-vinohrady.docx"
+ },
+ {
+  "id": "18-stary-liskovec",
+  "poradi": 18,
+  "nazev": "Ochrana před úrazem elektrickým proudem",
+  "pdf": "18-stary-liskovec.pdf",
+  "docx": "18-stary-liskovec.docx"
+ },
+ {
+  "id": "19-novy-liskovec",
+  "poradi": 19,
+  "nazev": "Domovní instalace a jištění",
+  "pdf": "19-novy-liskovec.pdf",
+  "docx": "19-novy-liskovec.docx"
+ },
+ {
+  "id": "20-oresin",
+  "poradi": 20,
+  "nazev": "Vedení, průřezy a úbytek napětí",
+  "pdf": "20-oresin.pdf",
+  "docx": "20-oresin.docx"
+ },
+ {
+  "id": "21-utechov",
+  "poradi": 21,
+  "nazev": "Ochrana před bleskem a přepětím",
+  "pdf": "21-utechov.pdf",
+  "docx": "21-utechov.docx"
+ },
+ {
+  "id": "22-zebetin",
+  "poradi": 22,
+  "nazev": "Inteligentní elektroinstalace",
+  "pdf": "22-zebetin.pdf",
+  "docx": "22-zebetin.docx"
+ },
+ {
+  "id": "23-brno-jih",
+  "poradi": 23,
+  "nazev": "Transformátory a rozvod energie",
+  "pdf": "23-brno-jih.pdf",
+  "docx": "23-brno-jih.docx"
+ },
+ {
+  "id": "24-jehnice",
+  "poradi": 24,
+  "nazev": "Asynchronní motory, stykače a PLC",
+  "pdf": "24-jehnice.pdf",
+  "docx": "24-jehnice.docx"
+ },
+ {
+  "id": "25-komin",
+  "poradi": 25,
+  "nazev": "Trakce a výkonová elektronika",
+  "pdf": "25-komin.pdf",
+  "docx": "25-komin.docx"
+ },
+ {
+  "id": "26-turany",
+  "poradi": 26,
+  "nazev": "Fotovoltaika",
+  "pdf": "26-turany.pdf",
+  "docx": "26-turany.docx"
+ },
+ {
+  "id": "27-ivanovice",
+  "poradi": 27,
+  "nazev": "Elektromobilita a nabíjení",
+  "pdf": "27-ivanovice.pdf",
+  "docx": "27-ivanovice.docx"
+ },
+ {
+  "id": "28-bohunice",
+  "poradi": 28,
+  "nazev": "Záložní napájení",
+  "pdf": "28-bohunice.pdf",
+  "docx": "28-bohunice.docx"
+ },
+ {
+  "id": "29-brno-stred",
+  "poradi": 29,
+  "nazev": "Světelná technika a velké opakování",
+  "pdf": "29-brno-stred.pdf",
+  "docx": "29-brno-stred.docx"
+ }
+]
