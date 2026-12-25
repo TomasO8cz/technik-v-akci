@@ -105,7 +105,7 @@ def text(s, h, x=0.0, z=0.0, anchor="c"):
 
 # ---------- síť ----------
 class Mesh:
-    """Síť. Každý trojúhelník patří do skupiny (kar, sklo, dv0…, kolo, podvozek, valec, celo, dal, int).
+    """Síť. Každý trojúhelník patří do skupiny (kar, sklo, dv0…, kolo, podvozek, mech, valec, celo, dal, int).
     Skupiny s "+" jsou jen v rozloženém modelu zblízka, ostatní tvoří dosavadní model z jednoho kusu."""
     def __init__(s):
         s.v, s.f, s.m, s.n, s.t = [], [], [], [], []
@@ -751,9 +751,10 @@ def bellows(M, xa, xb, w, z0, z1, r=0.22, folds=9, d=0.045, mat="mech", drum=Tru
     for a, b in zip(rows[:-1], rows[1:]):
         if xb > xa:
             a, b = b, a
-        for i in range(len(a)):
-            j = (i + 1) % len(a)
-            M.quad(a[i], b[i], b[j], a[j], mat)
+        with M.skup("mech"):                          # zblízka je měch samostatný ohebný díl (mech.py)
+            for i in range(len(a)):
+                j = (i + 1) % len(a)
+                M.quad(a[i], b[i], b[j], a[j], mat)
     if drum:
         old, M.sk = M.sk, "valec"
         R = w - 0.16

@@ -3,6 +3,7 @@ import json, os, sys, struct, io, contextlib
 import numpy as np
 import bpy
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
 def hlavicka(p):
@@ -39,6 +40,33 @@ def nacti(p):
     bad = (np.einsum("ij,ij->i", n.sum(1), pn) < 0).mean()
     if bad > .002: e.append(f"obrácené normály {bad:.2%}")
     return V, len(me.polygons), [m.name for m in me.materials], e
+
+
+def mech(v):
+    """Měchy: váhy na koncích, délka podle mezery, ohnutí kostí musí odpovídat vzorci a konce sedět na článcích."""
+    from mathutils import Matrix
+    from mech import ohni
+    e = []
+    for n, q in enumerate(v["klouby"]):
+        a, b = (v["clanky"][k] for k in q["clanky"])
+        if abs(q["osa_predni_cm"][0] + a["delka_cm"] / 2 + a["mezera_cm"] / 2) > 1.1 or abs(q["osa_zadni_cm"][0] - b["delka_cm"] / 2 - a["mezera_cm"] / 2) > 1.1: e.append(f"kloub {n}: osa není uprostřed mezery")
+        V, t, m, x = nacti(q["mech"])
+        e += [f"{q['mech']}: {y}" for y in x]
+        ob = next(o for o in bpy.data.objects if o.type == "MESH"); ao = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+        u = np.zeros(len(V))
+        lay = ob.data.uv_layers["ohyb"].data
+        for l in ob.data.loops:
+            u[l.vertex_index] = lay[l.index].uv[0]
+        if abs(np.ptp(V[:, 0]) - q["delka_mechu_cm"]) > .2 or abs(q["delka_mechu_cm"] - a["mezera_cm"]) > 1.1: e.append(f"{q['mech']}: délka {np.ptp(V[:, 0]):.1f}")
+        if u[V[:, 0] > V[:, 0].max() - .1].max() > .001 or u[V[:, 0] < V[:, 0].min() + .1].min() < .999: e.append(f"{q['mech']}: váhy na koncích")
+        pb = ao.pose.bones["zadni"]
+        pb.matrix = ao.matrix_world.inverted() @ Matrix.Rotation(-np.radians(30), 4, "Z") @ ao.matrix_world @ pb.bone.matrix_local
+        bpy.context.view_layer.update()
+        ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        W = np.array([ob.matrix_world @ x.co for x in ev.data.vertices])
+        f = np.array([1, -1, 1])
+        if np.abs(W - ohni(V * f, u, 30) * f).max() > .05: e.append(f"{q['mech']}: kosti neodpovídají vzorci")
+    return e
 
 
 def rozlozeny(c, V, vpredu, vzadu):
@@ -100,4 +128,8 @@ if __name__ == "__main__":
                 e += e2
             chyb += bool(e)
             print(f"{c['fbx']:22} délka {hi[0]-lo[0]:7.1f}  šířka {np.ptp(skrin[:,1]):6.1f}  výška {hi[2]:6.1f}  zem {lo[2]:5.1f}  troj. {t:6d}  z dílů {T:6d}  mat. {len(m):2d}  {'CHYBA: ' + '; '.join(e) if e else 'v pořádku'}", flush=True)
+        if "klouby" in v and "--jen-celek" not in sys.argv:
+            e = mech(v)
+            chyb += bool(e)
+            print(f"{v['id']:9} měchy: {len(v['klouby'])}  {'CHYBA: ' + '; '.join(e) if e else 'v pořádku'}", flush=True)
     sys.exit(bool(chyb))

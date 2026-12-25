@@ -10,10 +10,11 @@ def silnicni(zd, st, pr, delka, zadni=None, **k):
     o = dict(typ_kabiny="bus", sed={"L": 2, "R": 2}, tyc="zluta")
     o.update(k)
     lav = [(zd - .62, y, 0) for y in (-.90, -.45, 0, .45, .90)]
-    zad = dict(podlaha=[(-1, zd - .08, .78), (zd - .08, 40, .36)], navic=lav, stani={"L": [st] if st and st[1] < (zadni or 99) else []}, **o)
+    vz = (-1, zd - .08)                              # vedle zadní lavice žádná další sedadla
+    zad = dict(podlaha=[(-1, zd - .08, .78), (zd - .08, 40, .36)], navic=lav, stani={"L": [vz] + ([st] if zadni is None else []), "R": [vz]}, **o)
     if zadni is None:
         return [dict(zad, kabina=pr)]
-    return [dict(podlaha=[(0, 40, .36)], kabina=pr, stani={"L": [st]}, **o), dict(zad, stani={})]
+    return [dict(podlaha=[(0, 40, .36)], kabina=pr, stani={"L": [st]}, **o), zad]
 
 
 # trolejbusy a městské autobusy
@@ -33,13 +34,13 @@ I["27tr"] = silnicni(1.08, (10.3, 12.0), 16.16, 18, 7)
 I["citelis"] = silnicni(.95, (5.4, 7.1), 10.05, 12)
 # linkové vozy: vzadu za středními dveřmi zvýšená podlaha
 I["crossway"] = [dict(podlaha=[(-1, 3.9, .86), (3.9, 4.25, .61), (4.25, 40, .36)], kabina=10.15, typ_kabiny="bus", sed={"L": 2, "R": 2}, sedak="sedak2", tyc="zluta",
-                      schody=[(.28, .36), (.26, .61)], stani={"L": [(4.4, 6.2)]}, navic=[(.62, y, 0) for y in (-.90, -.45, 0, .45, .90)])]
+                      schody=[(.28, .36), (.26, .61)], stani={"L": [(-1, 1.2), (4.4, 6.2)], "R": [(-1, 1.2)]}, navic=[(.62, y, 0) for y in (-.90, -.45, 0, .45, .90)])]
 I["icn95"] = [dict(podlaha=[(-1, 3.75, .86), (3.75, 4.1, .61), (4.1, 40, .36)], kabina=7.80, typ_kabiny="bus", sed={"L": 2, "R": 2}, sedak="sedak2", tyc="zluta",
-                   stani={"L": [(4.2, 5.8)]}, navic=[(.62, y, 0) for y in (-.90, -.45, 0, .45, .90)])]
+                   stani={"L": [(-1, 1.2), (4.2, 5.8)], "R": [(-1, 1.2)]}, navic=[(.62, y, 0) for y in (-.90, -.45, 0, .45, .90)])]
 
 # nízkopodlažní šaliny
 I["13t"] = [
-    dict(podlaha=[(0, 40, .46)], kabina=28.55, sed={"L": 1, "R": 2}),
+    dict(podlaha=[(0, 40, .46)], kabina=29.06, sed={"L": 1, "R": 2}),
     dict(podlaha=[(0, 40, .36)], sed={"L": 2, "R": 1}),
     dict(podlaha=[(0, 40, .46)], sed={"L": 1, "R": 2}),
     dict(podlaha=[(0, 40, .36)], sed={"L": 2, "R": 1}),
@@ -75,7 +76,7 @@ I["t3"] = [tatra([(-1, 40, .90)], kabina=12.98, kabina_l=12.02, tyc="tyc", sedak
 I["t6a5"] = [tatra([(-1, 40, .90)], kabina=13.72, kabina_l=12.72, tyc="oranzova", sedak="sed_skorepina")]
 I["variolf"] = [tatra(snizena(5.6, 9.4), kabina=14.06, kabina_l=13.02)]
 I["variolf2"] = [tatra(snizena(13.3, 16.9), kabina=21.59, kabina_l=20.58), tatra(snizena(5.6, 9.4))]
-I["kt8"] = [tatra([(-1, 40, .90)], kabina=29.13, sed={"L": 1, "R": 1}), tatra(snizena(13.4, 16.9, .90)), tatra([(-1, 40, .90)], kabina=29.13)]
+I["kt8"] = [tatra([(-1, 40, .90)], kabina=29.13, sed={"L": 1, "R": 1}, ridic_x=.30), tatra(snizena(13.4, 16.9, .90)), tatra([(-1, 40, .90)], kabina=29.13, ridic_x=.30)]
 I["kt8n"] = [tatra([(-1, 40, .90)], kabina=29.00, sedak="sedak"), tatra(snizena(13.4, 16.9, .90), sedak="sedak"), tatra([(-1, 40, .90)], kabina=29.00, sedak="sedak")]
 _k3 = dict(schody=[(.30, .30), (.28, .58)])
 I["k3rn"] = [tatra([(-1, 40, .86)], kabina=27.25, kabina_l=26.22, **_k3), tatra(snizena(12.4, 15.9), **_k3), tatra([(-1, 40, .86)], **_k3)]

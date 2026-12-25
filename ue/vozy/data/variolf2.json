@@ -528,9 +528,9 @@
      0
     ],
     "trojuhelniku": {
-     "karoserie": 22455,
+     "karoserie": 22071,
      "skla": 2952,
-     "interier": 7772
+     "interier": 7724
     }
    }
   },
@@ -1093,9 +1093,9 @@
      ]
     ],
     "trojuhelniku": {
-     "karoserie": 21213,
+     "karoserie": 20829,
      "skla": 2966,
-     "interier": 7460
+     "interier": 7236
     }
    }
   }
@@ -1114,5 +1114,48 @@
   "sirka": 112,
   "vyska": 23
  },
- "pocet_2025": 32
+ "pocet_2025": 32,
+ "razeni": [
+  {
+   "clanek": 1,
+   "zpusob": "na_trati",
+   "body_cm": [
+    588.0,
+    -162.0
+   ]
+  },
+  {
+   "clanek": 0,
+   "zpusob": "za_kloub",
+   "soused": 1,
+   "bod_cm": 161.0
+  }
+ ],
+ "klouby": [
+  {
+   "clanky": [
+    0,
+    1
+   ],
+   "osa_predni_cm": [
+    -585.0,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    587.5,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 1172.5,
+   "delka_mechu_cm": 93.0,
+   "mech": "detail/variolf2_mech1.fbx",
+   "trojuhelniku": 904,
+   "podlaha_cm": 86,
+   "pruchod_cm": [
+    104,
+    196
+   ]
+  }
+ ]
 }

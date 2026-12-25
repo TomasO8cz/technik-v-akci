@@ -738,15 +738,15 @@
      ]
     ],
     "ridic_cm": [
-     455,
+     461,
      -10,
      132,
      0
     ],
     "trojuhelniku": {
-     "karoserie": 18571,
+     "karoserie": 18123,
      "skla": 1013,
-     "interier": 5662
+     "interier": 5614
     }
    }
   },
@@ -1255,9 +1255,9 @@
      ]
     ],
     "trojuhelniku": {
-     "karoserie": 5220,
+     "karoserie": 4324,
      "skla": 132,
-     "interier": 2872
+     "interier": 2476
     }
    }
   },
@@ -1995,15 +1995,15 @@
      ]
     ],
     "ridic_cm": [
-     -455,
+     -461,
      10,
      132,
      180
     ],
     "trojuhelniku": {
-     "karoserie": 18571,
+     "karoserie": 18123,
      "skla": 1013,
-     "interier": 5662
+     "interier": 5562
     }
    }
   }
@@ -2024,5 +2024,79 @@
  },
  "obousmerna": true,
  "delka_se_sprahly_cm": 3124,
- "pocet_2025": 22
+ "pocet_2025": 22,
+ "razeni": [
+  {
+   "clanek": 1,
+   "zpusob": "na_trati",
+   "body_cm": [
+    375.0,
+    -375.0
+   ]
+  },
+  {
+   "clanek": 2,
+   "zpusob": "za_kloub",
+   "soused": 1,
+   "bod_cm": -155.0
+  },
+  {
+   "clanek": 0,
+   "zpusob": "za_kloub",
+   "soused": 1,
+   "bod_cm": 155.0
+  }
+ ],
+ "klouby": [
+  {
+   "clanky": [
+    0,
+    1
+   ],
+   "osa_predni_cm": [
+    -595.0,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    375.0,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 970.0,
+   "delka_mechu_cm": 100.0,
+   "mech": "detail/kt8_mech1.fbx",
+   "trojuhelniku": 988,
+   "podlaha_cm": 90,
+   "pruchod_cm": [
+    104,
+    198
+   ]
+  },
+  {
+   "clanky": [
+    1,
+    2
+   ],
+   "osa_predni_cm": [
+    -375.0,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    595.0,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 970.0,
+   "delka_mechu_cm": 100.0,
+   "mech": "detail/kt8_mech1.fbx",
+   "trojuhelniku": 988,
+   "podlaha_cm": 90,
+   "pruchod_cm": [
+    104,
+    198
+   ]
+  }
+ ]
 }

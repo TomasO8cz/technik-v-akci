@@ -508,9 +508,9 @@
      0
     ],
     "trojuhelniku": {
-     "karoserie": 18914,
+     "karoserie": 18658,
      "skla": 1428,
-     "interier": 5986
+     "interier": 5978
     }
    }
   },
@@ -855,9 +855,9 @@
      ]
     ],
     "trojuhelniku": {
-     "karoserie": 3594,
+     "karoserie": 2954,
      "skla": 236,
-     "interier": 3357
+     "interier": 2857
     }
    }
   },
@@ -1371,9 +1371,9 @@
      ]
     ],
     "trojuhelniku": {
-     "karoserie": 15082,
+     "karoserie": 14826,
      "skla": 1462,
-     "interier": 5497
+     "interier": 5437
     }
    }
   }
@@ -1385,5 +1385,79 @@
   "sirka": 152,
   "vyska": 24
  },
- "pocet_2025": 4
+ "pocet_2025": 4,
+ "razeni": [
+  {
+   "clanek": 1,
+   "zpusob": "na_trati",
+   "body_cm": [
+    388.0,
+    -393.0
+   ]
+  },
+  {
+   "clanek": 2,
+   "zpusob": "za_kloub",
+   "soused": 1,
+   "bod_cm": -104.0
+  },
+  {
+   "clanek": 0,
+   "zpusob": "za_kloub",
+   "soused": 1,
+   "bod_cm": 106.0
+  }
+ ],
+ "klouby": [
+  {
+   "clanky": [
+    0,
+    1
+   ],
+   "osa_predni_cm": [
+    -540.0,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    379.0,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 919.0,
+   "delka_mechu_cm": 96.0,
+   "mech": "detail/k3rn_mech1.fbx",
+   "trojuhelniku": 800,
+   "podlaha_cm": 86,
+   "pruchod_cm": [
+    104,
+    192
+   ]
+  },
+  {
+   "clanky": [
+    1,
+    2
+   ],
+   "osa_predni_cm": [
+    -379.5,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    541.5,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 921.0,
+   "delka_mechu_cm": 97.0,
+   "mech": "detail/k3rn_mech2.fbx",
+   "trojuhelniku": 800,
+   "podlaha_cm": 86,
+   "pruchod_cm": [
+    104,
+    192
+   ]
+  }
+ ]
 }

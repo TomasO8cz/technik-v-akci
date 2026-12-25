@@ -11,6 +11,8 @@ from postav import OUT, VOZY
 from vozy_lib import Mesh, _road_wheel, _dvojkoli, _ram_podvozku
 from interier import Interier
 from interiery import INTERIERY
+import mech as Me
+from jizda import razeni
 
 DET, DILY = os.path.join(OUT, "detail"), os.path.join(OUT, "dily")
 
@@ -86,14 +88,42 @@ def otoceni(xs):
     return (lambda x, y, a=0: (x, y, a)) if xs is None else (lambda x, y, a=0: (2 * xs - x, -y, a + 180))
 
 
+def osy_kloubu(v, Is):
+    """Kloub mezi článkem k a k + 1: osa uprostřed mezery, výška podlahy, parametry měchu. Zapíše je i do interiérů obou článků."""
+    o = []
+    for k, (a, b) in enumerate(zip(v.clanky[:-1], v.clanky[1:])):
+        xo = (a.x0 + b.x1) / 2
+        q = []
+        for c, I, x in ((a, Is[k], a.x0), (b, Is[k + 1], b.x1)):
+            M, xs = c.M.zdroj or (c.M, None)
+            zd = x if xs is None else 2 * xs - x      # totéž místo ve zdrojové síti
+            r = next(r for r in M.klouby if abs(r["xa"] - zd) < .03)
+            q.append((I, zd, xo if xs is None else 2 * xs - xo, r, I.zf(zd), I.k.get("pruchod", .66), r["mat"]))
+        zk = min(t[4] for t in q)
+        tocna = 0 if q[0][4] <= q[1][4] else 1        # točna patří článku s nižší podlahou
+        for j, (I, zd, xz, r, z, wo, _) in enumerate(q):
+            I.osy[zd] = dict(x=xz, z=zk, tocna=j == tocna)
+        r = q[0][3]
+        wo = min(t[5] for t in q)
+        ram = next((("bila", abs(t["xb"] - t["xa"])) for M in (a.M, b.M) for t in M.klouby if t["mat"] == "bila"), None)
+        zs = min(min(t[4] + 2.08, t[0].z_strop - .04) for t in q)
+        o.append(dict(k=k, x=xo, L=a.x0 - b.x1, w=r["w"], z0=r["z0"], z1=r["z1"], r=r["r"], mat=r["mat"], wo=wo, zp=zk - .01, zs=zs, zk=zk, ram=ram))
+    return o
+
+
 def rozloz(v):
     """Postaví interiéry a rozdělí vůz na díly: [(článek, díly, záznam)]."""
     sp = INTERIERY[v.id]
     kridla, out = {}, []
+    Is = []
+    for k, c in enumerate(v.clanky):
+        M, xs = c.M.zdroj or (c.M, None)
+        Is.append(Interier(M, sp[min(k, len(sp) - 1)], c.info))
+    v.osy, v.interiery = osy_kloubu(v, Is), Is
     for k, c in enumerate(v.clanky):
         zdroj, xs = c.M.zdroj or (c.M, None)
         M = zdroj
-        I = Interier(M, sp[min(k, len(sp) - 1)], c.info).postav()
+        I = Is[k].postav()
         ot = otoceni(xs)
         def sit(f):
             K = M.cast(f)
@@ -151,6 +181,26 @@ def rozloz(v):
     return out, kridla
 
 
+def klouby(v, r):
+    """Uloží měchy a vrátí záznam kloubů: osa v soustavě obou článků, pevné vzdálenosti, měch, průchod."""
+    hot, o = {}, []
+    for q in v.osy:
+        k = q["k"]
+        a, b = v.clanky[k], v.clanky[k + 1]
+        par = tuple(round(q[t], 3) for t in ("L", "w", "z0", "z1", "r", "wo", "zp", "zs")) + (q["mat"], q["ram"])
+        if par not in hot:
+            nm = f"{v.id}_mech{len(hot) + 1}"
+            M, U = Me.mech(q["L"], q["w"], q["z0"], q["z1"], q["r"], q["mat"], q["wo"] + .10, q["zp"], q["zs"], q["ram"])
+            ob, ao = Me.objekt(M, U, nm)
+            Me.uloz(ob, ao, os.path.join(DET, nm + ".fbx"))
+            hot[par] = (nm, len(ob.data.polygons))
+        xa, xb = (a.x0 + a.x1) / 2, (b.x0 + b.x1) / 2
+        o.append(dict(clanky=[k, k + 1], osa_predni_cm=[round((q["x"] - xa) * 100, 1), 0, 0], osa_zadni_cm=[round((q["x"] - xb) * 100, 1), 0, 0],
+                      roztec_pocatku_cm=round((xa - xb) * 100, 1), delka_mechu_cm=round(q["L"] * 100, 1),
+                      mech=f"detail/{hot[par][0]}.fbx", trojuhelniku=hot[par][1], podlaha_cm=round(q["zk"] * 100), pruchod_cm=[round(2 * q["wo"] * 100), round((q["zs"] - q["zk"]) * 100)]))
+    return o
+
+
 def main():
     import export as E
     a = sys.argv[1:]
@@ -163,6 +213,7 @@ def main():
         E.reset()
         pj = os.path.join(OUT, "data", i + ".json")
         r = json.load(open(pj))
+        r.pop("klouby", None)
         for f in os.listdir(DET):
             if f.startswith(i + "_") and f.endswith(".fbx") and not any(o != i and o.startswith(i) and f.startswith(o + "_") for o in VOZY):
                 os.remove(os.path.join(DET, f))
@@ -196,6 +247,9 @@ def main():
             det["trojuhelniku"] = tri
             cz["detail"] = det
             soucet.append(tri)
+        if v.osy:
+            r["klouby"] = klouby(v, r)
+        r["razeni"] = razeni(r)
         json.dump(r, open(pj, "w"), ensure_ascii=False, indent=1)
         print(i, soucet, "křídel", len(kridla), "sedadel", sum(len(z["sedadla_cm"]) for _, _, z in casti), f"{time.time() - t:.1f} s", flush=True)
     postav.katalog()

@@ -777,5 +777,15 @@
   "vyska": 26
  },
  "delka_se_sprahly_cm": 1510,
- "pocet_2025": 41
+ "pocet_2025": 41,
+ "razeni": [
+  {
+   "clanek": 0,
+   "zpusob": "na_trati",
+   "body_cm": [
+    311,
+    -316
+   ]
+  }
+ ]
 }

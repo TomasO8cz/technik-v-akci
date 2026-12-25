@@ -63,6 +63,8 @@ class Interier:
         s.S = S = M.plaste[0]
         s.sed = []                                   # místa k sezení: x, y, z, natočení (stupně, 0 = po směru)
         s.info = clanek
+        s.osy = {}                                   # osy kloubů: {x čela článku: x osy, z podlahy, točna}, doplní detail.py
+        s.poch, s.prek, s.svisle = [], [], []        # pro chůzi: (x0, x1, y0, y1, z), (x0, x1, y0, y1, z0, z1, druh), svislé tyče (x, y)
         # rovná část karoserie (mimo zaoblená čela)
         r = S.px[S.py >= .97 * S.w]
         s.r0, s.r1 = (S.x0 if "r" not in S.cab else float(r.min())), (S.x1 if "f" not in S.cab else float(r.max()))
@@ -141,6 +143,9 @@ class Interier:
             for j in jamy:
                 p = p.difference(j)
             M.flat(p, z, True, "int_podlaha")
+            if b > S.x0 and a < S.x1:
+                s.poch.append((max(a, S.x0), min(b, S.x1), T - S.w, S.w - T, z))
+        s.poch += s.stupne
         for (a, b, z), (c, d, y) in zip(s.podl[:-1], s.podl[1:]):
             if abs(z - y) < .01:
                 continue
@@ -154,6 +159,7 @@ class Interier:
     def schody(s):
         """Schody u dveří vysokopodlažních vozů: [(hloubka, výška)] od dveří dovnitř."""
         S, M, o = s.S, s.M, []
+        s.stupne = []
         for (on, (x0, x1)), i in s.dv.items():
             st = s.k.get("schody")
             zp = s.zf((x0 + x1) / 2)
@@ -162,6 +168,7 @@ class Interier:
                 y = sg * (S.w - .045)
                 q = [(x0, y, i["z0"] - .03), (x1, y, i["z0"] - .03), (x1, y, zp + .001), (x0, y, zp + .001)]
                 M.quad(*(q if sg < 0 else q[::-1]), "int_podlaha")
+                s.stupne.append((x0, x1, *sorted((sg * (S.w - T - .01), sg * (S.w + .02))), zp))
                 continue
             y = S.w - .05
             hl = sum(h for h, _ in st)
@@ -170,6 +177,7 @@ class Interier:
             for (h, z), zz in zip(st, [z for _, z in st[1:]] + [zp]):
                 y0, y1 = sorted((sg * y, sg * (y - h)))
                 M.flat(box(a, y0, b, y1), z, True, "int_podlaha")
+                s.stupne.append((a, b, *(sorted((sg * (S.w + .02), sg * (y - h))) if z == st[0][1] else (y0, y1)), z))
                 yy = sg * (y - h)
                 q = [(a, yy, z), (b, yy, z), (b, yy, zz), (a, yy, zz)]
                 M.quad(*(q if sg < 0 else q[::-1]), "int_podlaha")
@@ -186,17 +194,20 @@ class Interier:
 
     def podbehy(s):
         S, M = s.S, s.M
-        s.boxy = []
+        s.boxy, s.uzke = [], (0, 0)
         for p in M.podbehy:
             x, r, sg = p["x"], p["r"], p["strana"]
             z = p["zc"] + r + .05
             a, b = x - r - .05, x + r + .05
             on = "L" if sg > 0 else "R"
-            y0, y1 = sorted((sg * (S.w - .04), sg * min(p["w"] - p["hloubka"] - .03, s.vnitrni(on))))
+            uzky = s.k.get("typ_kabiny") == "bus" and s.kp is not None and sg < 0 and x > s.kp - 1.8
+            y0, y1 = sorted((sg * (S.w - .04), sg * min(p["w"] - p["hloubka"] - .03, S.w - .60 if uzky else s.vnitrni(on))))
+            if uzky:                                 # vpravo u kabiny jen jedno sedadlo, ať se dá projít k předním dveřím
+                s.uzke = (a, b)
             f = s.zf(x)
             if z > f + .03:
                 skrin(M, a, b, y0, y1, f - .01, z, sg, "int_stena")
-                s.boxy.append((on, a, b, z))
+                s.boxy.append((on, a, b, z)); s.prek.append((a, b, y0, y1, f, z, "podbeh"))
         for p in M.podvozky:                         # nízkopodlažní šaliny: skříně nad koly podvozků
             base, R = p["klic"][:2]
             f = s.zf(p["x"])
@@ -206,12 +217,12 @@ class Interier:
                 for on, sg in (("L", 1), ("R", -1)):
                     y0, y1 = sorted((sg * (S.w - .05), sg * min(.58, s.vnitrni(on))))
                     skrin(M, a, b, y0, y1, f - .01, z, sg, "int_stena")
-                    s.boxy.append((on, a, b, z))
+                    s.boxy.append((on, a, b, z)); s.prek.append((a, b, y0, y1, f, z, "podbeh"))
         for on, a, b, d, z in s.k.get("boxy", ()):    # skříně navíc (motor, výzbroj): strana, x0, x1, hloubka, výška
             sg = 1 if on == "L" else -1
             y0, y1 = sorted((sg * (S.w - .05), sg * (S.w - .05 - d)))
             skrin(M, a, b, y0, y1, s.zf((a + b) / 2) - .01, z, sg, "int_stena")
-            s.boxy.append((on, a, b, z))
+            s.boxy.append((on, a, b, z)); s.prek.append((a, b, y0, y1, s.zf((a + b) / 2), z, "podbeh"))
 
     def strop(s):
         S, M = s.S, s.M
@@ -266,41 +277,24 @@ class Interier:
             u, v = sorted((x - d * .005, x - d * .07))
             p = rez(S, z, s.z_okno + .02).union(Polygon(s.prof + [(-1.0, s.z_okno), (1.0, s.z_okno)]).buffer(0)).difference(otvor)
             deska_x(M, p, u, v, "int_stena")
-        for c in M.klouby:
-            xa, xb = c["xa"], c["xb"]
-            z = s.zf(xa)
-            zo = min(z + 2.08, s.z_strop - .04)
-            wi = wo + .10
-            # vnitřní měch: vlnovec otočený dovnitř
-            n = max(3, int(abs(xb - xa) / .09))
+            for sg in (1, -1):
+                s.prek.append((u, v, *sorted((sg * wo, sg * S.w)), z, z + 2.0, "stena"))
+        for x, o in s.osy.items():                   # podlaha v kloubu: pás článku až k ose, v ose točna
+            z, zk, xo, wi = s.zf(x), o["z"], o["x"], wo + .10
+            d = 1 if xo > x else -1
+            xe = x - d * .02
+            q = [(xe, -wi, z), (xo, -wi, zk), (xo, wi, zk), (xe, wi, z)]
+            M.quad(*(q if d > 0 else q[::-1]), "int_podlaha")
+            n = max(1, round((z - zk) / .03))        # pro chůzi: rampa po schůdcích
             for i in range(n):
-                u, v = xa + (xb - xa) * i / n, xa + (xb - xa) * (i + 1) / n
-                m = (u + v) / 2
-                for (x0, i0), (x1, i1) in (((u, 0), (m, .035)), ((m, .035), (v, 0))):
-                    A = [(-wi + i0, z), (-wi + i0, zo - .16), (-wi + .16 + i0, zo - i0), (wi - .16 - i0, zo - i0), (wi - i0, zo - .16), (wi - i0, z)]
-                    B = [(-wi + i1, z), (-wi + i1, zo - .16), (-wi + .16 + i1, zo - i1), (wi - .16 - i1, zo - i1), (wi - i1, zo - .16), (wi - i1, z)]
-                    for k in range(5):
-                        q = [(x0, *A[k]), (x0, *A[k + 1]), (x1, *B[k + 1]), (x1, *B[k])]
-                        M.quad(*(q if x1 < x0 else q[::-1]), "int_tmava")
-            # točna
-            L = abs(xb - xa)
-            u, v = sorted((xa - (.02 if xb > xa else -.02), xb))
-            M.flat(box(u, -wi, v, wi), z, True, "int_podlaha")
-            if c["valec"]:
-                R = wi
-                k = [(xb + R * math.cos(t), R * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
-                M.flat(Polygon(k), z + .008, True, "kov")
-                M.flat(Polygon([(xb + (R - .03) * (px - xb) / R, (R - .03) * py / R) for px, py in k]), z + .011, True, "int_podlaha")
-                # boční krytky, aby v oblouku nebyla mezi polovinami měchu škvíra
-                R2 = wi + .14
-                am = math.acos(min(.95, min(L, .25) / R2))
-                for sg in (1, -1):
-                    a = np.linspace(am, math.pi - am, 9)
-                    for t0, t1 in zip(a[:-1], a[1:]):
-                        p0, p1 = (xb + R2 * math.cos(t0), sg * R2 * math.sin(t0)), (xb + R2 * math.cos(t1), sg * R2 * math.sin(t1))
-                        q = [(*p0, z - .03), (*p1, z - .03), (*p1, zo + .1), (*p0, zo + .1)]
-                        M.quad(*q, "int_tmava"); M.quad(*q[::-1], "int_tmava")
-                M.flat(Polygon([(xb + R2 * (px - xb) / R, R2 * py / R) for px, py in k]).intersection(box(xb - min(L, .27), -3, xb + min(L, .27), 3)), zo + .02, False, "int_tmava")
+                a, b = sorted((xe + (xo - xe) * i / n, xe + (xo - xe) * (i + 1) / n))
+                s.poch.append((a, b, -wi, wi, z + (zk - z) * (i + .5) / n))
+            for sg in (1, -1):
+                s.prek.append((min(x, xo), max(x, xo), *sorted((sg * wi, sg * (wi + .10))), zk, zk + 2.0, "mech"))
+            if o["tocna"]:
+                k = [(xo + wi * math.cos(t), wi * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
+                M.flat(Polygon(k), zk + .008, True, "kov")
+                M.flat(Polygon([(xo + (wi - .03) * (px - xo) / wi, (wi - .03) * py / wi) for px, py in k]), zk + .011, True, "int_podlaha")
 
     # --- sedadla ---
     def sedadlo(s, x, y, z, yaw, mat, zz=.45, sirka=.44, madlo=0):
@@ -325,6 +319,8 @@ class Interier:
             n = M.n[j]
             M.n[j] = np.array((n[0] * c - n[1] * q, n[0] * q + n[1] * c, n[2]))
         s.sed.append((x, y, z + zz, yaw))
+        q = [(x + a * c - b * q, y + a * q + b * c) for a, b in ((-.32, -sirka / 2), (.21, sirka / 2))]
+        s.prek.append((*sorted((q[0][0], q[1][0])), *sorted((q[0][1], q[1][1])), z, z + zz + .58, "sedadlo"))
 
     def volno(s, on):
         """Volné úseky u stěny: mezi dveřmi, skříněmi, klouby a příčkami."""
@@ -368,7 +364,8 @@ class Interier:
                     m = max(1, int((b - a + .1) / .76))
                     d = (b - a) / m
                     if m == 1 and b - a > 1.0:
-                        for x, y in ((a + .27, 180), (b - .27, 0)):
+                        q = max(.18, min(.27, (b - a - .66) / 2))      # opěradla zády k sobě se nesmí křížit
+                        for x, y in ((a + q, 180), (b - q, 0)):
                             mista.append((x, z, .30, y))
                     else:
                         for i in range(m):
@@ -376,9 +373,10 @@ class Interier:
             for q in mista:
                 x, z, zz = q[:3]
                 yaw = q[3] if len(q) > 3 else 180 if any(u <= x <= v for u, v in k.get("otoc", ())) else 0
-                for j in range(n):
+                m = 1 if on == "R" and s.uzke[0] < x < s.uzke[1] else n
+                for j in range(m):
                     s.sedadlo(x, sg * (w - .22 - .455 * j), z, yaw, mat, zz, madlo=1)
-                s.uvnitr.append((on, x - (.31 if yaw == 0 else -.31), sg * (w - .455 * n + .0), z))
+                s.uvnitr.append((on, x - (.31 if yaw == 0 else -.31), sg * (w - .455 * m + .0), z))
         for x, y, yaw in k.get("navic", ()):
             s.sedadlo(x, y, s.zf(x), yaw, mat)
 
@@ -409,6 +407,7 @@ class Interier:
                     z = s.zf(x)
                     y0, y1 = sorted((sg * (w - .02), sg * (w - .44)))
                     M.box(x - .012, x + .012, y0, y1, z + .12, z + .95, "int_stena")
+                    s.prek.append((x - .015, x + .015, y0, y1, z, z + .98, "zastena"))
                     M.box(x - .015, x + .015, y0, y1, z + .95, z + .98, mat)
             if x1 - x0 > 1.1 and s.zf((x0 + x1) / 2) < .6:
                 svis.append(((x0 + x1) / 2, sg * (w - .75)))
@@ -418,6 +417,7 @@ class Interier:
                 svis.append((x, y)); last[on] = x
         for x, y in svis:
             M.tube([(x, y, s.zf(x)), (x, y, zs - .0)], .017, mat, 7, cap=False)
+            s.svisle.append((x, y))
         # označovač jízdenek u dveří
         for (on, (x0, x1)), i in s.dv.items():
             sg = 1 if on == "L" else -1
@@ -453,11 +453,12 @@ class Interier:
             # příčka
             p = rez(S, z, s.z_okno).union(Polygon(s.prof + [(-1.0, s.z_okno - .001), (1.0, s.z_okno - .001)]).buffer(0))
             if typ == "bus":                         # řidič vlevo, vpravo volný průchod
-                p = p.intersection(box(-.12, 0, 9, 9))
+                p = p.intersection(box(.06, 0, 9, 9))
                 otvor = rnd(box(.15, z + 1.15, 1.02, min(z + 1.95, s.z_strop - .15)), .05)
             else:
                 otvor = rnd(box(-.98, z + 1.05, -.42, z + 1.92), .05).union(rnd(box(-.30, z + 1.05, .30, z + 1.92), .05)).union(rnd(box(.42, z + 1.05, .98, z + 1.92), .05))
             a, b = sorted((x, x + d * .04))
+            zh = z + 2.0
             kl = s.kl if key == "f" and s.kl is not None and s.kl < s.kp else None
             if kl is not None:                       # kabina do L: přepážka vlevo, podélná stěna, zástěna u dveří
                 cele = p
@@ -465,11 +466,15 @@ class Interier:
                 otvor = Polygon()
                 lev = cele.intersection(box(s.ysp, 0, 9, 9)).difference(rnd(box(s.ysp + .12, z + 1.0, .98, z + 1.85), .05))
                 deska_x(M, lev, kl, kl + .04, "int_tmava", "int_stena")
+                s.prek += [(a, b, -S.w, s.ysp, z, z + .95, "zastena"), (kl, kl + .04, s.ysp, S.w, z, zh, "kabina"), (kl, x + .04, s.ysp - .04, s.ysp, z, zh, "kabina")]
                 deska_y(M, box(kl, z, x + .04, s.z_strop).difference(rnd(box(kl + .12, z + 1.0, x - .10, z + 1.85), .05)), s.ysp - .04, s.ysp, "int_stena", "int_tmava")
             deska_x(M, p.difference(otvor), a, b, *(("int_tmava", "int_stena") if d > 0 else ("int_stena", "int_tmava")))
+            if kl is None:
+                s.prek.append((a, b, .06 if typ == "bus" else -S.w, S.w, z, zh, "kabina"))
             if typ == "bus":                         # dvířka kabiny
                 a, b = sorted((x + d * .04, x + d * .95))
-                M.box(a, b, -.14, -.10, z + .05, z + 1.05, "int_tmava", .01)
+                s.prek.append((a, b, .04, .08, z, z + 1.05, "kabina"))
+                M.box(a, b, .04, .08, z + .05, z + 1.05, "int_tmava", .01)
             # pult podle čelního skla
             q = [c.bounds[1] for sd in (1, -1) for c in polygony(S.sklo[sd].intersection(box(0, 0, S.hf, 99) if key == "f" else box(S.hr, 0, S.U, 99))) if c.area > .05]
             zp = float(np.interp(min(q), S.cab[key]["v"], S.cab[key]["z"])) if q else z + .85
@@ -477,7 +482,7 @@ class Interier:
             nos = S.pudorys(zp, T)
             xn = nos.bounds[2] if d > 0 else nos.bounds[0]
             hl = s.k.get("pult", .62)
-            yo = (-9 if typ == "tram" else -.14, 9)
+            yo = (-9 if typ == "tram" else .04, 9)
             pl = nos.intersection(box(*sorted((xn - d * hl, xn + d)), 0, 0) if False else box(min(xn - d * hl, xn + d), yo[0], max(xn - d * hl, xn + d), yo[1]))
             pm = s.k.get("pult_mat", "int_tmava")
             M.flat(pl, zp, True, pm)
@@ -488,6 +493,7 @@ class Interier:
                 ya, yb = max(g.bounds[1], yo[0]), g.bounds[3]
                 q = [(xk, ya, z), (xk, yb, z), (xk, yb, zp), (xk, ya, zp)]
                 M.quad(*(q if d < 0 else q[::-1]), pm)
+                s.prek.append((min(xk, xn), max(xk, xn), ya, yb, z, zp, "pult"))
                 if typ == "bus":
                     q = [(min(xk, xn), ya, z), (max(xk, xn), ya, z), (max(xk, xn), ya, zp), (min(xk, xn), ya, zp)]
                     M.quad(*q, "int_tmava")
@@ -519,7 +525,37 @@ class Interier:
             zz = min(.50, zp - z - .28)
             s.sedadlo(xs, ys, z, 0 if d > 0 else 180, "int_tmava", zz, .50)
             s.ridic = s.sed.pop()
+            s.stani = s.misto_u_kabiny(d, x, kl, typ)
             M.box(xs - d * .27 - .04, xs - d * .27 + .04, ys - .13, ys + .13, z + zz + .55, z + zz + .78, "int_tmava", .02)
+
+    def misto_u_kabiny(s, d, x, kl, typ):
+        """Kde stojí hráč, který chce převzít řízení: (x, y, z, natočení) a zóna (x0, x1, y0, y1)."""
+        w = s.S.w - T
+        if typ == "bus":                             # vedle řidiče u předních dveří
+            return (x + d * .55, -d * .62, s.zf(x + d * .55), 0 if d > 0 else 180), (*sorted((x - d * .55, x + d * 1.15)), *sorted((-d * w, d * .04)))
+        a = kl if kl is not None else x
+        return (a - d * .35, 0.0, s.zf(a - d * .35), 0 if d > 0 else 180), (*sorted((a - d * 1.2, x)), -w, w)
+
+    def steny(s):
+        """Kolize bočních stěn (bez dveří) a zaoblených čel."""
+        S = s.S
+        zd, zh = s.zmin, s.z_okno + .1
+        for sg, on in ((1, "L"), (-1, "R")):
+            y = sorted((sg * (S.w - T), sg * (S.w + .05)))
+            a = S.x0
+            for x0, x1 in sorted(d for o, d in s.dv if o == on) + [(S.x1, None)]:
+                if x0 > a + .02:
+                    s.prek.append((a, x0, *y, zd, zh, "stena"))
+                a = x1 or a
+        nos = S.pudorys(s.zmin + 1.0, T)
+        ys = np.linspace(-S.w + T, S.w - T, 11)
+        for on, k, d in ((s.predni, 2, 1), (s.zadni, 0, -1)):
+            if on:
+                for y0, y1 in zip(ys[:-1], ys[1:]):
+                    q = nos.intersection(LineString([(-99, (y0 + y1) / 2), (99, (y0 + y1) / 2)]))
+                    if not q.is_empty:
+                        e = q.bounds[k]
+                        s.prek.append((*sorted((e, e + d * .30)), y0, y1, zd, zh, "stena"))
 
     def postav(s):
         with s.M.skup("+int"):
@@ -531,4 +567,5 @@ class Interier:
             s.sedadla()
             s.tyce()
             s.kabiny()
+        s.steny()
         return s

@@ -424,9 +424,9 @@
      0
     ],
     "trojuhelniku": {
-     "karoserie": 22634,
+     "karoserie": 22250,
      "skla": 1206,
-     "interier": 6916
+     "interier": 6764
     }
    }
   },
@@ -827,9 +827,9 @@
      ]
     ],
     "trojuhelniku": {
-     "karoserie": 8272,
+     "karoserie": 7504,
      "skla": 176,
-     "interier": 4930
+     "interier": 4698
     }
    }
   },
@@ -1253,9 +1253,9 @@
      180
     ],
     "trojuhelniku": {
-     "karoserie": 22634,
+     "karoserie": 22250,
      "skla": 1206,
-     "interier": 6792
+     "interier": 6712
     }
    }
   }
@@ -1275,5 +1275,79 @@
   "vyska": 25
  },
  "obousmerna": true,
- "pocet_2025": 20
+ "pocet_2025": 20,
+ "razeni": [
+  {
+   "clanek": 1,
+   "zpusob": "na_trati",
+   "body_cm": [
+    280.0,
+    -280.0
+   ]
+  },
+  {
+   "clanek": 2,
+   "zpusob": "za_kloub",
+   "soused": 1,
+   "bod_cm": -20.0
+  },
+  {
+   "clanek": 0,
+   "zpusob": "za_kloub",
+   "soused": 1,
+   "bod_cm": 20.0
+  }
+ ],
+ "klouby": [
+  {
+   "clanky": [
+    0,
+    1
+   ],
+   "osa_predni_cm": [
+    -539.0,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    516.0,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 1055.0,
+   "delka_mechu_cm": 88.0,
+   "mech": "detail/45t_mech1.fbx",
+   "trojuhelniku": 884,
+   "podlaha_cm": 36,
+   "pruchod_cm": [
+    132,
+    208
+   ]
+  },
+  {
+   "clanky": [
+    1,
+    2
+   ],
+   "osa_predni_cm": [
+    -516.0,
+    0,
+    0
+   ],
+   "osa_zadni_cm": [
+    539.0,
+    0,
+    0
+   ],
+   "roztec_pocatku_cm": 1055.0,
+   "delka_mechu_cm": 88.0,
+   "mech": "detail/45t_mech1.fbx",
+   "trojuhelniku": 884,
+   "podlaha_cm": 36,
+   "pruchod_cm": [
+    132,
+    208
+   ]
+  }
+ ]
 }
