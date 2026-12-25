@@ -147,159 +147,129 @@ otazky:
   - o: "K čemu je UPS?"
     s: "Při výpadku hned napájí zátěž z baterie"
     n: ["Snižuje účet za elektřinu v noci", "Mění stejnosměrný proud ze sítě na střídavý", "Zvyšuje výkon připojených přístrojů"]
-    v: "Zkratka znamená zdroj nepřerušovaného napájení. Překlene krátký výpadek nebo dobu, než nastartuje agregát."
     d: 1
   - o: "Čím je zvláštní on-line UPS?"
     s: "Zátěž napájí stále přes střídač, takže nepřepíná"
     n: ["Potřebuje k provozu připojení k internetu", "Baterii připojí ručně obsluha až při výpadku", "Napájí jen přístroje na stejnosměrný proud"]
-    v: "Síť jen dobíjí baterii a napájí střídač. Když vypadne, zátěž nic nepozná. Jednodušší UPS potřebuje několik milisekund na přepnutí."
     d: 2
   - o: "Baterie má 12 V a kapacitu 100 Ah. Kolik je v ní přibližně energie?"
     s: "1,2 kWh"
     n: ["0,12 kWh", "12 kWh", "8,3 kWh"]
-    v: "W = U · Q = 12 V · 100 Ah = 1 200 Wh = 1,2 kWh. Při rychlém vybíjení se jí ale dá využít jen část."
     vyp: "12 * 100 / 1000"
     d: 1
   - o: "Záložní zdroj má v sérii 40 baterií po 12 V. Jaké napětí má celá řada?"
     s: "480 V"
     n: ["12 V", "52 V", "240 V"]
-    v: "V sérii se napětí sčítá: 40 · 12 V = 480 V stejnosměrných. To je životu nebezpečné, i když každá baterie zvlášť není."
     vyp: "40 * 12"
     d: 1
   - o: "Z baterií se dá využít 12 kWh a zátěž bere 24 kW. Jak dlouho záloha vydrží?"
     s: "30 minut"
     n: ["2 hodiny", "12 minut", "50 minut"]
-    v: "Doba je 12 kWh / 24 kW = 0,5 h, tedy 30 minut. Za ten čas musí naběhnout agregát nebo se bezpečně ukončit provoz."
     vyp: "12 / 24 * 60"
     d: 2
   - o: "Stará baterie má naprázdno 12,7 V. Proč to nestačí k tomu, abychom ji prohlásili za dobrou?"
     s: "Při zátěži může její napětí prudce klesnout"
     n: ["Dobrá baterie má mít naprázdno aspoň 24 V", "Napětí se měří jen u střídavých zdrojů", "Voltmetr ukazuje kapacitu, ne napětí"]
-    v: "Stárnutím roste vnitřní odpor. Bez proudu se to neprojeví, při odběru se na něm napětí ztratí. Proto se zkouší pod zátěží."
     d: 2
   - o: "Olověná baterie vydrží při 25 °C pět let. Kolik asi při trvalých 35 °C?"
     s: "Asi dva a půl roku"
     n: ["Asi deset let", "Asi pět let", "Asi čtyři a půl roku"]
-    v: "Přibližné pravidlo říká, že trvalé zvýšení teploty o 10 °C zkrátí život baterie na polovinu. Proto se místnost chladí."
     d: 2
   - o: "Proč se při práci na bateriích UPS sundávají prsteny a používá izolované nářadí?"
     s: "Kov by mohl baterii zkratovat"
     n: ["Kov by baterii vybil pouhým dotykem", "Kov by se vedle baterie indukcí zahřál", "Nářadí by jinak narušilo signál UPS"]
-    v: "Baterie dá do zkratu i tisíce ampérů. Vznikne oblouk, roztavený kov a těžké popáleniny. Vypnout se baterie nedá."
     d: 1
   - o: "Přívod do UPS je vypnutý. Je na jejím výstupu bezpečno?"
     s: "Ne, výstup dál napájí baterie"
     n: ["Ano, bez sítě už nemá co dodávat", "Ano, jakmile zhasne displej", "Ne, ale jen po dobu jedné sekundy"]
-    v: "Právě to je její úkol. Před prací se musí UPS odstavit podle návodu, odpojit baterie i výstup a napětí ověřit."
     d: 2
   - o: "Proč se místnost s olověnými bateriemi větrá?"
     s: "Při nabíjení může unikat vodík"
     n: ["Baterie potřebují k nabíjení kyslík", "Bez větrání by baterie ztratily napětí", "Vlhký vzduch zvyšuje jejich napětí"]
-    v: "Vodík se vzduchem tvoří výbušnou směs. Proto se tu větrá, nekouří a nepoužívá otevřený oheň."
     d: 1
   "Náhradní zdroj a obvody":
   - o: "Z čeho se skládá dieselagregát?"
     s: "Z naftového motoru a generátoru"
     n: ["Z baterie a střídače", "Z transformátoru a usměrňovače", "Z elektromotoru a kompresoru"]
-    v: "Motor otáčí generátorem a ten vyrábí střídavé napětí. Dokud má naftu a chlazení, může běžet hodiny i dny."
     d: 1
   - o: "Proč má nemocnice záložní baterie i dieselagregát?"
     s: "Baterie překlenou dobu, než agregát naběhne"
     n: ["Agregát je jen náhrada pro případ, že se baterie pokazí", "Baterie slouží jen ke startování agregátu", "Každý z nich napájí jinou fázi"]
-    v: "Agregát potřebuje několik sekund na start. Některé přístroje ale nesmějí vypadnout ani na okamžik."
     d: 1
   - o: "Proč přepínač záskoku nesmí spojit síť a generátor dohromady?"
     s: "Nejsou sfázované a proud by je poškodil"
     n: ["Napětí by se sečetlo na 800 V stejnosměrných", "Generátor by se roztočil na dvojnásobné otáčky", "Elektroměr by přestal měřit spotřebu"]
-    v: "Mezi zdroji s různou fází napětí by tekl obrovský vyrovnávací proud. Generátor by navíc mohl napájet vypnutou síť, kde někdo pracuje."
     d: 3
   - o: "V nemocnici vypadla síť. Která zásuvka podle obvyklého barevného značení patří k obvodům s dieselagregátem?"
     s: "Zelená"
     n: ["Bílá", "Hnědá", "Šedá"]
-    v: "Zelené zásuvky dostanou napětí z náhradního zdroje. Bílé a hnědé patří k méně důležitým obvodům a čekají na návrat sítě."
     d: 1
   - o: "Co se stane při výpadku sítě s méně důležitými obvody?"
     s: "Zůstanou bez napětí, dokud se síť nevrátí"
     n: ["Přepnou se na baterie záložního zdroje UPS", "Napájí je agregát polovičním napětím", "Zůstanou pod napětím ještě dvě minuty"]
-    v: "Náhradní zdroj má omezený výkon. Proto se předem rozhodne, co musí jet, a co může počkat."
     d: 2
   - o: "Agregát spotřebuje při plné zátěži 50 litrů nafty za hodinu. V nádrži je 600 litrů. Jak dlouho vydrží?"
     s: "12 hodin"
     n: ["8,3 hodiny", "30 hodin", "6 hodin"]
-    v: "600 / 50 = 12 hodin. U dlouhého výpadku se proto plánuje i doplňování paliva."
     vyp: "600 / 50"
     d: 1
   - o: "Proč se agregát pravidelně zkouší i se skutečnou zátěží?"
     s: "Ukáže se, zda odběr opravdu převezme"
     n: ["Motor si tím zvyšuje výkon", "Startovací baterie se jinak nedá dobít", "Generátor se tím znovu zmagnetuje na rok"]
-    v: "Při běhu naprázdno se neprojeví slabé palivové čerpadlo, špatný regulátor ani přepínač. Bez zátěže se navíc motor zanáší."
     d: 2
   - o: "Proč nesmí přenosná elektrocentrála běžet v garáži nebo ve sklepě?"
     s: "Spaliny obsahují jedovatý oxid uhelnatý"
     n: ["Uvnitř má napětí nižší kmitočet", "Uvnitř by rušila domovní rozvod", "V chladu generátor nevyrábí střídavý proud"]
-    v: "Oxid uhelnatý není vidět ani cítit a zabíjí během minut. Centrála patří ven, dál od oken, a k domu se připojuje jen přes přepínač."
     d: 1
   - o: "Agregát má výkon 100 kVA a pracuje s účiníkem 0,8. Jaký činný výkon dodá?"
     s: "80 kW"
     n: ["100 kW", "125 kW", "60 kW"]
-    v: "P = S · cos φ = 100 kVA · 0,8 = 80 kW."
     vyp: "100 * 0.8"
     d: 2
   - o: "Proč se po výpadku připojují velké motory k agregátu postupně?"
     s: "Součet záběrových proudů by ho přetížil"
     n: ["Motory by se rozběhly opačným směrem", "Agregát umí napájet jen jeden motor", "Baterie by se přitom nestihly nabít"]
-    v: "Motor bere při rozběhu několikanásobek proudu. Kdyby naskočily všechny naráz, napětí a kmitočet generátoru by se propadly."
     d: 2
   "Zdravotnická IT soustava":
   - o: "Čím se liší soustava IT od běžné soustavy v domě?"
     s: "Živé vodiče nejsou přímo spojené se zemí"
     n: ["Nemá žádné ochranné pospojování", "Přenáší data místo elektřiny", "Pracuje se stejnosměrným napětím"]
-    v: "V domě je uzel transformátoru uzemněný. V soustavě IT není, a proto při prvním dotyku vodiče s kostrou neteče velký proud."
     d: 2
   - o: "Na operačním sále se porušila izolace jednoho přístroje. Co udělá zdravotnická IT soustava?"
     s: "Běží dál a hlídač ohlásí poruchu"
     n: ["Hned vypne všechny přístroje na sále", "Přepne sál na dieselagregát", "Sníží napětí na 24 V"]
-    v: "První porucha neuzavře obvod. Personál dokončí výkon a vadný přístroj se potom najde a vyřadí."
     d: 1
   - o: "Proč se zásuvky pro životně důležité přístroje na sále nechrání jen obyčejným chráničem?"
     s: "Vypnul by i přístroj, na kterém závisí život"
     n: ["Chránič se vyrábí jen pro trojfázové obvody", "Lékařské přístroje nemají unikající proud", "Chránič by rušil měření srdeční činnosti"]
-    v: "Chránič při poruše vypíná, a to je tu nebezpečné. Soustava IT ochrání pacienta, a přitom přístroj nechá běžet."
     d: 1
   - o: "Proč se první porucha v IT soustavě musí co nejdřív odstranit?"
     s: "Druhá porucha už může způsobit zkrat"
     n: ["Hlídač by se po hodině vypnul i s celým sálem", "Každá porucha zdvojnásobí napětí sítě", "Transformátor by přestal oddělovat fáze"]
-    v: "Po první poruše je jeden vodič spojený se zemí. Když se poruší i druhý, uzavře se obvod a ochrany přístroje vypnou."
     d: 2
   - o: "Který přístroj vytvoří na sále soustavu oddělenou od země?"
     s: "Oddělovací transformátor"
     n: ["Hlavní jistič sálu", "Přepěťová ochrana typu 2", "Frekvenční měnič"]
-    v: "Energie přes něj přejde magnetickým polem, vodiče obou stran spojené nejsou. Výstup se se zemí záměrně nespojuje."
     d: 1
   - o: "Co neustále měří hlídač izolačního stavu?"
     s: "Izolační odpor vodičů proti zemi"
     n: ["Spotřebu každého přístroje", "Dobu, po kterou trvá operace", "Teplotu oddělovacího transformátoru"]
-    v: "Když odpor klesne pod nastavenou mez, rozsvítí se výstraha a zazní zvuk. Zvuk se smí ztišit, světlo svítí do odstranění závady."
     d: 2
   - o: "Smí se do oranžové zásuvky na sále zapojit stroj na mytí podlahy?"
     s: "Ne, patří přístrojům pro životní funkce"
     n: ["Ano, když se právě neoperuje", "Ano, oranžová je určená pro úklid", "Ne, protože je v ní stejnosměrné napětí"]
-    v: "Oranžové zásuvky jsou velmi důležité obvody napájené bez přerušení. Jejich zdroj má omezený výkon. Úklid patří do bílých."
     d: 1
   - o: "Proč se na sále vodivě propojují všechny kovové části v okolí pacienta?"
     s: "Aby mezi nimi nebyl rozdíl napětí"
     n: ["Aby na nich nevznikal magnetismus", "Aby se nepřehřívaly od světel", "Aby jimi mohl téct pracovní proud"]
-    v: "I malé napětí mezi stolem a přístrojem by mohlo protlačit proud pacientem. Pospojování drží všechno na stejném potenciálu."
     d: 2
   - o: "Co podle obvyklého barevného značení označuje žlutá zásuvka v nemocnici?"
     s: "Zdravotnickou izolovanou soustavu"
     n: ["Zásuvku pro úklidové a údržbářské stroje", "Obvod bez záložního napájení", "Zásuvku, která je mimo provoz"]
-    v: "Žlutá je pro přístroje, které se nesmějí vypnout při první závadě izolace. Bílá slouží pro úklid a běžné spotřebiče."
     d: 2
   - o: "Proč je pacient při operaci na elektrický proud citlivější než zdravý člověk na chodbě?"
     s: "Nástroje v těle obcházejí kůži, která proud brzdí"
     n: ["Při operaci má kůže větší odpor", "Operační stůl zesiluje napětí", "Sterilní kůže vede proud lépe než voda"]
-    v: "Suchá kůže má velký odpor a proud omezí. Přes katetr nebo nástroj může jít proud rovnou k srdci, a tomu ublíží i méně než miliampér."
     d: 3
 zaver:
 - alena: "Až budete někdy něco potřebovat… raději ať nic nepotřebujete. Ale dveře máte otevřené."

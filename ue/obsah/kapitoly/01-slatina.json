@@ -1379,7 +1379,7 @@
    "tema": "Sběrnice",
    "nazev": "Přerušený společný kabel",
    "kdo": "marta",
-   "text": "Na obou koncích sběrnice musí být <b>terminátor</b>, malý odpor, který signál pohltí. Bez něj se signál odrazí zpátky a ruší další zprávy. Když se kabel kdekoli přeruší, vzniknou nové konce bez terminátoru. Ruší se provoz na celém kabelu, na kterém závisí všichni, a místo poruchy se hledá těžko."
+   "text": "Na obou koncích sběrnice musí být <b>terminátor</b>, malý odpor, který signál pohltí. Bez něj se signál odrazí zpátky a ruší další zprávy. Když se kabel kdekoli přeruší, vzniknou nové konce bez terminátoru. Porucha jednoho kabelu tak <b>vyřadí celou síť</b> a její místo se hledá těžko."
   },
   {
    "id": "01-vc4",

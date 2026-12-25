@@ -122,8 +122,8 @@ otazky:
     omyly: ["4 mA vyjde, když ampéry násobíš jen stem. Jeden ampér má ale tisíc miliampérů, takže 0,04 A je 40 mA.", "Proud je opravdu menší než 16 A, jenže to je údaj pro jistič. Chránič sleduje jen rozdíl.", "Vypne, ale z jiného důvodu. Hranice 30 mA platí pro rozdíl proudů, fází smí téct běžně několik ampérů."]
   b03:
     karty: [vb2]
-    proc: "Smyčka smí mít nejvýš asi 2,9 Ω. Aby jistič B16 určitě vypnul okamžitě, musí při poruše téct aspoň 80 A. Kdyby měla smyčka větší odpor, proud by byl menší a jistič by mohl váhat, zatímco kryt je pod napětím. V praxi se proto chce hodnota ještě menší, s rezervou."
-    postup: ["Jistič B vypne okamžitě při 5 · Iₙ = 5 · 16 A = 80 A.", "Z = U / I.", "Z = 230 V / 80 A = 2,875 Ω, zaokrouhleno asi 2,9 Ω."]
+    proc: "Smyčka smí mít nejvýš asi 2,87 Ω. Aby jistič B16 určitě vypnul okamžitě, musí při poruše téct aspoň 80 A. Kdyby měla smyčka větší odpor, proud by byl menší a jistič by mohl váhat, zatímco kryt je pod napětím. V praxi se proto chce hodnota ještě menší, s rezervou."
+    postup: ["Jistič B vypne okamžitě při 5 · Iₙ = 5 · 16 A = 80 A.", "Z = U / I.", "Z = 230 V / 80 A = 2,875 Ω, tedy asi 2,87 Ω. Nahoru se nezaokrouhluje, větší smyčka být nesmí."]
     omyly: ["14 vyjde, když 230 V dělíš jen 16 A. Při jmenovitém proudu ale jistič nevypíná, má ho vést trvale.", "0,35 vyjde, když dělíš obráceně, 80 / 230. Taková smyčka by byla výborná, ale největší dovolená není.", "29 Ω je desetkrát víc, ujela desetinná čárka. Proud by byl jen asi 8 A a B16 by nevypnul vůbec."]
   b04:
     karty: [vb4]

@@ -439,7 +439,7 @@ def kapitola(cesta):
             if q["o"].lower() in videno:
                 CHYBY.append(f"{qid}: stejná otázka už existuje")
             videno.add(q["o"].lower())
-            pocet_rovnic += text_ok(q["o"], "otazka", qid) + text_ok(q["v"], "vysvetleni", qid)
+            pocet_rovnic += text_ok(q["o"], "otazka", qid)
             for m in moz:
                 text_ok(m, "moznost", qid)
                 if re.search(r"všechn[ay] (odpovědi|možnosti|uveden)|žádná z|obě (odpovědi|možnosti)", m.lower()):
@@ -458,7 +458,7 @@ def kapitola(cesta):
                             CHYBY.append(f"{qid}: i špatná možnost „{x}“ vychází správně")
                     except Exception:
                         pass
-            o = {"id": qid, "tema": t, "text": q["o"], "moznosti": moz, "spravna": 0, "vysvetleni": q["v"], "obtiznost": q.get("d", 1),
+            o = {"id": qid, "tema": t, "text": q["o"], "moznosti": moz, "spravna": 0, "vysvetleni": "", "obtiznost": q.get("d", 1),
                  "cas": q.get("cas", 90 if vy is not None else 60)}
             if vy is not None:
                 o["vypocet"] = "; ".join(map(str, vy)) if isinstance(vy, list) else str(vy)

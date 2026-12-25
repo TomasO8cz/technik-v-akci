@@ -686,7 +686,7 @@
    "tema": "Trolej a rekuperace",
    "nazev": "Brzda, která vyrábí proud",
    "kdo": "marta",
-   "text": "Stroj, který z otáčení vyrábí elektřinu, je <b>generátor</b>. Motor to umí taky, když ho při brzdění roztáčejí kola. Vůz tím zpomaluje a energii může vzít jiný vůz na troleji nebo baterie. Říká se tomu <b>rekuperace</b>. Když ji nikdo neodebírá, napětí by nebezpečně stouplo. Zbytek proto spálí <b>brzdový odporník</b> na střeše."
+   "text": "Stroj, který z otáčení vyrábí elektřinu, je <b>generátor</b>. Motor to umí taky, když ho při brzdění roztáčejí kola. Vůz tím zpomaluje a energii může vzít jiný vůz na troleji nebo baterie. Říká se tomu <b>rekuperace</b>. Když ji nikdo neodebírá, napětí by nebezpečně stouplo. Pak ji v teplo změní <b>brzdový odporník</b> na střeše."
   },
   {
    "id": "25-vc4",
@@ -1372,7 +1372,7 @@
     "4 kWh"
    ],
    "spravna": 0,
-   "vysvetleni": "Je to 0,25 kWh, tedy čtvrt kilowatthodiny. Celá kilowatthodina má 3 600 kJ a 900 kJ je její čtvrtina. Zní to málo, ale trolejbus za den zabrzdí i stokrát. Zpátky se vrátí o něco méně, protože část energie se ztratí v motoru a měniči.",
+   "vysvetleni": "Je to 0,25 kWh, tedy čtvrt kilowatthodiny. Celá kilowatthodina má 3 600 kJ a 900 kJ je její čtvrtina. Zní to málo, ale takových zabrzdění má trolejbus za den stovky. Zpátky se vrátí o něco méně, protože část energie se ztratí v motoru a měniči.",
    "obtiznost": 2,
    "cas": 90,
    "vypocet": "900 / 3600",

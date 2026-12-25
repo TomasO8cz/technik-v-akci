@@ -20,7 +20,7 @@ karty:
     priklad: "Střídač 600 V, panel v mrazu 46 V: 600 / 46 je asi 13,04, tedy 13 panelů. Mají 13 · 46 V = 598 V."
   va6:
     nazev: "Stín a přemosťovací diody"
-    text: "V řetězci teče všemi panely <b>stejný proud</b>. Zastíněný panel ho pustí jen málo a přibrzdí tím i panely na slunci, jako přiškrcená hadice. Články ve stínu se navíc zahřívají. Proto jsou v panelu <b>přemosťovací diody</b>. Proud pustí kolem zastíněné části a panel přijde jen o kousek napětí."
+    text: "V řetězci teče všemi panely <b>stejný proud</b>. Zastíněný panel ho pustí jen málo a přibrzdí tím i panely na slunci, jako přiškrcená hadice. Články ve stínu se navíc zahřívají. Proto jsou v panelu <b>přemosťovací diody</b>. Proud pustí kolem zastíněné části a panel přijde o napětí té části."
   vb1:
     nazev: "Střídač"
     text: "Panely dávají <b>stejnosměrný</b> proud, ale síť je <b>střídavá</b> s kmitočtem 50 Hz. Mezi nimi proto stojí <b>střídač</b>. Rychlými spínači poskládá ze stejnosměrného napětí střídavé, které se přesně shoduje se sítí. Nic přitom neskladuje, kolik dostane, tolik skoro hned pošle dál."
@@ -57,7 +57,7 @@ karty:
     priklad: "Spoj 0,5 Ω, proud 4 A: P = 0,5 · 4² = 8 W."
   vc4:
     nazev: "Jak odpojit řetězec"
-    text: "Konektor není vypínač, pod proudem se rozpojit nesmí. Nejdřív proto vypni odběr, tedy <b>střídač</b>. Potom obvod rozpoj <b>DC odpojovačem</b>, který je na stejnosměrný proud stavěný, a zamkni ho. Měřením ověř, že řetězcem <b>nic neteče</b>. Teprve pak přijde na řadu konektor, a to v rukavicích, protože napětí na něm pořád je."
+    text: "Konektor není vypínač, pod proudem se rozpojit nesmí. Nejdřív proto vypni odběr, tedy <b>střídač</b>. Potom obvod rozpoj <b>DC odpojovačem</b>, který je na stejnosměrný proud stavěný, a zamkni ho. Měřením ověř, že řetězcem <b>nic neteče</b>. Teprve pak kvalifikovaný člověk rozpojí konektor, a to v rukavicích, protože napětí na něm pořád je."
   vc5:
     nazev: "Zkrat u panelů"
     text: "V domácí síti teče při zkratu obrovský proud, a ten pojistku hned přetaví. U panelů to tak není. Kolik proudu dají, určuje <b>slunce</b>, a při zkratu je to jen <b>o málo víc</b> než při běžné práci. Pojistka to nemusí poznat. Závadu proto hledá hlídač izolace a detekce oblouku."
@@ -76,7 +76,7 @@ otazky:
   a02:
     karty: [va1]
     proc: "Jeden křemíkový článek dá na slunci asi 0,5 až 0,6 V. Napětí vytváří přechod PN, podobně jako u křemíkové diody, a na velikosti článku skoro nezáleží. Větší článek dá větší proud, ne větší napětí. Vyšší napětí vznikne až spojením mnoha článků do série."
-    omyly: ["5 až 6 V dá asi deset článků v sérii, jeden článek ne.", "12 V je napětí autobaterie. Muselo by se spojit víc než dvacet článků.", "0,05 V je desetkrát méně, než kolik přechod PN na slunci dává."]
+    omyly: ["5 až 6 V dá asi deset článků v sérii, jeden článek ne.", "12 V je napětí autobaterie. Muselo by se spojit aspoň dvacet článků.", "0,05 V je desetkrát méně, než kolik přechod PN na slunci dává."]
   a03:
     karty: [va2]
     proc: "Panel má 33 V. Články jsou v sérii, každý přidá svých 0,55 V, takže se napětí sečtou. Proud přitom zůstane takový, jaký dá jeden článek. Kdyby se články spojily paralelně, bylo by to naopak: velký proud a napětí jen půl voltu."
@@ -89,7 +89,7 @@ otazky:
     omyly: ["200 A vyjde, když sečteš i proudy. V sérii se ale sčítá jen napětí.", "40 V a 200 A by dalo dvacet panelů spojených vedle sebe, ne za sebou.", "400 V a 20 A by daly dva řetězce po deseti panelech spojené vedle sebe."]
   a05:
     karty: [va3]
-    proc: "Dohromady dají 800 V a 20 A. Oba řetězce mají spojené plusy a spojené minusy, takže napětí mají společné. Každý ale přidá svůj proud. Výkon se zdvojnásobí, a přitom se napětí nezvýší, což je důležité kvůli mezi střídače."
+    proc: "Dohromady dají 800 V a 20 A. Oba řetězce mají spojené plusy a spojené minusy, takže napětí mají společné. Každý ale přidá svůj proud. Výkon se zdvojnásobí, a napětí přitom nestoupne nad to, co střídač snese."
     postup: ["Vedle sebe zůstává napětí stejné, 800 V.", "Proudy se sčítají: 10 A + 10 A = 20 A.", "Výsledek je 800 V a 20 A."]
     omyly: ["1 600 V a 10 A by vzniklo spojením za sebou, do série.", "Obojí se zdvojnásobit nemůže. Výkon by byl čtyřnásobný, a přitom máš jen dva řetězce.", "Napětí se při spojení vedle sebe nepůlí, zůstane stejné. Zdvojnásobí se jen proud."]
   a06:

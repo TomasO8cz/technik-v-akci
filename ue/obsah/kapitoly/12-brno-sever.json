@@ -832,7 +832,7 @@
   {
    "id": "12-a07",
    "tema": "Napětí a zapojení",
-   "text": "Kolik vodičů potřebuje třífázový spotřebič bez středního vodiče?",
+   "text": "Kolik vodičů potřebuje třífázový spotřebič s kovovým krytem, který nemá střední vodič?",
    "moznosti": [
     "Tři fázové a ochranný",
     "Jen dva fázové",

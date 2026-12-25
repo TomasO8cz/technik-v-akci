@@ -1731,7 +1731,7 @@
   "klic": "01-vc3",
   "kdo": "marta",
   "nazev": "Přerušený společný kabel",
-  "text": "Na obou koncích sběrnice musí být terminátor, malý odpor, který signál pohltí. Bez něj se signál odrazí zpátky a ruší další zprávy. Když se kabel kdekoli přeruší, vzniknou nové konce bez terminátoru. Ruší se provoz na celém kabelu, na kterém závisí všichni, a místo poruchy se hledá těžko."
+  "text": "Na obou koncích sběrnice musí být terminátor, malý odpor, který signál pohltí. Bez něj se signál odrazí zpátky a ruší další zprávy. Když se kabel kdekoli přeruší, vzniknou nové konce bez terminátoru. Porucha jednoho kabelu tak vyřadí celou síť a její místo se hledá těžko."
  },
  {
   "klic": "01-vc4",
@@ -3225,7 +3225,7 @@
   "klic": "25-vc3",
   "kdo": "marta",
   "nazev": "Brzda, která vyrábí proud",
-  "text": "Stroj, který z otáčení vyrábí elektřinu, je generátor. Motor to umí taky, když ho při brzdění roztáčejí kola. Vůz tím zpomaluje a energii může vzít jiný vůz na troleji nebo baterie. Říká se tomu rekuperace. Když ji nikdo neodebírá, napětí by nebezpečně stouplo. Zbytek proto spálí brzdový odporník na střeše."
+  "text": "Stroj, který z otáčení vyrábí elektřinu, je generátor. Motor to umí taky, když ho při brzdění roztáčejí kola. Vůz tím zpomaluje a energii může vzít jiný vůz na troleji nebo baterie. Říká se tomu rekuperace. Když ji nikdo neodebírá, napětí by nebezpečně stouplo. Pak ji v teplo změní brzdový odporník na střeše."
  },
  {
   "klic": "25-vc4",
@@ -3285,7 +3285,7 @@
   "klic": "26-va6",
   "kdo": "marta",
   "nazev": "Stín a přemosťovací diody",
-  "text": "V řetězci teče všemi panely stejný proud. Zastíněný panel ho pustí jen málo a přibrzdí tím i panely na slunci, jako přiškrcená hadice. Články ve stínu se navíc zahřívají. Proto jsou v panelu přemosťovací diody. Proud pustí kolem zastíněné části a panel přijde jen o kousek napětí."
+  "text": "V řetězci teče všemi panely stejný proud. Zastíněný panel ho pustí jen málo a přibrzdí tím i panely na slunci, jako přiškrcená hadice. Články ve stínu se navíc zahřívají. Proto jsou v panelu přemosťovací diody. Proud pustí kolem zastíněné části a panel přijde o napětí té části."
  },
  {
   "klic": "26-vb1",
@@ -3351,7 +3351,7 @@
   "klic": "26-vc4",
   "kdo": "marta",
   "nazev": "Jak odpojit řetězec",
-  "text": "Konektor není vypínač, pod proudem se rozpojit nesmí. Nejdřív proto vypni odběr, tedy střídač. Potom obvod rozpoj DC odpojovačem, který je na stejnosměrný proud stavěný, a zamkni ho. Měřením ověř, že řetězcem nic neteče. Teprve pak přijde na řadu konektor, a to v rukavicích, protože napětí na něm pořád je."
+  "text": "Konektor není vypínač, pod proudem se rozpojit nesmí. Nejdřív proto vypni odběr, tedy střídač. Potom obvod rozpoj DC odpojovačem, který je na stejnosměrný proud stavěný, a zamkni ho. Měřením ověř, že řetězcem nic neteče. Teprve pak kvalifikovaný člověk rozpojí konektor, a to v rukavicích, protože napětí na něm pořád je."
  },
  {
   "klic": "26-vc5",
@@ -3471,7 +3471,7 @@
   "klic": "27-vc3",
   "kdo": "marta",
   "nazev": "Typy chráničů",
-  "text": "Chránič pozná únik podle toho, že se v jeho jádře mění magnetický tok. Hladký stejnosměrný proud tok nemění, jen jádro přesytí, a chránič pak nevypne ani při skutečné poruše. Typ AC pozná jen střídavý únik, typ A i pulzující, typ B i hladký stejnosměrný. U jističe znamená písmeno B něco jiného."
+  "text": "Chránič pozná únik podle toho, že se v jeho jádře mění magnetický tok. Hladký stejnosměrný proud tok nemění, jen jádro přesytí, a chránič pak nemusí vypnout ani při skutečné poruše. Typ AC pozná jen střídavý únik, typ A i pulzující, typ B i hladký stejnosměrný. U jističe znamená písmeno B něco jiného."
  },
  {
   "klic": "27-vc4",

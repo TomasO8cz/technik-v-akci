@@ -56,7 +56,7 @@ karty:
     text: "<b>Proudový chránič</b> hlídá, jestli se všechen proud vrací zpátky. Když část uniká jinudy, třeba člověkem do země, vypne <b>všechno, co je za ním</b>. U nabíjecího místa má zasáhnout nejpozději při 30 miliampérech. Trochu proudu uniká i ze zdravého auta a na společném chrániči se úniky <b>sčítají</b>."
   vc3:
     nazev: "Typy chráničů"
-    text: "Chránič pozná únik podle toho, že se v jeho jádře <b>mění</b> magnetický tok. Hladký stejnosměrný proud tok nemění, jen jádro <b>přesytí</b>, a chránič pak nevypne ani při skutečné poruše. Typ AC pozná jen střídavý únik, typ A i pulzující, <b>typ B</b> i hladký stejnosměrný. U <b>jističe</b> znamená písmeno B něco jiného."
+    text: "Chránič pozná únik podle toho, že se v jeho jádře <b>mění</b> magnetický tok. Hladký stejnosměrný proud tok nemění, jen jádro <b>přesytí</b>, a chránič pak nemusí vypnout ani při skutečné poruše. Typ AC pozná jen střídavý únik, typ A i pulzující, <b>typ B</b> i hladký stejnosměrný. U <b>jističe</b> znamená písmeno B něco jiného."
   vc4:
     nazev: "Kontrola před zapnutím"
     text: "<b>Ochranný vodič</b> drží karoserii bez nebezpečného napětí. Kdyby chyběl, mohla by při poruše zůstat pod napětím a ochrana by nemusela včas vypnout. Stanice ho proto kontroluje <b>dřív</b>, než pustí napětí. Venkovní stanice a konektory snesou i <b>déšť</b>, ale jen <b>nepoškozené</b>. S prasklou zástrčkou se nenabíjí nikdy."
@@ -107,7 +107,7 @@ otazky:
     omyly: ["V domácí zásuvce je střídavý proud 50 Hz. Stejnosměrný z něj udělá až nabíječka v autě.", "Elektroměr měří proud celého bytu nebo domu, takže zvládne víc než jedna zásuvka.", "Baterie se nabíjí vždycky stejným směrem. Správnou polaritu zajistí nabíječka v autě."]
   a09:
     karty: [va6]
-    proc: "Tenké vodiče a další spoje se přehřívají. Auto odebírá velký proud celé hodiny a každý kontakt navíc má svůj odpor, takže hřeje. Smotaný kabel se navíc nemá jak ochladit. Kterékoli z těch míst může začít hořet, a nejčastěji se to stane v noci, kdy u toho nikdo není."
+    proc: "Tenké vodiče a další spoje se přehřívají. Auto odebírá velký proud celé hodiny a každý kontakt navíc má svůj odpor, takže hřeje. Smotaný kabel se navíc nemá jak ochladit. Kterékoli z těch míst může začít hořet, a když auto nabíjí v noci, nikdo u toho není."
     omyly: ["Kmitočet 50 Hz určuje síť a žádný kabel ho nezmění.", "Nabíječka v autě posílá energii do baterie. Prodlužovačka její směr neobrátí.", "Delší kabel napětí naopak ubírá, protože má větší odpor."]
   a10:
     karty: [va7]
@@ -175,7 +175,7 @@ otazky:
     omyly: ["Chránič výkon nezvyšuje. Jen hlídá unikající proud a při poruše vypne.", "Kmitočet proudu určuje síť, je to 50 Hz pro každé auto.", "Chránič napětí nesnižuje. Když je zapnutý, pustí ho celé, když vypne, nepustí nic."]
   c04:
     karty: [vc3]
-    proc: "Hladký stejnosměrný proud přesytí jádro chrániče a ten pak při poruše nevypne. Uvnitř je součtový transformátor, který reaguje jen na změny magnetického toku. Stálý tok ho nasytí a skutečnou poruchu už nepozná. K nabíjecímu místu proto patří typ B, nebo typ A a hlídání stejnosměrného proudu od 6 mA."
+    proc: "Hladký stejnosměrný proud přesytí jádro chrániče a ten pak při poruše nemusí vypnout. Uvnitř je součtový transformátor, který reaguje jen na změny magnetického toku. Stálý tok ho nasytí a skutečnou poruchu už nepozná. K nabíjecímu místu proto patří typ B, nebo typ A a hlídání stejnosměrného proudu od 6 mA."
     omyly: ["Je to naopak, citlivost klesne. A chránič neshoří, jen potichu přestane chránit.", "Vodiče jsou v chrániči pevně připojené, unikající proud je prohodit nemůže.", "Zkušební tlačítko tím nikdo nerozpojí. Problém je v jádru, které přestane na únik reagovat."]
   c05:
     karty: [vc3]
@@ -187,7 +187,7 @@ otazky:
     omyly: ["Menší proud nepomůže. Na karoserii by při poruše bylo pořád nebezpečné napětí.", "Středním vodičem teče provozní proud. Kdyby se přerušil, karoserie by se ocitla pod napětím.", "Kontrolka nikoho před úrazem neochrání. Dokud vodič chybí, nabíjet se nesmí."]
   c07:
     karty: [vc5]
-    proc: "V kabelu vzniká asi 123 W tepla. Proud je ve vzorci na druhou, takže 32 A udělá topení i z malého odporu. Kabel je pak horký a jeho plášť měkne. Tenhle odpor má kabel s vodiči 1,5 mm². S vodiči 6 mm² by měl čtvrtinový odpor, a tedy i čtvrtinové ztráty."
+    proc: "V kabelu vzniká asi 123 W tepla. Proud je ve vzorci na druhou, takže 32 A udělá topení i z malého odporu. Kabel je pak horký a jeho plášť měkne. Tak dopadl kabel ze stánku, který měl vodiče jen 1,5 mm². S vodiči 6 mm² by měl čtvrtinový odpor, a tedy i čtvrtinové ztráty."
     postup: ["Známe R = 0,12 Ω a I = 32 A.", "P = R · I².", "Mocnina: 32² = 1 024.", "P = 0,12 · 1 024, vyjde asi 123 W."]
     omyly: ["3,8 je úbytek napětí ve voltech, 0,12 Ω · 32 A. Chybí druhá mocnina proudu.", "61 vyjde s polovičním odporem. Zadaných 0,12 Ω ale platí pro cestu tam i zpět a hřejí oba vodiče.", "1 230 W je desetkrát víc, ujela desetinná čárka."]
   c08:

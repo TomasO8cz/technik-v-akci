@@ -52,7 +52,7 @@ karty:
     text: "Trolejbus stojí na <b>gumě</b>, karoserie tedy není spojená se zemí. Od troleje, ke které ho připojují <b>sběrače</b> na střeše, ji dělí dvojitá izolace. Když se prorazí, může být celá karoserie pod napětím a na pohled to nepoznáš. Proud projde tím, kdo tělem spojí vůz se zemí. Nebezpečí skončí, až když se vůz <b>odpojí</b> od troleje."
   vc3:
     nazev: "Brzda, která vyrábí proud"
-    text: "Stroj, který z otáčení vyrábí elektřinu, je <b>generátor</b>. Motor to umí taky, když ho při brzdění roztáčejí kola. Vůz tím zpomaluje a energii může vzít jiný vůz na troleji nebo baterie. Říká se tomu <b>rekuperace</b>. Když ji nikdo neodebírá, napětí by nebezpečně stouplo. Zbytek proto spálí <b>brzdový odporník</b> na střeše."
+    text: "Stroj, který z otáčení vyrábí elektřinu, je <b>generátor</b>. Motor to umí taky, když ho při brzdění roztáčejí kola. Vůz tím zpomaluje a energii může vzít jiný vůz na troleji nebo baterie. Říká se tomu <b>rekuperace</b>. Když ji nikdo neodebírá, napětí by nebezpečně stouplo. Pak ji v teplo změní <b>brzdový odporník</b> na střeše."
   vc4:
     nazev: "Pohybová energie"
     text: "Jedoucí vůz v sobě nese pohybovou energii <b>E = ½ · m · v²</b>. Hmotnost m dosaď v kilogramech, rychlost v v metrech za sekundu a energie vyjde v joulech. Rychlost je na druhou, takže dvakrát rychlejší vůz má čtyřikrát víc energie. Tuna je 1 000 kg a kilojoule je 1 000 J."
@@ -178,7 +178,7 @@ otazky:
     omyly: ["90 kJ vyjde, když rychlost zapomeneš umocnit, 0,5 · 18 000 · 10.", "180 kJ je jen hmotnost krát rychlost. Chybí polovina i druhá mocnina.", "1 800 kJ vyjde, když zapomeneš na polovinu ve vzorci."]
   c06:
     karty: [vc5]
-    proc: "Je to 0,25 kWh, tedy čtvrt kilowatthodiny. Celá kilowatthodina má 3 600 kJ a 900 kJ je její čtvrtina. Zní to málo, ale trolejbus za den zabrzdí i stokrát. Zpátky se vrátí o něco méně, protože část energie se ztratí v motoru a měniči."
+    proc: "Je to 0,25 kWh, tedy čtvrt kilowatthodiny. Celá kilowatthodina má 3 600 kJ a 900 kJ je její čtvrtina. Zní to málo, ale takových zabrzdění má trolejbus za den stovky. Zpátky se vrátí o něco méně, protože část energie se ztratí v motoru a měniči."
     postup: ["1 kWh = 3 600 kJ.", "Kilojouly děl číslem 3 600: 900 / 3 600 = 0,25.", "Uvolní se 0,25 kWh."]
     omyly: ["0,9 vyjde, když dělíš jen tisícem. Tím dostaneš megajouly, ne kilowatthodiny.", "2,5 kWh je desetkrát víc, ujela desetinná čárka.", "4 vyjde, když dělíš obráceně, 3 600 / 900."]
   c07:

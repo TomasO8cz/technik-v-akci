@@ -146,157 +146,127 @@ otazky:
   - o: "Který z těchto prvků je snímač?"
     s: "Čidlo pohybu"
     n: ["Motor žaluzií", "Stmívač světla", "Ventil topení"]
-    v: "Snímač zjišťuje stav okolí. Motor, stmívač a ventil jsou akční členy, protože něco vykonávají."
     d: 1
   - o: "Co dělá akční člen?"
     s: "Provede povel, třeba otočí ventilem"
     n: ["Změří teplotu a pošle ji jednotce", "Rozhodne podle programu, co se stane", "Uloží historii měření do paměti"]
-    v: "Měří snímač, rozhoduje řídicí jednotka a akční člen vykoná výsledek. Příkladem je relé, stmívač nebo servopohon."
     d: 1
   - o: "Na co reaguje pohybové čidlo PIR?"
     s: "Na změny tepelného záření"
     n: ["Na zvuk kroků a hlasů", "Na odraz vlastního laseru", "Na otřesy podlahy"]
-    v: "Čidlo je pasivní, samo nic nevysílá. Zachytí, když se před ním pohne něco teplejšího nebo chladnějšího než pozadí."
     d: 1
   - o: "Proč čidlo PIR uvnitř domu nezachytí člověka za zavřeným oknem?"
     s: "Sklo tepelné záření téměř nepropustí"
     n: ["Sklo odráží zvuk kroků zpátky", "Venku je pro čidlo moc světla", "Čidlo vidí jen lidi v klidu"]
-    v: "Viditelné světlo sklem projde, tepelné záření lidského těla ne. Pro hlídání venku se používá venkovní čidlo."
     d: 2
   - o: "Co je uvnitř magnetického kontaktu na rámu dveří?"
     s: "Jazýčkový kontakt, který spíná magnet"
     n: ["Mikrofon, který slyší zavření", "Tlačítko, které stiskne křídlo", "Fotodioda, která vidí škvíru"]
-    v: "Dva pružné plíšky ve skleněné trubičce se v magnetickém poli přitáhnou. Když se dveře otevřou, magnet se vzdálí a kontakt se rozpojí."
     d: 2
   - o: "Proč má termostat hysterezi?"
     s: "Aby topení nezapínalo a nevypínalo pořád dokola"
     n: ["Aby v pokoji byla přesně nastavená teplota", "Aby čidlo teploty stačilo vychladnout", "Aby topení běželo i při výpadku proudu"]
-    v: "Bez rozdílu mezi zapnutím a vypnutím by stačila změna o setinu stupně. Relé i kotel by se zbytečně opotřebovaly."
     d: 2
   - o: "Čidlo teploty je přišroubované nad radiátorem. Jak se to projeví?"
     s: "Topení se vypne brzy a v pokoji bude chladno"
     n: ["Topení se nevypne nikdy a pokoj se přehřeje", "Nijak, teplota je v celém pokoji stejná", "Čidlo bude ukazovat nižší teplotu než v pokoji"]
-    v: "Teplý vzduch od radiátoru čidlo oklame. Patří na vnitřní stěnu, asi do výšky ramen, mimo slunce a průvan."
     d: 2
   - o: "Čidlo CO₂ ve třídě hlásí vysokou hodnotu. Co má systém udělat?"
     s: "Zvýšit větrání"
     n: ["Zvýšit teplotu", "Vypnout větrání", "Spustit požární poplach"]
-    v: "Oxid uhličitý vydechují lidé. Vysoká hodnota znamená vydýchaný vzduch, ze kterého jsou všichni ospalí."
     d: 1
   - o: "Relé v rozvaděči snese 10 A při 230 V. Chceš jím spínat topidlo 3 000 W. Co uděláš?"
     s: "Topidlo bere 13 A, dám za relé stykač"
     n: ["Topidlo bere 7,7 A, připojím ho přímo", "Topidlo bere 13 A, dám větší jistič", "Topidlo bere 10 A, připojím ho přímo"]
-    v: "I = P / U = 3 000 W / 230 V = 13 A, to je nad možnosti relé. Relé sepne cívku stykače a stykač spíná topidlo."
     vyp: "3000/230"
     d: 2
   - o: "Venkovní žaluzie mají čidlo větru. Co má udělat při silném větru?"
     s: "Vytáhnout žaluzie nahoru"
     n: ["Stáhnout žaluzie dolů", "Naklopit lamely naplocho", "Vypnout motor a nehýbat jimi"]
-    v: "Stažené lamely by vítr vytrhl z vodicích lišt. Nahoře v pouzdru jsou v bezpečí."
     d: 1
   "Sběrnice a komunikace":
   - o: "Co udělá tlačítko sběrnicové instalace, když ho stiskneš?"
     s: "Pošle zprávu po sběrnici"
     n: ["Přeruší fázi ke světlu", "Přivede do světla 230 V", "Přeruší střední vodič"]
-    v: "Světlo sepne až akční člen, který zprávu dostane. Vodiče 230 V k tlačítku vůbec nevedou."
     d: 1
   - o: "V čem je velká výhoda sběrnicové instalace proti klasické?"
     s: "Funkci tlačítka lze změnit v programu"
     n: ["Nepotřebuje jističe ani chrániče", "Světla spotřebují méně elektřiny", "Obejde se bez silových kabelů"]
-    v: "Změna nevyžaduje sekání do zdi. Světla ale dál potřebují silové kabely, jističe a chrániče jako v každém domě."
     d: 1
   - o: "Která topologie je u kabelové sběrnice KNX zakázaná?"
     s: "Kruh"
     n: ["Hvězda", "Strom", "Linie"]
-    v: "Ostatní tři se dají i kombinovat. V kruhu by zprávy mohly obíhat dokola a zahltit sběrnici."
     d: 1
   - o: "Zdroj sběrnice dá 640 mA a každý přístroj odebírá v průměru 10 mA. Kolik přístrojů utáhne?"
     s: "64"
     n: ["6", "128", "650"]
-    v: "640 mA / 10 mA = 64. Tolik přístrojů smí být i na klasickém úseku sběrnice KNX, novější přístroje jich dovolí víc."
     vyp: "640/10"
     d: 1
   - o: "Dvě tlačítka na sběrnici KNX mají omylem stejnou individuální adresu. Co se stane?"
     s: "Systém je nerozliší a nejdou spolehlivě nastavit"
     n: ["Zprávy budou chodit dvakrát rychleji", "Druhé tlačítko si samo nastaví volnou adresu", "Sběrnice zvýší napětí pro obě tlačítka"]
-    v: "Individuální adresa je jako číslo domu, každý přístroj musí mít svou. Skupinovou adresu naopak smí sdílet víc přístrojů."
     d: 1
   - o: "K čemu slouží skupinová adresa?"
     s: "Jeden povel ovládne víc přístrojů naráz"
     n: ["Jeden přístroj pak nahradí celou skupinu", "Skryje přístroje před cizími lidmi", "Určuje pořadí, ve kterém se zapínají"]
-    v: "Na skupinovou adresu poslouchají všechny přístroje, které k ní patří. Například všechna světla v přízemí."
     d: 2
   - o: "Proč vodiče sběrnice nesmějí ležet volně v krabici mezi vodiči na 230 V?"
     s: "Při poruše by na sběrnici mohlo být 230 V"
     n: ["Sběrnice by rušila spotřebiče v síti 230 V", "Vodiče 230 V by se od sběrnice ohřály", "Zprávy by se na 230 V přenášely rychleji"]
-    v: "Sběrnice má bezpečné malé napětí a její přístroje na síť stavěné nejsou. Oddělení chrání lidi i elektroniku a omezuje rušení."
     d: 2
   - o: "Kde se nejvíc hodí bezdrátové ovladače?"
     s: "V hotovém domě, kde nechceš sekat do zdí"
     n: ["V domě se silnými železobetonovými stropy", "V novostavbě, kde už jsou kabely natažené", "U poplachu, který nesmí selhat ani jednou"]
-    v: "Signál rádia tlumí železobeton i vzdálenost a tlačítka potřebují baterie. Kde záleží na spolehlivosti, vede se kabel."
     d: 2
   - o: "Podle čeho bezdrátové tlačítko pozná, že povel dorazil?"
     s: "Přijde mu potvrzení"
     n: ["Změří svítivost žárovky", "Slyší cvaknutí relé", "Má dost silný signál"]
-    v: "Příjemce odpoví krátkou zprávou. Když nepřijde, tlačítko povel zopakuje."
     d: 2
   - o: "Co je hlavní úkol centrální jednotky (brány) v chytré domácnosti?"
     s: "Propojuje přístroje a spouští pravidla"
     n: ["Mění střídavé napětí na stejnosměrné", "Nahrazuje hlavní jistič celého domu", "Zálohuje dům při výpadku elektřiny"]
-    v: "Spojí různé sítě, třeba sběrnici, Wi-Fi a bezdrátová čidla, a vyhodnocuje pravidla. Má pracovat i bez internetu."
     d: 1
   "Automatizace a bezpečí":
   - o: "Nová kamera má jméno admin a heslo admin. Co uděláš jako první?"
     s: "Nastavím vlastní silné heslo"
     n: ["Nechám ho, kamera je doma", "Změním jen jméno, heslo ne", "Dám stejné heslo jako k Wi-Fi"]
-    v: "Výchozí hesla jsou veřejně známá a útočníci je zkoušejí automaticky. Každý přístroj má mít jiné heslo."
     d: 1
   - o: "Proč dát chytré žárovky a kamery do oddělené sítě?"
     s: "Z napadené věci se útočník nedostane k počítačům"
     n: ["Žárovky pak rychleji reagují na povely", "Oddělená síť nepotřebuje heslo ani šifrování", "V jedné síti by se jim pletly adresy s mobily"]
-    v: "Levné přístroje bývají nejslabším místem. Oddělení omezí škodu, i když se jeden z nich podaří ovládnout."
     d: 1
   - o: "Výrobce chytrého zámku skončil a aktualizace nevydává. Co je rozumné?"
     s: "Odpojit zámek od internetu nebo ho vyměnit"
     n: ["Nechat ho být, nový software škodí víc než starý", "Vypnout šifrování, aby se dal snáz spravovat", "Zámek restartovat vždy jednou za měsíc"]
-    v: "Nalezené chyby už nikdo neopraví. Útočníci je přitom znají a hledají přístroje, které je mají."
     d: 1
   - o: "Internet nejde. Co musí v dobře navrženém chytrém domě fungovat dál?"
     s: "Světla, topení i zámek"
     n: ["Jen hlasový asistent", "Nic, dům počká na server", "Jen kamera na dálku"]
-    v: "Základní funkce řídí jednotka v domě a jdou ovládat i ručně. Přes internet běží jen dálkový přístup a doplňky."
     d: 1
   - o: "Vypadl proud a dveře mají elektronický zámek. Co musí platit?"
     s: "Zevnitř jdou vždy otevřít"
     n: ["Zůstanou zamčené z obou stran", "Zevnitř je otevře jen kód", "Odemknou se zvenku všem"]
-    v: "Při požáru nesmí nikoho zdržet kód, baterie ani server. Zvenku pomůže mechanický klíč."
     d: 1
   - o: "Jak má fungovat hlásič kouře v chytrém domě?"
     s: "Houká sám, i bez centrály a sítě"
     n: ["Houká, až mu to potvrdí server", "Jen pošle zprávu do telefonu", "Houká, jen když je alarm zapnutý"]
-    v: "Poplach při požáru nesmí záviset na ničem dalším. Zpráva do telefonu je jen užitečný doplněk."
     d: 1
   - o: "Co je v chytré domácnosti scéna?"
     s: "Nastavení více zařízení jedním povelem"
     n: ["Záznam z kamery uložený na server", "Seznam uživatelů s přístupem do domu", "Místnost, kde je centrální jednotka"]
-    v: "Například Odchod zhasne světla, ztlumí topení a zapne alarm. Spustí ji tlačítko, čas nebo snímač."
     d: 1
   - o: "Slunce velí stáhnout žaluzie, vítr velí vytáhnout je. Které pravidlo má vyhrát?"
     s: "Vítr, ochrana má přednost"
     n: ["Slunce, bylo zapsané první", "Vyhraje to, které přijde později", "Žádné, žaluzie zůstanou napůl"]
-    v: "Pravidla se mohou dostat do sporu, a proto se předem určí priority. Bezpečnost je vždy nad pohodlím."
     d: 2
   - o: "Čtyřicet prvků chytrého domu odebírá trvale po 0,5 W. Kolik energie spotřebují za rok (8 760 h)?"
     s: "Asi 175 kWh"
     n: ["Asi 20 kWh", "Asi 4,4 kWh", "Asi 1 750 kWh"]
-    v: "Celkem 40 · 0,5 W = 20 W. Za rok je to 20 W · 8 760 h = 175 200 Wh, tedy asi 175 kWh."
     vyp: "40*0.5*8760/1000"
     d: 2
   - o: "Domovní kamera zabírá i sousedovu zahradu. Co s tím?"
     s: "Natočit ji jen na vlastní pozemek"
     n: ["Nic, kamera i nahrávky patří mně", "Nahrávat bez zvuku a záznam brzy mazat", "Nechat ji tak a vyvěsit ceduli o kameře"]
-    v: "Sledovat cizí lidi v jejich soukromí se nesmí. Některé kamery umějí část obrazu trvale zakrýt."
     d: 1
 zaver:
 - iveta: "Poprvé po týdnu jsem rozsvítila bez telefonu. Jak luxusní."

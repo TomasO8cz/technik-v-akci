@@ -139,154 +139,124 @@ otazky:
   - o: "Jaké je fázové napětí v síti 400/230 V?"
     s: "230 V"
     n: ["400 V", "173 V", "115 V"]
-    v: "Mezi fází a středním vodičem je 230 V, mezi dvěma fázemi 400 V. Platí 400 V / √3 = 231 V, zaokrouhleně 230 V."
   - o: "O kolik stupňů jsou navzájem posunuté fáze?"
     s: "O 120°"
     n: ["O 90°", "O 180°", "O 60°"]
-    v: "Tři stejně velká napětí s posunem 120° dávají v každém okamžiku součet nula. Proto při souměrné zátěži středním vodičem nic neteče."
   - o: "Co se stane po přerušení středního vodiče v domě s nerovnoměrnou zátěží?"
     s: "Napětí na spotřebičích se rozdělí nerovnoměrně, někde až k 400 V"
     n: ["Jističe hned vypnou všechny obvody v domě", "Napětí na všech spotřebičích klesne na nulu", "Napětí se zvýší na 690 V"]
-    v: "Spotřebiče zůstanou zapojené mezi fázemi. Kdo má malý odběr, dostane skoro celé sdružené napětí."
     d: 2
   - o: "Kde se fázové napětí měří?"
     s: "Mezi fází a středním vodičem"
     n: ["Mezi dvěma fázemi", "Mezi středním vodičem a zemí", "Mezi začátkem a koncem fázového vodiče"]
-    v: "Sdružené napětí je mezi dvěma fázemi a je √3krát větší."
   - o: "Naměříš sdružené napětí 410 V. Jaké je fázové napětí v souměrné síti?"
     s: "Asi 237 V"
     n: ["Asi 290 V", "Asi 205 V", "Asi 710 V"]
-    v: "Fázové napětí je √3krát menší: 410 V / 1,732 = 237 V. Hodnota 710 V vyjde, když odmocninou násobíš."
     vyp: "410/sqrt(3)"
     d: 2
   - o: "Proč se byty v domě rozdělují na tři fáze?"
     s: "Aby se zatížení fází vyrovnalo"
     n: ["Aby měl každý byt jiné napětí", "Aby se ušetřil elektroměr", "Aby měl každý byt k dispozici 400 V"]
-    v: "Nerovnoměrné zatížení znamená velký proud středním vodičem a rozdílná napětí na konci vedení."
-  - o: "Kolik vodičů potřebuje třífázový spotřebič bez středního vodiče?"
+  - o: "Kolik vodičů potřebuje třífázový spotřebič s kovovým krytem, který nemá střední vodič?"
     s: "Tři fázové a ochranný"
     n: ["Jen dva fázové", "Šest fázových", "Tři fázové a dva ochranné"]
-    v: "Souměrný motor střední vodič nepotřebuje, proudy se v součtu vyruší. Ochranný vodič je vždy."
     d: 2
   - o: "K čemu slouží pořadí fází L1, L2, L3?"
     s: "Určuje směr točení motorů"
     n: ["Určuje, která fáze je nejvíc zatížená", "Udává, která fáze má víc voltů", "Rozhoduje o velikosti napětí v síti"]
-    v: "Prohozením dvou fází se změní směr točivého pole a motor se roztočí obráceně. U čerpadel nebo výtahů to může být nebezpečné."
     d: 2
   - o: "Kde se s třífázovou soustavou běžně setkáš?"
     s: "U sporáku, tepelného čerpadla a motorů"
     n: ["Jen v elektrárnách a rozvodnách", "Jen u zásuvek a svítidel v bytě", "Jen u baterií a akumulátorů"]
-    v: "Třífázově se rozvádí elektřina od elektrárny až do domu a použije se všude, kde je potřeba velký výkon nebo točivé pole."
   - o: "Naměříš v síti sdružené napětí 390 V, ale fázové kolísá od 180 V do 260 V. Co hledáš?"
     s: "Poruchu středního vodiče"
     n: ["Nízký účiník spotřebičů", "Prohozené pořadí fází", "Vysoký odpor zemniče"]
-    v: "Rozdílná fázová napětí při normálním sdruženém znamenají posunutý střed, nejčastěji uvolněnou nebo přerušenou svorku."
     d: 3
   "Hvězda a trojúhelník":
   - o: "Jaké napětí je na topném tělese zapojeném do hvězdy v síti 400/230 V?"
     s: "230 V"
     n: ["400 V", "173 V", "690 V"]
-    v: "Ve hvězdě je každý spotřebič mezi fází a společným středem, tedy na fázovém napětí."
   - o: "Topné těleso přepojíš z hvězdy do trojúhelníku ve stejné síti. Jak se změní jeho výkon?"
     s: "Ztrojnásobí se"
     n: ["Zdvojnásobí se", "Nezmění se", "Klesne na třetinu"]
-    v: "Napětí stoupne √3krát a P = U² / R, takže výkon vzroste (√3)² = 3krát. Těleso to většinou nevydrží."
     d: 3
   - o: "Kterými vodiči teče proud při souměrné zátěži zapojené do hvězdy?"
     s: "Fázovými, středním vodičem prakticky nic"
     n: ["Jen středním vodičem", "Fázovými i středním stejně", "Fázovými, středním jejich trojnásobek"]
-    v: "Tři stejné proudy posunuté o 120° se ve středu sečtou na nulu. Proto se u motorů střední vodič nepřipojuje."
     d: 2
   - o: "Proč se silné motory rozbíhají přepínačem hvězda-trojúhelník?"
     s: "Záběrový proud je ve hvězdě třikrát menší než v trojúhelníku"
     n: ["Motor má ve hvězdě dvojnásobné otáčky", "Záběrový moment je ve hvězdě třikrát větší", "Trojúhelník nejde připojit k síti přímo"]
-    v: "V rozběhu je na vinutí jen fázové napětí, takže proud i moment klesnou na třetinu. Po rozběhu se motor přepne do trojúhelníku."
     d: 3
   - o: "Štítek motoru říká 400 V Y / 230 V D. Jak ho zapojíš v běžné síti 400 V?"
     s: "Do hvězdy"
     n: ["Do trojúhelníku", "Do série", "Jen na jednu fázi"]
-    v: "Vinutí je stavěné na 230 V. Ve hvězdě na něj při 400 V v síti připadne právě fázových 230 V."
     d: 2
   - o: "Tři stejná tělesa po 46 Ω jsou ve hvězdě na 400/230 V. Jaký proud teče fázovým vodičem?"
     s: "5 A"
     n: ["8,7 A", "15 A", "2,9 A"]
-    v: "Na tělese je 230 V, takže I = 230 V / 46 Ω = 5 A. Ve hvězdě je to současně proud fázového vodiče."
     vyp: "230/46"
     d: 2
   - o: "Tři stejná tělesa po 80 Ω jsou v trojúhelníku na 400 V. Jaký proud teče jedním tělesem?"
     s: "5 A"
     n: ["2,9 A", "8,7 A", "1,7 A"]
-    v: "V trojúhelníku je na každém tělese sdružené napětí: I = 400 V / 80 Ω = 5 A. Fázový vodič vede √3krát víc, tedy 8,7 A."
     vyp: "400/80"
     d: 3
   - o: "Tři tělesa pece jsou ve hvězdě se středním vodičem a jedno se přeruší. Co se stane?"
     s: "Zbylá dvě topí dál a středním vodičem začne téct proud"
     n: ["Zbylá dvě okamžitě přestanou topit", "Zbylá dvě dostanou napětí 400 V a shoří", "Nic, proudy ve fázích zůstanou stejné"]
-    v: "Na zbylých tělesech je pořád 230 V. Jejich proudy se ale už nevyruší a středním vodičem teče stejně velký proud jako jednou fází."
     d: 2
   - o: "Co se stane, když u motoru prohodíš dvě fáze?"
     s: "Bude se točit opačně"
     n: ["Bude se točit dvakrát rychleji", "Bude se točit pomaleji", "Spotřebuje polovinu proudu"]
-    v: "Točivé pole změní směr. Před připojením stroje je dobré pořadí fází ověřit měřičem."
   - o: "Kdy se u souměrného motoru zapojuje střední vodič?"
     s: "Nezapojuje se, stačí tři fáze a ochranný"
     n: ["Vždy, jinak motor nepoběží", "Jen při zapojení do trojúhelníku", "Jen u motorů pod 1 kW"]
-    v: "Součet proudů je nula, střední vodič by nic nevedl. Ochranný vodič ale zůstává vždy."
     d: 2
   "Výkon a účiník":
   - o: "Třífázový spotřebič má U = 400 V, I = 10 A a cos φ = 1. Jaký je jeho výkon?"
     s: "Asi 6,9 kW"
     n: ["Asi 4 kW", "Asi 12 kW", "Asi 2,3 kW"]
-    v: "P = √3 · U · I · cos φ = 1,732 · 400 V · 10 A · 1 = 6 928 W, tedy asi 6,9 kW."
     vyp: "sqrt(3)*400*10/1000"
     d: 2
   - o: "Motor má na štítku P₂ = 5,5 kW, η = 88 %, cos φ = 0,82, U = 400 V. Jaký proud odebírá?"
     s: "Asi 11 A"
     n: ["Asi 19 A", "Asi 5,5 A", "Asi 6,3 A"]
-    v: "Příkon je P₁ = 5 500 W / 0,88 = 6 250 W a I = P₁ / (√3 · U · cos φ) = 6 250 / (1,732 · 400 · 0,82) = 11 A."
     vyp: "5500/0.88/(sqrt(3)*400*0.82)"
     d: 3
     cas: 120
   - o: "Jaký je účiník, když činný výkon je 8 kW a zdánlivý 10 kVA?"
     s: "0,8"
     n: ["1,25", "0,6", "0,2"]
-    v: "cos φ = P / S = 8 kW / 10 kVA = 0,8. Účiník nemůže být větší než 1."
     vyp: "8/10"
     d: 2
   - o: "V jaké jednotce se udává jalový výkon?"
     s: "Ve voltampérech reaktančních (var)"
     n: ["Ve wattech (W)", "V joulech (J)", "V hertzích (Hz)"]
-    v: "Činný výkon je ve wattech, zdánlivý ve voltampérech a jalový ve varech. Dohromady tvoří pravoúhlý trojúhelník výkonů."
   - o: "Proč distributorovi vadí nízký účiník odběratele?"
     s: "Vedením teče větší proud a rostou ztráty"
     n: ["Elektroměr se točí pomaleji", "Klesá kmitočet v celé síti", "Zvyšuje se napětí elektrárny"]
-    v: "Pro stejný činný výkon je potřeba větší proud a ztráty rostou s druhou mocninou proudu. Velcí odběratelé proto při nízkém účiníku platí přirážku."
     d: 2
   - o: "Čím se zlepší účiník dílny s mnoha motory?"
     s: "Připojením kompenzačních kondenzátorů"
     n: ["Připojením dalších motorů", "Zvýšením napětí o 10 %", "Výměnou jističů za silnější"]
-    v: "Kondenzátor dodá motoru jalový výkon, který by jinak musel přijít ze sítě."
   - o: "Činný výkon je 6 kW a jalový 8 kvar. Jaký je zdánlivý výkon?"
     s: "10 kVA"
     n: ["14 kVA", "2 kVA", "7 kVA"]
-    v: "S = √(P² + Q²), tedy √(6² + 8²) = 10 a výsledek je 10 kVA. Výkony se nesčítají přímo, ale podle Pythagorovy věty."
     vyp: "sqrt(6**2+8**2)"
     d: 3
   - o: "Která zátěž má účiník blízký jedné?"
     s: "Topné těleso"
     n: ["Nezatížený elektromotor", "Zářivka se starou tlumivkou", "Transformátor naprázdno"]
-    v: "Rezistor mění všechnu energii v teplo a žádnou nevrací do sítě. Motory naprázdno mají naopak účiník velmi nízký."
     d: 2
   - o: "Třífázový spotřebič 12 kW s cos φ = 1 je na 400 V. Jaký proud teče jednou fází?"
     s: "Asi 17,3 A"
     n: ["Asi 30 A", "Asi 10 A", "Asi 52 A"]
-    v: "I = P / (√3 · U) = 12 000 W / (1,732 · 400 V) = 17,3 A."
     vyp: "12000/(sqrt(3)*400)"
     d: 2
   - o: "Proč se kompenzační kondenzátory po vypnutí samy vybíjejí přes rezistory?"
     s: "Aby na nich nezůstalo nebezpečné napětí"
     n: ["Aby se zlepšil účiník i ve vypnutém stavu", "Aby se do sítě vrátila uložená energie", "Aby se zvýšila jejich kapacita"]
-    v: "Kondenzátory drží náboj po dlouhou dobu. Vybíjecí rezistory sníží napětí na bezpečnou hodnotu nejpozději za několik minut a pracovník ho potom ještě ověří."
     d: 2
 zaver:
 - marta: "Pekárna jede, dům má zase 230 voltů a paní Kučerová přinesla rohlíky."

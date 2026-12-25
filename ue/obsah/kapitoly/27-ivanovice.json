@@ -685,7 +685,7 @@
    "tema": "Ochrana a řízení zátěže",
    "nazev": "Typy chráničů",
    "kdo": "marta",
-   "text": "Chránič pozná únik podle toho, že se v jeho jádře <b>mění</b> magnetický tok. Hladký stejnosměrný proud tok nemění, jen jádro <b>přesytí</b>, a chránič pak nevypne ani při skutečné poruše. Typ AC pozná jen střídavý únik, typ A i pulzující, <b>typ B</b> i hladký stejnosměrný. U <b>jističe</b> znamená písmeno B něco jiného."
+   "text": "Chránič pozná únik podle toho, že se v jeho jádře <b>mění</b> magnetický tok. Hladký stejnosměrný proud tok nemění, jen jádro <b>přesytí</b>, a chránič pak nemusí vypnout ani při skutečné poruše. Typ AC pozná jen střídavý únik, typ A i pulzující, <b>typ B</b> i hladký stejnosměrný. U <b>jističe</b> znamená písmeno B něco jiného."
   },
   {
    "id": "27-vc4",
@@ -926,7 +926,7 @@
     "Delší kabel zvýší napětí na baterii"
    ],
    "spravna": 0,
-   "vysvetleni": "Tenké vodiče a další spoje se přehřívají. Auto odebírá velký proud celé hodiny a každý kontakt navíc má svůj odpor, takže hřeje. Smotaný kabel se navíc nemá jak ochladit. Kterékoli z těch míst může začít hořet, a nejčastěji se to stane v noci, kdy u toho nikdo není.",
+   "vysvetleni": "Tenké vodiče a další spoje se přehřívají. Auto odebírá velký proud celé hodiny a každý kontakt navíc má svůj odpor, takže hřeje. Smotaný kabel se navíc nemá jak ochladit. Kterékoli z těch míst může začít hořet, a když auto nabíjí v noci, nikdo u toho není.",
    "obtiznost": 1,
    "cas": 60,
    "vyklad": [
@@ -1334,7 +1334,7 @@
     "Rozpojí obvod zkušebního tlačítka"
    ],
    "spravna": 0,
-   "vysvetleni": "Hladký stejnosměrný proud přesytí jádro chrániče a ten pak při poruše nevypne. Uvnitř je součtový transformátor, který reaguje jen na změny magnetického toku. Stálý tok ho nasytí a skutečnou poruchu už nepozná. K nabíjecímu místu proto patří typ B, nebo typ A a hlídání stejnosměrného proudu od 6 mA.",
+   "vysvetleni": "Hladký stejnosměrný proud přesytí jádro chrániče a ten pak při poruše nemusí vypnout. Uvnitř je součtový transformátor, který reaguje jen na změny magnetického toku. Stálý tok ho nasytí a skutečnou poruchu už nepozná. K nabíjecímu místu proto patří typ B, nebo typ A a hlídání stejnosměrného proudu od 6 mA.",
    "obtiznost": 3,
    "cas": 60,
    "vyklad": [
@@ -1406,7 +1406,7 @@
     "Asi 1 230 W"
    ],
    "spravna": 0,
-   "vysvetleni": "V kabelu vzniká asi 123 W tepla. Proud je ve vzorci na druhou, takže 32 A udělá topení i z malého odporu. Kabel je pak horký a jeho plášť měkne. Tenhle odpor má kabel s vodiči 1,5 mm². S vodiči 6 mm² by měl čtvrtinový odpor, a tedy i čtvrtinové ztráty.",
+   "vysvetleni": "V kabelu vzniká asi 123 W tepla. Proud je ve vzorci na druhou, takže 32 A udělá topení i z malého odporu. Kabel je pak horký a jeho plášť měkne. Tak dopadl kabel ze stánku, který měl vodiče jen 1,5 mm². S vodiči 6 mm² by měl čtvrtinový odpor, a tedy i čtvrtinové ztráty.",
    "obtiznost": 2,
    "cas": 90,
    "vypocet": "0.12 * 32 ** 2",

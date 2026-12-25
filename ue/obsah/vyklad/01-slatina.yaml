@@ -33,7 +33,7 @@ karty:
     text: "Na společném kabelu slyší každou zprávu úplně všichni. Aby v tom nebyl zmatek, nese každá zpráva <b>adresu příjemce</b>. Síťová karta si adresu přečte a porovná ji se svou. Když nesouhlasí, zprávu zahodí a počítač se o ní ani nedozví."
   vc3:
     nazev: "Přerušený společný kabel"
-    text: "Na obou koncích sběrnice musí být <b>terminátor</b>, malý odpor, který signál pohltí. Bez něj se signál odrazí zpátky a ruší další zprávy. Když se kabel kdekoli přeruší, vzniknou nové konce bez terminátoru. Ruší se provoz na celém kabelu, na kterém závisí všichni, a místo poruchy se hledá těžko."
+    text: "Na obou koncích sběrnice musí být <b>terminátor</b>, malý odpor, který signál pohltí. Bez něj se signál odrazí zpátky a ruší další zprávy. Když se kabel kdekoli přeruší, vzniknou nové konce bez terminátoru. Porucha jednoho kabelu tak <b>vyřadí celou síť</b> a její místo se hledá těžko."
   vc4:
     nazev: "Kolize a jak je řešit"
     text: "Když na společný kabel začnou vysílat dva počítače naráz, signály se smíchají a obě zprávy se zničí. To je <b>kolize</b>. Pravidla, co s tím, se jmenují <b>CSMA/CD</b>: nejdřív poslouchej, jestli je ticho, pak vysílej. Když se přesto srazíš s jiným, přestaň, počkej náhodnou dobu a zkus to znovu."

@@ -1018,13 +1018,13 @@
    "tema": "Odpojení a chránič",
    "text": "Jaká největší impedance smyčky ještě zajistí okamžité vypnutí jističe B16 v síti 230 V?",
    "moznosti": [
-    "Asi 2,9 Ω",
+    "Asi 2,87 Ω",
     "Asi 14 Ω",
     "Asi 0,35 Ω",
     "Asi 29 Ω"
    ],
    "spravna": 0,
-   "vysvetleni": "Smyčka smí mít nejvýš asi 2,9 Ω. Aby jistič B16 určitě vypnul okamžitě, musí při poruše téct aspoň 80 A. Kdyby měla smyčka větší odpor, proud by byl menší a jistič by mohl váhat, zatímco kryt je pod napětím. V praxi se proto chce hodnota ještě menší, s rezervou.",
+   "vysvetleni": "Smyčka smí mít nejvýš asi 2,87 Ω. Aby jistič B16 určitě vypnul okamžitě, musí při poruše téct aspoň 80 A. Kdyby měla smyčka větší odpor, proud by byl menší a jistič by mohl váhat, zatímco kryt je pod napětím. V praxi se proto chce hodnota ještě menší, s rezervou.",
    "obtiznost": 3,
    "cas": 120,
    "vypocet": "230/(5*16)",
@@ -1034,7 +1034,7 @@
    "postup": [
     "Jistič B vypne okamžitě při 5 · Iₙ = 5 · 16 A = 80 A.",
     "Z = U / I.",
-    "Z = 230 V / 80 A = 2,875 Ω, zaokrouhleno asi 2,9 Ω."
+    "Z = 230 V / 80 A = 2,875 Ω, tedy asi 2,87 Ω. Nahoru se nezaokrouhluje, větší smyčka být nesmí."
    ],
    "omyly": [
     "",

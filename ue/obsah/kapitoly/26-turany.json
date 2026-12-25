@@ -553,7 +553,7 @@
    "tema": "Panely a řetězce",
    "nazev": "Stín a přemosťovací diody",
    "kdo": "marta",
-   "text": "V řetězci teče všemi panely <b>stejný proud</b>. Zastíněný panel ho pustí jen málo a přibrzdí tím i panely na slunci, jako přiškrcená hadice. Články ve stínu se navíc zahřívají. Proto jsou v panelu <b>přemosťovací diody</b>. Proud pustí kolem zastíněné části a panel přijde jen o kousek napětí."
+   "text": "V řetězci teče všemi panely <b>stejný proud</b>. Zastíněný panel ho pustí jen málo a přibrzdí tím i panely na slunci, jako přiškrcená hadice. Články ve stínu se navíc zahřívají. Proto jsou v panelu <b>přemosťovací diody</b>. Proud pustí kolem zastíněné části a panel přijde o napětí té části."
   },
   {
    "id": "26-vb1",
@@ -634,7 +634,7 @@
    "tema": "Bezpečnost fotovoltaiky",
    "nazev": "Jak odpojit řetězec",
    "kdo": "marta",
-   "text": "Konektor není vypínač, pod proudem se rozpojit nesmí. Nejdřív proto vypni odběr, tedy <b>střídač</b>. Potom obvod rozpoj <b>DC odpojovačem</b>, který je na stejnosměrný proud stavěný, a zamkni ho. Měřením ověř, že řetězcem <b>nic neteče</b>. Teprve pak přijde na řadu konektor, a to v rukavicích, protože napětí na něm pořád je."
+   "text": "Konektor není vypínač, pod proudem se rozpojit nesmí. Nejdřív proto vypni odběr, tedy <b>střídač</b>. Potom obvod rozpoj <b>DC odpojovačem</b>, který je na stejnosměrný proud stavěný, a zamkni ho. Měřením ověř, že řetězcem <b>nic neteče</b>. Teprve pak kvalifikovaný člověk rozpojí konektor, a to v rukavicích, protože napětí na něm pořád je."
   },
   {
    "id": "26-vc5",
@@ -703,7 +703,7 @@
    "omyly": [
     "",
     "5 až 6 V dá asi deset článků v sérii, jeden článek ne.",
-    "12 V je napětí autobaterie. Muselo by se spojit víc než dvacet článků.",
+    "12 V je napětí autobaterie. Muselo by se spojit aspoň dvacet článků.",
     "0,05 V je desetkrát méně, než kolik přechod PN na slunci dává."
    ]
   },
@@ -777,7 +777,7 @@
     "400 V a 20 A"
    ],
    "spravna": 0,
-   "vysvetleni": "Dohromady dají 800 V a 20 A. Oba řetězce mají spojené plusy a spojené minusy, takže napětí mají společné. Každý ale přidá svůj proud. Výkon se zdvojnásobí, a přitom se napětí nezvýší, což je důležité kvůli mezi střídače.",
+   "vysvetleni": "Dohromady dají 800 V a 20 A. Oba řetězce mají spojené plusy a spojené minusy, takže napětí mají společné. Každý ale přidá svůj proud. Výkon se zdvojnásobí, a napětí přitom nestoupne nad to, co střídač snese.",
    "obtiznost": 2,
    "cas": 60,
    "vyklad": [

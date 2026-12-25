@@ -149,115 +149,95 @@ otazky:
   - o: "Proč je na konci dlouhého zatíženého vedení menší napětí než na začátku?"
     s: "Část napětí zůstane na odporu vodičů"
     n: ["Část proudu se ve vodičích spotřebuje", "Na konci vedení klesá kmitočet sítě", "Jistič na začátku napětí omezuje"]
-    v: "Vodiče mají odpor a podle Ohmova zákona na něm vzniká úbytek ΔU = R · I. Proud je přitom na začátku i na konci stejný."
     d: 1
   - o: "Jednofázové vedení k topení je dlouhé 50 m, má měděné vodiče 2,5 mm² a teče jím 10 A. Jaký je úbytek napětí? (ρ = 0,0178 Ω·mm²/m)"
     s: "Asi 7,1 V"
     n: ["Asi 3,6 V", "Asi 14,2 V", "Asi 0,7 V"]
-    v: "ΔU = 2 · ρ · l · I / S = 2 · 0,0178 · 50 · 10 / 2,5 = 7,1 V. Kdo zapomene na cestu zpátky, dostane jen 3,6 V."
     vyp: "2*0.0178*50*10/2.5"
     d: 2
     cas: 120
   - o: "Proč je ve vzorci pro úbytek na jednofázovém vedení dvojka?"
     s: "Proud teče dvěma vodiči, tam a zpátky"
     n: ["Napětí se mění dvakrát za periodu", "Vedení má mít dvojnásobnou rezervu", "Úbytek na mědi je dvakrát větší než na hliníku"]
-    v: "Úbytek vzniká na fázovém i na středním vodiči. U souměrné trojfázové zátěže středním vodičem proud neteče. Úbytek na jedné žíle je R · I a ve sdruženém napětí se projeví √3krát víc."
     d: 1
   - o: "Úbytek napětí je 11,5 V při jmenovitém napětí 230 V. Kolik je to procent?"
     s: "5 %"
     n: ["2 %", "11,5 %", "20 %"]
-    v: "11,5 V / 230 V = 0,05, tedy 5 %. Z napětí 230 V by na konci zbylo 218,5 V."
     vyp: "11.5/230*100"
     d: 1
   - o: "Trojfázový motor odebírá 15 A při cos φ = 0,85. Jedna žíla přívodu má odpor 0,6 Ω. Jaký je úbytek sdruženého napětí?"
     s: "Asi 13,2 V"
     n: ["Asi 7,7 V", "Asi 15,6 V", "Asi 9 V"]
-    v: "ΔU = √3 · I · R · cos φ = 1,732 · 15 A · 0,6 Ω · 0,85 = 13,2 V. Indukčnost kabelu se u malých průřezů zanedbává."
     vyp: "1.732*15*0.6*0.85"
     d: 3
     cas: 120
   - o: "Vyměníš kabel za jiný s dvojnásobným průřezem. Co se stane s úbytkem napětí?"
     s: "Klesne na polovinu"
     n: ["Klesne na čtvrtinu", "Zůstane stejný", "Vzroste na dvojnásobek"]
-    v: "Dvojnásobný průřez znamená poloviční odpor, a tedy při stejném proudu i poloviční úbytek."
     d: 1
   - o: "Napětí na svorkách motoru klesne při rozběhu na 80 %. Kolik zbude z původního záběrového momentu?"
     s: "Asi 64 %"
     n: ["Asi 80 %", "Asi 90 %", "Asi 20 %"]
-    v: "Moment klesá s druhou mocninou napětí: 0,8 · 0,8 = 0,64. Proto se motor s těžkou zátěží nemusí vůbec rozběhnout."
     vyp: "0.8*0.8*100"
     d: 2
   - o: "Kdy je úbytek napětí na přívodu k motoru největší?"
     s: "Při rozběhu"
     n: ["Při běhu naprázdno", "Při vypnutém motoru", "Při jmenovitém zatížení"]
-    v: "Při rozběhu odebírá motor několikanásobek jmenovitého proudu, a úbytek je proudu úměrný. Bez proudu žádný úbytek není."
     d: 1
   - o: "Vodiče tam i zpět mají dohromady odpor 1,4 Ω a teče jimi 10 A. Jaký tepelný výkon v nich vzniká?"
     s: "140 W"
     n: ["14 W", "70 W", "1 400 W"]
-    v: "P = R · I² = 1,4 Ω · 10² A² = 140 W. Číslo 14 je úbytek napětí ve voltech, ne výkon."
     vyp: "1.4*10*10"
     d: 2
   - o: "Halogenový reflektor na konci dlouhé tenké prodlužky svítí slabě. Co pomůže?"
     s: "Prodlužka s větším průřezem"
     n: ["Větší jistič v rozvaděči", "Reflektor s větším příkonem", "Prodlužka s tlustší izolací"]
-    v: "Větší průřez zmenší odpor a úbytek. Reflektor s větším příkonem by naopak odebíral větší proud a úbytek by vzrostl."
     d: 2
   "Průřezy a kabely":
   - o: "Žíla kabelu má průměr 1,78 mm. Jaký má průřez?"
     s: "Asi 2,5 mm²"
     n: ["Asi 5,6 mm²", "Asi 10 mm²", "Asi 1,4 mm²"]
-    v: "Průřez kruhu je π · d² / 4. Pro průměr 1,78 mm vyjde 2,5 mm². Když vyjde 10, chybí dělení čtyřmi."
     vyp: "3.14159*1.78**2/4"
     d: 2
     cas: 120
   - o: "Jaký odpor má jedna měděná žíla 6 mm² dlouhá 200 m? (ρ = 0,0178 Ω·mm²/m)"
     s: "Asi 0,59 Ω"
     n: ["Asi 5,9 Ω", "Asi 1,2 Ω", "Asi 0,06 Ω"]
-    v: "R = ρ · l / S = 0,0178 · 200 / 6 = 0,59 Ω."
     vyp: "0.0178*200/6"
     d: 2
     cas: 120
   - o: "Proč se prodlužka na bubnu pro velký odběr musí celá odvinout?"
     s: "Smotaný kabel se nechladí a může se roztavit"
     n: ["Závity vytvoří cívku, která proud zesiluje", "Smotaný kabel zvyšuje napětí na spotřebiči", "Závity bubnu by vypnuly proudový chránič"]
-    v: "Smotáním se odpor nezmění, ale teplo z vnitřních vrstev nemá kudy odejít. Na bubnu bývají dva výkony: menší pro smotaný, větší pro odvinutý."
     d: 1
   - o: "Měděný vodič má 10 mm². Jaký průřez hliníku má přibližně stejný odpor? (ρ mědi 0,0178, hliníku 0,028 Ω·mm²/m)"
     s: "Asi 16 mm²"
     n: ["Asi 6 mm²", "Asi 10 mm²", "Asi 28 mm²"]
-    v: "Průřez roste ve stejném poměru jako měrný odpor: 10 mm² · 0,028 / 0,0178 = 15,7 mm². V řadě průřezů je to 16 mm²."
     vyp: "10*0.028/0.0178"
     d: 2
   - o: "Podle čeho se volí průřez vodiče?"
     s: "Podle proudu, způsobu uložení a úbytku napětí"
     n: ["Jen podle napětí, pro 230 V je vždy stejný", "Jen podle délky, na proudu a uložení nezáleží", "Podle proudu, který vypne proudový chránič"]
-    v: "Vodič se nesmí přehřát, musí ho chránit jistič a na konci musí zbýt dost napětí. U dlouhých vedení často rozhodne úbytek."
     d: 1
   - o: "Máš podezření, že kabel má menší průřez, než je na potisku. Jak to ověříš?"
     s: "Změřím průměr žíly nebo odpor známé délky"
     n: ["Porovnám barvy žil s normou", "Změřím napětí na konci naprázdno", "Změřím tloušťku vnějšího pláště"]
-    v: "Potisk může napsat kdokoli. Průměr a odpor ale prozradí skutečné množství mědi. Napětí naprázdno nic neukáže, protože neteče proud."
     d: 2
   - o: "Kabel vede tepelnou izolací ve stěně. Co to znamená pro jeho zatížení?"
     s: "Snese menší proud než na povrchu stěny"
     n: ["Snese větší proud, izolace ho chrání", "Nic, záleží jen na průřezu", "Má menší odpor, protože je v teple"]
-    v: "Tepelná izolace brání chlazení. Proto tabulky dovolených proudů rozlišují způsob uložení."
     d: 2
   - o: "Proč se hliníkový a měděný vodič nesmějí jen zkroutit k sobě?"
     s: "Spoj koroduje, jeho odpor roste a hřeje"
     n: ["Proud by se mezi kovy rozdělil nerovně", "Měď má jinou barvu, spletla by se fáze", "Hliník má odpor tak velký, že proud nepustí"]
-    v: "Ve vlhku vzniká elektrochemický článek a hliník navíc pod tlakem povoluje. Používají se svorky určené pro spojení mědi s hliníkem."
     d: 2
   - o: "Motor bere 15 A a vedení snese trvale 21 A. Jaký jmenovitý proud má mít jistič?"
     s: "16 A"
     n: ["10 A", "25 A", "32 A"]
-    v: "Platí proud spotřebiče ≤ jistič ≤ dovolený proud vedení: 15 A ≤ 16 A ≤ 21 A. U motoru se ještě volí charakteristika podle záběru."
     d: 2
   - o: "Třemi žilami kabelu teče po 15 A, každá má odpor 1,42 Ω. Jaký tepelný výkon v kabelu vzniká?"
     s: "Asi 960 W"
     n: ["Asi 320 W", "Asi 64 W", "Asi 2 900 W"]
-    v: "P = 3 · R · I² = 3 · 1,42 Ω · 15² A² = 958,5 W. Číslo 320 platí jen pro jednu žílu."
     vyp: "3*1.42*15*15"
     d: 3
     cas: 120
@@ -265,52 +245,42 @@ otazky:
   - o: "Kde končí přípojka nízkého napětí provedená kabelem?"
     s: "V hlavní domovní kabelové skříni"
     n: ["V bytovém rozvaděči za elektroměrem", "Na svorkách transformátoru", "V první zásuvce v domě"]
-    v: "Skříň je ještě součástí přípojky. Vedení od ní dál do domu už patří k odběrnému zařízení zákazníka."
     d: 2
   - o: "Jak široké je ochranné pásmo holého nadzemního vedení 22 kV?"
     s: "7 m od krajního vodiče na obě strany"
     n: ["1 m od krajního vodiče na obě strany", "20 m od krajního vodiče na obě strany", "Žádné, platí až od 110 kV"]
-    v: "Platí pro napětí nad 1 kV do 35 kV a vodiče bez izolace. Některá starší vedení mají pásmo ještě širší, proto se ptej provozovatele."
     d: 2
   - o: "Jak široké je ochranné pásmo podzemního kabelu 22 kV?"
     s: "1 m po obou stranách krajního kabelu"
     n: ["7 m po obou stranách krajního kabelu", "3 m po obou stranách krajního kabelu", "10 cm po obou stranách krajního kabelu"]
-    v: "Jeden metr platí do 110 kV, tři metry nad 110 kV. V pásmu se kope jen se souhlasem vlastníka a ručně."
     d: 2
   - o: "Chystáš výkop na louce. Co uděláš jako první?"
     s: "Zjistím u správců sítí, co tam vede"
     n: ["Začnu bagrem a budu kopat opatrně", "Zeptám se sousedů, jestli tam něco je", "Vypnu jistič v domě a můžu kopat"]
-    v: "Správci vydají vyjádření a trasu vytyčí. Domovní jistič cizí kabel v zemi nevypne."
     d: 1
   - o: "K čemu je výstražná fólie uložená nad kabelem?"
     s: "Varuje při kopání, že pod ní je kabel"
     n: ["Chrání kabel před spodní vodou", "Odvádí z kabelu teplo do půdy", "Stíní kabel proti rušení rádia"]
-    v: "Fólie leží nad kabelem. Kdo ji ve výkopu uvidí, má hned přestat a zjistit, co je pod ní."
     d: 1
   - o: "Proč nesmí výložník jeřábu k vedení vysokého napětí, ani když se ho nedotkne?"
     s: "Proud může přeskočit vzduchem"
     n: ["Výložník by mohl vypnout ochrany v rozvodně", "Hrozí jen dotyk, větší odstup je pro jistotu", "Motor jeřábu by ve vedení vyvolal zkrat"]
-    v: "Při vysokém napětí vznikne výboj i přes vzduchovou mezeru. Proto platí bezpečné vzdálenosti a ochranné pásmo."
     d: 1
   - o: "Stojíš poblíž spadlého vodiče vysokého napětí. Co uděláš?"
     s: "Odejdu malými krůčky a zavolám 112"
     n: ["Odběhnu dlouhými skoky a zavolám 112", "Odsunu vodič suchou větví z cesty", "Zůstanu stát a zkusím ho uzemnit"]
-    v: "V zemi kolem vodiče je různé napětí. Čím delší krok, tím větší napětí mezi nohama. K vodiči se nesmí nikdo přiblížit, dokud ho neodpojí provozovatel."
     d: 1
   - o: "K čemu slouží pojistky v hlavní domovní skříni?"
     s: "Jistí přívod do domu a dovolí ho odpojit"
     n: ["Měří spotřebu elektřiny celého domu", "Chrání osoby v bytech před úrazem", "Mění vysoké napětí na nízké"]
-    v: "Chrání přívodní vedení před přetížením a zkratem. Sahat na ně smí jen k tomu oprávněná osoba."
     d: 2
   - o: "Kdo je podle energetického zákona vlastníkem elektrické přípojky?"
     s: "Ten, kdo zaplatil její zřízení"
     n: ["Vždy majitel připojeného domu", "Vždy obec, na jejímž území je", "Vždy výrobce elektřiny"]
-    v: "Vlastník se musí postarat o provoz a údržbu. Může ale provozovatele distribuční soustavy požádat, aby to za úplatu dělal za něj."
     d: 3
   - o: "Co je krokové napětí?"
     s: "Rozdíl napětí mezi nohama na zemi"
     n: ["Rozdíl napětí mezi vodičem a zemí", "Napětí mezi rukou a nohou", "Napětí krokového motoru"]
-    v: "Vzniká kolem místa, kde proud vtéká do země, třeba u spadlého vodiče nebo při úderu blesku. Nohy u sebe ho zmenší."
     d: 2
 zaver:
 - vojta: "Prkna jedou. A ten cizí kabel v louce? Bez Jitky by ho Bára přesekla."

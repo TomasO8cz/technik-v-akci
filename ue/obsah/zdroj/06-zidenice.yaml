@@ -150,154 +150,124 @@ otazky:
   - o: "Žárovkou prochází proud 0,5 A při napětí 12 V. Jaký má odpor?"
     s: "24 Ω"
     n: ["6 Ω", "0,042 Ω", "12,5 Ω"]
-    v: "R = U / I = 12 V / 0,5 A = 24 Ω. Hodnotu 6 dostaneš, když napětí a proud omylem vynásobíš."
     vyp: "12/0.5"
   - o: "Rezistorem 220 Ω prochází proud 20 mA. Jaké je na něm napětí?"
     s: "4,4 V"
     n: ["44 V", "11 V", "0,44 V"]
-    v: "U = R · I = 220 Ω · 0,02 A = 4,4 V. Pozor na převod: 20 mA je 0,02 A."
     vyp: "220*0.02"
   - o: "Jak se změní proud, když se odpor obvodu zdvojnásobí a napětí zůstane stejné?"
     s: "Klesne na polovinu"
     n: ["Stoupne na dvojnásobek", "Nezmění se", "Klesne na čtvrtinu"]
-    v: "Proud je nepřímo úměrný odporu, I = U / R. Dvojnásobný jmenovatel znamená poloviční výsledek."
   - o: "Kterým vztahem spočítáš proud z napětí a odporu?"
     s: "I = U / R"
     n: ["I = U · R", "I = R / U", "I = U + R"]
-    v: "Ohmův zákon: čím větší napětí, tím větší proud, a čím větší odpor, tím menší proud."
   - o: "V jakých jednotkách se měří elektrický odpor?"
     s: "V ohmech (Ω)"
     n: ["Ve voltech (V)", "V ampérech (A)", "Ve wattech (W)"]
-    v: "Odpor má jednotku ohm, napětí volt, proud ampér a výkon watt."
   - o: "Kolik ampérů je 350 mA?"
     s: "0,35 A"
     n: ["3,5 A", "0,035 A", "35 A"]
-    v: "Předpona mili znamená tisícinu: 350 mA = 0,35 A."
     vyp: "350/1000"
     cas: 60
   - o: "Topidlo s výkonem 2 300 W je připojené na 230 V. Jaký proud odebírá?"
     s: "10 A"
     n: ["0,1 A", "16 A", "23 A"]
-    v: "I = P / U = 2 300 W / 230 V = 10 A."
     vyp: "2300/230"
   - o: "Proč se nesmí vyměnit vypadávající jistič 16 A za 25 A?"
     s: "Vodiče by se proudem přehřály dřív, než vypne"
     n: ["Jistič 25 A se do rozvaděče nevejde", "Topidlo by pak hřálo dvakrát tolik", "Jistič 25 A vypíná až po hodině provozu"]
-    v: "Jistič musí odpovídat průřezu a uložení vodičů. Jeho výměna za silnější znamená riziko požáru."
     d: 2
   - o: "Zdroj má napětí 9 V a v obvodu je odpor 4,5 kΩ. Jaký teče proud?"
     s: "2 mA"
     n: ["2 A", "0,5 mA", "40,5 mA"]
-    v: "I = U / R = 9 V / 4 500 Ω = 0,002 A = 2 mA. Volty dělené kiloohmy dávají přímo miliampéry."
     vyp: "9/4.5"
     d: 2
   - o: "Co ukazuje voltampérová charakteristika obyčejného rezistoru?"
     s: "Přímku, proud roste úměrně s napětím"
     n: ["Přímku rovnoběžnou s osou napětí", "Kruh se středem v počátku", "Sinusovku o kmitočtu 50 Hz"]
-    v: "U rezistoru platí Ohmův zákon, proto je závislost lineární. Žárovka ho nesplňuje přesně, protože se její vlákno zahřívá."
     d: 2
   "Odpor vodičů":
   - o: "Měděný vodič má délku 100 m a průřez 2,5 mm². Jaký má odpor? (ρ = 0,0178 Ω·mm²/m)"
     s: "0,71 Ω"
     n: ["4,45 Ω", "7,1 Ω", "0,07 Ω"]
-    v: "R = ρ · l / S = 0,0178 · 100 / 2,5 = 0,712 Ω. Když vyjde 4,45, průřez se omylem násobil místo dělil."
     vyp: "0.0178*100/2.5"
     d: 2
   - o: "Jak se změní odpor vodiče, když se jeho průřez zvětší na dvojnásobek?"
     s: "Klesne na polovinu"
     n: ["Stoupne na dvojnásobek", "Nezmění se", "Klesne na čtvrtinu"]
-    v: "Průřez je ve jmenovateli vzorce R = ρ · l / S. Tlustší drát má víc místa pro elektrony."
   - o: "Prodlužovací kabel měří 25 m. Jakou délku vodiče dosadíš do výpočtu úbytku napětí?"
     s: "50 m, protože proud teče tam i zpátky"
     n: ["25 m, protože tak dlouhý je kabel", "12,5 m, protože vodiče jsou dva", "75 m, protože kabel má tři žíly"]
-    v: "Obvod uzavírá fázový a střední vodič. Ochranným vodičem za běžného provozu proud neteče."
   - o: "Který kov se kromě mědi běžně používá na silové vodiče?"
     s: "Hliník"
     n: ["Olovo", "Wolfram", "Nikl"]
-    v: "Hliník je lehčí a levnější, ale má větší měrný odpor, proto potřebuje větší průřez než měď."
   - o: "Proč se nesmí používat navinutá prodlužka při velkém odběru?"
     s: "Teplo z vinutí nemá kam odejít a izolace se taví"
     n: ["Navinutý kabel má dvojnásobnou délku", "Navinutý kabel vyrábí stejnosměrný proud", "Jistič by proud v cívce nezměřil"]
-    v: "Vnitřní závity se navzájem ohřívají. Výrobci proto uvádějí menší výkon pro navinutý a větší pro rozvinutý kabel."
     d: 2
   - o: "Kabel má odpor 2 Ω a teče jím 12 A. Jaký je na něm úbytek napětí?"
     s: "24 V"
     n: ["6 V", "14 V", "2,4 V"]
-    v: "U = R · I = 2 Ω · 12 A = 24 V. Toto napětí spotřebiči chybí a mění se v teplo."
     vyp: "2*12"
   - o: "Jaký tepelný výkon vzniká v kabelu s odporem 2 Ω při proudu 12 A?"
     s: "288 W"
     n: ["24 W", "576 W", "6 W"]
-    v: "P = R · I² = 2 · 12² = 288 W. Proud je tam na druhou, proto dvojnásobný proud znamená čtyřnásobné teplo."
     vyp: "2*12**2"
     d: 2
   - o: "Měděné vinutí má při 20 °C odpor 10 Ω. Jaký bude při 70 °C? (α = 0,0039 K⁻¹)"
     s: "11,95 Ω"
     n: ["10,39 Ω", "8,05 Ω", "19,5 Ω"]
-    v: "R = R₀ · (1 + α · ΔT) = 10 · (1 + 0,0039 · 50) = 11,95 Ω. Odpor kovů s teplotou roste."
     vyp: "10*(1+0.0039*50)"
     d: 3
     cas: 120
   - o: "Měříš odpor kabelu ohmmetrem. Co musí platit?"
     s: "Kabel je odpojený od napětí i od spotřebiče"
     n: ["Kabel je pod napětím 230 V", "Kabel je v zásuvce, ale jistič je vypnutý", "Kabel je odpojený ze zásuvky, ale pila v něm zůstává"]
-    v: "Ohmmetr si vyrábí vlastní malé napětí. Připojení k síti by ho zničilo a výsledek by byl nesmysl."
   - o: "Kabel s nápisem 1,5 mm² má dvojnásobný odpor, než vychází z výpočtu. Co je nejpravděpodobnější?"
     s: "Skutečný průřez je jen poloviční"
     n: ["Kabel je o polovinu kratší, než tvrdí štítek", "Kabel byl při měření o 5 °C teplejší", "Izolace je dvakrát silnější, než má být"]
-    v: "Odpor je nepřímo úměrný průřezu. Dvojnásobný odpor při stejné délce a materiálu znamená poloviční průřez."
     d: 2
   "Výkon a práce":
   - o: "Kolik energie spotřebuje topidlo 1 500 W za 4 hodiny?"
     s: "6 kWh"
     n: ["375 kWh", "0,375 kWh", "60 kWh"]
-    v: "W = P · t = 1,5 kW · 4 h = 6 kWh. Výkon je potřeba dosadit v kilowattech."
     vyp: "1.5*4"
   - o: "Rezistorem 10 Ω prochází proud 3 A. Jaký výkon se na něm mění v teplo?"
     s: "90 W"
     n: ["30 W", "300 W", "3,3 W"]
-    v: "P = R · I² = 10 · 3² = 90 W. Hodnota 30 vyjde, když zapomeneš na druhou mocninu."
     vyp: "10*3**2"
   - o: "Odporové topidlo pro 230 V připojíš na 115 V. Jak se změní jeho výkon?"
     s: "Klesne na čtvrtinu"
     n: ["Klesne na polovinu", "Nezmění se", "Stoupne na dvojnásobek"]
-    v: "P = U² / R. Při stejném odporu a polovičním napětí je výkon (1/2)² = 1/4 původního."
     d: 3
   - o: "Motor odebírá ze sítě 800 W a na hřídeli dává 600 W. Jaká je jeho účinnost?"
     s: "75 %"
     n: ["133 %", "25 %", "60 %"]
-    v: "η = P₂ / P₁ = 600 W / 800 W = 0,75, tedy 75 %. Účinnost nikdy nemůže být větší než 100 %."
     vyp: "600/800*100"
     d: 2
   - o: "Co měří elektroměr v bytě?"
     s: "Odebranou energii v kilowatthodinách"
     n: ["Okamžité napětí ve voltech", "Největší proud v ampérech", "Kmitočet sítě v hertzích"]
-    v: "Platí se za energii, tedy výkon násobený časem. Jedna kWh je spotřeba jednoho kilowattu po dobu jedné hodiny."
   - o: "Kolik joulů je jedna kilowatthodina?"
     s: "3 600 000 J"
     n: ["1 000 J", "3 600 J", "60 000 J"]
-    v: "1 kWh = 1 000 W · 3 600 s = 3 600 000 J, tedy 3,6 MJ."
     vyp: "1000*3600"
     d: 2
   - o: "Lampa 10 W svítí 5 hodin denně. Kolik spotřebuje za 30 dní?"
     s: "1,5 kWh"
     n: ["15 kWh", "50 kWh", "0,15 kWh"]
-    v: "W = 10 W · 5 h · 30 = 1 500 Wh = 1,5 kWh."
     vyp: "0.01*5*30"
   - o: "Který spotřebič spotřebuje za den nejvíc energie?"
     s: "Topidlo 2 000 W zapnuté 5 hodin"
     n: ["Konvice 2 200 W zapnutá 10 minut", "Televize 100 W zapnutá 8 hodin", "Router 10 W zapnutý celý den"]
-    v: "Topidlo: 2 kW · 5 h = 10 kWh. Televize 0,8 kWh, konvice asi 0,37 kWh a router 0,24 kWh."
     d: 2
   - o: "Rezistor má na sobě napětí 5 V a prochází jím 0,1 A. Jaký jmenovitý výkon zvolíš, aby byl zatížený nejvýš na polovinu?"
     s: "1 W"
     n: ["0,125 W", "0,25 W", "0,5 W"]
-    v: "P = U · I = 5 V · 0,1 A = 0,5 W. Součástka na hranici by se silně zahřívala, proto volíme dvojnásobek, tady 1 W."
     d: 3
   - o: "Jednotka výkonu watt odpovídá čemu?"
     s: "Jednomu joulu za sekundu"
     n: ["Jednomu voltu za sekundu", "Jednomu joulu za hodinu", "Jednomu ampéru na metr"]
-    v: "Výkon říká, jak rychle se koná práce: 1 W = 1 J/s. V elektrickém obvodu je to také 1 V · 1 A."
 zaver:
 - marta: "Rysi mají kde vařit čaj a paní Rozálie ušetřila na topení."
 - viktor: "A ten kabel s bleskem lže o vlastním průřezu. To už není nedbalost, to je podvod."

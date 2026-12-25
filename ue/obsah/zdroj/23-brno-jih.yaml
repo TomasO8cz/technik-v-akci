@@ -153,163 +153,133 @@ otazky:
   - o: "Na jakém jevu je založen transformátor?"
     s: "Na elektromagnetické indukci"
     n: ["Na tepelných účincích proudu", "Na elektrostatickém nabíjení jádra", "Na chemické reakci v oleji"]
-    v: "Střídavý proud v jednom vinutí vytvoří proměnné magnetické pole. To v druhém vinutí indukuje napětí."
     d: 1
   - o: "Transformátor mění 22 000 V na 400 V. Jaký má převod?"
     s: "55"
     n: ["22", "5,5", "550"]
-    v: "p = 22 000 V / 400 V = 55. Na straně 400 V je napětí 55krát menší."
     vyp: "22000 / 400"
     d: 1
   - o: "Transformátor 230/12 V má na straně 230 V 1 150 závitů. Kolik jich má na straně 12 V?"
     s: "60"
     n: ["96", "120", "22 042"]
-    v: "Závity jsou ve stejném poměru jako napětí: 1 150 · 12 / 230 = 60 závitů."
     vyp: "1150 * 12 / 230"
     d: 2
     cas: 120
   - o: "Co se stane, když vinutí pro 230 V střídavých připojíš na 230 V stejnosměrných?"
     s: "Poteče velký proud a vinutí se přehřeje"
     n: ["Na výstupu bude stejnosměrné napětí", "Nic, transformátor jen nebude hučet", "Na výstupu bude dvojnásobné napětí"]
-    v: "Stálý proud vytvoří stálý magnetický tok a ten nic neindukuje. Proud pak omezuje jen malý odpor drátu, takže je velký."
     d: 2
   - o: "Ideální transformátor 230/23 V odebírá ze sítě 2 A. Jaký proud dodává do zátěže?"
     s: "20 A"
     n: ["0,2 A", "2 A", "10 A"]
-    v: "Výkon je na obou stranách stejný: 230 V · 2 A = 460 VA. Na straně 23 V to je 460 VA / 23 V = 20 A."
     vyp: "230 * 2 / 23"
     d: 2
   - o: "Proč je výkon transformátoru na štítku v kVA, a ne v kW?"
     s: "Zahřívají ho napětí a proud, ne účiník zátěže"
     n: ["Transformátor nepřenáší žádný činný výkon", "Jednotka kVA patří ke stejnosměrnému proudu", "Kilowatty se používají jen u motorů a topení"]
-    v: "Výrobce neví, jaký účiník bude mít zátěž. Ztráty v jádře určuje napětí a ztráty ve vinutí proud, proto se udává zdánlivý výkon."
     d: 3
   - o: "Proč je jádro transformátoru složené z tenkých izolovaných plechů?"
     s: "Omezí to vířivé proudy"
     n: ["Zvětší to počet závitů", "Zlepší to chlazení vinutí", "Napětí se rozdělí mezi plechy"]
-    v: "V plném kusu železa by se indukovaly velké vířivé proudy a jádro by se silně hřálo. Izolace mezi plechy jim cestu přeruší."
     d: 1
   - o: "Třífázový transformátor má výkon 400 kVA. Jaký je jmenovitý proud na straně 400 V?"
     s: "Asi 577 A"
     n: ["Asi 1 000 A", "Asi 333 A", "Asi 10,5 A"]
-    v: "I = S / (√3 · U) = 400 000 VA / (1,732 · 400 V), vyjde asi 577 A. Proud 10,5 A teče na straně 22 kV."
     vyp: "400000 / (sqrt(3) * 400)"
     d: 3
     cas: 150
   - o: "Na straně 22 kV přepneme na odbočku s menším počtem závitů. Co udělá napětí na straně 400 V?"
     s: "Stoupne"
     n: ["Klesne", "Nezmění se", "Změní se jen jeho kmitočet"]
-    v: "Méně závitů na vstupu znamená menší převod, a proto vyšší napětí na výstupu. Kmitočet transformátor nemění."
     d: 2
   - o: "Transformátor odebírá 50 kW a na ztráty padne 1 kW. Jaká je jeho účinnost?"
     s: "98 %"
     n: ["102 %", "99 %", "95 %"]
-    v: "Do zátěže jde 49 kW. Účinnost je 49 kW / 50 kW = 0,98, tedy 98 %."
     vyp: "(50 - 1) / 50 * 100"
     d: 1
   "Provoz a chlazení":
   - o: "K čemu je v transformátoru olej?"
     s: "Izoluje vinutí a odvádí z něj teplo"
     n: ["Maže jádro, aby se nezadřelo", "Zvětšuje převod transformátoru", "Uhasí oheň, kdyby v nádobě vznikl"]
-    v: "V transformátoru se nic netočí, mazat není co. Minerální olej je navíc hořlavý, proto se hlídá jeho teplota."
     d: 1
   - o: "Které ztráty má transformátor pod napětím i v noci, když nikdo nic neodebírá?"
     s: "Ztráty v jádře"
     n: ["Ztráty ve vinutí strany 400 V", "Žádné, bez odběru ztráty nejsou", "Ztráty v kabelech k zásuvkám"]
-    v: "Jádro se magnetuje, dokud je transformátor pod napětím. Těmto ztrátám se říká ztráty naprázdno."
     d: 2
   - o: "Při plné zátěži má transformátor ztráty ve vinutí 4 kW. Jaké budou při polovičním proudu?"
     s: "1 kW"
     n: ["2 kW", "4 kW", "0,5 kW"]
-    v: "Ztráty ve vinutí rostou s druhou mocninou proudu. Při polovičním proudu jsou čtvrtinové: 4 kW · 0,5² = 1 kW."
     vyp: "4 * 0.5 ** 2"
     d: 2
   - o: "Proč transformátor v síti 50 Hz hučí na 100 Hz?"
     s: "Jádro se mírně roztahuje v každé půlvlně"
     n: ["Obě vinutí hučí 50 Hz a to se sečte", "Olej zdvojnásobí kmitočet sítě", "Síť má ve skutečnosti kmitočet 100 Hz"]
-    v: "Plechy jádra mění rozměry podle velikosti magnetického toku, na jeho směru nezáleží. Vrcholy má dva za periodu, proto 100 Hz."
     d: 3
   - o: "Proč transformátor hučí víc, když je na něm vyšší napětí?"
     s: "V jádře je větší magnetický tok"
     n: ["Proud ve vinutí má vyšší kmitočet", "Vinutí klade proudu větší odpor", "Olej se začne vařit"]
-    v: "Vyšší napětí potřebuje větší magnetický tok. Jádro se blíží nasycení, víc kmitá a rostou i ztráty."
     d: 2
   - o: "Buchholzovo relé hlásí plyn v oleji. Co to může znamenat?"
     s: "Uvnitř se něco přehřívá nebo jiskří"
     n: ["Strana 400 V má příliš malý odběr", "Olej je zbytečně studený", "V síti stoupl kmitočet"]
-    v: "Přehřátý olej a izolace se rozkládají na plyny. Někdy jde jen o vzduch, ale to se pozná až rozborem, ne vypnutím zvonku."
     d: 2
   - o: "Větrací mřížky trafostanice někdo zakryl deskami, aby nebyl slyšet hluk. Co hrozí?"
     s: "Přehřátí a rychlejší stárnutí izolace"
     n: ["Pokles napětí v celé síti 22 kV", "Nic, olej transformátor uchladí sám", "Vyšší kmitočet napětí v areálu"]
-    v: "Olej teplo jen přenese na stěny nádoby. Odnést ho musí proudící vzduch, jinak teplota roste."
     d: 1
   - o: "Život izolace se zkrátí na polovinu při každém trvalém oteplení o 7 °C. Co udělá oteplení o 14 °C?"
     s: "Zkrátí ho na čtvrtinu"
     n: ["Zkrátí ho na polovinu", "Zkrátí ho o 14 procent", "Zkrátí ho na desetinu"]
-    v: "Dvakrát 7 °C znamená dvakrát polovinu: 0,5 · 0,5 = 0,25. Je to přibližné pravidlo, ale dobře ukazuje, proč se chladí."
     d: 2
   - o: "Proč je pod olejovým transformátorem záchytná jímka?"
     s: "Aby olej neunikl do půdy a vody"
     n: ["Aby se v ní olej ochladil a vrátil zpět", "Aby tlumila hučení transformátoru", "Aby se do ní olej každý rok vypouštěl"]
-    v: "Ve velkém transformátoru jsou stovky litrů i tuny oleje. Při netěsnosti nebo havárii ho musí jímka zachytit."
     d: 1
   - o: "Z trafostanice se valí kouř a jsou vidět plameny. Co uděláš jako první?"
     s: "Odejdu do bezpečí a zavolám 150"
     n: ["Začnu hasit vodou ze zahradní hadice", "Otevřu dveře, aby kouř mohl ven", "Rozpojím odpojovač pákou u dveří"]
-    v: "Hrozí zasažení proudem, výbuch oleje i jedovatý kouř. Hasiči zásah začnou, až provozovatel zařízení vypne."
     d: 1
   "Rozvod elektřiny":
   - o: "Proč se elektřina na velké vzdálenosti přenáší při velmi vysokém napětí?"
     s: "Teče menší proud a ztráty ve vedení klesnou"
     n: ["Vysoké napětí se vedením šíří rychleji", "Elektroměry pak měří přesněji", "Vodiče pak nepotřebují izolátory"]
-    v: "Stejný výkon znamená při vyšším napětí menší proud. Ztráty ve vedení rostou s druhou mocninou proudu."
     d: 1
   - o: "Kterými napětími prochází elektřina z velké elektrárny do zásuvky?"
     s: "400 kV, 110 kV, 22 kV, 400/230 V"
     n: ["110 kV, 400 kV, 400/230 V, 22 kV", "22 kV, 110 kV, 400 kV, 400/230 V", "400 kV, 22 kV, 110 kV, 400/230 V"]
-    v: "Přenosová soustava má nejvyšší napětí. Blíž ke spotřebě se napětí postupně snižuje, naposledy v trafostanici."
     d: 1
   - o: "Stejný výkon pošleme stejným vedením při desetkrát vyšším napětí. Jak se změní ztráty ve vedení?"
     s: "Budou 100krát menší"
     n: ["Budou 10krát menší", "Budou stejné", "Budou 10krát větší"]
-    v: "Proud klesne na desetinu a ztráty jsou úměrné druhé mocnině proudu: 0,1² = 0,01. Zbyde tedy setina."
     vyp: "1 / 0.1 ** 2"
     d: 2
   - o: "Kdy se smí rozpojit odpojovač vysokého napětí?"
     s: "Až když jím neteče proud zátěže"
     n: ["Kdykoli, na vypínání proudu je stavěný", "Jen v okamžiku, kdy vznikne zkrat", "Jen když je síť plně zatížená"]
-    v: "Odpojovač nemá zhášecí komoru. Kdyby přerušil proud zátěže, vznikl by dlouhý oblouk, který ohrozí obsluhu i zařízení."
     d: 1
   - o: "Který přístroj vysokého napětí umí bezpečně přerušit zkratový proud?"
     s: "Vypínač"
     n: ["Odpojovač", "Uzemňovač", "Odpínač bez pojistek"]
-    v: "Vypínač má zhášecí komoru pro zkratový proud a vypíná ho na povel ochrany. Odpínač zvládne jen běžný provozní proud."
     d: 2
   - o: "Vypínač 22 kV je vypnutý. Proč se ještě rozpojí odpojovač?"
     s: "Aby bylo rozpojení spolehlivé a viditelné"
     n: ["Aby se ušetřila energie na cívce vypínače", "Aby napětí 22 kV kleslo na 230 V", "Aby vypínač mohl rychleji vychladnout"]
-    v: "Kontakty vypínače jsou schované v komoře a nejsou vidět. Odpojovač ukáže mezeru a zajistí bezpečnou vzdálenost."
     d: 2
   - o: "Čím začíná bezpečné odstavení transformátoru 22/0,4 kV?"
     s: "Odlehčením a vypnutím strany 400 V"
     n: ["Uzemněním strany 22 kV", "Rozpojením odpojovače pod zátěží", "Přepnutím odbočky na nejvyšší stupeň"]
-    v: "Nejdřív se zbavíme zátěže. Potom se vypne vypínač 22 kV, rozpojí odpojovač, zajistí, ověří se beznapětí a teprve pak se uzemní."
     d: 2
   - o: "Zkoušečka potvrdila, že zařízení 22 kV je bez napětí. Co následuje před začátkem práce?"
     s: "Uzemnit a zkratovat"
     n: ["Sundat zámky a tabulky", "Hned začít pracovat", "Zkusmo znovu zapnout"]
-    v: "Uzemnění a zkratování ochrání lidi, kdyby někdo omylem zapnul nebo se napětí indukovalo z okolí. Zem se připojuje jako první."
     d: 1
   - o: "Proč se před prací na transformátoru vypíná a uzemňuje i strana 400 V?"
     s: "Napětí odtud by se změnilo zpět na 22 kV"
     n: ["Strana 400 V by jinak ohřívala olej", "Elektroměr by jinak počítal pozpátku", "Ve vinutí 400 V by zůstal uložený náboj"]
-    v: "Transformátor pracuje oběma směry. Stačil by zapnutý záložní zdroj v areálu a na straně 22 kV by se objevilo vysoké napětí."
     d: 3
   - o: "Proč mají důležité rozvodny dvě přívodní vedení a dva transformátory?"
     s: "Při poruše jednoho převezme zátěž druhý"
     n: ["Napětí obou se sečte a stačí tenčí vodiče", "Jeden pracuje ve dne a druhý v noci", "Každý přenáší jednu půlvlnu napětí"]
-    v: "Síť se staví tak, aby výpadek jednoho prvku nezpůsobil tmu. Říká se tomu pravidlo N − 1."
     d: 2
 zaver:
 - radka: "Sousedé mi poděkovali. A SidiVoltu dávám výpověď… vlastně už si ji dali sami."

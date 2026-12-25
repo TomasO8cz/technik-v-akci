@@ -150,49 +150,39 @@ otazky:
   - o: "Kolik bitů má adresa IPv4?"
     s: "32 bitů"
     n: ["16 bitů", "64 bitů", "128 bitů"]
-    v: "IPv4 tvoří čtyři čísla po 8 bitech, tedy 4 · 8 = 32 bitů. Adresa IPv6 má 128 bitů."
     vyp: "4*8"
     cas: 60
   - o: "Která z těchto adres je platná adresa IPv4 zařízení?"
     s: "192.168.1.25"
     n: ["192.168.1.256", "192.168.1", "192.168.300.5"]
-    v: "Každé ze čtyř čísel smí být od 0 do 255. Číslo 256 ani 300 se do 8 bitů nevejde."
   - o: "Co se stane, když mají dva počítače v téže síti stejnou IP adresu?"
     s: "Nastane konflikt adres a spojení obou vypadává"
     n: ["Oba budou mít dvojnásobnou rychlost", "Router je sám spojí do jednoho", "Druhý počítač dostane jinou MAC adresu"]
-    v: "Ostatní zařízení nevědí, kterému ze dvou data patří. IP adresa musí být v síti jedinečná."
   - o: "Co udává maska podsítě?"
     s: "Která část adresy označuje síť a která zařízení"
     n: ["Jaké heslo je potřeba k připojení", "Jak rychlá je síťová karta", "Kde na světě počítač stojí"]
-    v: "Jedničkové bity masky označují část sítě, nulové část zařízení. Díky masce počítač pozná, kdo je v jeho síti a kdo až za routerem."
   - o: "Který zkrácený zápis odpovídá masce 255.255.255.0?"
     s: "/24"
     n: ["/8", "/16", "/32"]
-    v: "Každé číslo 255 je osm jedniček. Tři taková čísla dají 3 · 8 = 24 jedniček, proto /24."
     vyp: "3*8"
     cas: 60
   - o: "Počítač má adresu 169.254.12.7. Co to znamená?"
     s: "Nedovolal se DHCP serveru a adresu si přidělil sám"
     n: ["Dostal veřejnou adresu od poskytovatele", "Je to adresa výchozí brány", "Je připojený přes optické vlákno"]
-    v: "Rozsah 169.254.0.0/16 si zařízení přiděluje samo, když nedostane odpověď od DHCP. Zkontroluj kabel, switch a DHCP server."
     d: 2
   - o: "Která adresa patří mezi soukromé, tedy nesměrované do internetu?"
     s: "172.20.5.1"
     n: ["172.40.5.1", "8.8.8.8", "193.84.5.1"]
-    v: "Soukromé rozsahy jsou 10.0.0.0/8, 172.16.0.0/12 (172.16 až 172.31) a 192.168.0.0/16. Adresa 172.40 už do nich nepatří."
     d: 2
   - o: "Co všechno obvykle přidělí DHCP server počítači?"
     s: "IP adresu, masku, výchozí bránu a adresu DNS"
     n: ["MAC adresu, heslo a jméno uživatele", "Jen rychlost a délku kabelu", "Operační systém a licenci"]
-    v: "DHCP nastaví vše, co počítač potřebuje pro komunikaci v síti i mimo ni. MAC adresu má síťová karta od výrobce."
   - o: "Proč má síťová tiskárna mít stálou IP adresu?"
     s: "Aby ji počítače našly pořád na stejném místě"
     n: ["Aby se tisková data posílala mimo switch", "Aby nepotřebovala masku podsítě", "Protože DHCP přiděluje adresy jen počítačům"]
-    v: "Kdyby se adresa tiskárny měnila, počítače by tiskly do prázdna. Stálou adresu lze nastavit ručně mimo rozsah DHCP, nebo rezervací v DHCP."
   - o: "Kolik různých hodnot může mít jedno z čísel v adrese IPv4?"
     s: "256"
     n: ["255", "128", "1 024"]
-    v: "Osm bitů dává 2⁸ = 256 hodnot, a to od 0 do 255."
     vyp: "2**8"
     cas: 60
     d: 2
@@ -200,104 +190,84 @@ otazky:
   - o: "Kolik zařízení lze adresovat v síti s maskou /24?"
     s: "254"
     n: ["255", "256", "128"]
-    v: "Pro zařízení zbývá 32 − 24 = 8 bitů, tedy 2⁸ = 256 adres. Dvě jsou vyhrazené (síť a broadcast): 256 − 2 = 254."
     vyp: "2**8-2"
   - o: "Kolik použitelných adres pro zařízení má podsíť /26?"
     s: "62"
     n: ["64", "30", "126"]
-    v: "Zbývá 32 − 26 = 6 bitů, tedy 2⁶ = 64 adres. Bez adresy sítě a broadcastu je to 64 − 2 = 62."
     vyp: "2**6-2"
     d: 2
   - o: "Na kolik podsítí /26 rozdělíš síť /24?"
     s: "Na 4"
     n: ["Na 2", "Na 6", "Na 8"]
-    v: "Přidali jsme 26 − 24 = 2 bity a 2² = 4 podsítě."
     vyp: "2**(26-24)"
     d: 2
   - o: "Do které podsítě /26 patří adresa 192.168.10.77?"
     s: "192.168.10.64"
     n: ["192.168.10.0", "192.168.10.32", "192.168.10.128"]
-    v: "Podsítě /26 začínají na 0, 64, 128 a 192. Číslo 77 leží mezi 64 a 127, takže síť je 192.168.10.64/26."
     vyp: ["192", "168", "10", "77//64*64"]
     d: 3
     cas: 120
   - o: "Jaká je broadcastová adresa sítě 192.168.10.64/26?"
     s: "192.168.10.127"
     n: ["192.168.10.128", "192.168.10.255", "192.168.10.65"]
-    v: "Podsíť má 64 adres, od 64 do 127. Broadcast je vždy poslední adresa: 64 + 64 − 1 = 127."
     vyp: ["192", "168", "10", "64+64-1"]
     d: 3
     cas: 120
   - o: "Laboratoř potřebuje podsíť pro 25 zařízení. Která maska je nejúspornější?"
     s: "/27, má 30 použitelných adres"
     n: ["/28, má 14 použitelných adres", "/26, má 62 použitelných adres", "/30, má 2 použitelné adresy"]
-    v: "Pro /27 zbývá 5 bitů, tedy 2⁵ − 2 = 30 adres. Maska /28 by nestačila (2⁴ − 2 = 14) a /26 by zbytečně plýtvala."
     d: 3
     cas: 90
   - o: "K čemu slouží první adresa v podsíti, například 192.168.10.0/24?"
     s: "Označuje celou síť, zařízení ji mít nesmí"
     n: ["Je to adresa výchozí brány", "Posílají se na ni zprávy pro všechna zařízení", "Je to adresa DNS serveru"]
-    v: "První adresa označuje síť jako celek, například ve směrovací tabulce. Poslední adresa je broadcast pro všechna zařízení v podsíti."
   - o: "Počítače 10.0.0.5/24 a 10.0.1.5/24 jsou zapojené do jednoho switche. Mohou spolu komunikovat přímo?"
     s: "Ne, jsou v různých sítích a potřebují router"
     n: ["Ano, switch je propojí vždy", "Ano, protože obě adresy začínají 10", "Ne, protože mají stejnou masku"]
-    v: "S maskou /24 rozhodují první tři čísla. 10.0.0 a 10.0.1 jsou různé sítě, takže data musí projít routerem."
     d: 2
   - o: "Která maska se hodí pro spoj dvou routerů, kde stačí dvě adresy?"
     s: "/30"
     n: ["/24", "/27", "/29"]
-    v: "Maska /30 nechává zařízením 2 bity: 2² − 2 = 2 použitelné adresy, pro každý router jednu."
     d: 2
   - o: "Kolik bitů zbývá pro zařízení v síti s maskou /20?"
     s: "12 bitů"
     n: ["20 bitů", "8 bitů", "4 bity"]
-    v: "Adresa má 32 bitů a síti patří 20, takže zbývá 32 − 20 = 12 bitů."
     vyp: "32-20"
     cas: 60
   "Cesta do internetu":
   - o: "Co dělá DNS?"
     s: "Překládá jména serverů na IP adresy"
     n: ["Přiděluje počítačům IP adresy", "Šifruje obsah webových stránek", "Měří rychlost připojení"]
-    v: "Díky DNS stačí znát jméno. Prohlížeč se nejdřív zeptá DNS serveru na IP adresu a teprve potom se připojí. Adresy v síti přiděluje DHCP."
   - o: "Co je výchozí brána?"
     s: "Adresa routeru, přes který data odcházejí z místní sítě"
     n: ["Adresa nejbližší tiskárny v místní síti", "Heslo pro přihlášení k síti", "První počítač zapnutý v kanceláři"]
-    v: "Vše, co nepatří do místní sítě, posílá počítač výchozí bráně. Ta rozhodne, kudy dál."
   - o: "Ping na 8.8.8.8 funguje, ale stránky podle jména se neotevřou. Kde je nejspíš chyba?"
     s: "V nastavení DNS"
     n: ["V přerušeném kabelu", "Ve výchozí bráně", "V napájení switche"]
-    v: "Když funguje spojení na IP adresu v internetu, je v pořádku kabel, adresa i brána. Selhává jen překlad jmen, tedy DNS."
     d: 2
   - o: "Co umožňuje NAT v domácím routeru?"
     s: "Více zařízení sdílí jednu veřejnou IP adresu"
     n: ["Jedno zařízení má více MAC adres", "Každé zařízení dostane vlastní veřejnou adresu", "Wi-Fi pokryje větší dům"]
-    v: "NAT přepisuje soukromé adresy na veřejnou a podle čísel portů pozná, kterému zařízení patří odpověď."
   - o: "V jakém pořadí je rozumné hledat závadu připojení?"
     s: "Kabel, vlastní adresa, brána, adresa v internetu, jméno"
     n: ["Jméno, prohlížeč, kabel, brána, adresa", "Brána, jméno, kabel, vlastní adresa, monitor", "Adresa v internetu, kabel, jméno, tiskárna, brána"]
-    v: "Postupujeme od nejbližšího místa k nejvzdálenějšímu. Tak hned víme, kde řetěz praskl."
     d: 2
   - o: "Který příkaz ve Windows vypíše IP adresu, masku a bránu počítače?"
     s: "ipconfig"
     n: ["ping", "tracert", "format"]
-    v: "Příkaz ipconfig vypíše nastavení sítě, ipconfig /all i adresu DNS a MAC. V Linuxu slouží příkaz ip addr."
   - o: "Co ukáže příkaz tracert?"
     s: "Routery, přes které data procházejí k cíli"
     n: ["Hesla uložená v prohlížeči", "Délku kabelu k nejbližšímu switchi", "Seznam nainstalovaných programů"]
-    v: "Tracert (v Linuxu traceroute) vypíše jednotlivé přeskoky a jejich odezvu. Je vidět, kde spojení končí nebo se zpomaluje."
   - o: "Proč vznikl protokol IPv6?"
     s: "Adresy IPv4 začaly docházet"
     n: ["IPv4 neuměl přenášet obrázky", "IPv4 fungoval jen po optice", "IPv6 nepotřebuje routery"]
-    v: "IPv4 má asi 4,3 miliardy adres a to nestačí. IPv6 používá 128 bitů, takže adres je nepředstavitelně mnoho."
   - o: "Která z těchto adres je adresa IPv6?"
     s: "2001:db8::1"
     n: ["192.168.0.1", "00:1A:2B:3C:4D:5E", "255.255.0.0"]
-    v: "IPv6 se zapisuje šestnáctkově po skupinách oddělených dvojtečkou, dvě dvojtečky nahrazují skupiny nul. Zápis se šesti dvojicemi je MAC adresa."
     d: 2
   - o: "Podle čeho router vybírá, kam paket pošle?"
     s: "Podle cílové IP adresy a směrovací tabulky"
     n: ["Podle MAC adresy cílového počítače", "Podle zdrojové IP adresy odesílatele", "Podle názvu souboru, který se přenáší"]
-    v: "Router najde ve směrovací tabulce nejpřesněji odpovídající síť. Když žádná neodpovídá, použije výchozí cestu."
     d: 2
 zaver:
 - marta: "Petr volal, že adresní plán je nejhezčí, jaký kdy viděl. To on neříká často."

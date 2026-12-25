@@ -30,7 +30,7 @@ otazky:
 - `proc`: první věta řekne celou správnou odpověď vlastní větou. Potom proč to tak je, z jakého principu to plyne, případně k čemu je to v praxi. Ne jen vzorec. Hráč už viděl kartu, tak ji neopisuj, vysvětluj na téhle otázce.
 - `postup`: co známe, vzorec, dosazení s jednotkami, výsledek. Poslední krok obsahuje výsledek přesně tak, jak je ve správné možnosti.
 - `omyly`: ke každé špatné možnosti konkrétně, proč neplatí, u čísel jakou chybou vyjde, u pojmů co to je doopravdy. Nesmí tvrdit nic nepravdivého o jevu, který popisuje. Ověř dopočítáním, že udávaná chyba k tomu číslu opravdu vede. Když k němu nevede žádný rozumný postup, řekni, o kolik je vedle a proč to nemůže být.
-- Vychází se z pole `v` u otázky ve `zdroj/`, nic užitečného z něj se nesmí ztratit.
+- Otázka a možnosti jsou ve `zdroj/`, vysvětlení jen tady.
 
 ## Jazyk
 

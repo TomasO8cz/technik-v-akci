@@ -5,12 +5,15 @@ pořadí v `poradi.yaml`.
 
 | Složka | Co v ní je |
 |---|---|
-| `zdroj/NN-*.yaml` | texty kapitol, **tady se píše a opravuje** |
+| `zdroj/NN-*.yaml` | příběh, mise, otázky a možnosti, **tady se píše a opravuje** |
+| `vyklad/NN-*.yaml` | výklad před otázkami a vysvětlení po odpovědi, **tady se píše a opravuje**, pravidla v `vyklad/POKYNY.md` |
+| `vyklad/minihry.yaml` | totéž pro minihry |
 | `poradi.yaml` | pořadí kapitol ve hře |
 | `mista.yaml` | u které budovy, zastávky nebo cesty mise začíná, **místa se mění tady** |
 | `mista.json`, `mista_okoli.json` | přesné body misí a výřez města kolem nich pro kontrolu, vyrábí `mista.py` |
 | `doprava.json` | městská část, zastávka a spojení MHD ke každé misi, vyrábí `doprava.py` |
-| `kapitoly/NN-*.json`, `index.json` | data pro hru, vyrábí je skript, ručně neupravovat |
+| `kapitoly/NN-*.json`, `index.json`, `minihry.json` | data pro hru, vyrábí je skript, ručně neupravovat |
+| `dabing_vyklad.json` | karty výkladu k namluvení v pořadí, v jakém je hráč potká |
 | `nastroje/` | skripty |
 
 ## Pořadí kapitol
@@ -59,6 +62,47 @@ technické muzeum nebo točna trolejbusů v Kohoutovicích. `sestav.py` doplní 
 Zdroj míst: © přispěvatelé OpenStreetMap (ODbL), statutární město Brno, data.brno.cz (chodníky CC BY-SA 4.0, zeleň a technické prvky CC BY 4.0). Soubory `mista*.json` jsou odvozená data.
 Zdroj dat o dopravě: KORDIS JMK (CC BY 4.0) a statutární město Brno, data.brno.cz (CC BY-SA, CC BY 4.0), odvozená data jsou pod CC BY-SA 4.0.
 
+## Výklad před otázkou a vysvětlení po ní
+
+**Hra nesmí položit otázku, kterou hráči předem nevysvětlila. Po špatné odpovědi důkladně řekne, co je správně a proč.**
+Data to mají u každé z 925 otázek:
+
+```json
+"vyklad": [
+  { "id": "06-va2", "tema": "…", "nazev": "Ohmův zákon", "kdo": "marta", "text": "…", "priklad": "…" }
+],
+"otazky": [
+  { "id": "06-a01", "text": "…", "moznosti": ["…", "…", "…", "…"], "spravna": 0,
+    "vyklad": ["06-va2", "06-va3"],
+    "vysvetleni": "…",
+    "postup": ["…", "…", "…"],
+    "omyly": ["", "…", "…", "…"] }
+]
+```
+
+| Pole | Význam |
+|---|---|
+| kapitola `vyklad` | karty výkladu. `priklad` je nepovinný a čte se jen očima. |
+| otázka `vyklad` | id karet (1 až 3), které hráč musí vidět před otázkou. Karta může patřit k jinému tématu, hledat v celé kapitole. |
+| `vysvetleni` | správná odpověď a proč platí |
+| `postup` | kroky výpočtu, jen u početních a některých dalších otázek |
+| `omyly` | proč neplatí jednotlivé možnosti, stejné pořadí jako `moznosti`, u správné je prázdný text. Při míchání možností míchat spolu s nimi. |
+
+Jak to má hra ukázat:
+
+1. Těsně před otázkou ukáže ty karty z `vyklad`, které hráč ještě neviděl, jako rozhovor s Martou. Přečtené karty si pamatuje v uloženém postupu.
+2. Před zkouškou nebo opakováním nejdřív ukáže všechny neviděné karty k otázkám, které v ní budou.
+3. Po špatné odpovědi ukáže zvolenou možnost s textem z `omyly`, správnou možnost, `vysvetleni`, očíslovaný `postup` a tlačítko, které znovu otevře karty. Hráč pokračuje sám tlačítkem, nic nemizí samo.
+4. Po správné odpovědi stačí `vysvetleni`.
+5. Přečtené karty zůstanou v zápisníku.
+6. Texty jsou delší než dřív, okno se musí umět posouvat.
+
+`minihry.json` má stejné karty a texty k chybám pro minihry: `pravidla`, `multimetr`, `vodice` a `soucastky` mají `karta` a `chyby` (klíč je hodnota, kterou hráč spletl), `topologie` má `karta` a `chyba` pro každý z pěti tvarů.
+
+Klíč nahrávky je id karty. Namlouvá se jen `text`, ne příklad ani vysvětlení po odpovědi. Kde nahrávka chybí, hra ukáže jen text.
+
+`sestav.py` hlídá, že každá otázka má kartu, vysvětlení, rozbor všech tří omylů a u výpočtů postup, který končí správným výsledkem.
+
 ## Stav kapitol
 
 Stav k 24. 12. 2026: všech 29 kapitol, 120 misí, 925 otázek.
@@ -91,11 +135,13 @@ Před použitím ve výuce má texty přečíst učitel elektro předmětů. O v
 ```
 python3 ue/obsah/nastroje/sestav.py               # zdroj -> JSON a všechny kontroly
 python3 ue/obsah/nastroje/sestav.py --kontrola    # jen kontrola, nic nezapíše
+python3 ue/obsah/nastroje/sestav.py --jen 06      # vypíše nálezy jedné kapitoly
 node ue/obsah/nastroje/prevod_slatina.mjs        # znovu převede Slatinu z webové hry, potom spusť sestav.py
 python3 ue/obsah/nastroje/mista.py               # po změně mista.yaml: najde body na chodníku (potřebuje podklady mapy, viz začátek skriptu)
 python3 ue/obsah/nastroje/doprava.py             # po změně míst misí: zastávky a spojení z ue/dpmb, potom spusť sestav.py
 python3 ue/obsah/nastroje/naslepo.py vypis 11 14 SLOZKA   # otázky bez klíče
-python3 ue/obsah/nastroje/naslepo.py porovnej SLOZKA      # porovná odpovedi-NN.txt s klíčem
+python3 ue/obsah/nastroje/naslepo.py vypis 11 14 SLOZKA vyklad   # otázky bez klíče i s kartami výkladu
+python3 ue/obsah/nastroje/naslepo.py porovnej SLOZKA      # porovná odpovedi-NN.txt s klíčem a vypíše, kde karty nestačily
 ```
 
 Po změně místa jde pořadí `mista.py`, `sestav.py`, `doprava.py`, `sestav.py`.
