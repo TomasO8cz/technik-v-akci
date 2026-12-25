@@ -83,6 +83,22 @@ def zvuky():
     print("zvuků:", n)
 
 
+def filmy():
+    """Úvod při načítání a úvody kapitol: video do Content/Movies, titulky do Content/Data/film."""
+    src, out = UE / "film", DATA / "film"
+    shutil.rmtree(out, ignore_errors=True)
+    seznam = [(src / "uvod" / "uvod.mp4", "uvod"), (src / "uvod" / "uvod_smycka.mp4", "uvod_smycka")]
+    seznam += [(f, "film_" + f.stem) for f in sorted((src / "kapitoly").glob("*.mp4"))]
+    n = 0
+    for video, name in seznam:
+        if video.exists():
+            copy(video, UE / "Content" / "Movies" / f"{name}.mp4")
+            if video.with_suffix(".json").exists():
+                copy(video.with_suffix(".json"), out / f"{name}.json")
+            n += 1
+    print("filmů:", n)
+
+
 def media():
     import imageio_ffmpeg
 
@@ -106,6 +122,7 @@ if __name__ == "__main__":
     katalogy()
     silnice()
     zvuky()
+    filmy()
     media()
     # dabing doplní hlasy do právě zkopírovaných kapitol, proto až nakonec
     subprocess.run([sys.executable, "-I", str(UE / "dabing" / "pripravit.py")], check=True)

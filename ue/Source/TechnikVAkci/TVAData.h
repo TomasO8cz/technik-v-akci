@@ -35,6 +35,15 @@ struct FTVALine
     FString Voice;   // klíč nahrávky, může být prázdný
 };
 
+/** Titulek filmové scény (čas v sekundách od začátku filmu). */
+struct FTVASubtitle
+{
+    float From = 0.f;
+    float To = 0.f;
+    FString Who;         // prázdné u vypravěče
+    FString Text;
+};
+
 /** Karta výkladu: co hráč uslyší před otázkou, která z ní vychází. */
 struct FTVACard
 {
@@ -133,6 +142,7 @@ struct FTVASkin
 namespace TVAData
 {
     FString Dir();                                       // Content/Data
+    void LoadSubtitles(const FString& Name, TArray<FTVASubtitle>& Out);   // Data/film/<Name>.json
     bool ReadText(const FString& Path, FString& Out);    // UTF-8
     bool LoadCity(FTVACityMeta& Out);
     void LoadChapters(TArray<FTVAChapter>& Out, const FTVACityMeta& City);

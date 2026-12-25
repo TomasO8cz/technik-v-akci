@@ -2,6 +2,7 @@
 #include "ProceduralMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "TVAGame.h"
+#include "MediaPlayer.h"
 #include "TVACity.h"
 #include "TVAPawns.h"
 #include "TVATransit.h"
@@ -1194,6 +1195,67 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             Show(ETVAScreen::Play);
             ++Check.Index;
             Check.Step = 0;
+            break;
+        }
+        return;
+    }
+
+    // ------------------------------------------------------------ film: úvod při načítání, úvod kapitoly, titulky
+    if (CheckMode == TEXT("film"))
+    {
+        auto Shot = [](const TCHAR* Name)
+        {
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Kontrola") / Name) + TEXT(".png"), true, false);
+        };
+        auto Result = [this](const FString& What, bool bOk)
+        {
+            Check.Report += FString::Printf(TEXT("%s: %s\r\n"), *What, bOk ? TEXT("OK") : TEXT("CHYBA"));
+        };
+        const int32 With = GI->Chapters.IndexOfByPredicate([](const FTVAChapter& C) { return C.Id == TEXT("05-bosonohy"); });
+        switch (Check.Step)
+        {
+        case 0:
+            GI->Save->bFilmSeen = false;
+            GI->Progress(TEXT("05-bosonohy")).bIntroSeen = false;
+            StartChapter(With);
+            Result(TEXT("při načítání běží úvodní scéna"), Screen == ETVAScreen::Loading && bIntroFilm);
+            Next(3.f);
+            break;
+        case 1: Shot(TEXT("film_1_uvod")); Next(1.f); break;
+        case 2:
+            if (!bLoadReady && Check.Index < 80) { ++Check.Index; Check.Wait = 1.f; break; }
+            Result(TEXT("po načtení scéna běží dál a čeká na Hrát"), Screen == ETVAScreen::Loading && bLoadReady && bIntroFilm);
+            Next(1.f);
+            break;
+        case 3: Shot(TEXT("film_2_hrat")); Next(1.f); break;
+        case 4:
+            FinishLoading();
+            Result(TEXT("po Hrát jde film kapitoly"), Screen == ETVAScreen::Video);
+            Next(3.f);
+            break;
+        case 5: Shot(TEXT("film_3_kapitola")); Next(1.f); break;
+        case 6:
+            Check.Report += FString::Printf(TEXT("titulků %d, čas filmu %.1f s, titulek \"%s\"\r\n"), Subtitles.Num(), Media->GetTime().GetTotalSeconds(), *Subtitle());
+            Result(TEXT("film má titulek se jménem"), Subtitle().Contains(TEXT(": ")));
+            SkipVideo();
+            Result(TEXT("po filmu se rozhovor neopakuje a hraje se"), Screen == ETVAScreen::Play && GI->Progress(TEXT("05-bosonohy")).bIntroSeen);
+            Next(1.f);
+            break;
+        case 7:
+            StartChapter(With);
+            Result(TEXT("podruhé běží jen smyčka"), Screen == ETVAScreen::Loading && bLoadFilm && !bIntroFilm);
+            Next(2.f);
+            break;
+        case 8: Shot(TEXT("film_4_smycka")); Next(1.f); break;
+        case 9:
+            if (Screen == ETVAScreen::Loading && Check.Index < 200) { ++Check.Index; Check.Wait = 1.f; break; }
+            Result(TEXT("smyčka po načtení sama skončí, film už neběží"), Screen == ETVAScreen::Play);
+            Next(0.5f);
+            break;
+        default:
+            Save(TEXT("film.txt"));
+            Quit();
+            Check.Step = 99;
             break;
         }
         return;

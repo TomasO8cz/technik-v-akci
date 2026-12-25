@@ -109,6 +109,7 @@ void UTVAGameInstance::ResetProgress()
     Save->Chapters.Empty();
     Save->Log.Empty();
     Save->SeenCards.Empty();
+    Save->bFilmSeen = false;
     Save->PlayerName.Empty();
     Save->Skin = Skins.Num() ? Skins[0].Id : FString();
     Write();
@@ -344,7 +345,7 @@ void ATVAPlayerController::Show(ETVAScreen S)
         MapCenter = FVector2D(PlayerPos());
         MapZoom = 6.f;
     }
-    if (S == ETVAScreen::Play || S == ETVAScreen::Loading)
+    if (S == ETVAScreen::Play || (S == ETVAScreen::Loading && !bLoadFilm))
     {
         SetInputMode(FInputModeGameOnly());
         bShowMouseCursor = false;
@@ -685,7 +686,7 @@ void ATVAPlayerController::StartChapter(int32 Index)
     SpawnClient();
     MapCenter = Start;
     // automatické zkoušky nečekají; "nacteni" zkouší právě čekání
-    if (!bAutotest && (CheckMode.IsEmpty() || CheckMode == TEXT("nacteni")))
+    if (!bAutotest && (CheckMode.IsEmpty() || CheckMode == TEXT("nacteni") || CheckMode == TEXT("film")))
     {
         BeginLoading([this]() { BeginChapter(); });
     }
@@ -701,6 +702,14 @@ void ATVAPlayerController::BeginLoading(TFunction<void()> Then)
     LoadingShown = LoadingTime = LoadingStill = 0.f;
     LoadingTotal = FMath::Max(1, City->Missing(PlayerPos()));
     LoadingYaw = GetControlRotation().Yaw;
+    // poprvé celá úvodní scéna, příště jen čekací smyčka
+    bLoadFilm = bIntroFilm = bLoadReady = false;
+    if (HasFilm(TEXT("uvod")))
+    {
+        const bool bFirst = !GI->Save->bFilmSeen;
+        bLoadFilm = OpenMovie(bFirst ? TEXT("uvod") : TEXT("uvod_smycka"), !bFirst);
+        bIntroFilm = bLoadFilm && bFirst;
+    }
     Show(ETVAScreen::Loading);
 }
 
@@ -710,18 +719,79 @@ void ATVAPlayerController::TickLoading(float DeltaSeconds)
     LoadingTime += DeltaSeconds;
     LoadingStill = Missing ? 0.f : LoadingStill + DeltaSeconds;
     LoadingShown = FMath::Max(LoadingShown, FMath::Min(1.f - static_cast<float>(Missing) / LoadingTotal, LoadingTime / 4.f));
-    // kamera se za obrazovkou jednou otočí dokola, ať se materiály a modely připraví předem
-    SetControlRotation(FRotator(-10.f, LoadingYaw + FMath::Min(LoadingTime / 3.f, 1.f) * 360.f, 0));
-    if ((LoadingTime > 4.f && LoadingStill > 1.5f) || LoadingTime > 60.f)
+    if (!bLoadReady)
     {
-        SetControlRotation(FRotator(-10.f, LoadingYaw, 0));
-        Show(ETVAScreen::Play);
-        if (AfterLoading)
+        // kamera se za obrazovkou jednou otočí dokola, ať se materiály a modely připraví předem
+        SetControlRotation(FRotator(-10.f, LoadingYaw + FMath::Min(LoadingTime / 3.f, 1.f) * 360.f, 0));
+        if ((LoadingTime > 4.f && LoadingStill > 1.5f) || LoadingTime > 60.f)
         {
-            const TFunction<void()> Then = MoveTemp(AfterLoading);
-            AfterLoading = nullptr;
-            Then();
+            bLoadReady = true;
+            SetControlRotation(FRotator(-10.f, LoadingYaw, 0));
+            if (bIntroFilm)
+            {
+                Root->Refresh(); // objeví se tlačítko Hrát
+            }
         }
+    }
+    if (bIntroFilm)
+    {
+        VideoTime += DeltaSeconds;
+        if (VideoTime > 1.5f && !Media->IsPlaying() && !Media->IsPreparing())
+        {
+            SkipIntroFilm(); // scéna dohrála: do hry, nebo do smyčky
+        }
+        return;
+    }
+    if (bLoadReady)
+    {
+        FinishLoading();
+    }
+}
+
+void ATVAPlayerController::SkipIntroFilm()
+{
+    if (Screen != ETVAScreen::Loading)
+    {
+        return;
+    }
+    if (bLoadReady)
+    {
+        FinishLoading();
+        return;
+    }
+    if (bIntroFilm)
+    {
+        bIntroFilm = false;
+        GI->Save->bFilmSeen = true;
+        GI->Write();
+        CloseMovie();
+        bLoadFilm = OpenMovie(TEXT("uvod_smycka"), true);
+        Root->Refresh();
+    }
+}
+
+void ATVAPlayerController::FinishLoading()
+{
+    if (Screen != ETVAScreen::Loading || !bLoadReady)
+    {
+        return;
+    }
+    if (bIntroFilm)
+    {
+        GI->Save->bFilmSeen = true;
+        GI->Write();
+    }
+    if (bLoadFilm)
+    {
+        CloseMovie();
+    }
+    bLoadFilm = bIntroFilm = false;
+    Show(ETVAScreen::Play);
+    if (AfterLoading)
+    {
+        const TFunction<void()> Then = MoveTemp(AfterLoading);
+        AfterLoading = nullptr;
+        Then();
     }
 }
 
@@ -736,15 +806,30 @@ void ATVAPlayerController::BeginChapter()
         return;
     }
     FTVAProgress& P = GI->Progress(C.Id);
-    if (!P.bIntroSeen && C.Intro.Num())
+    auto Seen = [this]()
     {
-        Say(C.Intro, [this]()
+        GI->Progress(Chapter()->Id).bIntroSeen = true;
+        GI->Write();
+        Show(ETVAScreen::Play);
+        Toast(TEXT("Jdi za oranžovou značkou. E = promluvit, V = auto, M = mapa, H = ovládání."), 8.f);
+    };
+    const FString Film = TEXT("film_") + C.Id;
+    if (!P.bIntroSeen && HasFilm(Film))
+    {
+        // film nahrazuje úvodní rozhovor; u Slatiny jen jeho první tři repliky
+        TArray<FTVALine> Rest;
+        if (C.Id == TEXT("01-slatina"))
         {
-            GI->Progress(Chapter()->Id).bIntroSeen = true;
-            GI->Write();
-            Show(ETVAScreen::Play);
-            Toast(TEXT("Jdi za oranžovou značkou. E = promluvit, V = auto, M = mapa, H = ovládání."), 8.f);
-        });
+            for (int32 I = 3; I < C.Intro.Num(); ++I)
+            {
+                Rest.Add(C.Intro[I]);
+            }
+        }
+        PlayVideo(Film, [this, Rest, Seen]() { Say(Rest, Seen); });
+    }
+    else if (!P.bIntroSeen && C.Intro.Num())
+    {
+        Say(C.Intro, Seen);
     }
     else
     {
@@ -1143,17 +1228,68 @@ void ATVAPlayerController::FinishChapter()
 
 void ATVAPlayerController::PlayVideo(const FString& Name, TFunction<void()> Done)
 {
-    const FString Path = FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("Movies") / (Name + TEXT(".mp4")));
-    if (bAutotest || !VideoMaterial || !FPaths::FileExists(Path) || !Media->OpenFile(Path))
+    if (bAutotest || !OpenMovie(Name, false))
     {
         Done();
         return;
     }
     VideoDone = MoveTemp(Done);
+    Show(ETVAScreen::Video);
+}
+
+void ATVAPlayerController::ShowIntroFilm()
+{
+    PlayVideo(TEXT("uvod"), [this]() { Show(ETVAScreen::Menu); });
+}
+
+bool ATVAPlayerController::OpenMovie(const FString& Name, bool bLoop)
+{
+    const FString Path = FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir() / TEXT("Movies") / (Name + TEXT(".mp4")));
+    if (!VideoMaterial || !FPaths::FileExists(Path))
+    {
+        return false;
+    }
+    Media->SetLooping(bLoop);
+    if (!Media->OpenFile(Path))
+    {
+        return false;
+    }
+    TVAData::LoadSubtitles(Name, Subtitles);
     VideoTime = 0.f;
     MediaSound->SetVolumeMultiplier(GI->Save->Volume);
     MediaSound->Start();
-    Show(ETVAScreen::Video);
+    return true;
+}
+
+void ATVAPlayerController::CloseMovie()
+{
+    Media->Close();
+    MediaSound->Stop();
+    Subtitles.Reset();
+}
+
+bool ATVAPlayerController::HasFilm(const FString& Name)
+{
+    // zkoušky ostatních věcí filmy přeskakují
+    FString Mode;
+    if (IsTestRun() && !(FParse::Value(FCommandLine::Get(), TEXT("TVACheck="), Mode) && Mode == TEXT("film")))
+    {
+        return false;
+    }
+    return FPaths::FileExists(FPaths::ProjectContentDir() / TEXT("Movies") / (Name + TEXT(".mp4")));
+}
+
+FString ATVAPlayerController::Subtitle() const
+{
+    const float Now = Media ? Media->GetTime().GetTotalSeconds() : 0.f;
+    for (const FTVASubtitle& S : Subtitles)
+    {
+        if (Now >= S.From && Now <= S.To)
+        {
+            return S.Who.IsEmpty() ? S.Text : S.Who + TEXT(": ") + S.Text;
+        }
+    }
+    return FString();
 }
 
 void ATVAPlayerController::SkipVideo()
@@ -1162,8 +1298,7 @@ void ATVAPlayerController::SkipVideo()
     {
         return;
     }
-    Media->Close();
-    MediaSound->Stop();
+    CloseMovie();
     Screen = ETVAScreen::Play;
     TFunction<void()> Done = MoveTemp(VideoDone);
     if (Done)
@@ -1680,6 +1815,7 @@ void ATVAPlayerController::KeyConfirm()
     if (Screen == ETVAScreen::Dialog) { NextLine(); }
     else if (Screen == ETVAScreen::Quiz) { QuizContinue(); }
     else if (Screen == ETVAScreen::Video) { SkipVideo(); }
+    else if (Screen == ETVAScreen::Loading) { FinishLoading(); }
     else if (Screen == ETVAScreen::Play && Hero && GetPawn() == Hero && !IsRiding()) { Hero->Jump(); }
 }
 
@@ -1690,6 +1826,7 @@ void ATVAPlayerController::KeyEscape()
     case ETVAScreen::Play: Show(ETVAScreen::Pause); break;
     case ETVAScreen::Pause: Show(ETVAScreen::Play); break;
     case ETVAScreen::Video: SkipVideo(); break;
+    case ETVAScreen::Loading: SkipIntroFilm(); break;
     case ETVAScreen::Chapters: Show(ETVAScreen::Menu); break;
     case ETVAScreen::Settings:
     case ETVAScreen::Map:

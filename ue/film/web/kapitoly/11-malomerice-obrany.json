@@ -1,0 +1,120 @@
+{
+ "id": "11-malomerice-obrany",
+ "nazev": "Špatně naladěno",
+ "delka_s": 26.25,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 2.71,
+   "text": "Obřany a Maloměřice.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 2.75,
+   "do": 8.76,
+   "text": "Nahoře nad lomem stojí vysílač Hády, dole\npod ním radioklub, který nic nenaladí.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 8.81,
+   "do": 13.13,
+   "text": "Pod vysílačem a nic nenaladí?\nTo je jako žízeň vedle studny.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 13.18,
+   "do": 15.36,
+   "text": "Právě že slyší všechno najednou.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 15.4,
+   "do": 18.5,
+   "text": "Potřebují z toho vybrat\njeden jediný kmitočet.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 18.55,
+   "do": 20.82,
+   "text": "Dneska to bude o střídavém proudu.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 20.86,
+   "do": 25.25,
+   "text": "Cívka a kondenzátor se v něm\nchovají úplně jinak než na baterii.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "11-uvod-0",
+   "od": 0.7,
+   "delka": 7.76,
+   "kdo": "marta",
+   "text": "Obřany a Maloměřice. Nahoře nad lomem stojí vysílač Hády, dole pod ním radioklub, který nic nenaladí."
+  },
+  {
+   "id": "11-uvod-1",
+   "od": 8.81,
+   "delka": 4.02,
+   "kdo": "viktor",
+   "text": "Pod vysílačem a nic nenaladí? To je jako žízeň vedle studny."
+  },
+  {
+   "id": "11-uvod-2",
+   "od": 13.18,
+   "delka": 5.02,
+   "kdo": "ty",
+   "text": "Právě že slyší všechno najednou. Potřebují z toho vybrat jeden jediný kmitočet."
+  },
+  {
+   "id": "11-uvod-3",
+   "od": 18.55,
+   "delka": 6.4,
+   "kdo": "marta",
+   "text": "Dneska to bude o střídavém proudu. Cívka a kondenzátor se v něm chovají úplně jinak než na baterii."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "11-malomerice-obrany_0.mp4",
+   "od": 0.15,
+   "delka": 4.333
+  },
+  {
+   "replika": "0b",
+   "soubor": "11-malomerice-obrany_0.mp4",
+   "od": 5.233,
+   "delka": 4.292
+  },
+  {
+   "replika": "1",
+   "soubor": "11-malomerice-obrany_0.mp4",
+   "od": 10.317,
+   "delka": 4.375
+  },
+  {
+   "replika": "2",
+   "soubor": "11-malomerice-obrany_1.mp4",
+   "od": 0.15,
+   "delka": 5.375
+  },
+  {
+   "replika": "3",
+   "soubor": "11-malomerice-obrany_1.mp4",
+   "od": 6.525,
+   "delka": 7.875
+  }
+ ]
+}

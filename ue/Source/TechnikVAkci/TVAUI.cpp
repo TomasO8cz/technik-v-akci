@@ -22,6 +22,7 @@
 #include "Widgets/Notifications/SProgressBar.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SDPIScaler.h"
+#include "Widgets/Layout/SScaleBox.h"
 #include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/Layout/SWrapBox.h"
 #include "Widgets/Layout/SSpacer.h"
@@ -836,6 +837,29 @@ TSharedRef<SWidget> STVARoot::Loading()
 {
     static const FSlateColorBrush Dark(FLinearColor(0.008f, 0.01f, 0.016f, 1.f));
     const FTVAChapter* C = PC->Chapter();
+    if (PC->bLoadFilm)
+    {
+        TSharedRef<SHorizontalBox> Buttons = SNew(SHorizontalBox);
+        if (PC->bIntroFilm)
+        {
+            Buttons->AddSlot().AutoWidth().Padding(0, 0, 12, 0)[Button(TEXT("Přeskočit (Esc)"), [this]() { PC->SkipIntroFilm(); }, nullptr, 16)];
+            if (PC->bLoadReady)
+            {
+                Buttons->AddSlot().AutoWidth()[Button(TEXT("Hrát  (Enter)"), [this]() { PC->FinishLoading(); }, TVAStyle::Primary(), 18)];
+            }
+        }
+        return SNew(SOverlay)
+            + SOverlay::Slot()[Film()]
+            + SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(30, 30, 30, 40)[Buttons]
+            + SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Bottom)
+            [
+                SNew(SBox).HeightOverride(8)
+                [
+                    SNew(SProgressBar).Percent_Lambda([this]() { return TOptional<float>(PC->LoadingShown); })
+                    .FillColorAndOpacity(TVAStyle::Gold)
+                ]
+            ];
+    }
     return SNew(SBorder).BorderImage(&Dark).HAlign(HAlign_Center).VAlign(VAlign_Center)
     [
         SNew(SBox).WidthOverride(760)
@@ -893,6 +917,10 @@ TSharedRef<SWidget> STVARoot::Menu()
     Add(TEXT("Výsledky"), [this]() { PC->Show(ETVAScreen::Results); });
     Add(TEXT("Nastavení"), [this]() { PC->Show(ETVAScreen::Settings); });
     Add(TEXT("Zdroje a licence"), [this]() { PC->Show(ETVAScreen::Sources); });
+    if (ATVAPlayerController::HasFilm(TEXT("uvod")))
+    {
+        Add(TEXT("Úvodní scéna"), [this]() { PC->ShowIntroFilm(); });
+    }
     Add(TEXT("Konec"), [this]() { UKismetSystemLibrary::QuitGame(PC, PC, EQuitPreference::Quit, false); });
 
     List->AddSlot().AutoHeight().Padding(0, 16, 0, 0)
@@ -1128,7 +1156,7 @@ TSharedRef<SWidget> STVARoot::Sources()
     Add(TEXT("Jízdní řády a trasy MHD"), TEXT("Jízdní řády: KORDIS JMK (CC BY 4.0). Trasy linek, ulice a městské části: statutární město Brno, data.brno.cz (CC BY-SA a CC BY 4.0). Upraveno; data MHD ve hře jsou pod CC BY-SA 4.0.\n") + PC->GetTransit()->Info);
     Add(TEXT("Postavy a animace"), TEXT("Těla, oblečení a vlasy: MakeHuman (CC0). Animace: Quaternius, Universal Animation Library (CC0). Postavy jsou smyšlené."));
     Add(TEXT("Vozidla"), TEXT("Vlastní modely podle skutečných brněnských vozů, bez log dopravce a výrobců."));
-    Add(TEXT("Hlasy"), TEXT("Hlasy vytvořila umělá inteligence (ElevenLabs a Supertonic 3)."));
+    Add(TEXT("Filmy a hlasy"), TEXT("Filmové scény a hlasy vytvořila umělá inteligence (Higgsfield, ElevenLabs, Supertonic)."));
     Add(TEXT("Herní engine"), TEXT("Unreal® Engine, © Epic Games, Inc. Unreal je ochranná známka společnosti Epic Games."));
     for (const FTVAChapter& C : PC->Game()->Chapters)
     {
@@ -1417,7 +1445,8 @@ TSharedRef<SWidget> STVARoot::Quiz()
         ];
 }
 
-TSharedRef<SWidget> STVARoot::Video()
+/** Video přes celou obrazovku a pod ním titulek. */
+TSharedRef<SWidget> STVARoot::Film()
 {
     static FSlateBrush Brush;
     Brush = FSlateBrush();
@@ -1426,9 +1455,24 @@ TSharedRef<SWidget> STVARoot::Video()
     return SNew(SOverlay)
         + SOverlay::Slot()
         [
-            SNew(SBorder).BorderImage(TVAStyle::BlackBrush()).HAlign(HAlign_Center).VAlign(VAlign_Center)
-            [SNew(SBox).WidthOverride(1600).HeightOverride(900)[SNew(SImage).Image(&Brush)]]
+            SNew(SBorder).BorderImage(TVAStyle::BlackBrush()).HAlign(HAlign_Fill).VAlign(VAlign_Fill).Padding(0)
+            [SNew(SScaleBox).Stretch(EStretch::ScaleToFit)[SNew(SBox).WidthOverride(1600).HeightOverride(900)[SNew(SImage).Image(&Brush)]]]
         ]
+        + SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 0, 0, 110)
+        [
+            SNew(SBorder).BorderImage(TVAStyle::ShadeBrush()).Padding(FMargin(20, 8))
+            .Visibility_Lambda([this]() { return PC->Subtitle().IsEmpty() ? EVisibility::Collapsed : EVisibility::HitTestInvisible; })
+            [
+                SNew(STextBlock).Text_Lambda([this]() { return FText::FromString(PC->Subtitle()); })
+                .Font(TVAStyle::Font(22)).ColorAndOpacity(FLinearColor::White).Justification(ETextJustify::Center)
+            ]
+        ];
+}
+
+TSharedRef<SWidget> STVARoot::Video()
+{
+    return SNew(SOverlay)
+        + SOverlay::Slot()[Film()]
         + SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(30)
         [Button(TEXT("Přeskočit (Esc)"), [this]() { PC->SkipVideo(); }, nullptr, 15)];
 }

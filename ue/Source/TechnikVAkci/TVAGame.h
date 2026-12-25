@@ -53,6 +53,7 @@ public:
     UPROPERTY() TMap<FString, FTVAProgress> Chapters;
     UPROPERTY() TArray<FTVAAnswer> Log;
     UPROPERTY() TArray<FString> SeenCards;   // výklad, který už žák slyšel
+    UPROPERTY() bool bFilmSeen = false;      // úvodní scénu při načítání už viděl
     UPROPERTY() FString PlayerName;
     UPROPERTY() float Volume = 1.f;
     UPROPERTY() float Sensitivity = 1.f;
@@ -210,6 +211,19 @@ public:
     float LoadingTime = 0.f, LoadingStill = 0.f, LoadingYaw = 0.f;
     int32 LoadingTotal = 1;
     TFunction<void()> AfterLoading;
+
+    // filmové scény: úvod při načítání a úvody kapitol
+    static bool HasFilm(const FString& Name);
+    void ShowIntroFilm();              // z hlavní nabídky
+    FString Subtitle() const;          // titulek, který patří k téhle chvíli filmu
+    bool bLoadFilm = false;            // při načítání běží video
+    bool bIntroFilm = false;           // a je to celá úvodní scéna, ne jen smyčka
+    bool bLoadReady = false;           // město je načtené, čeká se na scénu nebo tlačítko Hrát
+    void SkipIntroFilm();
+    void FinishLoading();
+    bool OpenMovie(const FString& Name, bool bLoop);
+    void CloseMovie();
+    TArray<FTVASubtitle> Subtitles;
     TArray<FVector2D> NavRoute; // od hráče k cíli
     double NavMeters = 0.0;
     bool bNavCar = false;

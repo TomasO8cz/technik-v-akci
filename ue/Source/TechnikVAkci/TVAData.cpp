@@ -370,6 +370,21 @@ namespace TVAData
                Out.FilterByPredicate([](const FTVAChapter& C) { return C.bReady; }).Num());
     }
 
+    void LoadSubtitles(const FString& Name, TArray<FTVASubtitle>& Out)
+    {
+        Out.Reset();
+        FObj Root = Obj(ParseFile(Dir() / TEXT("film") / (Name + TEXT(".json"))));
+        if (!Root.IsValid())
+        {
+            return;
+        }
+        for (const auto& V : Arr(Root, TEXT("titulky")))
+        {
+            FObj S = Obj(V);
+            Out.Add({(float)Num(S, TEXT("od")), (float)Num(S, TEXT("do")), Str(S, TEXT("jmeno")), Str(S, TEXT("text"))});
+        }
+    }
+
     void LoadSkins(TArray<FTVASkin>& Out)
     {
         // postavy z ue/postavy (do /Game/Postavy je nahraje postavy/import_ue.py)

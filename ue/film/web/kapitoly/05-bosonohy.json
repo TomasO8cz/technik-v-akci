@@ -1,0 +1,127 @@
+{
+ "id": "05-bosonohy",
+ "nazev": "Bezpečnost na prvním místě",
+ "delka_s": 24.125,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 2.29,
+   "text": "Dneska žádné opravy.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 2.33,
+   "do": 6.02,
+   "text": "Jedeme do školních dílen\nv Bosonohách, kde vás proškolí.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 6.07,
+   "do": 9.14,
+   "text": "Školení? Vždyť už umím spočítat proud.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 9.19,
+   "do": 10.85,
+   "text": "To elektřinu nezajímá.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 10.89,
+   "do": 15.05,
+   "text": "Bez zaškolení vás k živému\nzařízení nepustím ani na metr.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 15.1,
+   "do": 17.2,
+   "text": "A Viktor bude figurína.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 17.25,
+   "do": 23.11,
+   "text": "Od téhle kapitoly platí jedno: co jsme\nnevypnuli a neověřili, to je pod napětím.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "05-uvod-0",
+   "od": 0.7,
+   "delka": 5.02,
+   "kdo": "marta",
+   "text": "Dneska žádné opravy. Jedeme do školních dílen v Bosonohách, kde vás proškolí."
+  },
+  {
+   "id": "05-uvod-1",
+   "od": 6.07,
+   "delka": 2.77,
+   "kdo": "viktor",
+   "text": "Školení? Vždyť už umím spočítat proud."
+  },
+  {
+   "id": "05-uvod-2",
+   "od": 9.19,
+   "delka": 5.56,
+   "kdo": "marta",
+   "text": "To elektřinu nezajímá. Bez zaškolení vás k živému zařízení nepustím ani na metr."
+  },
+  {
+   "id": "05-uvod-3",
+   "od": 15.1,
+   "delka": 1.8,
+   "kdo": "ty",
+   "text": "A Viktor bude figurína."
+  },
+  {
+   "id": "05-uvod-4",
+   "od": 17.25,
+   "delka": 5.56,
+   "kdo": "marta",
+   "text": "Od téhle kapitoly platí jedno: co jsme nevypnuli a neověřili, to je pod napětím."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0",
+   "soubor": "05-bosonohy_0.mp4",
+   "od": 0.15,
+   "delka": 5.875
+  },
+  {
+   "replika": "1",
+   "soubor": "05-bosonohy_0.mp4",
+   "od": 6.483,
+   "delka": 3.125
+  },
+  {
+   "replika": "2",
+   "soubor": "05-bosonohy_0.mp4",
+   "od": 11.917,
+   "delka": 5.917
+  },
+  {
+   "replika": "3",
+   "soubor": "05-bosonohy_1.mp4",
+   "od": 0.15,
+   "delka": 2.167
+  },
+  {
+   "replika": "4",
+   "soubor": "05-bosonohy_1.mp4",
+   "od": 3.733,
+   "delka": 7.042
+  }
+ ]
+}

@@ -32,6 +32,7 @@ private:
     TSharedRef<SWidget> Notebook();
     TSharedRef<SWidget> Dialog();
     TSharedRef<SWidget> Quiz();
+    TSharedRef<SWidget> Film();
     TSharedRef<SWidget> Video();
     TSharedRef<SWidget> Loading();
 

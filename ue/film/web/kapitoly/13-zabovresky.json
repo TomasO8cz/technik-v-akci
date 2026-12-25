@@ -1,0 +1,153 @@
+{
+ "id": "13-zabovresky",
+ "nazev": "Komu věřit",
+ "delka_s": 27.125,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 1.9,
+   "text": "Žabovřesky.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 1.94,
+   "do": 5.65,
+   "text": "Igor má dva multimetry\na každý ukazuje něco jiného.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 5.69,
+   "do": 8.94,
+   "text": "Vrací kvůli tomu dobré\nspotřebiče jako vadné.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 8.99,
+   "do": 10.52,
+   "text": "Tak se to zprůměruje.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 10.57,
+   "do": 13.67,
+   "text": "Průměr ze dvou nesmyslů je pořád nesmysl.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 13.71,
+   "do": 17.22,
+   "text": "Měřit znamená vědět, jak moc se mýlíš.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 17.27,
+   "do": 20.39,
+   "text": "Vezmu náš ověřený přístroj a porovnáme je.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 20.44,
+   "do": 22.82,
+   "text": "A dívejte se, co je na přístroji napsané.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 22.86,
+   "do": 26.12,
+   "text": "Některá čísla tam jsou\nproto, aby vás nezabil.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "13-uvod-0",
+   "od": 0.7,
+   "delka": 7.94,
+   "kdo": "marta",
+   "text": "Žabovřesky. Igor má dva multimetry a každý ukazuje něco jiného. Vrací kvůli tomu dobré spotřebiče jako vadné."
+  },
+  {
+   "id": "13-uvod-1",
+   "od": 8.99,
+   "delka": 1.23,
+   "kdo": "viktor",
+   "text": "Tak se to zprůměruje."
+  },
+  {
+   "id": "13-uvod-2",
+   "od": 10.57,
+   "delka": 6.35,
+   "kdo": "marta",
+   "text": "Průměr ze dvou nesmyslů je pořád nesmysl. Měřit znamená vědět, jak moc se mýlíš."
+  },
+  {
+   "id": "13-uvod-3",
+   "od": 17.27,
+   "delka": 2.82,
+   "kdo": "ty",
+   "text": "Vezmu náš ověřený přístroj a porovnáme je."
+  },
+  {
+   "id": "13-uvod-4",
+   "od": 20.44,
+   "delka": 5.38,
+   "kdo": "marta",
+   "text": "A dívejte se, co je na přístroji napsané. Některá čísla tam jsou proto, aby vás nezabil."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "13-zabovresky_0.mp4",
+   "od": 0.0,
+   "delka": 4.417
+  },
+  {
+   "replika": "0b",
+   "soubor": "13-zabovresky_0.mp4",
+   "od": 4.583,
+   "delka": 4.417
+  },
+  {
+   "replika": "1",
+   "soubor": "13-zabovresky_0.mp4",
+   "od": 8.775,
+   "delka": 1.542
+  },
+  {
+   "replika": "2a",
+   "soubor": "13-zabovresky_0.mp4",
+   "od": 11.983,
+   "delka": 3.375
+  },
+  {
+   "replika": "2b",
+   "soubor": "13-zabovresky_1.mp4",
+   "od": 0.15,
+   "delka": 3.333
+  },
+  {
+   "replika": "3",
+   "soubor": "13-zabovresky_1.mp4",
+   "od": 4.233,
+   "delka": 3.167
+  },
+  {
+   "replika": "4",
+   "soubor": "13-zabovresky_1.mp4",
+   "od": 8.875,
+   "delka": 6.875
+  }
+ ]
+}
