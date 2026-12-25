@@ -68,6 +68,12 @@ export class Lide {
     return this.dav.samostatny(c);
   }
 
+  // postava s daným vzhledem (kapitán Rys jako v úvodním filmu); když model v sadě není, náhodná
+  konkretni(id, barvy, typ, seminko) {
+    if (!this.dav.modely.get(id)) return this.osoba(typ, seminko);
+    return this.dav.samostatny({ id, barvy, vel: 1.02 });
+  }
+
   // ------------------------------------------------------------ chodci po chodnících
   chodnik(h) { return h.cls >= 1 && h.cls <= 12 && h.cls !== 10 && !(h.fl & T_TUNEL); }
   zalozChodce(hrany, delky, celkem, px, pz, minD) {

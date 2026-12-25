@@ -20,6 +20,8 @@ function typKlienta(p) {
   if (SENIORI.has(p.klic)) return 'senior';
   return ZENY.has(p.klic) ? 'zena' : 'muz';
 }
+// vzhled podle úvodního filmu: model a barvy (vlasy, vršek, spodek, doplněk)
+const VZHLED = { 'Kapitán Rys': ['Muz04', [0x4a2f1e, 0xd2691e, 0x3b4252, 0x84cc16]] };
 const maViktora = (m) => (m.rozhovor || []).some((r) => r.kdo === 'viktor');
 
 export class Mise {
@@ -304,7 +306,8 @@ export class Mise {
       const mluvci = (m.rozhovor || []).find((r) => !VYPRAVECI.has(r.kdo));
       const o = mluvci && k.postavy.find((x) => x.klic === mluvci.kdo);
       const typ = o ? typKlienta(o) : /Paní/.test(m.klient) ? 'zena' : 'muz';
-      p = new Postava(this.G.lide.osoba(typ, hash(o ? o.jmeno + o.role : m.klient)), this.G.postavy.klipy);
+      const sem = hash(o ? o.jmeno + o.role : m.klient), v = VZHLED[o?.jmeno];
+      p = new Postava(v ? this.G.lide.konkretni(v[0], v[1], typ, sem) : this.G.lide.osoba(typ, sem), this.G.postavy.klipy);
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.vykricnik, depthTest: true }));
       s.scale.set(0.38, 0.38, 1);
       s.position.set(0, 2.25, 0);
