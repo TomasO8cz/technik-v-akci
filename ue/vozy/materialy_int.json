@@ -18,6 +18,15 @@
   "svetla_zadni": {"barva": "#d8231a", "drsnost": 0.15, "sviti": 0.7},
   "svetla_predni": {"barva": "#f4f8ff", "drsnost": 0.12, "sviti": 1.0},
   "bila": {"barva": "#f1f1ee", "drsnost": 0.32},
-  "oranzova": {"barva": "#f07a12", "drsnost": 0.3}
+  "oranzova": {"barva": "#f07a12", "drsnost": 0.3},
+  "sedak2": {"barva": "#24508c", "drsnost": 0.85, "detail": "T_Latka_D", "normala": "T_Latka_N", "opakovani": 4},
+  "sedak3": {"barva": "#7a4a4e", "drsnost": 0.85, "detail": "T_Latka_D", "normala": "T_Latka_N", "opakovani": 4},
+  "cervena": {"barva": "#d3221a", "drsnost": 0.32},
+  "tmavoseda": {"barva": "#4a4746", "drsnost": 0.38},
+  "svetleseda": {"barva": "#cdcecd", "drsnost": 0.4},
+  "seda": {"barva": "#a9a9a8", "drsnost": 0.45},
+  "sklo": {"barva": "#2c3a40", "drsnost": 0.05},
+  "podvozek": {"barva": "#262524", "drsnost": 0.85},
+  "mech": {"barva": "#6f7072", "drsnost": 0.75}
  }
 }

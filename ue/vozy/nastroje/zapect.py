@@ -71,8 +71,8 @@ def zapec(ob, jmeno, px, vzorky):
     # potlačení šumu jen uvnitř ostrůvků a rozšíření okrajů
     for i in range(3):
         rgb[..., i] = ndimage.median_filter(rgb[..., i], 3)
-        g = ndimage.gaussian_filter(rgb[..., i] * al, 1.0)
-        rgb[..., i] = g / np.maximum(ndimage.gaussian_filter(al.astype(np.float32), 1.0), 1e-4)
+        g = ndimage.gaussian_filter(rgb[..., i] * al, 1.6)
+        rgb[..., i] = g / np.maximum(ndimage.gaussian_filter(al.astype(np.float32), 1.6), 1e-4)
     idx = ndimage.distance_transform_edt(~al, return_distances=False, return_indices=True)
     rgb = rgb[idx[0], idx[1]]
     v = np.clip(rgb / SILA_SVETLA, 0, 1)
@@ -82,7 +82,7 @@ def zapec(ob, jmeno, px, vzorky):
     return float(np.median(rgb))
 
 
-def main(ids, px=1024, vzorky=128):
+def main(ids, px=1024, vzorky=96):
     os.makedirs(TEX, exist_ok=True)
     for i in ids:
         v = VOZY[i]()

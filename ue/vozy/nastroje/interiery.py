@@ -52,8 +52,8 @@ I["45t"] = [
     dict(podlaha=[(0, 40, .36)], kabina=29.12, sed={"L": 2, "R": 2}, skrin_z=.76),
 ]
 I["evo2"] = [
-    dict(podlaha=[(0, 40, .42)], kabina=21.62, sed={"L": 2, "R": 1}, stani={"L": [(15.0, 16.9)]}, jemne=True),
-    dict(podlaha=[(0, 40, .42)], sed={"L": 2, "R": 1}, stani={"L": [(6.5, 8.3)]}, jemne=True),
+    dict(podlaha=[(0, 40, .42)], kabina=21.62, sed={"L": 2, "R": 1}, stani={"L": [(15.0, 16.9)]}),
+    dict(podlaha=[(0, 40, .42)], sed={"L": 2, "R": 1}, stani={"L": [(6.5, 8.3)]}),
 ]
 
 

@@ -262,7 +262,7 @@ class Interier:
             for sg in (1, -1):
                 y0, y1 = sorted((sg * (w - .52), sg * (w - .66)))
                 M.box(u + .06, u + d - .06, y0, y1, zc - .02, zc + .01, "int_svetlo")
-                if s.k.get("jemne"):              # rámeček svítidla
+                if s.k.get("jemne", True):              # rámeček svítidla
                     for p0, p1, r0, r1 in ((u + .045, u + d - .045, y0 - .016, y0), (u + .045, u + d - .045, y1, y1 + .016),
                                            (u + .045, u + .06, y0, y1), (u + d - .06, u + d - .045, y0, y1)):
                         M.box(p0, p1, r0, r1, zc - .028, zc + .005, "kov", .004)
@@ -325,7 +325,7 @@ class Interier:
         i0 = len(M.v)
         w = sirka / 2 - .005
         sm = s.k.get("skorepina", "sed_skorepina")
-        if s.k.get("jemne"):
+        if s.k.get("jemne", True):
             s._sedadlo_jemne(x, y, z, c, q, w, zz, mat, sm, madlo)
             s.sed.append((x, y, z + zz, yaw))
             s._prekazka(x, y, z, c, q, zz, sirka)
@@ -471,13 +471,13 @@ class Interier:
             if last.get(on, -9) + 1.3 < x and all(abs(x - u) + abs(y - v) > .5 for u, v in svis):
                 svis.append((x, y)); last[on] = x
         for x, y in svis:
-            M.tube([(x, y, s.zf(x)), (x, y, zs - .0)], .017, mat, 12 if k.get("jemne") else 7, cap=False)
+            M.tube([(x, y, s.zf(x)), (x, y, zs - .0)], .017, mat, 12 if k.get("jemne", True) else 7, cap=False)
             s.svisle.append((x, y))
-            if k.get("jemne"):                       # patky tyče
+            if k.get("jemne", True):                       # patky tyče
                 z = s.zf(x)
                 M.tube([(x, y, z), (x, y, z + .018)], .034, "int_tmava", 12)
                 M.tube([(x, y, zs - .025), (x, y, zs)], .030, "int_tmava", 12)
-        if k.get("jemne"):                           # závěsná madla na podélných tyčích
+        if k.get("jemne", True):                           # závěsná madla na podélných tyčích
             for sg in (1, -1):
                 for x in np.arange(s.xa + .55, s.xb - .5, .62):
                     if any(abs(x - u) < .12 and sg * v > 0 for u, v in svis):
