@@ -20,7 +20,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 KOREN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIL = os.path.join(KOREN, "zapisnik")
@@ -89,6 +89,12 @@ def legenda(v):
     return "; ".join(f"{x['znacka']} … {x['nazev']}" + ("" if x["jednotka"] == "bez jednotky" else f" ({x['jednotka']})") for x in v["veliciny"])
 
 
+def moznosti(q):
+    """Krátké možnosti na jeden řádek, dlouhé pod sebe."""
+    m = [f"{'abcd'[j]}) {x}" for j, x in enumerate(q["moznosti"])]
+    return [("\u00a0" * 5 + " ").join(x.replace(" ", "\u00a0") for x in m)] if sum(map(len, m)) <= 85 else m
+
+
 POZN = "Studijní zápis ze hry Technik v akci. Před použitím ve výuce ho má zkontrolovat učitel."
 
 
@@ -99,17 +105,17 @@ def pdf(z, cesta):
             pdfmetrics.registerFont(TTFont(n, f"/usr/share/fonts/truetype/dejavu/{f}.ttf"))
         pdfmetrics.registerFontFamily("DV", normal="DV", bold="DVB", italic="DV", boldItalic="DVB")
     modra = colors.HexColor("#" + MODRA)
-    s = lambda n, **a: ParagraphStyle(n, **{**dict(fontName="DV", fontSize=10, leading=14.5, alignment=TA_LEFT, spaceAfter=5), **a})
-    T, M = s("t"), s("m", fontSize=9.5, leading=14)
-    H0 = s("h0", fontName="DVB", fontSize=24, leading=30, textColor=modra, spaceAfter=4)
-    H1 = s("h1", fontName="DVB", fontSize=17, leading=22, textColor=modra, spaceBefore=0, spaceAfter=12, keepWithNext=1)
-    H3 = s("h3", fontName="DVB", fontSize=11, spaceBefore=11, spaceAfter=3, keepWithNext=1)
-    B = s("b", leftIndent=16, bulletIndent=0, spaceAfter=5)
-    PR = s("p", leftIndent=8, borderPadding=5, backColor=colors.HexColor("#EEF4FA"), spaceBefore=3, spaceAfter=9)
+    s = lambda n, **a: ParagraphStyle(n, **{**dict(fontName="DV", fontSize=9.2, leading=12.1, alignment=TA_LEFT, spaceAfter=2.5), **a})
+    T, M = s("t"), s("m", fontSize=8.6, leading=11.2)
+    H0 = s("h0", fontName="DVB", fontSize=20, leading=25, textColor=modra, spaceAfter=4)
+    H1 = s("h1", fontName="DVB", fontSize=12.5, leading=16, textColor=colors.white, backColor=modra, borderPadding=(3, 6, 4, 6), leftIndent=6, rightIndent=6, spaceBefore=13, spaceAfter=8, keepWithNext=1)
+    H3 = s("h3", fontName="DVB", fontSize=9.8, textColor=modra, spaceBefore=6, spaceAfter=1, keepWithNext=1)
+    B = s("b", leftIndent=16, bulletIndent=2, spaceAfter=1.5)
+    PR = s("p", leftIndent=8, borderPadding=3, backColor=colors.HexColor("#EEF4FA"), spaceBefore=2, spaceAfter=6)
     e = lambda t: INDEX.sub(r"\1<sub>\2</sub>", re.sub(r"&lt;(/?b)&gt;", r"<\1>", t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")))
     P = lambda t, st=T, **a: Paragraph(e(t), st, **a)
-    oddil = lambda n: [PageBreak(), P(n, H1)]
-    x = [P(nadpis(z), H0), P(f"Městská část {z['mestska_cast']}", M), Spacer(1, 18), P("Co po kapitole umíš", H1)]
+    oddil = lambda n: [P(n, H1)]
+    x = [P(nadpis(z), H0), P(f"Městská část {z['mestska_cast']}", M), P("Co po kapitole umíš", H1)]
     x += [P(c, B, bulletText="•") for c in z["cile"]]
     for t in z["temata"]:
         x += oddil(t["nazev"])
@@ -117,28 +123,28 @@ def pdf(z, cesta):
             x.append(KeepTogether([P(c["nazev"], H3), P(c["text"])] + ([P("<b>Příklad:</b> " + c["priklad"], PR)] if c.get("priklad") else [])))
     x += oddil("Vzorce")
     tab = Table([[P("<b>Co se počítá</b>", M), P("<b>Vzorec</b>", M), P("<b>Význam značek</b>", M)]] + [[P(v["nazev"], M), P(f"<b>{v['vzorec']}</b>", M), P(legenda(v), M)] for v in z["vzorce"]],
-                colWidths=[4.3 * cm, 5.2 * cm, 7.5 * cm], repeatRows=1)
+                colWidths=[4.4 * cm, 5 * cm, 8 * cm], repeatRows=1)
     tab.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#B8C4D0")), ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#DCE8F3")), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
     x.append(tab)
     if z["priklady"]:
         x += oddil("Řešené příklady")
         for i, q in enumerate(z["priklady"], 1):
-            x.append(KeepTogether([P(f"{i}. {q['zadani']}", H3)] + [P(k, B, bulletText="•") for k in q["postup"]] + [P(f"<b>Výsledek: {q['vysledek']}</b>")]))
+            x.append(KeepTogether([P(f"{i}. {q['zadani']}", H3)] + [P(" ".join(q["postup"]) + f" <b>Výsledek: {q['vysledek']}</b>")]))
     x += oddil("Shrnutí")
     x += [P(c, B, bulletText="•") for c in z["shrnuti"]]
-    x.append(KeepTogether([Spacer(1, 24), P("Bezpečnost", H1)] + [P(c, B, bulletText="!") for c in z["bezpecnost"]]))
+    x.append(KeepTogether([P("Bezpečnost", H1)] + [P(c, B, bulletText="!") for c in z["bezpecnost"]]))
     x += oddil("Otázky k opakování")
     for i, q in enumerate(z["otazky"], 1):
-        x.append(KeepTogether([P(f"{i}. {q['text']}", H3)] + [P(f"{'abcd'[j]}) {m}", B) for j, m in enumerate(q["moznosti"])]))
+        x.append(KeepTogether([P(f"{i}. {q['text']}", H3)] + [P(m, B) for m in moznosti(q)]))
     x += oddil("Řešení otázek")
     for i, q in enumerate(z["otazky"], 1):
-        x.append(KeepTogether([P(f"{i}. {q['text']}", H3), P(f"<b>Správně:</b> {'abcd'[q['spravna']]}) {q['moznosti'][q['spravna']]}"), P(q["vysvetleni"])]))
+        x.append(P(f"<b>{i}. {'abcd'[q['spravna']]})</b> {q['vysvetleni']}", M))
 
     def pata(c, d):
         c.setFont("DV", 7.5)
         c.setFillColor(colors.HexColor("#555555"))
-        c.drawString(2 * cm, 1.1 * cm, POZN)
-    SimpleDocTemplate(cesta, pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm, bottomMargin=1.9 * cm, title=nadpis(z), author="Technik v akci", lang="cs", invariant=1).build(x, onFirstPage=pata, onLaterPages=pata)
+        c.drawString(1.8 * cm, 0.9 * cm, POZN)
+    SimpleDocTemplate(cesta, pagesize=A4, leftMargin=1.6 * cm, rightMargin=1.6 * cm, topMargin=1.4 * cm, bottomMargin=1.6 * cm, title=nadpis(z), author="Technik v akci", lang="cs", invariant=1).build(x, onFirstPage=pata, onLaterPages=pata)
 
 
 # ---------------------------------------------------------------- Word
@@ -146,12 +152,12 @@ def docx(z, cesta):
     d = Document()
     sec = d.sections[0]
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
-    sec.left_margin = sec.right_margin = Cm(2)
-    sec.top_margin = sec.bottom_margin = Cm(1.8)
+    sec.left_margin = sec.right_margin = Cm(1.6)
+    sec.top_margin = sec.bottom_margin = Cm(1.4)
     d.core_properties.title, d.core_properties.author, d.core_properties.language = nadpis(z), "Technik v akci", "cs-CZ"
     d.core_properties.created = d.core_properties.modified = datetime.datetime(2026, 1, 1)
     st = d.styles
-    for n, v in (("Normal", 11.5), ("Title", 26), ("Heading 1", 18), ("Heading 2", 14), ("Heading 3", 12.5)):
+    for n, v in (("Normal", 10), ("Title", 20), ("Heading 1", 13), ("Heading 2", 12), ("Heading 3", 10.5)):
         f = st[n].font
         f.name, f.size = "Calibri", Pt(v)
         rf = st[n].element.get_or_add_rPr().get_or_add_rFonts()
@@ -161,11 +167,20 @@ def docx(z, cesta):
         for a in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
             rf.set(qn(a), "Calibri")
         if n != "Normal":
-            f.color.rgb = RGBColor.from_string("222222" if n == "Heading 3" else MODRA)
+            f.color.rgb = RGBColor.from_string("FFFFFF" if n == "Heading 1" else MODRA)
     lang = OxmlElement("w:lang")
     lang.set(qn("w:val"), "cs-CZ")
     st["Normal"].element.get_or_add_rPr().append(lang)
-    st["Normal"].paragraph_format.space_after = Pt(6)
+    st["Normal"].paragraph_format.space_after = Pt(3)
+    st["Normal"].paragraph_format.line_spacing = 1.0
+    st["List Bullet"].paragraph_format.space_after = Pt(1)
+    for n, a, b in (("Heading 1", 10, 5), ("Heading 3", 5, 0)):
+        st[n].paragraph_format.space_before, st[n].paragraph_format.space_after = Pt(a), Pt(b)
+    pruh = OxmlElement("w:shd")
+    for a, b in (("val", "clear"), ("color", "auto"), ("fill", MODRA)):
+        pruh.set(qn("w:" + a), b)
+    ppr = st["Heading 1"].element.get_or_add_pPr()
+    ppr.insert_element_before(pruh, "w:tabs", "w:spacing", "w:ind", "w:jc", "w:outlineLvl")
 
     def text(p, t):
         for i, c in enumerate(re.split(r"</?b>", t)):
@@ -179,7 +194,7 @@ def docx(z, cesta):
     P = lambda t, styl=None: text(d.add_paragraph(style=styl), t)
 
     def oddil(n):
-        d.add_heading(n, 1).paragraph_format.page_break_before = True
+        d.add_heading(n, 1)
     d.add_paragraph(nadpis(z), style="Title")
     P(f"Městská část {z['mestska_cast']}")
     d.add_heading("Co po kapitole umíš", 1)
@@ -208,9 +223,7 @@ def docx(z, cesta):
         oddil("Řešené příklady")
         for i, q in enumerate(z["priklady"], 1):
             d.add_heading(f"{i}. {q['zadani']}", 3)
-            for k in q["postup"]:
-                P(k, "List Bullet")
-            P(f"<b>Výsledek: {q['vysledek']}</b>")
+            P(" ".join(q["postup"]) + f" <b>Výsledek: {q['vysledek']}</b>")
     oddil("Shrnutí")
     for c in z["shrnuti"]:
         P(c, "List Bullet")
@@ -220,16 +233,15 @@ def docx(z, cesta):
     oddil("Otázky k opakování")
     for i, q in enumerate(z["otazky"], 1):
         d.add_heading(f"{i}. {q['text']}", 3)
-        for j, m in enumerate(q["moznosti"]):
-            p = P(f"{'abcd'[j]}) {m}")
-            p.paragraph_format.left_indent = Cm(0.7)
-            p.paragraph_format.space_after = Pt(2)
-            p.paragraph_format.keep_with_next = j < 3
+        radky = moznosti(q)
+        for j, m in enumerate(radky):
+            p = P(m)
+            p.paragraph_format.left_indent = Cm(0.6)
+            p.paragraph_format.space_after = Pt(0)
+            p.paragraph_format.keep_with_next = j < len(radky) - 1
     oddil("Řešení otázek")
     for i, q in enumerate(z["otazky"], 1):
-        d.add_heading(f"{i}. {q['text']}", 3)
-        P(f"<b>Správně:</b> {'abcd'[q['spravna']]}) {q['moznosti'][q['spravna']]}").paragraph_format.keep_with_next = True
-        P(q["vysvetleni"])
+        P(f"<b>{i}. {'abcd'[q['spravna']]})</b> {q['vysvetleni']}")
     p = sec.footer.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p.add_run(POZN).font.size = Pt(8)
