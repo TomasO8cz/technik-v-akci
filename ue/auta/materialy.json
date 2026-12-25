@@ -1,0 +1,170 @@
+{
+ "lak": {
+  "barva": "#a9adb2",
+  "drsnost": 0.28,
+  "kov": 0.45,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "sklo": {
+  "barva": "#3d4c55",
+  "drsnost": 0.04,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 0.38
+ },
+ "sklo_dalka": {
+  "barva": "#232c33",
+  "drsnost": 0.08,
+  "kov": 0.2,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "plast": {
+  "barva": "#19191b",
+  "drsnost": 0.55,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "pryz": {
+  "barva": "#121212",
+  "drsnost": 0.9,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "disk": {
+  "barva": "#b4b8bd",
+  "drsnost": 0.3,
+  "kov": 0.85,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "brzda": {
+  "barva": "#5a5b5e",
+  "drsnost": 0.45,
+  "kov": 0.8,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "chrom": {
+  "barva": "#d6d8db",
+  "drsnost": 0.15,
+  "kov": 1.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "svetlo_predni": {
+  "barva": "#eef3fa",
+  "drsnost": 0.08,
+  "kov": 0.3,
+  "svitivost": 0.3,
+  "nepruhlednost": 1.0
+ },
+ "svetlo_kryt": {
+  "barva": "#9fabb8",
+  "drsnost": 0.06,
+  "kov": 0.85,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "svetlo_zadni": {
+  "barva": "#8f0b08",
+  "drsnost": 0.12,
+  "kov": 0.0,
+  "svitivost": 0.25,
+  "nepruhlednost": 1.0
+ },
+ "blinkr": {
+  "barva": "#e07a10",
+  "drsnost": 0.15,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "interier": {
+  "barva": "#2a2b2e",
+  "drsnost": 0.8,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "sedadlo": {
+  "barva": "#3b3e46",
+  "drsnost": 0.92,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "spz": {
+  "barva": "#f1f1ec",
+  "drsnost": 0.35,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "spz_modra": {
+  "barva": "#123c9c",
+  "drsnost": 0.35,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "tma": {
+  "barva": "#060606",
+  "drsnost": 0.95,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "strop": {
+  "barva": "#8f918e",
+  "drsnost": 0.92,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "obrazovka": {
+  "barva": "#14324d",
+  "drsnost": 0.12,
+  "kov": 0.0,
+  "svitivost": 0.6,
+  "nepruhlednost": 1.0
+ },
+ "ocel": {
+  "barva": "#2b2d31",
+  "drsnost": 0.55,
+  "kov": 0.6,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "hlinik": {
+  "barva": "#b7bbc0",
+  "drsnost": 0.38,
+  "kov": 0.85,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "plachta": {
+  "barva": "#1f4a85",
+  "drsnost": 0.55,
+  "kov": 0.0,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "korba": {
+  "barva": "#c98d17",
+  "drsnost": 0.45,
+  "kov": 0.3,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ },
+ "korba_skrin": {
+  "barva": "#e6e7e3",
+  "drsnost": 0.42,
+  "kov": 0.1,
+  "svitivost": 0.0,
+  "nepruhlednost": 1.0
+ }
+}

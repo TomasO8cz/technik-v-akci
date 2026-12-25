@@ -1,0 +1,357 @@
+{
+ "znacky": {
+  "P2": {
+   "fbx": "P2.fbx",
+   "textura": "textury/P2.png",
+   "sirka_cm": 71,
+   "vyska_cm": 71,
+   "nazev": "Hlavní pozemní komunikace"
+  },
+  "P4": {
+   "fbx": "P4.fbx",
+   "textura": "textury/P4.png",
+   "sirka_cm": 90,
+   "vyska_cm": 79,
+   "nazev": "Dej přednost v jízdě!"
+  },
+  "P6": {
+   "fbx": "P6.fbx",
+   "textura": "textury/P6.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Stůj, dej přednost v jízdě!"
+  },
+  "A7b": {
+   "fbx": "A7b.fbx",
+   "textura": "textury/A7b.png",
+   "sirka_cm": 90,
+   "vyska_cm": 79,
+   "nazev": "Zpomalovací práh"
+  },
+  "B2": {
+   "fbx": "B2.fbx",
+   "textura": "textury/B2.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Zákaz vjezdu všech vozidel"
+  },
+  "B24a": {
+   "fbx": "B24a.fbx",
+   "textura": "textury/B24a.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Zákaz odbočování vpravo"
+  },
+  "B24b": {
+   "fbx": "B24b.fbx",
+   "textura": "textury/B24b.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Zákaz odbočování vlevo"
+  },
+  "C1": {
+   "fbx": "C1.fbx",
+   "textura": "textury/C1.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Kruhový objezd"
+  },
+  "C2a": {
+   "fbx": "C2a.fbx",
+   "textura": "textury/C2a.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Přikázaný směr jízdy přímo"
+  },
+  "C2b": {
+   "fbx": "C2b.fbx",
+   "textura": "textury/C2b.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Přikázaný směr jízdy vpravo"
+  },
+  "C2c": {
+   "fbx": "C2c.fbx",
+   "textura": "textury/C2c.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Přikázaný směr jízdy vlevo"
+  },
+  "C2f": {
+   "fbx": "C2f.fbx",
+   "textura": "textury/C2f.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Přikázaný směr jízdy vpravo a vlevo"
+  },
+  "IP4b": {
+   "fbx": "IP4b.fbx",
+   "textura": "textury/IP4b.png",
+   "sirka_cm": 60,
+   "vyska_cm": 60,
+   "nazev": "Jednosměrný provoz"
+  },
+  "IP6": {
+   "fbx": "IP6.fbx",
+   "textura": "textury/IP6.png",
+   "sirka_cm": 75,
+   "vyska_cm": 75,
+   "nazev": "Přechod pro chodce"
+  },
+  "IP10a": {
+   "fbx": "IP10a.fbx",
+   "textura": "textury/IP10a.png",
+   "sirka_cm": 75,
+   "vyska_cm": 75,
+   "nazev": "Slepá pozemní komunikace"
+  },
+  "IZ4a_Brno": {
+   "fbx": "IZ4a_Brno.fbx",
+   "textura": "textury/IZ4a_Brno.png",
+   "sirka_cm": 100,
+   "vyska_cm": 50,
+   "nazev": "Obec"
+  },
+  "IZ4b_Brno": {
+   "fbx": "IZ4b_Brno.fbx",
+   "textura": "textury/IZ4b_Brno.png",
+   "sirka_cm": 100,
+   "vyska_cm": 50,
+   "nazev": "Konec obce"
+  },
+  "IZ5a": {
+   "fbx": "IZ5a.fbx",
+   "textura": "textury/IZ5a.png",
+   "sirka_cm": 100,
+   "vyska_cm": 75,
+   "nazev": "Obytná zóna"
+  },
+  "IZ5b": {
+   "fbx": "IZ5b.fbx",
+   "textura": "textury/IZ5b.png",
+   "sirka_cm": 100,
+   "vyska_cm": 75,
+   "nazev": "Konec obytné zóny"
+  },
+  "IZ8a": {
+   "fbx": "IZ8a.fbx",
+   "textura": "textury/IZ8a.png",
+   "sirka_cm": 75,
+   "vyska_cm": 100,
+   "nazev": "Zóna s dopravním omezením"
+  },
+  "IZ8b": {
+   "fbx": "IZ8b.fbx",
+   "textura": "textury/IZ8b.png",
+   "sirka_cm": 75,
+   "vyska_cm": 100,
+   "nazev": "Konec zóny s dopravním omezením"
+  },
+  "B20a_10": {
+   "fbx": "B20a_10.fbx",
+   "textura": "textury/B20a_10.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 10"
+  },
+  "B20b_10": {
+   "fbx": "B20b_10.fbx",
+   "textura": "textury/B20b_10.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 10"
+  },
+  "B20a_20": {
+   "fbx": "B20a_20.fbx",
+   "textura": "textury/B20a_20.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 20"
+  },
+  "B20b_20": {
+   "fbx": "B20b_20.fbx",
+   "textura": "textury/B20b_20.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 20"
+  },
+  "B20a_30": {
+   "fbx": "B20a_30.fbx",
+   "textura": "textury/B20a_30.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 30"
+  },
+  "B20b_30": {
+   "fbx": "B20b_30.fbx",
+   "textura": "textury/B20b_30.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 30"
+  },
+  "B20a_40": {
+   "fbx": "B20a_40.fbx",
+   "textura": "textury/B20a_40.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 40"
+  },
+  "B20b_40": {
+   "fbx": "B20b_40.fbx",
+   "textura": "textury/B20b_40.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 40"
+  },
+  "B20a_50": {
+   "fbx": "B20a_50.fbx",
+   "textura": "textury/B20a_50.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 50"
+  },
+  "B20b_50": {
+   "fbx": "B20b_50.fbx",
+   "textura": "textury/B20b_50.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 50"
+  },
+  "B20a_60": {
+   "fbx": "B20a_60.fbx",
+   "textura": "textury/B20a_60.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 60"
+  },
+  "B20b_60": {
+   "fbx": "B20b_60.fbx",
+   "textura": "textury/B20b_60.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 60"
+  },
+  "B20a_70": {
+   "fbx": "B20a_70.fbx",
+   "textura": "textury/B20a_70.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 70"
+  },
+  "B20b_70": {
+   "fbx": "B20b_70.fbx",
+   "textura": "textury/B20b_70.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 70"
+  },
+  "B20a_80": {
+   "fbx": "B20a_80.fbx",
+   "textura": "textury/B20a_80.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 80"
+  },
+  "B20b_80": {
+   "fbx": "B20b_80.fbx",
+   "textura": "textury/B20b_80.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 80"
+  },
+  "B20a_90": {
+   "fbx": "B20a_90.fbx",
+   "textura": "textury/B20a_90.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 90"
+  },
+  "B20b_90": {
+   "fbx": "B20b_90.fbx",
+   "textura": "textury/B20b_90.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 90"
+  },
+  "B20a_100": {
+   "fbx": "B20a_100.fbx",
+   "textura": "textury/B20a_100.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 100"
+  },
+  "B20b_100": {
+   "fbx": "B20b_100.fbx",
+   "textura": "textury/B20b_100.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 100"
+  },
+  "B20a_110": {
+   "fbx": "B20a_110.fbx",
+   "textura": "textury/B20a_110.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 110"
+  },
+  "B20b_110": {
+   "fbx": "B20b_110.fbx",
+   "textura": "textury/B20b_110.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 110"
+  },
+  "B20a_120": {
+   "fbx": "B20a_120.fbx",
+   "textura": "textury/B20a_120.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 120"
+  },
+  "B20b_120": {
+   "fbx": "B20b_120.fbx",
+   "textura": "textury/B20b_120.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 120"
+  },
+  "B20a_130": {
+   "fbx": "B20a_130.fbx",
+   "textura": "textury/B20a_130.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Nejvyšší dovolená rychlost 130"
+  },
+  "B20b_130": {
+   "fbx": "B20b_130.fbx",
+   "textura": "textury/B20b_130.png",
+   "sirka_cm": 70,
+   "vyska_cm": 70,
+   "nazev": "Konec nejvyšší dovolené rychlosti 130"
+  }
+ },
+ "sloupek": {
+  "fbx": "sloupek.fbx",
+  "vyska_cm": 100,
+  "prumer_cm": 6
+ },
+ "semafory": {
+  "semafor_auta": {
+   "fbx": "semafor_auta.fbx",
+   "vyska_cm": 356,
+   "svetla": {
+    "svetlo_cervene": "#ff2a1f",
+    "svetlo_zlute": "#ffb300",
+    "svetlo_zelene": "#19e27a"
+   }
+  },
+  "semafor_chodci": {
+   "fbx": "semafor_chodci.fbx",
+   "vyska_cm": 296,
+   "svetla": {
+    "svetlo_chodec_stuj": "textury/svetlo_chodec_stuj.png",
+    "svetlo_chodec_volno": "textury/svetlo_chodec_volno.png"
+   }
+  }
+ }
+}

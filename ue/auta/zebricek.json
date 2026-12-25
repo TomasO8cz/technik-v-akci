@@ -1,0 +1,152 @@
+{
+ "zdroj": "Ministerstvo dopravy ČR, statistika registru silničních vozidel k 30. 6. 2026, kategorie M1 a M1G",
+ "oblast": "registrační místo Brno",
+ "aut_celkem_brno": 240781,
+ "aut_celkem_cr": 6870277,
+ "vyrazene_veterany": {
+  "Škoda 100": 2167,
+  "Škoda 105/120": 3822
+ },
+ "modely": [
+  {
+   "poradi": 1,
+   "model": "Škoda Octavia",
+   "pocet_brno": 23651,
+   "pocet_cr": 744904,
+   "poradi_cr": 1
+  },
+  {
+   "poradi": 2,
+   "model": "Škoda Fabia",
+   "pocet_brno": 14755,
+   "pocet_cr": 559932,
+   "poradi_cr": 2
+  },
+  {
+   "poradi": 3,
+   "model": "Volkswagen Golf",
+   "pocet_brno": 5960,
+   "pocet_cr": 199759,
+   "poradi_cr": 3
+  },
+  {
+   "poradi": 4,
+   "model": "Škoda Superb",
+   "pocet_brno": 5696,
+   "pocet_cr": 160100,
+   "poradi_cr": 4
+  },
+  {
+   "poradi": 5,
+   "model": "Volkswagen Passat",
+   "pocet_brno": 5079,
+   "pocet_cr": 151299,
+   "poradi_cr": 5
+  },
+  {
+   "poradi": 6,
+   "model": "Ford Focus",
+   "pocet_brno": 4280,
+   "pocet_cr": 103109,
+   "poradi_cr": 6
+  },
+  {
+   "poradi": 7,
+   "model": "Hyundai i30",
+   "pocet_brno": 4168,
+   "pocet_cr": 96486,
+   "poradi_cr": 7
+  },
+  {
+   "poradi": 8,
+   "model": "Škoda Kodiaq",
+   "pocet_brno": 2824,
+   "pocet_cr": 78634,
+   "poradi_cr": 11
+  },
+  {
+   "poradi": 9,
+   "model": "Renault Mégane",
+   "pocet_brno": 2720,
+   "pocet_cr": 82157,
+   "poradi_cr": 10
+  },
+  {
+   "poradi": 10,
+   "model": "Kia Ceed",
+   "pocet_brno": 2713,
+   "pocet_cr": 61655,
+   "poradi_cr": 14
+  },
+  {
+   "poradi": 11,
+   "model": "Škoda Rapid",
+   "pocet_brno": 2690,
+   "pocet_cr": 84027,
+   "poradi_cr": 9
+  },
+  {
+   "poradi": 12,
+   "model": "Škoda Karoq",
+   "pocet_brno": 2666,
+   "pocet_cr": 76967,
+   "poradi_cr": 12
+  },
+  {
+   "poradi": 13,
+   "model": "Opel Astra",
+   "pocet_brno": 2466,
+   "pocet_cr": 51303,
+   "poradi_cr": 23
+  },
+  {
+   "poradi": 14,
+   "model": "Toyota Yaris",
+   "pocet_brno": 2310,
+   "pocet_cr": 54396,
+   "poradi_cr": 20
+  },
+  {
+   "poradi": 15,
+   "model": "Ford Mondeo",
+   "pocet_brno": 2262,
+   "pocet_cr": 58204,
+   "poradi_cr": 15
+  },
+  {
+   "poradi": 16,
+   "model": "Renault Clio",
+   "pocet_brno": 2213,
+   "pocet_cr": 48121,
+   "poradi_cr": 26
+  },
+  {
+   "poradi": 17,
+   "model": "BMW řada 3",
+   "pocet_brno": 2181,
+   "pocet_cr": 55353,
+   "poradi_cr": 18
+  },
+  {
+   "poradi": 18,
+   "model": "Škoda Felicia",
+   "pocet_brno": 2157,
+   "pocet_cr": 93459,
+   "poradi_cr": 8
+  },
+  {
+   "poradi": 19,
+   "model": "Škoda Scala",
+   "pocet_brno": 1948,
+   "pocet_cr": 55744,
+   "poradi_cr": 17
+  },
+  {
+   "poradi": 20,
+   "model": "Volkswagen Transporter",
+   "pocet_brno": 1933,
+   "pocet_cr": 57756,
+   "poradi_cr": 16
+  }
+ ]
+}
