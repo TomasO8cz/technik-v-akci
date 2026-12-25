@@ -1,0 +1,95 @@
+{
+ "marta1": {
+  "delka_s": 5,
+  "predlohy": [
+   "Marta celá",
+   "Marta tvář"
+  ],
+  "zadani": "In-game cinematic of a stylized 3D video game, clean rendered game characters exactly like the reference images (not photorealistic, not live action). First-person view of a new young technician standing in a small tidy electrician's workshop in the morning, warm lamps, snow behind the window. The woman from images 1 and 2 (long auburn hair, green eyes, purple ribbed sweater, yellow lanyard with a blank badge, dark trousers) stands behind a wooden workbench, smiles warmly at the camera, picks up a plain yellow digital multimeter with two test leads from the bench and holds it out towards the camera. Two gloved hands of the viewer reach into the frame from below and take it. Slow gentle push-in camera, shallow depth of field, soft cinematic light. Tools hang neatly on the wall behind her, cable coils on hooks. Nobody speaks, her mouth stays closed in a smile. No text, no letters, no numbers, no logos, no signs, no subtitles, no music, only quiet workshop ambience and the click of the plastic meter."
+ },
+ "mesto1": {
+  "delka_s": 6,
+  "predlohy": [
+   "šalina",
+   "lidé na náměstí"
+  ],
+  "zadani": "In-game cinematic of a stylized 3D video game, clean rendered look of a modern city game (not photorealistic, not live action). Winter dawn over the historic centre of Brno, Czech Republic: red tiled roofs dusted with snow, chimneys with thin smoke, a cathedral with two tall slim neo-gothic spires on a low hill in the distance, pink and gold sky, windows just lighting up. The camera glides slowly forward and down from roof height into a wide street, where the modern red and white articulated low-floor tram from image 1 comes towards us on tracks under overhead wires, headlights on, light snow swirling. People in colourful winter jackets, hats and backpacks, in the character style of image 2, walk along the pavements. Smooth single continuous shot, cinematic soft light. No text, no letters, no numbers, no logos, no signs, no advertising, blank tram destination display, no subtitles, no music, only quiet city ambience and the hum and bell of the tram."
+ },
+ "viktor1": {
+  "delka_s": 5,
+  "predlohy": [
+   "Viktor celý",
+   "Viktor tvář",
+   "záběr marta1"
+  ],
+  "zadani": "In-game cinematic of a stylized 3D video game, clean rendered game characters exactly like the reference images (not photorealistic, not live action). The same small electrician's workshop as in the reference video: wooden bench, pegboard with tools, cable coils, warm lamp, snow behind the window. The young man from images 1 and 2 (messy black hair, dark grey-blue ribbed sweater with one plain red stripe on the chest, dark trousers, plain white sneakers) walks in through the door carrying a far too high stack of cable coils and boxes, wobbles, the top coil slips off, bounces on the floor and rolls away unwinding its red cable across the floor towards the camera. He freezes, looks straight at the camera and gives an embarrassed smile and a small shrug. Light comedy, eye-level camera with a gentle pan. Nobody speaks, his mouth stays closed. No text, no letters, no numbers, no logos, no subtitles, no music, only workshop ambience and the soft sound of the falling cable."
+ },
+ "kapitoly1": {
+  "delka_s": 8,
+  "predlohy": [
+   "lidé na náměstí"
+  ],
+  "zadani": "In-game cinematic montage of a stylized 3D video game, clean rendered look (not photorealistic, not live action). Exactly four shots of two seconds each with hard cuts, each with a slow push-in. Shot 1: a bright network cabinet, a gloved hand plugs a yellow patch cable into a switch and rows of small green lights start to blink in a wave. Shot 2: a large blue three-phase electric motor on a test bench in a workshop starts to spin its shaft faster and faster. Shot 3: solar panels on a snowy red-tiled roof at sunrise, a technician in a plain white helmet and an orange jacket brushes snow off a panel. Shot 4: an electrical substation at dusk with transformers, insulators and glowing lamps, the lights of a whole city switch on behind it district by district. Nobody speaks. No text, no letters, no numbers, no logos, no signs, no subtitles, no music, only the matching machine sounds."
+ },
+ "cekani1": {
+  "delka_s": 10,
+  "predlohy": [
+   "šalina"
+  ],
+  "zadani": "In-game cinematic of a stylized 3D video game, clean rendered look of a modern city game (not photorealistic, not live action). Completely locked-off static camera, no camera movement at all. Winter evening view from a hill over Brno, Czech Republic: snowy red roofs in the lower half of the frame, a cathedral with two tall slim neo-gothic spires on a low hill at the right, a deep blue sky that stays calm and empty in the upper half, thousands of warm windows glowing, thin smoke from chimneys. Slow large snowflakes fall evenly the whole time. Far below on a small bridge a tiny red and white tram passes once from left to right and leaves the frame. Calm, cosy, endlessly watchable. No people close up. No text, no letters, no numbers, no logos, no subtitles, no music, only soft wind and a distant city."
+ },
+ "salina2": {
+  "delka_s": 6,
+  "predlohy": [
+   "interiér šaliny",
+   "lidé na náměstí"
+  ],
+  "zadani": "In-game cinematic of a stylized 3D video game, richly lit and detailed, warm low winter morning sun, soft shadows (not photorealistic, not live action). The same modern red and white tram as in the image: red seats, steel grab poles, grey floor. First-person view of a passenger standing in the aisle of the moving tram, one gloved hand holds the vertical steel pole at the right edge of the frame. The camera walks slowly and steadily forward through the bright aisle. Adult passengers in colourful winter coats sit by the windows: an older lady with a handbag, a man with headphones, a young woman with a phone; one man stands and holds a pole. Through the large windows snowy pastel city houses and trees slide past, sunbeams sweep across the seats and floor. Smooth, calm, single continuous shot, no fast turns. No text, no letters, no numbers, no logos, no signs, switched-off blank displays, no subtitles, no music, only the soft hum of the tram on the rails."
+ },
+ "klubovna2": {
+  "delka_s": 6,
+  "predlohy": [
+   "Rys celý",
+   "Rys tvář"
+  ],
+  "zadani": "In-game cinematic of a stylized 3D video game, clean rendered game character exactly like the reference images (not photorealistic, not live action, not a cartoon caricature). A cosy ground-floor clubhouse of a hiking club on a winter evening: wooden walls, climbing ropes and backpacks on hooks, a long wooden counter, snow falling outside a small window. The man from images 1 and 2 (young adult, bright lime green knitted hat, orange winter jacket, dark blue trousers) stands behind the counter. On the counter a pot of stew steams on a two-ring electric hotplate, on the floor beside him an electric heater glows orange, one ceiling lamp and a string of warm lights shine above. He puts a white electric kettle on its base and presses its switch. Half a second later there is a loud clack and everything goes out at the same instant: the ceiling lamp, the whole string of lights, the hotplate and the kettle light are completely dark, the heater bars fade out. Only cold blue snow light from the window remains. He freezes, slowly looks up at the dark lamp and drops his shoulders. One continuous medium shot, slow push-in. The walls carry no papers, no maps and no pictures. Nobody speaks. No text, no letters, no numbers, no logos, no subtitles, no music, only room ambience, the click of the kettle, a loud breaker clack and silence."
+ },
+ "schema2": {
+  "delka_s": 5,
+  "predlohy": [
+   "schéma obvodu"
+  ],
+  "zadani": "In-game cinematic of a stylized 3D video game, clean rendered look (not photorealistic, not live action). First-person close-up of an open squared paper notebook on a wooden table lit by a warm battery lantern, next to it a plain yellow multimeter. A right hand in a dark grey work glove holds a yellow pencil and finishes a simple electric circuit diagram. The finished drawing looks exactly like image 1 and stays unchanged: one closed rectangular loop of straight pencil lines, on the left side a battery symbol of exactly two parallel horizontal strokes, the upper one long and the lower one short, on the top side one plain rectangle, on the right side a circle with a diagonal cross inside. At the start the whole loop is already drawn except the last short line at the bottom right; the pencil draws this last line, closes the loop and taps the paper twice. Slow camera push-in. No text, no letters, no numbers, no formulas, no other symbols, no logos, no subtitles, no music, only quiet room ambience and the sound of the pencil."
+ },
+ "svetlo2": {
+  "delka_s": 6,
+  "predlohy": [
+   "Marta celá",
+   "Marta tvář",
+   "Viktor celý",
+   "Viktor tvář",
+   "Rys celý",
+   "Rys tvář"
+  ],
+  "zadani": "In-game cinematic of a stylized 3D video game, clean rendered game characters exactly like the reference images (not photorealistic, not live action, no cartoon caricatures). A cosy wooden clubhouse of a hiking club on a winter evening, climbing ropes and backpacks on hooks, no pictures and no papers on the walls. The room is dark and blue, then with a click the ceiling lamp and a string of warm lights come back on and an electric heater starts to glow orange. Three people stand by a long table with steaming mugs of tea: the woman from images 1 and 2 (long auburn hair, purple ribbed sweater, yellow lanyard with a blank badge) in the middle, the young man from images 3 and 4 (messy black hair, dark grey-blue ribbed sweater with one plain red stripe) on the left, the man from images 5 and 6 (bright lime green knitted hat, orange winter jacket) on the right. The man in the green hat raises both arms with joy, the black-haired man grins, the woman looks into the camera with a closed-mouth proud smile and gives a clear thumbs-up. First-person view of the new technician, slow push-in. Nobody speaks, all mouths stay closed. No text, no letters, no numbers, no logos, no subtitles, no music, only room ambience and a click of a switch."
+ },
+ "solar2": {
+  "delka_s": 4,
+  "predlohy": [],
+  "zadani": "In-game cinematic of a stylized 3D video game, clean rendered look (not photorealistic, not live action). Close view of dark blue solar panels on a red-tiled house roof at a golden winter sunrise, snowy Czech village roofs in the background. A thick layer of snow slides down off the smooth panels by itself, reveals the shining blue cells and sparkles in the sun, the sun flashes across the glass. No people, nobody on the roof. Slow push-in camera. No text, no letters, no numbers, no logos, no subtitles, no music, only soft wind and the hiss of sliding snow."
+ },
+ "kabina2": {
+  "delka_s": 5,
+  "predlohy": [
+   "lidé na náměstí"
+  ],
+  "zadani": "In-game cinematic of a stylized 3D video game, richly lit, warm low winter morning sun (not photorealistic, not live action). First-person view from the driver's seat of a modern city tram: a large curved windscreen, a clean white dashboard with a few plain coloured buttons and two switched-off dark screens. A left hand in a dark grey work glove rests on a black drive lever and pushes it slowly forward. Ahead the tram glides along two shining rails under overhead wires through a snowy Czech city street with pastel historic houses, bare trees and lamps, a cathedral with two slim neo-gothic spires on a hill far in the distance, light snow in the air. People in colourful winter coats wait safely on the pavement at a tram stop on the right. Smooth, calm, continuous shot. No text, no letters, no numbers, no logos, no signs, no traffic signs, no subtitles, no music, only the rising hum of the tram and one bell ring."
+ },
+ "mereni3": {
+  "delka_s": 4,
+  "predlohy": [
+   "evropská vidlice"
+  ],
+  "zadani": "In-game cinematic of a stylized 3D video game, clean rendered look (not photorealistic, not live action). First-person close-up at a wooden table in a dim clubhouse lit only by a warm battery lantern standing at the back, blue snow light from a window. A small electric heater stands on the table. The heater is switched off, unplugged and cold: its heating bars are dull dark grey metal, completely dark, no glow, no orange or red light from the heater at any time. Its black cable ends in the exact plug from image 1: a round black European plug with two round metal pins pointing up, lying loose on the table, connected to nothing. Two hands in dark grey work gloves hold test probes, the black probe tip touches one round pin and the red probe tip touches the other round pin. Next to the plug lies a plain yellow digital multimeter, its small blank display lights up softly in pale green. Calm steady hands, slow camera drift, shallow depth of field. No text, no letters, no numbers, no digits, no logos, no subtitles, no music, only quiet room ambience and one soft beep."
+ }
+}

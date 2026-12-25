@@ -1,0 +1,135 @@
+{
+ "id": "uvod",
+ "delka_s": 53.875,
+ "smycka_s": 9,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.35,
+   "do": 6.46,
+   "text": "Brno. Devětadvacet městských částí\na v každé někdo potřebuje elektrikáře."
+  },
+  {
+   "od": 6.5,
+   "do": 10.47,
+   "text": "Já jsem Marta. Od dneška\npracuješ u mě ve firmě."
+  },
+  {
+   "od": 10.78,
+   "do": 15.43,
+   "text": "Jezdit s tebou bude Viktor.\nObčas řekne pěkný nesmysl."
+  },
+  {
+   "od": 15.47,
+   "do": 21.12,
+   "text": "K zákazníkům se dostaneš šalinou,\ntrolejbusem, autobusem i autem."
+  },
+  {
+   "od": 21.18,
+   "do": 25.3,
+   "text": "Když si v šalině stoupneš\ndopředu, můžeš ji i řídit."
+  },
+  {
+   "od": 25.48,
+   "do": 27.84,
+   "text": "První zakázka je v Židenicích."
+  },
+  {
+   "od": 27.88,
+   "do": 30.96,
+   "text": "V klubovně pořád vypadává jistič."
+  },
+  {
+   "od": 31.07,
+   "do": 34.8,
+   "text": "Změříš to, spočítáš a přijdeš na příčinu."
+  },
+  {
+   "od": 34.84,
+   "do": 37.2,
+   "text": "Pomůže ti Ohmův zákon."
+  },
+  {
+   "od": 37.83,
+   "do": 42.84,
+   "text": "Za zakázky dostáváš peníze, třeba\nna nový vzhled své postavy."
+  },
+  {
+   "od": 42.92,
+   "do": 47.84,
+   "text": "Projdeš Ohmův zákon, elektroniku,\nsítě, motory i rozvodny."
+  },
+  {
+   "od": 47.88,
+   "do": 50.58,
+   "text": "Prostě učivo třetího ročníku."
+  },
+  {
+   "od": 51.08,
+   "do": 53.88,
+   "text": "Tak pojď. Brno už na tebe čeká."
+  }
+ ],
+ "hlas": [
+  {
+   "id": "mesto",
+   "od": 0.35,
+   "delka": 5.84,
+   "text": "Brno. Devětadvacet městských částí a v každé někdo potřebuje elektrikáře."
+  },
+  {
+   "id": "marta",
+   "od": 6.5,
+   "delka": 3.44,
+   "text": "Já jsem Marta. Od dneška pracuješ u mě ve firmě."
+  },
+  {
+   "id": "viktor",
+   "od": 10.775,
+   "delka": 4.24,
+   "text": "Jezdit s tebou bude Viktor. Občas řekne pěkný nesmysl."
+  },
+  {
+   "id": "mhd",
+   "od": 15.475,
+   "delka": 5.12,
+   "text": "K zákazníkům se dostaneš šalinou, trolejbusem, autobusem i autem."
+  },
+  {
+   "id": "kabina",
+   "od": 21.175,
+   "delka": 3.6,
+   "text": "Když si v šalině stoupneš dopředu, můžeš ji i řídit."
+  },
+  {
+   "id": "klubovna",
+   "od": 25.475,
+   "delka": 4.96,
+   "text": "První zakázka je v Židenicích. V klubovně pořád vypadává jistič."
+  },
+  {
+   "id": "mereni",
+   "od": 31.075,
+   "delka": 5.6,
+   "text": "Změříš to, spočítáš a přijdeš na příčinu. Pomůže ti Ohmův zákon."
+  },
+  {
+   "id": "odmena",
+   "od": 37.825,
+   "delka": 4.48,
+   "text": "Za zakázky dostáváš peníze, třeba na nový vzhled své postavy."
+  },
+  {
+   "id": "kapitoly",
+   "od": 42.925,
+   "delka": 7.12,
+   "text": "Projdeš Ohmův zákon, elektroniku, sítě, motory i rozvodny. Prostě učivo třetího ročníku."
+  },
+  {
+   "id": "cekani",
+   "od": 51.075,
+   "delka": 2.56,
+   "text": "Tak pojď. Brno už na tebe čeká."
+  }
+ ]
+}
