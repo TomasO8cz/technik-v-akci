@@ -15,7 +15,7 @@ import numpy as np
 from pyproj import Transformer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from spolecne import BUILD, E0, N0, git, git_bytes, git_text  # noqa: E402
+from spolecne import BUILD, E0, N0, git, git_bytes, git_ls, git_text  # noqa: E402
 import dabing  # noqa: E402
 import koleje_trasy  # noqa: E402
 
@@ -250,9 +250,33 @@ def film():
     print(f"film: {velikost / 1e6:.2f} MB")
 
 
+def filmy_kapitol():
+    """Filmové úvody kapitol (kdo je hotový, ten je ve hře; ostatní mají dál rozhovor) a vzhled zákazníků z filmů."""
+    data, filmy = bytearray(), {}
+
+    def pridej(b):                      # zarovnání na 3 bajty, ať jde z base64 vyříznout jen jeden film
+        off = len(data)
+        data.extend(b)
+        data.extend(b"\0" * (-len(data) % 3))
+        return [off, len(b)]
+
+    for cesta in git_ls("film", "ue/film/web/kapitoly"):
+        if not cesta.endswith(".mp4"):
+            continue
+        popis = json.loads(git_text("film", cesta[:-4] + ".json"))
+        filmy[os.path.basename(cesta)[:-4]] = {
+            "film": pridej(git_bytes("film", cesta)), "obrazek": pridej(git_bytes("film", cesta[:-4] + ".jpg")),
+            "titulky": popis["titulky"], "hlas": [h["id"] for h in popis.get("hlas", [])]}
+    klienti = json.loads(git_text("film", "ue/film/klienti.json"))["klienti"]
+    open(os.path.join(BUILD, "filmy.bin"), "wb").write(bytes(data))
+    open(os.path.join(BUILD, "filmy.json"), "w", encoding="utf-8").write(json.dumps({"filmy": filmy, "klienti": klienti}, ensure_ascii=False))
+    print(f"filmy kapitol: {len(filmy)}, {len(data) / 1e6:.2f} MB")
+
+
 def main():
     os.makedirs(BUILD, exist_ok=True)
     film()
+    filmy_kapitol()
     mhd()
     obsah()
     zast()

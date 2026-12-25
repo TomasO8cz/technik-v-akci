@@ -20,6 +20,16 @@ export async function nactiFilm() {
   const [film, smycka, obrazek, tit] = await Promise.all([url('film', 'video/mp4'), url('filmsmycka', 'video/mp4'), url('filmobr', 'image/jpeg'), surova('filmtit')]);
   return { film, smycka, obrazek, titulky: JSON.parse(new TextDecoder().decode(tit)).titulky };
 }
+// úvody kapitol se z base64 vyřezávají po jednom, až když na kapitolu dojde
+export function nactiFilmyKapitol() {
+  const text = (id) => { const el = document.getElementById(id); if (!el) return null; const t = el.textContent; el.textContent = ''; return t; };
+  const bajty = (b64) => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+  const i = text('d-filmyidx'), b64 = text('d-filmy');
+  if (!i || !b64) return { filmy: {}, klienti: [], zdroje: () => null };
+  const { filmy, klienti } = JSON.parse(new TextDecoder().decode(bajty(i)));
+  const url = ([off, len], type) => URL.createObjectURL(new Blob([bajty(b64.substring((off / 3) * 4, Math.ceil((off + len) / 3) * 4)).subarray(0, len)], { type }));
+  return { filmy, klienti, zdroje: (id) => filmy[id] && { film: url(filmy[id].film, 'video/mp4'), obrazek: url(filmy[id].obrazek, 'image/jpeg'), titulky: filmy[id].titulky } };
+}
 // namluvené repliky se rozbalují až po jedné, když zazní
 function hlasy() {
   const text = (id) => { const el = document.getElementById(id); const t = el.textContent; el.textContent = ''; return t; };

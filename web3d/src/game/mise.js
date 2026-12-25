@@ -6,6 +6,7 @@ import { input, stisk } from '../core/input.js';
 import { hrajKrok, zkouska, mTopologie, html } from './minihry.js';
 import { textKarty } from './vyklad.js';
 import { Postava } from '../entities/character.js';
+import { spustKapitolu } from '../ui/uvod.js';
 
 const TOPOLOGIE = ['Hvězda', 'Kruh', 'Sběrnice', 'Strom', 'Mesh'];
 const hash = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
@@ -97,10 +98,30 @@ export class Mise {
       this.ukol();
     };
     if (!this.stav(k).uvod) {
-      this.privolejMartu(k.uvod);
-      this.dialog(k, k.uvod || [], () => { this.stav(k).uvod = true; uloz(); pokracuj(); });
+      const hotovo = () => { this.stav(k).uvod = true; uloz(); pokracuj(); };
+      const rozhovor = (repliky) => { this.privolejMartu(repliky); this.dialog(k, repliky, hotovo); };
+      const film = this.G.filmy?.filmy[k.id];
+      if (!film) return rozhovor(k.uvod || []);
+      // film úvodní rozhovor nahrazuje; jen u Slatiny po něm zazní repliky, které ve filmu nejsou
+      this.film(k, () => {
+        const zbytek = k.id === '01-slatina' ? (k.uvod || []).filter((r) => !film.hlas.includes(r.hlas)) : [];
+        if (zbytek.length) rozhovor(zbytek); else hotovo();
+      });
     } else if (nova) pokracuj();
     else this.ukol();
+  }
+  // filmový úvod kapitoly: hra pod ním stojí, jde přeskočit
+  film(k, konec) {
+    const G = this.G;
+    if (this.hrajeFilm) return;
+    const zdroje = G.filmy.zdroje(k.id);
+    this.hrajeFilm = true;
+    G.zamkni(true); G.audio.ztichni(); G.audio.ctx?.suspend(); G.uvodBezi = true; G.bezKresleni = true;
+    spustKapitolu({ id: k.id, nazev: `Kapitola ${k.poradi} · ${k.nazev}`, zdroje, onKonec: () => {
+      this.hrajeFilm = false; G.uvodBezi = false; G.bezKresleni = false; G.audio.ctx?.resume(); G.zamkni(false);
+      setTimeout(() => { URL.revokeObjectURL(zdroje.film); URL.revokeObjectURL(zdroje.obrazek); }, 1500);
+      konec();
+    } });
   }
   naviguj(m) { const p = this.misto(m); this.G.nav.nastav({ x: p.x, z: p.z, nazev: m.nazev }); }
 
@@ -300,13 +321,19 @@ export class Mise {
   }
 
   // ------------------------------------------------------------ klienti ve městě
+  // zákazník má ve hře vypadat jako ve filmu (klienti.json od vlákna postav)
+  vzhled(k, o) {
+    if (!o) return null;
+    const f = this.G.filmy?.klienti.find((x) => (x.kapitola === k.id || x.kapitola === '*') && x.klic === o.klic);
+    return f ? [f.clovek, f.barvy.map((c) => parseInt(c, 16))] : VZHLED[o.jmeno];
+  }
   postavKlienta(k, m) {
     let p = this.osoby.get(m.id);
     if (!p) {
       const mluvci = (m.rozhovor || []).find((r) => !VYPRAVECI.has(r.kdo));
       const o = mluvci && k.postavy.find((x) => x.klic === mluvci.kdo);
       const typ = o ? typKlienta(o) : /Paní/.test(m.klient) ? 'zena' : 'muz';
-      const sem = hash(o ? o.jmeno + o.role : m.klient), v = VZHLED[o?.jmeno];
+      const sem = hash(o ? o.jmeno + o.role : m.klient), v = this.vzhled(k, o);
       p = new Postava(v ? this.G.lide.konkretni(v[0], v[1], typ, sem) : this.G.lide.osoba(typ, sem), this.G.postavy.klipy);
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.vykricnik, depthTest: true }));
       s.scale.set(0.38, 0.38, 1);

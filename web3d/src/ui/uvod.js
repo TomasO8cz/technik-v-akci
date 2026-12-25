@@ -1,8 +1,20 @@
-// Úvodní filmová scéna k načítání hry (vlákno postav, ue/film/web/uvod.js, chování popisuje ue/film/README.md).
-// Úprava pro jeden soubor HTML: video, obrázek a titulky se předávají přímo (blob adresy), nic se nestahuje.
+// Přehrávač filmových scén (vlákno postav, ue/film/web/uvod.js, chování popisuje ue/film/README.md). Ve hře v jednom souboru dostává vždy zdroje.
+// Úvodní filmová scéna k načítání hry. Bez závislostí, nic neblokuje: když video nejde přehrát, zůstane obrázek a průběh načítání.
 //
-//   const u = spustUvod({ zdroje: { film, smycka, obrazek, titulky }, onKonec });
-//   u.prubeh(0.4, 'mapa'); u.nacteno(); u.chyba('text');
+//   import { spustUvod } from './uvod.js';
+//   const u = spustUvod({ kam: document.body, cesta: 'film/', scena: 'uvod', nazev: 'Technik v akci', onKonec: () => hra.start() });
+//   u.prubeh(0.4, 'mapa');   // kdykoli během načítání, 0 až 1
+//   u.nacteno();             // hra je celá načtená
+//   u.chyba('text');         // načtení selhalo, text zůstane na obrazovce
+//
+//   import { spustKapitolu } from './uvod.js';       // úvod kapitoly místo úvodního rozhovoru, hra už běží a stojí pod ním
+//   spustKapitolu({ cesta: 'film/kapitoly/', id: '05-bosonohy', nazev: 'Kapitola 2 · Bosonohy', onKonec: () => mise.zacni() });
+//
+// Místo cesty jdou obojímu předat hotové adresy (soubor zabalený v HTML): zdroje: { film, obrazek, titulky, smycka }.
+//
+// Chování: scéna hraje, dokud neskončí nebo ji hráč nepřeskočí. Když ještě není načteno, plynule přejde do čekací smyčky.
+// Když je načteno, onKonec se zavolá na konci scény, po přeskočení, nebo hned, jak načtení doběhne ve smyčce.
+// Kdo scénu jednou viděl, dostane příště rovnou smyčku (vzdy: true ji přehraje pokaždé, třeba z menu).
 
 const CSS = `
 .uvod{position:fixed;inset:0;z-index:50;background:#070b16 center/cover no-repeat;color:#fff;font:600 16px/1.4 system-ui,sans-serif;overflow:hidden;transition:opacity .5s}
@@ -13,6 +25,8 @@ const CSS = `
 .uvod .u-tit{text-align:center;padding:0 16px 10px;pointer-events:none;font-size:clamp(17px,2.5vw,28px);white-space:pre-line}
 .uvod .u-tit span{display:inline-block;background:rgba(7,11,22,.78);border-radius:8px;padding:.3em .7em}
 .uvod .u-tit span:empty{display:none}
+.uvod .u-tit b{color:#ffb84d;font-weight:700}
+.uvod .u-tit b::after{content:': '}
 .uvod .u-dole{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;padding:14px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(7,11,22,.88) 45%)}
 .uvod .u-stav{flex:1 1 260px;text-align:left;min-width:0}
 .uvod .u-popis{display:block;font-size:15px;text-shadow:0 1px 3px #000}
@@ -24,28 +38,36 @@ const CSS = `
 .uvod button.u-hrat{background:#ff9f1c;border-color:#ff9f1c;color:#1a1205}
 .uvod [hidden]{display:none}`;
 
-export function spustUvod({ kam = document.body, zdroje, scena = 'uvod', nazev = 'Technik v akci', vzdy = false, hratText = 'Hrát', onKonec = () => {} }) {
+// Úvod kapitoly: bez načítání a bez čekací smyčky, po konci nebo přeskočení se zavolá onKonec. Když film nejde přehrát, zavolá se taky.
+export function spustKapitolu({ id, nazev, hratText = 'Přeskočit', ...o }) {
+  const u = spustUvod({ ...o, scena: id, nazev, hratText, hotovoText: nazev, vzdy: true, maSmycku: false });
+  u.nacteno(); return u;
+}
+
+export function spustUvod({ kam = document.body, cesta = './', scena = 'uvod', nazev = 'Technik v akci', zdroje = null, vzdy = false, maSmycku = true,
+  hratText = 'Hrát', hotovoText = 'Hra je načtená', onKonec = () => {} } = {}) {
+  zdroje ??= { film: `${cesta}${scena}.mp4`, smycka: `${cesta}${scena}_smycka.mp4`, obrazek: `${cesta}${scena}.jpg` };
   if (!document.getElementById('uvod-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'uvod-css', textContent: CSS }));
   const klic = `tva_film_${scena}`;
   let videno = false; try { videno = localStorage.getItem(klic) === '1'; } catch { /* soukromé okno */ }
   const el = (t, o = {}) => Object.assign(document.createElement(t), o);
   const b = el('div', { className: 'uvod' });
-  b.setAttribute('role', 'region'); b.setAttribute('aria-label', `${nazev}: úvod a načítání`);
+  b.setAttribute('role', 'region'); b.setAttribute('aria-label', maSmycku ? `${nazev}: úvod a načítání` : `${nazev}: úvod kapitoly`);
   b.style.backgroundImage = `url("${zdroje.obrazek}")`;
-  const video = s => { const v = el('video', { src: s, playsInline: true, preload: 'metadata' }); v.disablePictureInPicture = true; v.tabIndex = -1; return v; };
-  const film = video(zdroje.film), smycka = video(zdroje.smycka);
+  const video = s => { const v = el('video', { ...(s && { src: s }), playsInline: true, preload: 'metadata' }); v.disablePictureInPicture = true; v.tabIndex = -1; return v; };
+  const film = video(zdroje.film), smycka = video(maSmycku && zdroje.smycka);
   smycka.loop = true; smycka.muted = true;
   const tit = el('div', { className: 'u-tit' }), titT = el('span'); tit.append(titT);
   const dole = el('div', { className: 'u-dole' }), stav = el('div', { className: 'u-stav' });
-  const popis = el('span', { className: 'u-popis', textContent: 'Načítám…' }), bar = el('div', { className: 'u-bar' }), i = el('i'); bar.append(i); stav.append(popis, bar);
+  const popis = el('span', { className: 'u-popis', textContent: 'Načítám…' }), bar = el('div', { className: 'u-bar' }), i = el('i'); bar.append(i); stav.append(popis, bar); bar.hidden = !maSmycku;
   bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-valuemin', 0); bar.setAttribute('aria-valuemax', 100); bar.setAttribute('aria-label', 'Načítání hry');
   const zvuk = el('button', { type: 'button', textContent: 'Zapnout zvuk', hidden: true }), dal = el('button', { type: 'button', textContent: 'Přeskočit' });
   dole.append(stav, zvuk, dal); const spodek = el('div', { className: 'u-spodek' }); spodek.append(tit, dole); b.append(smycka, film, spodek); kam.append(b);
 
-  let hotovo = false, vSmycce = false, konec = false;
-  const titulky = zdroje.titulky || [];
+  let hotovo = false, vSmycce = false, konec = false, titulky = zdroje.titulky || [];
+  if (!zdroje.titulky) fetch(`${cesta}${scena}.json`).then(r => r.json()).then(d => { titulky = d.titulky; }).catch(() => {});
   const obnov = () => {
-    if (hotovo) { popis.textContent = 'Hra je načtená'; i.style.width = '100%'; dal.textContent = hratText; dal.classList.add('u-hrat'); dal.hidden = false; }
+    if (hotovo) { popis.textContent = hotovoText; i.style.width = '100%'; dal.textContent = hratText; dal.classList.toggle('u-hrat', maSmycku); dal.hidden = false; }
     else dal.hidden = vSmycce;
   };
   const ukonci = () => {
@@ -60,6 +82,7 @@ export function spustUvod({ kam = document.body, zdroje, scena = 'uvod', nazev =
     try { localStorage.setItem(klic, '1'); } catch { /* nevadí */ }
     if (hotovo) return ukonci();
     vSmycce = true; titT.textContent = ''; zvuk.hidden = true;
+    if (!maSmycku) return obnov();                                                                                // bez smyčky zůstane poslední obrázek, než je načteno
     smycka.currentTime = 0;
     const ukaz = () => { smycka.classList.add('ukaz'); film.classList.remove('ukaz'); film.pause(); };       // film zmizí, až když smyčka opravdu běží
     smycka.play().then(() => smycka.requestVideoFrameCallback ? smycka.requestVideoFrameCallback(ukaz) : ukaz()).catch(() => film.pause());
@@ -71,12 +94,15 @@ export function spustUvod({ kam = document.body, zdroje, scena = 'uvod', nazev =
   addEventListener('keydown', klavesa, true);
   film.onended = doSmycky; film.onerror = doSmycky;
   film.onplaying = () => film.classList.add('ukaz');
-  let raf = 0; const titulek = () => {
-    if (!vSmycce) { const t = film.currentTime, x = titulky.find(q => t >= q.od && t < q.do); const s = x ? x.text : ''; if (titT.textContent !== s) titT.textContent = s; }
+  let raf = 0, ted; const titulek = () => {
+    if (!vSmycce) {
+      const t = film.currentTime, x = titulky.find(q => t >= q.od && t < q.do);
+      if (x !== ted) { ted = x; titT.replaceChildren(...(x ? [x.jmeno && el('b', { textContent: x.jmeno }), x.text].filter(Boolean) : [])); }
+    }
     raf = requestAnimationFrame(titulek);
   }; titulek();
 
-  smycka.preload = 'auto'; if (!videno || vzdy) film.preload = 'auto';
+  if (maSmycku) smycka.preload = 'auto'; if (!videno || vzdy) film.preload = 'auto';
   if (videno && !vzdy) doSmycky();
   else film.play().then(() => { zvuk.hidden = false; zvuk.textContent = 'Ztlumit'; })                       // se zvukem to jde jen po kliknutí hráče
     .catch(() => { film.muted = true; zvuk.hidden = false; return film.play(); }).catch(doSmycky);
