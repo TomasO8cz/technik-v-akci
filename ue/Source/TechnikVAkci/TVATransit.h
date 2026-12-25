@@ -26,6 +26,7 @@ struct FTVARoute
     TArray<double> Len; // ujetá vzdálenost k bodu (cm)
     TArray<FVector2D> Hidden; // úseky v tunelu [od, do] v cm po trase
     FVector2D At(double S, FVector2D& Dir) const;
+    bool bOnRail = false; // body jsou přichycené na koleje, vůz se neodsazuje od osy
     bool IsHidden(double S) const { return Hidden.ContainsByPredicate([S](const FVector2D& H) { return S >= H.X && S <= H.Y; }); }
 };
 
@@ -56,6 +57,9 @@ struct FTVAPart
 
 struct FTVAModel
 {
+    FString Id;
+    /** Kolik kusů typu DPMB má: podle toho se vybírá vůz na spoj. */
+    int32 Count = 1;
     FString Type;
     TArray<FTVAPart> Parts;
     FVector Display = FVector::ZeroVector;
@@ -68,6 +72,32 @@ struct FTVAVehicleActor
     UPROPERTY() TArray<USceneComponent*> Parts;
     UPROPERTY() TArray<class UBoxComponent*> Boxes;
     int32 Model = 0;
+};
+
+/** Vůz, který řídí hráč. */
+struct FTVADriveState
+{
+    int32 Trip = -1;
+    double S = 0.0;      // poloha na trase (cm)
+    float Speed = 0.f;   // cm/s
+    float Lateral = 0.f; // vyosení přední části (trolejbus a autobus)
+    float Rear = 0.f;    // zadní část ho dohání
+    int32 Next = 0;      // zastávka, ke které se jede (pořadí na trase)
+    bool bDoors = false;
+    bool bServed = false; // v této zastávce už byly dveře otevřené
+    bool bBlocked = false;
+    int32 Served = 0, Missed = 0, OnTime = 0;
+    FString Notice; // hláška pro hráče, hra ji vyzvedne
+};
+
+/** Vůz v doslechu. */
+struct FTVAHeard
+{
+    int32 Trip = -1;
+    FString Type;
+    FVector Pos = FVector::ZeroVector;
+    bool bDwell = false;
+    double Dist = 0.0;
 };
 
 /** Městská doprava podle jízdních řádů (data KORDIS JMK). */
@@ -89,10 +119,50 @@ public:
     FString StopName(int32 Trip, int32 Index) const;
     int32 NearestStop(const FVector2D& Pos, double MaxDist) const;
     FString Departures(int32 Stop, float Time, int32 Count) const;
+    /** Za kolik sekund odjede ze zastávky nejbližší spoj (pro automatickou zkoušku). */
+    float SecondsToDeparture(int32 Stop, float Time) const;
+    /** Zasahuje bod do vozu? Out = o kolik ho odsunout stranou. */
+    bool Push(const FVector& Pos, float Radius, FVector& Out) const;
+
+    // ---- řízení hráčem
+    /** Stojí u bodu vůz s otevřenými dveřmi? Door = kam k němu dojít. */
+    bool DoorAt(const FVector& Pos, FVector2D& Door) const;
+    bool TakeOver(int32 Trip, float Time);
+    /** Vrátí spoj jízdnímu řádu; pokračuje odtud, kam ho hráč dovezl. */
+    void Release(float Time);
+    void Drive(float Throttle, float Steer, bool bBrake, float Time, float DT);
+    /** Otevře nebo zavře dveře; Reward = koruny za obslouženou zastávku. */
+    FString ToggleDoors(float Time, int32& Reward);
+    bool IsDriven() const { return Driver.Trip >= 0; }
+    bool Finished() const;
+    const FTVADriveState& Driving() const { return Driver; }
+    /** Trasa řízeného spoje před vozem (pro navigaci). */
+    bool DrivenPath(TArray<FVector2D>& Out) const;
+    /** Trasy šalin se přichytí na osy kolejí z mapy. */
+    void SnapTrams(const class FTVARoads& Roads);
+    /** Nejbližší vozy v doslechu (vždy i ten, ve kterém je hráč). */
+    void Nearby(const FVector& At, double Radius, float Time, int32 Own, int32 Max, TArray<FTVAHeard>& Out) const;
+    void TripInfo(int32 Trip, FString& Line, FString& Dest) const;
+    void ClearNotice() { Driver.Notice.Reset(); }
+    double StopDistance() const; // cm do další zastávky, záporné = už je za námi
+    float Delay(float Time) const; // sekundy proti jízdnímu řádu, kladné = zpoždění
+    FString DriveStatus(float Time) const;
     const TArray<FTVAStop>& GetStops() const { return Stops; }
     FString Info; // zdroj a datum stažení jízdních řádů
 
+    // kontrola vozů (-TVACheck=vozy)
+    int32 ModelCount() const { return Models.Num(); }
+    FString ModelName(int32 Model) const { return Models.IsValidIndex(Model) ? Models[Model].Id : FString(); }
+    void Preview(int32 Model, const FTVARoute& Route, double S);
+    FString PreviewReport(int32 Model) const;
+
 private:
+    FTVAVehicleActor Build(int32 Model, const FString& Number);
+    void Arrange(FTVAVehicleActor& V, const FTVARoute& R, double S, float Lateral = 0.f, float Rear = 0.f);
+    double TotalLength(int32 Model) const;
+    FTVADriveState Driver;
+    void Destroy(FTVAVehicleActor& V);
+    UPROPERTY() FTVAVehicleActor Shown;
     void LoadModels();
     bool Locate(const FTVATrip& T, float Time, double& S, int32& Dwell, int32& Next) const;
     void Spawn(int32 Trip);

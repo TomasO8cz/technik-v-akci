@@ -209,6 +209,17 @@ namespace
             Mi.Street = Str(Place, TEXT("ulice"));
             Mi.Lat = Num(Place, TEXT("lat"));
             Mi.Lon = Num(Place, TEXT("lon"));
+            Mi.bExact = Place.IsValid() && Place->HasField(TEXT("povrch"));
+            {
+                TArray<FString> Legs;
+                for (const auto& U : Arr(Child(Place, TEXT("cesta")), TEXT("useky")))
+                {
+                    FObj Leg = Obj(U);
+                    Legs.Add(FString::Printf(TEXT("%s %s: %s → %s"), *Str(Leg, TEXT("typ")), *Str(Leg, TEXT("linka")),
+                                             *Str(Leg, TEXT("z")), *Str(Leg, TEXT("do"))));
+                }
+                Mi.Connection = FString::Join(Legs, TEXT("\n"));
+            }
             Mi.Problem = Str(M, TEXT("problem"));
             Mi.Talk = Lines(M, TEXT("rozhovor"));
             Mi.Notes = Strings(Arr(M, TEXT("poznamky")));

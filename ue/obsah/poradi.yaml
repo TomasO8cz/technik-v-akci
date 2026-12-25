@@ -1,0 +1,31 @@
+# Pořadí kapitol ve hře, zhruba tak, jak se elektro postupně učí. Tady se mění jen pořadí, id kapitol, misí a otázek zůstávají.
+# Číslo na začátku id je historické a s pořadím nesouvisí. Skript sestav.py podle tohoto seznamu vyplní pole „poradi“.
+- 06-zidenice                # Ohmův zákon, odpor a výkon
+- 05-bosonohy                # bezpečnost práce a první pomoc
+- 07-lisen                   # Kirchhoffovy zákony
+- 08-kohoutovice             # elektrostatické pole a kondenzátory
+- 09-bystrc                  # akumulátory
+- 10-kninicky                # magnetické pole a indukce
+- 11-malomerice-obrany       # střídavý proud
+- 12-brno-sever              # trojfázová soustava
+- 13-zabovresky              # elektrická měření
+- 14-jundrov                 # diody a zdroje
+- 15-kralovo-pole            # tranzistory a operační zesilovače
+- 16-chrlice                 # číslicová technika
+- 17-reckovice-mokra-hora    # mikrokontroléry a senzory
+- 01-slatina                 # topologie sítí
+- 02-cernovice               # kabeláž a síťové prvky
+- 03-medlanky                # IP adresy a podsítě
+- 04-vinohrady               # Wi-Fi a bezpečnost
+- 18-stary-liskovec          # ochrana před úrazem
+- 19-novy-liskovec           # domovní instalace
+- 20-oresin                  # vedení a úbytek napětí
+- 21-utechov                 # ochrana před bleskem
+- 22-zebetin                 # inteligentní elektroinstalace
+- 23-brno-jih                # transformátory
+- 24-jehnice                 # motory a PLC
+- 25-komin                   # trakce
+- 26-turany                  # fotovoltaika
+- 27-ivanovice               # elektromobilita
+- 28-bohunice                # záložní napájení
+- 29-brno-stred              # světelná technika a velké opakování

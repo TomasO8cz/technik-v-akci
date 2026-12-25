@@ -1,6 +1,6 @@
 {
  "id": "09-bystrc",
- "poradi": 9,
+ "poradi": 5,
  "mestska_cast": "Brno-Bystrc",
  "nazev": "Loď na baterky",
  "tema": "Akumulátory a nabíjení",
@@ -84,9 +84,20 @@
    "misto": {
     "popis": "přístaviště lodí",
     "typ": "přístaviště",
-    "ulice": "Přístaviště",
-    "lat": 49.22834,
-    "lon": 16.52204
+    "ulice": "Přístavní",
+    "lat": 49.230118,
+    "lon": 16.516398,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Bystrc",
+    "zastavka": {
+     "nazev": "Přístaviště",
+     "metru": 570,
+     "linky": [
+      "1",
+      "3",
+      "54"
+     ]
+    }
    },
    "problem": "Před sezonou je potřeba zkontrolovat akumulátory na lodi a vysvětlit posádce, co hlídat.",
    "temata": [
@@ -174,8 +185,19 @@
     "popis": "půjčovna loděk",
     "typ": "půjčovna",
     "ulice": "Přístavní",
-    "lat": 49.22852,
-    "lon": 16.52296
+    "lat": 49.230454,
+    "lon": 16.516162,
+    "povrch": "dlazba",
+    "mestska_cast": "Brno-Bystrc",
+    "zastavka": {
+     "nazev": "Přístaviště",
+     "metru": 620,
+     "linky": [
+      "1",
+      "3",
+      "54"
+     ]
+    }
    },
    "problem": "Loďka má jezdit čtyři hodiny, ale zákazníky vrací po hodině a půl vesly.",
    "temata": [
@@ -264,8 +286,18 @@
     "popis": "kemp u přehrady",
     "typ": "kemp",
     "ulice": "Rakovecká",
-    "lat": 49.24679,
-    "lon": 16.49021
+    "lat": 49.25656,
+    "lon": 16.476303,
+    "povrch": "volna_plocha",
+    "mestska_cast": "Brno-Bystrc",
+    "zastavka": {
+     "nazev": "Ruda",
+     "metru": 5780,
+     "linky": [
+      "52",
+      "54"
+     ]
+    }
    },
    "problem": "Ve stanu hoří nabíjená baterie elektrokoloběžky a lidé ji zkouší uhasit ručníkem.",
    "temata": [
@@ -349,9 +381,20 @@
    "misto": {
     "popis": "přístaviště lodí",
     "typ": "přístaviště",
-    "ulice": "Přístaviště",
-    "lat": 49.22834,
-    "lon": 16.52204
+    "ulice": "Přístavní",
+    "lat": 49.230118,
+    "lon": 16.516398,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Bystrc",
+    "zastavka": {
+     "nazev": "Přístaviště",
+     "metru": 570,
+     "linky": [
+      "1",
+      "3",
+      "54"
+     ]
+    }
    },
    "problem": "Dana chce připravit náhradní zdroj a nabíjecí místo pro celou sezonu.",
    "temata": [
@@ -933,8 +976,8 @@
    "url": "https://www.dpmb.cz/"
   },
   {
-   "nazev": "HZS ČR: Lithiové akumulátory (bojový řád, metodický list)",
-   "url": "https://hzscr.gov.cz/soubor/2-09-pdf.aspx"
+   "nazev": "U.S. Fire Administration: Lithium-ion batteries, risks and response strategies",
+   "url": "https://www.usfa.fema.gov/a-z/lithium-ion-batteries/risks-and-response-strategies/"
   }
  ]
 }

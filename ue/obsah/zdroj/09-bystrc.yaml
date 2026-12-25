@@ -1,4 +1,3 @@
-poradi: 9
 mestska_cast: Brno-Bystrc
 nazev: Loď na baterky
 tema: Akumulátory a nabíjení
@@ -25,7 +24,7 @@ uvod:
 mise:
 - nazev: Co je v baterii
   klient: Lodní doprava
-  misto: ["přístaviště lodí", "přístaviště", "Přístaviště", 49.22834, 16.52204]
+  misto: ["přístaviště lodí", "přístaviště"]
   problem: "Před sezonou je potřeba zkontrolovat akumulátory na lodi a vysvětlit posádce, co hlídat."
   temata: ["Články a chemie"]
   rozhovor:
@@ -54,7 +53,7 @@ mise:
   dokonceno: "Loď vyplula a pod palubou to voní čistotou, ne vodíkem."
 - nazev: Loďka, která nedojede
   klient: Půjčovna loděk Radek
-  misto: ["půjčovna loděk", "půjčovna", "Přístavní", 49.22852, 16.52296]
+  misto: ["půjčovna loděk", "půjčovna"]
   problem: "Loďka má jezdit čtyři hodiny, ale zákazníky vrací po hodině a půl vesly."
   temata: ["Kapacita a energie"]
   rozhovor:
@@ -84,7 +83,7 @@ mise:
   dokonceno: "Loďky jezdí čtyři hodiny. Falešné články jsou v krabici s důkazy."
 - nazev: Kouř na břehu
   klient: Kemp u přehrady
-  misto: ["kemp u přehrady", "kemp", "Rakovecká", 49.24679, 16.49021]
+  misto: ["kemp u přehrady", "kemp"]
   problem: "Ve stanu hoří nabíjená baterie elektrokoloběžky a lidé ji zkouší uhasit ručníkem."
   temata: ["Nabíjení a bezpečnost"]
   rozhovor:
@@ -113,7 +112,7 @@ mise:
   dokonceno: "Kemp má nabíjecí místo s dohledem. Od té doby tam nic nehořelo."
 - nazev: Parník bez páry
   klient: Lodní doprava
-  misto: ["přístaviště lodí", "přístaviště", "Přístaviště", 49.22834, 16.52204]
+  misto: ["přístaviště lodí", "přístaviště"]
   problem: "Dana chce připravit náhradní zdroj a nabíjecí místo pro celou sezonu."
   temata: ["Články a chemie", "Kapacita a energie", "Nabíjení a bezpečnost"]
   rozhovor:
@@ -296,4 +295,4 @@ zdroje:
 - ["Encyklopedie fyziky: Lithiové akumulátory", "http://fyzika.jreichl.com/main.article/view/1708-lithiove-akumulatory"]
 - ["Battery University: Charging Lithium-ion", "https://batteryuniversity.com/article/bu-409-charging-lithium-ion"]
 - ["DPMB: Lodní doprava", "https://www.dpmb.cz/"]
-- ["HZS ČR: Lithiové akumulátory (bojový řád, metodický list)", "https://hzscr.gov.cz/soubor/2-09-pdf.aspx"]
+- ["U.S. Fire Administration: Lithium-ion batteries, risks and response strategies", "https://www.usfa.fema.gov/a-z/lithium-ion-batteries/risks-and-response-strategies/"]

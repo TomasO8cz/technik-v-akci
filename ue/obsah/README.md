@@ -1,26 +1,89 @@
 # Učivo do hry (29 kapitol = 29 městských částí)
 
-Jedna městská část = jedna kapitola = jedno téma 3. ročníku elektro oborů. Přehled všech 29 je v `osnova.yaml`.
+Jedna městská část = jedna kapitola = jedno téma 3. ročníku elektro oborů. Přehled všech 29 je v `osnova.yaml`,
+pořadí v `poradi.yaml`.
 
 | Složka | Co v ní je |
 |---|---|
 | `zdroj/NN-*.yaml` | texty kapitol, **tady se píše a opravuje** |
+| `poradi.yaml` | pořadí kapitol ve hře |
+| `mista.yaml` | u které budovy, zastávky nebo cesty mise začíná, **místa se mění tady** |
+| `mista.json`, `mista_okoli.json` | přesné body misí a výřez města kolem nich pro kontrolu, vyrábí `mista.py` |
+| `doprava.json` | městská část, zastávka a spojení MHD ke každé misi, vyrábí `doprava.py` |
 | `kapitoly/NN-*.json`, `index.json` | data pro hru, vyrábí je skript, ručně neupravovat |
 | `nastroje/` | skripty |
 
+## Pořadí kapitol
+
+Kapitoly jdou zhruba tak, jak se elektro postupně učí:
+
+1. **Základy elektrotechniky** (1 až 8): Ohmův zákon, bezpečnost práce, Kirchhoffovy zákony, kondenzátory, akumulátory, indukce, střídavý proud, tři fáze
+2. **Elektronika a řízení** (9 až 13): měření, diody a zdroje, tranzistory, číslicová technika, mikrokontroléry
+3. **Počítačové sítě** (14 až 17): topologie, kabeláž, IP adresy, Wi-Fi a bezpečnost. Jsou po číslicové technice, protože adresy a masky potřebují dvojkovou soustavu.
+4. **Instalace a ochrany** (18 až 22) a **stroje a energetika** (23 až 28)
+5. **Velké finále** (29)
+
+**Číslo na začátku id není pořadí.** `06-zidenice` je první kapitola, `01-slatina` čtrnáctá. Id kapitol, misí a otázek se nemění,
+aby seděly uložené postupy, namluvené repliky a data hry. Platí jen pole `poradi` (v `index.json` i v kapitole), `index.json` je podle něj seřazený.
+
+Kapitola Slatina se hraje jako vzpomínka na to, jak se k firmě dostal Viktor. Namluvené repliky zůstaly beze změny,
+nové jsou jen tři nenamluvené repliky na začátku úvodu a tři na konci.
+
+## Místa misí
+
+**Každá mise začíná na místě pro pěší:** na chodníku, dlažbě, nástupišti nebo pěší cestě u své budovy, nikdy ve vozovce, na kolejích ani uvnitř domu.
+Místo se nepíše ručně. V `mista.yaml` je budova (číslo z OpenStreetMap), případně zastávka, a `mista.py` k ní najde nejbližší vhodný bod:
+
+- aspoň 0,6 m od vozovky (a polních cest), 1,2 m od kolejí a 1,3 m od budov, mimo parkoviště, vodu, keře a schody
+- budovy se berou z OpenStreetMap i z 3D modelu města, který vykresluje hra v Unrealu
+- nejkratší cesta k budově bez přecházení silnice
+- mise u zastávky stojí na skutečném nástupišti z `ue/zastavky`
+
+`sestav.py` pak při každém sestavení ověří všech 120 misí proti uloženému okolí (`mista_okoli.json`) a špatné místo odmítne.
+Místa byla zkontrolována i na leteckých snímcích ČÚZK. Neověřilo se tak jen obchodní centrum v Ivanovicích (27), na snímku ještě nestojí.
+Devět misí je v terénu, kde žádný chodník není: u pily v Ořešíně a solárního parku v Tuřanech se stojí na kraji účelové cesty (`povrch` je `kraj_cesty`), v kempu u přehrady na jeho ploše.
+
+**Pro hry:** bod je hotový, neposouvat ho ke středu ulice ani na nejbližší silnici. Od zdi je aspoň 1,3 m, od vozovky aspoň 0,6 m.
+
+Mise nemusí být ve své městské části. Mimo ni vede 16 misí ve 13 kapitolách, třeba hlavní nádraží, náměstí Svobody, Špilberk,
+technické muzeum nebo točna trolejbusů v Kohoutovicích. `sestav.py` doplní ke každému místu:
+
+| Pole v `misto` | Význam |
+|---|---|
+| `ulice`, `lat`, `lon` | přesné místo, kde mise začíná (WGS 84, do S-JTSK převádět jako ostatní mapu) |
+| `povrch` | na čem hráč stojí: `chodnik`, `dlazba`, `nastupiste`, `kraj_cesty`… |
+| `mestska_cast` | kde mise doopravdy je |
+| `zastavka` | nejbližší zastávka: `nazev`, `metru` pěšky, denní `linky` |
+| `cesta` | orientační spojení z předchozí mise: `minut` a `useky` (`linka`, `typ`, `z`, `do`, `minut`). Chybí u první mise, u míst do 1 km a tam, kam je rychlejší dojít nebo dojet autem. |
+
+Zdroj míst: © přispěvatelé OpenStreetMap (ODbL), statutární město Brno, data.brno.cz (chodníky CC BY-SA 4.0, zeleň a technické prvky CC BY 4.0). Soubory `mista*.json` jsou odvozená data.
+Zdroj dat o dopravě: KORDIS JMK (CC BY 4.0) a statutární město Brno, data.brno.cz (CC BY-SA, CC BY 4.0), odvozená data jsou pod CC BY-SA 4.0.
+
 ## Stav kapitol
 
-| Kapitoly | Napsáno | Výpočty (skript) | Otázky naslepo | Odborná korektura |
+Stav k 24. 12. 2026: všech 29 kapitol, 120 misí, 925 otázek.
+
+| Id kapitol | Napsáno | Výpočty (skript) | Otázky naslepo | Odborná korektura |
 |---|---|---|---|---|
-| 1 Slatina | převzato z webové hry (v2) | ano | ne | ne |
-| 2 až 10 | ano | ano | ano, 270 z 270 | ano, připomínky zapracované |
-| 11 až 14 | ano | ano | ano, 120 z 120 | **ne** |
-| 15 až 29 | **ne**, jen osnova | | | |
+| 01 Slatina | převzato z webové hry (v2), opravené | ano | 67 z 67 | ano, připomínky zapracované |
+| 02 až 10 | ano | ano | 270 z 270 | ano, připomínky zapracované |
+| 11 až 14 | ano | ano | 120 ze 120 | ano, připomínky zapracované |
+| 15 až 18 | ano | ano | 120 ze 120 | ano, připomínky zapracované |
+| 19 až 22 | ano | ano | 119 ze 120 | ano, připomínky zapracované |
+| 23 až 26 | ano | ano | 119 ze 120 | ano, připomínky zapracované |
+| 27 až 29 | ano | ano | 108 ze 108 | ano, připomínky zapracované |
 
 „Otázky naslepo“: nezávislá kontrola odpověděla na všechny otázky bez klíče a výsledek se porovnal s klíčem.
-Po těchto kontrolách se některé špatné možnosti přeformulovaly, nové znění už podruhé naslepo neprošlo.
-V kapitolách 2 a 4 je správná odpověď pořád častěji nejdelší, než by odpovídalo náhodě.
-Kontroly i korekturu dělala AI podle zdrojů uvedených u kapitol. Placené normy ČSN nebyly k dispozici v plném znění.
+Obě neshody se prověřily: u 20-b03 se přeformulovala matoucí možnost, u 23-c03 se spletl řešitel (desetkrát vyšší napětí znamená stokrát menší ztráty).
+
+Co kontroly nepokrývají:
+
+- Po kontrolách se část možností, otázek a rozhovorů přeformulovala, nové znění už podruhé naslepo neprošlo.
+- Kontroly i korekturu dělala AI podle zdrojů uvedených u kapitol. Placené normy ČSN nebyly k dispozici v plném znění.
+- Namluvené rozhovory kapitoly Slatina jsou společné s webovou hrou a mají pár známých nepřesností. Oprava znamená nahrát hlasy znovu.
+- V kapitolách 02, 04, 15 a 18 je správná odpověď častěji nejdelší, než by odpovídalo náhodě.
+- Barvy nemocničních zásuvek v kapitole 28 vycházejí ze starší normy ČSN 33 2140.
+
 Před použitím ve výuce má texty přečíst učitel elektro předmětů. O vhodnosti pro výuku rozhoduje škola.
 
 ## Skripty
@@ -28,9 +91,14 @@ Před použitím ve výuce má texty přečíst učitel elektro předmětů. O v
 ```
 python3 ue/obsah/nastroje/sestav.py               # zdroj -> JSON a všechny kontroly
 python3 ue/obsah/nastroje/sestav.py --kontrola    # jen kontrola, nic nezapíše
+node ue/obsah/nastroje/prevod_slatina.mjs        # znovu převede Slatinu z webové hry, potom spusť sestav.py
+python3 ue/obsah/nastroje/mista.py               # po změně mista.yaml: najde body na chodníku (potřebuje podklady mapy, viz začátek skriptu)
+python3 ue/obsah/nastroje/doprava.py             # po změně míst misí: zastávky a spojení z ue/dpmb, potom spusť sestav.py
 python3 ue/obsah/nastroje/naslepo.py vypis 11 14 SLOZKA   # otázky bez klíče
 python3 ue/obsah/nastroje/naslepo.py porovnej SLOZKA      # porovná odpovedi-NN.txt s klíčem
 ```
+
+Po změně místa jde pořadí `mista.py`, `sestav.py`, `doprava.py`, `sestav.py`.
 
 ## Poznámky pro hru
 
@@ -39,7 +107,7 @@ python3 ue/obsah/nastroje/naslepo.py porovnej SLOZKA      # porovná odpovedi-NN
 - `cas` u otázky je doporučený počet sekund.
 - `kroky[].tema` prázdné znamená kterékoli téma z `mise.temata`.
 - `id` kapitol, misí a otázek se nemění, texty se mohou po korektuře upravit.
-- Úvod kapitoly 1 zmiňuje klávesu N, minimapu a modré příručky z webové hry.
+- Úvod kapitoly Slatina zmiňuje klávesu N, minimapu a modré příručky z webové hry.
 
 ## Pravidla pro texty
 

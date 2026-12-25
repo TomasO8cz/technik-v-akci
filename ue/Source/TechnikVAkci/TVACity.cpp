@@ -160,26 +160,35 @@ namespace
         S.I.Add(C);
     }
 
-    void AddTree(FTVASection& S, const FVector& Base, float Height, float Radius, int32 Seed, bool bFine)
+    /** Strom: zúžený kmen, tmavé jádro koruny (S) a karty s listím (L, materiál M_Leaf). */
+    void AddTree(FTVASection& S, FTVASection& L, FTVASection& Trunk, const FVector& Base, float Height, float Radius, int32 Seed, bool bFine)
     {
-        const uint8 G = 78 + (Seed * 37) % 40;
-        const FColor Leaf((uint8)(G * 0.62f), G, (uint8)(G * 0.45f));
-        const FColor Trunk(92, 70, 52);
-        const float TrunkH = Height * 0.38f;
-        const float TR = FMath::Max(12.f, Radius * 0.09f);
-        for (int32 K = 0; K < 4; ++K)
+        FRandomStream Rnd(Seed * 7919 + 17);
+        const uint8 G = 84 + (Seed * 37) % 44;
+        const FColor Leaf((uint8)(G * (0.55f + 0.2f * Rnd.FRand())), G, (uint8)(G * 0.4f));
+        auto Shaded = [&](float K)
+        { return FColor((uint8)FMath::Min(255.f, Leaf.R * K), (uint8)FMath::Min(255.f, Leaf.G * K), (uint8)FMath::Min(255.f, Leaf.B * K)); };
+        const float TrunkH = Height * 0.36f;
+        const float CrownH = Height - TrunkH;
+        const float TR = FMath::Max(12.f, Radius * 0.1f);
+        const int32 Sides = bFine ? 7 : 4;
+        for (int32 K = 0; K < Sides; ++K)
         {
-            const float A0 = K * HALF_PI, A1 = (K + 1) * HALF_PI;
+            const float A0 = K * 2.f * PI / Sides, A1 = (K + 1) * 2.f * PI / Sides;
             const FVector D0(FMath::Cos(A0), FMath::Sin(A0), 0), D1(FMath::Cos(A1), FMath::Sin(A1), 0);
-            const int32 B = S.V.Num();
-            S.V.Append({Base + D0 * TR - FVector(0, 0, 40), Base + D1 * TR - FVector(0, 0, 40),
-                        Base + D0 * TR + FVector(0, 0, TrunkH), Base + D1 * TR + FVector(0, 0, TrunkH)});
-            S.N.Append({D0, D1, D0, D1});
-            for (int32 J = 0; J < 4; ++J) { S.C.Add(Trunk); S.UV.Add(FVector2D::ZeroVector); }
-            Tri(S, B, B + 1, B + 2);
-            Tri(S, B + 1, B + 3, B + 2);
+            const int32 B = Trunk.V.Num();
+            const FVector Top(0, 0, TrunkH + CrownH * 0.4f);
+            Trunk.V.Append({Base + D0 * TR - FVector(0, 0, 40), Base + D1 * TR - FVector(0, 0, 40),
+                            Base + D0 * TR * 0.55f + Top, Base + D1 * TR * 0.55f + Top});
+            Trunk.N.Append({D0, D1, D0, D1});
+            for (int32 J = 0; J < 4; ++J) { Trunk.C.Add(FColor(86, 66, 50)); Trunk.UV.Add(FVector2D::ZeroVector); }
+            Tri(Trunk, B, B + 1, B + 2);
+            Tri(Trunk, B + 1, B + 3, B + 2);
         }
-        // koruna: mírně nepravidelný dvacetistěn
+        const FVector Center = Base + FVector(0, 0, TrunkH + CrownH * 0.45f);
+        const FVector Ext(Radius, Radius, CrownH * 0.58f);
+
+        // jádro koruny: nepravidelný dvacetistěn, aby strom neprosvítal
         static const float P = 1.618034f;
         static const FVector Ico[12] = {
             {-1, P, 0}, {1, P, 0}, {-1, -P, 0}, {1, -P, 0}, {0, -1, P}, {0, 1, P},
@@ -187,49 +196,48 @@ namespace
         static const int32 Faces[60] = {
             0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8,
             3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1};
-        const float CrownH = Height - TrunkH;
-        const FVector Center = Base + FVector(0, 0, TrunkH + CrownH * 0.45f);
-        // ve městě se stěny dvacetistěnu jednou rozdělí, koruna je pak kulatá a členitá; v lese stačí hrubá
-        TArray<FVector> Dirs;
-        TArray<int32> Idx;
-        for (int32 I = 0; I < 12; ++I) { Dirs.Add(Ico[I].GetSafeNormal()); }
-        if (bFine)
+        const float Core = bFine ? 0.5f : 0.7f;
+        const int32 CoreBase = S.V.Num();
+        for (int32 I = 0; I < 12; ++I)
         {
-            TMap<int32, int32> Mid;
-            auto Half = [&](int32 A, int32 C)
-            {
-                const int32 Key = FMath::Min(A, C) * 64 + FMath::Max(A, C);
-                if (const int32* Found = Mid.Find(Key)) { return *Found; }
-                const int32 New = Dirs.Add((Dirs[A] + Dirs[C]).GetSafeNormal());
-                Mid.Add(Key, New);
-                return New;
-            };
-            for (int32 I = 0; I < 60; I += 3)
-            {
-                const int32 A = Faces[I], C = Faces[I + 1], E = Faces[I + 2];
-                const int32 AC = Half(A, C), CE = Half(C, E), EA = Half(E, A);
-                Idx.Append({A, AC, EA, C, CE, AC, E, EA, CE, AC, CE, EA});
-            }
-        }
-        else
-        {
-            Idx.Append(Faces, 60);
-        }
-        const int32 B = S.V.Num();
-        for (int32 I = 0; I < Dirs.Num(); ++I)
-        {
-            const FVector D = Dirs[I];
-            const float Wobble = 0.78f + ((Seed * 31 + I * 17) % 43) / 100.f;
-            S.V.Add(Center + FVector(D.X * Radius * Wobble, D.Y * Radius * Wobble, D.Z * CrownH * 0.58f * Wobble));
+            const FVector D = Ico[I].GetSafeNormal();
+            S.V.Add(Center + D * Ext * (Core * (0.8f + 0.4f * Rnd.FRand())));
             S.N.Add((D + FVector(0, 0, 0.35f)).GetSafeNormal());
-            const float Shade = 0.72f + 0.32f * FMath::Max(0.f, (float)D.Z) + ((Seed * 13 + I * 29) % 29) / 100.f;
-            S.C.Add(FColor((uint8)FMath::Min(255.f, Leaf.R * Shade), (uint8)FMath::Min(255.f, Leaf.G * Shade),
-                           (uint8)FMath::Min(255.f, Leaf.B * Shade)));
+            S.C.Add(Shaded(0.55f + 0.2f * FMath::Max(0.f, (float)D.Z)));
             S.UV.Add(FVector2D::ZeroVector);
         }
-        for (int32 I = 0; I < Idx.Num(); I += 3)
+        for (int32 I = 0; I < 60; I += 3)
         {
-            Tri(S, B + Idx[I], B + Idx[I + 2], B + Idx[I + 1]);
+            Tri(S, CoreBase + Faces[I], CoreBase + Faces[I + 2], CoreBase + Faces[I + 1]);
+        }
+
+        // listí: karty rozmístěné po koruně rovnoměrně (zlatý úhel) s náhodným rozhozem
+        const int32 Cards = bFine ? 46 : 12;
+        const float Size = Radius * (bFine ? 0.42f : 0.72f);
+        for (int32 K = 0; K < Cards; ++K)
+        {
+            const float Z = 1.f - 2.f * (K + 0.5f) / Cards;
+            const float Ring = FMath::Sqrt(FMath::Max(0.f, 1.f - Z * Z));
+            const float A = K * 2.39996f + Rnd.FRand() * 0.6f;
+            const FVector D(FMath::Cos(A) * Ring, FMath::Sin(A) * Ring, Z);
+            const FVector At = Center + D * Ext * Rnd.FRandRange(0.68f, 0.98f);
+            const FVector Face = (D + Rnd.GetUnitVector() * 0.7f).GetSafeNormal();
+            FVector U, V;
+            Face.FindBestAxisVectors(U, V);
+            const float Turn = Rnd.FRand() * 2.f * PI;
+            const FVector Right = (U * FMath::Cos(Turn) + V * FMath::Sin(Turn)) * Size;
+            const FVector Up = FVector::CrossProduct(Face, Right).GetSafeNormal() * Size;
+            const FVector Normal = (D + FVector(0, 0, 0.45f)).GetSafeNormal();
+            const FColor Col = Shaded(0.85f + 0.35f * FMath::Max(0.f, (float)D.Z) + 0.3f * Rnd.FRand());
+            const int32 B = L.V.Num();
+            L.V.Append({At - Right - Up, At + Right - Up, At + Right + Up, At - Right + Up});
+            L.UV.Append({FVector2D(0, 1), FVector2D(1, 1), FVector2D(1, 0), FVector2D(0, 0)});
+            for (int32 J = 0; J < 4; ++J) { L.N.Add(Normal); L.C.Add(Col); }
+            // obě strany karty se stejnou normálou ven z koruny, ať rub není černý
+            Tri(L, B, B + 1, B + 2);
+            Tri(L, B, B + 2, B + 3);
+            Tri(L, B, B + 2, B + 1);
+            Tri(L, B, B + 3, B + 2);
         }
     }
 
@@ -320,6 +328,7 @@ bool ATVACity::EnsureMeta()
     MatFlat = Mat(TEXT("M_Flat"));
     MatWater = Mat(TEXT("M_Water"));
     MatRoad = Mat(TEXT("M_Road"));
+    MatLeaf = Mat(TEXT("M_Leaf"));
     if (!FarTexture)
     {
         int32 Size = 0;
@@ -421,14 +430,19 @@ TSharedPtr<FTVATileData> ATVACity::ReadTile(const FString& Dir, FIntPoint Key, d
     const uint32 NumTrees = R.Get<uint32>();
     if (NumTrees && (int64)NumTrees * 20 <= R.End - R.P)
     {
-        FTVASection& S = D->Sections.AddDefaulted_GetRef();
+        FTVASection S, Leaves, Trunks;
         S.Mat = 5;
+        Leaves.Mat = 6;
+        Trunks.Mat = 7;
         for (uint32 T = 0; T < NumTrees; ++T)
         {
             const float X = R.Get<float>() * 100.f, Y = R.Get<float>() * 100.f, Z = R.Get<float>() * 100.f;
             const float H = R.Get<float>() * 100.f, Rad = R.Get<float>() * 100.f;
-            AddTree(S, FVector(X, Y, Z), H, Rad, (int32)(FMath::Abs(X * 7 + Y * 13)) % 1009, NumTrees < 600);
+            AddTree(S, Leaves, Trunks, FVector(X, Y, Z), H, Rad, (int32)(FMath::Abs(X * 7 + Y * 13)) % 1009, NumTrees < 900);
         }
+        D->Sections.Add(MoveTemp(S));
+        D->Sections.Add(MoveTemp(Leaves));
+        D->Sections.Add(MoveTemp(Trunks));
     }
 
     const uint32 NumStreets = R.Get<uint32>();
@@ -486,13 +500,14 @@ void ATVACity::ApplyTile(const TSharedPtr<FTVATileData>& Data, bool bSyncCollisi
         M->SetTextureParameterValue(TEXT("Ortho"), Tex);
         return M;
     };
-    UMaterialInterface* Mats[6] = {Textured(MatTerrain), MatWall, Textured(MatRoof), MatRoad ? MatRoad : MatFlat, MatWater, MatFlat};
+    UMaterialInterface* Mats[8] = {Textured(MatTerrain), MatWall, Textured(MatRoof), MatRoad ? MatRoad : MatFlat, MatWater,
+                                   MatFlat, MatLeaf ? MatLeaf : MatFlat, MatFlat};
     int32 Index = 0;
     for (const FTVASection& Sec : Data->Sections)
     {
-        const bool bCollide = Sec.Mat <= 3; // i silnice a chodníky, ať se po nich chodí a jezdí, ne skrz ně
+        const bool bCollide = Sec.Mat <= 3 || Sec.Mat == 7; // 7 = kmeny stromů // i silnice a chodníky, ať se po nich chodí a jezdí, ne skrz ně
         Mesh->CreateMeshSection(Index, Sec.V, Sec.I, Sec.N, Sec.UV, Sec.C, TArray<FProcMeshTangent>(), bCollide);
-        if (Sec.Mat >= 0 && Sec.Mat < 6 && Mats[Sec.Mat])
+        if (Sec.Mat >= 0 && Sec.Mat < 8 && Mats[Sec.Mat])
         {
             Mesh->SetMaterial(Index, Mats[Sec.Mat]);
         }

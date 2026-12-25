@@ -1,0 +1,426 @@
+{
+ "vozidla/auto/motor_0820": {
+  "soubor": "vozidla/auto/motor_0820.mp3",
+  "hlasitost": 0.7,
+  "smycka": [
+   0.1,
+   4.05122
+  ]
+ },
+ "vozidla/auto/motor_1500": {
+  "soubor": "vozidla/auto/motor_1500.mp3",
+  "hlasitost": 0.75,
+  "smycka": [
+   0.1,
+   4.1
+  ]
+ },
+ "vozidla/auto/motor_2300": {
+  "soubor": "vozidla/auto/motor_2300.mp3",
+  "hlasitost": 0.75,
+  "smycka": [
+   0.1,
+   4.11741
+  ]
+ },
+ "vozidla/auto/motor_3200": {
+  "soubor": "vozidla/auto/motor_3200.mp3",
+  "hlasitost": 0.75,
+  "smycka": [
+   0.1,
+   4.1125
+  ]
+ },
+ "vozidla/auto/start": {
+  "soubor": "vozidla/auto/start.mp3",
+  "hlasitost": 0.8,
+  "smycka": null
+ },
+ "vozidla/auto/vypnuti": {
+  "soubor": "vozidla/auto/vypnuti.mp3",
+  "hlasitost": 0.7,
+  "smycka": null
+ },
+ "vozidla/auto/valeni": {
+  "soubor": "vozidla/auto/valeni.mp3",
+  "hlasitost": 0.8,
+  "smycka": [
+   0.1,
+   4.1
+  ]
+ },
+ "vozidla/auto/brzdy_pisk": {
+  "soubor": "vozidla/auto/brzdy_pisk.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "vozidla/auto/smyk": {
+  "soubor": "vozidla/auto/smyk.mp3",
+  "hlasitost": 0.7,
+  "smycka": null
+ },
+ "vozidla/auto/klakson_smycka": {
+  "soubor": "vozidla/auto/klakson_smycka.mp3",
+  "hlasitost": 0.8,
+  "smycka": [
+   0.1,
+   1.1
+  ]
+ },
+ "vozidla/auto/klakson": {
+  "soubor": "vozidla/auto/klakson.mp3",
+  "hlasitost": 0.8,
+  "smycka": null
+ },
+ "vozidla/auto/couvani": {
+  "soubor": "vozidla/auto/couvani.mp3",
+  "hlasitost": 0.5,
+  "smycka": [
+   0.1,
+   1.1
+  ]
+ },
+ "vozidla/auto/blinkr": {
+  "soubor": "vozidla/auto/blinkr.mp3",
+  "hlasitost": 0.6,
+  "smycka": [
+   0.1,
+   0.82
+  ]
+ },
+ "vozidla/auto/dvere_otevrit": {
+  "soubor": "vozidla/auto/dvere_otevrit.mp3",
+  "hlasitost": 0.8,
+  "smycka": null
+ },
+ "vozidla/auto/dvere_zavrit": {
+  "soubor": "vozidla/auto/dvere_zavrit.mp3",
+  "hlasitost": 0.9,
+  "smycka": null
+ },
+ "vozidla/auto/naraz_lehky": {
+  "soubor": "vozidla/auto/naraz_lehky.mp3",
+  "hlasitost": 0.8,
+  "smycka": null
+ },
+ "vozidla/auto/naraz_stredni": {
+  "soubor": "vozidla/auto/naraz_stredni.mp3",
+  "hlasitost": 0.9,
+  "smycka": null
+ },
+ "vozidla/auto/naraz_tezky": {
+  "soubor": "vozidla/auto/naraz_tezky.mp3",
+  "hlasitost": 1.0,
+  "smycka": null
+ },
+ "vozidla/tramvaj/pohon": {
+  "soubor": "vozidla/tramvaj/pohon.mp3",
+  "hlasitost": 0.6,
+  "smycka": [
+   0.1,
+   4.1
+  ]
+ },
+ "vozidla/tramvaj/valeni": {
+  "soubor": "vozidla/tramvaj/valeni.mp3",
+  "hlasitost": 0.8,
+  "smycka": [
+   0.1,
+   6.1
+  ]
+ },
+ "vozidla/tramvaj/stani": {
+  "soubor": "vozidla/tramvaj/stani.mp3",
+  "hlasitost": 0.6,
+  "smycka": [
+   0.1,
+   4.1
+  ]
+ },
+ "vozidla/tramvaj/oblouk": {
+  "soubor": "vozidla/tramvaj/oblouk.mp3",
+  "hlasitost": 0.35,
+  "smycka": [
+   0.1,
+   4.1
+  ]
+ },
+ "vozidla/tramvaj/zvonek": {
+  "soubor": "vozidla/tramvaj/zvonek.mp3",
+  "hlasitost": 0.8,
+  "smycka": null
+ },
+ "vozidla/tramvaj/jizda_nahravka": {
+  "soubor": "vozidla/tramvaj/jizda_nahravka.mp3",
+  "hlasitost": 0.8,
+  "smycka": [
+   0.1,
+   14.6
+  ]
+ },
+ "vozidla/tramvaj/rozjezd": {
+  "soubor": "vozidla/tramvaj/rozjezd.mp3",
+  "hlasitost": 0.9,
+  "smycka": null
+ },
+ "vozidla/tramvaj/brzdeni": {
+  "soubor": "vozidla/tramvaj/brzdeni.mp3",
+  "hlasitost": 0.9,
+  "smycka": null
+ },
+ "vozidla/mhd/dvere_signal": {
+  "soubor": "vozidla/mhd/dvere_signal.mp3",
+  "hlasitost": 0.6,
+  "smycka": null
+ },
+ "vozidla/mhd/dvere_otevrit": {
+  "soubor": "vozidla/mhd/dvere_otevrit.mp3",
+  "hlasitost": 0.8,
+  "smycka": null
+ },
+ "vozidla/mhd/dvere_zavrit": {
+  "soubor": "vozidla/mhd/dvere_zavrit.mp3",
+  "hlasitost": 0.8,
+  "smycka": null
+ },
+ "vozidla/trolejbus/pohon": {
+  "soubor": "vozidla/trolejbus/pohon.mp3",
+  "hlasitost": 0.65,
+  "smycka": [
+   0.1,
+   4.1
+  ]
+ },
+ "vozidla/trolejbus/valeni": {
+  "soubor": "vozidla/trolejbus/valeni.mp3",
+  "hlasitost": 0.7,
+  "smycka": [
+   0.1,
+   4.1
+  ]
+ },
+ "vozidla/trolejbus/stani": {
+  "soubor": "vozidla/trolejbus/stani.mp3",
+  "hlasitost": 0.6,
+  "smycka": [
+   0.1,
+   4.1
+  ]
+ },
+ "vozidla/trolejbus/rozjezd": {
+  "soubor": "vozidla/trolejbus/rozjezd.mp3",
+  "hlasitost": 0.85,
+  "smycka": null
+ },
+ "vozidla/trolejbus/brzdeni": {
+  "soubor": "vozidla/trolejbus/brzdeni.mp3",
+  "hlasitost": 0.85,
+  "smycka": null
+ },
+ "vozidla/trolejbus/jiskreni": {
+  "soubor": "vozidla/trolejbus/jiskreni.mp3",
+  "hlasitost": 0.4,
+  "smycka": null
+ },
+ "vozidla/autobus/motor_0650": {
+  "soubor": "vozidla/autobus/motor_0650.mp3",
+  "hlasitost": 0.75,
+  "smycka": [
+   0.1,
+   4.16153
+  ]
+ },
+ "vozidla/autobus/motor_1200": {
+  "soubor": "vozidla/autobus/motor_1200.mp3",
+  "hlasitost": 0.8,
+  "smycka": [
+   0.1,
+   4.1
+  ]
+ },
+ "vozidla/autobus/motor_1800": {
+  "soubor": "vozidla/autobus/motor_1800.mp3",
+  "hlasitost": 0.8,
+  "smycka": [
+   0.1,
+   4.1
+  ]
+ },
+ "vozidla/autobus/valeni": {
+  "soubor": "vozidla/autobus/valeni.mp3",
+  "hlasitost": 0.7,
+  "smycka": [
+   0.1,
+   4.1
+  ]
+ },
+ "vozidla/autobus/stani_nahravka": {
+  "soubor": "vozidla/autobus/stani_nahravka.mp3",
+  "hlasitost": 0.8,
+  "smycka": [
+   0.1,
+   11.6
+  ]
+ },
+ "vozidla/autobus/jizda_nahravka": {
+  "soubor": "vozidla/autobus/jizda_nahravka.mp3",
+  "hlasitost": 0.8,
+  "smycka": [
+   0.1,
+   13.6
+  ]
+ },
+ "vozidla/autobus/rozjezd": {
+  "soubor": "vozidla/autobus/rozjezd.mp3",
+  "hlasitost": 0.9,
+  "smycka": null
+ },
+ "vozidla/autobus/brzdeni": {
+  "soubor": "vozidla/autobus/brzdeni.mp3",
+  "hlasitost": 0.9,
+  "smycka": null
+ },
+ "vozidla/autobus/vzduch_brzda": {
+  "soubor": "vozidla/autobus/vzduch_brzda.mp3",
+  "hlasitost": 0.6,
+  "smycka": null
+ },
+ "mesto/ulice": {
+  "soubor": "mesto/ulice.mp3",
+  "hlasitost": 0.6,
+  "smycka": [
+   0.1,
+   54.1
+  ]
+ },
+ "mesto/mesto_vzdalene": {
+  "soubor": "mesto/mesto_vzdalene.mp3",
+  "hlasitost": 0.6,
+  "smycka": [
+   0.1,
+   20.1
+  ]
+ },
+ "mesto/ptaci": {
+  "soubor": "mesto/ptaci.mp3",
+  "hlasitost": 0.6,
+  "smycka": [
+   0.1,
+   40.1
+  ]
+ },
+ "mesto/dest": {
+  "soubor": "mesto/dest.mp3",
+  "hlasitost": 0.7,
+  "smycka": [
+   0.1,
+   30.07444
+  ]
+ },
+ "mesto/hrom": {
+  "soubor": "mesto/hrom.mp3",
+  "hlasitost": 0.8,
+  "smycka": null
+ },
+ "mesto/prujezd_1": {
+  "soubor": "mesto/prujezd_1.mp3",
+  "hlasitost": 0.7,
+  "smycka": null
+ },
+ "mesto/prujezd_2": {
+  "soubor": "mesto/prujezd_2.mp3",
+  "hlasitost": 0.7,
+  "smycka": null
+ },
+ "mesto/prujezd_3": {
+  "soubor": "mesto/prujezd_3.mp3",
+  "hlasitost": 0.7,
+  "smycka": null
+ },
+ "mesto/prujezd_4": {
+  "soubor": "mesto/prujezd_4.mp3",
+  "hlasitost": 0.7,
+  "smycka": null
+ },
+ "mesto/semafor_stuj": {
+  "soubor": "mesto/semafor_stuj.mp3",
+  "hlasitost": 0.5,
+  "smycka": [
+   0.1,
+   2.1
+  ]
+ },
+ "mesto/semafor_volno": {
+  "soubor": "mesto/semafor_volno.mp3",
+  "hlasitost": 0.5,
+  "smycka": [
+   0.1,
+   1.1
+  ]
+ },
+ "mesto/krok_dlazba_1": {
+  "soubor": "mesto/krok_dlazba_1.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "mesto/krok_dlazba_2": {
+  "soubor": "mesto/krok_dlazba_2.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "mesto/krok_dlazba_3": {
+  "soubor": "mesto/krok_dlazba_3.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "mesto/krok_dlazba_4": {
+  "soubor": "mesto/krok_dlazba_4.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "mesto/krok_dlazba_5": {
+  "soubor": "mesto/krok_dlazba_5.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "mesto/krok_dlazba_6": {
+  "soubor": "mesto/krok_dlazba_6.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "mesto/krok_sterk_1": {
+  "soubor": "mesto/krok_sterk_1.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "mesto/krok_sterk_2": {
+  "soubor": "mesto/krok_sterk_2.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "mesto/krok_sterk_3": {
+  "soubor": "mesto/krok_sterk_3.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "mesto/krok_sterk_4": {
+  "soubor": "mesto/krok_sterk_4.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "mesto/krok_sterk_5": {
+  "soubor": "mesto/krok_sterk_5.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "mesto/krok_sterk_6": {
+  "soubor": "mesto/krok_sterk_6.mp3",
+  "hlasitost": 0.5,
+  "smycka": null
+ },
+ "hlaseni/gong": {
+  "soubor": "hlaseni/gong.mp3",
+  "hlasitost": 0.7,
+  "smycka": null
+ }
+}

@@ -1,0 +1,304 @@
+# Kde se mise odehrávají. Čte nastroje/mista.py a hledá k tomu nejbližší chodník, souřadnice zapisuje do mista.json.
+# budova = číslo budovy v OpenStreetMap, kotva = kam mít co nejblíž (vchod, okraj místa), zastavky = nástupiště z ue/zastavky,
+# kraj_cesty = kde není chodník, stojí se vedle polní cesty, 1,2 až 3,5 m od jejího kraje; plocha = venkovní areál z OpenStreetMap, kde se smí chodit všude mimo cesty. Id misí se nemění.
+mista:
+- mise: [01-m1]
+  ulice: "Přemyslovo náměstí"
+  budova: way/197931801
+- mise: [01-m2]
+  ulice: "Bučovická"
+  budova: way/387674868
+  kotva: [49.179604, 16.684653]
+- mise: [01-m3, 10-m2]
+  ulice: "Purkyňova"
+  co: "Technické muzeum"
+  budova: way/50734707
+- mise: [01-m4]
+  ulice: "Kroměřížská"
+  budova: way/33879375
+  kotva: [49.178963, 16.686284]
+- mise: [01-m5]
+  ulice: "Langrova"
+  budova: way/34169018
+  kotva: [49.17782, 16.680257]
+- mise: [01-m6]
+  ulice: "Kotlářská"
+  co: "univerzita"
+  budova: way/50048465
+- mise: [01-m7]
+  ulice: "Zvonařka"
+  co: "sklad u autobusového nádraží"
+  budova: way/55167050
+- mise: [01-m8]
+  ulice: "Nádražní"
+  co: "Hlavní nádraží"
+  budova: way/8070613
+- mise: [02-m1, 02-m4]
+  ulice: "Vlastimila Pecha"
+  co: "sklad"
+  budova: way/729170700
+- mise: [02-m2]
+  ulice: "Těžební"
+  co: "výrobní a skladové haly"
+  budova: way/53297054
+- mise: [02-m3]
+  ulice: "Faměrovo náměstí"
+  co: "občanská budova"
+  budova: way/91103469
+- mise: [03-m1]
+  ulice: "Purkyňova"
+  co: "kanceláře"
+  budova: way/437462025
+- mise: [03-m4]
+  ulice: "Purkyňova"
+  co: "kanceláře"
+  budova: way/417250024
+- mise: [03-m2]
+  ulice: "Hudcova"
+  co: "kanceláře a laboratoře"
+  budova: way/109819126
+- mise: [03-m3]
+  ulice: "náměstí Odboje"
+  budova: way/109856582
+- mise: [04-m1]
+  ulice: "Bzenecká"
+  co: "panelový dům"
+  budova: way/388045323
+- mise: [04-m2]
+  ulice: "Velkopavlovická"
+  co: "panelový dům"
+  budova: way/32097680
+- mise: [04-m3]
+  ulice: "náměstí Svobody"
+  co: "dům s kavárnou"
+  budova: way/49999546
+- mise: [04-m4]
+  ulice: "Velkopavlovická"
+  co: "občanská budova"
+  budova: way/37957678
+- mise: [05-m1, 05-m2, 05-m4]
+  ulice: "Skalní"
+  co: "areál střední školy v Bosonohách"
+  budova: way/49527607
+- mise: [05-m3]
+  ulice: "Kamenice"
+  co: "výukové centrum v kampusu"
+  budova: way/39674251
+- mise: [06-m1, 06-m4]
+  ulice: "Táborská"
+  co: "občanská budova"
+  budova: way/33847655
+- mise: [06-m2]
+  ulice: "Zábrdovická"
+  co: "dílny a sklady"
+  budova: way/56131994
+- mise: [06-m3]
+  ulice: "Viniční"
+  budova: way/186310931
+- mise: [07-m1, 07-m3, 07-m4]
+  ulice: "Holzova"
+  co: "Muzeum MHD"
+  budova: way/30655763
+- mise: [07-m2]
+  ulice: "Špilberk"
+  co: "hrad"
+  budova: way/431280014
+- mise: [08-m1, 08-m2]
+  ulice: "Vaňhalova"
+  co: "průmyslová budova"
+  budova: way/51201146
+- mise: [08-m3]
+  ulice: "Chalabalova"
+  co: "občanská budova"
+  budova: relation/417340
+- mise: [08-m4]
+  ulice: "Richtrova"
+  co: "průmyslová budova"
+  budova: way/51113770
+- mise: [09-m1, 09-m4]
+  ulice: "Přístavní"
+  co: "přístaviště lodí"
+  kotva: [49.230077, 16.516274]
+- mise: [09-m2]
+  ulice: "Přístavní"
+  co: "půjčovna loděk"
+  kotva: [49.230482, 16.516171]
+- mise: [09-m3]
+  ulice: "Rakovecká"
+  co: "kemp Obora"
+  plocha: tourism=caravan_site
+  kotva: [49.25656, 16.476303]
+- mise: [10-m1]
+  ulice: "Hrázní"
+  co: "hráz"
+  kotva: [49.232389, 16.519113]
+- mise: [10-m3, 10-m4]
+  ulice: "Hrázní"
+  co: "vodní elektrárna"
+  budova: way/39119660
+- mise: [11-m1, 11-m4]
+  ulice: "Obřanská"
+  budova: way/121162645
+- mise: [11-m2]
+  ulice: "Štefánikova"
+  budova: way/50411336
+- mise: [11-m3]
+  ulice: "Hády"
+  co: "louka"
+  kotva: [49.221, 16.65518]
+- mise: [12-m1]
+  ulice: "Merhautova"
+  budova: way/306081304
+- mise: [12-m2, 12-m4]
+  ulice: "Provazníkova"
+  co: "provozovna"
+  budova: way/99073313
+- mise: [12-m3]
+  ulice: "Vranovská"
+  co: "dílny"
+  budova: way/56207714
+- mise: [13-m1, 13-m3]
+  ulice: "Minská"
+  co: "provozovna"
+  budova: way/51797128
+- mise: [13-m2]
+  ulice: "Voroněžská"
+  co: "průmyslová budova"
+  budova: way/50095198
+- mise: [13-m4]
+  ulice: "Okružní"
+  co: "metrologický institut"
+  budova: way/32057206
+- mise: [14-m1, 14-m4]
+  ulice: "Veslařská"
+  budova: way/64736978
+- mise: [14-m2]
+  ulice: "Cejl"
+  co: "občanská budova"
+  budova: way/50946401
+- mise: [14-m3]
+  ulice: "Nálepkova"
+  budova: way/51823541
+- mise: [15-m1]
+  ulice: "Kolejní"
+  co: "koleje"
+  budova: way/51304725
+- mise: [15-m2]
+  ulice: "Božetěchova"
+  co: "fakulta"
+  budova: way/737519883
+- mise: [15-m3, 15-m4]
+  ulice: "Technická"
+  co: "fakulta"
+  budova: way/94739500
+- mise: [16-m1, 16-m3]
+  ulice: "Nad nádražím"
+  co: "u lávky přes koleje"
+  kotva: [49.131601, 16.658056]
+- mise: [16-m2]
+  ulice: "Zámecká"
+  co: "občanská budova"
+  budova: way/51848203
+- mise: [16-m4]
+  ulice: "Tovární"
+  co: "sklad"
+  budova: way/288677888
+- mise: [17-m1, 17-m3, 17-m4]
+  ulice: "Pod zahradami"
+  budova: way/55667869
+- mise: [17-m2]
+  ulice: "třída Generála Píky"
+  co: "u arboreta"
+  kotva: [49.215903, 16.615065]
+- mise: [18-m1, 18-m4]
+  ulice: "Osová"
+  co: "panelový dům"
+  budova: way/41380803
+- mise: [18-m2]
+  ulice: "Nováčkova"
+  budova: way/71517587
+- mise: [18-m3]
+  ulice: "U hřiště"
+  co: "panelový dům"
+  budova: way/41416234
+- mise: [19-m1, 19-m4]
+  ulice: "Oblá"
+  co: "panelový dům"
+  budova: way/736785150
+- mise: [19-m2]
+  ulice: "Kamínky"
+  co: "panelový dům"
+  budova: way/28831644
+- mise: [19-m3]
+  ulice: "Veveří"
+  budova: way/49437844
+- mise: [20-m1, 20-m2, 20-m4]
+  ulice: "Klimešova"
+  co: "dvůr se stodolami na kraji lesa"
+  budova: way/124963362
+  kotva: [49.282275, 16.60992]
+  kraj_cesty: true
+- mise: [20-m3]
+  ulice: "Klimešova"
+  co: "louka mezi dvorem a silnicí"
+  kotva: [49.28078, 16.60865]
+  kraj_cesty: true
+- mise: [21-m1, 21-m3, 21-m4]
+  ulice: "Adamovská"
+  co: "dům na kraji lesa"
+  budova: way/109897907
+- mise: [21-m2]
+  ulice: "Včelařská"
+  co: "okraj lesa"
+  kotva: [49.290631, 16.634874]
+- mise: [22-m1, 22-m2, 22-m3, 22-m4]
+  ulice: "Bartolomějská"
+  budova: way/55505969
+- mise: [23-m1, 23-m2, 23-m3, 23-m4]
+  ulice: "Svatopetrská"
+  co: "areál"
+  budova: way/59571524
+- mise: [24-m1, 24-m2, 24-m3, 24-m4]
+  ulice: "Ořešínská"
+  co: "minipivovar"
+  budova: way/55668012
+- mise: [25-m1, 25-m2, 25-m4]
+  ulice: "Hlavní"
+  co: "hala vozovny Komín"
+  budova: way/51819721
+- mise: [25-m3]
+  ulice: "Jírovcova"
+  co: "nástupiště na točně"
+  zastavky: [605]
+  kotva: [49.18827, 16.533847]
+- mise: [26-m1, 26-m2, 26-m3, 26-m4]
+  ulice: "letiště Tuřany"
+  co: "solární park jižně od letiště"
+  kotva: [49.146236, 16.685786]
+  kraj_cesty: true
+- mise: [27-m1, 27-m3, 27-m4]
+  ulice: "Řečkovická"
+  co: "obchodní centrum"
+  budova: way/1414019596
+- mise: [27-m2]
+  ulice: "Křížkovského"
+  co: "parkovací dům u výstaviště"
+  budova: way/22732164
+- mise: [28-m1, 28-m3]
+  ulice: "Jihlavská"
+  co: "nemocniční pavilon"
+  budova: way/921792578
+- mise: [28-m2, 28-m4]
+  ulice: "Kamenice"
+  co: "nemocnice, technický provoz"
+  budova: way/276789885
+- mise: [29-m1, 29-m3]
+  ulice: "Rooseveltova"
+  co: "divadlo, strana jeviště"
+  budova: way/16371579
+  kotva: [49.198122, 16.61179]
+- mise: [29-m2, 29-m4]
+  ulice: "Rooseveltova"
+  co: "divadlo, hlavní vchod"
+  budova: way/16371579
+  kotva: [49.198, 16.6107]

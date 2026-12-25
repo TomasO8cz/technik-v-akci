@@ -1,4 +1,3 @@
-poradi: 4
 mestska_cast: Brno-Vinohrady
 nazev: Zloděj hesel na sídlišti
 tema: Wi-Fi a bezpečnost sítí
@@ -26,7 +25,7 @@ uvod:
 mise:
 - nazev: Dvacet sítí v jednom domě
   klient: Panelák na Bzenecké
-  misto: ["panelový dům", "byt", "Bzenecká", 49.20698, 16.66351]
+  misto: ["panelový dům", "byt"]
   problem: "Večer se internet přes Wi-Fi skoro zastaví, po kabelu jde v pořádku."
   temata: ["Rádio a kanály"]
   rozhovor:
@@ -48,16 +47,17 @@ mise:
   - "Síla signálu se měří v <b>dBm</b>. Minus 50 je silnější než minus 80."
   - "Přístupový bod patří doprostřed a výš, ne do skříňky."
   - "Signál tlumí hlavně <b>kov, voda a železobeton</b>."
+  - "Vlnová délka: <b>λ = c / f</b>. Vyšší kmitočet znamená kratší vlnu."
   kroky:
   - ["Změřit okolní sítě", "Dvacet sítí a jeden kanál."]
   - ["Vybrat volnější kanál", "Jedna, šest, nebo jedenáct?"]
   - ["Vytáhnout router ze skříňky", "Rádio potřebuje vidět ven."]
   - ["Přepojit notebooky na 5 GHz", "Kratší dosah, větší rychlost."]
-  odmena: 2800
+  odmena: 4000
   dokonceno: "Pan Dvořák kouká večer na film a nic se neseká."
 - nazev: Heslo 12345678
   klient: Rodina na Velkopavlovické
-  misto: ["rodinný byt", "byt", "Velkopavlovická", 49.20489, 16.66157]
+  misto: ["rodinný byt", "byt"]
   problem: "Na domácí síti visí tři neznámá zařízení a router nikdo nikdy neaktualizoval."
   temata: ["Šifrování a hesla"]
   rozhovor:
@@ -83,12 +83,12 @@ mise:
   - ["Zapnout WPA3 nebo WPA2 s AES", "WEP patří do muzea."]
   - ["Změnit heslo správce a firmware", "Admin admin už nikdy."]
   - ["Vytvořit síť pro hosty", "Návštěva vítaná, k tiskárně ne."]
-  odmena: 2800
+  odmena: 4000
   dokonceno: "Cizí televize je pryč a heslo má pětadvacet znaků."
 - nazev: Dvě stejné kavárny
   klient: Kavárna U Hroznu
-  misto: ["kavárna na náměstí", "kavárna", "Pálavské náměstí", 49.20604, 16.65711]
-  problem: "V kavárně vysílají dvě sítě se stejným názvem a jedna z nich chce heslo k e-mailu."
+  misto: ["kavárna na náměstí Svobody", "kavárna"]
+  problem: "Obě ukradená hesla zmizela ve stejné kavárně v centru. Vysílají tam dvě sítě se stejným názvem a jedna z nich chce heslo k e-mailu."
   temata: ["Útoky a obrana"]
   rozhovor:
   - kavarnik: "Lidi se připojí a vyskočí stránka, ať zadají heslo k e-mailu. Já nic takového nemám!"
@@ -114,11 +114,11 @@ mise:
   - ["Najít falešný přístupový bod", "Za květináčem bych nehledal."]
   - ["Varovat hosty a změnit hesla", "Raději hned než zítra."]
   - ["Oddělit síť hostů od pokladny", "Kafe ano, účetnictví ne."]
-  odmena: 3500
+  odmena: 4500
   dokonceno: "Falešný router je v pytlíku na důkazy. Tonda má pravou síť s heslem."
 - nazev: Bezpečná knihovna
   klient: Sídlištní knihovna
-  misto: ["knihovna", "knihovna", "Velkopavlovická", 49.20489, 16.66157]
+  misto: ["knihovna", "knihovna"]
   problem: "Nová knihovna chce Wi-Fi pro čtenáře, pro personál i pro čtečky knih."
   temata: ["Rádio a kanály", "Šifrování a hesla", "Útoky a obrana"]
   rozhovor:
@@ -142,7 +142,7 @@ mise:
   - ["Nastavit účty personálu", "Každý má svůj klíč.", "Šifrování a hesla"]
   - ["Oddělit hosty", "K výpůjčkám se nedostanou.", "Útoky a obrana"]
   - ["Vyzkoušet útok naslepo", "Viktor zkouší, jestli to drží.", "Útoky a obrana"]
-  odmena: 6000
+  odmena: 8000
   dokonceno: "Knihovna má tři sítě a žádnou díru. Viktor to zkoušel dvě hodiny."
 otazky:
   "Rádio a kanály":
@@ -285,7 +285,7 @@ zaver:
 - marta: "Dva ukradené účty máme zpátky a policie dostala ten falešný router."
 - viktor: "Kdyby mě někdo takhle nachytal dřív, možná bych tehdy nehádal cizí hesla."
 - ty: "Teď aspoň víš, jak to vypadá z druhé strany."
-- marta: "Zítra Bosonohy. Nejdřív bezpečnost práce, teprve potom vás pustím k elektřině."
+- marta: "A ten router si pamatoval cestu k e-shopu SidiVoltu. Policie má seznam objednávek a hned první řádek zní: <b>šedesát chráničů, Starý Lískovec</b>. Jeďte!"
 zdroje:
 - ["Wi-Fi Alliance: Security (WPA3)", "https://www.wi-fi.org/discover-wi-fi/security"]
 - ["TP-Link: kanály, šířka kanálu a DFS", "https://www.tp-link.com/cz/support/faq/4309/"]

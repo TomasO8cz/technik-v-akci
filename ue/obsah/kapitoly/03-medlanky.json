@@ -1,6 +1,6 @@
 {
  "id": "03-medlanky",
- "poradi": 3,
+ "poradi": 16,
  "mestska_cast": "Brno-Medlánky",
  "nazev": "Adresy v technologickém parku",
  "tema": "IP adresace a podsítě",
@@ -86,8 +86,19 @@
     "popis": "kancelář v technologickém parku",
     "typ": "kancelářská budova",
     "ulice": "Purkyňova",
-    "lat": 49.23208,
-    "lon": 16.57635
+    "lat": 49.231845,
+    "lon": 16.57585,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Medlánky",
+    "zastavka": {
+     "nazev": "Technologický park",
+     "metru": 100,
+     "linky": [
+      "12",
+      "65",
+      "72"
+     ]
+    }
    },
    "problem": "Počítač grafika hlásí konflikt IP adres a každou chvíli vypadne.",
    "temata": [
@@ -169,7 +180,7 @@
      "tema": "Adresa a maska"
     }
    ],
-   "odmena": 2500,
+   "odmena": 3500,
    "dokonceno": "Grafik zase kreslí. Router s bleskem leží v dodávce vedle krabice s kabelem."
   },
   {
@@ -180,8 +191,18 @@
     "popis": "laboratoř v technologickém parku",
     "typ": "laboratoř",
     "ulice": "Hudcova",
-    "lat": 49.23823,
-    "lon": 16.57836
+    "lat": 49.238087,
+    "lon": 16.575852,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Medlánky",
+    "zastavka": {
+     "nazev": "Medlánky, škola",
+     "metru": 210,
+     "linky": [
+      "41",
+      "65"
+     ]
+    }
    },
    "problem": "Roboti, kamery a kanceláře sdílejí jednu síť a navzájem se ruší.",
    "temata": [
@@ -262,7 +283,7 @@
      "tema": "Podsítě"
     }
    ],
-   "odmena": 3500,
+   "odmena": 4500,
    "dokonceno": "Roboti jezdí, kamery natáčejí a hosté mají svou vlastní síť."
   },
   {
@@ -273,8 +294,17 @@
     "popis": "kavárna u náměstí",
     "typ": "kavárna",
     "ulice": "náměstí Odboje",
-    "lat": 49.24079,
-    "lon": 16.57054
+    "lat": 49.241051,
+    "lon": 16.570598,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Medlánky",
+    "zastavka": {
+     "nazev": "V Újezdech",
+     "metru": 270,
+     "linky": [
+      "65"
+     ]
+    }
    },
    "problem": "Hosté jsou připojení, ale neotevřou jedinou stránku.",
    "temata": [
@@ -360,7 +390,7 @@
      "tema": "Cesta do internetu"
     }
    ],
-   "odmena": 2500,
+   "odmena": 3500,
    "dokonceno": "Kavárna je online a my máme oběd zdarma."
   },
   {
@@ -371,8 +401,31 @@
     "popis": "pobočka datového centra",
     "typ": "kancelářská budova",
     "ulice": "Purkyňova",
-    "lat": 49.23208,
-    "lon": 16.57635
+    "lat": 49.231368,
+    "lon": 16.576223,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Medlánky",
+    "zastavka": {
+     "nazev": "Technologický park",
+     "metru": 60,
+     "linky": [
+      "12",
+      "65",
+      "72"
+     ]
+    },
+    "cesta": {
+     "minut": 15,
+     "useky": [
+      {
+       "linka": "65",
+       "typ": "autobus",
+       "z": "Medlánky",
+       "do": "Technologický park",
+       "minut": 5
+      }
+     ]
+    }
    },
    "problem": "Petr otevírá v parku novou pobočku a potřebuje kompletní plán adres.",
    "temata": [
@@ -459,7 +512,7 @@
      "tema": "Cesta do internetu"
     }
    ],
-   "odmena": 5500,
+   "odmena": 7500,
    "dokonceno": "Pobočka běží. Petr nám dal účtenku od SidiVoltu: další důkaz."
   }
  ],
@@ -474,7 +527,7 @@
   },
   {
    "kdo": "ty",
-   "text": "Kabely, routery. Co bude příště?"
+   "text": "Baterie, nabíječky, chrániče, kabely a teď routery. Co bude příště?"
   },
   {
    "kdo": "marta",

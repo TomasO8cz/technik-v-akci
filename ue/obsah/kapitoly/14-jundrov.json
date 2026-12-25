@@ -1,6 +1,6 @@
 {
  "id": "14-jundrov",
- "poradi": 14,
+ "poradi": 10,
  "mestska_cast": "Brno-Jundrov",
  "nazev": "Nabíječka za padesát korun",
  "tema": "Diody, usměrňovače a napájecí zdroje",
@@ -85,8 +85,18 @@
     "popis": "modelářská klubovna",
     "typ": "klubovna",
     "ulice": "Veslařská",
-    "lat": 49.20349,
-    "lon": 16.56304
+    "lat": 49.20347,
+    "lon": 16.562015,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Jundrov",
+    "zastavka": {
+     "nazev": "Jundrov, hřiště",
+     "metru": 240,
+     "linky": [
+      "44",
+      "84"
+     ]
+    }
    },
    "problem": "Vaškovi shoří každá svítivá dioda hned po připojení na baterii.",
    "temata": [
@@ -115,7 +125,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Je obráceně. Dioda pouští proud jen <b>jedním směrem</b>, od <b>anody ke katodě</b>. Delší nožička je anoda."
+     "text": "Je obráceně. Dioda pouští proud jen <b>jedním směrem</b>, od <b>anody ke katodě</b>. Delší nožička je anoda. Ale pozor, obráceně snese LED jen asi 5 V."
     },
     {
      "kdo": "viktor",
@@ -139,7 +149,8 @@
     "Křemíková dioda v propustném směru: asi <b>0,7 V</b>, Schottkyho asi 0,3 V.",
     "Předřadný rezistor LED: <b>R = (U − U_LED) / I</b>.",
     "Červená LED asi 2 V, modrá a bílá asi 3 V.",
-    "<b>Zenerova</b> dioda pracuje v závěrném směru a drží stálé napětí."
+    "<b>Zenerova</b> dioda pracuje v závěrném směru a drží stálé napětí.",
+    "Polovodič typu <b>N</b> má navíc volné elektrony, typ <b>P</b> díry. Světlo na přechodu PN uvolní náboje, tak funguje <b>fotodioda</b>."
    ],
    "kroky": [
     {
@@ -173,11 +184,44 @@
    "misto": {
     "popis": "zkušebna kapely",
     "typ": "zkušebna",
-    "ulice": "Optátova",
-    "lat": 49.21138,
-    "lon": 16.55014
+    "ulice": "Cejl",
+    "lat": 49.196705,
+    "lon": 16.616545,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Malinovského náměstí",
+     "metru": 290,
+     "linky": [
+      "1",
+      "2",
+      "4",
+      "7",
+      "10",
+      "67"
+     ]
+    },
+    "cesta": {
+     "minut": 36,
+     "useky": [
+      {
+       "linka": "44",
+       "typ": "autobus",
+       "z": "Veslařská",
+       "do": "Pisárky",
+       "minut": 3
+      },
+      {
+       "linka": "1",
+       "typ": "tramvaj",
+       "z": "Pisárky",
+       "do": "Malinovského náměstí",
+       "minut": 15
+      }
+     ]
+    }
    },
-   "problem": "Zesilovač od včerejška hlasitě bručí, i když nikdo nehraje.",
+   "problem": "Kapela Vaškova bratra zkouší až na Cejlu. Zesilovač od včerejška hlasitě bručí, i když nikdo nehraje.",
    "temata": [
     "Usměrnění a vyhlazení"
    ],
@@ -212,7 +256,7 @@
     },
     {
      "kdo": "ty",
-     "text": "Trochu větší ano, desetkrát ne. Při zapnutí by se nabíjel obrovským proudem a <b>diody by neprežily</b>."
+     "text": "Trochu větší ano, desetkrát ne. Při zapnutí by se nabíjel obrovským proudem a <b>diody by nepřežily</b>."
     },
     {
      "kdo": "viktor",
@@ -232,7 +276,7 @@
    ],
    "kroky": [
     {
-     "nazev": "Vybít kondenzátor zdroje",
+     "nazev": "Odpojit ze sítě a vybít kondenzátor",
      "hlaska": "Napřed rezistor, potom ruce.",
      "tema": "Usměrnění a vyhlazení"
     },
@@ -263,8 +307,31 @@
     "popis": "byt v rodinném domě",
     "typ": "byt",
     "ulice": "Nálepkova",
-    "lat": 49.2094,
-    "lon": 16.556
+    "lat": 49.209607,
+    "lon": 16.556448,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Jundrov",
+    "zastavka": {
+     "nazev": "Jundrovský most",
+     "metru": 40,
+     "linky": [
+      "44",
+      "67",
+      "84"
+     ]
+    },
+    "cesta": {
+     "minut": 34,
+     "useky": [
+      {
+       "linka": "10",
+       "typ": "tramvaj",
+       "z": "Malinovského náměstí",
+       "do": "Vozovna Komín",
+       "minut": 17
+      }
+     ]
+    }
    },
    "problem": "Lenka dostala ránu, když držela nabíjený telefon a opřela se o radiátor.",
    "temata": [
@@ -289,7 +356,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Zpětná vazba měla jít přes <b>optočlen</b>, světlem. Tady je jen rezistor."
+     "text": "Zpětná vazba měla jít přes <b>optočlen</b>, světlem. Tady je místo něj rezistor a ten spojuje síť s USB."
     },
     {
      "kdo": "inspektorka",
@@ -314,7 +381,7 @@
    ],
    "poznamky": [
     "<b>Galvanické oddělení</b>: mezi sítí a výstupem nevede žádný vodič.",
-    "Oddělení zajišťuje <b>transformátor</b> a zpětnou vazbu přenáší <b>optočlen</b>.",
+    "Oddělení zajišťuje <b>transformátor</b>, zpětnou vazbu obvykle přenáší <b>optočlen</b>.",
     "Spínaný zdroj je lehký, protože pracuje na <b>vysokém kmitočtu</b>.",
     "Lineární stabilizátor mění přebytek napětí v <b>teplo</b>: P = (U₁ − U₂) · I.",
     "Podezřelá nabíječka: bez výrobce, bez údajů, lehká a příliš levná.",
@@ -353,8 +420,18 @@
     "popis": "modelářská klubovna",
     "typ": "klubovna",
     "ulice": "Veslařská",
-    "lat": 49.20349,
-    "lon": 16.56304
+    "lat": 49.20347,
+    "lon": 16.562015,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Jundrov",
+    "zastavka": {
+     "nazev": "Jundrov, hřiště",
+     "metru": 240,
+     "linky": [
+      "44",
+      "84"
+     ]
+    }
    },
    "problem": "Klub chce vlastní dílenský zdroj 5 V a 12 V, který nikoho neohrozí.",
    "temata": [
@@ -389,7 +466,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "A na vstup pojistku, na výstup diodu proti přepólování."
+     "text": "Na vstup i výstup pojistku a přes výstup diodu v závěrném směru, kdyby někdo připojil baterii obráceně."
     },
     {
      "kdo": "vasek",
@@ -403,7 +480,7 @@
    "poznamky": [
     "Síťovou část zdroje kupuj <b>hotovou a schválenou</b>.",
     "Snižující měnič má mnohem menší ztráty než lineární stabilizátor.",
-    "Stopa: nabíječka <b>SidiVolt</b> bez optočlenu a s mezerou pod milimetr."
+    "Stopa: nabíječka <b>SidiVolt</b> s rezistorem mezi sítí a USB a s mezerou pod milimetr."
    ],
    "kroky": [
     {
@@ -444,11 +521,11 @@
  "zaver": [
   {
    "kdo": "marta",
-   "text": "Inspekce má nabíječku, fotky i protokol. Říkají, že o SidiVoltu slyší poprvé, ale rozhodně ne naposled."
+   "text": "Inspekce má nabíječku, fotky i protokol. Říkají, že o SidiVoltu neslyší poprvé a rozhodně ani naposled."
   },
   {
    "kdo": "viktor",
-   "text": "Kdyby se paní Lenka opřela o topení mokrou rukou, dopadlo to jinak."
+   "text": "Kdyby se paní Lenka opřela o topení mokrou rukou, dopadlo by to hůř."
   },
   {
    "kdo": "ty",
@@ -698,7 +775,7 @@
     "Vyschlý kondenzátor zdroje",
     "Přepálená kontrolka",
     "Vadný reproduktor",
-    "Uvolněný knoflík hlasitosti"
+    "Špatně stíněný kabel, který chytá 50 Hz"
    ],
    "spravna": 0,
    "vysvetleni": "Kapacita elektrolytu stářím klesá a zvlnění proniká do zvuku. Kmitočet 100 Hz ukazuje právě na můstkový zdroj.",
@@ -834,7 +911,7 @@
    "moznosti": [
     "Pracuje na vysokém kmitočtu a stačí mu malé trafo",
     "Nemá žádný transformátor ani cívku",
-    "Je vyrobený z lehčí mědi",
+    "Má vinutí z hliníku místo mědi",
     "Dodává jen čtvrtinový výkon"
    ],
    "spravna": 0,
@@ -864,7 +941,7 @@
    "moznosti": [
     "Ne, je to jen prohlášení výrobce a dá se zfalšovat",
     "Ano, uděluje ji stát po zkouškách každého kusu",
-    "Ano, pokud je vytištěná barevně",
+    "Ano, bez ní se výrobek nesmí prodávat",
     "Ano, pokud je u ní číslo zkušebny"
    ],
    "spravna": 0,

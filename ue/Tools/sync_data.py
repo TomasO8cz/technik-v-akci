@@ -10,8 +10,8 @@ from pathlib import Path
 UE = Path(__file__).resolve().parent.parent
 REPO = UE.parent
 DATA = UE / "Content" / "Data"
-# kapitoly 11–14 ještě neprošly odbornou korekturou, ve hře zůstávají zamčené
-POSLEDNI_OVERENA = 10
+# kapitoly s vyšším pořadím zůstanou ve hře zamčené (neprošly zkouškou)
+POSLEDNI_OVERENA = 29
 
 
 def copy(src: Path, dst: Path):
@@ -41,6 +41,21 @@ def katalogy():
     copy(UE / "vozy" / "katalog.json", DATA / "vozy" / "katalog.json")
 
 
+def zvuky():
+    """Zvuky vozidel, města a hlášení (bez webové verze a výrobních skriptů)."""
+    src, out = UE / "zvuky", DATA / "zvuky"
+    shutil.rmtree(out, ignore_errors=True)
+    for name in ("katalog.json", "hlaseni.json"):
+        copy(src / name, out / name)
+    n = 0
+    for f in src.rglob("*.wav"):
+        rel = f.relative_to(src)
+        if rel.parts[0] in ("vozidla", "mesto", "hlaseni"):
+            copy(f, out / rel)
+            n += 1
+    print("zvuků:", n)
+
+
 def media():
     import imageio_ffmpeg
 
@@ -62,4 +77,5 @@ def media():
 if __name__ == "__main__":
     obsah()
     katalogy()
+    zvuky()
     media()

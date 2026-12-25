@@ -1,0 +1,319 @@
+mestska_cast: Brno-Tuřany
+nazev: Panely u letiště
+tema: Fotovoltaika
+popis: "Solární park u letiště přichází o výkon, konektory se taví a střídač nevydržel mrazivé ráno. Články, řetězce, střídač, výroba a napětí, které se ve dne nedá vypnout."
+obtiznost: 3
+rvp:
+- "26-41-L/01 Mechanik elektrotechnik, okruh Elektrické zdroje: fotovoltaické články a zdroje energie"
+- "26-51-H/01 Elektrikář, okruh Elektrické stroje a zařízení: fotovoltaické zdroje"
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnický základ: zdroje elektrické energie, polovodičový přechod"
+cile:
+- "vypočítat napětí a proud řetězců panelů i v mrazu"
+- "vysvětlit, co dělá střídač a co znamená kWp a kWh"
+- "odhadnout roční výrobu elektrárny"
+- "bezpečně odpojit řetězec panelů a poznat rizika stejnosměrného oblouku"
+postavy:
+  tereza: ["Tereza", "technička solárního parku", "#ca8a04"]
+  lojza: ["Lojza", "pastýř ovcí", "#57534e"]
+uvod:
+- marta: "Tuřany, menší solární park kousek od letiště. Přes <b>dva tisíce panelů</b> a trávu mezi nimi spásají ovce."
+- viktor: "Ovce? A my jedeme kvůli panelům, nebo kvůli vlně?"
+- marta: "Kvůli konektorům. Lojza hlásí, že jedna řada panelů <b>smrdí spálenou gumou</b>. A ovce tam odmítají chodit."
+- ty: "Chytré ovce. Panel vyrábí, dokud na něj svítí slunce. Vypínač na slunce nikdo nemá."
+- marta: "A dnes je jasno a mráz. Takže rukavice, hlava studená a žádný spěch."
+mise:
+- nazev: Konektor, kterému se nevěří
+  klient: Solární park v Tuřanech
+  misto: ["solární park u letiště", "průmysl"]
+  problem: "Spoj mezi kabely pod panely se taví a termokamera na něm ukazuje 140 °C."
+  temata: ["Bezpečnost fotovoltaiky"]
+  rozhovor:
+  - lojza: "Tady. Ovce to obešly obloukem a já šel za nimi. Když ony nechtějí, něco se děje."
+  - tereza: "Termokamera: <b>140 stupňů</b> na jednom konektoru. Minulý týden jsme na půlce řady prodlužovali kabely. Dodavatel SidiVolt."
+  - viktor: "Rozpojím ho, ať se to dál netaví."
+  - ty: "Stůj! Teče jím proud. Když konektor rozpojíš <b>pod zátěží</b>, zapálí se stejnosměrný oblouk. A ten sám nezhasne."
+  - viktor: "Proč ne? Na střídavém taky blikne a je tma."
+  - ty: "Střídavý proud prochází stokrát za sekundu <b>nulou</b> a oblouk tam zhasne. Stejnosměrný nulou neprochází a hoří dál."
+  - tereza: "Takže podle postupu: vypínám <b>střídač</b>, teď <b>stejnosměrný odpojovač</b>. Zámek."
+  - ty: "A klešťový ampérmetr na stejnosměrný proud: <b>nula</b>. Teprve teď smíš konektor rozpojit. V rukavicích, panely mají pořád plné napětí."
+  - viktor: "Jedna půlka je značková, druhá je jiná. Žlutý blesk v kolečku. Sice do sebe zapadly…"
+  - ty: "Ale kontakty nesedí a dotýkají se jen kouskem. Odpor vyrostl na 0,2 ohmu a při 10 ampérech je to <b>20 wattů</b> v kousku plastu."
+  poznamky:
+  - "Panel má napětí, <b>kdykoli na něj svítí</b>. Vypnutý střídač ho nevypne."
+  - "Pořadí: střídač, DC odpojovač, ověřit nulový proud, konektor. DC odpojovač u panelů smí vypnout i proud, odpojovač v rozvodně vysokého napětí ne."
+  - "Stejnosměrný proud neprochází nulou, a proto <b>oblouk</b> sám snadno nezhasne."
+  - "Spojují se jen konektory <b>stejného typu a výrobce</b>, správně nalisované."
+  - "Teplo ve spoji: <b>P = R · I²</b>. Špatný kontakt najdeš termokamerou."
+  - "Na střeše navíc: nejdřív <b>ochrana proti pádu</b>, pak teprve nářadí."
+  kroky:
+  - ["Vypnout střídač", "Hučení utichlo, panely ne."]
+  - ["Rozpojit a zamknout DC odpojovač", "Teď řetězcem neteče proud."]
+  - ["Ověřit nulu kleštěmi", "0,0 A. Můžeme."]
+  - ["Vyměnit oba konektory", "Stejný výrobce, správné kleště."]
+  odmena: 4600
+  dokonceno: "Spoj má 18 stupňů a ovce se vrátily. Lojza to považuje za úřední zkoušku."
+- nazev: Ráno, kdy střídač umrzl
+  klient: Solární park v Tuřanech
+  misto: ["technický domek solárního parku", "průmysl"]
+  problem: "Střídač za jasného mrazivého rána vypověděl službu. V létě přitom fungoval."
+  temata: ["Panely a řetězce"]
+  rozhovor:
+  - tereza: "V říjnu nám SidiVolt přidal do řetězce dva panely. Prý když je místo, škoda ho nevyužít. A dnes ráno <b>bum</b>."
+  - viktor: "Mráz. Elektronice byla zima."
+  - ty: "Elektronice ne. Jenže panely mají rády zimu až moc. <b>Čím chladnější článek, tím vyšší napětí.</b>"
+  - viktor: "Štítek panelu: 49 voltů naprázdno při 25 stupních. Bylo jich 18 v sérii, teď je jich <b>20</b>."
+  - ty: "V sérii se napětí sčítá: 20 krát 49 je 980 voltů. Střídač snese nejvýš 1 000. Zdá se, že je to těsně v pořádku."
+  - tereza: "Dnes ráno bylo minus deset."
+  - ty: "Na každý stupeň dolů přibude panelu asi 0,14 voltu. O 35 stupňů méně, to je skoro 5 voltů navíc. Panel má v mrazu <b>54 voltů</b>."
+  - viktor: "20 krát 54… <b>1 080 voltů</b>! A nad tisícovku střídač nesmí. S osmnácti panely by to bylo 972."
+  - ty: "Přesně. Proto se řetězec počítá na <b>nejchladnější ráno</b>, a ne na letní poledne."
+  - tereza: "A ta řada u stožáru? Stín padá na jediný panel a výkon klesne celé řadě."
+  - ty: "V sérii teče všemi <b>stejný proud</b>. Zastíněný panel ho brzdí. Pomáhají přemosťovací diody, ale nejlepší je nestavět do stínu."
+  poznamky:
+  - "Křemíkový článek dává asi <b>0,5 až 0,6 V</b>. V panelu jsou desítky článků v sérii."
+  - "Panely <b>v sérii</b>: napětí se sčítá. Řetězce <b>vedle sebe</b>: sčítá se proud."
+  - "V mrazu napětí panelu <b>stoupá</b>, v horku klesá."
+  - "Počet panelů v řetězci: největší napětí střídače děleno napětím panelu <b>v největším mrazu</b>, zaokrouhlit dolů."
+  - "Stín na jednom panelu omezí proud <b>celého řetězce</b>."
+  - "<b>Přemosťovací dioda</b> převede proud kolem zastíněné části panelu."
+  kroky:
+  - ["Přečíst štítek panelu a střídače", "49 V a nejvýš 1 000 V."]
+  - ["Spočítat napětí v mrazu", "20 · 54 V = 1 080 V."]
+  - ["Zkrátit řetězec na 18 panelů", "Při −10 °C 972 V, při −20 °C asi 995 V."]
+  - ["Osadit nový střídač", "Dva panely zůstanou jako náhradní."]
+  odmena: 5000
+  dokonceno: "Střídač přežije i nejstudenější ráno. Dva panely navíc leží ve skladu jako náhradní."
+- nazev: Kde se ztrácí slunce
+  klient: Solární park v Tuřanech
+  misto: ["velín solárního parku", "kancelář"]
+  problem: "Park vyrábí o pětinu méně, než by měl, a slib od SidiVoltu byl ještě mnohem vyšší."
+  temata: ["Střídač a výroba"]
+  rozhovor:
+  - tereza: "Park má špičkový výkon 1 megawatt. SidiVolt sliboval <b>8 760 megawatthodin</b> ročně. Nemáme ani zdaleka."
+  - viktor: "8 760… To znám. Tolik má rok hodin!"
+  - ty: "Počítali, jako by slunce svítilo naplno <b>ve dne v noci</b>. U nás dá jeden kilowatt špičkového výkonu asi <b>1 000 kilowatthodin za rok</b>."
+  - tereza: "Takže 1 000 megawatthodin. A my máme 800."
+  - ty: "Tak těch chybějících 200 najdeme. Začneme střídačem. Ten dělá ze stejnosměrného proudu střídavý a hledá, při jakém napětí dají panely <b>největší výkon</b>."
+  - viktor: "Sledování bodu maximálního výkonu, na displeji svítí MPPT. Ale jeden střídač ho má vypnuté!"
+  - tereza: "To nastavoval ten jejich technik. Prý se tím střídač šetří."
+  - ty: "Zapnout. Dál: spodní řady jsou zaprášené a kamera ukazuje stín od vysoké trávy."
+  - lojza: "Tam moje holky nemohly. Technik ze SidiVoltu jim tam postavil plot."
+  - viktor: "Plot pryč, ovce dovnitř. A co když vypadne síť, pojede park dál a zásobí Tuřany?"
+  - ty: "Ne. Běžný síťový střídač se při výpadku <b>sám odpojí</b>. Jinak by posílal proud do vedení, na kterém právě někdo pracuje."
+  poznamky:
+  - "<b>kWp</b> je špičkový výkon při zkušebních podmínkách: 1 000 W/m² a článek 25 °C."
+  - "<b>kWh</b> je energie. V Česku dá 1 kWp asi <b>1 000 kWh za rok</b>."
+  - "<b>MPPT</b>: střídač hledá napětí a proud, při kterých je výkon největší."
+  - "Nejvíc za rok dá obvykle plocha na <b>jih</b> se sklonem kolem 35°."
+  - "Síťový střídač se při výpadku sítě <b>vypne</b>. Ostrovní provoz potřebuje zvláštní zapojení."
+  - "V horku má panel <b>nižší</b> výkon, protože klesá jeho napětí."
+  kroky:
+  - ["Přepočítat slíbenou výrobu", "1 000 kWh z kWp. Ne 8 760."]
+  - ["Zapnout hledání bodu výkonu", "Displej poskočil o šest procent."]
+  - ["Očistit spodní řady", "Prach od polní cesty je pryč."]
+  - ["Pustit ovce k plotu", "Nejlevnější údržba v kraji."]
+  odmena: 4800
+  dokonceno: "Výroba se vrací k výpočtu, který dává smysl. Ovce dostaly přidáno."
+- nazev: Slunce pod kontrolou
+  klient: Solární park v Tuřanech
+  misto: ["solární park u letiště", "průmysl"]
+  problem: "Park čeká revize a cvičení s hasiči. A Tereze při nabíjení auta pálí zástrčka."
+  temata: ["Panely a řetězce", "Střídač a výroba", "Bezpečnost fotovoltaiky"]
+  rozhovor:
+  - tereza: "Za hodinu přijedou hasiči na cvičení. Co jim má park říct jako první?"
+  - ty: "Kde se to <b>vypíná</b>, co zůstane pod napětím i potom a kde jsou kabely od panelů. U vjezdu má viset schéma."
+  - viktor: "Vypnul jsem tedy střídače i odpojovače. A panely mají pořád skoro tisíc voltů?"
+  - ty: "Každý řetězec ano. Vypnutí rozdělí park na části, ale osvětlený panel zůstává <b>zdrojem</b>. Hasiči s tím počítají a drží odstup."
+  - tereza: "Měření řetězců: 18 panelů, dnes 928 voltů, všechny stejné. Zkratový proud taky."
+  - viktor: "Zkratový proud? Vy ty panely schválně <b>zkratujete</b>?"
+  - ty: "Měřicím přístrojem, který to umí. Zkratový proud panelu je jen o málo větší než pracovní. Proto pojistka zkrat na straně panelů vůbec nemusí poznat."
+  - tereza: "Protokol hotov. A teď prosba. Včera jsem si v Ivanovicích koupila <b>nabíjecí kabel</b> k autu. Nabíjí hodinu a zástrčka pálí."
+  - viktor: "Žlutý blesk v kolečku. A štítek 32 ampérů na kabelu, který je tenký jako k lampě."
+  - marta: "Obchodní centrum v Ivanovicích. Dnes tam mají <b>den elektromobility</b> a ten kabel tam prodávají po desítkách. Rychle."
+  poznamky:
+  - "Hasičům řekni hned: <b>jsou tu panely</b>, kde je odpojení a kudy vedou kabely."
+  - "Zkratový proud panelu je jen o málo větší než pracovní, takže ho pojistka v řetězci <b>nemusí poznat</b>."
+  - "Stopa: nekompatibilní konektory, značka <b>SidiVolt</b>. Další zboží: nabíjecí kabely v <b>Ivanovicích</b>."
+  kroky:
+  - ["Změřit napětí všech řetězců", "Stejné panely, stejná čísla.", "Panely a řetězce"]
+  - ["Projít spoje termokamerou", "Žádná teplá místa.", "Bezpečnost fotovoltaiky"]
+  - ["Zkontrolovat sledování výkonu", "Zapnuté na všech střídačích.", "Střídač a výroba"]
+  - ["Vyzkoušet odpojení při výpadku sítě", "Střídače se odpojily samy.", "Střídač a výroba"]
+  - ["Porovnat proudy řetězců", "Jen řada u stožáru má méně.", "Panely a řetězce"]
+  - ["Vyvěsit schéma pro hasiče", "U vjezdu, čitelné i v noci.", "Bezpečnost fotovoltaiky"]
+  odmena: 7200
+  dokonceno: "Hasiči pochválili schéma i ovce. Park svítí na mapě výroby zeleně."
+otazky:
+  "Panely a řetězce":
+  - o: "Co dělá fotovoltaický článek?"
+    s: "Mění světlo přímo na stejnosměrné napětí"
+    n: ["Mění teplo ze slunce na střídavé napětí", "Ohřívá vodu, která roztáčí turbínu", "Ukládá světlo do chemické energie"]
+    v: "Světlo v polovodiči uvolní nosiče náboje a přechod PN je oddělí. Mezi stranami článku vznikne stejnosměrné napětí."
+    d: 1
+  - o: "Jaké napětí má zhruba jeden křemíkový článek na slunci?"
+    s: "0,5 až 0,6 V"
+    n: ["Asi 5 až 6 V", "Asi 12 V", "Asi 0,05 V"]
+    v: "Napětí dává přechod PN, podobně jako u křemíkové diody. Vyšší napětí vznikne spojením mnoha článků do série."
+    d: 1
+  - o: "Panel má 60 článků v sérii, každý dává při zátěži 0,55 V. Jaké má napětí?"
+    s: "33 V"
+    n: ["30 V", "0,55 V", "109 V"]
+    v: "V sérii se napětí sčítá: 60 · 0,55 V = 33 V."
+    vyp: "60 * 0.55"
+    d: 1
+  - o: "V řetězci je v sérii 20 panelů, každý 40 V a 10 A. Jaké napětí a proud má řetězec?"
+    s: "800 V a 10 A"
+    n: ["800 V a 200 A", "40 V a 200 A", "400 V a 20 A"]
+    v: "V sérii se sčítá napětí: 20 · 40 V = 800 V. Proud je ve všech panelech stejný."
+    d: 1
+  - o: "Dva stejné řetězce 800 V a 10 A zapojíš vedle sebe. Jaké napětí a proud dají dohromady?"
+    s: "800 V a 20 A"
+    n: ["1 600 V a 10 A", "1 600 V a 20 A", "400 V a 20 A"]
+    v: "Při paralelním zapojení zůstává napětí stejné a sčítá se proud: 10 A + 10 A = 20 A."
+    d: 2
+  - o: "Za jasného dne se panel ochladí z 25 °C na −10 °C. Co se stane s jeho napětím naprázdno?"
+    s: "Stoupne"
+    n: ["Klesne", "Klesne na nulu", "Nezmění se"]
+    v: "Napětí křemíkového článku s klesající teplotou roste. Proto je nejvyšší napětí řetězce za slunečného mrazivého rána."
+    d: 1
+  - o: "Panel má při 25 °C napětí naprázdno 49 V. Na každý stupeň ochlazení přibude 0,14 V. Kolik má při −10 °C?"
+    s: "53,9 V"
+    n: ["44,1 V", "50,4 V", "49 V"]
+    v: "Rozdíl je 35 stupňů: 49 + 35 · 0,14 = 53,9 V."
+    vyp: "49 + 35 * 0.14"
+    d: 2
+    cas: 120
+  - o: "Střídač snese nejvýš 1 000 V. Panel má v největším mrazu 54 V. Kolik jich smí být v sérii?"
+    s: "18"
+    n: ["19", "20", "25"]
+    v: "1 000 / 54 je asi 18,5. Zaokrouhluje se vždy dolů: 18 · 54 V = 972 V. S devatenácti by to bylo 1 026 V."
+    d: 2
+  - o: "Komín zastíní jeden panel v řetězci. Proč klesne výkon celého řetězce?"
+    s: "Všemi panely v sérii teče stejný proud"
+    n: ["Stín se odrazem rozšíří na ostatní panely", "Zastíněný panel začne ostatní chladit", "Střídač kvůli stínu zvýší kmitočet"]
+    v: "Zastíněný panel dá jen malý proud a ten omezí ostatní. Pomáhají přemosťovací diody nebo optimizéry výkonu."
+    d: 2
+  - o: "K čemu jsou v panelu přemosťovací diody?"
+    s: "Převedou proud kolem zastíněné části"
+    n: ["Mění stejnosměrný proud na střídavý", "Rozsvítí se, když panel vyrábí", "Zvyšují napětí při oblačnosti"]
+    v: "Zastíněné články by se jinak chovaly jako spotřebič a přehřívaly by se. Dioda je obejde, panel jen přijde o část napětí."
+    d: 2
+  "Střídač a výroba":
+  - o: "Co je hlavní úkol střídače ve fotovoltaické elektrárně?"
+    s: "Udělat ze stejnosměrného proudu střídavý"
+    n: ["Uložit přebytečnou energii na noc", "Natáčet panely po celý den za sluncem", "Měřit spotřebu pro obchodníka"]
+    v: "Panely dávají stejnosměrné napětí. Střídač z něj udělá střídavé se stejným kmitočtem a napětím, jaké má síť."
+    d: 1
+  - o: "Co dělá ve střídači funkce MPPT?"
+    s: "Hledá napětí, při kterém dají panely největší výkon"
+    n: ["Drží napětí panelů co nejvyšší za všech okolností", "Vypíná panely, když je slunce příliš silné", "Přepíná přebytky z panelů do baterie"]
+    v: "Výkon je součin napětí a proudu. Naprázdno neteče proud a nakrátko není napětí, nejvíc výkonu je někde mezi tím."
+    d: 2
+  - o: "Co znamená údaj 450 Wp na štítku panelu?"
+    s: "Výkon při smluvených zkušebních podmínkách"
+    n: ["Průměrný výkon během celého roku", "Výkon, pod který panel nikdy neklesne", "Energie vyrobená za jednu hodinu"]
+    v: "Zkouší se při ozáření 1 000 W/m² a teplotě článku 25 °C. Ve skutečnosti bývá výkon většinou nižší."
+    d: 2
+  - o: "Kolik energie dá u nás za rok přibližně elektrárna 10 kWp, orientovaná na jih?"
+    s: "10 000 kWh"
+    n: ["1 000 kWh", "3 650 kWh", "87 600 kWh"]
+    v: "V Česku se počítá asi 1 000 kWh z jednoho kWp, z deseti tedy asi 10 000 kWh. Číslo 87 600 by platilo, kdyby slunce svítilo stále."
+    d: 1
+  - o: "Panely dodávají do střídače 5 kW a jeho účinnost je 98 %. Jaký výkon jde do sítě?"
+    s: "4,9 kW"
+    n: ["5,1 kW", "4,02 kW", "0,1 kW"]
+    v: "Výstup je 5 kW · 0,98 = 4,9 kW. Zbylých 100 W se změní v teplo, proto střídač potřebuje chlazení."
+    vyp: "5 * 0.98"
+    d: 1
+  - o: "Proč se běžný síťový střídač při výpadku sítě sám vypne?"
+    s: "Aby nenapájel vedení, na kterém se pracuje"
+    n: ["Aby se panely během výpadku mohly ochladit", "Protože bez sítě panely nevyrábějí napětí", "Aby se nevybily panely do prázdného vedení"]
+    v: "Vypnuté vedení pod napětím ze střechy by mohlo zabít montéra. Ostrovní provoz proto potřebuje zařízení, které dům od sítě oddělí."
+    d: 2
+  - o: "Která plocha dá v Česku za rok obvykle nejvíc energie z jednoho panelu?"
+    s: "Jižní se sklonem asi 35°"
+    n: ["Severní se sklonem asi 35°", "Svislá stěna otočená na východ", "Jižní se sklonem 90°"]
+    v: "Tak na panel dopadá za celý rok nejvíc slunce. Svislá jižní stěna je výhodná hlavně v zimě, kdy je slunce nízko."
+    d: 1
+  - o: "Slunce svítí stejně silně v chladném dubnu i v horkém červenci. Proč dá panel v červenci menší výkon?"
+    s: "S vyšší teplotou klesá jeho napětí"
+    n: ["Horký vzduch propustí méně světla", "Střídač v létě pracuje s nižším kmitočtem", "Horký panel světlo odráží do prostoru"]
+    v: "Proud se s teplotou skoro nemění, ale napětí klesá. Proto se mezi panely a střechou nechává mezera na chlazení."
+    d: 2
+  - o: "Panel má plochu 2 m² a účinnost 22 %. Jaký dá výkon při ozáření 1 000 W/m²?"
+    s: "440 W"
+    n: ["220 W", "2 000 W", "880 W"]
+    v: "Dopadá na něj 2 · 1 000 = 2 000 W a na elektřinu změní 22 %: 2 000 · 0,22 = 440 W."
+    vyp: "2 * 1000 * 0.22"
+    d: 2
+  - o: "Do baterie uložíš 8 kWh ze slunce. Celková účinnost uložení a odběru je 90 %. Kolik z ní získáš?"
+    s: "7,2 kWh"
+    n: ["8 kWh", "8,9 kWh", "0,8 kWh"]
+    v: "Zpátky dostaneš 8 kWh · 0,9 = 7,2 kWh. Zbytek se ztratí v baterii a v měniči jako teplo."
+    vyp: "8 * 0.9"
+    d: 1
+  "Bezpečnost fotovoltaiky":
+  - o: "Je poledne a svítí slunce. Jak se vypne napětí samotných panelů?"
+    s: "Nijak, vyrábějí, dokud na ně svítí"
+    n: ["Vypnutím střídače v mobilní aplikaci", "Vypnutím hlavního jističe domu", "Vytažením pojistky u elektroměru"]
+    v: "Vypnutí střídače nebo odpojovače přeruší proud, ale na kabelech od panelů napětí zůstává. Někdy ho snižují zařízení přímo u panelů."
+    d: 1
+  - o: "Proč se konektory panelů nesmějí rozpojit, když jimi teče proud?"
+    s: "Vznikne stejnosměrný oblouk"
+    n: ["Panely by se nabily a vybuchly", "Střídač by obrátil směr proudu", "Napětí by přešlo do sítě 230 V"]
+    v: "Oblouk má tisíce stupňů, může popálit i zapálit okolí. Nejdřív se proto vypne střídač a odpojovač."
+    d: 1
+  - o: "Proč stejnosměrný oblouk nezhasne tak snadno jako střídavý?"
+    s: "Proud v něm neprochází nulou"
+    n: ["Má vždy mnohem vyšší napětí", "Teče jen po povrchu vodiče", "Má příliš vysoký kmitočet"]
+    v: "Střídavý proud klesne stokrát za sekundu na nulu a oblouk má šanci zhasnout. Proto jsou pro stejnosměrný proud zvláštní vypínače."
+    d: 2
+  - o: "Dva konektory od různých výrobců do sebe zapadly. Proč se přesto nesmějí použít?"
+    s: "Kontakty špatně dosednou a spoj může začít hořet"
+    n: ["Každý výrobce používá jiný kmitočet proudu", "Panely by pak pracovaly na střídavý proud", "Spoj by zvýšil napětí celého řetězce"]
+    v: "Malé rozdíly v rozměrech a materiálu zvýší přechodový odpor. Spoj se léta přehřívá a může zapálit střechu."
+    d: 2
+  - o: "Špatný spoj má odpor 0,2 Ω a teče jím 10 A. Jaký tepelný výkon v něm vzniká?"
+    s: "20 W"
+    n: ["2 W", "0,2 W", "200 W"]
+    v: "P = R · I² = 0,2 · 10² = 20 W. V malém plastovém konektoru to stačí k roztavení."
+    vyp: "0.2 * 10 ** 2"
+    d: 2
+  - o: "V jakém pořadí bezpečně rozpojíš řetězec panelů?"
+    s: "Střídač, DC odpojovač, ověřit proud, konektor"
+    n: ["Konektor, ověřit proud, DC odpojovač, střídač", "DC odpojovač, konektor, střídač, ověřit proud", "Konektor, střídač, DC odpojovač, ověřit proud"]
+    v: "Nejdřív přestane odebírat střídač, pak se obvod rozpojí přístrojem, který je na to stavěný. Konektor se rozpojuje, až když jím nic neteče."
+    d: 1
+  - o: "Proč pojistka nemusí vypnout zkrat na kabelu od jednoho řetězce panelů?"
+    s: "Zkratový proud je jen o málo větší než pracovní"
+    n: ["Pojistky na stejnosměrný proud vůbec nereagují", "Zkratovaný panel přestane okamžitě vyrábět", "Panely mají při zkratu záporné napětí"]
+    v: "Proud panelu omezuje slunce. Při zkratu dá třeba 11 A místo 10 A, takže se závada musí hledat hlídáním izolace a detekcí oblouku."
+    d: 3
+  - o: "Čím bez rozpojení obvodu změříš stejnosměrný proud v kabelu od panelů?"
+    s: "Kleštěmi, které umějí stejnosměrný proud"
+    n: ["Obyčejnými kleštěmi na střídavý proud", "Voltmetrem přiloženým k izolaci kabelu", "Zkoušečkou, která svítí na fázi"]
+    v: "Obyčejné kleště fungují jako transformátor a na stejnosměrný proud nereagují. Ukázaly by nulu, i když proud teče."
+    d: 2
+  - o: "Hoří dům, který má na střeše panely. Co řekneš hasičům hned při volání?"
+    s: "Že je tam fotovoltaika, případně baterie"
+    n: ["Že je proud vypnutý, takže nic nehrozí", "Že panely nehoří, takže nejsou důležité", "Že mají panely hned polít vodou"]
+    v: "Hasiči pak vědí, že na střeše zůstává stejnosměrné napětí, a zvolí odstup i postup. Pomůže jim schéma u rozvaděče."
+    d: 1
+  - o: "Začínáš montovat panely na šikmou střechu. Co musí být připravené jako první?"
+    s: "Ochrana proti pádu"
+    n: ["Spojené konektory", "Zapnutý střídač", "Rozvinuté kabely k panelům"]
+    v: "Přednost má zábradlí, lešení nebo síť. Když nestačí, použije se postroj s určeným kotvicím bodem a jen po zaškolení."
+    d: 1
+zaver:
+- tereza: "Děkuji. Do dneška jsem si myslela, že na slunci není co zkazit."
+- lojza: "Holky vás zdraví. Tahle, černá, se odteď jmenuje <b>Volta</b>."
+- viktor: "A která je Ampér?"
+- lojza: "Ta tlustá. Té teče nejvíc."
+- marta: "Do vozu! V <b>Ivanovicích</b> stojí před obchodním centrem fronta aut na nabíjení a jeden stánek se žlutým bleskem."
+zdroje:
+- ["MPSV: Metodika BOZP při montáži, provozu a demontáži fotovoltaických elektráren do 10 kWp", "https://mpsv.gov.cz/cms/documents/5af82561-36c9-3a40-28dc-fc63373caa75/Metodika%20k%20zaji%C5%A1t%C4%9Bn%C3%AD%20BOZP%20p%C5%99i%20mont%C3%A1%C5%BEi,%20provozu%20a%20demont%C3%A1%C5%BEi%20fotovoltaick%C3%BDch%20elektr%C3%A1ren%20s%20v%C3%BDkonem%20do%2010%20kWp.pdf"]
+- ["Solární asociace: Protipožární příručka", "https://solarniasociace.cz/wp-content/uploads/2026/06/Protipozarni_prirucka_2026.pdf"]
+- ["Wikipedie: Fotovoltaický článek", "https://cs.wikipedia.org/wiki/Fotovoltaick%C3%BD_%C4%8Dl%C3%A1nek"]
+- ["ESTAV: Kolik elektřiny reálně vyrobí fotovoltaická elektrárna", "https://www.estav.cz/cz/10774.kolik-elektriny-realne-vyrobi-fotovoltaicka-elektrarna-co-ovlivni-vykon-vasi-elektrarny"]
+- ["Stäubli: rizika spojování konektorů různých výrobců", "https://www.staubli.com/cz/en/electrical-connectors/industries/renewable-energy/cross-connection.html"]
+- ["Evropská komise: PVGIS, výpočet výroby podle místa", "https://re.jrc.ec.europa.eu/pvg_tools/en/"]

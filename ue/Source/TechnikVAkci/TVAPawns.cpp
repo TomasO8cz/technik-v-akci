@@ -1,6 +1,10 @@
 ﻿#include "TVAPawns.h"
+#include "AnimationRuntime.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
 #include "TechnikVAkci.h"
 #include "Camera/CameraComponent.h"
+#include "Components/TextRenderComponent.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -105,12 +109,60 @@ void ATVACharacter::Gesture(const FString& Name, float Seconds)
 {
     GestureTime = Seconds;
     Body.Play(GetMesh(), Name, true);
+    SetTool(Name);
+}
+
+void ATVACharacter::SetTool(const FString& Anim)
+{
+    for (UStaticMeshComponent* T : Tools)
+    {
+        if (T) { T->DestroyComponent(); }
+    }
+    Tools.Reset();
+    ToolAnim = Anim;
+    struct FHeld { const TCHAR* Anim; const TCHAR* Model; const TCHAR* Bone; };
+    static const FHeld Held[] = {
+        {TEXT("Measure"), TEXT("SM_Hrot_R"), TEXT("hand_r")}, {TEXT("Measure"), TEXT("SM_Hrot_L"), TEXT("hand_l")},
+        {TEXT("MeterHold"), TEXT("SM_Multimetr"), TEXT("hand_l")}, {TEXT("Screw"), TEXT("SM_Sroubovak"), TEXT("hand_r")},
+        {TEXT("Wire"), TEXT("SM_Vodic_R"), TEXT("hand_r")}, {TEXT("Wire"), TEXT("SM_Vodic_L"), TEXT("hand_l")},
+        {TEXT("Crimp"), TEXT("SM_Kleste"), TEXT("hand_r")}, {TEXT("Crimp"), TEXT("SM_Vodic_L"), TEXT("hand_l")},
+        {TEXT("Drill"), TEXT("SM_Vrtacka"), TEXT("hand_r")}, {TEXT("Tablet"), TEXT("SM_Tablet"), TEXT("hand_l")},
+        {TEXT("RepairLoop"), TEXT("SM_Sroubovak"), TEXT("hand_r")}, {TEXT("Phone"), TEXT("SM_Mobil"), TEXT("hand_r")}};
+    const USkeletalMesh* Skin = GetMesh()->GetSkeletalMeshAsset();
+    if (!Skin)
+    {
+        return;
+    }
+    const FReferenceSkeleton& Bones = Skin->GetRefSkeleton();
+    for (const FHeld& H : Held)
+    {
+        if (Anim != H.Anim)
+        {
+            continue;
+        }
+        UStaticMesh* Model = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Postavy/Rekvizity/%s.%s"), H.Model, H.Model),
+                                                     nullptr, LOAD_NoWarn | LOAD_Quiet);
+        const int32 Bone = Bones.FindBoneIndex(H.Bone);
+        if (!Model || Bone == INDEX_NONE)
+        {
+            continue;
+        }
+        UStaticMeshComponent* T = NewObject<UStaticMeshComponent>(this);
+        T->SetStaticMesh(Model);
+        T->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        T->AttachToComponent(GetMesh(), FAttachmentTransformRules::KeepRelativeTransform, H.Bone);
+        // nářadí je vymodelované tam, kde by v klidové póze bylo v ruce
+        T->SetRelativeTransform(FAnimationRuntime::GetComponentSpaceTransformRefPose(Bones, Bone).Inverse());
+        T->RegisterComponent();
+        Tools.Add(T);
+    }
 }
 
 void ATVACharacter::Landed(const FHitResult& Hit)
 {
     Super::Landed(Hit);
     LandTime = 0.25f;
+    Body.Play(GetMesh(), TEXT("JumpLand"), false);
 }
 
 void ATVACharacter::Tick(float DeltaSeconds)
@@ -118,34 +170,71 @@ void ATVACharacter::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     LandTime -= DeltaSeconds;
     GestureTime -= DeltaSeconds;
+    if (Tools.Num() && Body.Current != ToolAnim)
+    {
+        SetTool(FString()); // pohyb nebo jiná animace: nářadí zmizí
+    }
     const float Speed = GetVelocity().Size2D();
     if (GetCharacterMovement()->IsFalling())
     {
-        Body.Play(GetMesh(), TEXT("JumpLoop"));
+        if (!bAir && GetVelocity().Z > 100.f)
+        {
+            Body.Play(GetMesh(), TEXT("JumpStart"), false);
+            LandTime = 0.3f;
+        }
+        else if (LandTime <= 0.f)
+        {
+            Body.Play(GetMesh(), TEXT("JumpLoop"));
+        }
+        bAir = true;
         GestureTime = 0.f;
+        StillTime = 0.f;
     }
     else if (Speed > 10.f)
     {
+        bAir = false;
         GestureTime = 0.f;
+        StillTime = 0.f;
         const bool bRun = Speed > 330.f;
-        Body.Play(GetMesh(), bRun ? TEXT("Run") : TEXT("Walk"));
-        GetMesh()->SetPlayRate(FMath::Clamp(Speed / (bRun ? 480.f : 160.f), 0.6f, 1.5f));
+        const bool bSprint = Speed > 560.f;
+        Body.Play(GetMesh(), bSprint ? TEXT("Sprint") : bRun ? TEXT("Run") : TEXT("Walk"));
+        GetMesh()->SetPlayRate(FMath::Clamp(Speed / (bSprint ? 620.f : bRun ? 480.f : 160.f), 0.6f, 1.5f));
         return;
     }
-    else if (GestureTime <= 0.f && LandTime <= 0.f)
+    else
     {
-        Body.Play(GetMesh(), TEXT("Idle"));
+        bAir = false;
+        if (GestureTime <= 0.f && LandTime <= 0.f)
+        {
+            StillTime += DeltaSeconds;
+            if (StillTime > 20.f)
+            {
+                StillTime = 0.f;
+                Gesture(TEXT("Phone"), 6.f);
+            }
+            else
+            {
+                Body.Play(GetMesh(), TEXT("Idle"));
+            }
+        }
     }
     GetMesh()->SetPlayRate(1.f);
 }
 
 ATVANpc::ATVANpc()
 {
+    PrimaryActorTick.bCanEverTick = true;
     RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
     Mesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Mesh"));
     Mesh->SetupAttachment(RootComponent);
     Mesh->SetRelativeRotation(FRotator(0, -90.f, 0));
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    UCapsuleComponent* Solid = CreateDefaultSubobject<UCapsuleComponent>(TEXT("Solid"));
+    Solid->SetupAttachment(RootComponent);
+    Solid->InitCapsuleSize(30.f, 88.f);
+    Solid->SetRelativeLocation(FVector(0, 0, 90.f));
+    Solid->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+    Solid->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 }
 
 void ATVANpc::SetSkin(const FTVASkin* Skin)
@@ -155,7 +244,36 @@ void ATVANpc::SetSkin(const FTVASkin* Skin)
 
 void ATVANpc::SetTalking(bool bTalking)
 {
-    Body.Play(Mesh, bTalking ? TEXT("Talk") : TEXT("Wait"));
+    bTalks = bTalking;
+    Reacting = 0.f;
+    Change = 0.f;
+}
+
+void ATVANpc::React(const FString& Anim, float Seconds)
+{
+    Reacting = Seconds;
+    Body.Play(Mesh, Anim, false);
+}
+
+void ATVANpc::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    if (Reacting > 0.f)
+    {
+        Reacting -= DeltaSeconds;
+        Change = 0.f;
+        return;
+    }
+    Change -= DeltaSeconds;
+    if (Change > 0.f)
+    {
+        return;
+    }
+    // střídá postoje, ať zákazník nevypadá jako figurína
+    static const TCHAR* Talking[] = {TEXT("Talk"), TEXT("Explain"), TEXT("Talk"), TEXT("Listen")};
+    static const TCHAR* Waiting[] = {TEXT("Wait"), TEXT("HandsOnHips"), TEXT("LookAround"), TEXT("Wait"), TEXT("CheckWatch"), TEXT("Think")};
+    Body.Play(Mesh, bTalks ? Talking[FMath::RandHelper(4)] : Waiting[FMath::RandHelper(6)]);
+    Change = FMath::FRandRange(4.f, 8.f);
 }
 
 namespace
@@ -269,56 +387,179 @@ void ATVACar::BuildBody()
     {
         return;
     }
-    const FColor Paint(232, 120, 20), Dark(30, 34, 40), Glass(40, 60, 78), Tyre(18, 18, 18), Hub(170, 175, 180);
-    FBuild B;
-    B.Extrude({{-220, 40}, {-222, 95}, {-214, 112}, {-70, 114}, {95, 110}, {212, 88}, {222, 62}, {218, 36}}, 92.f, 4.f, 100.f, Paint, Paint);
-    // servisní dodávka: skříň kabiny
-    B.Extrude({{-214, 112}, {-206, 196}, {20, 198}, {72, 186}, {130, 112}}, 88.f, 0.f, 150.f, Paint, Paint);
-    // okna a detaily
-    for (const float S : {-1.f, 1.f})
+    // servisní dodávka: každá část má vlastní materiál (lak, sklo, plast, pryž, kov, světla)
+    enum { Paint, Glass, Trim, Tyre, Metal, White, LightF, LightR, Amber, Count };
+    FBuild B[Count];
+    const FColor Any(255, 255, 255);
+
+    // boční profil (x dopředu, z nahoru): karoserie dole, kabina s nákladovým prostorem nahoře
+    const TArray<FVector2D> Lower = {{-220, 35}, {-222, 130}, {158, 132}, {212, 116}, {222, 95}, {222, 48}, {212, 35}};
+    const TArray<FVector2D> Upper = {{-222, 130}, {-214, 205}, {-196, 216}, {70, 216}, {92, 208}, {158, 132}};
+    const TArray<FVector2D> Outline = {{-220, 35}, {-222, 130}, {-214, 205}, {-196, 216}, {70, 216}, {92, 208},
+                                       {158, 132}, {212, 116}, {222, 95}, {222, 48}, {212, 35}};
+    // nahoře se boky sbíhají
+    auto Half = [](float Z) { return Z <= 132.f ? 92.f : FMath::Lerp(92.f, 81.f, FMath::Clamp((Z - 132.f) / 84.f, 0.f, 1.f)); };
+    auto At = [&](const FVector2D& Q, float S, float Out = 0.f) { return FVector(Q.X, S * (Half(Q.Y) + Out), Q.Y); };
+
+    for (int32 K = 0; K < Outline.Num(); ++K)
     {
-        float Y = 88.8f * S;
-        auto Panel = [&](float X0, float Z0, float X1, float Z1, float X2, float Z2, float X3, float Z3, const FColor& Col)
-        {
-            const FVector A(X0, Y, Z0), Bb(X1, Y, Z1), C(X2, Y, Z2), D(X3, Y, Z3);
-            if (S < 0) { B.Quad(A, Bb, C, D, Col); }
-            else { B.Quad(D, C, Bb, A, Col); }
-        };
-        Panel(108, 118, 18, 118, 18, 176, 62, 172, Glass);
-        Panel(8, 118, -72, 118, -72, 176, 8, 176, Glass);
-        Y = 92.8f * S;
-        Panel(222, 66, 196, 66, 196, 82, 216, 82, FColor(235, 240, 255));
-        Panel(-206, 72, -222, 72, -222, 94, -206, 94, FColor(190, 20, 20));
+        const FVector2D A = Outline[K], C = Outline[(K + 1) % Outline.Num()];
+        B[Paint].Quad(At(A, 1), At(C, 1), At(C, -1), At(A, -1), Any);
     }
-    B.Quad({130, -74, 116}, {77, -68, 182}, {77, 68, 182}, {130, 74, 116}, Glass);
-    B.Quad({223, -50, 44}, {223, -50, 70}, {223, 50, 70}, {223, 50, 44}, Dark);
-    B.Quad({60, -30, 199}, {-20, -30, 199}, {-20, 30, 199}, {60, 30, 199}, FColor(250, 170, 0));
-    // záď: nárazník, značka, koncová světla, okna a spára dveří
-    auto Rear = [&](float X0, float Z0, float X1, float Z1, float Y0, float Y1, const FColor& Col)
+    for (const TArray<FVector2D>* P : {&Lower, &Upper})
     {
-        B.Quad({X0, Y1, Z0}, {X1, Y1, Z1}, {X1, Y0, Z1}, {X0, Y0, Z0}, Col);
-    };
-    Rear(-224.f, 40.f, -224.f, 58.f, -90.f, 90.f, Dark);
-    Rear(-224.f, 68.f, -224.f, 81.f, -26.f, 26.f, FColor(235, 238, 240));
-    for (const float S : {-1.f, 1.f})
-    {
-        Rear(-224.f, 68.f, -224.f, 92.f, S < 0 ? -86.f : 66.f, S < 0 ? -66.f : 86.f, FColor(190, 20, 20));
-        Rear(-214.f, 128.f, -209.8f, 180.f, S < 0 ? -68.f : 6.f, S < 0 ? -6.f : 68.f, Glass);
-    }
-    Rear(-216.f, 112.f, -207.8f, 195.f, -1.2f, 1.2f, Dark);
-    for (const float X : {140.f, -140.f})
-    {
-        for (const float Y : {-84.f, 84.f})
+        FVector2D Mid(0, 0);
+        for (const FVector2D& Q : *P)
         {
-            B.Wheel(FVector(X, Y, 36), 36.f, 24.f, Tyre, Hub);
+            Mid += Q / P->Num();
+        }
+        for (int32 K = 0; K < P->Num(); ++K)
+        {
+            const FVector2D A = (*P)[K], C = (*P)[(K + 1) % P->Num()];
+            B[Paint].Quad(At(Mid, 1), At(C, 1), At(A, 1), At(Mid, 1), Any);
+            B[Paint].Quad(At(Mid, -1), At(A, -1), At(C, -1), At(Mid, -1), Any);
         }
     }
-    TArray<FVector2D> UV;
-    UV.SetNumZeroed(B.V.Num());
-    Body->CreateMeshSection(0, B.V, B.I, B.N, UV, B.C, TArray<FProcMeshTangent>(), false);
-    if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Generated/M_Flat.M_Flat")))
+
+    // plocha na boku: body v pořadí zadní dolní, zadní horní, přední horní, přední dolní
+    auto Side = [&](int32 M, FVector2D P0, FVector2D P1, FVector2D P2, FVector2D P3, float Out)
     {
-        Body->SetMaterial(0, M);
+        B[M].Quad(At(P3, 1, Out), At(P2, 1, Out), At(P1, 1, Out), At(P0, 1, Out), Any);
+        B[M].Quad(At(P0, -1, Out), At(P1, -1, Out), At(P2, -1, Out), At(P3, -1, Out), Any);
+    };
+    auto Rect = [&](int32 M, float X0, float X1, float Z0, float Z1, float Out)
+    { Side(M, {X0, Z0}, {X0, Z1}, {X1, Z1}, {X1, Z0}, Out); };
+    auto Front = [&](int32 M, float X, float Y0, float Y1, float Z0, float Z1)
+    { B[M].Quad({X, Y1, Z1}, {X, Y1, Z0}, {X, Y0, Z0}, {X, Y0, Z1}, Any); };
+    auto Back = [&](int32 M, float X0, float X1, float Y0, float Y1, float Z0, float Z1)
+    { B[M].Quad({X1, Y0, Z1}, {X0, Y0, Z0}, {X0, Y1, Z0}, {X1, Y1, Z1}, Any); };
+    auto Cube = [&](int32 M, FVector A, FVector C)
+    {
+        FBuild& T = B[M];
+        T.Quad({A.X, C.Y, C.Z}, {C.X, C.Y, C.Z}, {C.X, A.Y, C.Z}, {A.X, A.Y, C.Z}, Any);
+        T.Quad({A.X, A.Y, A.Z}, {C.X, A.Y, A.Z}, {C.X, C.Y, A.Z}, {A.X, C.Y, A.Z}, Any);
+        T.Quad({C.X, C.Y, C.Z}, {C.X, C.Y, A.Z}, {C.X, A.Y, A.Z}, {C.X, A.Y, C.Z}, Any);
+        T.Quad({A.X, A.Y, C.Z}, {A.X, A.Y, A.Z}, {A.X, C.Y, A.Z}, {A.X, C.Y, C.Z}, Any);
+        T.Quad({A.X, C.Y, C.Z}, {A.X, C.Y, A.Z}, {C.X, C.Y, A.Z}, {C.X, C.Y, C.Z}, Any);
+        T.Quad({C.X, A.Y, C.Z}, {C.X, A.Y, A.Z}, {A.X, A.Y, A.Z}, {A.X, A.Y, C.Z}, Any);
+    };
+
+    // čelní sklo (kousek před lakem)
+    {
+        const FVector2D N = FVector2D(76, 66).GetSafeNormal() * 0.9f;
+        const FVector2D A = FMath::Lerp(FVector2D(92, 208), FVector2D(158, 132), 0.07f) + N;
+        const FVector2D C = FMath::Lerp(FVector2D(92, 208), FVector2D(158, 132), 0.93f) + N;
+        const float Wa = Half(A.Y) - 6.f, Wc = Half(C.Y) - 7.f;
+        B[Glass].Quad({A.X, Wa, A.Y}, {C.X, Wc, C.Y}, {C.X, -Wc, C.Y}, {A.X, -Wa, A.Y}, Any);
+    }
+    // boční okna kabiny, spáry dveří, kliky, pruh
+    Side(Glass, {44, 138}, {44, 202}, {93, 202}, {147, 138}, 0.8f);
+    Rect(Trim, 36, 38, 48, 204, 0.7f);
+    Rect(Trim, 154, 156, 48, 128, 0.7f);
+    Rect(Trim, 50, 66, 118, 124, 1.6f);
+    Rect(Trim, -92, -90, 48, 204, 0.7f);
+    Rect(Trim, -82, -66, 118, 124, 1.6f);
+    Rect(White, -219, 214, 96, 110, 0.9f);
+    Rect(Trim, -219, 214, 35, 52, 0.9f);
+
+    // nárazníky, maska, světla
+    Cube(Trim, {212, -94, 32}, {229, 94, 56});
+    Cube(Trim, {-231, -94, 32}, {-216, 94, 56});
+    Front(Trim, 222.8f, -44, 44, 62, 88);
+    for (const float Z : {68.f, 76.f})
+    {
+        Front(Metal, 223.4f, -40, 40, Z, Z + 3.f);
+    }
+    for (const float S : {-1.f, 1.f})
+    {
+        Front(LightF, 223.f, FMath::Min(S * 52, S * 84), FMath::Max(S * 52, S * 84), 70, 90);
+        Front(Amber, 223.f, FMath::Min(S * 85, S * 91), FMath::Max(S * 85, S * 91), 70, 90);
+        Back(LightR, -223.f, -223.f, FMath::Min(S * 72, S * 88), FMath::Max(S * 72, S * 88), 70, 118);
+    }
+    // zadní dveře: okna, spára, značka
+    auto RearX = [](float Z) { return FMath::Lerp(-222.f, -214.f, FMath::Clamp((Z - 130.f) / 75.f, 0.f, 1.f)) - 1.f; };
+    Back(Glass, RearX(142), RearX(196), -66, -7, 142, 196);
+    Back(Glass, RearX(142), RearX(196), 7, 66, 142, 196);
+    Back(Trim, -223.f, -223.f, -1.2f, 1.2f, 56, 130);
+    Back(Trim, RearX(130), RearX(203), -1.2f, 1.2f, 130, 203);
+    Back(White, -223.4f, -223.4f, -26, 26, 66, 80);
+
+    // zrcátka
+    for (const float S : {-1.f, 1.f})
+    {
+        Cube(Trim, {140, FMath::Min(S * 90, S * 103), 138}, {146, FMath::Max(S * 90, S * 103), 142});
+        Cube(Trim, {132, FMath::Min(S * 100, S * 112), 132}, {146, FMath::Max(S * 100, S * 112), 164});
+    }
+    // střešní nosič se žebříkem a maják
+    for (const float X : {-176.f, -108.f, -40.f, 28.f})
+    {
+        Cube(Metal, {X - 2, -66, 216}, {X + 2, 66, 222});
+    }
+    for (const float Y : {-62.f, 58.f, 14.f, 36.f})
+    {
+        Cube(Metal, {-188, Y, 222}, {40, Y + 4, 226});
+    }
+    for (float X = -176.f; X <= 30.f; X += 26.f)
+    {
+        Cube(Metal, {X, 16, 222.5f}, {X + 4, 40, 224.5f});
+    }
+    Cube(Amber, {48, -30, 216}, {64, 30, 227});
+
+    // podběhy a kola
+    for (const float X : {140.f, -140.f})
+    {
+        for (const float S : {-1.f, 1.f})
+        {
+            const float Y = S * 92.9f;
+            const FVector Hub(X, Y, 36);
+            for (int32 K = 0; K < 10; ++K)
+            {
+                const float A0 = PI * K / 10, A1 = PI * (K + 1) / 10;
+                const FVector P0(X + FMath::Cos(A0) * 46.f, Y, 36 + FMath::Sin(A0) * 46.f);
+                const FVector P1(X + FMath::Cos(A1) * 46.f, Y, 36 + FMath::Sin(A1) * 46.f);
+                if (S > 0) { B[Trim].Quad(Hub, P0, P1, Hub, Any); }
+                else { B[Trim].Quad(Hub, P1, P0, Hub, Any); }
+            }
+        }
+    }
+
+    UMaterialInterface* Flat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Generated/M_Flat.M_Flat"));
+    UMaterialInterface* Vehicle = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Vozy/M_Vuz.M_Vuz"));
+    static const TCHAR* Names[Count] = {nullptr, TEXT("sklo"), TEXT("cerna"), TEXT("podvozek"), TEXT("kov"), TEXT("bila"),
+                                        TEXT("svetla_predni"), TEXT("svetla_zadni"), TEXT("oranzova")};
+    for (int32 M = 0; M < Count; ++M)
+    {
+        TArray<FVector2D> UV;
+        UV.SetNumZeroed(B[M].V.Num());
+        Body->CreateMeshSection(M, B[M].V, B[M].I, B[M].N, UV, B[M].C, TArray<FProcMeshTangent>(), false);
+        UMaterialInterface* Mat = nullptr;
+        if (Names[M])
+        {
+            Mat = LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/Vozy/Materialy/MI_%s.MI_%s"), Names[M], Names[M]));
+        }
+        else if (Vehicle)
+        {
+            UMaterialInstanceDynamic* Lacquer = UMaterialInstanceDynamic::Create(Vehicle, this);
+            Lacquer->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.80f, 0.19f, 0.006f));
+            Lacquer->SetScalarParameterValue(TEXT("Rough"), 0.25f);
+            Mat = Lacquer;
+        }
+        Body->SetMaterial(M, Mat ? Mat : Flat);
+    }
+
+    // nápis firmy na bocích
+    for (const float S : {-1.f, 1.f})
+    {
+        UTextRenderComponent* T = NewObject<UTextRenderComponent>(this);
+        T->SetupAttachment(Body);
+        T->SetRelativeLocation(FVector(-90.f, S * (Half(160.f) + 2.5f), 160.f));
+        T->SetRelativeRotation(FRotator(0, S * 90.f, 0));
+        T->SetHorizontalAlignment(EHTA_Center);
+        T->SetVerticalAlignment(EVRTA_TextCenter);
+        T->SetWorldSize(27.f);
+        T->SetTextRenderColor(FColor::White);
+        T->SetText(FText::FromString(TEXT("ELEKTRO SERVIS")));
+        T->RegisterComponent();
     }
 }
 
@@ -336,19 +577,70 @@ void ATVACar::Drive(float InThrottle, float InSteer, bool bInBrake)
     bBrake = bInBrake;
 }
 
+void ATVACar::BuildWheels()
+{
+    UMaterialInterface* Flat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Generated/M_Flat.M_Flat"));
+    static const TCHAR* Names[3] = {TEXT("podvozek"), TEXT("kov"), TEXT("cerna")};
+    const FColor Any(255, 255, 255);
+    for (const float X : {140.f, -140.f}) // nejdřív přední pár
+    {
+        for (const float S : {-1.f, 1.f})
+        {
+            UProceduralMeshComponent* W = NewObject<UProceduralMeshComponent>(this);
+            W->SetupAttachment(Box);
+            W->SetRelativeLocation(FVector(X, S * 84.f, 36.f - 95.f));
+            W->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+            W->RegisterComponent();
+            FBuild B[3];
+            B[0].Wheel(FVector::ZeroVector, 36.f, 28.f, Any, Any);          // pneumatika
+            B[1].Wheel(FVector(0, S * 1.f, 0), 22.f, 28.f, Any, Any);       // disk
+            for (int32 K = 0; K < 5; ++K)                                   // otvory v disku, ať je vidět otáčení
+            {
+                const float A = K * 2.f * PI / 5.f;
+                const FVector Out(FMath::Cos(A), 0, FMath::Sin(A)), Side(-FMath::Sin(A), 0, FMath::Cos(A));
+                const FVector O(0, S * 15.6f, 0);
+                const FVector P0 = O + Out * 7.f - Side * 2.5f, P1 = O + Out * 19.f - Side * 4.5f;
+                const FVector P2 = O + Out * 19.f + Side * 4.5f, P3 = O + Out * 7.f + Side * 2.5f;
+                B[2].Quad(P0, P1, P2, P3, Any);
+                B[2].Quad(P3, P2, P1, P0, Any);
+            }
+            for (int32 M = 0; M < 3; ++M)
+            {
+                TArray<FVector2D> UV;
+                UV.SetNumZeroed(B[M].V.Num());
+                W->CreateMeshSection(M, B[M].V, B[M].I, B[M].N, UV, B[M].C, TArray<FProcMeshTangent>(), false);
+                UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, *FString::Printf(TEXT("/Game/Vozy/Materialy/MI_%s.MI_%s"), Names[M], Names[M]));
+                W->SetMaterial(M, Mat ? Mat : Flat);
+            }
+            Wheels.Add(W);
+        }
+    }
+}
+
+void ATVACar::Bump(const FVector& Offset)
+{
+    AddActorWorldOffset(Offset, true);
+    Speed *= 0.5f;
+}
+
 void ATVACar::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
     BuildBody();
+    if (!Wheels.Num())
+    {
+        BuildWheels();
+    }
     const float DT = FMath::Min(DeltaSeconds, 0.05f);
-    // zrychlení a brzdění; nejvýš 70 km/h dopředu, 20 km/h vzad
+    const float OldSpeed = Speed;
+    // zrychlení, brzdění a odpor; nejvýš 70 km/h dopředu, 20 km/h vzad
     if (bBrake)
     {
         Speed = FMath::FInterpConstantTo(Speed, 0.f, DT, 2200.f);
     }
     else if (Throttle > 0.f)
     {
-        Speed += (Speed < 0.f ? 1400.f : 520.f) * DT;
+        Speed += (Speed < 0.f ? 1400.f : 560.f * (1.f - FMath::Square(FMath::Max(0.f, Speed) / 2300.f))) * DT;
     }
     else if (Throttle < 0.f)
     {
@@ -356,42 +648,101 @@ void ATVACar::Tick(float DeltaSeconds)
     }
     else
     {
-        Speed = FMath::FInterpConstantTo(Speed, 0.f, DT, 320.f);
+        Speed = FMath::FInterpConstantTo(Speed, 0.f, DT, 90.f + FMath::Abs(Speed) * 0.12f);
     }
     Speed = FMath::Clamp(Speed, -560.f, 1950.f);
 
-    const float Turn = Steer * 75.f * FMath::Clamp(Speed / 600.f, -1.f, 1.f) / (1.f + FMath::Abs(Speed) / 2600.f);
+    // natočení předních kol: za rychlosti menší, ať auto neudělá smyk
+    const float MaxSteer = 32.f / (1.f + FMath::Square(Speed / 700.f));
+    SteerAngle = FMath::FInterpTo(SteerAngle, Steer * MaxSteer, DT, 7.f);
+    const float YawRate = Speed / 280.f * FMath::Tan(FMath::DegreesToRadians(SteerAngle)); // rad/s, rozvor 2,8 m
+
     FRotator Rot = GetActorRotation();
-    Rot.Yaw += Turn * DT;
-
+    Rot.Yaw += FMath::RadiansToDegrees(YawRate) * DT;
+    const FRotator Heading(0, Rot.Yaw, 0);
+    const FVector Forward = Heading.Vector(), Right = FRotationMatrix(Heading).GetUnitAxis(EAxis::Y);
     FVector Pos = GetActorLocation();
-    const FVector Forward = FRotator(0, Rot.Yaw, 0).Vector();
-    FVector Next = Pos + Forward * Speed * DT;
+    const float GroundNow = Pos.Z - 97.f;
 
-    // podloží pod přední a zadní nápravou
+    // nárazy: kvádr nad úrovní obrubníků, po stěně se auto sveze, čelní náraz ho zastaví
     FCollisionQueryParams Params(SCENE_QUERY_STAT(TVACar), true, this);
-    auto Ground = [&](const FVector& At, float& Z)
+    const FCollisionShape Shape = FCollisionShape::MakeBox(FVector(225.f, 94.f, 38.f));
+    FVector Move = Forward * Speed * DT;
+    FVector From(Pos.X, Pos.Y, GroundNow + 108.f);
+    for (int32 Pass = 0; Pass < 2 && !Move.IsNearlyZero(0.01f); ++Pass)
     {
         FHitResult Hit;
-        if (GetWorld()->LineTraceSingleByChannel(Hit, At + FVector(0, 0, 80.f), At - FVector(0, 0, 600.f), ECC_WorldStatic, Params))
+        if (!GetWorld()->SweepSingleByProfile(Hit, From, From + Move, Heading.Quaternion(), TEXT("Pawn"), Shape, Params) ||
+            (!Hit.bStartPenetrating && FMath::Abs(Hit.ImpactNormal.Z) > 0.6f))
         {
-            Z = Hit.Location.Z;
-            return true;
+            From += Move;
+            break;
         }
-        return false;
-    };
-    float ZF = Pos.Z - 97.f, ZB = Pos.Z - 97.f;
-    Ground(Next + Forward * 140.f, ZF);
-    Ground(Next - Forward * 140.f, ZB);
-    Next.Z = FMath::FInterpTo(Pos.Z, (ZF + ZB) * 0.5f + 97.f, DT, 15.f);
-    Rot.Pitch = FMath::FInterpTo(Rot.Pitch, FMath::RadiansToDegrees(FMath::Atan2(ZF - ZB, 280.f)), DT, 8.f);
-    Rot.Roll = 0.f;
+        const FVector Wall = FVector(Hit.Normal.X, Hit.Normal.Y, 0).GetSafeNormal();
+        if (Hit.bStartPenetrating)
+        {
+            From += Wall * FMath::Min(Hit.PenetrationDepth + 1.f, 30.f);
+            Speed *= 0.6f;
+            break;
+        }
+        From += Move * FMath::Max(0.f, Hit.Time - 0.02f);
+        const float Head = FMath::Abs(FVector::DotProduct(Forward, Wall));
+        if (Head > 0.75f)
+        {
+            Speed *= -0.18f;
+            break;
+        }
+        Speed *= 1.f - 0.6f * Head;
+        Move = FVector::VectorPlaneProject(Move * (1.f - Hit.Time), Wall);
+    }
+    Pos.X = From.X;
+    Pos.Y = From.Y;
 
-    FHitResult Hit;
-    SetActorRotation(Rot);
-    SetActorLocation(Next, true, &Hit);
-    if (Hit.bBlockingHit && FMath::Abs(Hit.ImpactNormal.Z) < 0.6f)
+    // podloží pod každým kolem; z mostu nebo schodu se padá, na zeď se nevyjíždí
+    float Heights[4] = {GroundNow, GroundNow, GroundNow, GroundNow};
+    int32 Found = 0;
+    for (int32 K = 0; K < 4; ++K)
     {
-        Speed *= -0.15f;
+        const FVector At = Pos + Forward * (K < 2 ? 140.f : -140.f) + Right * (K % 2 ? 84.f : -84.f);
+        FHitResult Hit;
+        if (GetWorld()->LineTraceSingleByChannel(Hit, FVector(At.X, At.Y, GroundNow + 70.f), FVector(At.X, At.Y, GroundNow - 800.f),
+                                                 ECC_WorldStatic, Params))
+        {
+            Heights[K] = Hit.Location.Z;
+            ++Found;
+        }
+    }
+    const float Front = (Heights[0] + Heights[1]) * 0.5f, Back = (Heights[2] + Heights[3]) * 0.5f;
+    const float Target = Found ? (Front + Back) * 0.5f : GroundNow;
+    float Ground = GroundNow;
+    if (Target < GroundNow - 45.f)
+    {
+        VSpeed -= 980.f * DT;
+        Ground = FMath::Max(Target, GroundNow + VSpeed * DT);
+    }
+    else
+    {
+        VSpeed = 0.f;
+        Ground = FMath::FInterpTo(GroundNow, Target, DT, 18.f);
+    }
+    Pos.Z = Ground + 97.f;
+    const float Pitch = FMath::RadiansToDegrees(FMath::Atan2(Front - Back, 280.f));
+    const float Roll = FMath::RadiansToDegrees(FMath::Atan2((Heights[0] + Heights[2] - Heights[1] - Heights[3]) * 0.5f, 168.f));
+    Rot.Pitch = FMath::FInterpTo(Rot.Pitch, FMath::Clamp(Pitch, -25.f, 25.f), DT, 8.f);
+    Rot.Roll = FMath::FInterpTo(Rot.Roll, FMath::Clamp(Roll, -12.f, 12.f), DT, 8.f);
+    SetActorLocationAndRotation(Pos, Rot, false, nullptr, ETeleportType::TeleportPhysics);
+
+    // pérování: v zatáčce se karoserie nakloní ven, při brzdění se předek zhoupne
+    const float Lateral = Speed * YawRate, Forwards = (Speed - OldSpeed) / FMath::Max(DT, 0.001f);
+    Lean = FMath::FInterpTo(Lean, FMath::Clamp(-Lateral / 280.f, -3.5f, 3.5f), DT, 5.f);
+    Dive = FMath::FInterpTo(Dive, FMath::Clamp(Forwards / 900.f, -2.f, 2.f), DT, 5.f);
+    Body->SetRelativeRotation(FRotator(Dive, 0, Lean));
+
+    // kola: otáčí se podle ujeté dráhy, přední se natáčí
+    Spin = FMath::Fmod(Spin + Speed * DT / 36.f, 2.f * PI);
+    for (int32 K = 0; K < Wheels.Num(); ++K)
+    {
+        const FQuat Steering(FVector::UpVector, K < 2 ? FMath::DegreesToRadians(SteerAngle) : 0.f);
+        Wheels[K]->SetRelativeRotation(Steering * FQuat(FVector::RightVector, Spin));
     }
 }

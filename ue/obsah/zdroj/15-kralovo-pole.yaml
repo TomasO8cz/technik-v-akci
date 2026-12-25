@@ -1,0 +1,316 @@
+mestska_cast: Brno-Královo Pole
+nazev: Zkouška u profesora
+tema: Tranzistory a operační zesilovače
+popis: "Studentské rádio chrčí, zámek dílny pálí výstupy a profesor chce vidět, že rozumíš tomu, co zapojuješ. Tranzistor, MOSFET a operační zesilovač."
+obtiznost: 3
+rvp:
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Základní pojmy (vlastnosti a použití elektronických součástek)"
+- "26-41-L/01 Mechanik elektrotechnik, okruh Elektrotechnika: elektronické součástky a obvody"
+cile:
+- "navrhnout tranzistor jako spínač včetně rezistoru do báze a ochranné diody"
+- "vysvětlit pracovní bod, zkreslení a chlazení zesilovače"
+- "spočítat zesílení invertujícího a neinvertujícího zapojení"
+- "použít operační zesilovač jako komparátor s hysterezí"
+postavy:
+  nela: ["Nela", "moderátorka studentského rádia", "#ec4899"]
+  ondra: ["Ondra", "student robotiky", "#22c55e"]
+  profesor: ["Profesor Brázda", "vyučující elektroniky", "#0ea5e9"]
+uvod:
+- marta: "Královo Pole, kampus. Tři zakázky na jednom kopci a všechny mají společného jmenovatele: <b>tranzistor</b>."
+- viktor: "Tři nožičky. Co na tom může být složitého?"
+- marta: "Přesně na to se tě zeptá profesor Brázda. Kdo mu chce sáhnout na přístroje, musí nejdřív odpovědět."
+- viktor: "Zkouška? Dneska?"
+- ty: "Klid. Vezmeme to po pořadě: tranzistor jako <b>spínač</b>, tranzistor jako <b>zesilovač</b> a pak <b>operační zesilovač</b>."
+mise:
+- nazev: Zámek, který pálí čipy
+  klient: Studentská dílna
+  misto: ["studentská dílna", "dílna"]
+  problem: "Relé zámku dveří řídí mikrokontrolér. Už třetímu shořel výstup."
+  temata: ["Tranzistor jako spínač"]
+  rozhovor:
+  - ondra: "Cívku relé jsem připojil mezi plus 12 V a výstup čipu. Třikrát. A třikrát to jednou cvaklo a konec."
+  - ty: "Relé má cívku na 12 V a bere 60 mA. Výstup čipu snese jen 5 V a nanejvýš pár desítek miliampérů. Mezi ně patří <b>tranzistor</b>."
+  - viktor: "Malý proud do <b>báze</b> pustí velký proud z <b>kolektoru</b> do <b>emitoru</b>. Jako když jedním prstem otevřu hydrant."
+  - ty: "Zesílení tranzistoru je aspoň 100, takže do báze stačí 60 mA / 100 = 0,6 mA. Pro jisté sepnutí dáme pětkrát víc, 3 mA."
+  - ondra: "A jak těch 3 mA nastavím?"
+  - ty: "Rezistorem do báze. Na přechodu zůstane 0,7 V, na rezistoru zbytek: (5 V − 0,7 V) / 3 mA = 1 433 Ω. Vezmeme nejbližší nižší z řady E12, 1,2 kΩ."
+  - viktor: "Funguje! Ale co je ta dioda přes cívku, obráceně?"
+  - ty: "Cívka se vypnutí brání a vyrobí napěťovou špičku klidně stovky voltů. <b>Dioda</b> jí dá cestu, kudy se vybije."
+  - ondra: "Takže ty první tři čipy zabila ta špička?"
+  - ty: "Nebo přetížený výstup. Obojí je teď vyřešené. A až budeš spínat ampéry, sáhni po <b>MOSFETu</b>. Ten se řídí napětím, ne proudem."
+  poznamky:
+  - "Tranzistor NPN: malý proud do <b>báze</b> řídí velký proud z <b>kolektoru</b> do <b>emitoru</b>."
+  - "Proudové zesílení: <b>I_C = β · I_B</b> (v katalogu h21E). Jako spínač dej do báze několikrát víc."
+  - "Rezistor do báze: <b>R = (U − 0,7 V) / I_B</b>."
+  - "K cívce stejnosměrného relé nebo motoru patří <b>ochranná dioda</b> v závěrném směru. Ke střídavé cívce ne, tam se dává varistor nebo člen RC."
+  - "<b>MOSFET</b> se řídí napětím mezi vývody gate a source. V sepnutém stavu se chová jako malý odpor."
+  - "Ztráta sepnutého MOSFETu: <b>P = R_DS(on) · I²</b>."
+  - "<b>PWM</b>: tranzistor rychle spíná a vypíná. Jas nebo otáčky určuje poměr doby zapnutí a vypnutí."
+  kroky:
+  - ["Zjistit proud cívky relé", "Napětí děleno odporem cívky."]
+  - ["Spočítat rezistor do báze", "Nezapomeň na těch 0,7 V."]
+  - ["Osadit diodu přes cívku", "Proužek k plusu, ne naopak."]
+  - ["Vyzkoušet zámek", "Cvak. A znovu cvak."]
+  odmena: 3500
+  dokonceno: "Zámek cvaká a čtvrtý čip žije. Ondra mu dal jméno."
+- nazev: Rádio, které chrčí
+  klient: Studentské rádio
+  misto: ["studio studentského rádia", "studio"]
+  problem: "Po výměně koncových tranzistorů zesilovač potichu chrčí a nahlas se přehřívá."
+  temata: ["Tranzistor jako zesilovač"]
+  rozhovor:
+  - nela: "Vyměnili jsme koncové tranzistory za levnější. Potichu to chrčí jako smažené brambůrky a nahlas to po minutě umře."
+  - ty: "Koncový stupeň má dva tranzistory. Jeden zesiluje kladnou půlvlnu, druhý zápornou. Podívám se na průběh."
+  - viktor: "U nuly je v sinusovce schod! Jako by tam kousek chyběl."
+  - ty: "To je <b>přechodové zkreslení</b>. Tranzistor nevede, dokud nemá na bázi asi 0,7 V. Proto se nastavuje malý <b>klidový proud</b>, tomu se říká třída AB."
+  - nela: "A nikdo ho po výměně nenastavil. Super. A proč to nahlas umírá?"
+  - ty: "Teplo. Čip se ohřeje o <b>ztrátový výkon krát tepelný odpor</b>. Tady 20 W · 3 K/W = 60 K, tedy o 60 stupňů víc než okolí. To by měl správný typ vydržet."
+  - viktor: "Jenže tenhle je podezřele lehký. A nápis na něm jde setřít nehtem!"
+  - ty: "Pod ním je jiné označení. Uvnitř je menší čip s horším odvodem tepla. <b>Přeznačené tranzistory</b>."
+  - nela: "Na sáčku byl žlutý blesk. Přišlo mi to roztomilé."
+  - viktor: "Nám už dávno ne. Sáček si bereme."
+  - ty: "Dáme originály od ověřeného dodavatele, teplovodivou podložku a nastavíme klidový proud. A budeš zase znít jako člověk."
+  poznamky:
+  - "Zesílení napětí: <b>A = U₂ / U₁</b>, v decibelech <b>20 · log A</b>."
+  - "<b>Pracovní bod</b> se volí tak, aby se signál neořezával."
+  - "Třída B: malé ztráty, ale <b>přechodové zkreslení</b>. Třída AB ho odstraní malým klidovým proudem."
+  - "Teplota čipu: <b>ϑ = ϑ okolí + P · R tepelný</b>."
+  - "<b>Vazební kondenzátor</b> propustí signál a zadrží stejnosměrné napětí."
+  - "Přeznačená součástka: setřený nápis, jiná váha, podezřelá cena."
+  kroky:
+  - ["Prohlédnout průběh signálu", "Schod u nuly. Kde se vzal?"]
+  - ["Porovnat součástky s originálem", "Váha, potisk, vývody."]
+  - ["Vyměnit tranzistory a podložky", "Čistě, rovně a dotáhnout."]
+  - ["Nastavit klidový proud", "Pomalu, po miliampérech."]
+  odmena: 4000
+  dokonceno: "Rádio vysílá čistě. První písnička byla věnovaná Viktorovi, prý omylem."
+- nazev: Pět voltů z pěti voltů
+  klient: Laboratoř profesora Brázdy
+  misto: ["laboratoř elektroniky", "laboratoř"]
+  problem: "Teploměr ukazuje správně jen do 35 stupňů, potom se číslo zastaví."
+  temata: ["Operační zesilovače"]
+  rozhovor:
+  - profesor: "Snímač dává 10 milivoltů na stupeň, chci z toho 0 až 5 V pro 0 až 50 stupňů. Studenti to postavili a nad 35 stupňů se údaj zasekne."
+  - ty: "Při 50 °C dá snímač 0,5 V. Na 5 V potřebujeme zesílení 5 V / 0,5 V = 10."
+  - viktor: "Zapojení s operačním zesilovačem, signál na plusu. To je <b>neinvertující</b>, zesílení je 1 + R2 / R1."
+  - ty: "R2 je 9 kΩ a R1 je 1 kΩ, tedy 1 + 9 / 1 = 10. Zesílení mají správně. Čím je obvod napájený?"
+  - profesor: "Pěti volty. Z mikrokontroléru, je to po ruce."
+  - ty: "Tady je zakopaný pes. Výstup běžného operačního zesilovače se <b>nedostane až k napájecímu napětí</b>. Zastavil se na 3,5 V a to je právě 35 stupňů."
+  - viktor: "Takže zvednout napájení na 12 V?"
+  - ty: "To by šlo, ale při poruše by mikrokontrolér mohl dostat na vstup víc než svých 5 V. Lepší je typ, který umí výstup <b>až ke kraji</b> napájení."
+  - profesor: "Výborně. A proč mu vůbec dáváme ty rezistory? Vždyť sám zesiluje stotisíckrát."
+  - ty: "Právě proto. Tak velké zesílení je nepřesné a nestálé. <b>Záporná zpětná vazba</b> ho zmenší na hodnotu, kterou určují jen rezistory."
+  - profesor: "A co kdybychom zpětnou vazbu vynechali?"
+  - viktor: "Pak jen porovnává, který vstup je větší. To je <b>komparátor</b>."
+  - profesor: "Kolego Zámku, vy se mi začínáte líbit."
+  poznamky:
+  - "Neinvertující zapojení: <b>A = 1 + R2 / R1</b>."
+  - "Invertující zapojení: <b>A = −R2 / R1</b>, výstup má opačné znaménko."
+  - "<b>Sledovač</b> má zesílení 1 a odděluje zdroj signálu od zátěže."
+  - "Výstup nemůže být větší než napájení. U běžných typů skončí i o <b>1 až 2 V dřív</b>."
+  - "<b>Komparátor</b> porovnává dvě napětí. Hystereze zabrání kmitání kolem prahu."
+  - "Záporná zpětná vazba zmenší zesílení, ale dá mu <b>přesnost a stálost</b>."
+  kroky:
+  - ["Změřit výstup snímače", "Deset milivoltů na stupeň."]
+  - ["Zkontrolovat zesílení", "Jedna plus R2 lomeno R1."]
+  - ["Změřit napájení zesilovače", "Kam až se výstup dostane?"]
+  - ["Vyměnit operační zesilovač", "Typ, který umí až ke kraji."]
+  odmena: 4000
+  dokonceno: "Teploměr měří do padesáti stupňů a profesor si poznamenal vaše jména."
+- nazev: Zkouška
+  klient: Laboratoř profesora Brázdy
+  misto: ["laboratoř elektroniky", "laboratoř"]
+  problem: "Úkol: hlídač teploty, který sám spustí větrák. Od snímače až po motor."
+  temata: ["Tranzistor jako spínač", "Tranzistor jako zesilovač", "Operační zesilovače"]
+  rozhovor:
+  - profesor: "Zadání: když v rozvaděči stoupne teplota na 40 °C, zapne se větrák. A nesmí u toho drnčet."
+  - ty: "Snímač dá při 40 °C napětí 40 · 10 mV = 400 mV. Zesílíme ho desetkrát na 4 V a pošleme do <b>komparátoru</b>."
+  - viktor: "Na druhém vstupu bude dělič nastavený na 4 V. Nad ním zapnout, pod ním vypnout."
+  - profesor: "A když bude teplota přesně na hraně?"
+  - ty: "Přidáme <b>hysterezi</b>. Zapne při 40 °C a vypne až při 36 °C. Mezi tím si obvod pamatuje, co dělal."
+  - viktor: "Větrák bere 2 A, to komparátor nedá. Za něj patří <b>MOSFET</b>. Má 0,05 Ω, takže ztratí jen 0,05 Ω · (2 A)² = 0,2 W."
+  - profesor: "Chladič?"
+  - viktor: "Není potřeba. A k motoru ochrannou diodu, protože má cívky."
+  - profesor: "Zkoušku jste složili oba. A tohle vám patří: celý šuplík tranzistorů, co mi rok vracejí studenti."
+  - ty: "Žlutý blesk na každém sáčku. A razítko: expedice Chrlice."
+  - viktor: "Máme adresu! Teda skoro."
+  poznamky:
+  - "Řetězec: <b>snímač, zesilovač, komparátor, výkonový spínač, spotřebič</b>."
+  - "Hystereze: zapíná a vypíná se při <b>různých</b> hodnotách."
+  - "Stopa: přeznačené tranzistory <b>SidiVolt</b> a razítko „expedice Chrlice“."
+  kroky:
+  - ["Zesílit signál snímače", "Čtyři sta milivoltů na čtyři volty.", "Operační zesilovače"]
+  - ["Nastavit práh komparátoru", "Čtyřicet stupňů, ani o chlup víc.", "Operační zesilovače"]
+  - ["Doplnit hysterezi", "Ať to nedrnčí.", "Operační zesilovače"]
+  - ["Vybrat MOSFET pro větrák", "Dva ampéry, malý odpor.", "Tranzistor jako spínač"]
+  - ["Připojit ochrannou diodu", "Motor má cívky.", "Tranzistor jako spínač"]
+  - ["Zkontrolovat oteplení", "Ruku ne, teploměr ano.", "Tranzistor jako zesilovač"]
+  odmena: 8000
+  dokonceno: "Větrák se rozběhl přesně na čtyřiceti stupních. Viktor má poprvé v životě jedničku."
+otazky:
+  "Tranzistor jako spínač":
+  - o: "Jak se jmenují vývody bipolárního tranzistoru?"
+    s: "Báze, kolektor a emitor"
+    n: ["Gate, drain a source", "Anoda, katoda a řídicí elektroda", "Vstup, výstup a společná zem"]
+    v: "Gate, drain a source má tranzistor MOSFET. Anodu, katodu a řídicí elektrodu má tyristor."
+  - o: "Jak velké napětí je mezi bází a emitorem sepnutého křemíkového tranzistoru NPN?"
+    s: "Asi 0,7 V"
+    n: ["Asi 5 V", "Asi 0,02 V", "Stejné jako napájecí napětí"]
+    v: "Přechod báze a emitor je dioda v propustném směru. Proto se ve výpočtu rezistoru do báze odečítá 0,7 V."
+  - o: "Relé bere 60 mA a tranzistor má proudové zesílení 200. Jaký nejmenší proud musí téct do báze?"
+    s: "0,3 mA"
+    n: ["12 mA", "3 mA", "0,12 mA"]
+    v: "I_B = I_C / β = 60 mA / 200 = 0,3 mA. V praxi se dává několikrát víc, aby tranzistor spolehlivě sepnul."
+    vyp: "60/200"
+    d: 2
+  - o: "Proč se k cívce relé zapojuje dioda v závěrném směru?"
+    s: "Zachytí napěťovou špičku při vypnutí"
+    n: ["Zrychlí přitažení kotvy při zapnutí", "Zmenší proud, který cívka odebírá", "Usměrní napájecí napětí pro cívku"]
+    v: "Při vypnutí se v cívce naindukuje vysoké napětí, které by prorazilo tranzistor. Přes diodu se energie cívky bezpečně vybije."
+  - o: "Do báze má z výstupu 5 V téct 2 mA. Jaký rezistor potřebuješ?"
+    s: "2 150 Ω"
+    n: ["2 500 Ω", "350 Ω", "2 850 Ω"]
+    v: "Na přechodu zůstane 0,7 V, na rezistoru 5 V − 0,7 V = 4,3 V a R = 4,3 V / 0,002 A = 2 150 Ω."
+    vyp: "(5-0.7)/0.002"
+    d: 2
+  - o: "Čím se řídí tranzistor MOSFET?"
+    s: "Napětím mezi vývody gate a source"
+    n: ["Proudem tekoucím do vývodu gate", "Napětím mezi vývody drain a gate", "Proudem tekoucím do báze"]
+    v: "Gate je od kanálu izolovaný tenkou vrstvou oxidu. V ustáleném stavu do něj neteče skoro žádný proud."
+  - o: "MOSFET má v sepnutém stavu odpor 0,02 Ω a teče jím 10 A. Jaký výkon se v něm mění v teplo?"
+    s: "2 W"
+    n: ["0,2 W", "20 W", "500 W"]
+    v: "P = R · I² = 0,02 Ω · (10 A)² = 2 W. Hodnota 0,2 vyjde, když se proud zapomene umocnit."
+    vyp: "0.02*10**2"
+    d: 2
+  - o: "MOSFET potřebuje k plnému otevření 10 V, ale mikrokontrolér dává jen 3,3 V. Co hrozí?"
+    s: "Otevře se jen zčásti a přehřeje se"
+    n: ["Sepne úplně, jen o něco pomaleji", "Prorazí se mu izolace vývodu gate", "Bude vést proud opačným směrem"]
+    v: "Částečně otevřený tranzistor má velký úbytek napětí i velkou ztrátu. Pomůže typ pro logické úrovně nebo budič."
+    d: 2
+  - o: "Bipolární tranzistor je plně sepnutý (v saturaci). Jaké napětí je mezi kolektorem a emitorem?"
+    s: "Několik desetin voltu"
+    n: ["Stejné jako napájecí napětí", "Přesně polovina napájecího napětí", "Několik voltů, stejně jako v zesilovači"]
+    v: "Malé napětí znamená malou ztrátu. Když naměříš volty, tranzistor není plně otevřený a hřeje."
+    d: 2
+  - o: "Jak tranzistor plynule řídí jas LED pásku s malými ztrátami?"
+    s: "Rychle spíná a mění poměr doby zapnutí a vypnutí"
+    n: ["Otevře se napůl a zbylé napětí si nechá", "Mění kmitočet síťového napětí", "Střídavě obrací polaritu pásku"]
+    v: "Tomu se říká pulzně šířková modulace, PWM. Tranzistor je buď úplně sepnutý, nebo úplně vypnutý, a proto málo hřeje."
+    d: 2
+  "Tranzistor jako zesilovač":
+  - o: "Na vstupu zesilovače je 50 mV a na výstupu 2 V. Jaké je napěťové zesílení?"
+    s: "40"
+    n: ["100", "25", "0,025"]
+    v: "A = U₂ / U₁ = 2 V / 0,05 V = 40. Hodnota 0,025 je obrácený podíl."
+    vyp: "2/0.05"
+  - o: "Zesilovač má napěťové zesílení 100. Kolik je to v decibelech?"
+    s: "40 dB"
+    n: ["20 dB", "100 dB", "200 dB"]
+    v: "Pro napětí platí 20 · log A. Logaritmus ze 100 je 2, tedy 20 · 2 = 40 dB."
+    vyp: "20*log10(100)"
+    d: 3
+  - o: "K čemu je vazební kondenzátor na vstupu zesilovače?"
+    s: "Propustí signál a zadrží stejnosměrné napětí"
+    n: ["Propustí stejnosměrné napětí a zadrží signál", "Zvětší zesílení na dvojnásobek", "Ukládá energii pro hlasité tóny"]
+    v: "Stejnosměrné napětí předchozího stupně by posunulo pracovní bod. Kondenzátor pustí dál jen střídavou složku."
+    d: 2
+  - o: "Proč se u zesilovače nastavuje pracovní bod?"
+    s: "Aby měl signál prostor na obě strany a neořezával se"
+    n: ["Aby zesilovač odebíral co největší proud ze zdroje", "Aby se signál zesílil jen v jedné půlvlně", "Aby tranzistor zůstal bez signálu úplně zavřený"]
+    v: "Bez signálu má být výstup zhruba uprostřed rozsahu. Když je moc vysoko nebo nízko, jedna půlvlna narazí na okraj."
+    d: 2
+  - o: "Odkud se bere přechodové zkreslení u zesilovače třídy B?"
+    s: "Kolem nuly nevede ani jeden z tranzistorů"
+    n: ["Oba tranzistory vedou stále naplno", "Reproduktor má příliš velký odpor", "Napájecí napětí je příliš vysoké"]
+    v: "Každý tranzistor potřebuje na bázi asi 0,7 V. Kolem průchodu nulou proto kousek signálu chybí a tiché tóny chrčí."
+    d: 2
+  - o: "Jakou výhodu má zesilovač třídy AB proti třídě A?"
+    s: "Mnohem menší ztráty v klidu a lepší účinnost"
+    n: ["Nemá vůbec žádné zkreslení", "Nepotřebuje chladič ani při plném výkonu", "Vystačí s jediným tranzistorem"]
+    v: "Třída A má v klidu velký trvalý proud a hřeje i potichu. Třída AB má jen malý klidový proud."
+    d: 3
+  - o: "Tranzistor má ztrátu 15 W a tepelný odpor k okolí 4 K/W. Okolí má 25 °C. Jakou teplotu má čip?"
+    s: "85 °C"
+    n: ["60 °C", "100 °C", "40 °C"]
+    v: "Oteplení je 15 · 4 = 60 stupňů a k tomu 25 stupňů okolí, dohromady 85 °C."
+    vyp: "25+15*4"
+    d: 2
+  - o: "K čemu slouží teplovodivá pasta mezi tranzistorem a chladičem?"
+    s: "Vyplní drobné mezery a zlepší odvod tepla"
+    n: ["Přilepí tranzistor, aby nebyl potřeba šroub", "Spojí vodivě kolektor s chladičem", "Pohltí teplo, takže chladič může být menší"]
+    v: "Mezi povrchy zůstává vzduch, a ten teplo vede špatně. Stačí tenká vrstva, tlustá naopak odvod zhorší."
+  - o: "Zesilovač při velké hlasitosti ořezává vrcholy signálu. Proč?"
+    s: "Výstup narazil na napájecí napětí"
+    n: ["Vstupní signál je příliš slabý", "Reproduktor má příliš velkou impedanci", "Klidový proud je nastavený moc nízko"]
+    v: "Výstup nemůže překročit napájení. Ořezaný signál zní ostře a může zničit výškové reproduktory."
+  - o: "Zesilovač má na reproduktoru 8 Ω efektivní napětí 16 V. Jaký výkon mu dodává?"
+    s: "32 W"
+    n: ["2 W", "128 W", "64 W"]
+    v: "P = U² / R = (16 V)² / 8 Ω = 32 W. Proud je přitom 16 V / 8 Ω = 2 A."
+    vyp: "16**2/8"
+    d: 2
+  "Operační zesilovače":
+  - o: "Jaké vlastnosti má ideální operační zesilovač?"
+    s: "Nekonečné zesílení a nekonečný vstupní odpor"
+    n: ["Nekonečné zesílení a nulový vstupní odpor", "Zesílení 1 a nekonečný výstupní odpor", "Nulové zesílení a nulový výstupní odpor"]
+    v: "Do vstupů neteče proud a stačí nepatrný rozdíl napětí. Skutečné typy se ideálu blíží, zesilují třeba stotisíckrát."
+    d: 2
+  - o: "Invertující zesilovač má R1 = 10 kΩ, zpětnovazební R2 = 47 kΩ a na vstupu 0,2 V. Jaké je výstupní napětí?"
+    s: "−0,94 V"
+    n: ["0,94 V", "1,14 V", "−4,7 V"]
+    v: "Zesílení je −47 / 10 = −4,7 a výstup −4,7 · 0,2 V = −0,94 V. Znaménko minus znamená obrácenou polaritu."
+    vyp: "-47/10*0.2"
+    d: 2
+    cas: 120
+  - o: "Neinvertující zesilovač má R1 = 2 kΩ (k zemi) a R2 = 18 kΩ (zpětná vazba). Jaké má zesílení?"
+    s: "10"
+    n: ["9", "−9", "20"]
+    v: "A = 1 + R2 / R1 = 1 + 18 / 2 = 10. Hodnota 9 vyjde, když zapomeneš na jedničku."
+    vyp: "1+18/2"
+    d: 2
+  - o: "K čemu slouží napěťový sledovač?"
+    s: "Oddělí zdroj signálu od zátěže, zesílení má 1"
+    n: ["Zesílí signál tisíckrát a otočí mu polaritu", "Usměrní střídavý signál bez úbytku napětí", "Porovná dvě napětí a sepne výstup"]
+    v: "Má velký vstupní a malý výstupní odpor. Hodí se za snímače a děliče, jejichž napětí by zátěž změnila."
+    d: 2
+  - o: "Operační zesilovač je napájený ±12 V a podle výpočtu má mít na výstupu 20 V. Co naměříš?"
+    s: "Méně než 12 V, výstup je v saturaci"
+    n: ["Přesně 20 V, zesilovač si napětí zvýší", "Přesně 24 V, sečtou se obě větve", "0 V, zesilovač se při chybě vypne"]
+    v: "Výstup nemůže být vyšší než napájení. Běžné typy skončí ještě asi o 1 až 2 V dřív."
+    d: 2
+  - o: "Komparátor má na neinvertujícím vstupu (+) napětí 2 V a na invertujícím vstupu (−) napětí 3 V. Jaký bude výstup?"
+    s: "Nízká úroveň, vyšší napětí je na vstupu (−)"
+    n: ["Vysoká úroveň, vyšší napětí je na vstupu (−)", "Rozdíl obou napětí, tedy 1 V", "Součet obou napětí, tedy 5 V"]
+    v: "Vysoká úroveň nastane, když je napětí na vstupu plus větší než na vstupu minus. Komparátor hodnoty jen porovnává, nepočítá."
+  - o: "Proč se komparátoru přidává hystereze?"
+    s: "Aby výstup nekmital, když je signál blízko prahu"
+    n: ["Aby se práh posouval podle teploty okolí", "Aby výstup reagoval na sebemenší změnu", "Aby se zmenšilo napájecí napětí obvodu"]
+    v: "Zapíná se při jiné hodnotě, než se vypíná. Šum na signálu pak výstup nepřeklápí tam a zpátky."
+    d: 2
+  - o: "Co udělá záporná zpětná vazba se zesilovačem?"
+    s: "Zmenší zesílení, ale ustálí ho a zmenší zkreslení"
+    n: ["Zvětší zesílení a obvod rozkmitá", "Obrátí polaritu výstupního napětí", "Zvětší zkreslení, ale ušetří energii"]
+    v: "Zesílení pak určují jen rezistory, ne vlastnosti čipu a teplota. Kladná vazba naopak vede ke kmitání nebo překlápění."
+    d: 2
+  - o: "K čemu se hodí rozdílový zesilovač?"
+    s: "Zesílit malý rozdíl napětí a potlačit rušení"
+    n: ["Sečíst signály z několika mikrofonů", "Snížit síťové napětí na bezpečnou hodnotu", "Oddělit obvod od sítě kvůli bezpečnosti"]
+    v: "Rušení se naindukuje do obou vodičů stejně, takže se odečte. Používá se u tenzometrů nebo při snímání EKG."
+    d: 3
+  - o: "Součtový invertující zesilovač má všechny rezistory stejné. Na vstupech je 1 V a 2,5 V. Co je na výstupu?"
+    s: "−3,5 V"
+    n: ["3,5 V", "−1,5 V", "−2,5 V"]
+    v: "Každý vstup se zesílí s hodnotou −1 a výsledky se sečtou: −(1 V + 2,5 V) = −3,5 V."
+    vyp: "-(1+2.5)"
+    d: 2
+zaver:
+- marta: "Volal mi profesor. Viktora prý chce za rok na přijímačkách. Co jste mu udělali?"
+- viktor: "Odpověděl jsem dřív, než jsem si stihl vymyslet hloupost."
+- ty: "A máme razítko. SidiVolt posílá zásilky z Chrlic."
+- marta: "Výborně. Tamní železniční spolek zrovna shání někoho na cvičný přejezd. Závory zůstávají nahoře, když mají klesnout."
+zdroje:
+- ["Encyklopedie fyziky: Zesilovač", "http://fyzika.jreichl.com/main.article/view/349-zesilovac"]
+- ["Wikipedie: Bipolární tranzistor", "https://cs.wikipedia.org/wiki/Bipol%C3%A1rn%C3%AD_tranzistor"]
+- ["Wikipedie: MOSFET", "https://cs.wikipedia.org/wiki/MOSFET"]
+- ["Wikipedie: Operační zesilovač", "https://cs.wikipedia.org/wiki/Opera%C4%8Dn%C3%AD_zesilova%C4%8D"]

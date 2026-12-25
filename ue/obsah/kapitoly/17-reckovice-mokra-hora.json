@@ -1,0 +1,1054 @@
+{
+ "id": "17-reckovice-mokra-hora",
+ "poradi": 13,
+ "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
+ "nazev": "Skleník řízený čipem",
+ "tema": "Mikrokontroléry a senzory",
+ "popis": "Ve skleníku s orchidejemi se svítí, topí i zalévá, všechno najednou. Vstupy a výstupy čipu, A/D převodník, senzory, sběrnice a chyby v programu.",
+ "obtiznost": 3,
+ "rvp": [
+  "26-45-M/01 Telekomunikace, okruh Telekomunikační technika: mikroprocesorová technika",
+  "26-41-M/01 Elektrotechnika, okruh Elektrotechnická měření: měření neelektrických veličin"
+ ],
+ "cile": [
+  "ošetřit vstupy a výstupy mikrokontroléru",
+  "přepočítat údaj A/D převodníku na napětí a fyzikální veličinu",
+  "vybrat a zkalibrovat senzor",
+  "vysvětlit sběrnice UART, I²C a SPI a najít typické chyby programu"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "alena",
+   "jmeno": "Alena",
+   "role": "zahradnice",
+   "barva": "#16a34a"
+  },
+  {
+   "klic": "tonda",
+   "jmeno": "Tonda",
+   "role": "správce komunitní zahrady",
+   "barva": "#a16207"
+  },
+  {
+   "klic": "mia",
+   "jmeno": "Mia",
+   "role": "programátorka",
+   "barva": "#8b5cf6"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Řečkovice. Alena pěstuje orchideje a od včerejška jí skleník dělá, co chce. Světla, topení, voda, všechno najednou."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Orchideje mají diskotéku."
+  },
+  {
+   "kdo": "marta",
+   "text": "A Alena účet. Řídí to krabička s <b>mikrokontrolérem</b>. Hádejte odkud."
+  },
+  {
+   "kdo": "ty",
+   "text": "Z prázdného skladu v Chrlicích."
+  },
+  {
+   "kdo": "marta",
+   "text": "Podívejte se na <b>vstupy, senzory i program</b>. A pozor, voda a elektřina pod jednou střechou."
+  }
+ ],
+ "mise": [
+  {
+   "id": "17-m1",
+   "nazev": "Všechno najednou",
+   "klient": "Skleník Orchidea",
+   "misto": {
+    "popis": "skleník s orchidejemi",
+    "typ": "skleník",
+    "ulice": "Pod zahradami",
+    "lat": 49.258678,
+    "lon": 16.592531,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
+    "zastavka": {
+     "nazev": "Mokrá Hora",
+     "metru": 120,
+     "linky": [
+      "70"
+     ]
+    }
+   },
+   "problem": "Relé v řídicí krabičce spínají náhodně, i když se nikdo ničeho nedotýká.",
+   "temata": [
+    "Vstupy a výstupy"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "alena",
+     "text": "Stačí projít kolem a zapne se voda. Přísahám, že jsem se tlačítek ani nedotkla."
+    },
+    {
+     "kdo": "ty",
+     "text": "Tlačítka spojují vstup čipu se zemí. Ale když jsou puštěná, vstup není připojený <b>nikam</b>. Visí ve vzduchu a chytá rušení jako anténa."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Takže čip vidí náhodně nuly a jedničky."
+    },
+    {
+     "kdo": "ty",
+     "text": "Ano. Patří tam <b>pull-up</b>, rezistor třeba 10 kΩ k napájení. V klidu drží jedničku, stisk ji stáhne na nulu."
+    },
+    {
+     "kdo": "alena",
+     "text": "Tak jednoduché? A proč ten jas světel nejde nastavit?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Otočný knoflík dává napětí a čip ho měří <b>A/D převodníkem</b>. Má deset bitů, takže rozliší 1 024 hodnot."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Teď ukazuje 614. To je 614 / 1024 · 5 V = 3 V. To přece funguje!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Měření ano. Výstup ale umí jen zapnuto a vypnuto. Jas se řídí pomocí <b>PWM</b>: rychle zapínáš a vypínáš a měníš poměr."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Při 12 V a střídě 40 procent je průměr 0,4 · 12 V = 4,8 V."
+    },
+    {
+     "kdo": "alena",
+     "text": "Orchideje děkují. Diskotéka skončila."
+    }
+   ],
+   "poznamky": [
+    "Nezapojený vstup má <b>neurčitý stav</b>. Pomůže rezistor pull-up nebo pull-down.",
+    "<b>A/D převodník</b>: n bitů = 2ⁿ hodnot. Napětí = údaj / 2ⁿ · referenční napětí.",
+    "<b>PWM</b>: průměrné napětí = střída · napájecí napětí.",
+    "Výstup čipu dá jen <b>jednotky až desítky miliampérů</b>. Pro relé a motory je tranzistor.",
+    "Čip na 3,3 V nemusí snést 5 V na vstupu. Pomůže dělič nebo převodník úrovní.",
+    "Vzorkovací kmitočet musí být <b>větší než dvojnásobek</b> nejvyššího kmitočtu signálu."
+   ],
+   "kroky": [
+    {
+     "nazev": "Změřit napětí na vstupech",
+     "hlaska": "Volty si dělají, co chtějí.",
+     "tema": "Vstupy a výstupy"
+    },
+    {
+     "nazev": "Doplnit rezistory pull-up",
+     "hlaska": "Deset kiloohmů klidu.",
+     "tema": "Vstupy a výstupy"
+    },
+    {
+     "nazev": "Zkontrolovat A/D převodník",
+     "hlaska": "Otoč knoflíkem a sleduj číslo.",
+     "tema": "Vstupy a výstupy"
+    },
+    {
+     "nazev": "Nastavit PWM pro světla",
+     "hlaska": "Čtyřicet procent stačí.",
+     "tema": "Vstupy a výstupy"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Tlačítka poslouchají a světla svítí tak, jak si Alena přeje."
+  },
+  {
+   "id": "17-m2",
+   "nazev": "Půda, která lže",
+   "klient": "Komunitní zahrada",
+   "misto": {
+    "popis": "komunitní zahrada u arboreta",
+    "typ": "zahrada",
+    "ulice": "třída Generála Píky",
+    "lat": 49.21591,
+    "lon": 16.615161,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Královo Pole",
+    "zastavka": {
+     "nazev": "Bieblova",
+     "metru": 40,
+     "linky": [
+      "7",
+      "9"
+     ]
+    },
+    "cesta": {
+     "minut": 36,
+     "useky": [
+      {
+       "linka": "70",
+       "typ": "autobus",
+       "z": "Mokrá Hora",
+       "do": "Královo Pole, nádraží",
+       "minut": 11
+      },
+      {
+       "linka": "72",
+       "typ": "autobus",
+       "z": "Královo Pole, nádraží",
+       "do": "Halasovo náměstí",
+       "minut": 7
+      },
+      {
+       "linka": "7",
+       "typ": "tramvaj",
+       "z": "Halasovo náměstí",
+       "do": "Bieblova",
+       "minut": 2
+      }
+     ]
+    }
+   },
+   "problem": "Alenin známý Tonda má zahradu až u arboreta v Černých Polích. Závlaha tam běží i v dešti, protože čidlo pořád hlásí suchou půdu.",
+   "temata": [
+    "Senzory"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "tonda",
+     "text": "Rajčata plavou. Čidlo hlásí sucho a čerpadlo jede. Přitom stojím po kotníky v bahně."
+    },
+    {
+     "kdo": "ty",
+     "text": "Čidlo měří <b>odpor</b> půdy mezi dvěma hroty. Mokrá vede líp, suchá hůř. Vytáhnu ho."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Jeden hrot je skoro pryč! Jako by ho něco sežralo."
+    },
+    {
+     "kdo": "ty",
+     "text": "<b>Elektrolýza</b>. Čidlo bylo pořád pod stejnosměrným napětím a kov se rozpouštěl. Odpor rostl a čip si myslel, že je sucho."
+    },
+    {
+     "kdo": "tonda",
+     "text": "Co s tím? Měnit ho každý měsíc?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Dáme <b>kapacitní</b> čidlo. Kov je pod lakem a nedotýká se půdy. Měří se, jak půda mění kapacitu."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A jaká vlhkost odpovídá 2 voltům?"
+    },
+    {
+     "kdo": "ty",
+     "text": "To zjistíme <b>kalibrací</b>. V suché půdě dává 2,8 V, ve vodou nasycené 1,2 V. Mezi tím to vezmeme přímkou."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Takže 2 V jsou přesně uprostřed, 50 procent. Čím menší napětí, tím víc vody."
+    },
+    {
+     "kdo": "ty",
+     "text": "A zalévat budeme pod 30 procent a přestaneme na 50. <b>Hysterezi</b> už znáš."
+    },
+    {
+     "kdo": "tonda",
+     "text": "Rajčata si oddechla. A já si jdu koupit holínky."
+    }
+   ],
+   "poznamky": [
+    "<b>NTC termistor</b>: s teplotou odpor klesá. <b>Pt100</b>: odpor roste, při 0 °C má 100 Ω.",
+    "<b>Fotorezistor</b>: na světle odpor klesne.",
+    "Odporové čidlo vlhkosti pod stejnosměrným napětím <b>koroduje</b>, kapacitní vydrží déle.",
+    "<b>Kalibrace</b>: změř dva známé body a mezi nimi veď přímku.",
+    "Smyčka <b>4 až 20 mA</b>: 4 mA je začátek rozsahu, 0 mA znamená přerušený vodič.",
+    "<b>Rozlišení</b> není přesnost. Dvě desetinná místa mohou být klidně špatně."
+   ],
+   "kroky": [
+    {
+     "nazev": "Vytáhnout a prohlédnout čidlo",
+     "hlaska": "Kam zmizel hrot?",
+     "tema": "Senzory"
+    },
+    {
+     "nazev": "Osadit kapacitní čidlo",
+     "hlaska": "Kov pod lakem, klid v půdě.",
+     "tema": "Senzory"
+    },
+    {
+     "nazev": "Zkalibrovat sucho a mokro",
+     "hlaska": "Dva body, jedna přímka.",
+     "tema": "Senzory"
+    },
+    {
+     "nazev": "Nastavit meze zalévání",
+     "hlaska": "Třicet zapnout, padesát vypnout.",
+     "tema": "Senzory"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Závlaha za deště mlčí a rajčata přestala plavat."
+  },
+  {
+   "id": "17-m3",
+   "nazev": "Dva na jedné adrese",
+   "klient": "Skleník Orchidea",
+   "misto": {
+    "popis": "skleník s orchidejemi",
+    "typ": "skleník",
+    "ulice": "Pod zahradami",
+    "lat": 49.258678,
+    "lon": 16.592531,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
+    "zastavka": {
+     "nazev": "Mokrá Hora",
+     "metru": 120,
+     "linky": [
+      "70"
+     ]
+    },
+    "cesta": {
+     "minut": 36,
+     "useky": [
+      {
+       "linka": "7",
+       "typ": "tramvaj",
+       "z": "Bieblova",
+       "do": "Halasovo náměstí",
+       "minut": 2
+      },
+      {
+       "linka": "44",
+       "typ": "autobus",
+       "z": "Halasovo náměstí",
+       "do": "Semilasso",
+       "minut": 8
+      },
+      {
+       "linka": "70",
+       "typ": "autobus",
+       "z": "Semilasso",
+       "do": "Mokrá Hora",
+       "minut": 11
+      }
+     ]
+    }
+   },
+   "problem": "Jedno čidlo ukazuje 22 stupňů, druhé 25 a připojená obě najednou 16.",
+   "temata": [
+    "Program a sběrnice"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "mia",
+     "text": "Program jsem prošla třikrát. Samostatně každé čidlo funguje, spolu ukazují nesmysl. Šestnáct stupňů tu nikdy nebylo."
+    },
+    {
+     "kdo": "ty",
+     "text": "Obě visí na stejných dvou vodičích <b>SDA a SCL</b>, to je sběrnice <b>I²C</b>. Každé zařízení tu má mít vlastní <b>adresu</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A tahle dvě mají stejnou. Takže mluví přes sebe!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Linka je v klidu v jedničce, zařízení ji jen stahují k nule. Kdo pošle nulu, vyhraje. Je to jako hradlo AND."
+    },
+    {
+     "kdo": "viktor",
+     "text": "22 je 10110, 25 je 11001. Společné jedničky… 10000. To je 16! Hádanka vyřešená."
+    },
+    {
+     "kdo": "mia",
+     "text": "Tak na tohle bych nepřišla. Na destičce je propojka A0, přepnu adresu."
+    },
+    {
+     "kdo": "ty",
+     "text": "A ještě něco. Mačkám STOP a minutu se nic neděje."
+    },
+    {
+     "kdo": "mia",
+     "text": "Program po každém měření čeká minutu. Aha. A během té minuty <b>neslyší nic</b>."
+    },
+    {
+     "kdo": "ty",
+     "text": "Nech ho běžet dokola a jen se dívej na hodiny, jestli už uplynula minuta. Tlačítko pak stihne vždycky."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A když se program zasekne úplně?"
+    },
+    {
+     "kdo": "mia",
+     "text": "Na to je <b>watchdog</b>. Hlídač, který čip restartuje, když se mu program přestane hlásit."
+    }
+   ],
+   "poznamky": [
+    "<b>UART</b>: TX jednoho zařízení na RX druhého, společná zem, stejná rychlost.",
+    "<b>I²C</b>: dva vodiče SDA a SCL, každé zařízení má <b>adresu</b>, linky drží rezistory pull-up.",
+    "<b>SPI</b>: rychlejší, zařízení se vybírá vodičem <b>chip select</b>.",
+    "Dlouhé čekání v programu <b>zastaví všechno</b> ostatní. Lepší je hlídat čas.",
+    "<b>Watchdog</b> restartuje zaseknutý program.",
+    "Po zapnutí nejdřív nastav výstupy do <b>bezpečného stavu</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Vypsat adresy na sběrnici",
+     "hlaska": "Dvě čidla, jedna adresa.",
+     "tema": "Program a sběrnice"
+    },
+    {
+     "nazev": "Přepnout propojku A0",
+     "hlaska": "A hned se nehádají.",
+     "tema": "Program a sběrnice"
+    },
+    {
+     "nazev": "Odstranit čekání z programu",
+     "hlaska": "STOP musí být slyšet hned.",
+     "tema": "Program a sběrnice"
+    },
+    {
+     "nazev": "Zapnout watchdog",
+     "hlaska": "Hlídač nikdy nespí.",
+     "tema": "Program a sběrnice"
+    }
+   ],
+   "odmena": 4000,
+   "dokonceno": "Čidla ukazují 22 a 25 stupňů a tlačítko STOP reaguje okamžitě."
+  },
+  {
+   "id": "17-m4",
+   "nazev": "Voda a proud",
+   "klient": "Skleník Orchidea",
+   "misto": {
+    "popis": "skleník s orchidejemi",
+    "typ": "skleník",
+    "ulice": "Pod zahradami",
+    "lat": 49.258678,
+    "lon": 16.592531,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Řečkovice a Mokrá Hora",
+    "zastavka": {
+     "nazev": "Mokrá Hora",
+     "metru": 120,
+     "linky": [
+      "70"
+     ]
+    }
+   },
+   "problem": "Celý systém se má spustit naostro. Předtím je potřeba prověřit úplně všechno.",
+   "temata": [
+    "Vstupy a výstupy",
+    "Senzory",
+    "Program a sběrnice"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "alena",
+     "text": "Zítra mi přijde sto nových orchidejí. Bude to připravené?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Projdeme to po pořadě: senzory, vstupy, program a výstupy. A co se stane, když vypadne proud."
+    },
+    {
+     "kdo": "mia",
+     "text": "Po startu program nejdřív všechno vypne a teprve potom čte čidla. Přesně podle vás."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A když se přeruší kabel k teploměru?"
+    },
+    {
+     "kdo": "mia",
+     "text": "Hodnota mimo rozsah znamená poruchu. Topení se vypne a Aleně pípne telefon."
+    },
+    {
+     "kdo": "ty",
+     "text": "Výborně. Zbývá strana 230 V. Čerpadlo stojí u vody, takže před ním musí být <b>proudový chránič</b>. Alenko, kde je?"
+    },
+    {
+     "kdo": "alena",
+     "text": "Tady v rozvaděči. Přidal ho ten pán, co prodal krabičku. Prý grátis."
+    },
+    {
+     "kdo": "ty",
+     "text": "Stisknu tlačítko TEST. Má okamžitě vypnout."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Nic. Zkus to znovu. Pořád nic! A má na sobě žlutý blesk."
+    },
+    {
+     "kdo": "ty",
+     "text": "Hlavní vypínač dolů. Hned. Dokud elektrotechnik nenamontuje pořádný chránič, <b>nikdo nezapne</b> čerpadlo ani světla."
+    },
+    {
+     "kdo": "alena",
+     "text": "On jich prý prodal plnou dodávku. Kam, to neřekl. Že prý je všechno na jejich e-shopu."
+    }
+   ],
+   "poznamky": [
+    "Hodnota čidla mimo rozsah = <b>porucha</b>. Program musí přejít do bezpečného stavu.",
+    "Spotřebiče u vody potřebují <b>proudový chránič</b>. Tlačítko TEST musí vypnout hned.",
+    "Stopa: chránič <b>SidiVolt</b>, který nevypíná. Kam jely další, ví jen jejich <b>e-shop</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Porovnat čidla s teploměrem",
+     "hlaska": "Sedí na půl stupně?",
+     "tema": "Senzory"
+    },
+    {
+     "nazev": "Prověřit všechny vstupy",
+     "hlaska": "Nic nevisí ve vzduchu.",
+     "tema": "Vstupy a výstupy"
+    },
+    {
+     "nazev": "Zkusit výpadek napájení",
+     "hlaska": "Po startu má být klid.",
+     "tema": "Program a sběrnice"
+    },
+    {
+     "nazev": "Odpojit čidlo za provozu",
+     "hlaska": "Pozná to program?",
+     "tema": "Program a sběrnice"
+    },
+    {
+     "nazev": "Zkontrolovat spínání výstupů",
+     "hlaska": "Tranzistor, dioda, relé.",
+     "tema": "Vstupy a výstupy"
+    },
+    {
+     "nazev": "Zkalibrovat vlhkoměr",
+     "hlaska": "Dva body, zase ta přímka.",
+     "tema": "Senzory"
+    }
+   ],
+   "odmena": 8000,
+   "dokonceno": "Elektrotechnik vyměnil chránič, nový vypnul na první stisk. Sto orchidejí může přijet."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "marta",
+   "text": "Chránič, který nechrání. To už není levný šmejd, to může někoho zabít."
+  },
+  {
+   "kdo": "ty",
+   "text": "Alena měla štěstí, že jsme zkusili tlačítko TEST. Ale kdo má ty ostatní?"
+  },
+  {
+   "kdo": "viktor",
+   "text": "To ví jen jejich e-shop. A ten běží někde v síti…"
+  },
+  {
+   "kdo": "marta",
+   "text": "Inspekce už varuje domovníky po celém Brně. My půjdeme po síti. A na sítě máme, jak víte, odborníka. Viď, Viktore?"
+  },
+  {
+   "kdo": "viktor",
+   "text": "Budu toho litovat, že?"
+  }
+ ],
+ "otazky": [
+  {
+   "id": "17-a01",
+   "tema": "Vstupy a výstupy",
+   "text": "Co dělá A/D převodník?",
+   "moznosti": [
+    "Převádí napětí na číslo",
+    "Převádí číslo na napětí",
+    "Převádí střídavý proud na stejnosměrný",
+    "Převádí bity na sériovou linku"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Čip umí počítat jen s čísly. Opačný převod, z čísla na napětí, dělá převodník D/A.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "17-a02",
+   "tema": "Vstupy a výstupy",
+   "text": "Kolik různých hodnot rozliší desetibitový A/D převodník?",
+   "moznosti": [
+    "1 024",
+    "1 000",
+    "100",
+    "512"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Je to 2¹⁰ = 1 024, tedy čísla od 0 do 1 023.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "2**10"
+  },
+  {
+   "id": "17-a03",
+   "tema": "Vstupy a výstupy",
+   "text": "Desetibitový převodník s referencí 5 V ukazuje 512. Jaké napětí měří?",
+   "moznosti": [
+    "2,5 V",
+    "5,12 V",
+    "0,512 V",
+    "1,25 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "512 / 1024 · 5 V = 2,5 V. Údaj je přesně v polovině rozsahu.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "512/1024*5"
+  },
+  {
+   "id": "17-a04",
+   "tema": "Vstupy a výstupy",
+   "text": "Dvanáctibitový převodník má referenci 3,3 V. Jak velký je nejmenší krok?",
+   "moznosti": [
+    "Asi 0,8 mV",
+    "Asi 3,2 mV",
+    "Asi 8 mV",
+    "Asi 0,3 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Hodnot je 2¹² = 4 096 a 3,3 V / 4096 = 0,000806 V, tedy asi 0,8 mV. Krok 3,2 mV by měl převodník desetibitový.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "3.3/4096*1000"
+  },
+  {
+   "id": "17-a05",
+   "tema": "Vstupy a výstupy",
+   "text": "Vstup čipu není nikam připojený. Jaký stav program přečte?",
+   "moznosti": [
+    "Neurčitý, může se náhodně měnit",
+    "Vždy nulu, protože tam není napětí",
+    "Vždy jedničku, protože je to vstup",
+    "Hodnotu, která tam byla naposledy"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vstup má obrovský odpor a chytá rušení z okolí. Definovaný stav mu dá rezistor pull-up nebo pull-down.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "17-a06",
+   "tema": "Vstupy a výstupy",
+   "text": "K čemu je rezistor pull-up u tlačítka, které spojuje vstup se zemí?",
+   "moznosti": [
+    "Drží vstup v jedničce, když tlačítko nikdo netiskne",
+    "Omezuje proud, který teče do tlačítka z čipu",
+    "Drží vstup v nule, když tlačítko nikdo netiskne",
+    "Zesiluje signál z tlačítka na 5 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Po stisku se vstup spojí se zemí a přečte se nula. Mnoho čipů má pull-up uvnitř, stačí ho zapnout v programu.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "17-a07",
+   "tema": "Vstupy a výstupy",
+   "text": "PWM se střídou 25 % spíná napětí 12 V. Jaké je průměrné napětí na zátěži?",
+   "moznosti": [
+    "3 V",
+    "12 V",
+    "9 V",
+    "0,25 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Průměr je 0,25 · 12 V = 3 V. Ve skutečnosti je na zátěži vždy buď 12 V, nebo nula.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "0.25*12"
+  },
+  {
+   "id": "17-a08",
+   "tema": "Vstupy a výstupy",
+   "text": "Proč se motorek nepřipojuje přímo na výstup mikrokontroléru?",
+   "moznosti": [
+    "Výstup dá jen malý proud a mohl by se zničit",
+    "Motorek by z výstupu dostal příliš velké napětí",
+    "Výstup dává jen pulzy, motorek chce stálé napětí",
+    "Motorek by se točil opačným směrem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Výstup zvládne jen jednotky až desítky miliampérů. Motor potřebuje tranzistor nebo budič a ochrannou diodu.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "17-a09",
+   "tema": "Vstupy a výstupy",
+   "text": "Signál obsahuje kmitočty do 100 Hz. Jak rychle ho musíš nejméně vzorkovat?",
+   "moznosti": [
+    "Víc než 200krát za sekundu",
+    "Víc než 50krát za sekundu",
+    "Přesně 100krát za sekundu",
+    "Stačí jednou za sekundu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vzorkovací kmitočet musí být větší než dvojnásobek nejvyššího kmitočtu signálu: 2 · 100 Hz = 200 Hz. Jinak vznikne falešný průběh.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vypocet": "2*100"
+  },
+  {
+   "id": "17-a10",
+   "tema": "Vstupy a výstupy",
+   "text": "Čidlo dává signál 5 V, ale čip i jeho vstupy snesou nejvýš 3,3 V. Co uděláš?",
+   "moznosti": [
+    "Zapojím dělič napětí nebo převodník úrovní",
+    "Připojím čidlo přímo, rozdíl je malý",
+    "Zvýším napájení čipu na 5 V",
+    "Zapojím do série s čidlem kondenzátor"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vyšší napětí může vstup zničit hned nebo až časem. V dokumentaci čipu je největší dovolené napětí na vstupu.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "17-b01",
+   "tema": "Senzory",
+   "text": "Jak se chová termistor NTC, když se zahřívá?",
+   "moznosti": [
+    "Jeho odpor klesá",
+    "Jeho odpor roste",
+    "Jeho odpor se nemění",
+    "Začne vyrábět napětí"
+   ],
+   "spravna": 0,
+   "vysvetleni": "NTC znamená záporný teplotní součinitel. U typu PTC odpor naopak roste, napětí vyrábí termočlánek.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "17-b02",
+   "tema": "Senzory",
+   "text": "Jaký odpor má platinové čidlo Pt100 při 0 °C?",
+   "moznosti": [
+    "100 Ω",
+    "0 Ω",
+    "1 000 Ω",
+    "138,5 Ω"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Odtud má své jméno. S teplotou odpor roste, při 100 °C je to asi 138,5 Ω.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "17-b03",
+   "tema": "Senzory",
+   "text": "Termistor 10 kΩ (při 25 °C) je v děliči s rezistorem 10 kΩ na 5 V. Jaké napětí je při 25 °C ve středu?",
+   "moznosti": [
+    "2,5 V",
+    "5 V",
+    "0,5 V",
+    "3,3 V"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Oba odpory jsou stejné, takže se napětí rozdělí napůl: 5 V · 10 / 20 = 2,5 V.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "5*10/(10+10)"
+  },
+  {
+   "id": "17-b04",
+   "tema": "Senzory",
+   "text": "Čidlo s výstupem 4 až 20 mA měří 0 až 100 °C. Naměříš 12 mA. Jaká je teplota?",
+   "moznosti": [
+    "50 °C",
+    "60 °C",
+    "75 °C",
+    "12 °C"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Rozpětí je 16 mA a jsi 8 mA nad začátkem, tedy v polovině: (12 − 4) / 16 · 100 = 50 °C. Hodnota 60 vyjde, když zapomeneš na počáteční 4 mA.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "(12-4)/(20-4)*100"
+  },
+  {
+   "id": "17-b05",
+   "tema": "Senzory",
+   "text": "Proč proudová smyčka začíná na 4 mA, a ne na nule?",
+   "moznosti": [
+    "Nulový proud pak prozradí přerušený vodič",
+    "Proud pod 4 mA nejde ničím změřit",
+    "Čidlo by jinak ukazovalo záporné hodnoty",
+    "Šetří se tím energie napájecího zdroje"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při 0 mA systém ví, že jde o poruchu, a ne o nejnižší hodnotu. Těmi 4 mA se navíc může čidlo napájet.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "17-b06",
+   "tema": "Senzory",
+   "text": "Proč odporové čidlo vlhkosti půdy trvale pod stejnosměrným napětím brzy měří špatně?",
+   "moznosti": [
+    "Elektrolýza rozpouští jeho kovové hroty",
+    "Půda se elektřinou postupně vysuší",
+    "Hroty se nabijí jako kondenzátor a drží napětí",
+    "Napětí vytlačí vodu od hrotů pryč"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Pomůže napájet ho jen krátce při měření, nebo zvolit kapacitní čidlo, které má kov pod ochrannou vrstvou.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "17-b07",
+   "tema": "Senzory",
+   "text": "Čidlo vlhkosti dává v suché půdě 2,8 V (0 %) a v mokré 1,2 V (100 %). Jaká vlhkost odpovídá napětí 1,6 V?",
+   "moznosti": [
+    "75 %",
+    "25 %",
+    "57 %",
+    "40 %"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Od sucha kleslo napětí o 1,2 V z celkových 1,6 V: (2,8 − 1,6) / (2,8 − 1,2) = 0,75, tedy 75 %.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "(2.8-1.6)/(2.8-1.2)*100"
+  },
+  {
+   "id": "17-b08",
+   "tema": "Senzory",
+   "text": "Teploměr ukazuje 23,47 °C a výrobce udává přesnost ±0,5 °C. Co z toho plyne?",
+   "moznosti": [
+    "Skutečná teplota je mezi 22,97 a 23,97 °C",
+    "Skutečná teplota je přesně 23,47 °C",
+    "Čidlo nepozná změnu menší než 0,5 °C",
+    "Skutečná teplota je nejméně 23,47 °C"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Počet desetinných míst je rozlišení, ne přesnost. Malou změnu čidlo ukáže, ale absolutní hodnota může být o půl stupně vedle.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "17-b09",
+   "tema": "Senzory",
+   "text": "Co se stane s odporem fotorezistoru, když na něj posvítíš?",
+   "moznosti": [
+    "Klesne",
+    "Vzroste",
+    "Nezmění se",
+    "Klesne jen při červeném světle"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Světlo uvolní v polovodiči další nosiče náboje. Ve tmě má třeba megaohm, na světle jen stovky ohmů až kiloohmy.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "17-b10",
+   "tema": "Senzory",
+   "text": "Ultrazvukovému čidlu se ozvěna vrátí za 5 ms. Zvuk letí 343 m/s. Jak daleko je překážka?",
+   "moznosti": [
+    "Asi 0,86 m",
+    "Asi 1,7 m",
+    "Asi 0,17 m",
+    "Asi 3,4 m"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zvuk letí tam i zpátky, proto se dráha dělí dvěma: 343 · 0,005 / 2 = 0,86 m.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "343*0.005/2"
+  },
+  {
+   "id": "17-c01",
+   "tema": "Program a sběrnice",
+   "text": "Jak propojíš dvě zařízení přes UART?",
+   "moznosti": [
+    "TX jednoho na RX druhého a spojit země",
+    "TX na TX, RX na RX a spojit země",
+    "TX jednoho na RX druhého, zem není potřeba",
+    "Všechny vodiče spojit do jednoho bodu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Co jedno zařízení vysílá, musí druhé přijímat. Obě také musí mít nastavenou stejnou rychlost.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "17-c02",
+   "tema": "Program a sběrnice",
+   "text": "Které dva signálové vodiče má sběrnice I²C?",
+   "moznosti": [
+    "SDA a SCL",
+    "TX a RX",
+    "MOSI a MISO",
+    "VCC a GND"
+   ],
+   "spravna": 0,
+   "vysvetleni": "SDA nese data, SCL hodiny. TX a RX patří k UART, MOSI a MISO ke sběrnici SPI.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "17-c03",
+   "tema": "Program a sběrnice",
+   "text": "Dvě čidla na jedné sběrnici I²C mají stejnou adresu. Co se stane?",
+   "moznosti": [
+    "Odpovídají obě najednou a data se pomíchají",
+    "Odpoví jen to, které je blíž k čipu",
+    "Čip jim sám přidělí nové adresy",
+    "Čidla se při odpovídání pravidelně střídají"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Čip nepozná, že mluví dvě. Pomůže propojka pro změnu adresy, druhá sběrnice nebo přepínač sběrnice.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "17-c04",
+   "tema": "Program a sběrnice",
+   "text": "Proč potřebuje sběrnice I²C rezistory k napájení (pull-up)?",
+   "moznosti": [
+    "Zařízení linku jen stahují k nule, jedničku dělá rezistor",
+    "Bez rezistorů by se vodiče po chvíli přehřály",
+    "Rezistory určují adresy jednotlivých zařízení",
+    "Rezistory snižují napětí linky na úroveň čidel"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Díky tomu se nemohou poprat dva výstupy, z nichž jeden dává jedničku a druhý nulu. Bez rezistorů by linka nikdy nešla do jedničky.",
+   "obtiznost": 3,
+   "cas": 60
+  },
+  {
+   "id": "17-c05",
+   "tema": "Program a sběrnice",
+   "text": "K čemu slouží na sběrnici SPI vodič chip select?",
+   "moznosti": [
+    "Vybírá zařízení, které má komunikovat",
+    "Určuje rychlost hodinového signálu",
+    "Napájí všechna připojená zařízení",
+    "Přenáší data směrem k čipu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Každé zařízení má svůj vlastní. Ostatní, která vybraná nejsou, provoz na lince ignorují.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "17-c06",
+   "tema": "Program a sběrnice",
+   "text": "UART běží rychlostí 9 600 b/s a na jeden znak potřebuje 10 bitů. Kolik znaků přenese za sekundu?",
+   "moznosti": [
+    "960",
+    "9 600",
+    "1 200",
+    "96 000"
+   ],
+   "spravna": 0,
+   "vysvetleni": "9 600 / 10 = 960 znaků. K osmi datovým bitům se přidává start bit a stop bit.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "9600/10"
+  },
+  {
+   "id": "17-c07",
+   "tema": "Program a sběrnice",
+   "text": "Co dělá watchdog v mikrokontroléru?",
+   "moznosti": [
+    "Restartuje čip, když se program zasekne",
+    "Hlídá, aby do čipu nikdo nenahrál jiný program",
+    "Měří teplotu čipu a vypne ho při přehřátí",
+    "Zálohuje program do druhé paměti"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Program se mu musí pravidelně hlásit. Když to nestihne, watchdog ho pokládá za zaseknutý a čip restartuje.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "17-c08",
+   "tema": "Program a sběrnice",
+   "text": "Program po každém měření čeká minutu ve smyčce. Proč tlačítko STOP nereaguje?",
+   "moznosti": [
+    "Během čekání program nic jiného nedělá",
+    "Tlačítko má příliš velký odpor",
+    "Čekání vypne napájení všech vstupů",
+    "Čip si stisk zapamatuje a provede ho dvakrát"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Lepší je nechat program běžet dokola a jen kontrolovat, jestli už uplynul čas. Nouzové vypnutí se navíc nikdy nemá spoléhat jen na program.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "17-c09",
+   "tema": "Program a sběrnice",
+   "text": "Co má řídicí program udělat hned po zapnutí?",
+   "moznosti": [
+    "Nastavit výstupy do bezpečného stavu",
+    "Zapnout všechny výstupy, aby se vyzkoušely",
+    "Počkat, až uživatel stiskne tlačítko",
+    "Obnovit výstupy tak, jak byly před výpadkem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Po výpadku proudu nikdo neví, co se mezitím změnilo. Nejdřív všechno vypnout, potom přečíst čidla a teprve pak řídit.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "17-c10",
+   "tema": "Program a sběrnice",
+   "text": "Program počítá sekundy v proměnné, která pojme nejvýš 32 767. Za jak dlouho přeteče?",
+   "moznosti": [
+    "Asi za 9 hodin",
+    "Asi za 9 minut",
+    "Asi za 9 dní",
+    "Asi za 32 hodin"
+   ],
+   "spravna": 0,
+   "vysvetleni": "32 767 / 3 600 = 9,1 hodiny. Taková chyba se při krátkém zkoušení neukáže a skleník zastaví až večer.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vypocet": "32767/3600"
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "Wikipedie: I²C",
+   "url": "https://cs.wikipedia.org/wiki/I%C2%B2C"
+  },
+  {
+   "nazev": "Wikipedie: Pulzně šířková modulace",
+   "url": "https://cs.wikipedia.org/wiki/Pulzn%C4%9B_%C5%A1%C3%AD%C5%99kov%C3%A1_modulace"
+  },
+  {
+   "nazev": "Encyklopedie fyziky: Termistor",
+   "url": "http://fyzika.jreichl.com/main.article/view/269-termistor"
+  },
+  {
+   "nazev": "Encyklopedie fyziky: Fotorezistor",
+   "url": "http://fyzika.jreichl.com/main.article/view/270-fotorezistor"
+  }
+ ]
+}

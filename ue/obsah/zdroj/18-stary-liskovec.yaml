@@ -1,0 +1,303 @@
+mestska_cast: Brno-Starý Lískovec
+nazev: Chránič, který nechrání
+tema: Ochrana před úrazem elektrickým proudem
+popis: "V paneláku je šedesát nových proudových chráničů a ani jeden nevypíná. Sítě TN, TT a IT, automatické odpojení, chránič a třídy ochrany."
+obtiznost: 3
+rvp:
+- "26-41-M/01 Elektrotechnika, okruh Elektrotechnika: Základní pojmy (ochrana před úrazem elektrickým proudem)"
+- "26-51-H/01 Elektrikář, okruh Elektrické rozvody: ochrana před úrazem elektrickým proudem"
+cile:
+- "rozlišit sítě TN-C, TN-S, TT a IT"
+- "vysvětlit automatické odpojení od zdroje a impedanci smyčky"
+- "popsat činnost proudového chrániče a jeho meze"
+- "poznat třídy ochrany spotřebičů a stupeň krytí IP"
+postavy:
+  domovnik: ["Pan Svoboda", "domovník", "#78716c"]
+  dana: ["Dana", "revizní technička", "#dc2626"]
+  olga: ["Paní Olga", "nájemnice", "#f472b6"]
+  mates: ["Matěj", "kutil", "#0ea5e9"]
+uvod:
+- marta: "Starý Lískovec. Panelák, šedesát bytů, šedesát nových <b>proudových chráničů</b>. A podle všeho ani jeden nefunguje."
+- viktor: "Takže všichni bydlí s ochranou, která je jen namalovaná."
+- marta: "Přesně. Jede s vámi revizní technička Dana. Co řekne ona, platí."
+- ty: "Chránič je až <b>doplňková</b> ochrana. Podíváme se i na všechno ostatní, co má lidi chránit."
+- marta: "A nikdo nikde nic nezapíná, dokud to neproměříte."
+mise:
+- nazev: Šedesát prázdných krabiček
+  klient: Panelový dům na Osové
+  misto: ["chodba s rozvaděči", "panelový dům"]
+  problem: "Chrániče v bytech nereagují na tlačítko TEST."
+  temata: ["Odpojení a chránič"]
+  rozhovor:
+  - domovnik: "Montovali je minulý měsíc. Levně a rychle. Teď mačkám TEST ve dvanáctém bytě a pořád nic."
+  - dana: "Který technik to předal? Kde je <b>revizní zpráva</b>?"
+  - domovnik: "Zprávu prý pošlou. Pán říkal, že je to jen výměna krabičky."
+  - ty: "Chránič porovnává proud, který do obvodu teče, s proudem, který se vrací. Když se <b>liší</b>, někudy utíká. Třeba přes člověka."
+  - viktor: "A kde se to porovnává?"
+  - ty: "Oba pracovní vodiče procházejí <b>součtovým transformátorem</b>. Stejné proudy se vyruší. Nejpozději při rozdílu 30 miliampérů spoušť obvod vypne."
+  - viktor: "Tak se podíváme dovnitř. Žádný transformátor. Tlačítko je na pružince a nikam nevede!"
+  - dana: "To je obyčejný vypínač převlečený za chránič. Tohle už je trestní oznámení, ne reklamace."
+  - domovnik: "Na krabicích měli žlutý blesk. Mysleli jsme, že to znamená elektřinu."
+  - ty: "Všechny obvody s nimi zůstanou <b>vypnuté</b>, dokud Dana neověří nové. Do té doby provizorní napájení jen z ověřeného rozvaděče."
+  poznamky:
+  - "Chránič porovnává proud <b>tam a zpátky</b>. Rozdíl znamená únik do země."
+  - "Chránič <b>30 mA</b> chrání lidi, 300 mA hlavně před požárem."
+  - "Chránič <b>nenahrazuje jistič</b>. Na přetížení ani zkrat mezi L a N nereaguje."
+  - "Tlačítko <b>TEST</b> zkoušej podle návodu výrobce, třeba jednou za měsíc nebo za půl roku."
+  - "TEST ověří mechanismus. Vypínací čas a proud změří jen <b>revizní technik</b>."
+  kroky:
+  - ["Stisknout TEST", "Nic. Ani cvaknutí."]
+  - ["Vypnout a zajistit obvody", "Visačka na jistič, pak ověřit beznapětí."]
+  - ["Otevřít vyřazený chránič", "Kde je transformátor?"]
+  - ["Zapsat byty a sériová čísla", "Šedesát řádků, žádný nevynechat."]
+  odmena: 5000
+  dokonceno: "Šedesát falešných chráničů je v krabici s důkazy a Dana sepsala oznámení."
+- nazev: Dva dráty ve zdi
+  klient: Paní Olga
+  misto: ["byt s původní instalací", "byt"]
+  problem: "Domovníkova sestra Olga bydlí v Husovicích. V bytě s původními hliníkovými rozvody chce technik přidat chránič, ale nejde to zapojit."
+  temata: ["Sítě TN, TT a IT"]
+  rozhovor:
+  - olga: "Slíbili mi chránič do koupelny. A pak řekli, že to v mém bytě nejde. Tak jde, nebo nejde?"
+  - ty: "Tady vedou ke každé zásuvce jen <b>dva vodiče</b>. Fáze a jeden společný, který je střední i ochranný zároveň."
+  - viktor: "To je <b>PEN</b>. A celá síť se jmenuje <b>TN-C</b>."
+  - dana: "Správně. A proč chránič v TN-C nefunguje?"
+  - viktor: "Když se prorazí izolace, poruchový proud se vrátí vodičem PEN. Tedy taky přes chránič. Rozdíl je nula a chránič nic nepozná."
+  - dana: "Výborně. A co se stane, když se PEN přeruší?"
+  - ty: "To je nejhorší. Kryt pračky je s ním spojený. Přes zapnutý spotřebič se na něj dostane <b>síťové napětí</b>."
+  - olga: "Proboha. A co s tím?"
+  - ty: "Nový rozvod s oddělenými vodiči, tedy <b>TN-S</b>: fáze, střední N a ochranný PE. Potom chránič funguje, jak má."
+  - dana: "A pamatujte: od místa, kde se PEN <b>rozdělí</b> na PE a N, se tyhle dva vodiče už nikdy nesmějí spojit."
+  - olga: "Tak mi napište, koho mám zavolat. Radši budu mít měsíc prach."
+  poznamky:
+  - "První písmeno <b>T</b>: uzel zdroje je přímo uzemněný. <b>I</b>: zdroj je od země izolovaný."
+  - "Druhé písmeno: <b>N</b> znamená kryty spojené s uzlem zdroje, <b>T</b> kryty s vlastním uzemněním."
+  - "<b>TN-C</b>: společný vodič PEN. <b>TN-S</b>: oddělené N a PE. <b>TN-C-S</b>: na začátku společně, dál odděleně."
+  - "Po rozdělení se N a PE <b>nesmějí</b> znovu spojit."
+  - "Síť <b>IT</b>: první porucha ještě nevypne napájení. Používá se třeba na operačních sálech."
+  - "Vodič PEN se nesmí jistit ani přerušit <b>vypínačem</b>."
+  kroky:
+  - ["Zjistit typ sítě", "Dva vodiče, nebo tři?"]
+  - ["Zkontrolovat spoje vodiče PEN", "Hliník a čas, zlá dvojice."]
+  - ["Změřit napětí na krytu pračky", "Proti zemi má být skoro nula."]
+  - ["Navrhnout nový rozvod TN-S", "Tři vodiče do každé zásuvky."]
+  odmena: 4000
+  dokonceno: "Paní Olga má návrh rekonstrukce a zatím bezpečně utažené spoje."
+- nazev: Vrtačka bez kolíku
+  klient: Kutilská dílna
+  misto: ["kutilská dílna v suterénu", "dílna"]
+  problem: "Matěj upravil vidlici stojanové vrtačky a od té doby ho kovový kryt kope."
+  temata: ["Třídy ochrany a krytí"]
+  rozhovor:
+  - mates: "Prodlužka neměla kolík, tak jsem ochranný drát z vidlice vyndal. Vrtačka jede úplně stejně."
+  - ty: "Jede. Ale ochranný vodič není kvůli chodu, je kvůli <b>tobě</b>. Tohle je třída ochrany <b>I</b>, kovový kryt musí být spojený s PE."
+  - viktor: "A tahle ruční vrtačka má na štítku dva čtverce v sobě a kolík nepotřebuje."
+  - ty: "To je třída <b>II</b>, dvojitá izolace. I když jedna povolí, druhá drží. Proto má vidlici bez ochranného kontaktu."
+  - mates: "A ta malá lampička na 12 voltů?"
+  - ty: "Třída <b>III</b>. Napájí se bezpečným malým napětím, <b>SELV</b>. Ale jen když je zdroj od sítě opravdu bezpečně oddělený."
+  - viktor: "Jak to dopadne, když oddělený není, jsme už viděli v Jundrově."
+  - ty: "Když kryt kope, utíká do něj proud. Vrátíme ochranný vodič, změříme jeho odpor i izolaci a prodlužku vyhodíme. A tady u umyvadla je zásuvka s krytím IP20."
+  - mates: "IP jako internet?"
+  - ty: "Ne, stupeň <b>krytí</b>. První číslice jsou pevná tělesa a prach, druhá voda. IP20 nemá proti vodě vůbec nic. Nová bude aspoň IP44 a dál od umyvadla."
+  poznamky:
+  - "Třída <b>I</b>: kovový kryt spojený s ochranným vodičem."
+  - "Třída <b>II</b>: dvojitá nebo zesílená izolace, značka dva čtverce v sobě."
+  - "Třída <b>III</b>: napájení bezpečným malým napětím (SELV)."
+  - "Krytí <b>IP44</b>: tělesa od 1 mm a stříkající voda. IP20: jen prsty, žádná voda."
+  - "<b>Základní ochrana</b>: izolace a kryty. <b>Ochrana při poruše</b>: odpojení a pospojování."
+  - "Ochranný vodič z vidlice nikdy <b>neodpojuj</b>."
+  kroky:
+  - ["Odpojit vrtačku ze zásuvky", "Vidlici do ruky, ať je vidět."]
+  - ["Vrátit ochranný vodič", "Zelenožlutý, nejdelší, první na svorku."]
+  - ["Změřit ochranný vodič a izolaci", "Vodič zlomky ohmu, izolace megaohmy."]
+  - ["Přesunout zásuvku od umyvadla", "A rovnou s krytím IP44."]
+  odmena: 3500
+  dokonceno: "Matěj má vrtačku s ochranným vodičem a na zdi nápis: KOLÍK JE KAMARÁD."
+- nazev: Dana měří
+  klient: Panelový dům na Osové
+  misto: ["chodba s rozvaděči", "panelový dům"]
+  problem: "Nové chrániče jsou na místě. Každý byt musí projít měřením, než dostane proud."
+  temata: ["Odpojení a chránič", "Sítě TN, TT a IT", "Třídy ochrany a krytí"]
+  rozhovor:
+  - dana: "Začneme bytem číslo jedna. Co měříme jako první?"
+  - ty: "Spojitost ochranného vodiče, bez napětí. Potom izolační odpor. Pod napětím přijde na řadu až <b>impedance smyčky</b> a chránič."
+  - dana: "Smyčka má 0,9 Ω. Jistič je B16. Stačí to?"
+  - viktor: "Při poruše poteče 230 V / 0,9 Ω = 256 A. Jistič B vypne okamžitě při pětinásobku, to je 5 · 16 A = 80 A. Stačí s velkou rezervou."
+  - dana: "Výborně. A teď chránič. Přístroj pomalu zvyšuje unikající proud."
+  - ty: "Vypnul při 22 mA. Musí to být víc než polovina a nejvýš celých 30 mA. Sedí."
+  - viktor: "A čas 24 milisekund. To člověk ani nestihne říct au."
+  - dana: "Jeden byt hotový, padesát devět zbývá. Vidíte, proč se tomu říká revize, a ne pohled?"
+  - domovnik: "Ještě vám musím něco dát. Dodací list na další zakázku tomu pánovi vypadl z tašky."
+  - viktor: "Jističe a rozvaděče, <b>Nový Lískovec</b>. A datum je dnešní!"
+  poznamky:
+  - "Podmínka v síti TN: <b>Z_s · I_a ≤ U₀</b>. Jistič B vypne okamžitě při <b>5 · Iₙ</b>."
+  - "Zásuvkový obvod 230 V v síti TN se musí odpojit nejpozději do <b>0,4 s</b>, v síti TT do 0,2 s."
+  - "Stopa: falešné chrániče <b>SidiVolt</b>. Další dodávka míří do <b>Nového Lískovce</b>."
+  kroky:
+  - ["Ověřit spojitost ochranného vodiče", "Od rozvaděče ke každé zásuvce.", "Třídy ochrany a krytí"]
+  - ["Změřit izolační odpor", "Spotřebiče ven ze zásuvek.", "Třídy ochrany a krytí"]
+  - ["Zkontrolovat rozdělení PEN", "Jednou rozdělené, navždy oddělené.", "Sítě TN, TT a IT"]
+  - ["Změřit impedanci smyčky", "Pro B16 nejvýš 2,8 ohmu, a radši s rezervou.", "Odpojení a chránič"]
+  - ["Změřit proud a čas chrániče", "Dvacet dva miliampérů. Pěkné.", "Odpojení a chránič"]
+  - ["Potvrdit typ sítě v protokolu", "TN-C-S, a je to napsané.", "Sítě TN, TT a IT"]
+  odmena: 9000
+  dokonceno: "Šedesát bytů, šedesát protokolů. Dana se poprvé za den usmála."
+otazky:
+  "Sítě TN, TT a IT":
+  - o: "Čím se liší síť TN-S od sítě TN-C?"
+    s: "Má oddělený střední a ochranný vodič"
+    n: ["Má jen dva vodiče místo tří", "Nemá uzemněný uzel zdroje", "Její kryty mají vlastní samostatný zemnič"]
+    v: "V TN-C zastává obě úlohy jediný vodič PEN. S znamená separated, oddělený, a C combined, sloučený."
+  - o: "Co je vodič PEN?"
+    s: "Ochranný a střední vodič v jednom"
+    n: ["Fázový vodič za proudovým chráničem", "Vodič, který spojuje dvě fáze", "Ochranný vodič bleskosvodu"]
+    v: "Název vznikl spojením PE a N. Protéká jím provozní proud a zároveň chrání kryty spotřebičů."
+  - o: "Co znamená první písmeno T v označení sítě TN nebo TT?"
+    s: "Uzel zdroje je přímo spojený se zemí"
+    n: ["Síť má tři fázové vodiče", "Zdroj je od země izolovaný", "Kryty spotřebičů mají vlastní zemnič"]
+    v: "T pochází ze slova terra, země. Izolovaný zdroj označuje písmeno I. O krytech spotřebičů mluví druhé písmeno."
+    d: 2
+  - o: "Jak jsou v síti TT chráněné kryty spotřebičů?"
+    s: "Mají vlastní uzemnění, nezávislé na zdroji"
+    n: ["Jsou spojené s vodičem PEN", "Jsou spojené se středním vodičem", "Nejsou uzemněné vůbec"]
+    v: "Poruchový proud se vrací zemí, a ta má velký odpor. Jistič proto nemusí vypnout a používá se proudový chránič."
+    d: 2
+  - o: "Proč se síť IT používá na operačních sálech?"
+    s: "První zemní porucha ještě nevypne napájení"
+    n: ["Přenese větší výkon než síť TN", "Nepotřebuje žádné jističe ani hlídání", "Má nižší napětí než běžná zásuvka"]
+    v: "Zdroj je od země izolovaný, takže při první poruše teče jen nepatrný proud. Hlídač izolačního stavu ohlásí závadu a ta se odstraní dřív, než přijde druhá."
+    d: 2
+  - o: "Vodič PEN se v rozvaděči rozdělil na PE a N. Co pak platí?"
+    s: "Dál už se PE a N nesmějí nikde spojit"
+    n: ["V každé zásuvce se zase spojí propojkou", "Oba se od té chvíle musí jistit", "Ochranný vodič může vést proud spotřebičů"]
+    v: "Po spojení by část provozního proudu tekla ochranným vodičem. Chránič by vypínal a na krytech by se mohlo objevit napětí."
+    d: 2
+  - o: "Proč nejde chránit proudovým chráničem obvod v síti TN-C?"
+    s: "Poruchový proud se vrací vodičem PEN přes chránič"
+    n: ["Chránič potřebuje, aby kryty měly vlastní zemnič", "V síti TN-C je příliš vysoké napětí", "Chránič potřebuje aspoň tři fáze"]
+    v: "Chránič pak vidí stejný proud tam i zpátky a rozdíl nevznikne. Nejdřív se musí PEN rozdělit na PE a N."
+    d: 3
+  - o: "V bytě se sítí TN-C se přeruší vodič PEN. Co hrozí?"
+    s: "Na kovovém krytu spotřebiče se objeví síťové napětí"
+    n: ["Spotřebiče poběží dál jen s menším výkonem", "Jistič okamžitě vypne celý byt", "Napětí v zásuvce klesne na polovinu"]
+    v: "Kryt je spojený s PEN a přes zapnutý spotřebič se na něj dostane fáze. Jistič nic nepozná, protože neteče velký proud."
+    d: 3
+  - o: "Kolik vodičů má třífázový rozvod v síti TN-S se středním vodičem?"
+    s: "Pět"
+    n: ["Tři", "Čtyři", "Šest"]
+    v: "Tři fázové, střední N a ochranný PE. V síti TN-C by stačily čtyři, protože N a PE nahradí společný PEN."
+  - o: "Jak se značí samostatný ochranný vodič PE?"
+    s: "Zelenožlutou barvou"
+    n: ["Světle modrou barvou", "Hnědou barvou", "Černou barvou"]
+    v: "Kombinace zelené a žluté je vyhrazená pro ochranu a nesmí se použít na nic jiného. Světle modrá patří střednímu vodiči."
+  "Odpojení a chránič":
+  - o: "Co proudový chránič porovnává?"
+    s: "Proud, který do obvodu teče, a proud, který se vrací"
+    n: ["Napětí v zásuvce a napětí na krytu spotřebiče", "Proud obvodu a jmenovitý proud jističe", "Odpor ochranného a středního vodiče"]
+    v: "Když se oba proudy liší, část utíká jinudy, třeba přes tělo do země. Chránič pak obvod odpojí."
+  - o: "Fází teče 8,45 A a středním vodičem se vrací 8,41 A. Co udělá chránič 30 mA?"
+    s: "Vypne, rozdíl je 40 mA"
+    n: ["Nevypne, rozdíl je jen 4 mA", "Nevypne, proud je menší než 16 A", "Vypne, protože fází smí téct nejvýš 30 mA"]
+    v: "Rozdíl je 8,45 A − 8,41 A = 0,04 A, tedy 40 mA. Velikost provozního proudu chránič nezajímá."
+    vyp: "round((8.45-8.41)*1000)"
+    d: 2
+  - o: "Jaká největší impedance smyčky ještě zajistí okamžité vypnutí jističe B16 v síti 230 V?"
+    s: "Asi 2,9 Ω"
+    n: ["Asi 14 Ω", "Asi 0,35 Ω", "Asi 29 Ω"]
+    v: "Jistič B vypne okamžitě při 5 · 16 A = 80 A. Smyčka proto smí mít nejvýš 230 V / 80 A = 2,9 Ω. Při měření se počítá ještě s rezervou."
+    vyp: "230/(5*16)"
+    d: 3
+    cas: 120
+  - o: "V síti TT je chránič 30 mA a dotykové napětí nesmí překročit 50 V. Jaký největší odpor smí mít uzemnění?"
+    s: "Asi 1 670 Ω"
+    n: ["Asi 167 Ω", "Asi 7 670 Ω", "Asi 1,5 Ω"]
+    v: "R = U / I = 50 V / 0,03 A = 1 667 Ω. V praxi se dělá mnohem menší, protože odpor země se během roku mění."
+    vyp: "50/0.03"
+    d: 3
+    cas: 120
+  - o: "Co udělá tlačítko TEST na chrániči?"
+    s: "Vyvolá uvnitř umělý rozdíl proudů"
+    n: ["Změří odpor ochranného vodiče", "Vypne přívod jen mechanicky, bez proudu", "Zkontroluje, jestli je zásuvka správně zapojená"]
+    v: "Funkční chránič pod napětím musí vypnout. Tlačítko ale neověří ani vypínací čas, ani to, že je v zásuvce připojený ochranný vodič."
+    d: 2
+  - o: "Stiskneš TEST na chrániči pod napětím a nic se nestane. Co uděláš?"
+    s: "Obvod přestanu používat a zavolám elektrotechnika"
+    n: ["Zkusím TEST znovu za měsíc podle návodu výrobce", "Chránič přemostím, aby nepřekážel", "Přepnu jistič a chránič nechám být"]
+    v: "Chránič, který nevypne na TEST, nevypne ani při úrazu. Výměnu dělá elektrotechnik a potom se přeměří."
+  - o: "Může proudový chránič bez nadproudové spouště nahradit jistič?"
+    s: "Ne, na přetížení ani na zkrat L a N nereaguje"
+    n: ["Ano, vypne při každém větším proudu", "Ano, pokud má jmenovitý proud 16 A", "Ne, protože vypíná příliš rychle"]
+    v: "Při přetížení i zkratu mezi L a N je proud tam a zpátky stejný. Kombinovaný přístroj, který umí obojí, se jmenuje chránič s nadproudovou ochranou."
+    d: 2
+  - o: "Do jaké doby se musí v síti TN při poruše odpojit zásuvkový obvod 230 V?"
+    s: "Do 0,4 s"
+    n: ["Do 5 s", "Do 0,2 s", "Do 4 s"]
+    v: "Krátký čas omezí průchod proudu tělem. Do 5 s smějí v síti TN vypínat třeba rozvodné obvody. V síti TT platí pro zásuvky 0,2 s."
+    d: 2
+  - o: "Člověk na izolační podložce se dotkne současně fáze a středního vodiče. Proč ho chránič nezachrání?"
+    s: "Proud se vrací středním vodičem a rozdíl nevznikne"
+    n: ["Izolační podložka chránič vyřadí z provozu", "Chránič reaguje jen na třífázové obvody", "Proud tělem je v tomto případě vždy neškodný"]
+    v: "Pro chránič je člověk obyčejný spotřebič. Proto chránič nenahrazuje izolaci, kryty ani jistič."
+    d: 3
+  - o: "Hlavní chránič má 300 mA se zpožděním (typ S), za ním jsou chrániče 30 mA. K čemu je to dobré?"
+    s: "Při poruše vypne jen chránič v postiženém obvodu"
+    n: ["Oba chrániče společně vypnou už při 15 mA", "Hlavní chránič díky tomu nahradí i jističe", "Při poruše vypnou všechny najednou"]
+    v: "Tomu se říká selektivita. Zpožděný hlavní chránič nechá čas tomu menšímu a zbytek domu zůstane pod napětím."
+    d: 3
+  "Třídy ochrany a krytí":
+  - o: "Co znamenají dva čtverce v sobě na štítku spotřebiče?"
+    s: "Třída ochrany II, dvojitá izolace"
+    n: ["Třída ochrany I, ochranný vodič", "Třída ochrany III, malé napětí", "Spotřebič je vodotěsný"]
+    v: "Takový spotřebič nemá ochranný kontakt. Chrání ho dvě nezávislé vrstvy izolace nebo jedna zesílená."
+  - o: "Jak je chráněný spotřebič třídy I, třeba pračka?"
+    s: "Kovový kryt je spojený s ochranným vodičem"
+    n: ["Má dvojitou izolaci a kryt není nikam připojený", "Napájí se napětím do 50 V", "Kryt je ve vidlici spojený se středním vodičem"]
+    v: "Když se izolace prorazí, poruchový proud teče ochranným vodičem a jistič nebo chránič obvod odpojí."
+  - o: "Čím se napájí spotřebič třídy ochrany III?"
+    s: "Bezpečným malým napětím"
+    n: ["Napětím 230 V přes chránič", "Napětím 400 V ze tří fází", "Napětím 230 V bez ochranného vodiče"]
+    v: "Zdroj musí být od sítě bezpečně oddělený, třeba ochranným transformátorem. Obyčejný levný adaptér to zaručit nemusí."
+  - o: "Co říkají číslice v označení IP44?"
+    s: "Ochrana před tělesy od 1 mm a stříkající vodou"
+    n: ["Ochrana před prachem a ponořením do vody", "Ochrana před dotykem prstem a kapající vodou", "Ochrana před tělesy od 4 mm a ponořením do 4 cm"]
+    v: "První číslice platí pro pevná tělesa a prach, druhá pro vodu. Čím vyšší číslo, tím lepší ochrana."
+    d: 2
+  - o: "Které krytí zvolíš pro svítidlo na venkovní zdi bez stříšky?"
+    s: "IP44"
+    n: ["IP20", "IP40", "IP00"]
+    v: "Rozhoduje druhá číslice. IP20 i IP40 mají nulu, takže vodě nebrání vůbec. Pro silný tryskající proud vody by bylo potřeba i víc než IP44."
+    d: 2
+  - o: "Co patří k základní ochraně, tedy před dotykem živých částí?"
+    s: "Izolace a kryty"
+    n: ["Automatické odpojení od zdroje", "Ochranné pospojování", "Uzemnění krytu spotřebiče"]
+    v: "Základní ochrana brání dotyku toho, co je pod napětím běžně. Odpojení, pospojování a uzemnění chrání až při poruše."
+    d: 2
+  - o: "Ve spotřebiči třídy I je přerušený ochranný vodič. Kdy je to nejnebezpečnější?"
+    s: "Když se prorazí izolace, kryt zůstane pod napětím"
+    n: ["Při zapnutí, protože se spotřebič nerozběhne", "Při velkém odběru, protože se ohřeje přívod", "Nikdy, ochranný vodič je jen záloha vodiče N"]
+    v: "Spotřebič funguje normálně, a proto si toho nikdo nevšimne. Odhalí to jen měření odporu ochranného vodiče."
+    d: 2
+  - o: "K čemu je ochranné pospojování?"
+    s: "Vyrovná napětí mezi kovovými částmi"
+    n: ["Zvětší proud, který smí odebírat pračka", "Nahradí střední vodič, když se přeruší", "Nahradí v koupelně proudový chránič"]
+    v: "Když mají potrubí, vana a kryty stejný potenciál, neteče mezi nimi přes člověka proud. Důležité je hlavně v koupelnách."
+    d: 2
+  - o: "Co musí platit pro zdroj napětí SELV?"
+    s: "Je od sítě bezpečně oddělený a jeho obvod není uzemněný"
+    n: ["Je od sítě bezpečně oddělený a obvod je uzemněný", "Je oddělený od sítě jen vypínačem", "Dává stejnosměrné napětí, na velikosti nezáleží"]
+    v: "Podobný systém PELV uzemněný být smí. Oba používají malé napětí a stejně kvalitní oddělení od sítě."
+    d: 3
+  - o: "Spotřebič má proraženou izolaci a dotykové napětí 230 V. Jaký proud poteče tělem s odporem 1 500 Ω?"
+    s: "Asi 153 mA"
+    n: ["Asi 15 mA", "Asi 6,5 mA", "Asi 345 mA"]
+    v: "I = U / R = 230 V / 1 500 Ω = 0,153 A, tedy 153 mA. Životu nebezpečné jsou už desítky miliampérů, proto se musí odpojit během zlomku sekundy."
+    vyp: "230/1500*1000"
+    d: 2
+zaver:
+- marta: "Policie převzala celou krabici. Šedesát falešných chráničů, to už není obchodní spor."
+- dana: "Kdybyste nezkusili to jedno tlačítko, nikdo by na to nepřišel, dokud by se někomu něco nestalo."
+- viktor: "Od teď mačkám TEST všude. I u babičky."
+- marta: "Dodací list říká Nový Lískovec a dnešní datum. Jeďte, možná ho ještě stihnete."
+zdroje:
+- ["ČVUT FEL: Bezpečnost v elektrotechnice (skripta)", "https://cw.felk.cvut.cz/courses/a6m33bez/materialy/stud%20material%20stazeny%20z%20Internetu/el_bezpecnost/BBZ.pdf"]
+- ["ESTAV: Proudový chránič, jak funguje a jak jej otestovat", "https://www.estav.cz/cz/10119.proudovy-chranic-jak-funguje-k-cemu-slouzi-kam-se-zapojuje-a-jak-jej-otestovat"]

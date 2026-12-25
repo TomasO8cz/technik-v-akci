@@ -1,0 +1,1047 @@
+{
+ "id": "27-ivanovice",
+ "poradi": 27,
+ "mestska_cast": "Brno-Ivanovice",
+ "nazev": "Nabíječka u obchoďáku",
+ "tema": "Elektromobilita a nabíjení",
+ "popis": "Den elektromobility v Ivanovicích: kabely, které pálí, fronta na nabíječky a hlavní jistič, který to vzdal. Režimy nabíjení, výkon a čas, chrániče a řízení zátěže.",
+ "obtiznost": 2,
+ "rvp": [
+  "26-51-H/01 Elektrikář, okruh Elektrická zařízení: nabíjecí stanice a jejich připojení",
+  "26-41-M/01 Elektrotechnika, okruh Elektroinstalace: návrh a jištění obvodů, ochrana před úrazem elektrickým proudem"
+ ],
+ "cile": [
+  "rozlišit střídavé a stejnosměrné nabíjení a běžné konektory",
+  "vypočítat výkon, energii a dobu nabíjení",
+  "vysvětlit, proč nabíjecí místo potřebuje vlastní chránič a hlídání stejnosměrné složky",
+  "navrhnout řízení zátěže, aby se nepřetížil přívod"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "kamila",
+   "jmeno": "Kamila",
+   "role": "správkyně centra",
+   "barva": "#9333ea"
+  },
+  {
+   "klic": "filip",
+   "jmeno": "Filip",
+   "role": "brigádník ve stánku",
+   "barva": "#ea580c"
+  },
+  {
+   "klic": "honza",
+   "jmeno": "Honza",
+   "role": "kurýr s elektrickou dodávkou",
+   "barva": "#0284c7"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Ivanovice, obchodní centrum na severu Brna. Slaví se tu <b>den elektromobility</b>, přijely desítky aut a všechna chtějí nabíjet."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Co je na tom složitého? Zástrčka, zásuvka, káva, hotovo."
+  },
+  {
+   "kdo": "marta",
+   "text": "Zástrčka pálí, zásuvka taky a káva se nevaří, protože vypadl <b>hlavní jistič</b>."
+  },
+  {
+   "kdo": "ty",
+   "text": "Auto bere hodiny v kuse tolik co celý dům. Co u lampičky projde, tady shoří."
+  },
+  {
+   "kdo": "marta",
+   "text": "A stánek se žlutým bleskem prodává kabely s padesátiprocentní slevou. Prosím, rychle a slušně."
+  }
+ ],
+ "mise": [
+  {
+   "id": "27-m1",
+   "nazev": "Kabel, který lže",
+   "klient": "Obchodní centrum v Ivanovicích",
+   "misto": {
+    "popis": "parkoviště obchodního centra",
+    "typ": "parkoviště",
+    "ulice": "Řečkovická",
+    "lat": 49.263767,
+    "lon": 16.572465,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Ivanovice",
+    "zastavka": {
+     "nazev": "OC Kaskády",
+     "metru": 120,
+     "linky": [
+      "41"
+     ]
+    }
+   },
+   "problem": "Nabíjecí kabel ze stánku je po půl hodině horký a jeho plášť měkne.",
+   "temata": [
+    "Režimy a konektory"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "filip",
+     "text": "Já jsem na stánku první den! Na kabelu je napsáno <b>32 ampérů</b> a do stanice pasuje. Tak co je na něm špatně?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Nejdřív <b>ukončit nabíjení</b> na stanici. Počkat, až se zámek uvolní a kabel zchladne, a teprve pak ho vytáhnout. Nikdy ne silou."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Pálí. A je lehký jako prádelní šňůra."
+    },
+    {
+     "kdo": "filip",
+     "text": "Jenže ta stanice je chytrá. Kdyby byl kabel slabý, přece by to poznala!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Pozná jen to, co jí kabel řekne. V zástrčce je malý <b>rezistor</b>. Pro 32 ampérů má mít 220 ohmů, pro 20 ampérů 680."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Naměřeno: 220. Takže kabel hlásí, že zvládne 32. A uvnitř… měď má jen <b>1,5 milimetru čtverečního</b>!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Na 32 ampérů bývá v takovém kabelu 6. Tenhle má odpor tam a zpět 0,12 ohmu a při 32 ampérech topí asi <b>120 watty</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Stanice uvěřila rezistoru. To je jako falešný průkaz."
+    },
+    {
+     "kdo": "filip",
+     "text": "A když ho vytáhnu ze stanice, zůstane v něm napětí?"
+    },
+    {
+     "kdo": "ty",
+     "text": "U dobré stanice ne. Napětí pustí až tehdy, když se s autem <b>domluví</b> po řídicím vodiči a ověří ochranný vodič. Proto je volná zástrčka bez napětí."
+    },
+    {
+     "kdo": "filip",
+     "text": "Balím stánek. Tohle prodávat nebudu, ani za dvojnásobek."
+    }
+   ],
+   "poznamky": [
+    "<b>Typ 2</b>: běžný evropský konektor pro střídavé nabíjení. <b>CCS</b>: přidává dva silné kontakty pro stejnosměrný proud.",
+    "<b>Režim 2</b>: kabel s řídicí jednotkou do zásuvky. <b>Režim 3</b>: pevná střídavá stanice. <b>Režim 4</b>: stejnosměrná stanice.",
+    "Rezistor v zástrčce hlásí, kolik ampérů kabel snese: <b>220 Ω pro 32 A</b>, 680 Ω pro 20 A.",
+    "Napětí se v kabelu objeví až po <b>domluvě</b> auta a stanice.",
+    "Konektor se nikdy nevytahuje silou. Nejdřív <b>ukonči nabíjení</b>.",
+    "Auto nepřipojuj přes prodlužovačku. Každý spoj navíc <b>hřeje</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Ukončit nabíjení na stanici",
+     "hlaska": "Zámek cvakl, zástrčka je volná.",
+     "tema": "Režimy a konektory"
+    },
+    {
+     "nazev": "Změřit rezistor v zástrčce",
+     "hlaska": "220 Ω. Tvrdí, že zvládne 32 A.",
+     "tema": "Režimy a konektory"
+    },
+    {
+     "nazev": "Změřit průřez žíly",
+     "hlaska": "1,5 mm². Lhář je usvědčen.",
+     "tema": "Režimy a konektory"
+    },
+    {
+     "nazev": "Stáhnout kabely z prodeje",
+     "hlaska": "Filip pomáhá skládat krabice.",
+     "tema": "Režimy a konektory"
+    }
+   ],
+   "odmena": 4200,
+   "dokonceno": "Stánek je zavřený a kabely čekají na inspekci. Filip chce raději na brigádu k nám."
+  },
+  {
+   "id": "27-m2",
+   "nazev": "Proč to trvá tak dlouho",
+   "klient": "Kurýr Honza",
+   "misto": {
+    "popis": "nabíjecí stání u výstaviště",
+    "typ": "parkoviště",
+    "ulice": "Křížkovského",
+    "lat": 49.183907,
+    "lon": 16.581148,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-střed",
+    "zastavka": {
+     "nazev": "Výstaviště - 4. brána",
+     "metru": 60,
+     "linky": [
+      "44",
+      "84"
+     ]
+    },
+    "cesta": {
+     "minut": 51,
+     "useky": [
+      {
+       "linka": "41",
+       "typ": "autobus",
+       "z": "Příjezdová",
+       "do": "Semilasso",
+       "minut": 12
+      },
+      {
+       "linka": "44",
+       "typ": "autobus",
+       "z": "Semilasso",
+       "do": "Velodrom",
+       "minut": 22
+      }
+     ]
+    }
+   },
+   "problem": "Kurýr Honza volá od výstaviště. Jeho dodávka stojí na nabíječce 22 kW, ale nabíjí se polovičním výkonem.",
+   "temata": [
+    "Výkon a čas nabíjení"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "honza",
+     "text": "Mám v autě čtyřicet balíků a stanice, co má mít 22 kilowattů, mi dává jen <b>11</b>. Ta věc mě šidí!"
+    },
+    {
+     "kdo": "viktor",
+     "text": "Zkusíme jinou zástrčku. Nebo do ní bouchneme."
+    },
+    {
+     "kdo": "ty",
+     "text": "Nic není rozbité. Střídavý proud musí v autě usměrnit <b>palubní nabíječka</b> a ta tvoje umí jen 11 kilowattů. Rozhoduje nejslabší článek."
+    },
+    {
+     "kdo": "honza",
+     "text": "Aha. A proč to u dálnice jede desetkrát rychleji?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Tam je nabíjení <b>stejnosměrné</b>. Usměrňovač stojí ve stanici, je velký jako skříň a posílá proud rovnou do baterie."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Spočítám to! Baterie 60 kilowatthodin, máš v ní 20 procent a chceš 80. To je 60 procent, tedy <b>36 kilowatthodin</b>."
+    },
+    {
+     "kdo": "ty",
+     "text": "A 36 děleno 11 jsou asi <b>3,3 hodiny</b>. Ve skutečnosti trochu víc, část energie se ztratí jako teplo."
+    },
+    {
+     "kdo": "honza",
+     "text": "Tři hodiny?! A do stovky?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Do stovky ještě déle. Skoro plná baterie nesmí přijímat velký proud, a proto se nabíjení ke konci <b>zpomaluje</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Do večera potřebuješ 90 kilometrů. Při spotřebě 20 na sto je to <b>18 kilowatthodin</b>. Dvanáct už v baterii máš. Stačí dobít deset, i s rezervou."
+    },
+    {
+     "kdo": "honza",
+     "text": "Takže necelá hodina místo tří. Dík. A tady máš balík, je pro vás."
+    }
+   ],
+   "poznamky": [
+    "Výkon jednofázově: <b>P = U · I</b>. Třífázově: <b>P = √3 · U · I</b>. 16 A dá asi 11 kW, 32 A asi 22 kW.",
+    "Střídavé nabíjení omezuje <b>palubní nabíječka</b> v autě, ne jen stanice.",
+    "Doba: <b>energie děleno výkonem</b>. K tomu přičti ztráty.",
+    "Nad 80 procent se rychlonabíjení <b>zpomaluje</b>, chrání se tím baterie.",
+    "Dojezd: energie v baterii dělená spotřebou na 100 km, krát 100.",
+    "V zimě je dojezd kratší: z baterie se <b>topí</b> a studená baterie dává méně."
+   ],
+   "kroky": [
+    {
+     "nazev": "Zjistit výkon palubní nabíječky",
+     "hlaska": "11 kW, stojí to v návodu.",
+     "tema": "Výkon a čas nabíjení"
+    },
+    {
+     "nazev": "Spočítat potřebnou energii",
+     "hlaska": "Stačí dobít 10 kWh.",
+     "tema": "Výkon a čas nabíjení"
+    },
+    {
+     "nazev": "Spočítat dobu nabíjení",
+     "hlaska": "Necelá hodina, ne tři.",
+     "tema": "Výkon a čas nabíjení"
+    },
+    {
+     "nazev": "Uvolnit místo dalšímu",
+     "hlaska": "Honza odjel, fronta tleská.",
+     "tema": "Výkon a čas nabíjení"
+    }
+   ],
+   "odmena": 3800,
+   "dokonceno": "Honza stihl všech čtyřicet balíků. V tom našem byla nová kávová konvice."
+  },
+  {
+   "id": "27-m3",
+   "nazev": "Hlavní jistič to vzdal",
+   "klient": "Obchodní centrum v Ivanovicích",
+   "misto": {
+    "popis": "rozvodna obchodního centra",
+    "typ": "průmysl",
+    "ulice": "Řečkovická",
+    "lat": 49.263767,
+    "lon": 16.572465,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Ivanovice",
+    "zastavka": {
+     "nazev": "OC Kaskády",
+     "metru": 120,
+     "linky": [
+      "41"
+     ]
+    },
+    "cesta": {
+     "minut": 52,
+     "useky": [
+      {
+       "linka": "84",
+       "typ": "autobus",
+       "z": "Výstaviště - 4. brána",
+       "do": "Semilasso",
+       "minut": 25
+      },
+      {
+       "linka": "41",
+       "typ": "autobus",
+       "z": "Semilasso",
+       "do": "Příjezdová",
+       "minut": 12
+      }
+     ]
+    }
+   },
+   "problem": "Když se zapojí čtvrté auto, za chvíli zhasne celé parkoviště i kavárna.",
+   "temata": [
+    "Ochrana a řízení zátěže"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "kamila",
+     "text": "Máme šest stanic po <b>22 kilowattech</b>. Tři auta v pořádku, se čtvrtým za chvíli tma. A kavárna plná lidí."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Dáme větší jistič!"
+    },
+    {
+     "kdo": "ty",
+     "text": "A shoří kabel. Jistič chrání přívodní kabel, a proto ho nejde jen tak vyměnit za větší. Šestkrát 22 je <b>132 kilowattů</b>. Kolik unese přívod?"
+    },
+    {
+     "kdo": "kamila",
+     "text": "Podle smlouvy 100 ampérů na fázi. To je asi 69 kilowattů."
+    },
+    {
+     "kdo": "ty",
+     "text": "Čtyři auta po 22 chtějí 88. Proto <b>řízení zátěže</b>: měří celý přívod a rozdělí nejvýš 66 kilowattů, tedy šesti autům po 11. Když kavárna zapne troubu, trochu ubere. Když auto odjede, ostatní dostanou víc."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Tady je jeden chránič pro všech šest stanic. Typ <b>AC</b>. A na něm žlutý blesk."
+    },
+    {
+     "kdo": "ty",
+     "text": "Dvě chyby. Tenhle společný půjde ven. Každé místo má mít <b>vlastní chránič</b> do 30 miliampérů, aby porucha jednoho auta nevypnula všechny."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A ta druhá?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Z nabíječky v autě může unikat <b>hladký stejnosměrný proud</b>. Takový proud běžný chránič přesytí a ten pak při poruše nevypne. Proto typ B, nebo typ A a hlídání stejnosměrného proudu od 6 miliampérů."
+    },
+    {
+     "kdo": "kamila",
+     "text": "Kolik to bude stát?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Méně než jedno shořelé parkoviště. Vypnuto, zajištěno, ověřeno, živé části vedle zakryté. Můžeme začít."
+    }
+   ],
+   "poznamky": [
+    "Větší jistič neřeší přetížený přívod. Shořel by <b>kabel</b>.",
+    "<b>Řízení zátěže</b> dělí dostupný výkon mezi připojená auta.",
+    "Každé nabíjecí místo má mít <b>vlastní chránič</b> s citlivostí nejvýš 30 mA.",
+    "Hladký stejnosměrný unikající proud umí poznat chránič <b>typu B</b> nebo zvláštní hlídání od 6 mA.",
+    "Chránič <b>typu AC</b> na nabíječku nepatří.",
+    "Kouří se z auta? <b>Odejdi, varuj ostatní, volej 150.</b> Nehas sám baterii."
+   ],
+   "kroky": [
+    {
+     "nazev": "Vypnout, zajistit a ověřit",
+     "hlaska": "Parkoviště počká, bezpečí ne.",
+     "tema": "Ochrana a řízení zátěže"
+    },
+    {
+     "nazev": "Osadit chránič každému místu",
+     "hlaska": "Společný typ AC ven, šest nových dovnitř.",
+     "tema": "Ochrana a řízení zátěže"
+    },
+    {
+     "nazev": "Nastavit řízení zátěže",
+     "hlaska": "66 kW pro všechny dohromady.",
+     "tema": "Ochrana a řízení zátěže"
+    },
+    {
+     "nazev": "Změřit chrániče a pak zapojit šest aut",
+     "hlaska": "Vypínají včas, kavárna svítí.",
+     "tema": "Ochrana a řízení zátěže"
+    }
+   ],
+   "odmena": 5000,
+   "dokonceno": "Šest aut, šest chráničů a žádná tma. Kamila pustila kávu zdarma."
+  },
+  {
+   "id": "27-m4",
+   "nazev": "Den elektromobility, druhý pokus",
+   "klient": "Obchodní centrum v Ivanovicích",
+   "misto": {
+    "popis": "parkoviště obchodního centra",
+    "typ": "parkoviště",
+    "ulice": "Řečkovická",
+    "lat": 49.263767,
+    "lon": 16.572465,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Ivanovice",
+    "zastavka": {
+     "nazev": "OC Kaskády",
+     "metru": 120,
+     "linky": [
+      "41"
+     ]
+    }
+   },
+   "problem": "Stanice čekají na revizi před odpoledním programem. A Filip si na něco vzpomněl.",
+   "temata": [
+    "Režimy a konektory",
+    "Výkon a čas nabíjení",
+    "Ochrana a řízení zátěže"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "kamila",
+     "text": "V tři začíná program pro školy. Mohu říct, že je všechno v pořádku?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Až po měření. Zkušební přístroj <b>předstírá auto</b> a ukáže, jestli stanice pustí proud jen tehdy, když smí."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Připojeno, ochranný vodič schválně přerušený… Stanice <b>odmítla</b>. Hodná."
+    },
+    {
+     "kdo": "ty",
+     "text": "Teď chráničům změříme čas vypnutí. A nakonec šest aut naráz."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Na každé auto 11 kilowattů. Jedno odjelo a zbylých pět má přes 13. Ono to <b>dýchá</b>!"
+    },
+    {
+     "kdo": "honza",
+     "text": "Prší. Můžu nabíjet i v dešti?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Ano. Zařízení jsou na to stavěná, konektory těsní a napětí v nich není, dokud nejsou zasunuté. Ale s <b>prasklou zástrčkou</b> nikdy, ani za sucha."
+    },
+    {
+     "kdo": "filip",
+     "text": "Já jsem si vzpomněl. Včera večer jsme nakládali <b>baterie</b>. Těžké, staré, přelepené novou nálepkou. Prý do záložních zdrojů."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Kam jely?"
+    },
+    {
+     "kdo": "filip",
+     "text": "Na dodacím listu bylo: nemocnice <b>Bohunice</b>, výměna dnes v noci."
+    },
+    {
+     "kdo": "marta",
+     "text": "Záložní zdroj v nemocnici. Jestli tam dají mrtvé baterie a vypadne proud… Káva počká."
+    }
+   ],
+   "poznamky": [
+    "Revize stanice: ochranný vodič, izolace, <b>chrániče</b>, komunikace s autem a skutečné zatížení.",
+    "Nabíjet v dešti se smí, jen když jsou kabel, konektor i stanice <b>nepoškozené</b>.",
+    "Stopa: nabíjecí kabely s falešným rezistorem, značka <b>SidiVolt</b>. Další zásilka: baterie do nemocnice v <b>Bohunicích</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Zkontrolovat kabely a konektory",
+     "hlaska": "Bez prasklin, správný rezistor.",
+     "tema": "Režimy a konektory"
+    },
+    {
+     "nazev": "Vyzkoušet stanici bez ochranného vodiče",
+     "hlaska": "Odmítla nabíjet. Správně.",
+     "tema": "Režimy a konektory"
+    },
+    {
+     "nazev": "Změřit ochranný vodič, izolaci a chrániče",
+     "hlaska": "Vše v mezích, všech šest vypne včas.",
+     "tema": "Ochrana a řízení zátěže"
+    },
+    {
+     "nazev": "Změřit skutečný výkon stanice",
+     "hlaska": "11 kW na auto, jak má být.",
+     "tema": "Výkon a čas nabíjení"
+    },
+    {
+     "nazev": "Vyzkoušet řízení zátěže",
+     "hlaska": "Auto odjede, ostatní zrychlí.",
+     "tema": "Ochrana a řízení zátěže"
+    },
+    {
+     "nazev": "Vyvěsit tabulku s dobou nabíjení",
+     "hlaska": "Kilowatty a hodiny, žádná kouzla.",
+     "tema": "Výkon a čas nabíjení"
+    }
+   ],
+   "odmena": 6500,
+   "dokonceno": "Školáci si vyzkoušeli nabíjení a nikdo nestál ve frontě. Filip dostal vestu s naším logem."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "kamila",
+   "text": "Děkuji. Příští rok uděláme den elektromobility znovu. Bez stánku."
+  },
+  {
+   "kdo": "filip",
+   "text": "A já se hlásím na elektro. Tohle mě baví víc než prodávat."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Vítej v klubu. První pravidlo: nejdřív <b>vypnout</b>."
+  },
+  {
+   "kdo": "marta",
+   "text": "Druhé pravidlo: do auta. Do <b>Bohunic</b> je to přes celé město a technici tam mají vyměnit baterie o půlnoci."
+  },
+  {
+   "kdo": "ty",
+   "text": "Záložní zdroj se pozná až ve chvíli, kdy zhasne všechno ostatní. My to musíme vědět <b>dřív</b>."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "27-a01",
+   "tema": "Režimy a konektory",
+   "text": "K čemu slouží konektor Typ 2?",
+   "moznosti": [
+    "Ke střídavému nabíjení elektromobilů",
+    "K nabíjení elektrokol malým napětím",
+    "Ke stejnosměrnému rychlonabíjení",
+    "K propojení panelů na střeše"
+   ],
+   "spravna": 0,
+   "vysvetleni": "V Evropě je to běžný konektor pro střídavé nabíjení, jednofázové i třífázové.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "27-a02",
+   "tema": "Režimy a konektory",
+   "text": "Jak se označuje nabíjení z pevné střídavé stanice, která s autem komunikuje?",
+   "moznosti": [
+    "Režim 3",
+    "Režim 1",
+    "Režim 2",
+    "Režim 4"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Režim 2 je kabel s řídicí jednotkou do zásuvky, režim 4 je stejnosměrná stanice. V režimu 1 žádná komunikace není.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "27-a03",
+   "tema": "Režimy a konektory",
+   "text": "Čím se liší stejnosměrné rychlonabíjení od střídavého?",
+   "moznosti": [
+    "Usměrňovač je ve stanici, ne v autě",
+    "Baterie v autě se nabíjí střídavým proudem",
+    "Kabel nemusí mít ochranný vodič",
+    "Auto se nabíjí bezdrátově"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Baterie vždy potřebuje stejnosměrný proud. Velký usměrňovač se do auta nevejde, proto stojí ve stanici a dá mnohem větší výkon.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "27-a04",
+   "tema": "Režimy a konektory",
+   "text": "Co má konektor CCS navíc proti konektoru Typ 2?",
+   "moznosti": [
+    "Dva silné kontakty pro stejnosměrný proud",
+    "Druhý ochranný vodič pro větší proud",
+    "Pojistku, kterou může řidič vyměnit",
+    "Čtvrtou fázi pro rychlejší nabíjení"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Díky tomu má auto jednu zásuvku pro střídavé i stejnosměrné nabíjení. Dolní dva kontakty vedou velký proud do baterie.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "27-a05",
+   "tema": "Režimy a konektory",
+   "text": "Kdy pustí nabíjecí stanice napětí do kabelu?",
+   "moznosti": [
+    "Až se domluví s připojeným autem",
+    "Hned, jakmile se kabel zapojí do stanice",
+    "Napětí je v kabelu stále",
+    "Až řidič nastartuje motor"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Stanice po řídicím vodiči ověří, že je auto připojené a připravené a že je v pořádku ochranný vodič. Volná zástrčka je bez napětí.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "27-a06",
+   "tema": "Režimy a konektory",
+   "text": "Jak stanice pozná, jaký proud snese zasunutý kabel?",
+   "moznosti": [
+    "Podle rezistoru v zástrčce",
+    "Podle barvy pláště kabelu",
+    "Podle hmotnosti kabelu",
+    "Zkusmo pustí největší proud"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Každému proudu odpovídá určitý odpor, třeba 220 Ω pro 32 A. Falešný kabel s nesprávným rezistorem proto stanici oklame.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "27-a07",
+   "tema": "Režimy a konektory",
+   "text": "Stanice sděluje autu povolený proud šířkou pulzů: I = 0,6 A na každé procento střídy. Jaký proud povolí střída 50 %?",
+   "moznosti": [
+    "30 A",
+    "50 A",
+    "83 A",
+    "0,6 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Pro střídu 50 % vychází 50 · 0,6 A = 30 A. Auto si potom smí vzít nejvýš tolik, může i méně.",
+   "obtiznost": 3,
+   "cas": 90,
+   "vypocet": "50 * 0.6"
+  },
+  {
+   "id": "27-a08",
+   "tema": "Režimy a konektory",
+   "text": "Proč se auto z běžné domácí zásuvky nabíjí menším proudem, často jen 10 A?",
+   "moznosti": [
+    "Zásuvka by se dlouhým zatížením přehřála",
+    "Z domácí zásuvky teče stejnosměrný proud",
+    "Elektroměr větší proud nezměří",
+    "Baterie se ze zásuvky nabíjí opačně"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Zásuvka na 16 A není stavěná na mnoho hodin plného zatížení. Lepší je samostatný obvod nebo pevná nabíjecí stanice.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "27-a09",
+   "tema": "Režimy a konektory",
+   "text": "Proč se auto nemá nabíjet přes prodlužovací kabel?",
+   "moznosti": [
+    "Tenké vodiče a další spoje se přehřívají",
+    "Prodlužovačka mění kmitočet sítě",
+    "Auto se přes něj vybije zpátky do sítě",
+    "Delší kabel zvýší napětí na baterii"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Auto odebírá velký proud celé hodiny. Každý další kontakt a smotaný kabel je místo, kde může začít hořet.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "27-a10",
+   "tema": "Režimy a konektory",
+   "text": "Proč auto při nabíjení zástrčku zamkne?",
+   "moznosti": [
+    "Aby ji nikdo nevytáhl pod proudem",
+    "Aby se kabel lépe chladil",
+    "Aby se nabíjelo rychleji",
+    "Aby stanice poznala značku auta"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při vytažení pod proudem by vznikl oblouk a kontakty by se opálily. Nejdřív se nabíjení ukončí a teprve pak se zámek uvolní.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "27-b01",
+   "tema": "Výkon a čas nabíjení",
+   "text": "Auto se nabíjí jednofázově, 230 V a 10 A. Jaký je výkon?",
+   "moznosti": [
+    "2,3 kW",
+    "23 kW",
+    "4 kW",
+    "0,23 kW"
+   ],
+   "spravna": 0,
+   "vysvetleni": "P = U · I = 230 V · 10 A = 2 300 W = 2,3 kW.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "230 * 10 / 1000"
+  },
+  {
+   "id": "27-b02",
+   "tema": "Výkon a čas nabíjení",
+   "text": "Jaký výkon má třífázové nabíjení proudem 16 A v síti 400 V?",
+   "moznosti": [
+    "Asi 11 kW",
+    "Asi 6,4 kW",
+    "Asi 3,7 kW",
+    "Asi 19 kW"
+   ],
+   "spravna": 0,
+   "vysvetleni": "P = √3 · U · I = 1,732 · 400 V · 16 A, vyjde asi 11 kW. Číslo 6,4 vyjde, když se zapomene na √3.",
+   "obtiznost": 2,
+   "cas": 120,
+   "vypocet": "sqrt(3) * 400 * 16 / 1000"
+  },
+  {
+   "id": "27-b03",
+   "tema": "Výkon a čas nabíjení",
+   "text": "Jaký proud v každé fázi bere stanice 22 kW v síti 400 V?",
+   "moznosti": [
+    "Asi 32 A",
+    "Asi 55 A",
+    "Asi 18 A",
+    "Asi 96 A"
+   ],
+   "spravna": 0,
+   "vysvetleni": "I = P / (√3 · U) = 22 000 W / (1,732 · 400 V), vyjde asi 32 A.",
+   "obtiznost": 3,
+   "cas": 120,
+   "vypocet": "22000 / (sqrt(3) * 400)"
+  },
+  {
+   "id": "27-b04",
+   "tema": "Výkon a čas nabíjení",
+   "text": "Baterie má kapacitu 60 kWh a je nabitá na 20 %. Kolik energie potřebuje do 80 %?",
+   "moznosti": [
+    "36 kWh",
+    "48 kWh",
+    "12 kWh",
+    "60 kWh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Chybí 80 − 20 = 60 procent. Z baterie 60 kWh je to 36 kWh.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "60 * (0.8 - 0.2)"
+  },
+  {
+   "id": "27-b05",
+   "tema": "Výkon a čas nabíjení",
+   "text": "Do baterie je třeba dodat 33 kWh, nabíjí se výkonem 11 kW. Jak dlouho to asi potrvá?",
+   "moznosti": [
+    "3 hodiny",
+    "20 minut",
+    "5,5 hodiny",
+    "11 hodin"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Doba je energie dělená výkonem: 33 kWh / 11 kW = 3 h. Se ztrátami to bude o něco déle.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "33 / 11"
+  },
+  {
+   "id": "27-b06",
+   "tema": "Výkon a čas nabíjení",
+   "text": "Střídavá stanice umí 22 kW, palubní nabíječka auta 11 kW. Jakým výkonem se auto nabíjí?",
+   "moznosti": [
+    "Nejvýš 11 kW",
+    "Nejvýš 22 kW",
+    "Nejvýš 33 kW",
+    "Nejvýš 16,5 kW"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Střídavý proud musí usměrnit nabíječka v autě. Rozhoduje slabší z obou zařízení.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "27-b07",
+   "tema": "Výkon a čas nabíjení",
+   "text": "Proč rychlonabíjení nad 80 % zpomalí?",
+   "moznosti": [
+    "Skoro plná baterie snese jen menší proud",
+    "Stanice šetří elektřinu pro další auta",
+    "Kabel se zahřeje a přestane vést proud",
+    "Baterie se začne sama vybíjet"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Napětí článků se blíží nejvyšší dovolené hodnotě. Řízení baterie proto proud snižuje, aby se články nepoškodily.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "27-b08",
+   "tema": "Výkon a čas nabíjení",
+   "text": "Stanice odebrala ze sítě 40 kWh a v baterii přibylo 36 kWh. Jaká je účinnost nabíjení?",
+   "moznosti": [
+    "90 %",
+    "111 %",
+    "96 %",
+    "76 %"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Účinnost je 36 kWh / 40 kWh = 0,9, tedy 90 %. Zbytek ohřál nabíječku, kabel a baterii.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "36 / 40 * 100"
+  },
+  {
+   "id": "27-b09",
+   "tema": "Výkon a čas nabíjení",
+   "text": "Auto spotřebuje 18 kWh na 100 km. Jak daleko dojede se 45 kWh?",
+   "moznosti": [
+    "250 km",
+    "810 km",
+    "180 km",
+    "400 km"
+   ],
+   "spravna": 0,
+   "vysvetleni": "45 / 18 = 2,5, tedy dvaapůlkrát 100 km. Vyjde 250 km.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "45 / 18 * 100"
+  },
+  {
+   "id": "27-b10",
+   "tema": "Výkon a čas nabíjení",
+   "text": "Proč má elektromobil v mrazu kratší dojezd?",
+   "moznosti": [
+    "Topí z baterie, která za studena dá méně energie",
+    "Studený vzduch klade autu dvojnásobný odpor",
+    "V zimě je v nabíječkách nižší napětí",
+    "Studené kabely mají větší odpor"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Vytápění kabiny a baterie odebírá energii navíc. Chemické děje v chladné baterii jsou pomalejší a její odpor je větší.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "27-c01",
+   "tema": "Ochrana a řízení zátěže",
+   "text": "Centrum má šest stanic po 22 kW, ale přívod jen na 69 kW. Jak bezpečně nabíjet všech šest aut najednou?",
+   "moznosti": [
+    "Řízení, které výkon rozdělí mezi auta",
+    "Hlavní jistič s vyšším proudem",
+    "Šest samostatných jističů po 32 A bez řízení",
+    "Zapojit všechny stanice na jednu fázi"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Větší jistič by dovolil přetížit kabel a šest jističů po 32 A celkový odběr nesníží. Řízení zátěže hlídá součet a výkon plynule rozděluje.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "27-c02",
+   "tema": "Ochrana a řízení zátěže",
+   "text": "Pro nabíjení je k dispozici 66 kW a nabíjí se šest stejných aut. Kolik dostane každé?",
+   "moznosti": [
+    "11 kW",
+    "6 kW",
+    "22 kW",
+    "66 kW"
+   ],
+   "spravna": 0,
+   "vysvetleni": "66 kW / 6 = 11 kW. Když jedno auto odjede, zbylých pět může dostat 13,2 kW, pokud to jejich nabíječky zvládnou.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "66 / 6"
+  },
+  {
+   "id": "27-c03",
+   "tema": "Ochrana a řízení zátěže",
+   "text": "Proč má mít každé nabíjecí místo vlastní proudový chránič?",
+   "moznosti": [
+    "Porucha jednoho auta nevypne ostatní",
+    "Auto se pak nabíjí větším výkonem",
+    "Každé auto má jiný kmitočet proudu",
+    "Jeden chránič by snížil napětí na polovinu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Navíc se nesčítají malé unikající proudy několika aut, které by společný chránič zbytečně vypínaly.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "27-c04",
+   "tema": "Ochrana a řízení zátěže",
+   "text": "Jak může hladký stejnosměrný unikající proud vyřadit běžný chránič typu A?",
+   "moznosti": [
+    "Přesytí jeho jádro a chránič nevypne",
+    "Zvýší jeho citlivost a chránič shoří",
+    "Obrátí v něm fázi a střední vodič",
+    "Rozpojí obvod zkušebního tlačítka"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Součtový transformátor chrániče reaguje na změny magnetického toku. Stálý tok ho nasytí a skutečnou poruchu už nepozná.",
+   "obtiznost": 3,
+   "cas": 60
+  },
+  {
+   "id": "27-c05",
+   "tema": "Ochrana a řízení zátěže",
+   "text": "Která ochrana rozpozná střídavý i hladký stejnosměrný unikající proud?",
+   "moznosti": [
+    "Chránič typu B",
+    "Chránič typu AC",
+    "Jistič typu B",
+    "Tavná pojistka"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Písmeno u chrániče a u jističe znamená něco jiného. Jistič B chrání před nadproudem, unikající proud vůbec neměří.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "27-c06",
+   "tema": "Ochrana a řízení zátěže",
+   "text": "Stanice zjistí, že chybí ochranný vodič. Co má udělat?",
+   "moznosti": [
+    "Nepustit do kabelu napětí",
+    "Nabíjet polovičním proudem",
+    "Použít místo něj střední vodič",
+    "Nabíjet dál a rozsvítit kontrolku"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Bez ochranného vodiče by se při poruše mohla karoserie dostat pod napětí a chránič nebo jistič by nemusely včas vypnout.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "27-c07",
+   "tema": "Ochrana a řízení zátěže",
+   "text": "Nabíjecí kabel má odpor vodičů tam a zpět 0,12 Ω. Jaký tepelný výkon v něm vzniká při 32 A?",
+   "moznosti": [
+    "Asi 123 W",
+    "Asi 3,8 W",
+    "Asi 61 W",
+    "Asi 1 230 W"
+   ],
+   "spravna": 0,
+   "vysvetleni": "P = R · I² = 0,12 · 32², vyjde asi 123 W. Kabel se šestkou by měl čtvrtinový odpor, a tedy i čtvrtinové ztráty.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "0.12 * 32 ** 2"
+  },
+  {
+   "id": "27-c08",
+   "tema": "Ochrana a řízení zátěže",
+   "text": "Z nabíjejícího se auta v garáži stoupá kouř. Co uděláš jako první?",
+   "moznosti": [
+    "Odejdu, varuji ostatní a zavolám 150",
+    "Otevřu kapotu, aby kouř mohl ven",
+    "Vytáhnu kabel z auta a odtlačím ho",
+    "Začnu chladit baterii hasicím přístrojem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Kouř z baterie je jedovatý a hoření se může rozšířit během chvíle. Hasičům řekni, že jde o elektromobil a že se nabíjel.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "27-c09",
+   "tema": "Ochrana a řízení zátěže",
+   "text": "Smí se auto venku nabíjet v dešti?",
+   "moznosti": [
+    "Ano, když je kabel i konektor v pořádku",
+    "Ne, voda by zkratovala baterii",
+    "Jen pomalu z domácí zásuvky",
+    "Ano, ale jen pod přístřeškem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Venkovní stanice jsou proti dešti chráněné a napětí se zapne až po zasunutí a kontrole. Poškozený kabel se nesmí použít nikdy.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "27-c10",
+   "tema": "Ochrana a řízení zátěže",
+   "text": "Proč je pro síť výhodné nabíjet auta v noci nebo v poledne za slunečného dne?",
+   "moznosti": [
+    "Elektřiny je dost a síť je méně vytížená",
+    "V tu dobu má proud vyšší kmitočet",
+    "Baterie se tehdy nabíjí bez ztrát",
+    "Stanice tehdy nepotřebuje chránič"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Večer se odběr sčítá s domácnostmi. V noci je spotřeba malá a v poledne pomáhají solární elektrárny, bývá i nižší cena.",
+   "obtiznost": 2,
+   "cas": 60
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "Typhoon HIL: střídavé nabíjení elektromobilů, režim 3 a rezistory v zástrčce",
+   "url": "https://typhoon-hil.com/documentation/typhoon-hil-application-notes/References/electric_vehicle_ac_charging.html"
+  },
+  {
+   "nazev": "Electrical Installation Guide: základy nabíjení elektromobilů",
+   "url": "https://www.electrical-installation.org/enwiki/Electric_Vehicle_and_EV_charging_fundamentals"
+  },
+  {
+   "nazev": "VIOX: chrániče pro nabíječky, typ B a hlídání 6 mA",
+   "url": "https://viox.com/cs/rccb-ev-charging-type-b-vs-type-f-vs-type-ev/"
+  },
+  {
+   "nazev": "U.S. Fire Administration: Lithium-ion batteries, risks and response strategies",
+   "url": "https://www.usfa.fema.gov/a-z/lithium-ion-batteries/risks-and-response-strategies/"
+  },
+  {
+   "nazev": "ČEZ: Jak nabíjet elektromobil doma",
+   "url": "https://www.cez.cz/cs/clanky/elektromobilita/nabijeci-stanice-pro-elektromobil-jak-nabijet-doma-174023"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "id": "02-cernovice",
- "poradi": 2,
+ "poradi": 15,
  "mestska_cast": "Brno-Černovice",
  "nazev": "Kabely na Terase",
  "tema": "Kabeláž a síťové prvky",
@@ -58,15 +58,11 @@
  "uvod": [
   {
    "kdo": "marta",
-   "text": "Dobré ráno! Naše firma ode dneška opravuje sítě a elektriku v celém Brně. Devětadvacet městských částí, devětadvacet kapitol."
+   "text": "Černovická terasa. V novém skladu zhasínají kamery, ve výrobě padá linka mezi halami a knihovna je úplně bez sítě."
   },
   {
    "kdo": "viktor",
-   "text": "A já jezdím s vámi. Na zkoušku. Slíbil jsem, že už žádné sběrnice."
-  },
-  {
-   "kdo": "marta",
-   "text": "Dnes jedete do Černovic, na průmyslovou Terasu. V novém skladu zhasínají kamery, ve výrobě padá linka mezi halami a knihovna je úplně bez sítě."
+   "text": "A na krabici od kabelu je žlutý blesk. SidiVolt prodává i sítě!"
   },
   {
    "kdo": "ty",
@@ -90,8 +86,17 @@
     "popis": "nový sklad na Černovické terase",
     "typ": "sklad",
     "ulice": "Vlastimila Pecha",
-    "lat": 49.18204,
-    "lon": 16.65733
+    "lat": 49.181322,
+    "lon": 16.656727,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Černovice",
+    "zastavka": {
+     "nazev": "Těžební",
+     "metru": 100,
+     "linky": [
+      "77"
+     ]
+    }
    },
    "problem": "Kamery naběhnou a po chvíli zhasnou. Čím dál od rozvaděče, tím hůř.",
    "temata": [
@@ -140,7 +145,7 @@
     },
     {
      "kdo": "viktor",
-     "text": "Na krabici je nálepka: žlutý blesk v kroužku a nápis SidiVolt. Poloviční cena, plný výkon."
+     "text": "A na krabici známá nálepka: žlutý blesk v kolečku. SidiVolt. Poloviční cena, plný výkon. A telefonní číslo!"
     },
     {
      "kdo": "ty",
@@ -177,8 +182,8 @@
      "tema": "Kroucená dvojlinka"
     }
    ],
-   "odmena": 2000,
-   "dokonceno": "Kamery drží obraz. Krabice s nálepkou žlutého blesku putuje k nám do dodávky."
+   "odmena": 3500,
+   "dokonceno": "Kamery drží obraz. Krabice se žlutým bleskem a telefonním číslem putuje k důkazům."
   },
   {
    "id": "02-m2",
@@ -188,8 +193,17 @@
     "popis": "dvě výrobní haly",
     "typ": "výrobní hala",
     "ulice": "Těžební",
-    "lat": 49.18436,
-    "lon": 16.65719
+    "lat": 49.183739,
+    "lon": 16.655177,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Černovice",
+    "zastavka": {
+     "nazev": "Těžební",
+     "metru": 200,
+     "linky": [
+      "77"
+     ]
+    }
    },
    "problem": "Měděná linka mezi halami vypadává, kdykoli se rozjede velký stroj.",
    "temata": [
@@ -279,7 +293,7 @@
      "tema": "Optická vlákna"
     }
    ],
-   "odmena": 3000,
+   "odmena": 4000,
    "dokonceno": "Svářečky jedou naplno a síť mezi halami ani nemrkne."
   },
   {
@@ -290,8 +304,37 @@
     "popis": "malá knihovna u náměstí",
     "typ": "občanská budova",
     "ulice": "Faměrovo náměstí",
-    "lat": 49.17605,
-    "lon": 16.639
+    "lat": 49.175871,
+    "lon": 16.638802,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Černovice",
+    "zastavka": {
+     "nazev": "Faměrovo náměstí",
+     "metru": 200,
+     "linky": [
+      "47",
+      "49"
+     ]
+    },
+    "cesta": {
+     "minut": 24,
+     "useky": [
+      {
+       "linka": "77",
+       "typ": "autobus",
+       "z": "Těžební",
+       "do": "Tržní",
+       "minut": 6
+      },
+      {
+       "linka": "47",
+       "typ": "autobus",
+       "z": "Tržní",
+       "do": "Faměrovo náměstí",
+       "minut": 4
+      }
+     ]
+    }
    },
    "problem": "Všechny kontrolky na switchi blikají jako o Vánocích a nic nejde.",
    "temata": [
@@ -377,7 +420,7 @@
      "tema": "Aktivní prvky"
     }
    ],
-   "odmena": 2500,
+   "odmena": 3500,
    "dokonceno": "Kontrolky blikají v klidu a paní Jelínková si na kabely lepí štítky."
   },
   {
@@ -388,8 +431,36 @@
     "popis": "řídicí místnost skladu",
     "typ": "sklad",
     "ulice": "Vlastimila Pecha",
-    "lat": 49.18204,
-    "lon": 16.65733
+    "lat": 49.181322,
+    "lon": 16.656727,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Černovice",
+    "zastavka": {
+     "nazev": "Těžební",
+     "metru": 100,
+     "linky": [
+      "77"
+     ]
+    },
+    "cesta": {
+     "minut": 26,
+     "useky": [
+      {
+       "linka": "47",
+       "typ": "autobus",
+       "z": "Faměrovo náměstí",
+       "do": "Tržní",
+       "minut": 5
+      },
+      {
+       "linka": "77",
+       "typ": "autobus",
+       "z": "Tržní",
+       "do": "Těžební",
+       "minut": 5
+      }
+     ]
+    }
    },
    "problem": "Přejímka celé sítě. Paní Hrubá se bude ptát na všechno.",
    "temata": [
@@ -424,17 +495,17 @@
     },
     {
      "kdo": "viktor",
-     "text": "Mimochodem, volal jsem na číslo z té krabice s bleskem. Ozval se nějaký <b>pan Šidlo</b>. Prý má dodávky po celém Brně."
+     "text": "Mimochodem, volal jsem na číslo z té krabice s bleskem. Ozval se nějaký <b>pan Šidlo</b>, majitel. Prý má dodávky po celém Brně."
     },
     {
      "kdo": "ty",
-     "text": "To si zapíšeme. Teď předání: poslední měření a jedeme."
+     "text": "Konečně máme jméno! To si zapíšeme. Teď předání: poslední měření a jedeme."
     }
    ],
    "poznamky": [
     "Trasa: zásuvka, pevný kabel (do 90 m), patch panel, propojka, switch, optika, router.",
     "Měď do 100 m, delší trasy a trasy mezi budovami vedeme <b>optikou</b>.",
-    "Stopa: krabice s nálepkou <b>žlutého blesku</b>, prodejce <b>SidiVolt</b>, pan Šidlo."
+    "Stopa: <b>SidiVolt</b> prodává i síťové kabely. Majitel se jmenuje <b>pan Šidlo</b>."
    ],
    "kroky": [
     {
@@ -468,8 +539,8 @@
      "tema": "Aktivní prvky"
     }
    ],
-   "odmena": 5000,
-   "dokonceno": "Síť je předaná a kapitola splněná. A my máme první stopu."
+   "odmena": 7000,
+   "dokonceno": "Síť je předaná a kapitola splněná. A my konečně známe jméno: pan Šidlo."
   }
  ],
  "zaver": [
@@ -479,11 +550,11 @@
   },
   {
    "kdo": "viktor",
-   "text": "A ta krabice s bleskem? Na webu mají všechno: kabely, jističe, nabíječky. Všechno za půlku."
+   "text": "Prohlédl jsem si ten jejich e-shop. Kabely, jističe, chrániče, nabíječky. Všechno za půlku. Kdo co koupil, tam ale nepíšou."
   },
   {
    "kdo": "marta",
-   "text": "Levné může být i poctivé. Ale hliník vydávaný za měď poctivý není. Mějte oči otevřené."
+   "text": "Hliník vydávaný za měď je podvod, stejně jako ten kabel ze Židenic. Krabici schovejte k ostatním důkazům."
   },
   {
    "kdo": "ty",

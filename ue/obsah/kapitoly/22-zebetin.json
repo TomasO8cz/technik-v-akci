@@ -1,0 +1,981 @@
+{
+ "id": "22-zebetin",
+ "poradi": 22,
+ "mestska_cast": "Brno-Žebětín",
+ "nazev": "Chytrý dům na omylu",
+ "tema": "Inteligentní elektroinstalace",
+ "popis": "Dům nepustí majitelku dovnitř, světla se hádají se žaluziemi a kamera vysílá, kam nemá. Snímače, akční členy, sběrnice, scény a soukromí.",
+ "obtiznost": 2,
+ "rvp": [
+  "26-41-M/01 Elektrotechnika, okruh Elektroinstalace: inteligentní elektroinstalace",
+  "26-51-H/01 Elektrikář, okruh Elektrické instalace, montáže a opravy: inteligentní elektroinstalace a zabezpečovací systémy"
+ ],
+ "cile": [
+  "rozlišit snímače, řídicí jednotku a akční členy",
+  "vysvětlit, jak pracuje sběrnicová instalace a k čemu jsou adresy",
+  "navrhnout automatizaci, která při poruše nikoho neohrozí",
+  "zabezpečit chytrou domácnost a chránit soukromí"
+ ],
+ "postavy": [
+  {
+   "klic": "ty",
+   "jmeno": "Ty (technik)",
+   "role": "technik",
+   "barva": "#f97316"
+  },
+  {
+   "klic": "marta",
+   "jmeno": "Šéfová Marta",
+   "role": "vedoucí firmy",
+   "barva": "#a78bfa"
+  },
+  {
+   "klic": "viktor",
+   "jmeno": "Viktor Zámek",
+   "role": "kolega na zkoušku",
+   "barva": "#ef4444"
+  },
+  {
+   "klic": "iveta",
+   "jmeno": "Iveta",
+   "role": "majitelka domu",
+   "barva": "#db2777"
+  },
+  {
+   "klic": "tonda",
+   "jmeno": "Tonda",
+   "role": "syn, 14 let",
+   "barva": "#0891b2"
+  },
+  {
+   "klic": "soused",
+   "jmeno": "Pan Vrba",
+   "role": "soused",
+   "barva": "#4d7c0f"
+  }
+ ],
+ "uvod": [
+  {
+   "kdo": "marta",
+   "text": "Žebětín. Dům má <b>chytrou domácnost</b> od SidiVoltu a Iveta stojí už dvě hodiny před vlastními dveřmi."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Tak přepíšeme heslo v telefonu a otevřeme na dálku."
+  },
+  {
+   "kdo": "marta",
+   "text": "Server firmy od rána neodpovídá. A bez něj neběží scény, časy ani ovládání telefonem."
+  },
+  {
+   "kdo": "ty",
+   "text": "Dobrý chytrý dům musí umět být i <b>obyčejný dům</b>. S klíčem, vypínačem a bez internetu."
+  },
+  {
+   "kdo": "marta",
+   "text": "Přesně to jim vysvětlete. A pak to zařiďte."
+  }
+ ],
+ "mise": [
+  {
+   "id": "22-m1",
+   "nazev": "Dveře tvrdí, že jsou otevřené",
+   "klient": "Rodina Ivety",
+   "misto": {
+    "popis": "rodinný dům",
+    "typ": "dům",
+    "ulice": "Bartolomějská",
+    "lat": 49.203403,
+    "lon": 16.490036,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Žebětín",
+    "zastavka": {
+     "nazev": "Bartolomějská",
+     "metru": 70,
+     "linky": [
+      "52"
+     ]
+    }
+   },
+   "problem": "Elektronický zámek odmítá odemknout, i když kód je správný.",
+   "temata": [
+    "Snímače a akční členy"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "iveta",
+     "text": "Zadám kód, pípne to a na displeji svítí: dveře jsou otevřené, není co odemykat. A přitom jsou zavřené!"
+    },
+    {
+     "kdo": "soused",
+     "text": "Mám od nich náhradní klíč od zadního vchodu. Pravý, kovový. Nikdy jsem netušil, jak se bude hodit."
+    },
+    {
+     "kdo": "ty",
+     "text": "Děkujeme. Tohle zapíšeme jako první radu: <b>mechanický klíč</b> patří ke každému chytrému zámku."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Uvnitř. Takže motor zámku je rozbitý?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Pomalu. Chytrý dům má tři části. <b>Snímač</b> zjistí stav, <b>řídicí jednotka</b> rozhodne a <b>akční člen</b> to udělá. Zámek jen poslouchá. Kdo mu řekl, že je otevřeno?"
+    },
+    {
+     "kdo": "viktor",
+     "text": "Magnetický kontakt na dveřích! Na křídle má být <b>magnet</b> a na rámu jazýčkový kontakt. A magnet <b>chybí</b>."
+    },
+    {
+     "kdo": "tonda",
+     "text": "Aha. Ten jsem asi vzal na lednici. Drží mi tam rozvrh."
+    },
+    {
+     "kdo": "ty",
+     "text": "Snímač bez magnetu hlásil otevřeno a jednotka udělala, co měla v programu. Ta chyba není v motoru, ale ve <b>vstupu</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "A světlo na chodbě se rozsvítí pokaždé, když zapne topení."
+    },
+    {
+     "kdo": "ty",
+     "text": "Pohybové čidlo míří na radiátor. Čidlo <b>PIR</b> nevidí pohyb, reaguje na změny tepelného záření. Pootočíme ho."
+    }
+   ],
+   "poznamky": [
+    "<b>Snímač</b> měří nebo hlásí stav, <b>řídicí jednotka</b> rozhoduje, <b>akční člen</b> koná.",
+    "Snímače: pohyb, teplota, světlo, kouř, dveřní kontakt. Akční členy: relé, stmívač, ventil, motor.",
+    "Magnetický kontakt: magnet na křídle, <b>jazýčkový kontakt</b> na rámu.",
+    "<b>PIR</b> reaguje na změny tepelného záření. Nemiř ho na radiátor ani do slunce.",
+    "<b>Hystereze</b>: topení zapne třeba při 20,5 °C a vypne při 21,5 °C, aby nekmitalo.",
+    "Hledej chybu po cestě signálu: <b>vstup, program, výstup</b>."
+   ],
+   "kroky": [
+    {
+     "nazev": "Dostat se dovnitř klíčem",
+     "hlaska": "Kov, zub, otočit. Funguje.",
+     "tema": "Snímače a akční členy"
+    },
+    {
+     "nazev": "Zjistit, co hlásí snímače",
+     "hlaska": "Dveře zavřené, systém tvrdí opak.",
+     "tema": "Snímače a akční členy"
+    },
+    {
+     "nazev": "Vrátit magnet na křídlo",
+     "hlaska": "Rozvrh dostane připínáček.",
+     "tema": "Snímače a akční členy"
+    },
+    {
+     "nazev": "Přesměrovat pohybové čidlo",
+     "hlaska": "Na lidi, ne na radiátor.",
+     "tema": "Snímače a akční členy"
+    }
+   ],
+   "odmena": 3500,
+   "dokonceno": "Zámek zase ví, co jsou dveře. Pan Vrba dostal koláč a klíč mu zůstal."
+  },
+  {
+   "id": "22-m2",
+   "nazev": "Sběrnice v kruhu",
+   "klient": "Rodina Ivety",
+   "misto": {
+    "popis": "rozvaděč rodinného domu",
+    "typ": "dům",
+    "ulice": "Bartolomějská",
+    "lat": 49.203403,
+    "lon": 16.490036,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Žebětín",
+    "zastavka": {
+     "nazev": "Bartolomějská",
+     "metru": 70,
+     "linky": [
+      "52"
+     ]
+    }
+   },
+   "problem": "Povely se opakují, tlačítka ovládají cizí světla a některá nic.",
+   "temata": [
+    "Sběrnice a komunikace"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "viktor",
+     "text": "Vypínač v kuchyni má jen dva tenké dráty. Kde je fáze?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Není tu. U <b>sběrnicové instalace</b> tlačítko samo proud do světla nespíná. Pošle po sběrnici <b>zprávu</b> a relé v rozvaděči světlo sepne."
+    },
+    {
+     "kdo": "tonda",
+     "text": "Takže tlačítko je vlastně klávesnice?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Dobře řečeno. Proto se dá jeho funkce změnit v programu, bez sekání do zdi."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Plán kabelu… Slatina! To je <b>topologie</b>. Linie, odbočky a tady to někdo na konci spojil zpátky. Kruh."
+    },
+    {
+     "kdo": "ty",
+     "text": "A to se u sběrnice KNX nesmí. Dovolená je <b>linie, hvězda i strom</b>, kruh ne. Zprávy by mohly obíhat dokola a zahltit sběrnici. Smyčku rozpojíme."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Kuchyň a koupelna mají stejnou individuální adresu, 1.1.12. Při nahrávání programu se spletly, a tak kuchyň ovládá koupelnu."
+    },
+    {
+     "kdo": "ty",
+     "text": "Každý přístroj musí mít <b>vlastní individuální adresu</b>. Ale povel může jít celé skupině, třeba všem světlům v přízemí. Tomu slouží skupinová adresa."
+    },
+    {
+     "kdo": "iveta",
+     "text": "A není to nebezpečné, dráty u umyvadla?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Sběrnice má jen asi 30 voltů a je bezpečně oddělená od sítě. Ale nikdy nesmí ležet volně v krabici s vodiči na 230 voltů."
+    }
+   ],
+   "poznamky": [
+    "Tlačítko na sběrnici pošle <b>zprávu</b>, světlo spíná akční člen.",
+    "KNX: povolená je <b>linie, hvězda a strom</b>, zakázaný je kruh.",
+    "Každý přístroj má <b>jedinečnou adresu</b>, povely chodí na <b>skupinové adresy</b>.",
+    "Sběrnice KNX pracuje s malým napětím asi <b>30 V DC</b>. Od sítě 230 V musí zůstat oddělená.",
+    "Zdroj sběrnice musí utáhnout všechny přístroje: <b>počet · odběr jednoho</b>.",
+    "Bezdrátové prvky se hodí do <b>hotového domu</b>, kabel tam, kde záleží na spolehlivosti."
+   ],
+   "kroky": [
+    {
+     "nazev": "Nakreslit skutečné zapojení",
+     "hlaska": "Tady to začíná a tady… taky.",
+     "tema": "Sběrnice a komunikace"
+    },
+    {
+     "nazev": "Rozpojit kruh",
+     "hlaska": "Konec linie má být konec.",
+     "tema": "Sběrnice a komunikace"
+    },
+    {
+     "nazev": "Opravit zdvojenou adresu",
+     "hlaska": "Koupelna 1.1.13. Vítej.",
+     "tema": "Sběrnice a komunikace"
+    },
+    {
+     "nazev": "Vyzkoušet všechna tlačítka",
+     "hlaska": "Kuchyň svítí v kuchyni.",
+     "tema": "Sběrnice a komunikace"
+    }
+   ],
+   "odmena": 4000,
+   "dokonceno": "Sběrnice má začátek i konec a Tonda umí vysvětlit, co je skupinová adresa."
+  },
+  {
+   "id": "22-m3",
+   "nazev": "Kdo se to dívá",
+   "klient": "Rodina Ivety",
+   "misto": {
+    "popis": "obývací pokoj",
+    "typ": "dům",
+    "ulice": "Bartolomějská",
+    "lat": 49.203403,
+    "lon": 16.490036,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Žebětín",
+    "zastavka": {
+     "nazev": "Bartolomějská",
+     "metru": 70,
+     "linky": [
+      "52"
+     ]
+    }
+   },
+   "problem": "Kamera v obýváku svítí, i když ji nikdo nezapnul, a řada funkcí nejde bez internetu.",
+   "temata": [
+    "Automatizace a bezpečí"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "iveta",
+     "text": "Kamera hlídá psa, když jsme v práci. Ale včera svítila celou noc."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Jméno admin, heslo admin. To zkusí každý jako první."
+    },
+    {
+     "kdo": "ty",
+     "text": "A obraz posílala na server SidiVoltu, <b>nešifrovaně</b>. Odpojit. Hned."
+    },
+    {
+     "kdo": "tonda",
+     "text": "Fuj. To nás někdo viděl zpívat karaoke?"
+    },
+    {
+     "kdo": "ty",
+     "text": "To nezjistíme. Ale zařídíme, aby to příště nešlo: <b>vlastní heslo</b> ke každému přístroji, aktualizace a chytré věci v <b>oddělené síti</b>."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Proč oddělené? Vždyť je to jen žárovka."
+    },
+    {
+     "kdo": "ty",
+     "text": "Žárovka je malý počítač. Když ji někdo ovládne, nesmí se od ní dostat k notebooku s bankou."
+    },
+    {
+     "kdo": "iveta",
+     "text": "A co ten server? Bez něj neběží scény, časy ani telefon."
+    },
+    {
+     "kdo": "ty",
+     "text": "To je hlavní chyba návrhu. Pravidla poběží v jednotce <b>přímo v domě</b>. Internet smí přidat pohodlí, ale světlo, topení a zámek musí jít i bez něj."
+    },
+    {
+     "kdo": "viktor",
+     "text": "V nastavení zůstala adresa servisu: tovární areál v <b>Komárově</b>. Marta z toho bude mít radost."
+    }
+   ],
+   "poznamky": [
+    "Výchozí heslo <b>hned změň</b>. Každý přístroj má mít jiné.",
+    "Chytré věci patří do <b>oddělené sítě</b>, mimo počítače a telefony.",
+    "Přístroj bez aktualizací od výrobce <b>odpoj od internetu</b> nebo vyměň.",
+    "Základní funkce musí jít ovládat <b>místně</b>, i bez internetu.",
+    "Kouřový hlásič musí houkat <b>sám</b>, bez centrály a bez sítě.",
+    "Kameru miř na <b>vlastní pozemek</b>, okolí smí zabrat jen v nezbytné míře. Lidé o ní mají vědět."
+   ],
+   "kroky": [
+    {
+     "nazev": "Odpojit kameru od sítě",
+     "hlaska": "Kabel ven, čočka do zdi.",
+     "tema": "Automatizace a bezpečí"
+    },
+    {
+     "nazev": "Změnit výchozí hesla",
+     "hlaska": "Admin admin odchází do důchodu.",
+     "tema": "Automatizace a bezpečí"
+    },
+    {
+     "nazev": "Oddělit síť pro chytré věci",
+     "hlaska": "Žárovky mezi žárovky.",
+     "tema": "Automatizace a bezpečí"
+    },
+    {
+     "nazev": "Přesunout pravidla do místní jednotky",
+     "hlaska": "Dům zase myslí sám.",
+     "tema": "Automatizace a bezpečí"
+    }
+   ],
+   "odmena": 4000,
+   "dokonceno": "Kamera hlídá psa a nikoho jiného. Dům poslouchá i s vypnutým internetem."
+  },
+  {
+   "id": "22-m4",
+   "nazev": "Zkouška tmou",
+   "klient": "Rodina Ivety",
+   "misto": {
+    "popis": "rodinný dům",
+    "typ": "dům",
+    "ulice": "Bartolomějská",
+    "lat": 49.203403,
+    "lon": 16.490036,
+    "povrch": "chodnik",
+    "mestska_cast": "Brno-Žebětín",
+    "zastavka": {
+     "nazev": "Bartolomějská",
+     "metru": 70,
+     "linky": [
+      "52"
+     ]
+    }
+   },
+   "problem": "Všechno běží. Zbývá ověřit, co dům udělá, když se něco pokazí.",
+   "temata": [
+    "Snímače a akční členy",
+    "Sběrnice a komunikace",
+    "Automatizace a bezpečí"
+   ],
+   "rozhovor": [
+    {
+     "kdo": "ty",
+     "text": "Zkouška první. Vypínám <b>internet</b>. Tondo, rozsviť."
+    },
+    {
+     "kdo": "tonda",
+     "text": "Svítí! A topení taky jde nastavit."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Zkouška druhá. Slunce svítí, žaluzie jedou dolů. A teď foukám na čidlo větru… a ony jedou nahoru!"
+    },
+    {
+     "kdo": "ty",
+     "text": "Správně. Když se dvě pravidla hádají, vyhrává <b>ochrana</b>. Vítr má přednost před stínem."
+    },
+    {
+     "kdo": "iveta",
+     "text": "A když vypnou proud?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Vypínám. Zevnitř musí jít dveře otevřít <b>vždycky</b>, bez proudu i bez kódu. Kvůli požáru."
+    },
+    {
+     "kdo": "tonda",
+     "text": "Klika funguje. A hlásič kouře má vlastní baterii."
+    },
+    {
+     "kdo": "viktor",
+     "text": "Spočítal jsem i vlastní spotřebu. Čtyřicet prvků po půl wattu je 20 wattů. Za rok 20 · 8 760 = 175 200 watthodin, tedy asi <b>175 kilowatthodin</b>."
+    },
+    {
+     "kdo": "iveta",
+     "text": "Takže chytrý dům taky něco sní. A scéna Odchod?"
+    },
+    {
+     "kdo": "ty",
+     "text": "Jedno tlačítko: světla zhasnou, topení se ztlumí a alarm se zapne za půl minuty. Vy jen zavřete dveře."
+    }
+   ],
+   "poznamky": [
+    "<b>Scéna</b> nastaví jedním povelem víc zařízení najednou.",
+    "Při sporu pravidel má přednost <b>bezpečnost</b> před pohodlím.",
+    "Stopa: servisní adresa <b>SidiVolt</b>, tovární areál v <b>Komárově</b>, Brno-jih."
+   ],
+   "kroky": [
+    {
+     "nazev": "Vyzkoušet dům bez internetu",
+     "hlaska": "Světlo, topení, zámek.",
+     "tema": "Automatizace a bezpečí"
+    },
+    {
+     "nazev": "Ověřit čidlo větru a žaluzie",
+     "hlaska": "Vítr vyhrává nad sluncem.",
+     "tema": "Snímače a akční členy"
+    },
+    {
+     "nazev": "Zkontrolovat adresy přístrojů",
+     "hlaska": "Žádná dvakrát.",
+     "tema": "Sběrnice a komunikace"
+    },
+    {
+     "nazev": "Vypnout proud a otevřít dveře",
+     "hlaska": "Klika musí stačit.",
+     "tema": "Automatizace a bezpečí"
+    },
+    {
+     "nazev": "Vyzkoušet hlásič kouře",
+     "hlaska": "Houká sám za sebe.",
+     "tema": "Snímače a akční členy"
+    },
+    {
+     "nazev": "Předat plán a zálohu programu",
+     "hlaska": "Aby příští technik nehádal.",
+     "tema": "Sběrnice a komunikace"
+    }
+   ],
+   "odmena": 5500,
+   "dokonceno": "Iveta má dům, který poslouchá ji, a ne cizí server. Tonda dostal na starost adresy."
+  }
+ ],
+ "zaver": [
+  {
+   "kdo": "iveta",
+   "text": "Poprvé po týdnu jsem rozsvítila bez telefonu. Jak luxusní."
+  },
+  {
+   "kdo": "tonda",
+   "text": "A já vím, co je skupinová adresa. Učitel informatiky mi to neuvěří."
+  },
+  {
+   "kdo": "marta",
+   "text": "Servis v Komárově. Konečně adresa, která není prázdná krabice."
+  },
+  {
+   "kdo": "viktor",
+   "text": "Je to tovární areál s vlastní <b>trafostanicí</b>. A správce si stěžuje, že jim transformátor hučí jak úl."
+  },
+  {
+   "kdo": "marta",
+   "text": "Dvě mouchy jednou ranou. Vysoké napětí, takže žádné hrdinství. Vyrážíme do Brna-jihu."
+  }
+ ],
+ "otazky": [
+  {
+   "id": "22-a01",
+   "tema": "Snímače a akční členy",
+   "text": "Který z těchto prvků je snímač?",
+   "moznosti": [
+    "Čidlo pohybu",
+    "Motor žaluzií",
+    "Stmívač světla",
+    "Ventil topení"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Snímač zjišťuje stav okolí. Motor, stmívač a ventil jsou akční členy, protože něco vykonávají.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-a02",
+   "tema": "Snímače a akční členy",
+   "text": "Co dělá akční člen?",
+   "moznosti": [
+    "Provede povel, třeba otočí ventilem",
+    "Změří teplotu a pošle ji jednotce",
+    "Rozhodne podle programu, co se stane",
+    "Uloží historii měření do paměti"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Měří snímač, rozhoduje řídicí jednotka a akční člen vykoná výsledek. Příkladem je relé, stmívač nebo servopohon.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-a03",
+   "tema": "Snímače a akční členy",
+   "text": "Na co reaguje pohybové čidlo PIR?",
+   "moznosti": [
+    "Na změny tepelného záření",
+    "Na zvuk kroků a hlasů",
+    "Na odraz vlastního laseru",
+    "Na otřesy podlahy"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Čidlo je pasivní, samo nic nevysílá. Zachytí, když se před ním pohne něco teplejšího nebo chladnějšího než pozadí.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-a04",
+   "tema": "Snímače a akční členy",
+   "text": "Proč čidlo PIR uvnitř domu nezachytí člověka za zavřeným oknem?",
+   "moznosti": [
+    "Sklo tepelné záření téměř nepropustí",
+    "Sklo odráží zvuk kroků zpátky",
+    "Venku je pro čidlo moc světla",
+    "Čidlo vidí jen lidi v klidu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Viditelné světlo sklem projde, tepelné záření lidského těla ne. Pro hlídání venku se používá venkovní čidlo.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "22-a05",
+   "tema": "Snímače a akční členy",
+   "text": "Co je uvnitř magnetického kontaktu na rámu dveří?",
+   "moznosti": [
+    "Jazýčkový kontakt, který spíná magnet",
+    "Mikrofon, který slyší zavření",
+    "Tlačítko, které stiskne křídlo",
+    "Fotodioda, která vidí škvíru"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Dva pružné plíšky ve skleněné trubičce se v magnetickém poli přitáhnou. Když se dveře otevřou, magnet se vzdálí a kontakt se rozpojí.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "22-a06",
+   "tema": "Snímače a akční členy",
+   "text": "Proč má termostat hysterezi?",
+   "moznosti": [
+    "Aby topení nezapínalo a nevypínalo pořád dokola",
+    "Aby v pokoji byla přesně nastavená teplota",
+    "Aby čidlo teploty stačilo vychladnout",
+    "Aby topení běželo i při výpadku proudu"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Bez rozdílu mezi zapnutím a vypnutím by stačila změna o setinu stupně. Relé i kotel by se zbytečně opotřebovaly.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "22-a07",
+   "tema": "Snímače a akční členy",
+   "text": "Čidlo teploty je přišroubované nad radiátorem. Jak se to projeví?",
+   "moznosti": [
+    "Topení se vypne brzy a v pokoji bude chladno",
+    "Topení se nevypne nikdy a pokoj se přehřeje",
+    "Nijak, teplota je v celém pokoji stejná",
+    "Čidlo bude ukazovat nižší teplotu než v pokoji"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Teplý vzduch od radiátoru čidlo oklame. Patří na vnitřní stěnu, asi do výšky ramen, mimo slunce a průvan.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "22-a08",
+   "tema": "Snímače a akční členy",
+   "text": "Čidlo CO₂ ve třídě hlásí vysokou hodnotu. Co má systém udělat?",
+   "moznosti": [
+    "Zvýšit větrání",
+    "Zvýšit teplotu",
+    "Vypnout větrání",
+    "Spustit požární poplach"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Oxid uhličitý vydechují lidé. Vysoká hodnota znamená vydýchaný vzduch, ze kterého jsou všichni ospalí.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-a09",
+   "tema": "Snímače a akční členy",
+   "text": "Relé v rozvaděči snese 10 A při 230 V. Chceš jím spínat topidlo 3 000 W. Co uděláš?",
+   "moznosti": [
+    "Topidlo bere 13 A, dám za relé stykač",
+    "Topidlo bere 7,7 A, připojím ho přímo",
+    "Topidlo bere 13 A, dám větší jistič",
+    "Topidlo bere 10 A, připojím ho přímo"
+   ],
+   "spravna": 0,
+   "vysvetleni": "I = P / U = 3 000 W / 230 V = 13 A, to je nad možnosti relé. Relé sepne cívku stykače a stykač spíná topidlo.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "3000/230"
+  },
+  {
+   "id": "22-a10",
+   "tema": "Snímače a akční členy",
+   "text": "Venkovní žaluzie mají čidlo větru. Co má udělat při silném větru?",
+   "moznosti": [
+    "Vytáhnout žaluzie nahoru",
+    "Stáhnout žaluzie dolů",
+    "Naklopit lamely naplocho",
+    "Vypnout motor a nehýbat jimi"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Stažené lamely by vítr vytrhl z vodicích lišt. Nahoře v pouzdru jsou v bezpečí.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-b01",
+   "tema": "Sběrnice a komunikace",
+   "text": "Co udělá tlačítko sběrnicové instalace, když ho stiskneš?",
+   "moznosti": [
+    "Pošle zprávu po sběrnici",
+    "Přeruší fázi ke světlu",
+    "Přivede do světla 230 V",
+    "Přeruší střední vodič"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Světlo sepne až akční člen, který zprávu dostane. Vodiče 230 V k tlačítku vůbec nevedou.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-b02",
+   "tema": "Sběrnice a komunikace",
+   "text": "V čem je velká výhoda sběrnicové instalace proti klasické?",
+   "moznosti": [
+    "Funkci tlačítka lze změnit v programu",
+    "Nepotřebuje jističe ani chrániče",
+    "Světla spotřebují méně elektřiny",
+    "Obejde se bez silových kabelů"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Změna nevyžaduje sekání do zdi. Světla ale dál potřebují silové kabely, jističe a chrániče jako v každém domě.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-b03",
+   "tema": "Sběrnice a komunikace",
+   "text": "Která topologie je u kabelové sběrnice KNX zakázaná?",
+   "moznosti": [
+    "Kruh",
+    "Hvězda",
+    "Strom",
+    "Linie"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Ostatní tři se dají i kombinovat. V kruhu by zprávy mohly obíhat dokola a zahltit sběrnici.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-b04",
+   "tema": "Sběrnice a komunikace",
+   "text": "Zdroj sběrnice dá 640 mA a každý přístroj odebírá v průměru 10 mA. Kolik přístrojů utáhne?",
+   "moznosti": [
+    "64",
+    "6",
+    "128",
+    "650"
+   ],
+   "spravna": 0,
+   "vysvetleni": "640 mA / 10 mA = 64. Tolik přístrojů smí být i na klasickém úseku sběrnice KNX, novější přístroje jich dovolí víc.",
+   "obtiznost": 1,
+   "cas": 90,
+   "vypocet": "640/10"
+  },
+  {
+   "id": "22-b05",
+   "tema": "Sběrnice a komunikace",
+   "text": "Dvě tlačítka na sběrnici KNX mají omylem stejnou individuální adresu. Co se stane?",
+   "moznosti": [
+    "Systém je nerozliší a nejdou spolehlivě nastavit",
+    "Zprávy budou chodit dvakrát rychleji",
+    "Druhé tlačítko si samo nastaví volnou adresu",
+    "Sběrnice zvýší napětí pro obě tlačítka"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Individuální adresa je jako číslo domu, každý přístroj musí mít svou. Skupinovou adresu naopak smí sdílet víc přístrojů.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-b06",
+   "tema": "Sběrnice a komunikace",
+   "text": "K čemu slouží skupinová adresa?",
+   "moznosti": [
+    "Jeden povel ovládne víc přístrojů naráz",
+    "Jeden přístroj pak nahradí celou skupinu",
+    "Skryje přístroje před cizími lidmi",
+    "Určuje pořadí, ve kterém se zapínají"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Na skupinovou adresu poslouchají všechny přístroje, které k ní patří. Například všechna světla v přízemí.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "22-b07",
+   "tema": "Sběrnice a komunikace",
+   "text": "Proč vodiče sběrnice nesmějí ležet volně v krabici mezi vodiči na 230 V?",
+   "moznosti": [
+    "Při poruše by na sběrnici mohlo být 230 V",
+    "Sběrnice by rušila spotřebiče v síti 230 V",
+    "Vodiče 230 V by se od sběrnice ohřály",
+    "Zprávy by se na 230 V přenášely rychleji"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Sběrnice má bezpečné malé napětí a její přístroje na síť stavěné nejsou. Oddělení chrání lidi i elektroniku a omezuje rušení.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "22-b08",
+   "tema": "Sběrnice a komunikace",
+   "text": "Kde se nejvíc hodí bezdrátové ovladače?",
+   "moznosti": [
+    "V hotovém domě, kde nechceš sekat do zdí",
+    "V domě se silnými železobetonovými stropy",
+    "V novostavbě, kde už jsou kabely natažené",
+    "U poplachu, který nesmí selhat ani jednou"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Signál rádia tlumí železobeton i vzdálenost a tlačítka potřebují baterie. Kde záleží na spolehlivosti, vede se kabel.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "22-b09",
+   "tema": "Sběrnice a komunikace",
+   "text": "Podle čeho bezdrátové tlačítko pozná, že povel dorazil?",
+   "moznosti": [
+    "Přijde mu potvrzení",
+    "Změří svítivost žárovky",
+    "Slyší cvaknutí relé",
+    "Má dost silný signál"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Příjemce odpoví krátkou zprávou. Když nepřijde, tlačítko povel zopakuje.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "22-b10",
+   "tema": "Sběrnice a komunikace",
+   "text": "Co je hlavní úkol centrální jednotky (brány) v chytré domácnosti?",
+   "moznosti": [
+    "Propojuje přístroje a spouští pravidla",
+    "Mění střídavé napětí na stejnosměrné",
+    "Nahrazuje hlavní jistič celého domu",
+    "Zálohuje dům při výpadku elektřiny"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Spojí různé sítě, třeba sběrnici, Wi-Fi a bezdrátová čidla, a vyhodnocuje pravidla. Má pracovat i bez internetu.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-c01",
+   "tema": "Automatizace a bezpečí",
+   "text": "Nová kamera má jméno admin a heslo admin. Co uděláš jako první?",
+   "moznosti": [
+    "Nastavím vlastní silné heslo",
+    "Nechám ho, kamera je doma",
+    "Změním jen jméno, heslo ne",
+    "Dám stejné heslo jako k Wi-Fi"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Výchozí hesla jsou veřejně známá a útočníci je zkoušejí automaticky. Každý přístroj má mít jiné heslo.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-c02",
+   "tema": "Automatizace a bezpečí",
+   "text": "Proč dát chytré žárovky a kamery do oddělené sítě?",
+   "moznosti": [
+    "Z napadené věci se útočník nedostane k počítačům",
+    "Žárovky pak rychleji reagují na povely",
+    "Oddělená síť nepotřebuje heslo ani šifrování",
+    "V jedné síti by se jim pletly adresy s mobily"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Levné přístroje bývají nejslabším místem. Oddělení omezí škodu, i když se jeden z nich podaří ovládnout.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-c03",
+   "tema": "Automatizace a bezpečí",
+   "text": "Výrobce chytrého zámku skončil a aktualizace nevydává. Co je rozumné?",
+   "moznosti": [
+    "Odpojit zámek od internetu nebo ho vyměnit",
+    "Nechat ho být, nový software škodí víc než starý",
+    "Vypnout šifrování, aby se dal snáz spravovat",
+    "Zámek restartovat vždy jednou za měsíc"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Nalezené chyby už nikdo neopraví. Útočníci je přitom znají a hledají přístroje, které je mají.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-c04",
+   "tema": "Automatizace a bezpečí",
+   "text": "Internet nejde. Co musí v dobře navrženém chytrém domě fungovat dál?",
+   "moznosti": [
+    "Světla, topení i zámek",
+    "Jen hlasový asistent",
+    "Nic, dům počká na server",
+    "Jen kamera na dálku"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Základní funkce řídí jednotka v domě a jdou ovládat i ručně. Přes internet běží jen dálkový přístup a doplňky.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-c05",
+   "tema": "Automatizace a bezpečí",
+   "text": "Vypadl proud a dveře mají elektronický zámek. Co musí platit?",
+   "moznosti": [
+    "Zevnitř jdou vždy otevřít",
+    "Zůstanou zamčené z obou stran",
+    "Zevnitř je otevře jen kód",
+    "Odemknou se zvenku všem"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Při požáru nesmí nikoho zdržet kód, baterie ani server. Zvenku pomůže mechanický klíč.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-c06",
+   "tema": "Automatizace a bezpečí",
+   "text": "Jak má fungovat hlásič kouře v chytrém domě?",
+   "moznosti": [
+    "Houká sám, i bez centrály a sítě",
+    "Houká, až mu to potvrdí server",
+    "Jen pošle zprávu do telefonu",
+    "Houká, jen když je alarm zapnutý"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Poplach při požáru nesmí záviset na ničem dalším. Zpráva do telefonu je jen užitečný doplněk.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-c07",
+   "tema": "Automatizace a bezpečí",
+   "text": "Co je v chytré domácnosti scéna?",
+   "moznosti": [
+    "Nastavení více zařízení jedním povelem",
+    "Záznam z kamery uložený na server",
+    "Seznam uživatelů s přístupem do domu",
+    "Místnost, kde je centrální jednotka"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Například Odchod zhasne světla, ztlumí topení a zapne alarm. Spustí ji tlačítko, čas nebo snímač.",
+   "obtiznost": 1,
+   "cas": 60
+  },
+  {
+   "id": "22-c08",
+   "tema": "Automatizace a bezpečí",
+   "text": "Slunce velí stáhnout žaluzie, vítr velí vytáhnout je. Které pravidlo má vyhrát?",
+   "moznosti": [
+    "Vítr, ochrana má přednost",
+    "Slunce, bylo zapsané první",
+    "Vyhraje to, které přijde později",
+    "Žádné, žaluzie zůstanou napůl"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Pravidla se mohou dostat do sporu, a proto se předem určí priority. Bezpečnost je vždy nad pohodlím.",
+   "obtiznost": 2,
+   "cas": 60
+  },
+  {
+   "id": "22-c09",
+   "tema": "Automatizace a bezpečí",
+   "text": "Čtyřicet prvků chytrého domu odebírá trvale po 0,5 W. Kolik energie spotřebují za rok (8 760 h)?",
+   "moznosti": [
+    "Asi 175 kWh",
+    "Asi 20 kWh",
+    "Asi 4,4 kWh",
+    "Asi 1 750 kWh"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Celkem 40 · 0,5 W = 20 W. Za rok je to 20 W · 8 760 h = 175 200 Wh, tedy asi 175 kWh.",
+   "obtiznost": 2,
+   "cas": 90,
+   "vypocet": "40*0.5*8760/1000"
+  },
+  {
+   "id": "22-c10",
+   "tema": "Automatizace a bezpečí",
+   "text": "Domovní kamera zabírá i sousedovu zahradu. Co s tím?",
+   "moznosti": [
+    "Natočit ji jen na vlastní pozemek",
+    "Nic, kamera i nahrávky patří mně",
+    "Nahrávat bez zvuku a záznam brzy mazat",
+    "Nechat ji tak a vyvěsit ceduli o kameře"
+   ],
+   "spravna": 0,
+   "vysvetleni": "Sledovat cizí lidi v jejich soukromí se nesmí. Některé kamery umějí část obrazu trvale zakrýt.",
+   "obtiznost": 1,
+   "cas": 60
+  }
+ ],
+ "zdroje": [
+  {
+   "nazev": "Wikipedie: Inteligentní dům",
+   "url": "https://cs.wikipedia.org/wiki/Inteligentn%C3%AD_d%C5%AFm"
+  },
+  {
+   "nazev": "Wikipedia: KNX (standard), topologie a adresy",
+   "url": "https://en.wikipedia.org/wiki/KNX_(standard)"
+  },
+  {
+   "nazev": "ESET: Jak zabezpečit chytrou domácnost",
+   "url": "https://www.eset.com/cz/blog/prevence/jak-zabezpecit-chytrou-domacnost/"
+  },
+  {
+   "nazev": "NÚKIB: Základy kybernetické bezpečnosti",
+   "url": "https://nukib.gov.cz/download/vzdelavani/kurzy/Zaklady-kyberneticke-bezpecnosti.pdf"
+  }
+ ]
+}

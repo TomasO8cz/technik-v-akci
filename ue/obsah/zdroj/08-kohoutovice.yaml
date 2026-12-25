@@ -1,4 +1,3 @@
-poradi: 8
 mestska_cast: Brno-Kohoutovice
 nazev: Rány z ničeho
 tema: Elektrostatika a kondenzátory
@@ -25,7 +24,7 @@ uvod:
 mise:
 - nazev: Mikina zabiják
   klient: Mikroskopy Morava
-  misto: ["montážní hala", "výroba elektroniky", "Libušina třída", 49.19367, 16.54317]
+  misto: ["montážní hala", "výroba elektroniky"]
   problem: "Každá pátá deska řídicí elektroniky nefunguje, přestože prošla kontrolou dodavatele."
   temata: ["Statická elektřina"]
   rozhovor:
@@ -56,7 +55,7 @@ mise:
   dokonceno: "Nula vadných desek za celý týden. Filip si koupil bavlněné tričko."
 - nazev: Zdroj, který kope i vypnutý
   klient: Mikroskopy Morava
-  misto: ["servisní dílna", "dílna", "Libušina třída", 49.19367, 16.54317]
+  misto: ["servisní dílna", "dílna"]
   problem: "Servisní technik dostal ránu z přístroje, který byl hodinu odpojený."
   temata: ["Kondenzátory a energie"]
   rozhovor:
@@ -87,7 +86,7 @@ mise:
   dokonceno: "Zdroj běží. Falešný kondenzátor s malým uvnitř jde do sbírky důkazů."
 - nazev: Blikající maják
   klient: Pan Vávra
-  misto: ["klub sběratelů radiopřijímačů", "klubovna", "Chalabalova", 49.19355, 16.54271]
+  misto: ["klub sběratelů radiopřijímačů", "klubovna"]
   problem: "Pan Vávra staví model majáku, který má blikat přesně jednou za tři sekundy."
   temata: ["Nabíjení a vybíjení"]
   rozhovor:
@@ -118,7 +117,7 @@ mise:
   dokonceno: "Maják bliká a pan Vávra má na zápěstí náramek proti statice."
 - nazev: Nová čistá výroba
   klient: Mikroskopy Morava
-  misto: ["nová výrobní hala", "výroba elektroniky", "Libušina třída", 49.19367, 16.54317]
+  misto: ["nová výrobní hala", "výroba elektroniky"]
   problem: "Firma rozšiřuje výrobu a chce pracoviště, kde se žádná deska nezničí."
   temata: ["Statická elektřina", "Kondenzátory a energie", "Nabíjení a vybíjení"]
   rozhovor:
