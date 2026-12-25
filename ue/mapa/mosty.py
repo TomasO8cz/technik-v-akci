@@ -36,6 +36,7 @@ STEP = 3.0
 REACH = {"koleje": 35.0, "cesty": 20.0}                       # jak daleko od mostu se upravuje předpolí
 THICK = {"zeleznice": 1.4, "tram": 1.0, "silnice": 1.0, "chodnik": 0.5}
 NEED = {"silnice": 3.2, "tram": 3.5, "chodnik": 2.0}          # méně volné výšky = spodní cestu zahloubit
+VOLNA = {"silnice": 5.6, "tram": 5.8}                         # od podlahy tunelu po vozovku nad ním (odhad)
 
 
 class Ground:
@@ -106,13 +107,15 @@ class Net:
         edges = []
         for wi, w in enumerate(ways):
             pts = np.asarray(w.line.coords)[:, :2]
+            # vnitřek tunelu se nespojuje s cestami na povrchu, i když s ním v datech sdílejí uzel
+            inner = w.net + "/tunel" if w.tunnel else w.net
             w.verts = [node(w.net, pts[0])]
             for a, b in zip(pts[:-1], pts[1:]):
                 n = max(1, int(np.ceil(np.hypot(*(b - a)) / STEP)))
                 for k in range(1, n):
                     xy.append(tuple(a + (b - a) * k / n))
                     w.verts.append(len(xy) - 1)
-                w.verts.append(node(w.net, b))
+                w.verts.append(node(w.net if np.array_equal(b, pts[-1]) else inner, b))
             for i, j in zip(w.verts[:-1], w.verts[1:]):
                 if i != j:
                     edges.append((i, j, max(float(np.hypot(xy[i][0] - xy[j][0], xy[i][1] - xy[j][1])), 0.3), wi))
@@ -294,6 +297,32 @@ def heights(net, dmt, dmp):
     return z, edited
 
 
+HLADKOST = {"zeleznice": 60.0, "tram": 60.0, "silnice": 40.0, "chodnik": 2.0}
+
+
+def smooth_profiles(net, z, keep):
+    """Podélné vyhlazení všech cest najednou: kola nesmí cítit zrno výškového modelu ani lomy.
+
+    Minimalizuje odchylku od původní výšky a druhou diferenci podél grafu cest; `keep` dává
+    bodům (mostovky, zahloubené podjezdy) větší váhu, ať se jejich výška neposune.
+    """
+    from scipy.sparse import coo_matrix, diags
+    from scipy.sparse.linalg import spsolve
+    n = len(z)
+    e = np.array([(i, j) for i, j, _l, _w in net.edges])
+    near = np.array([1.0 / length for _i, _j, length, _w in net.edges])
+    pairs = (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])
+    adj = coo_matrix((np.r_[near, near], pairs), (n, n)).tocsr()
+    degree = np.asarray((adj > 0).sum(axis=1)).ravel()
+    total = np.asarray(adj.sum(axis=1)).ravel()
+    lam = np.zeros(n)
+    for i, j, _l, wi in net.edges:
+        lam[[i, j]] = np.maximum(lam[[i, j]], HLADKOST[net.ways[wi].kind])
+    lam[degree < 2] = 0.0                                        # konce cest zůstanou na své výšce
+    lap = diags(np.sqrt(lam)) @ (diags((degree > 0).astype(float)) - diags(1.0 / np.where(total > 0, total, 1)) @ adj)
+    return spsolve((diags(keep) + lap.T @ lap).tocsc(), keep * z)
+
+
 def way_kind_crossings(net, group_a, group_b):
     """Průsečíky os dvou skupin cest: (cesta a, cesta b, bod)."""
     if not group_a or not group_b:
@@ -335,8 +364,13 @@ class Bridge:
                 hs.append((z[a], z[b]))
         self.segments = np.array(lines, dtype=object)
         self.hs = np.array(hs)
+        self.ends = np.array([(a, b) for i in ways for a, b in zip(net.ways[i].verts[:-1], net.ways[i].verts[1:])])
         self.tree = shapely.STRtree(self.segments)
         self.under = []                                        # (index cesty, bod křížení, výška)
+
+    def refresh(self, z):
+        self.z, self.hs = z, z[self.ends]
+        self.under = [(wi, p, z_at(self.net, z, wi, p)) for wi, p, _h in self.under]
 
     def deck(self, xy):
         """Horní plocha mostovky v bodech (podle nejbližší osy na mostě)."""
@@ -459,6 +493,58 @@ def under_bridges(net, z, bridges, ground):
         for v, h in solve_region(net, list(inside), fixed).items():
             z[v] = min(z[v], h)
     return lowered
+
+
+def under_tunnels(net, z):
+    """Tunel pod cestou po povrchu: podlahu zahloubit, aby vozovka nad ním nevedla tubusem.
+
+    Hloubku tunelů otevřená data nemají a model terénu je u portálů místy z doby před stavbou,
+    takže volná výška VOLNA je odhad. Krátké průjezdy (dohromady pod 150 m) se nemění.
+    """
+    inside = [i for i, w in enumerate(net.ways) if w.tunnel and w.kind in VOLNA and len(w.verts) > 1]
+    group = {i: i for i in inside}                           # navazující tunelové cesty k sobě
+
+    def root(i):
+        while group[i] != i:
+            group[i] = group[group[i]]
+            i = group[i]
+        return i
+
+    at = {}
+    for i in inside:
+        for v in net.ways[i].verts:
+            j = at.setdefault(v, i)
+            group[root(i)] = root(j)
+    length = {}
+    for i in inside:
+        length[root(i)] = length.get(root(i), 0.0) + net.ways[i].line.length
+    long = [i for i in inside if length[root(i)] >= 150 and net.ways[i].tags.get("highway") != "service"]
+    surface = [i for i, w in enumerate(net.ways)
+               if not (w.tunnel or w.bridge) and w.kind in ("silnice", "tram", "zeleznice") and len(w.verts) > 1]
+    targets = {}
+    for i, j, p in way_kind_crossings(net, long, surface):
+        shared = set(net.ways[i].verts) & set(net.ways[j].verts)
+        if any(np.hypot(*(net.xy[v] - (p.x, p.y))) < 0.5 for v in shared):
+            continue                                          # navazuje, nevede nad tunelem
+        need = z_at(net, z, j, p) - VOLNA[net.ways[i].kind]
+        if z_at(net, z, i, p) > need + 0.05:
+            targets.setdefault(i, []).append((p, need))
+    for i, found in targets.items():
+        way, seeds = net.ways[i], {}
+        for p, need in found:
+            near = [v for v in way.verts if np.hypot(*(net.xy[v] - (p.x, p.y))) < 8.0]
+            for v in near or [min(way.verts, key=lambda v: np.hypot(*(net.xy[v] - (p.x, p.y))))]:
+                seeds[v] = min(seeds.get(v, np.inf), need)
+        deepest = max(float(z[v]) - need for v, need in seeds.items())
+        reach = max(45.0, deepest / 0.03)                     # dlouhé nájezdy: sklon se sčítá s trasou
+        region = set(spread(net, seeds, lambda w, net_of=way.net, r=reach: r if w.net == net_of and not w.bridge else 0.0))
+        fixed = {v: min(need, float(z[v])) for v, need in seeds.items()}
+        for v in region - set(seeds):
+            if len(net.adj[v]) == 1 or any(u not in region for u, _l, _w in net.adj[v]):
+                fixed[v] = float(z[v])
+        for v, h in solve_region(net, list(region), fixed).items():
+            z[v] = min(z[v], h)
+    return targets
 
 
 def triangles(poly, z_of):
@@ -589,6 +675,15 @@ class Result:
         self.bridges = find_bridges(self.net, self.z)
         before = self.z.copy()
         under_bridges(self.net, self.z, self.bridges, self.dmt)
+        under_tunnels(self.net, self.z)
+        keep = np.ones(len(self.z))
+        keep[np.abs(self.z - before) > 0.02] = 8.0              # zahloubené podjezdy a tunely
+        for b in self.bridges:
+            for i in b.ways:
+                keep[self.net.ways[i].verts] = 25.0
+        self.z = smooth_profiles(self.net, self.z, keep)
+        for b in self.bridges:                                   # mostovka podle vyhlazených výšek
+            b.refresh(self.z)
         self.edited |= set(np.flatnonzero(np.abs(self.z - before) > 0.02).tolist())  # zahloubené podjezdy
         self.by_id = {}
         for w in self.net.ways:

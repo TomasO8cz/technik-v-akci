@@ -91,7 +91,9 @@ def build(block, data, parts, dmt, outdir):
                 axis = axis.difference(skip)
             for part in lines_of(axis):
                 if not dashed:
-                    paint.append(("cara_plna", part.buffer(LINE_W / 2, cap_style="flat")))
+                    for s in np.arange(0, part.length, 4.0):
+                        piece = substring(part, s, min(s + 4.0, part.length))
+                        paint.append(("cara_plna", piece.buffer(LINE_W / 2, cap_style="flat")))
                     continue
                 for s in np.arange(0, part.length - 1.0, DASH + GAP):
                     dash = substring(part, s, min(s + DASH, part.length))
@@ -123,8 +125,8 @@ def build(block, data, parts, dmt, outdir):
         for p in polygons_of(geom.intersection(road).intersection(area)):
             if p.area < 0.08:
                 continue
-            c = np.asarray(p.exterior.coords)
-            z = dmt.at(c[:, 0], c[:, 1])
+            c = np.asarray(shapely.segmentize(p, 2.0).exterior.coords)
+            z = dmt.at(c[:, 0], c[:, 1]) + 0.015
             if not np.isfinite(z).all():
                 continue
             ring = [[round(float(x), 2), round(float(y), 2), round(float(h), 2)] for (x, y), h in zip(c, z)]

@@ -16,12 +16,14 @@ from PIL import Image
 from shapely.geometry import LineString, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import do_hry  # noqa: E402
 import mosty  # noqa: E402
 import nacteni  # noqa: E402
 from povrchy import VOZOVKY, highway, road_width  # noqa: E402
 from spolecne import BLOCK, RAW, SRC, Raster, block_name, densify, polygons_of, read_tiff  # noqa: E402
 
 SKY = np.array([170, 196, 224])
+BARVY = do_hry.BARVY
 SUN = np.array([0.4, -0.5, 0.77])
 
 
@@ -112,7 +114,22 @@ def blocks_around(x0, y0, x1, y1):
             for by in range(int(y0 // BLOCK), int(y1 // BLOCK) + 1)]
 
 
-def terrain(scene, area, folder):
+def tunnels(scene, area):
+    """Tubusy z tunely/; vrací trojúhelníky terénu k vynechání [(i, j, k)] v souřadnicích hry."""
+    path = RAW / "tunely" / "tunely.npz"
+    if not path.exists():
+        return set()
+    f = np.load(path)
+    tris = (f["v"].astype(np.float64) + (*f["origin"], 0))[f["t"]]
+    c = tris.mean(axis=1)
+    keep = (c[:, 0] > area[0]) & (c[:, 0] < area[2]) & (c[:, 1] > area[1]) & (c[:, 1] < area[3])
+    for i, name in enumerate(f["materialy"]):
+        scene.add(tris[keep & (f["m"] == i)], do_hry.BARVY.get(str(name), (90, 90, 90)))
+    info = json.loads((RAW / "tunely" / "tunely.json").read_text(encoding="utf-8"))
+    return {tuple(d) for d in info["diry"]}
+
+
+def terrain(scene, area, folder, holes=()):
     x0, y0, x1, y1 = area
     for block in blocks_around(*area):
         path = folder / f"{block_name(block)}.tif"
@@ -130,7 +147,29 @@ def terrain(scene, area, folder):
             return np.stack([bx0 + (c + dc) * 4.0, by1 - (r + dr) * 4.0, a[r + dr, c + dc]], -1).reshape(-1, 3)
 
         p00, p01, p10, p11 = node(0, 0), node(0, 1), node(1, 0), node(1, 1)
-        scene.add(np.concatenate([np.stack([p00, p10, p11], 1), np.stack([p00, p11, p01], 1)]), (122, 128, 100))
+        i = np.rint((bx0 + c.ravel() * 4.0 - do_hry.E0) / 4).astype(int)
+        j = np.rint((do_hry.N0 - by1 + r.ravel() * 4.0) / 4).astype(int)
+        for k, tri in enumerate((np.stack([p00, p10, p11], 1), np.stack([p00, p11, p01], 1))):
+            solid = np.array([(a_, b_, k) not in holes for a_, b_ in zip(i, j)], bool) if holes else slice(None)
+            scene.add(tri[solid], (122, 128, 100))
+
+
+def surface(scene, area):
+    """Souvislá plocha z vozovka/; vrací True, když pro okolí existuje."""
+    x0, y0, x1, y1 = area
+    found = False
+    for block in blocks_around(*area):
+        path = RAW / "vozovka" / f"{block_name(block)}.npz"
+        if not path.exists():
+            continue
+        f = np.load(path)
+        tris = (f["v"].astype(np.float64) + (*f["origin"], 0))[f["t"]]
+        c = tris.mean(axis=1)
+        keep = (c[:, 0] > x0) & (c[:, 0] < x1) & (c[:, 1] > y0) & (c[:, 1] < y1)
+        for i, name in enumerate(f["materialy"]):
+            scene.add(tris[keep & (f["m"] == i)], BARVY.get(str(name), (90, 90, 90)))
+        found = True
+    return found
 
 
 def buildings(scene, area, ground):
@@ -176,7 +215,7 @@ def main():
 
     scene = Scene()
     if not args.puvodni:
-        terrain(scene, area, RAW / "dmt_upraveny")
+        terrain(scene, area, RAW / "dmt_upraveny", tunnels(scene, area))
     else:                                                     # terén 4 m přímo z DMT, jako ve hře teď
         xs, ys = np.arange(area[0], area[2], 4.0), np.arange(area[1], area[3], 4.0)
         gx, gy = np.meshgrid(xs, ys)
@@ -202,11 +241,12 @@ def main():
         s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(c[:, :2], axis=0).T))])
         return np.interp(shapely.line_locate_point(line, shapely.points(xy)), s, c[:, 2])
 
+    paved = not args.puvodni and surface(scene, area)           # silnice na zemi pak kreslí souvislá plocha
     roads = nacteni.osm("brno.osm.pbf", "lines", area, lambda t: "highway" in t or "railway" in t)
     for g, t in roads.items(box):
         rail = t.get("railway") in ("rail", "tram", "light_rail")
         hw = highway(t)
-        if not rail and not hw or t.get("tunnel") == "yes":
+        if not rail and not hw or t.get("tunnel") == "yes" or (paved and hw and t.get("bridge") in (None, "no")):
             continue
         clipped = g.intersection(box)
         for part in getattr(clipped, "geoms", [clipped]):
@@ -219,7 +259,7 @@ def main():
                 if t["railway"] != "tram":
                     scene.strip(xy, z + 0.12, 2.6, (110, 100, 92))
                 for side in (-0.72, 0.72):
-                    scene.strip(xy, z + 0.2, 0.18, (225, 228, 232), side)
+                    scene.strip(xy, z + (0.02 if paved else 0.2), 0.18, (225, 228, 232), side)
             else:
                 car = hw in VOZOVKY
                 z = height_of(osm_id, "silnice" if car else "chodnik", xy)

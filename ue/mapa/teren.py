@@ -10,6 +10,7 @@ import numpy as np
 import shapely
 from PIL import Image
 
+import vozovka
 from povrchy import VOZOVKY, highway, road_width
 from spolecne import BLOCK, SRC, block_bounds, block_box, block_name, densify, feature, write_geojson
 
@@ -17,7 +18,7 @@ STEP = 4.0
 N = int(BLOCK / STEP) + 1        # 501 uzlů, řádek 0 je sever (jako _raw/dmt)
 
 
-def corrected(block, dmt, heights):
+def corrected(block, dmt, heights, areas=None, plocha=None):
     x0, y0, _x1, y1 = block_bounds(block)
     xs, ys = x0 + np.arange(N) * STEP, y1 - np.arange(N) * STEP
     gx, gy = np.meshgrid(xs, ys)
@@ -79,7 +80,38 @@ def corrected(block, dmt, heights):
     out = z.copy()
     out[cut | fill] = target[cut | fill]
     under_bridges(out, gx, gy, heights, block_box(block, 30))
+    if areas:
+        under_surface(out, gx, gy, dmt, heights, areas, plocha, block_box(block, 12))
     return out, float(np.nanmax(np.abs(out - z))) if np.isfinite(z).any() else 0.0
+
+
+def under_surface(out, gx, gy, dmt, heights, areas, plocha, box):
+    """Terén pod souvislou plochou (vozovka.py) těsně pod ní, v jejím okolí nikde nad ní."""
+    paved = vozovka.merge(*areas.values())
+    if paved.is_empty:
+        return
+    shapely.prepare(paved)
+    inside = shapely.contains_xy(paved, gx, gy)
+    around = paved.buffer(STEP * 1.45, quad_segs=2)
+    shapely.prepare(around)
+    near = shapely.contains_xy(around, gx, gy) & ~inside
+    rails = [shapely.linestrings(heights.net.xy[heights.net.ways[i].verts]) for i in heights.ways_in(box)
+             if heights.net.ways[i].kind == "zeleznice" and not heights.net.ways[i].bridge
+             and len(heights.net.ways[i].verts) > 1]
+    if rails:                                                    # násep trati vedle ulice neodkopávat
+        tracks = shapely.union_all(shapely.buffer(np.array(rails, dtype=object), 4.0, quad_segs=2))
+        shapely.prepare(tracks)
+        near &= ~shapely.contains_xy(tracks, gx, gy)
+    sel = inside | near
+    if not sel.any():
+        return
+    want = (plocha(np.column_stack([gx[sel], gy[sel]]), dmt) - vozovka.TEREN_POD).astype(np.float32)
+    old = out[sel]
+    rim = paved.buffer(1.5, quad_segs=2)
+    shapely.prepare(rim)
+    fill = shapely.contains_xy(rim, gx[sel], gy[sel]) & (want - old < 2.5)
+    new = np.where(inside[sel] | fill, want, np.minimum(old, want))
+    out[sel] = np.where(np.isfinite(want), new, old)
 
 
 def under_bridges(out, gx, gy, heights, area):
@@ -102,8 +134,8 @@ def under_bridges(out, gx, gy, heights, area):
             out[rows, cols] = np.minimum(out[rows, cols], b.floor(xy[inside]) - 0.05)
 
 
-def build(block, dmt, heights, outdir):
-    z, moved = corrected(block, dmt, heights)
+def build(block, dmt, heights, outdir, areas=None, plocha=None):
+    z, moved = corrected(block, dmt, heights, areas, plocha)
     outdir.mkdir(parents=True, exist_ok=True)
     Image.fromarray(np.nan_to_num(z, nan=0.0).astype(np.float32), mode="F").save(
         outdir / f"{block_name(block)}.tif")

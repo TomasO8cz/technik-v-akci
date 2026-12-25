@@ -6,6 +6,8 @@ Spouštět z adresáře ue (po mapa/stahnout.py):
 """
 import argparse
 import json
+import multiprocessing
+import os
 import sys
 import time
 import traceback
@@ -13,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import budovy  # noqa: E402
+import chodci  # noqa: E402
 import linie  # noqa: E402
 import mobiliar  # noqa: E402
 import mosty  # noqa: E402
@@ -23,6 +26,8 @@ import parkoviste  # noqa: E402
 import povrchy  # noqa: E402
 import stromy  # noqa: E402
 import teren  # noqa: E402
+import tunely  # noqa: E402
+import vozovka  # noqa: E402
 import znaceni  # noqa: E402
 from spolecne import RAW, SRC, Raster, all_blocks, block_box, block_name, districts, log, selected_blocks  # noqa: E402
 
@@ -59,7 +64,7 @@ def poles_in(block, data):
     return out
 
 
-def one_block(block, data, heights):
+def one_block(block, data, heights, plocha):
     name = block_name(block)
     dmt = Raster.load(SRC / "dmt1m" / f"{name}.tif", block)
     dmp = Raster.load(SRC / "dmp1m" / f"{name}.tif", block)
@@ -67,15 +72,41 @@ def one_block(block, data, heights):
         return None
     parts = povrchy.build(block, data, RAW / "povrchy")
     s = {"povrchy": sum(len(v) for v in parts.values())}
-    s["stromy"] = stromy.build(block, data, parts, dmt, dmp, RAW / "stromy")
-    s["mobiliar"] = mobiliar.build(block, data, parts, dmt, RAW / "mobiliar", heights)
-    s["linie"] = linie.build(block, data, parts, dmt, poles_in(block, data), RAW / "linie", heights)
-    s["znaceni"] = znaceni.build(block, data, parts, dmt, RAW / "znaceni")
-    s["teren_posun_max_m"] = round(teren.build(block, dmt, heights, RAW / "dmt_upraveny"), 1)
+    areas = vozovka.plochy(block, data)
+    zem = vozovka.Zem(block, dmt, plocha, areas)                    # na zpevněné ploše její výška, jinde DMT
+    s["vozovka"] = vozovka.build(block, data, areas, plocha, dmt, RAW / "vozovka")
+    s["stromy"] = stromy.build(block, data, parts, zem, dmp, RAW / "stromy")
+    s["mobiliar"] = mobiliar.build(block, data, parts, zem, RAW / "mobiliar", heights)
+    s["linie"] = linie.build(block, data, parts, zem, poles_in(block, data), RAW / "linie", heights)
+    s["znaceni"] = znaceni.build(block, data, parts, zem, RAW / "znaceni")
+    s["teren_posun_max_m"] = round(teren.build(block, dmt, heights, RAW / "dmt_upraveny", areas, plocha), 1)
     return s
 
 
+JOB = None          # (bloky, data, výšky, pole): procesy je zdědí při fork, nic se nepředává
+
+
+def run_block(i):
+    blocks, data, heights, plocha = JOB
+    try:
+        return i, one_block(blocks[i], data, heights, plocha), None
+    except Exception:
+        return i, None, traceback.format_exc()
+
+
+def run_blocks(cores):
+    """Bloky jeden po druhém, nebo na více jádrech tam, kde systém umí fork (Linux)."""
+    count = len(JOB[0])
+    if cores > 1 and count > 1 and "fork" in multiprocessing.get_all_start_methods():
+        JOB[3].workers = 1
+        with multiprocessing.get_context("fork").Pool(cores) as pool:
+            yield from pool.imap_unordered(run_block, range(count))
+    else:
+        yield from map(run_block, range(count))
+
+
 def main():
+    global JOB
     ap = argparse.ArgumentParser()
     ap.add_argument("--casti", nargs="*", help="jen tyto městské části")
     ap.add_argument("--jen-konec", action="store_true", help="přeskočit vrstvy po blocích (už jsou hotové)")
@@ -83,6 +114,7 @@ def main():
                     help="jen vrstvy po blocích (oprava vybraných bloků), souhrnné soubory neměnit")
     ap.add_argument("--bez-okoli", action="store_true", help="nezpracovávat krajinu za hranicí města")
     ap.add_argument("--bloky", help="jen tyto bloky oddělené čárkou, např. --bloky=-298_-581,-298_-580")
+    ap.add_argument("--jader", type=int, default=min(4, os.cpu_count() or 1), help="počet procesů pro bloky")
     args = ap.parse_args()
     t0 = time.time()
     gj = districts()
@@ -95,29 +127,33 @@ def main():
 
     log("výšky silnic a kolejí, mosty…")
     heights = mosty.Result(data)
+    log(f"hladké pole povrchu… ({time.time() - t0:.0f} s)")
+    plocha = vozovka.Plocha(heights)
+    plocha.settle(heights)
     if not args.jen_vrstvy:
         mosty.write(heights, blocks, RAW / "vysky", RAW / "mosty")
 
     stats = {}
     failed = []
-    for i, block in enumerate([] if args.jen_konec else blocks):
-        name = block_name(block)
-        try:
-            s = one_block(block, data, heights)
-        except Exception:
-            log(f"{name}: CHYBA\n{traceback.format_exc()}")
+    JOB = (blocks, data, heights, plocha)
+    for done, (i, s, error) in enumerate([] if args.jen_konec else run_blocks(args.jader), 1):
+        name = block_name(blocks[i])
+        if error:
+            log(f"{name}: CHYBA\n{error}")
             failed.append(name)
-            continue
-        if s is None:
+        elif s is None:
             log(f"{name}: chybí výšky, přeskakuji")
-            continue
-        stats[name] = s
-        log(f"[{i + 1}/{len(blocks)}] {name} {s} ({time.time() - t0:.0f} s)")
+        else:
+            stats[name] = s
+            log(f"[{done}/{len(blocks)}] {name} {s} ({time.time() - t0:.0f} s)")
 
     (RAW / "povrchy" / "tridy.json").write_text(json.dumps(povrchy.TRIDY, ensure_ascii=False), encoding="utf-8")
     if args.jen_vrstvy:
         log(f"hotovo za {time.time() - t0:.0f} s" + (f", CHYBY v blocích: {failed}" if failed else ""))
         return
+    log("tunely…")
+    tunely.build(heights, plocha, RAW / "tunely")
+    chodci.build(data, heights, plocha, blocks, RAW / "chodci")
     log("budovy…")
     table = budovy.build(blocks, data, gj, RAW / "budovy_info")
     log(f"  {len(table)} budov")

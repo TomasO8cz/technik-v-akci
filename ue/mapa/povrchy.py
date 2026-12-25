@@ -19,6 +19,7 @@ SIRKY = {"motorway": 11, "trunk": 10, "primary": 9, "secondary": 8, "tertiary": 
          "path": 1.4, "track": 2.8, "cycleway": 2.4, "steps": 2}
 VOZOVKY = {"motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential",
            "living_street", "service"}
+KOLEJE = {"rail", "tram", "light_rail", "narrow_gauge", "disused", "funicular", "miniature"}
 NEZPEVNENE = {"unpaved", "gravel", "ground", "dirt", "grass", "fine_gravel", "compacted", "earth", "mud", "sand"}
 
 
@@ -159,8 +160,8 @@ def collect(block, data, margin=0):
             trida = "chodnik"
         add(trida, g.buffer(width / 2, quad_segs=3))
     for g, tags in data["osm_rails"].items(area):
-        if underground(tags) or on_bridge(tags) or g.geom_type != "LineString":
-            continue
+        if underground(tags) or on_bridge(tags) or g.geom_type != "LineString" or tags.get("railway") not in KOLEJE:
+            continue                     # zrušené tratě a nástupiště povrch kolejí netvoří
         add("koleje", g.buffer(1.5, quad_segs=2))
     for g, tags in data["osm_water"].items(area):
         if not underground(tags) and g.geom_type == "LineString":
