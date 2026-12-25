@@ -1,0 +1,150 @@
+# Co v kapitolách samotných není: přehled vzorců, význam značek a bezpečnost. Ostatní bere zapisnik.py z kapitoly/*.json.
+# vzorce: "název | vzorec". Značky ve vzorci se samy vysvětlí podle seznamu znacky, jiný význam v kapitole má přednost.
+znacky:
+  U: [napětí, V]
+  I: [proud, A]
+  R: [odpor, Ω]
+  P: [činný výkon, W]
+  W: [práce nebo energie, J nebo Wh]
+  Q: [elektrický náboj, C]
+  C: [kapacita kondenzátoru, F]
+  L: [indukčnost, H]
+  t: [čas, s]
+  f: [kmitočet, Hz]
+  T: [perioda, s]
+  l: [délka vedení, m]
+  S: [průřez vodiče, mm²]
+  Z: [impedance, Ω]
+  X: [reaktance, Ω]
+  n: [počet bitů, bez jednotky]
+  ρ: [měrný odpor, Ω·mm²/m]
+  η: [účinnost, bez jednotky nebo %]
+  τ: [časová konstanta, s]
+  ω: [úhlový kmitočet, rad/s]
+  P₁: [příkon, W]
+  P₂: [výkon na výstupu, W]
+  R₁: [první odpor, Ω]
+  R₂: [druhý odpor, Ω]
+  U₁: [napětí na vstupu, V]
+  U₂: [napětí na výstupu, V]
+  ΔU: [úbytek napětí, V]
+  X_L: [reaktance cívky, Ω]
+  X_C: [reaktance kondenzátoru, Ω]
+  cos φ: [účiník, bez jednotky]
+kapitoly:
+  "06":
+    vzorce: ["Ohmův zákon | I = U / R", "Odpor vodiče | R = ρ · l / S", "Výkon | P = U · I = R · I² = U² / R", "Práce | W = P · t", "Účinnost | η = P₂ / P₁", "Odpor při jiné teplotě | R = R₀ · (1 + α · ΔT)"]
+    znacky: {R₀: [odpor při 20 °C, Ω], α: [teplotní součinitel odporu, 1/°C], ΔT: [změna teploty, °C]}
+    bezpecnost: ["Jistič nikdy nenahrazuj silnějším. Rozhoduje o tom elektrotechnik podle průřezu vodičů.", "Kabel na bubnu při velkém odběru celý rozviň, jinak se přehřeje.", "Teplá zásuvka, vidlice nebo prodlužka je porucha. Přestaň ji používat."]
+  "05":
+    vzorce: ["Proud tělem | I = U / R"]
+    znacky: {R: [odpor těla včetně kůže a obuvi, Ω], U: [dotykové napětí, V]}
+    bezpecnost: ["Vypnout, zajistit, ověřit, uzemnit a zkratovat, zakrýt. Vždy v tomto pořadí.", "Zraněného se nedotýkej, dokud není vypnutý proud. Potom volej 155 nebo 112.", "Elektrické zařízení pod napětím nehas vodou ani pěnou.", "Po úrazu proudem jdi vždy k lékaři, i když se cítíš dobře."]
+  "07":
+    vzorce: ["Odpory v sérii | R = R₁ + R₂", "Dva odpory paralelně | R = R₁ · R₂ / (R₁ + R₂)", "Stejné odpory paralelně | R = R₁ / n", "Svorkové napětí zdroje | U = Uₑ − Rᵢ · I", "Dělič napětí | U₂ = U · R₂ / (R₁ + R₂)"]
+    znacky: {n: [počet stejných odporů, bez jednotky], Uₑ: [napětí zdroje naprázdno, V], Rᵢ: [vnitřní odpor zdroje, Ω]}
+    bezpecnost: ["Akumulátor nikdy nezkratuj, proud bývá obrovský a hrozí popálení i požár.", "Ampérmetr zapojuj do série při vypnutém napájení. Vedle zdroje udělá zkrat.", "Vedle sebe spojuj jen stejné a stejně nabité články."]
+  "08":
+    vzorce: ["Kapacita | C = Q / U", "Náboj z proudu | Q = I · t", "Energie kondenzátoru | W = ½ · C · U²", "Deskový kondenzátor | C = ε₀ · εᵣ · S / d", "Dva kondenzátory v sérii | C = C₁ · C₂ / (C₁ + C₂)", "Dva kondenzátory paralelně | C = C₁ + C₂", "Časová konstanta | τ = R · C", "Délka jiskry nebo mezery | d = U / E"]
+    znacky: {S: [plocha desek, m²], d: [vzdálenost desek nebo délka mezery, m], E: [elektrická pevnost, V/m], ε₀: [permitivita vakua, F/m], εᵣ: [poměrná permitivita, bez jednotky], C₁: [první kapacita, F], C₂: [druhá kapacita, F], W: [energie, J]}
+    bezpecnost: ["Kondenzátor může zůstat nabitý i po vypnutí. Vybij ho rezistorem a potom změř napětí.", "Elektrolytický kondenzátor nepřepóluj, může vybuchnout.", "Antistatický náramek chrání čip, ne tebe. Na zařízení pod napětím se nenosí."]
+  "09":
+    vzorce: ["Kapacita akumulátoru | Q = I · t", "Doba provozu | t = Q / I", "Energie | W = U · Q", "Doba provozu z energie | t = W / P"]
+    znacky: {Q: [kapacita akumulátoru, Ah], t: [doba, h], W: [energie, Wh]}
+    bezpecnost: ["Nafouklou, horkou nebo poškozenou baterii nenabíjej.", "Nabíjej na nehořlavém podkladu, pod dohledem a mimo únikovou cestu.", "U olověných akumulátorů větrej a nedělej jiskry, vzniká vodík.", "Hořící baterii neopravuj ani nehas na vlastní pěst. Odejdi a volej 150."]
+  "10":
+    vzorce: ["Síla na vodič kolmý k poli | F = B · I · l", "Faradayův zákon | U = N · ΔΦ / Δt", "Napětí na pohybujícím se vodiči | U = B · l · v", "Vlastní indukce | U = L · ΔI / Δt", "Kmitočet generátoru | f = p · n / 60", "Účinnost | η = P₂ / P₁"]
+    znacky: {F: [síla, N], B: [magnetická indukce, T], l: [délka vodiče v poli, m], N: [počet závitů, bez jednotky], ΔΦ: [změna magnetického toku, Wb], Δt: [doba změny, s], ΔI: [změna proudu, A], v: [rychlost vodiče, m/s], p: [počet pólových dvojic, bez jednotky], n: [otáčky, ot/min]}
+    bezpecnost: ["Přerušený proud cívkou vyvolá vysoké napětí. Pomáhá zhášecí rezistor, u stejnosměrné cívky dioda.", "Točivý stroj před prací odpoj a zajisti i proti roztočení.", "Generátor smí k síti připojit jen oprávněná obsluha, když souhlasí napětí, kmitočet i fáze."]
+  "11":
+    vzorce: ["Maximální hodnota | Uₘ = √2 · U", "Kmitočet a perioda | f = 1 / T", "Úhlový kmitočet | ω = 2π · f", "Reaktance cívky | X_L = 2π · f · L", "Reaktance kondenzátoru | X_C = 1 / (2π · f · C)", "Impedance v sérii | Z = √(R² + X²)", "Rezonanční kmitočet | f₀ = 1 / (2π · √(L · C))", "Činný výkon | P = U · I · cos φ"]
+    znacky: {U: [efektivní napětí, V], Uₘ: [maximální napětí, V], f₀: [rezonanční kmitočet, Hz], X: [rozdíl reaktancí X_L − X_C, Ω]}
+    bezpecnost: ["Přímo na síť patří jen kondenzátor, který je k tomu určený.", "Při rezonanci může být na cívce a kondenzátoru vyšší napětí, než dává zdroj.", "Součástka musí vydržet maximální hodnotu napětí, ne jen efektivní."]
+  "12":
+    vzorce: ["Sdružené napětí | U = √3 · U_f", "Činný výkon třífázového spotřebiče | P = √3 · U · I · cos φ", "Proud třífázového spotřebiče | I = P / (√3 · U · cos φ)", "Účiník | cos φ = P / S", "Trojúhelník výkonů | S = √(P² + Q²)"]
+    znacky: {U: [sdružené napětí, V], U_f: [fázové napětí, V], S: [zdánlivý výkon, VA], Q: [jalový výkon, var]}
+    bezpecnost: ["Při přerušeném středním vodiči může být na spotřebičích skoro 400 V. Vypni hlavní jistič a volej odborníka.", "Kompenzační kondenzátory zůstávají nabité i po vypnutí.", "Přepojení motoru nebo topení patří elektrotechnikovi, špatné zapojení znamená trojnásobný výkon."]
+  "13":
+    vzorce: ["Chyba analogového přístroje | Δ = třída · rozsah / 100", "Relativní chyba | δ = Δ / X · 100 %", "Kmitočet z periody | f = 1 / T"]
+    znacky: {Δ: [absolutní chyba, stejná jako měřená veličina], δ: [relativní chyba, "%"], X: [skutečná hodnota, podle měření]}
+    bezpecnost: ["Ampérmetr nikdy nepřipojuj přímo ke zdroji ani do zásuvky.", "Odpor měř jen na obvodu bez napětí.", "Přístroj musí mít měřicí kategorii podle místa: zásuvka CAT II, rozvaděč CAT III, přípojka CAT IV.", "Osciloskop zůstává uzemněný, ochranný vodič se neodpojuje."]
+  "14":
+    vzorce: ["Předřadný rezistor LED | R = (U − U_LED) / I", "Napětí na kondenzátoru za můstkem naprázdno | U_C ≈ √2 · U − 1,4 V", "Zvlnění | ΔU ≈ I / (f · C)", "Ztráta lineárního stabilizátoru | P = (U₁ − U₂) · I", "Účinnost lineárního stabilizátoru | η = U₂ / U₁"]
+    znacky: {U_LED: [napětí na LED, V], U_C: [napětí na kondenzátoru, V], U: [napětí zdroje nebo transformátoru, V], ΔU: [zvlnění, V], f: [kmitočet zvlnění, Hz], P: [ztrátový výkon, W]}
+    bezpecnost: ["Síťovou část zdroje kupuj hotovou a schválenou.", "Výrobku, který dal ránu, se nedotýkej. Nejdřív vypni jistič.", "Diody a kondenzátory měř jen odpojené od sítě a vybité."]
+  "15":
+    vzorce: ["Proudové zesílení | I_C = β · I_B", "Rezistor do báze | R = (U − 0,7 V) / I_B", "Ztráta sepnutého MOSFETu | P = R_DS · I²", "Zesílení napětí | A = U₂ / U₁", "Neinvertující zesilovač | A = 1 + R₂ / R₁", "Invertující zesilovač | A = −R₂ / R₁"]
+    znacky: {I_C: [proud kolektoru, A], I_B: [proud báze, A], β: [proudové zesílení, bez jednotky], R_DS: [odpor sepnutého tranzistoru, Ω], A: [zesílení, bez jednotky], R₁: [rezistor na vstupu, Ω], R₂: [rezistor zpětné vazby, Ω], U: [řídicí napětí, V], P: [ztrátový výkon, W]}
+    bezpecnost: ["K cívce stejnosměrného relé patří ochranná dioda, jinak napěťová špička zničí tranzistor.", "Výkonový tranzistor a chladič pálí ještě dlouho po vypnutí.", "Chladič může být spojený s vývodem tranzistoru a mít na sobě napětí."]
+  "16":
+    vzorce: ["Počet hodnot z n bitů | N = 2ⁿ", "De Morganův zákon | NOT (A AND B) = (NOT A) OR (NOT B)"]
+    znacky: {N: [počet různých hodnot, bez jednotky], ⁿ: [počet bitů, bez jednotky], A: [první vstup, 0 nebo 1], B: [druhý vstup, 0 nebo 1]}
+    bezpecnost: ["Bezpečný návrh počítá s poruchou: přerušený vodič musí vypadat jako nebezpečí.", "Čip před vložením odpoj od napájení a chraň před statickým nábojem.", "Uvízne-li auto na přejezdu, všichni ven a volat 112."]
+  "17":
+    vzorce: ["Napětí z A/D převodníku | U = údaj / 2ⁿ · U_ref", "Střední napětí PWM | U = střída · U_nap", "Vzorkovací kmitočet | f_vz > 2 · f_max"]
+    znacky: {U_ref: [referenční napětí, V], U_nap: [napájecí napětí, V], ⁿ: [počet bitů převodníku, bez jednotky], f_vz: [vzorkovací kmitočet, Hz], f_max: [nejvyšší kmitočet signálu, Hz]}
+    bezpecnost: ["Po zapnutí a při poruše čidla musí program nastavit výstupy do bezpečného stavu.", "Spotřebiče u vody potřebují proudový chránič.", "Síťové napětí neveď po desce s mikrokontrolérem. Spínej ho hotovým odděleným modulem a zapojení nech na elektrotechnikovi."]
+  "01":
+    vzorce: ["Počet spojů v úplné mesh | s = n · (n − 1) / 2"]
+    znacky: {s: [počet spojů, bez jednotky], n: [počet uzlů, bez jednotky]}
+    bezpecnost: ["Síťový prvek před výměnou odpoj od napájení. Zdroj uvnitř neotvírej.", "Datové kabely neveď tak, aby se o ně zakopávalo, a nedávej je do jedné trubky se silovým vedením.", "Při práci na žebříku nebo v podhledu nejdřív ověř, kudy vede silové vedení."]
+  "02":
+    vzorce: ["Ztráta v kabelu | P = R · I²", "Útlum trasy | A = součet útlumů vlákna, svarů a konektorů"]
+    znacky: {A: [celkový útlum, dB], P: [ztrátový výkon, W], R: [odpor kabelu, Ω]}
+    bezpecnost: ["Nikdy se nedívej do vlákna ani do optického portu. Laser není vidět a může poškodit zrak.", "Úlomky vlákna sbírej do uzavřené nádoby, snadno se zapíchnou do kůže.", "Datový a silový rozvod drž oddělený."]
+  "03":
+    vzorce: ["Počet adres v podsíti | N = 2ⁿ", "Počet použitelných adres | N = 2ⁿ − 2"]
+    znacky: {N: [počet adres, bez jednotky], ⁿ: [počet bitů pro zařízení, bez jednotky]}
+    bezpecnost: ["Než v cizí síti cokoliv změníš, zeptej se správce a zapiš si původní nastavení.", "Síť zkoušej a skenuj jen tam, kde k tomu máš svolení.", "Router neměj dostupný z internetu s výchozím heslem."]
+  "04":
+    vzorce: ["Vlnová délka | λ = c / f"]
+    znacky: {λ: [vlnová délka, m], c: [rychlost světla, m/s]}
+    bezpecnost: ["Heslo zadávej jen na stránce, jejíž adresu si ověříš. Zámeček sám nestačí.", "Uniklé heslo změň hned a všude, kde bylo stejné.", "Cizí síť nikdy nezkoušej prolomit. Bez svolení majitele je to trestné."]
+  "18":
+    vzorce: ["Podmínka odpojení v síti TN | Z_s · I_a ≤ U₀", "Okamžité vypnutí jističe B | I_a = 5 · I_n", "Uzemnění s chráničem v síti TT | R ≤ 50 V / I_Δn"]
+    znacky: {Z_s: [impedance poruchové smyčky, Ω], I_a: [proud potřebný k vypnutí, A], U₀: [napětí fáze proti zemi, V], I_n: [jmenovitý proud jističe, A], R: [odpor uzemnění, Ω], I_Δn: [jmenovitý reziduální proud chrániče, A]}
+    bezpecnost: ["Ochranný vodič nikdy neodpojuj ani nepřerušuj.", "Chránič pravidelně zkoušej tlačítkem TEST podle návodu.", "Při podezření na přerušený vodič PEN se nedotýkej kovových krytů a volej elektrotechnika."]
+  "19":
+    vzorce: ["Výkon na jednom obvodu | P = U · I", "Proud spotřebiče | I = P / U", "Správné jištění | I_b ≤ I_n ≤ I_z"]
+    znacky: {I_b: [proud spotřebičů, A], I_n: [jmenovitý proud jističe, A], I_z: [dovolený proud vedení, A]}
+    bezpecnost: ["Na instalaci pracuje jen elektrotechnik. Barva vodiče není důkaz, vždy se ověřuje zkoušečkou.", "Vypínač světla nestačí jako vypnutí před prací. Vypni a zajisti jistič.", "V koupelně patří běžná zásuvka mimo zóny 0, 1 a 2 a za chránič 30 mA."]
+  "20":
+    vzorce: ["Úbytek, jednofázové vedení | ΔU = 2 · ρ · l · I / S", "Úbytek, trojfázové vedení | ΔU = √3 · I · R · cos φ", "Odpor žíly | R = ρ · l / S", "Průřez z průměru | S = π · d² / 4", "Teplo v jedné žíle | P = R · I²"]
+    znacky: {d: [průměr drátu, mm], R: [odpor jedné žíly, Ω], P: [ztrátový výkon, W]}
+    bezpecnost: ["Ke spadlému vodiči se nepřibližuj. Odejdi malými krůčky a volej 112.", "Před výkopem si vyžádej vyjádření správců sítí a vytyčení. V ochranném pásmu se kope ručně.", "Motor, který stojí pod napětím, hned vypni."]
+  "21":
+    vzorce: ["Napětí na uzemnění | U = R · I", "Vzdálenost bouřky | s = v · t"]
+    znacky: {R: [odpor uzemnění, Ω], I: [proud blesku, A], s: [vzdálenost, m], v: ["rychlost zvuku, asi 340", m/s], t: [čas mezi bleskem a hromem, s]}
+    bezpecnost: ["Slyšíš hrom? Hned jdi do domu nebo do auta se zavřenými okny.", "Ven až 30 minut po posledním zahřmění.", "Neschovávej se pod osamělým stromem, na kraji lesa, u vody ani u sloupů.", "Zasaženého bleskem se můžeš hned dotknout. Volej 155 a začni s první pomocí."]
+  "22":
+    vzorce: ["Odběr sběrnice | I = počet přístrojů · I₁", "Proud spotřebiče | I = P / U", "Spotřeba | W = P · t"]
+    znacky: {I₁: [odběr jednoho přístroje, A], W: [spotřebovaná energie, Wh], t: [doba provozu, h]}
+    bezpecnost: ["Vodiče sběrnice musí zůstat oddělené od sítě 230 V.", "Kouřový hlásič musí houkat sám, bez sítě a bez centrály.", "Výchozí hesla hned změň a chytré přístroje dej do oddělené sítě."]
+  "23":
+    vzorce: ["Převod napětí | p = U₁ / U₂", "Rovnost výkonů ideálního transformátoru | U₁ · I₁ = U₂ · I₂", "Zdánlivý výkon trojfázový | S = √3 · U · I", "Účinnost | η = P₂ / P₁"]
+    znacky: {p: [převod transformátoru, bez jednotky], I₁: [proud na vstupu, A], I₂: [proud na výstupu, A], S: [zdánlivý výkon, VA], U: [sdružené napětí, V]}
+    bezpecnost: ["Do trafostanice smí jen lidé s oprávněním. Ostatní zůstávají za zábranou.", "Transformátor pracuje oběma směry, odpojuje a uzemňuje se z obou stran.", "Větrání trafostanice nikdy nezakrývej a výstrahu nevypínej, dokud se nezjistí příčina."]
+  "24":
+    vzorce: ["Synchronní otáčky | n₁ = 60 · f / p", "Skluz | s = (n₁ − n₂) / n₁", "Účinnost | η = P₂ / P₁"]
+    znacky: {n₁: [synchronní otáčky, ot/min], n₂: [otáčky rotoru, ot/min], p: [počet pólových dvojic, bez jednotky], s: [skluz, bez jednotky nebo %]}
+    bezpecnost: ["Stroj před zásahem vypni hlavním vypínačem, zamkni a ověř beznapětí.", "Po vypnutí měniče počkej dobu z návodu, kondenzátory zůstávají nabité.", "STOP se zapojuje na rozpínací kontakt. Nouzové zastavení nesmí záviset jen na programu PLC."]
+  "25":
+    vzorce: ["Napětí stejnosměrného motoru | U = Uᵢ + R · I", "Proud motoru | I = (U − Uᵢ) / R", "Příkon pohonu | P = U · I", "Pohybová energie | E = ½ · m · v²"]
+    znacky: {Uᵢ: [protinapětí motoru, V], R: [odpor vinutí, Ω], E: [energie, J], m: [hmotnost, kg], v: [rychlost, m/s], P: [příkon, W]}
+    bezpecnost: ["Spadlého trolejového drátu se nedotýkej, nikoho k němu nepouštěj a volej 112.", "Při závadě izolace nejdřív stáhnout sběrače, teprve potom se dotknout karoserie.", "Kondenzátor v měniči drží napětí i po odpojení. Čeká se podle návodu a měří se."]
+  "26":
+    vzorce: ["Napětí řetězce panelů | U = n · U₁", "Výkon | P = U · I", "Ztráta na odporu spoje | P = R · I²"]
+    znacky: {n: [počet panelů v sérii, bez jednotky], U₁: [napětí jednoho panelu, V], R: [přechodový odpor, Ω], P: [výkon, W]}
+    bezpecnost: ["Panel na světle vyrábí napětí vždycky, nejde vypnout.", "Konektor pod proudem nikdy nerozpojuj, vznikne oblouk. Nejdřív vypni střídač a odpojovač.", "Řetězec rozpojuje jen kvalifikovaný člověk s ochrannými pomůckami."]
+  "27":
+    vzorce: ["Výkon jednofázově | P = U · I", "Výkon trojfázově | P = √3 · U · I", "Doba nabíjení | t = W / P", "Ztráta na odporu spoje | P = R · I²"]
+    znacky: {U: [napětí jednofázové nebo sdružené, V], W: [dobíjená energie, kWh], t: [doba nabíjení, h], P: ["výkon, pro dobu nabíjení v kW", W]}
+    bezpecnost: ["Auto nenabíjej přes prodlužku ani rozbočku.", "Horká zástrčka nebo zápach znamená konec nabíjení. Vypni a nech zásuvku prohlédnout.", "Nabíjecí stanici instaluje a jistí odborník, patří k ní vlastní obvod a správný chránič.", "Z auta kouří? Odejdi do bezpečí a volej 150."]
+  "28":
+    vzorce: ["Energie baterie | W = U · Q", "Doba zálohy | t = W / P", "Činný výkon | P = S · cos φ"]
+    znacky: {Q: [kapacita baterie, Ah], W: [energie, Wh], t: [doba zálohy, h], S: [zdánlivý výkon, VA]}
+    bezpecnost: ["Svorky baterií jsou pod napětím i po odpojení záložního zdroje.", "V nemocnici se nic neodpojuje bez dohody se zdravotníky.", "Náhradní zdroj se nesmí spojit se sítí. Přepíná ho jen k tomu určené zařízení."]
+  "29":
+    vzorce: ["Osvětlenost | E = Φ / S", "Spotřeba | W = P · t", "Ohmův zákon | I = U / R", "Výkon | P = U · I"]
+    znacky: {E: [osvětlenost, lx], Φ: [světelný tok dopadající na plochu, lm], S: [osvětlená plocha, m²], W: [spotřebovaná energie, Wh], t: [doba svícení, h]}
+    bezpecnost: ["Nouzové osvětlení se nesmí vypínat ani zakrývat a pravidelně se zkouší.", "Svítidlo před výměnou zdroje vypni i jističem a nech vychladnout.", "Dočasné rozvody na akci zapojuje a kontroluje odborník."]
