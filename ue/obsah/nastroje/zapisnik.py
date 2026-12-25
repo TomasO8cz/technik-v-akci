@@ -90,9 +90,11 @@ def legenda(v):
 
 
 def moznosti(q):
-    """Krátké možnosti na jeden řádek, dlouhé pod sebe."""
+    """Krátké možnosti na jeden řádek, střední do dvou sloupců (tabulátor), dlouhé pod sebe."""
     m = [f"{'abcd'[j]}) {x}" for j, x in enumerate(q["moznosti"])]
-    return [("\u00a0" * 5 + " ").join(x.replace(" ", "\u00a0") for x in m)] if sum(map(len, m)) <= 85 else m
+    if sum(map(len, m)) <= 85:
+        return [("\u00a0" * 5 + " ").join(x.replace(" ", "\u00a0") for x in m)]
+    return ["\t".join(m[:2]), "\t".join(m[2:])] if max(map(len, m)) <= 46 else m
 
 
 POZN = "Studijní zápis ze hry Technik v akci. Před použitím ve výuce ho má zkontrolovat učitel."
@@ -114,6 +116,12 @@ def pdf(z, cesta):
     PR = s("p", leftIndent=8, borderPadding=3, backColor=colors.HexColor("#EEF4FA"), spaceBefore=2, spaceAfter=6)
     e = lambda t: INDEX.sub(r"\1<sub>\2</sub>", re.sub(r"&lt;(/?b)&gt;", r"<\1>", t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")))
     P = lambda t, st=T, **a: Paragraph(e(t), st, **a)
+    def volby(r):
+        if "\t" not in r[0]:
+            return [P(m, B) for m in r]
+        t = Table([[P(m, B) for m in x.split("\t")] for x in r], colWidths=[8.8 * cm] * 2)
+        t.setStyle(TableStyle([("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
+        return [t]
     oddil = lambda n: [P(n, H1)]
     x = [P(nadpis(z), H0), P(f"Městská část {z['mestska_cast']}", M), P("Co po kapitole umíš", H1)]
     x += [P(c, B, bulletText="•") for c in z["cile"]]
@@ -135,7 +143,7 @@ def pdf(z, cesta):
     x.append(KeepTogether([P("Bezpečnost", H1)] + [P(c, B, bulletText="!") for c in z["bezpecnost"]]))
     x += oddil("Otázky k opakování")
     for i, q in enumerate(z["otazky"], 1):
-        x.append(KeepTogether([P(f"{i}. {q['text']}", H3)] + [P(m, B) for m in moznosti(q)]))
+        x.append(KeepTogether([P(f"{i}. {q['text']}", H3)] + volby(moznosti(q))))
     x += oddil("Řešení otázek")
     for i, q in enumerate(z["otazky"], 1):
         x.append(P(f"<b>{i}. {'abcd'[q['spravna']]})</b> {q['vysvetleni']}", M))
@@ -237,6 +245,7 @@ def docx(z, cesta):
         for j, m in enumerate(radky):
             p = P(m)
             p.paragraph_format.left_indent = Cm(0.6)
+            p.paragraph_format.tab_stops.add_tab_stop(Cm(9))
             p.paragraph_format.space_after = Pt(0)
             p.paragraph_format.keep_with_next = j < len(radky) - 1
     oddil("Řešení otázek")
