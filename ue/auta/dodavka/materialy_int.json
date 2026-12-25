@@ -1,0 +1,17 @@
+{
+ "popis": "Kabina dodávky zblízka. Stejná pravidla jako ue/vozy/materialy_int.json (detail na UV0, atlas světla na UV1, chrom = fresnel).",
+ "sila_svetla": 1.0,
+ "materialy": {
+  "interier": {"barva": "#4a4e55", "drsnost": 0.7, "detail": "T_Podlaha_D", "opakovani": 3},
+  "plast": {"barva": "#2b2d32", "drsnost": 0.5, "detail": "T_Podlaha_D", "opakovani": 6},
+  "sedadlo": {"barva": "#4a5870", "drsnost": 0.9, "detail": "T_Latka_D", "opakovani": 5},
+  "strop": {"barva": "#b9b8b2", "drsnost": 0.9, "detail": "T_Latka_D", "opakovani": 5},
+  "tma": {"barva": "#101011", "drsnost": 0.9},
+  "pryz": {"barva": "#1b1b1d", "drsnost": 0.9},
+  "chrom": {"barva": "#d9dcdf", "drsnost": 0.15, "chrom": [0.75, 0.25]},
+  "spz": {"barva": "#f1f1ec", "drsnost": 0.35, "sviti": 0.8},
+  "obrazovka": {"barva": "#2a6fae", "drsnost": 0.12, "sviti": 0.8},
+  "svetlo_kryt": {"barva": "#fff2d8", "drsnost": 0.1, "sviti": 1.1},
+  "svetlo_zadni": {"barva": "#e0261c", "drsnost": 0.12, "sviti": 0.8}
+ }
+}

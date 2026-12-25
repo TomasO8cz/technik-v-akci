@@ -39,6 +39,20 @@ Měch mezi články je samostatný díl, viz Kloub. Data pro nastupování a ch�
 
 Rozmístění sedadel a tyčí je zjednodušené podle typu (výšky podlah, počet sedadel vedle sebe, schody a sníženou podlahu mají podle skutečnosti), není to přesný zasedací plán. Rozvržení je v `nastroje/interiery.py`.
 
+## Interiér se zapečeným světlem
+**Stav 25. 12. 2026:** zapečeno 18 z 27 typů (všechny s `textury/<id>…_svetlo.png`). Chybí 45T, Anitra, Vario LFR.E, Vario LF2R.E, KT8D5R.N2, KT8D5N, K3R-N, NS 18 a Urbanway 18; ty mají dosavadní interiér a `import_int.py` je přeskočí. Dopéct: `PY=<python s bpy> nastroje/interiery_vse.sh 45t anitra variolf variolf2 kt8 kt8n k3rn ns18 uw18` (asi 1 až 4 min na vůz).
+
+Sedadla mají zaoblené skořepiny a polstry, ohýbaná madla, závěsná poutka, patky tyčí a rámečky svítidel. Rozměry, sedadla a `pohyb.json` se nemění.
+
+- `detail/evo2_?_int.fbx`: UV kanál 0 je dlaždice (1 UV = 1 m), kanál 1 atlas světla. Při importu **vypnout Generate Lightmap UVs**, jinak Unreal kanál 1 přepíše.
+- `textury/<vůz>_<článek>_svetlo.png` (1024, sRGB): osvětlení od svítidel a oken bez barvy materiálu, hodnota 1.0 = 2× světlo.
+- `textury/T_Latka_*`, `T_Podlaha_*`: detail a normály (DirectX). `materialy_int.json`: barvy a jak který slot svítí.
+- Ve hře: emise = barva × detail × světlo × 2, k tomu asi 15 % barvy jako Base Color. Kov (tyče) nepoužívá atlas, jas jde z fresnelu, protože hra nemá odrazy.
+- `import_int.py` to v editoru udělá sám (po `Tools/import_vehicles.py`). **V Unrealu nevyzkoušeno.** Jas ladit parametrem `SilaSvetla`, automatická expozice ho ovlivní.
+- Pozor: když `import_vehicles.py` později znovu naimportuje změněný `_int.fbx`, vrátí ploché materiály; pak spustit znovu `import_int.py`.
+- Rozpočet, příklad Drak (2 články): interiér 51 tisíc trojúhelníků (dřív 15), celý vůz zblízka asi 110 tisíc, navíc 2 textury 1024 (asi 1,4 MB v paměti s kompresí) a 4 sdílené 512. Nejvýš 30 tisíc trojúhelníků interiéru na článek.
+- Přestavba: `detail.py evo2`, potom `zapect.py evo2` (na 4 jádrech asi 2 min), `textury.py`, náhled `nahled_int.py evo2 out.png`. `detail.py` atlas UV smaže, proto po něm vždy `zapect.py`.
+
 ## Linky a typy
 `linky.json` říká pro každou linku ze hry (`linky["8"]`), které vozy na ní v Brně jezdí. `soupravy` je seznam `{"vozy": [id…], "vaha": n}`; dvě id znamenají spřaženou dvojici zepředu dozadu (mezera mezi skříněmi 120 cm). Vybírá se náhodně podle vah, u každé jízdy jednou.
 

@@ -1,0 +1,32 @@
+{
+ "popis": "Interiér zblízka se zapečeným světlem. Barva v sRGB; detail = textura z textury/ na UV0 (opakovani = kolikrát na 1 m); sviti = materiál svítí sám; chrom = [střed, okraj]: tenké kovové díly nepoužijí atlas, jas = lerp(střed, okraj, fresnel).",
+ "sila_svetla": 1.0,
+ "materialy": {
+  "int_stena": {"barva": "#d9dcde", "drsnost": 0.45},
+  "int_strop": {"barva": "#eceded", "drsnost": 0.6},
+  "int_podlaha": {"barva": "#5a5e63", "drsnost": 0.7, "detail": "T_Podlaha_D", "normala": "T_Podlaha_N", "opakovani": 1},
+  "int_tmava": {"barva": "#3a3d41", "drsnost": 0.5},
+  "int_svetlo": {"barva": "#fff6e4", "drsnost": 0.3, "sviti": 1.15},
+  "sedak": {"barva": "#c41826", "drsnost": 0.85, "detail": "T_Latka_D", "normala": "T_Latka_N", "opakovani": 4},
+  "sed_skorepina": {"barva": "#6f777f", "drsnost": 0.4},
+  "tyc": {"barva": "#dfe3e8", "drsnost": 0.22, "chrom": [0.95, 0.22]},
+  "kov": {"barva": "#c4c7ca", "drsnost": 0.3, "chrom": [0.7, 0.3]},
+  "zluta": {"barva": "#f5b800", "drsnost": 0.35, "chrom": [0.95, 0.35]},
+  "cerna": {"barva": "#232325", "drsnost": 0.4},
+  "obrazovka": {"barva": "#3b86d8", "drsnost": 0.1, "sviti": 0.8},
+  "displej": {"barva": "#14332a", "drsnost": 0.1, "sviti": 0.6},
+  "svetla_zadni": {"barva": "#d8231a", "drsnost": 0.15, "sviti": 0.7},
+  "svetla_predni": {"barva": "#f4f8ff", "drsnost": 0.12, "sviti": 1.0},
+  "bila": {"barva": "#f1f1ee", "drsnost": 0.32},
+  "oranzova": {"barva": "#f07a12", "drsnost": 0.3, "chrom": [0.95, 0.35]},
+  "sedak2": {"barva": "#24508c", "drsnost": 0.85, "detail": "T_Latka_D", "normala": "T_Latka_N", "opakovani": 4},
+  "sedak3": {"barva": "#7a4a4e", "drsnost": 0.85, "detail": "T_Latka_D", "normala": "T_Latka_N", "opakovani": 4},
+  "cervena": {"barva": "#d3221a", "drsnost": 0.32},
+  "tmavoseda": {"barva": "#4a4746", "drsnost": 0.38},
+  "svetleseda": {"barva": "#cdcecd", "drsnost": 0.4},
+  "seda": {"barva": "#a9a9a8", "drsnost": 0.45},
+  "sklo": {"barva": "#2c3a40", "drsnost": 0.05},
+  "podvozek": {"barva": "#262524", "drsnost": 0.85},
+  "mech": {"barva": "#6f7072", "drsnost": 0.75}
+ }
+}
