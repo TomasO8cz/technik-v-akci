@@ -85,7 +85,14 @@ export class Hud {
     let rychl = null;
     if (hr.rezim === 'auto') rychl = Math.round(Math.abs(hr.vozidlo.fyz.v) * 3.6);
     else if (G.mhd?.rizene) rychl = Math.round(Math.abs(G.mhd.rizene.v) * 3.6);
-    this.nastav('tacho', rychl === null ? '' : `${rychl} km/h`);
+    $('tacho').hidden = rychl === null;
+    if (rychl !== null) {
+      // povolená rychlost na silnici, po které se jede (šalina má koleje vlastní)
+      const tram = G.mhd?.rizene?.typ === 'tram', lim = tram ? null : G.doprava.limit(hr.x, hr.z, hr.yaw);
+      this.nastav('rychl', `${rychl} km/h`);
+      this.nastav('limit', lim ? String(lim) : '');
+      $('tacho').classList.toggle('pres', !!lim && rychl > lim + 3);
+    }
   }
   // modální okno; vrací {telo, zavri}
   okno(titulek, { siroke = false, zavritelne = true, poZavreni } = {}) {

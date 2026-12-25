@@ -36,7 +36,9 @@ def main():
                       [d[0] * 2 + d[1] for d in u.get("dal_a", [])], [d[0] * 2 + d[1] for d in u.get("dal_b", [])],
                       riz(u.get("rizeni_a")), riz(u.get("rizeni_b")), u.get("voz24", 0) // 100,
                       # příznaky: 1 tunel, 2 most, 4 jen k cíli, 8 souvislá síť vpřed, 16 vzad
-                      (1 if u.get("tunel") else 0) | (2 if u.get("most") else 0) | (4 if u.get("jen_cil") else 0) | ((u.get("sit", 0) & 3) << 3)])
+                      (1 if u.get("tunel") else 0) | (2 if u.get("most") else 0) | (4 if u.get("jen_cil") else 0) | ((u.get("sit", 0) & 3) << 3),
+                      # povolená rychlost pro hráče ve směru a->b a zpátky
+                      u.get("limit", u.get("v", 50)), u.get("limit_zpet", u.get("limit", u.get("v", 50)))])
     kriz = []
     for k in sem["krizovatky"]:
         kriz.append([k["cyklus"], k["posun"],

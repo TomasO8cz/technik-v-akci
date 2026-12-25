@@ -141,7 +141,7 @@ export class Hrac {
   rizeni(dt) {
     const G = this.G, v = this.vozidlo, f = v.fyz;
     const plyn = osaY(), smer = osaX();
-    const naraz = f.krok(dt, plyn, smer, drzi('space'), v.vmax || 42);
+    const naraz = f.krok(dt, plyn, smer, drzi('space'), v.vmax || 44);
     this.x = f.x; this.y = f.y; this.z = f.z; this.yaw = f.yaw;
     // srážky s ostatními vozidly
     for (const q of G.prekazky) {

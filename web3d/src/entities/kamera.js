@@ -26,6 +26,13 @@ export class Kamera {
     input.dx = input.dy = input.kolecko = 0;
     this.ticho -= dt;
   }
+  // pěšky: kamera se pomalu stočí za směr chůze (myš nebo prst má přednost)
+  zaChuzi(dt, yaw, rychlost) {
+    if (this.ticho > 0 || rychlost < 0.6 || this.pohled) return;
+    const r = Math.atan2(Math.sin(yaw - this.yaw), Math.cos(yaw - this.yaw));
+    if (Math.abs(r) > 2.4) return;                 // chůze proti kameře (dozadu) obraz neotáčí
+    this.yaw += r * Math.min(1, dt * Math.min(1.3, rychlost * 0.35) * Math.max(0.35, Math.cos(r)));
+  }
   // cíl {x,y,z}, základní vzdálenost, směr jízdy (kamera se za něj sama vrací), rychlost
   sleduj(dt, x, y, z, vzdalenost, smer, rychlost, oci) {
     if (smer !== undefined && this.ticho <= 0 && Math.abs(rychlost) > 1) {

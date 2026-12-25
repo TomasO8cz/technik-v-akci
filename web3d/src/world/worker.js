@@ -646,9 +646,19 @@ function zpracuj({ buf, tx, tz, lite, tram }) {
   return {
     h: d.h, tex, budovy, silnice: c.geo, stavba: stavba.hotovo(), plot: plot.hotovo(), vlaky: vl, tram: tr.geo, luzko: tr.luzko,
     prechody: pre, stity: st, stromy: strom, lampy: lampy.hotovo(), veci: veci.hotovo(),
-    kolize: kolize.hotovo(), paluby: paluby.hotovo(),
+    kolize: kolize.hotovo(), paluby: paluby.hotovo(), vozovky: vozovky(d.silnice),
     obchody: lite ? [] : d.obchody,
   };
+}
+
+// úseky vozovek pro hlavní vlákno (chodci se jim vyhýbají): ax, az, bx, bz, polovina šířky
+function vozovky(silnice) {
+  const out = [];
+  for (const r of silnice) {
+    if (r.cls > 6 || r.fl & 2) continue;                 // jen silnice, ne v tunelu
+    for (let i = 1; i < r.pts.length; i++) out.push(r.pts[i - 1][0], r.pts[i - 1][1], r.pts[i][0], r.pts[i][1], r.w / 2);
+  }
+  return Float32Array.from(out);
 }
 
 function prenos(o, list = []) {

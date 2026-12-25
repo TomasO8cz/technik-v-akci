@@ -16,6 +16,7 @@ from pyproj import Transformer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spolecne import BUILD, E0, N0, git, git_text  # noqa: E402
+import koleje_trasy  # noqa: E402
 
 TR = Transformer.from_crs("EPSG:4326", "EPSG:5514", always_xy=True)
 
@@ -120,6 +121,7 @@ def mhd():
                 chyba += 1
         vzory.append(rec)
     print(f"tramvajové vzory na kolejích: {ok}, mimo: {chyba}")
+    koleje_trasy.oprav(kol, vzory, d)
     jizdy = {}
     for den, js in d["jizdy"].items():
         js = sorted(js, key=lambda j: j[1])

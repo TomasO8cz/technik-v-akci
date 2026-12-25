@@ -141,7 +141,7 @@ export class World {
     const ox = tx * T, oz = tz * T;
     const g = new THREE.Group();
     g.position.set(ox, 0, oz);
-    const t = { tx, tz, lite, group: g, h: v.h, textury: [], potreba: true, kolize: v.kolize, paluby: v.paluby, obchody: v.obchody, lampy: v.lampy, veci: v.veci, stromy: v.stromy };
+    const t = { tx, tz, lite, group: g, h: v.h, textury: [], potreba: true, kolize: v.kolize, vozovky: v.vozovky, paluby: v.paluby, obchody: v.obchody, lampy: v.lampy, veci: v.veci, stromy: v.stromy };
 
     // terén
     const pos = new Float32Array(N * N * 3), uv = new Float32Array(N * N * 2), idx = new Uint16Array((N - 1) * (N - 1) * 6);
@@ -231,6 +231,26 @@ export class World {
       if (o.userData.vlastniMaterial) for (const m of [].concat(o.material)) m.dispose();
     });
     for (const x of t.textury) { x.image?.close?.(); x.dispose(); }
+  }
+
+  // jak hluboko je bod ve vozovce [m] (0 = není na silnici); rezerva = kolik od obrubníku ještě vadí
+  naVozovce(x, z, rezerva = 0) {
+    let nej = 0;
+    const videno = new Set();
+    for (const [ox, oz] of [[0, 0], [-12, 0], [12, 0], [0, -12], [0, 12]]) {
+      const t = this.dlazdice(x + ox, z + oz);
+      if (!t || videno.has(t) || !t.vozovky) continue;
+      videno.add(t);
+      const s = t.vozovky;
+      for (let i = 0; i < s.length; i += 5) {
+        const ax = s[i], az = s[i + 1], dx = s[i + 2] - ax, dz = s[i + 3] - az, r = s[i + 4] + rezerva;
+        if (x < Math.min(ax, ax + dx) - r || x > Math.max(ax, ax + dx) + r || z < Math.min(az, az + dz) - r || z > Math.max(az, az + dz) + r) continue;
+        const u = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+        const v = r - Math.hypot(x - ax - dx * u, z - az - dz * u);
+        if (v > nej) nej = v;
+      }
+    }
+    return nej;
   }
 
   // ------------------------------------------------------------ výšky

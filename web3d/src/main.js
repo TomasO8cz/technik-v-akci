@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import WORKER from 'virtual:worker';
 import { nactiData } from './core/data.js';
 import { gunzip } from './core/bin.js';
-import { dekodujMesto, T_AUTO, T_MOST, T_TUNEL } from './core/mesto.js';
+import { dekodujMesto, T_AUTO, T_MOST, T_TUNEL, T_VPRED, T_VZAD } from './core/mesto.js';
 import { input, initInput, stisk, gamepad } from './core/input.js';
 import { save, uloz } from './core/save.js';
 import { Audio2 } from './core/audio.js';
@@ -124,11 +124,16 @@ G.presun = (x, z, nazev, presne = false) => {
 G.dodavkaK = (x, z) => {
   const d = G.dodavka;
   if (!d || d.obsazeno) return;
-  const n = G.mesto.nejblizsi(x, z, (h) => h.fl & T_AUTO && !(h.fl & (T_MOST | T_TUNEL)) && h.cls >= 2, 500);
+  // raději klidná ulice poblíž než čtyřproudovka
+  const smi = (h) => h.fl & T_AUTO && !(h.fl & (T_MOST | T_TUNEL));
+  let n = G.mesto.nejblizsi(x, z, (h) => smi(h) && h.cls >= 4, 70);
+  if (!n || n.d > 70) n = G.mesto.nejblizsi(x, z, (h) => smi(h) && h.cls >= 2, 500);
   if (!n) return;
   const p = n.h.pts, k = n.i * 2;
   let dx = p[k + 2] - p[k], dz = p[k + 3] - p[k + 1];
   const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+  // vždy po směru jízdy: jednosměrka podle sebe, obousměrná tak, aby auto stálo u hráčova chodníku
+  if (n.h.fl & T_VZAD || (!(n.h.fl & T_VPRED) && (z - n.z) * dx - (x - n.x) * dz < 0)) { dx = -dx; dz = -dz; }
   const sirka = [11, 10, 8.5, 7.5, 6, 5, 3.8][n.h.cls] ?? 6;
   const o = Math.max(0, sirka / 2 - 1.15);
   d.x = n.x - dz * o; d.z = n.z + dx * o; d.yaw = Math.atan2(dz, dx);
@@ -193,7 +198,7 @@ async function start() {
   // firemní dodávka
   const dauto = firemniDodavka(G.auta);
   scene.add(dauto.root);
-  G.dodavka = { auto: dauto, x: 0, z: 0, yaw: 0, obsazeno: false, moje: true, vmax: 40 };
+  G.dodavka = { auto: dauto, x: 0, z: 0, yaw: 0, obsazeno: false, moje: true, vmax: 44 };
   G.zdrojeBodu.push(() => (G.hrac.rezim === 'auto' ? [] : [{ x: G.dodavka.x, z: G.dodavka.z, barva: '#f28c00', nazev: 'Dodávka', znak: '🚐' }]));
   G.prekazky.push({
     vlastnik: G.dodavka,
@@ -338,6 +343,7 @@ function krok(dt) {
   } else if (h.rezim === 'mhd') {
     G.mhd.kamera(dt);
   } else {
+    if (!stoji) G.kamera.zaChuzi(dt, h.yaw, h.rychlost);
     G.kamera.sleduj(dt, h.x, h.y + 1.45, h.z, 4.6, undefined, 0, oci);
   }
   if (!G.dodavka.obsazeno) {

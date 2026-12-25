@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { Lide as Dav } from './dav_lide.js';
 import { nactiGLB } from './character.js';
-import { bodNaCare, T_AUTO, T_TUNEL } from '../core/mesto.js';
+import { bodNaCare, T_AUTO, T_TUNEL, T_VPRED, T_VZAD } from '../core/mesto.js';
 import { save } from '../core/save.js';
 import { input } from '../core/input.js';
 
@@ -76,14 +76,37 @@ export class Lide {
     const h = hrany[i];
     const c = this.nahodny();
     c.h = h; c.s = Math.random() * h.L; c.smer = Math.random() < 0.5 ? 1 : -1;
-    const silnice = h.cls <= 6 && h.fl & T_AUTO;
-    c.bok = silnice ? (Math.random() < 0.5 ? 1 : -1) * (SIRKY[h.cls] / 2 + 0.8 + Math.random() * 1.1) : (Math.random() - 0.5) * 1.6;
+    this.strana(c, Math.random() < 0.5 ? 1 : -1);
     c.stoji = Math.random() < 0.06 ? this.dav.coDela('chodnik', 'stoji') : null;
     this.poloha(c);
     if (Math.hypot(c.x - px, c.z - pz) < minD || Math.hypot(c.x - px, c.z - pz) > 170) return false;
     c.y = this.G.world.povrch(c.x, c.z);
+    if (c.silnice) {
+      this.zVozovky(c, 30);
+      this.poloha(c);
+      if (this.G.world.naVozovce(c.x, c.z, 0.3) > 0 || this.G.world.kolize(c.x, c.z, 0.3, c.y)) return false;
+      c.y = this.G.world.povrch(c.x, c.z);
+    }
     this.chodci.push(c);
     return true;
+  }
+  // kde na hraně jde: po silnici vedle vozovky (po chodníku), jinak po cestě samotné
+  strana(c, znamenko) {
+    const h = c.h;
+    c.silnice = !!(h.cls <= 6 && h.fl & T_AUTO);
+    if (!c.silnice) { c.bok = (Math.random() - 0.5) * 1.6; return; }
+    if (h.fl & (T_VPRED | T_VZAD)) znamenko = h.fl & T_VPRED ? 1 : -1;      // u jednosměrky vnější okraj, ne střední pás
+    c.zaklad = SIRKY[h.cls] / 2 + 0.9 + Math.random() * 0.8;
+    c.bok = znamenko * c.zaklad;
+  }
+  // skutečná silnice bývá širší než podle třídy: odsunout, dokud chodec stojí na vozovce (a vrátit se, kde se zúží)
+  zVozovky(c, kroku = 1) {
+    if (!c.silnice) return;
+    const W = this.G.world, p = bodNaCare(c.h.pts, c.s, this.bod || (this.bod = {})), z = Math.sign(c.bok) || 1;
+    let b = Math.abs(c.bok);
+    for (let i = 0; i < kroku && b < 16 && W.naVozovce(p.x - p.dz * b * z, p.z + p.dx * b * z, 0.4) > 0; i++) b += 0.6;
+    if (kroku === 1 && b === Math.abs(c.bok) && b > c.zaklad + 0.5 && !W.naVozovce(p.x - p.dz * (b - 0.6) * z, p.z + p.dx * (b - 0.6) * z, 0.4)) b -= 0.3;
+    c.bok = z * b;
   }
   poloha(c, dt) {
     const p = bodNaCare(c.h.pts, c.s, this.bod || (this.bod = {}));
@@ -102,8 +125,8 @@ export class Lide {
     c.smer = n === h ? -c.smer : n.a === uzel ? 1 : -1;
     c.h = n;
     c.s = c.smer > 0 ? 0 : n.L;
-    const silnice = n.cls <= 6 && n.fl & T_AUTO;
-    c.bok = silnice ? Math.sign(stranaChuze || 1) * c.smer * (SIRKY[n.cls] / 2 + 0.8 + Math.random() * 1.1) : (Math.random() - 0.5) * 1.6;
+    this.strana(c, Math.sign(stranaChuze || 1) * c.smer);
+    this.zVozovky(c, 30);
   }
 
   cilovyPocet() {
@@ -188,6 +211,7 @@ export class Lide {
       } else if (!c.stoji) {
         c.s += c.smer * c.v * dt;
         if (c.s < 0 || c.s > c.h.L) this.dalsiHrana(c);
+        if (c.silnice && d < 120 && (i + this.snimek) % 12 === 0) this.zVozovky(c);
         if (d < 120 || (i + this.snimek) % 4 === 0) this.poloha(c, d < 120 ? dt : dt * 4);
       }
       // uhnout před autem, neprocházet hráčem

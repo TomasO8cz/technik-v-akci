@@ -169,7 +169,7 @@ export class Fyzika {
     if (rucni) ac -= Math.sign(this.v) * 4.5;
     ac -= Math.sign(this.v) * (0.18 + 0.0009 * this.v * this.v) + 9.81 * Math.sin(this.sklon);
     const pred = this.v;
-    this.v += ac * dt;
+    this.v = Math.min(130 / 3.6, this.v + ac * dt);       // omezovač na 130 km/h
     if (!plyn && Math.abs(this.v) < 0.35) this.v *= Math.max(0, 1 - dt * 8);
     if (pred * this.v < 0 && !plyn) this.v = 0;
     // zatáčení omezené přilnavostí pneumatik
@@ -215,9 +215,12 @@ export class Fyzika {
     const fl = bod(L, -B), fr = bod(L, B), rl = bod(-L, -B), rr = bod(-L, B);
     const ycil = (fl + fr + rl + rr) / 4;
     const dy = ycil - this.y;
-    this.y += dt ? Math.max(-12 * dt, Math.min(12 * dt, dy)) : dy;
-    this.sklon = Math.atan2((fl + fr - rl - rr) / 2, a.rozvor);
-    this.naklon = Math.atan2((fr + rr - fl - rl) / 2, B * 2);
+    // zlomy terénu se tlumí jako pérováním, jinak auto na nich cuká
+    const k = dt ? 1 - Math.exp(-dt * 14) : 1;
+    this.y += dt ? Math.max(-12 * dt, Math.min(12 * dt, dy * k)) : dy;
+    if (dt && Math.abs(dy) > 0.25) this.y = ycil - Math.sign(dy) * 0.25;
+    this.sklon += (Math.atan2((fl + fr - rl - rr) / 2, a.rozvor) - this.sklon) * k;
+    this.naklon += (Math.atan2((fr + rr - fl - rl) / 2, B * 2) - this.naklon) * k;
     const p = this.pruz;
     if (dt) {
       const cp = Math.max(-0.05, Math.min(0.05, (this.zrychleni || 0) * 0.0048));

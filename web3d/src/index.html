@@ -102,7 +102,9 @@ a { color: var(--modra); }
 #misto { top: 10px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 13px; }
 #navi { top: 46px; left: 50%; transform: translateX(-50%); white-space: nowrap; border-bottom: 3px solid var(--modra); }
 #minimapa { left: 10px; bottom: 10px; width: 210px; height: 210px; border-radius: 16px; border: 2px solid rgba(255,255,255,.25); cursor: pointer; background: #1b222b; }
-#tacho { right: 12px; bottom: 12px; font: 700 28px/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#tacho { right: 12px; bottom: 12px; font: 700 28px/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 10px; }
+#limit { width: 46px; height: 46px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 5px solid #d8232a; color: #111; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+#tacho.pres #rychl { color: #ff6b6b; }
 #akce { bottom: 86px; left: 50%; transform: translateX(-50%); background: var(--panel); border-color: var(--oranz); white-space: nowrap; font-weight: 600; }
 #akce2 { bottom: 40px; left: 50%; transform: translateX(-50%); background: var(--panel); white-space: nowrap; }
 #odjezdy { right: 10px; top: 110px; min-width: 250px; max-width: 340px; font-size: 13px; }
@@ -161,7 +163,7 @@ a { color: var(--modra); }
   <div id="misto" class="stitek" hidden></div>
   <div id="navi" class="stitek" hidden></div>
   <canvas id="minimapa" width="420" height="420"></canvas>
-  <div id="tacho" class="stitek" hidden></div>
+  <div id="tacho" class="stitek" hidden><span id="limit" title="Povolená rychlost"></span><span id="rychl"></span></div>
   <div id="vyhybka" class="stitek" hidden></div>
   <button id="akce" hidden></button>
   <button id="akce2" hidden></button>

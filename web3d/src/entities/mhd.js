@@ -34,6 +34,24 @@ export class Cesta {
   }
 }
 
+// body kolejí jsou po 10 cm a výška po 5 cm: bez vyhlazení vůz za jízdy klepe (konce hran se nehýbou)
+function vyhlad(pts) {
+  const c = new Cesta();
+  for (let i = 0; i < pts.length; i += 3) c.pridej(pts[i], pts[i + 1], pts[i + 2]);
+  const L = c.delka, out = [], q = {}, meze = (s, o) => Math.min(o, s, L - s);
+  const kroku = Math.max(1, Math.ceil(L / 1.2));
+  for (let i = 0; i <= kroku; i++) {
+    const s = (L * i) / kroku;
+    let x = 0, z = 0, y = 0;
+    for (let k = -3; k <= 3; k++) {
+      c.bod(s + (k / 3) * meze(s, 2.5), q); x += q.x; z += q.z;
+      c.bod(s + (k / 3) * meze(s, 7), q); y += q.y;
+    }
+    out.push(x / 7, z / 7, y / 7);
+  }
+  return Float64Array.from(out);
+}
+
 export class MHD {
   constructor(G) {
     this.G = G;
@@ -85,7 +103,7 @@ export class MHD {
   }
   // body koleje (orientovaná hrana) na konec cesty
   hrana(c, e) {
-    const p = this.d.koleje.h[e >> 1].pts, n = p.length / 3;
+    const h = this.d.koleje.h[e >> 1], p = (h.hladke ||= vyhlad(h.pts)), n = p.length / 3;
     for (let k = 0; k < n; k++) { const i = (e & 1 ? n - 1 - k : k) * 3; c.pridej(p[i], p[i + 1], p[i + 2]); }
   }
   delkaHrany(e) {
@@ -400,7 +418,8 @@ export class MHD {
       const delka = Math.min(30, vz.delka);
       const st = this.ridim ? vz.doSveta(0, 0, 0, 0) : { x: h.x, y: h.y - 0.5, z: h.z };
       const v = this.ridim ? this.ridim.v : s.rych;
-      kam.sleduj(dt, st.x, st.y + 3.2, st.z, 7 + delka * 0.45, this.ridim ? cl.yaw : undefined, v);
+      const jde = !this.ridim && Math.hypot(osaX(), osaY()) > 0.1;      // uvnitř při chůzi kameru neotáčet
+      kam.sleduj(dt, st.x, st.y + 3.2, st.z, 7 + delka * 0.45, jde ? undefined : cl.yaw, v);
     }
   }
 

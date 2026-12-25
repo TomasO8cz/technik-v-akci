@@ -38,7 +38,7 @@ export class Navigace {
   zrus() { this.cil = null; this.trasa = null; this.pruh.visible = false; this.sloup.visible = false; }
   prepocitej() {
     const h = this.G.hrac;
-    this.trasa = this.G.mesto.trasa(h.x, h.z, this.cil.x, this.cil.z, h.rezim === 'auto');
+    this.trasa = this.G.mesto.trasa(h.x, h.z, this.cil.x, this.cil.z, h.rezim === 'auto', h.rezim === 'auto' ? h.yaw : undefined);
     this.rezim = h.rezim;
     this.t = 0;
   }
@@ -52,6 +52,10 @@ export class Navigace {
     const q = naCare(p, h.x, h.z);
     const zbyva = Math.max(0, this.trasa.delka - q.s);
     let pokyn = '', a = {}, b = {};
+    if (h.rezim === 'auto' && zbyva > 25) {
+      bodNaCare(p, q.s + 8, a);
+      if (a.dx * Math.cos(h.yaw) + a.dz * Math.sin(h.yaw) < -0.5) return { delka: zbyva, pokyn: 'otoč se ↶' };
+    }
     for (let s = q.s + 6; s < Math.min(this.trasa.delka - 4, q.s + 600); s += 5) {
       bodNaCare(p, s - 6, a); bodNaCare(p, s + 6, b);
       const u = Math.atan2(a.dx * b.dz - a.dz * b.dx, a.dx * b.dx + a.dz * b.dz);
@@ -65,7 +69,12 @@ export class Navigace {
     this.t += dt;
     const d = Math.hypot(this.cil.x - h.x, this.cil.z - h.z);
     if (d < (h.rezim === 'pesky' ? 4 : 12) && !this.cil.zustat) { G.hud.zprava(`Jsi v cíli: ${this.cil.nazev}`, 3); this.zrus(); return; }
-    if (this.t > 1 && (!this.trasa || h.rezim !== this.rezim || naCare(this.trasa.pts, h.x, h.z).d > 25 || this.t > 30)) this.prepocitej();
+    // autem se přepočítá i tehdy, když jede proti navržené trase (otočka neproběhla)
+    if (this.trasa && h.rezim === 'auto' && h.vozidlo.fyz.v > 3) {
+      const q = naCare(this.trasa.pts, h.x, h.z), b = bodNaCare(this.trasa.pts, q.s + 5);
+      this.proti = b.dx * Math.cos(h.yaw) + b.dz * Math.sin(h.yaw) < -0.3 ? (this.proti || 0) + dt : 0;
+    } else this.proti = 0;
+    if (this.t > 1 && (!this.trasa || h.rezim !== this.rezim || naCare(this.trasa.pts, h.x, h.z).d > 25 || this.proti > 1.5 || this.t > 30)) { this.proti = 0; this.prepocitej(); }
     const y = G.world.povrch(this.cil.x, this.cil.z);
     this.sloup.visible = d > 12;
     this.sloup.position.set(this.cil.x, y + 45, this.cil.z);

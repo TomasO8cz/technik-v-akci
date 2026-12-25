@@ -172,6 +172,22 @@ export class Doprava {
     return [...out];
   }
 
+  // povolená rychlost [km/h] na silnici pod autem, které míří směrem yaw
+  limit(x, z, yaw) {
+    let nej = 16, v = null;
+    const c = Math.cos(yaw), s = Math.sin(yaw);
+    for (const i of this.useky(x, z, 20)) {
+      const p = this.pts[i];
+      for (let k = 2; k < p.length; k += 2) {
+        const ax = p[k - 2], az = p[k - 1], dx = p[k] - ax, dz = p[k + 1] - az, L = Math.hypot(dx, dz) || 1;
+        const u = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (L * L)));
+        const d = Math.hypot(x - ax - dx * u, z - az - dz * u) + (Math.abs(dx * c + dz * s) / L < 0.7 ? 7 : 0);
+        if (d < nej) { nej = d; const U = this.d.useky[i]; v = (dx * c + dz * s >= 0 ? U[13] : U[14]) || 50; }
+      }
+    }
+    return v;
+  }
+
   barva(k, g) {
     const kr = this.d.krizovatky[k];
     const s = kr?.[2][g];
@@ -242,7 +258,7 @@ export class Doprava {
       const p = this.pts[u], n = p.length;
       a.udalosti.push({ s: c.delka + t - riz[1] / 10, typ: riz[0], k: riz[2], g: riz[3], x: obr ? p[0] : p[n - 2], z: obr ? p[1] : p[n - 1], cekam: 0 });
     }
-    a.u = u; a.obr = obr; a.vmaxU = (Math.min(U[2] || 50, 70) / 3.6) * a.styl;
+    a.u = u; a.obr = obr; a.vmaxU = (Math.min(U[2] || 50, 130) / 3.6) * a.styl;
   }
 
   dalsi(a) {
@@ -457,7 +473,9 @@ export class Doprava {
       bl.add(klic);
       if (this.parky.has(klic)) continue;
       const cara = new Cesta();
-      for (let k = 0; k < p.length; k += 2) cara.pridej(p[k], p[k + 1]);
+      // jednosměrka vzad se prochází pozpátku, aby auta stála po směru jízdy
+      const zpet = !U[4] && U[5] > 0, n = p.length / 2;
+      for (let k = 0; k < n; k++) { const j = zpet ? n - 1 - k : k; cara.pridej(p[j * 2], p[j * 2 + 1]); }
       const o = U[3] / 20 + 0.25, mista = [], a = {}, b = {};
       for (let s = 9; s < cara.delka - 9; s += 5.8) {
         const r = i * 131 + Math.round(s);
@@ -498,7 +516,7 @@ export class Doprava {
     auto.root.position.set(p.x, p.y, p.z);
     auto.root.rotation.set(0, -p.yaw, 0);
     G.scene.add(auto.root);
-    const v = { auto, x: p.x, z: p.z, yaw: p.yaw, obsazeno: false, vmax: 42 };
+    const v = { auto, x: p.x, z: p.z, yaw: p.yaw, obsazeno: false, vmax: 44 };
     this.pujcena.push(v);
     while (this.pujcena.length > 4) { const s = this.pujcena.shift(); s.auto.zrus(); }
     G.hrac.nastupAuto(v);
