@@ -1,13 +1,16 @@
-# Dabing hry (ElevenLabs)
+# Dabing hry
 
 Nahrávky ke všem replikám, které ve hře dosud hlas neměly: 2 218 souborů ve 29 kapitolách. Dřívějších 112 nahrávek 1. kapitoly (`v2/hra/voice`) zůstává beze změny.
+
+K tomu je namluvených všech 627 karet výkladu (viz „Karty výkladu“).
 
 | Cesta | Obsah |
 |---|---|
 | `master/<id>.mp3` | mp3 44,1 kHz mono 64 kb/s, stejný formát jako `v2/hra/voice`, hlasitost kolem -17 LUFS |
 | `web/<id>.mp3` | menší verze pro web a HTML hru: mp3 22,05 kHz mono 32 kb/s |
-| `katalog.json` | ke každé replice id, kapitola, sekce, pořadí, postava, hlas, text, namluvené znění a délka; přehled hlasů |
+| `katalog.json` | `repliky` a `karty`: id, kapitola, postava, hlas, text, namluvené znění a délka; přehled hlasů |
 | `pripravit.py` | zapojí dabing do dat UE hry |
+| `zdarma.py` | namluví texty zdarma na počítači (Supertonic 3, hlas F4) |
 
 Id repliky: `06-uvod-0`, `06-zaver-1`, `06-m1-problem`, `06-m1-rozhovor-3`, `06-m1-krok-0`, `06-m1-dokonceno-0` (číslování od nuly, číslo na začátku je z id kapitoly, ne pořadí).
 
@@ -21,17 +24,35 @@ Texty jsou z `ue/obsah` (PR #1, commit `e412872`) a shodují se s větví `ue5` 
 
 `pripravit.py` je vyzkoušený na kopii dat (všech 2 330 replik má klíč i nahrávku), v běžící hře dabing zatím nikdo neslyšel.
 
+## Karty výkladu
+
+Klíč nahrávky je id karty (`06-va2`, `mini-pravidla`), čte se jen pole `text`. Texty jsou z `ue/obsah/dabing_vyklad.json` (PR #1, commit `07645a5`). Karty vypráví šéfová Marta, ale dvěma hlasy, protože kredity ElevenLabs nevystačily na všechny:
+
+| Část | Hlas | Karet |
+|---|---|---|
+| minihry, kapitoly 1 až 6 (pořadí hraní) | Marta, ElevenLabs | 132 |
+| kapitola 7 (Maloměřice), karty `11-va*` a `11-vb*` | Marta, ElevenLabs | 14 |
+| kapitola 7, karty `11-vc*`, a kapitoly 8 až 29 | Supertonic 3, hlas F4 | 481 |
+
+V katalogu mají karty druhým hlasem `"nahradit_martou": true`. Po obnově kreditů 14. 1. 2027 je jde namluvit Martou (asi 137 000 znaků, zhruba 70 000 kreditů, tarif má měsíčně 128 541).
+
+`pripravit.py` převede karty na `Content\Data\voice\<id>.wav` spolu s replikami. Do JSON nic nedoplňuje, hra si nahrávku najde podle id karty. Kartu se změněným textem nepřevede a vypíše ji. Zobrazování a přehrávání karet musí umět sama hra.
+
+Supertonic občas zopakuje kus věty nebo se zadrhne. Všech 627 karet se proto přepsalo zpátky na text (faster-whisper large-v3-turbo) a porovnalo se zněním; karty zdarma s nálezem jsou namluvené znovu. Drobnost, kterou přepis nezachytí, se ještě může někde najít, nahrávky nikdo celé neposlechl.
+
+Supertonic se dá pustit znovu: `python zdarma.py --katalog` dorobí chybějící karty z katalogu a každou takto zkontroluje. Nainstaluje se `pip install supertonic==1.3.1 soundfile imageio-ffmpeg faster-whisper`.
+
 ## Když se změní text učiva
 
 `pripravit.py` porovná texty s katalogem. Změněnou repliku do hry nezapojí a vypíše její id, takže stačí znovu namluvit jen ty vypsané.
 
 ## Co nadabované není
 
-Otázky a možnosti v kvízu (hra je nepřehrává), oznámení o odměně a hlášení zastávek (ta jsou v `ue/zvuky`).
+Otázky a možnosti v kvízu (hra je nepřehrává), příklady a vysvětlení po odpovědi, hlášky při chybě v minihrách, oznámení o odměně a hlášení zastávek (ta jsou v `ue/zvuky`).
 
 ## Hlasy
 
-Hlasy jsou z knihovny ElevenLabs. Výjimkou je hráč: mluví hlasem „PTK“, klonem, který už byl v účtu a mluví hráče i v 1. kapitole. Nový hlas se neklonoval.
+Hlasy replik jsou z knihovny ElevenLabs. Výjimkou je hráč: mluví hlasem „PTK“, klonem, který už byl v účtu a mluví hráče i v 1. kapitole. Nový hlas se neklonoval.
 
 | Hlas | Postavy | Replik |
 |---|---|---|
@@ -70,3 +91,5 @@ Hlasy jsou z knihovny ElevenLabs. Výjimkou je hráč: mluví hlasem „PTK“, 
 ## Práva
 
 Nahrávky vznikly v placeném tarifu Creator (model Eleven v4). Podle [nápovědy ElevenLabs](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) placené tarify zahrnují komerční licenci a obsah vytvořený během předplatného jde používat i dál. Platí pro to [podmínky služby](https://elevenlabs.io/terms-of-use-eu) a zásady zakázaného použití.
+
+Druhý hlas karet je [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), přednastavený hlas F4, licence [OpenRAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE). Autor modelu si na nahrávky nečiní nárok, ale licence zakazuje mimo jiné vydávat strojový obsah bez přiznání, že je strojový. **Do titulků hry proto patří věta „Hlasy vytvořila umělá inteligence (ElevenLabs a Supertonic 3).“**
