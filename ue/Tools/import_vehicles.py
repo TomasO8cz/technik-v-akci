@@ -63,6 +63,118 @@ def instances(parent):
     return out
 
 
+def glass_material():
+    """Průhledné oboustranné sklo pro pohled zblízka."""
+    path = DST + "/M_Sklo"
+    if lib.does_asset_exist(path):
+        return lib.load_asset(path)
+    m = tools.create_asset("M_Sklo", DST, unreal.Material, unreal.MaterialFactoryNew())
+    m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    m.set_editor_property("two_sided", True)
+    m.set_editor_property("translucency_lighting_mode", unreal.TranslucencyLightingMode.TLM_SURFACE)
+    color = mel.create_material_expression(m, unreal.MaterialExpressionConstant3Vector, -500, 0)
+    color.set_editor_property("constant", unreal.LinearColor(0.01, 0.0137, 0.016, 1))
+    mel.connect_material_property(color, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    for prop, y, value in ((unreal.MaterialProperty.MP_OPACITY, 200, 0.25),
+                           (unreal.MaterialProperty.MP_ROUGHNESS, 300, 0.05),
+                           (unreal.MaterialProperty.MP_SPECULAR, 400, 0.5)):
+        e = mel.create_material_expression(m, unreal.MaterialExpressionConstant, -500, y)
+        e.set_editor_property("r", value)
+        mel.connect_material_property(e, "", prop)
+    mel.recompile_material(m)
+    lib.save_loaded_asset(m)
+    return m
+
+
+def up_to_date(fbx, folder, name):
+    """Model už je naimportovaný a FBX se od té doby nezměnil."""
+    asset = os.path.join(UE, "Content", folder[len("/Game/"):], name + ".uasset")
+    return os.path.exists(asset) and os.path.getmtime(asset) >= os.path.getmtime(fbx)
+
+
+def import_skeletal(fbx, folder, name):
+    ui = unreal.FbxImportUI()
+    ui.set_editor_property("automated_import_should_detect_type", False)
+    ui.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_SKELETAL_MESH)
+    ui.set_editor_property("import_as_skeletal", True)
+    ui.set_editor_property("import_materials", False)
+    ui.set_editor_property("import_textures", False)
+    ui.set_editor_property("import_animations", False)
+    ui.set_editor_property("create_physics_asset", False)
+    d = ui.get_editor_property("skeletal_mesh_import_data")
+    d.set_editor_property("normal_import_method", unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
+    t = unreal.AssetImportTask()
+    for k, v in (("filename", fbx), ("destination_path", folder), ("destination_name", name),
+                 ("automated", True), ("replace_existing", True), ("save", True), ("options", ui)):
+        t.set_editor_property(k, v)
+    tools.import_asset_tasks([t])
+    return lib.load_asset(folder + "/" + name)
+
+
+def detail(mats, glass):
+    """Díly pro pohled zblízka: karoserie, skla, interiér, kola, podvozky, dveře a ohebný měch."""
+    static, skeletal = {}, {}
+    for vehicle in load_json("katalog.json"):
+        for part in vehicle["clanky"]:
+            d = part.get("detail")
+            if not d:
+                continue
+            for key in ("karoserie", "skla", "interier"):
+                if d.get(key):
+                    static[d[key]] = key == "skla"
+            for key in ("kola", "podvozky"):
+                for item in d.get(key, []):
+                    static[item["fbx"]] = False
+            for door in d.get("dvere", []):
+                for leaf in door["kridla"]:
+                    static[leaf["fbx"]] = True
+        for joint in vehicle.get("klouby", []):
+            skeletal[joint["mech"]] = True
+    done = 0
+    for rel, see_through in sorted(static.items()):
+        folder = DST + "/" + os.path.dirname(rel)
+        name = "SM_" + os.path.splitext(os.path.basename(rel))[0]
+        fbx = os.path.join(SRC, rel)
+        done += 1
+        if up_to_date(fbx, folder, name):
+            continue
+        mesh = import_mesh(fbx, folder, name)
+        if not mesh:
+            unreal.log_error("Vozy: %s se nenaimportoval" % rel)
+            continue
+        for i, slot in enumerate(mesh.get_editor_property("static_materials")):
+            sname = str(slot.get_editor_property("imported_material_slot_name")).split(".")[0]
+            mi = glass if see_through and sname == "sklo" else mats.get(sname)
+            if mi:
+                mesh.set_material(i, mi)
+            else:
+                unreal.log_warning("Vozy: %s neznámý slot %s" % (name, sname))
+        lib.save_loaded_asset(mesh)
+        if done % 50 == 0:
+            unreal.log("Vozy: detail %d/%d" % (done, len(static)))
+    for rel in sorted(skeletal):
+        folder = DST + "/mech"
+        name = "SK_" + os.path.splitext(os.path.basename(rel))[0]
+        fbx = os.path.join(SRC, rel)
+        if up_to_date(fbx, folder, name):
+            continue
+        mesh = import_skeletal(fbx, folder, name)
+        if not mesh:
+            unreal.log_error("Vozy: měch %s se nenaimportoval" % rel)
+            continue
+        slots = mesh.get_editor_property("materials")
+        for slot in slots:
+            mi = mats.get(str(slot.get_editor_property("imported_material_slot_name")).split(".")[0])
+            if mi:
+                slot.set_editor_property("material_interface", mi)
+        mesh.set_editor_property("materials", slots)
+        lib.save_loaded_asset(mesh)
+        skeleton = mesh.get_editor_property("skeleton")
+        if not skeleton or not lib.save_loaded_asset(skeleton, only_if_is_dirty=False):
+            unreal.log_error("Vozy: měch %s nemá uloženou kostru" % name)
+    unreal.log("Vozy: detail hotov, %d dílů a %d měchů" % (len(static), len(skeletal)))
+
+
 def import_mesh(fbx, folder, name):
     ui = unreal.FbxImportUI()
     ui.set_editor_property("automated_import_should_detect_type", False)
@@ -87,6 +199,8 @@ mats = instances(base_material())
 for vehicle in load_json("katalog.json"):
     for part in vehicle["clanky"]:
         name = os.path.splitext(part["fbx"])[0]
+        if up_to_date(os.path.join(SRC, part["fbx"]), DST + "/" + vehicle["id"], "SM_" + name):
+            continue
         mesh = import_mesh(os.path.join(SRC, part["fbx"]), DST + "/" + vehicle["id"], "SM_" + name)
         if not mesh:
             unreal.log_error("Vozy: %s se nenaimportoval" % name)
@@ -103,4 +217,5 @@ for vehicle in load_json("katalog.json"):
         box = mesh.get_bounding_box()
         unreal.log("Vozy: %s OK x %.0f..%.0f y %.0f..%.0f z %.0f..%.0f slotu %d" % (
             name, box.min.x, box.max.x, box.min.y, box.max.y, box.min.z, box.max.z, len(slots)))
+detail(mats, glass_material())
 unreal.log("Vozy: hotovo")

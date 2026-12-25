@@ -42,6 +42,7 @@ def katalogy():
     copy(UE / "postavy" / "katalog.json", DATA / "postavy" / "katalog.json")
     copy(UE / "vozy" / "katalog.json", DATA / "vozy" / "katalog.json")
     copy(UE / "vozy" / "linky.json", DATA / "vozy" / "linky.json")
+    copy(UE / "vozy" / "pohyb.json", DATA / "vozy" / "pohyb.json")
     copy(UE / "doprava" / "koleje.json", DATA / "doprava" / "koleje.json")
 
 

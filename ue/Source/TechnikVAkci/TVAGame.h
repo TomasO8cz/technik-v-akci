@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "CoreMinimal.h"
+#include "TVAVehicle.h"
 #include "Engine/GameInstance.h"
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/PlayerController.h"
@@ -127,6 +128,13 @@ public:
     virtual void BeginPlay() override;
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     virtual void SetupInputComponent() override;
+
+    /** Cestující uvnitř vozu: pohled z první osoby a chůze. */
+    FTVAWalker Walker;
+    bool bInside = false;
+    float RideYaw = 0.f;
+    void SetInside(bool bOn);
+    void UpdateInside(float DeltaSeconds);
     virtual void PlayerTick(float DeltaSeconds) override;
 
     // obrazovky

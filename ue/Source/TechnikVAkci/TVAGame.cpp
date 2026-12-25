@@ -1248,12 +1248,37 @@ void ATVAPlayerController::Interact()
         FVector Pos;
         float Yaw;
         int32 Dwell, Next;
-        if (RideTrip >= 0 && Transit->State(RideTrip, GameSeconds, Pos, Yaw, Dwell, Next) && Dwell < 0)
+        const bool bStanding = !Transit->State(RideTrip, GameSeconds, Pos, Yaw, Dwell, Next) || Dwell >= 0;
+        if (!bInside)
         {
-            Toast(TEXT("Vystoupit můžeš až v zastávce."));
+            if (!bStanding)
+            {
+                Toast(TEXT("Vystoupit můžeš až v zastávce."));
+                return;
+            }
+            LeaveVehicle();
             return;
         }
-        LeaveVehicle();
+        FVector Outside;
+        if (Walker.Seat >= 0)
+        {
+            Transit->ToggleSeat(RideTrip, Walker);
+        }
+        else if (bStanding && Transit->AtDoor(RideTrip, Walker, Outside))
+        {
+            const float Facing = GetControlRotation().Yaw;
+            SetInside(false);
+            RideTrip = -1;
+            SpawnPlayer(FVector2D(Outside), FVector2D(FRotator(0, Facing, 0).Vector()));
+        }
+        else if (Transit->ToggleSeat(RideTrip, Walker))
+        {
+            SetControlRotation(FRotator(-8.f, RideYaw, 0));
+        }
+        else
+        {
+            Toast(bStanding ? TEXT("Dojdi ke dveřím, nebo k sedadlu.") : TEXT("Sednout si můžeš u sedadla, vystoupit v zastávce u dveří."));
+        }
         return;
     }
     if (IsDriving())
@@ -1295,11 +1320,70 @@ void ATVAPlayerController::Interact()
 void ATVAPlayerController::BoardTrip(int32 Trip)
 {
     RideTrip = Trip;
+    const bool bInterior = Transit->Enter(Trip, Hero->GetActorLocation(), Walker);
     Hero->SetActorHiddenInGame(true);
     Hero->SetActorEnableCollision(false);
     Hero->GetCharacterMovement()->DisableMovement();
-    Hero->Arm->TargetArmLength = 1500.f;
-    Toast(FString::Printf(TEXT("Nastoupil jsi: %s. E = vystoupit v zastávce, F = převzít řízení."), *Transit->TripLabel(Trip)), 6.f);
+    if (!bInterior)
+    {
+        Hero->Arm->TargetArmLength = 1500.f;
+        Toast(FString::Printf(TEXT("Nastoupil jsi: %s. E = vystoupit v zastávce, F = převzít řízení."), *Transit->TripLabel(Trip)), 6.f);
+        return;
+    }
+    SetInside(true);
+    FVector At;
+    Transit->Eye(Trip, Walker, At, RideYaw);
+    SetControlRotation(FRotator(-6.f, RideYaw, 0));
+    Toast(FString::Printf(TEXT("Nastoupil jsi: %s. WASD chůze · E sednout nebo vystoupit dveřmi · F řízení z kabiny vpředu."), *Transit->TripLabel(Trip)), 8.f);
+}
+
+void ATVAPlayerController::SetInside(bool bOn)
+{
+    bInside = bOn;
+    if (!Hero)
+    {
+        return;
+    }
+    // uvnitř je kamera v očích hráče, venku zase za ním
+    Hero->Arm->TargetArmLength = bOn ? 0.f : 380.f;
+    Hero->Arm->SocketOffset = bOn ? FVector::ZeroVector : FVector(0, 45.f, 70.f);
+    Hero->Arm->bDoCollisionTest = !bOn;
+    Hero->Arm->bEnableCameraLag = !bOn;
+}
+
+void ATVAPlayerController::UpdateInside(float DeltaSeconds)
+{
+    if (!bInside)
+    {
+        return;
+    }
+    if (!Hero || !IsRiding())
+    {
+        SetInside(false);
+        return;
+    }
+    if (Transit->IsDriven())
+    {
+        return;
+    }
+    if (Screen == ETVAScreen::Play && Walker.Seat < 0)
+    {
+        const float Fwd = static_cast<float>(IsInputKeyDown(EKeys::W) || IsInputKeyDown(EKeys::Up)) - static_cast<float>(IsInputKeyDown(EKeys::S) || IsInputKeyDown(EKeys::Down));
+        const float Right = static_cast<float>(IsInputKeyDown(EKeys::D) || IsInputKeyDown(EKeys::Right)) - static_cast<float>(IsInputKeyDown(EKeys::A) || IsInputKeyDown(EKeys::Left));
+        const FRotator Look(0, GetControlRotation().Yaw, 0);
+        const FVector Dir = (Look.Vector() * Fwd + FRotationMatrix(Look).GetUnitAxis(EAxis::Y) * Right).GetSafeNormal2D();
+        Transit->Walk(RideTrip, Walker, FVector2D(Dir) * 150.0 * FMath::Min(DeltaSeconds, 0.05f));
+    }
+    FVector At;
+    float Yaw;
+    if (Transit->Eye(RideTrip, Walker, At, Yaw))
+    {
+        Hero->SetActorLocation(At, false, nullptr, ETeleportType::TeleportPhysics);
+        FRotator View = GetControlRotation();
+        View.Yaw += FMath::FindDeltaAngleDegrees(RideYaw, Yaw); // pohled se točí s vozem
+        SetControlRotation(View);
+        RideYaw = Yaw;
+    }
 }
 
 void ATVAPlayerController::KeyEmote()
@@ -1332,7 +1416,17 @@ void ATVAPlayerController::KeyTakeOver()
             return;
         }
         Transit->Release(GameSeconds);
-        Hero->Arm->TargetArmLength = 1500.f;
+        if (Transit->ToCab(RideTrip, Walker))
+        {
+            SetInside(true);
+            FVector At;
+            Transit->Eye(RideTrip, Walker, At, RideYaw);
+            SetControlRotation(FRotator(-6.f, RideYaw, 0));
+        }
+        else
+        {
+            Hero->Arm->TargetArmLength = 1500.f;
+        }
         Toast(TEXT("Řízení předáno. Jedeš dál jako cestující."));
         return;
     }
@@ -1346,8 +1440,14 @@ void ATVAPlayerController::KeyTakeOver()
         }
         BoardTrip(Trip);
     }
+    if (bInside && !Transit->AtCab(RideTrip, Walker))
+    {
+        Toast(TEXT("Řídit můžeš jen z kabiny: dojdi úplně dopředu a zmáčkni F."), 5.f);
+        return;
+    }
     if (Transit->TakeOver(RideTrip, GameSeconds))
     {
+        SetInside(false);
         Hero->Arm->TargetArmLength = 2000.f;
         SetControlRotation(FRotator(-14.f, GetControlRotation().Yaw, 0));
         LastLook = 0.f;
@@ -1365,6 +1465,7 @@ void ATVAPlayerController::LeaveVehicle()
         Pos = Hero->GetActorLocation();
     }
     RideTrip = -1;
+    SetInside(false);
     const FVector2D Dir(FMath::Cos(FMath::DegreesToRadians(Yaw)), FMath::Sin(FMath::DegreesToRadians(Yaw)));
     SpawnPlayer(FVector2D(Pos) + FVector2D(-Dir.Y, Dir.X) * 270.0, Dir);
 }
@@ -1895,8 +1996,12 @@ void ATVAPlayerController::UpdateHud(float DeltaSeconds)
         }
         else if (Transit->State(RideTrip, GameSeconds, Pos, Yaw, Dwell, Next))
         {
-            Prompt = Dwell >= 0 ? FString::Printf(TEXT("Zastávka %s — E vystoupit · F řídit"), *Transit->StopName(RideTrip, Dwell))
-                                : FString::Printf(TEXT("Příští zastávka: %s · F řídit"), *Transit->StopName(RideTrip, Next));
+            const FString Keys = !bInside ? (Dwell >= 0 ? TEXT("E vystoupit · F řídit") : TEXT("F řídit"))
+                                 : Walker.Seat >= 0 ? TEXT("E vstát")
+                                 : Transit->AtCab(RideTrip, Walker) ? TEXT("F řídit · E sednout")
+                                 : Dwell >= 0 ? TEXT("E vystoupit u dveří nebo sednout") : TEXT("E sednout");
+            Prompt = Dwell >= 0 ? FString::Printf(TEXT("Zastávka %s — %s"), *Transit->StopName(RideTrip, Dwell), *Keys)
+                                : FString::Printf(TEXT("Příští zastávka: %s · %s"), *Transit->StopName(RideTrip, Next), *Keys);
         }
         return;
     }
@@ -1967,7 +2072,10 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
         int32 Dwell, Next;
         if (Transit->State(RideTrip, GameSeconds, Pos, Yaw, Dwell, Next))
         {
-            Hero->SetActorLocation(Pos + FVector(0, 0, 250.f), false, nullptr, ETeleportType::TeleportPhysics);
+            if (!bInside)
+            {
+                Hero->SetActorLocation(Pos + FVector(0, 0, 250.f), false, nullptr, ETeleportType::TeleportPhysics);
+            }
         }
         else
         {
@@ -1996,6 +2104,7 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
         Transit->Release(GameSeconds); // hráč z vozu odešel jinudy (mapa, menu, nová kapitola)
     }
     Transit->Update(GameSeconds, PlayerPos());
+    UpdateInside(DeltaSeconds); // až po posunu vozu, ať se pohled netřese
     if (!Crowd && Transit->IsLoaded())
     {
         Crowd = GetWorld()->SpawnActor<ATVACrowd>();

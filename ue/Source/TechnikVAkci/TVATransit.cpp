@@ -12,6 +12,9 @@
 #include "Serialization/JsonSerializer.h"
 #include "Algo/BinarySearch.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/SkeletalMesh.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Kismet/GameplayStatics.h"
 
 typedef TSharedPtr<FJsonObject> FObj;
 typedef TArray<TSharedPtr<FJsonValue>> FArr;
@@ -94,8 +97,10 @@ void ATVATransit::LoadModels()
                     Axles = ArrayOf(P, TEXT("napravy_x_cm"));
                 }
                 Part.Base = Axles.Num() >= 2 ? FMath::Abs(Axles.Last()->AsNumber() - Axles[0]->AsNumber()) : Part.Length * 0.55f;
+                TVAVehicle::ParseDetail(P, Part.Detail);
                 M.Parts.Add(Part);
             }
+            TVAVehicle::ParseChain(O, M.Chain, M.Joints);
             const FObj* D = nullptr;
             if (O->TryGetObjectField(TEXT("displej_celo"), D))
             {
@@ -128,7 +133,48 @@ void ATVATransit::LoadModels()
             Models.Add(MoveTemp(M));
         }
     }
+    const TSharedPtr<FJsonValue> Walking = Parse(TVAData::Dir() / TEXT("vozy/pohyb.json"));
+    if (Walking.IsValid() && Walking->Type == EJson::Object)
+    {
+        for (FTVAModel& M : Models)
+        {
+            const FArr* List = nullptr;
+            if (Walking->AsObject()->TryGetArrayField(M.Id, List))
+            {
+                for (int32 I = 0; I < List->Num() && I < M.Parts.Num(); ++I)
+                {
+                    TVAVehicle::ParseInterior((*List)[I]->AsObject(), M.Parts[I].Inside);
+                }
+            }
+        }
+    }
     LoadFleet();
+    // díly zblízka načíst předem (při načítací obrazovce), ne až u prvního vozu
+    TSet<FString> Seen;
+    for (const FTVAModel& M : Models)
+    {
+        TArray<FString> Paths;
+        for (const FTVAPart& P : M.Parts)
+        {
+            Paths.Append({P.Detail.Body, P.Detail.Glass, P.Detail.Interior});
+            for (const FTVAWheel& W : P.Detail.Wheels) { Paths.Add(W.Mesh); }
+            for (const FTVABogie& B : P.Detail.Bogies) { Paths.Add(B.Mesh); }
+            for (const FTVALeaf& L : P.Detail.Leaves) { Paths.Add(L.Mesh); }
+        }
+        for (const FTVAJoint& J : M.Joints) { Paths.Add(J.Mesh); }
+        for (const FString& Path : Paths)
+        {
+            if (!Path.IsEmpty() && !Seen.Contains(Path))
+            {
+                Seen.Add(Path);
+                if (UObject* Asset = LoadObject<UObject>(nullptr, *Path, nullptr, LOAD_NoWarn | LOAD_Quiet))
+                {
+                    Preloaded.Add(Asset);
+                }
+            }
+        }
+    }
+    UE_LOG(LogTemp, Display, TEXT("Vozy: %d typů, %d z %d dílů zblízka"), Models.Num(), Preloaded.Num(), Seen.Num());
 }
 
 void ATVATransit::LoadFleet()
@@ -185,7 +231,21 @@ void ATVATransit::LoadFleet()
                 for (int32 K = 1; K < Cars.Num(); ++K)
                 {
                     Pair.Parts.Last().Gap = static_cast<float>(Coupling);
+                    const int32 Base = Pair.Parts.Num();
                     Pair.Parts.Append(Models[Cars[K]].Parts);
+                    for (FTVAChain Link : Models[Cars[K]].Chain)
+                    {
+                        Link.Part += Base;
+                        if (Link.Neighbour >= 0) { Link.Neighbour += Base; }
+                        if (Link.Other >= 0) { Link.Other += Base; }
+                        Pair.Chain.Add(Link);
+                    }
+                    for (FTVAJoint Joint : Models[Cars[K]].Joints)
+                    {
+                        Joint.Front += Base;
+                        Joint.Rear += Base;
+                        Pair.Joints.Add(Joint);
+                    }
                 }
                 Model = Models.Add(MoveTemp(Pair));
             }
@@ -721,6 +781,10 @@ FTVAVehicleActor ATVATransit::Build(int32 Model, const FString& Number)
         if (Asset)
         {
             AddMesh(Asset, FTransform::Identity, nullptr);
+            TArray<USceneComponent*> Mass;
+            Holder->GetChildrenComponents(false, Mass);
+            V.Far.SetNum(I + 1);
+            V.Far[I] = Mass;
         }
         else if (Cube)
         {
@@ -773,6 +837,294 @@ void ATVATransit::Destroy(FTVAVehicleActor& V)
     }
     V.Parts.Reset();
     V.Boxes.Reset();
+    V.Far.Reset();
+    V.Near.Reset();
+}
+
+void ATVATransit::SetNear(FTVAVehicleActor& V, bool bNear)
+{
+    if (bNear == V.Near.IsValid())
+    {
+        return;
+    }
+    if (bNear)
+    {
+        const FTVAModel& M = Models[V.Model];
+        TArray<const FTVADetail*> Details;
+        for (const FTVAPart& P : M.Parts)
+        {
+            if (!P.Detail.IsValid())
+            {
+                return;
+            }
+            Details.Add(&P.Detail);
+        }
+        V.Near = MakeShared<FTVANear>();
+        TVAVehicle::Build(this, V.Parts, Details, M.Joints, *V.Near);
+        for (int32 I = 0; I < V.Near->Roots.Num(); ++I)
+        {
+            V.Near->Roots[I]->SetVisibility(V.Parts[I]->IsVisible(), true);
+        }
+    }
+    else
+    {
+        TVAVehicle::Destroy(*V.Near);
+        V.Near.Reset();
+    }
+    for (int32 I = 0; I < V.Far.Num(); ++I)
+    {
+        for (USceneComponent* C : V.Far[I])
+        {
+            C->SetVisibility(!bNear && V.Parts[I]->IsVisible());
+        }
+    }
+}
+
+bool ATVATransit::Enter(int32 Trip, const FVector& From, FTVAWalker& W)
+{
+    FTVAVehicleActor* V = Live.Find(Trip);
+    if (!V)
+    {
+        return false;
+    }
+    const TArray<FTVAPart>& Parts = Models[V->Model].Parts;
+    double Best = TNumericLimits<double>::Max();
+    for (int32 I = 0; I < Parts.Num() && I < V->Parts.Num(); ++I)
+    {
+        if (!Parts[I].Inside.IsValid())
+        {
+            return false;
+        }
+        for (const FTVAInterior::FDoor& D : Parts[I].Inside.Doors)
+        {
+            const double Dist = FVector::Dist2D(From, V->Parts[I]->GetComponentTransform().TransformPosition(D.Outside));
+            if (D.bRight && Dist < Best)
+            {
+                Best = Dist;
+                W.Part = I;
+                W.At = D.Inside;
+                W.Seat = -1;
+            }
+        }
+    }
+    if (Best == TNumericLimits<double>::Max())
+    {
+        return false;
+    }
+    SetNear(*V, true);
+    return true;
+}
+
+void ATVATransit::Walk(int32 Trip, FTVAWalker& W, const FVector2D& Delta) const
+{
+    const FTVAVehicleActor* V = Live.Find(Trip);
+    if (!V || W.Seat >= 0)
+    {
+        return;
+    }
+    TArray<const FTVAInterior*> Parts;
+    TArray<FTransform> Frames;
+    for (int32 I = 0; I < V->Parts.Num(); ++I)
+    {
+        Parts.Add(&Models[V->Model].Parts[I].Inside);
+        Frames.Add(V->Parts[I]->GetComponentTransform());
+    }
+    TVAVehicle::Walk(Parts, Frames, V->bOpen, Delta, W);
+}
+
+bool ATVATransit::Eye(int32 Trip, const FTVAWalker& W, FVector& At, float& Yaw) const
+{
+    const FTVAVehicleActor* V = Live.Find(Trip);
+    if (!V || !V->Parts.IsValidIndex(W.Part))
+    {
+        return false;
+    }
+    const TArray<FTVAInterior::FSeat>& Seats = Models[V->Model].Parts[W.Part].Inside.Seats;
+    const FVector Local = Seats.IsValidIndex(W.Seat) ? Seats[W.Seat].Pos + FVector(0, 0, 68) : W.At + FVector(0, 0, 162);
+    At = V->Parts[W.Part]->GetComponentTransform().TransformPosition(Local);
+    Yaw = V->Parts[W.Part]->GetComponentRotation().Yaw;
+    return true;
+}
+
+bool ATVATransit::ToggleSeat(int32 Trip, FTVAWalker& W) const
+{
+    const FTVAVehicleActor* V = Live.Find(Trip);
+    if (!V || !V->Parts.IsValidIndex(W.Part))
+    {
+        return false;
+    }
+    const TArray<FTVAInterior::FSeat>& Seats = Models[V->Model].Parts[W.Part].Inside.Seats;
+    if (Seats.IsValidIndex(W.Seat))
+    {
+        W.At = Seats[W.Seat].Access;
+        W.Seat = -1;
+        return true;
+    }
+    int32 Best = -1;
+    double BestDist = 110.0;
+    for (int32 I = 0; I < Seats.Num(); ++I)
+    {
+        const double D = FMath::Min(FVector::Dist2D(W.At, Seats[I].Access), FVector::Dist2D(W.At, Seats[I].Pos));
+        if (D < BestDist)
+        {
+            BestDist = D;
+            Best = I;
+        }
+    }
+    if (Best < 0)
+    {
+        return false;
+    }
+    W.Seat = Best;
+    return true;
+}
+
+bool ATVATransit::AtDoor(int32 Trip, const FTVAWalker& W, FVector& Outside) const
+{
+    const FTVAVehicleActor* V = Live.Find(Trip);
+    if (!V || W.Seat >= 0 || !V->Parts.IsValidIndex(W.Part))
+    {
+        return false;
+    }
+    for (const FTVAInterior::FDoor& D : Models[V->Model].Parts[W.Part].Inside.Doors)
+    {
+        if (D.bRight && FVector::Dist2D(W.At, D.Inside) < 110.0)
+        {
+            Outside = V->Parts[W.Part]->GetComponentTransform().TransformPosition(D.Outside);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool ATVATransit::AtCab(int32 Trip, const FTVAWalker& W) const
+{
+    const FTVAVehicleActor* V = Live.Find(Trip);
+    if (!V)
+    {
+        return true;
+    }
+    const TArray<FTVAPart>& Parts = Models[V->Model].Parts;
+    const int32 Front = Parts.IndexOfByPredicate([](const FTVAPart& P) { return P.Inside.bFrontCab; });
+    if (Front == INDEX_NONE)
+    {
+        return true; // vůz bez vnitřku se řídí odkudkoli
+    }
+    return W.Part == Front && W.Seat < 0 && Parts[Front].Inside.Zone.ExpandBy(10.0).IsInside(FVector2D(W.At));
+}
+
+bool ATVATransit::ToCab(int32 Trip, FTVAWalker& W) const
+{
+    const FTVAVehicleActor* V = Live.Find(Trip);
+    if (!V)
+    {
+        return false;
+    }
+    const TArray<FTVAPart>& Parts = Models[V->Model].Parts;
+    const int32 Front = Parts.IndexOfByPredicate([](const FTVAPart& P) { return P.Inside.bFrontCab; });
+    if (Front == INDEX_NONE)
+    {
+        return false;
+    }
+    W.Part = Front;
+    W.At = Parts[Front].Inside.Stand;
+    W.Seat = -1;
+    return true;
+}
+
+FString ATVATransit::WalkTest(int32 Trip, FTVAWalker& W) const
+{
+    const FTVAVehicleActor* V = Live.Find(Trip);
+    if (!V)
+    {
+        return TEXT("CHYBA  vuz zmizel\r\n");
+    }
+    const TArray<FTVAPart>& Parts = Models[V->Model].Parts;
+    auto To = [&](int32 Part, const FVector& Goal)
+    {
+        int32 Stuck = 0;
+        for (int32 Step = 0; Step < 4000 && Stuck < 60; ++Step)
+        {
+            if (W.Part == Part && FVector::Dist2D(W.At, Goal) < 30.0)
+            {
+                return true;
+            }
+            // nejdřív do uličky, po ní podél vozu a u cíle stranou
+            const double AlongX = W.Part == Part ? Goal.X - W.At.X : (Part < W.Part ? 1.0 : -1.0) * 100.0;
+            FVector Local(AlongX, -W.At.Y, 0);
+            if (W.Part == Part && FMath::Abs(AlongX) < 12.0) { Local = FVector(AlongX, Goal.Y - W.At.Y, 0); }
+            else if (FMath::Abs(W.At.Y) > 12.0) { Local = FVector(AlongX * 0.3, -W.At.Y, 0); }
+            if (Stuck > 8) { Local.Y += (Stuck / 8 % 2 ? 1.0 : -1.0) * 120.0; }
+            const FVector Before = V->Parts[W.Part]->GetComponentTransform().TransformPosition(W.At);
+            const FVector Dir = V->Parts[W.Part]->GetComponentTransform().TransformVectorNoScale(Local).GetSafeNormal2D();
+            Walk(Trip, W, FVector2D(Dir) * 5.0);
+            const FVector After = V->Parts[W.Part]->GetComponentTransform().TransformPosition(W.At);
+            Stuck = FVector::Dist2D(Before, After) < 1.0 ? Stuck + 1 : 0;
+        }
+        return false;
+    };
+    auto Line = [&](const TCHAR* What, bool bOk)
+    {
+        return FString::Printf(TEXT("%s  %s  (clanek %d, x %.0f, y %.0f, z %.0f)\r\n"), bOk ? TEXT("OK   ") : TEXT("CHYBA"), What, W.Part, W.At.X, W.At.Y, W.At.Z);
+    };
+    FString Out = FString::Printf(TEXT("vuz %s, clanku %d\r\n"), *Models[V->Model].Id, Parts.Num());
+    const FTVAWalker Start = W;
+    const int32 Front = Parts.IndexOfByPredicate([](const FTVAPart& P) { return P.Inside.bFrontCab; });
+    if (Front != INDEX_NONE)
+    {
+        const bool bReached = To(Front, Parts[Front].Inside.Stand);
+        Out += Line(TEXT("od dveri do kabiny vepredu"), bReached && AtCab(Trip, W));
+    }
+    const int32 Last = Parts.Num() - 1;
+    Out += Line(TEXT("pres klouby do zadniho clanku"), To(Last, FVector(-150.0, 0, 0)));
+    int32 Seats = 0, Sat = 0;
+    for (int32 I = Last; I >= 0; --I)
+    {
+        for (const FTVAInterior::FSeat& Seat : Parts[I].Inside.Seats)
+        {
+            ++Seats;
+            if (To(I, Seat.Access) && ToggleSeat(Trip, W) && W.Seat >= 0)
+            {
+                ++Sat;
+                ToggleSeat(Trip, W);
+            }
+        }
+    }
+    Out += FString::Printf(TEXT("%s  sedadla: dosel a sedl si na %d z %d\r\n"), Sat * 10 >= Seats * 9 ? TEXT("OK   ") : TEXT("CHYBA"), Sat, Seats);
+    W = Start;
+    FVector Outside;
+    Out += Line(TEXT("u dveri lze vystoupit"), AtDoor(Trip, W, Outside));
+    return Out;
+}
+
+void ATVATransit::Animate(float DT, const FVector& Focus)
+{
+    const APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0);
+    const FVector Eye = Camera ? Camera->GetCameraLocation() : Focus;
+    bool bBuilt = false; // nejvýš jeden vůz za snímek, ať se hra nezasekne
+    for (TPair<int32, FTVAVehicleActor>& Pair : Live)
+    {
+        FTVAVehicleActor& V = Pair.Value;
+        if (!V.Parts.Num())
+        {
+            continue;
+        }
+        const double Dist = FMath::Min(FVector::Dist(Eye, V.Parts[0]->GetComponentLocation()),
+                                       FVector::Dist(Eye, V.Parts.Last()->GetComponentLocation()));
+        if (!V.Near && Dist < 6000.0 && !bBuilt)
+        {
+            SetNear(V, true);
+            bBuilt = V.Near.IsValid();
+        }
+        else if (V.Near && Dist > 8000.0 && Pair.Key != Driver.Trip)
+        {
+            SetNear(V, false);
+        }
+        if (V.Near)
+        {
+            TVAVehicle::Doors(*V.Near, V.bOpen, DT);
+        }
+    }
 }
 
 void ATVATransit::Remove(int32 Trip)
@@ -791,6 +1143,12 @@ void ATVATransit::Preview(int32 Model, const FTVARoute& Route, double S)
     {
         Shown = Build(Model, TEXT("31"));
         Arrange(Shown, Route, S);
+        SetNear(Shown, true);
+        if (Shown.Near)
+        {
+            TVAVehicle::Doors(*Shown.Near, true, 10.f);
+        }
+        Arrange(Shown, Route, S + 1.0);
     }
 }
 
@@ -816,37 +1174,81 @@ void ATVATransit::Place(int32 Trip, double S)
 void ATVATransit::Arrange(FTVAVehicleActor& V, const FTVARoute& R, double S, float Lateral, float Rear)
 {
     const FTVAModel& M = Models[V.Model];
-    double Front = S + M.Parts[0].Length * 0.5; // zastávka je zhruba u prvního článku
+    const double L0 = M.Parts[0].Length;
+    const double Head = S + L0 * 0.5; // zastávka je zhruba u prvního článku
+    const double Total = R.Len.Num() ? R.Len.Last() : 0.0;
+    const double Offset = M.Type == TEXT("tram") ? (R.bOnRail ? 0.0 : 160.0) : 175.0;
+    auto Axis = [&](double At)
+    {
+        FVector2D D;
+        const FVector2D P = R.At(FMath::Clamp(At, 0.0, Total), D);
+        return At < 0 ? P + D * At : At > Total ? P + D * (At - Total) : P;
+    };
+    // trasa je osa ulice nebo trati: vůz patří doprava po směru jízdy
+    auto Path = [&](double At)
+    {
+        const FVector2D Dir = (Axis(At + 200.0) - Axis(At - 200.0)).GetSafeNormal();
+        const float Side = static_cast<float>(Offset) + FMath::Lerp(Rear, Lateral, FMath::Clamp(static_cast<float>((At - (Head - L0)) / L0), 0.f, 1.f));
+        return Axis(At) + FVector2D(-Dir.Y, Dir.X) * Side;
+    };
+    TArray<double> Mids;
+    double Front = Head;
+    for (const FTVAPart& Part : M.Parts)
+    {
+        Mids.Add(Front - Part.Length * 0.5);
+        Front -= Part.Length + Part.Gap;
+    }
+    TArray<FTVAPose> Poses;
+    if (M.Chain.Num() >= M.Parts.Num())
+    {
+        TVAVehicle::Solve(M.Chain, M.Joints, Mids, Path, Poses);
+    }
+    else
+    {
+        Poses.SetNum(Mids.Num());
+        for (int32 I = 0; I < Mids.Num(); ++I)
+        {
+            const FVector2D A = Path(Mids[I] + M.Parts[I].Base * 0.5), B = Path(Mids[I] - M.Parts[I].Base * 0.5);
+            Poses[I].Pos = (A + B) * 0.5;
+            Poses[I].Yaw = FMath::Atan2(A.Y - B.Y, A.X - B.X);
+        }
+    }
     for (int32 I = 0; I < M.Parts.Num() && I < V.Parts.Num(); ++I)
     {
         const FTVAPart& Part = M.Parts[I];
-        const double Mid = Front - Part.Length * 0.5;
-        FVector2D D1, D2;
-        FVector2D A = R.At(Mid + Part.Base * 0.5, D1);
-        FVector2D B = R.At(Mid - Part.Base * 0.5, D2);
-        A += FVector2D(-D1.Y, D1.X) * (I == 0 ? Lateral : Rear);
-        B += FVector2D(-D2.Y, D2.X) * Rear;
-        const FVector2D C = (A + B) * 0.5;
-        const FVector2D Dir = (A - B).IsNearlyZero(1.0) ? D1 : (A - B).GetSafeNormal();
+        const double Mid = Mids[I];
         float ZA = 0, ZB = 0;
         const bool bRail = R.Height(Mid + Part.Base * 0.5, ZA) && R.Height(Mid - Part.Base * 0.5, ZB);
         if (City && !bRail)
         {
-            City->HeightAt(A, ZA);
-            City->HeightAt(B, ZB);
+            City->HeightAt(Path(Mid + Part.Base * 0.5), ZA);
+            City->HeightAt(Path(Mid - Part.Base * 0.5), ZB);
         }
-        // trasa je osa ulice nebo trati: vůz patří doprava po směru jízdy
-        const FVector2D Side(-Dir.Y, Dir.X);
-        const FVector2D Pos = C + Side * (M.Type == TEXT("tram") ? (R.bOnRail ? 0.0 : 160.0) : 175.0);
-        const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X));
         const float Pitch = FMath::RadiansToDegrees(FMath::Atan2(ZA - ZB, FMath::Max(100.f, Part.Base)));
-        V.Parts[I]->SetWorldLocationAndRotation(FVector(Pos.X, Pos.Y, (ZA + ZB) * 0.5f + 8.f), FRotator(Pitch, Yaw, 0));
+        V.Parts[I]->SetWorldLocationAndRotation(FVector(Poses[I].Pos.X, Poses[I].Pos.Y, (ZA + ZB) * 0.5f + 8.f),
+                                                FRotator(Pitch, FMath::RadiansToDegrees(Poses[I].Yaw), 0));
         const bool bShow = !R.IsHidden(Mid);
         if (V.Parts[I]->IsVisible() != bShow)
         {
             V.Parts[I]->SetVisibility(bShow, true);
+            if (V.Near && V.Far.IsValidIndex(I))
+            {
+                for (USceneComponent* C : V.Far[I])
+                {
+                    C->SetVisibility(false);
+                }
+            }
         }
-        Front -= Part.Length + Part.Gap;
+    }
+    const double Moved = FMath::Abs(S - V.LastS) < 3000.0 ? S - V.LastS : 0.0;
+    V.LastS = S;
+    if (V.Near)
+    {
+        TVAVehicle::Roll(*V.Near, Poses, Mids, Moved, [&](double At)
+        {
+            const FVector2D D = Path(At + 60.0) - Path(At - 60.0);
+            return FMath::Atan2(D.Y, D.X);
+        });
     }
 }
 
@@ -903,6 +1305,7 @@ void ATVATransit::Update(float Time, const FVector& Focus)
         if (I == Driver.Trip)
         {
             FTVAVehicleActor& V = Live[I];
+            V.bOpen = Driver.bDoors;
             Arrange(V, RouteOf(I), Driver.S, Driver.Lateral, Driver.Rear);
             for (UBoxComponent* B : V.Boxes)
             {
@@ -924,6 +1327,7 @@ void ATVATransit::Update(float Time, const FVector& Focus)
             Spawn(I);
             ++Created;
         }
+        Live[I].bOpen = Dwell >= 0;
         Place(I, S);
         // kolize jen u stojícího vozu, jedoucí by hráče odhazoval
         for (UBoxComponent* B : Live[I].Boxes)
@@ -935,6 +1339,7 @@ void ATVATransit::Update(float Time, const FVector& Focus)
             }
         }
     }
+    Animate(DT, Focus);
 }
 
 int32 ATVATransit::Boardable(const FVector& Pos) const

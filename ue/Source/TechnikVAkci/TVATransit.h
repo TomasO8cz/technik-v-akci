@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "TVATracks.h"
+#include "TVAVehicle.h"
 #include "TVATransit.generated.h"
 
 class ATVACity;
@@ -51,6 +52,8 @@ struct FTVAPart
     float Length = 1000.f;
     float Gap = 80.f;
     float Base = 300.f; // rozvor podvozků / náprav
+    FTVADetail Detail;  // díly pro pohled zblízka
+    FTVAInterior Inside; // vnitřek pro chůzi
 };
 
 struct FTVAModel
@@ -60,6 +63,8 @@ struct FTVAModel
     int32 Count = 1;
     FString Type;
     TArray<FTVAPart> Parts;
+    TArray<FTVAChain> Chain; // jak se články skládají po trati
+    TArray<FTVAJoint> Joints;
     FVector Display = FVector::ZeroVector;
 };
 
@@ -70,6 +75,10 @@ struct FTVAVehicleActor
     UPROPERTY() TArray<USceneComponent*> Parts;
     UPROPERTY() TArray<class UBoxComponent*> Boxes;
     int32 Model = 0;
+    TArray<TArray<USceneComponent*>> Far; // model z jednoho kusu, po článcích
+    TSharedPtr<FTVANear> Near;
+    double LastS = -1.0e12;
+    bool bOpen = false;
 };
 
 /** Vůz, který řídí hráč. */
@@ -122,6 +131,21 @@ public:
 
     /** Stojící spoj v dosahu (pro nástup). */
     int32 Boardable(const FVector& Pos) const;
+
+    // ---- chůze uvnitř vozu
+    /** Nastoupí dveřmi nejblíž bodu From; false = vůz nemá vnitřek. */
+    bool Enter(int32 Trip, const FVector& From, FTVAWalker& W);
+    void Walk(int32 Trip, FTVAWalker& W, const FVector2D& Delta) const;
+    /** Poloha očí ve světě a směr článku (stupně). */
+    bool Eye(int32 Trip, const FTVAWalker& W, FVector& At, float& Yaw) const;
+    /** Sedne na sedadlo u hráče, nebo z něj vstane. */
+    bool ToggleSeat(int32 Trip, FTVAWalker& W) const;
+    /** Stojí hráč u pravých dveří? Outside = kam vystoupí. */
+    bool AtDoor(int32 Trip, const FTVAWalker& W, FVector& Outside) const;
+    bool AtCab(int32 Trip, const FTVAWalker& W) const;
+    bool ToCab(int32 Trip, FTVAWalker& W) const;
+    /** Projde vozem od dveří do kabiny, na konec a ke všem sedadlům (pro zkoušku). */
+    FString WalkTest(int32 Trip, FTVAWalker& W) const;
     bool State(int32 Trip, float Time, FVector& Pos, float& Yaw, int32& DwellStop, int32& NextStop) const;
     FString TripLabel(int32 Trip) const;
     FString StopName(int32 Trip, int32 Index) const;
@@ -186,7 +210,11 @@ private:
     double NodeAt(int32 Way) const { return Driver.Ways.Starts[Way] + Tracks.Length(Driver.Ways.Ways[Way]); }
     const FTVARoute& RouteOf(int32 Trip) const;
     void Destroy(FTVAVehicleActor& V);
+    /** Vymění model z jednoho kusu za díly (kola, dveře, interiér) a zpět. */
+    void SetNear(FTVAVehicleActor& V, bool bNear);
+    void Animate(float DT, const FVector& Focus);
     UPROPERTY() FTVAVehicleActor Shown;
+    UPROPERTY() TArray<UObject*> Preloaded; // díly vozů drží v paměti, ať se za jízdy nesekají
     void LoadModels();
     /** Které soupravy jezdí na které lince (vozy/linky.json): linka -> (model, váha). */
     void LoadFleet();

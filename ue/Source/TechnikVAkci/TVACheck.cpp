@@ -585,6 +585,99 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
     }
 
     // ------------------------------------------------------------ řízení MHD
+    if (CheckMode == TEXT("uvnitr"))
+    {
+        switch (Check.Step)
+        {
+        case 0:
+            StartChapter(0);
+            Show(ETVAScreen::Play);
+            Next(8.f);
+            break;
+        case 1:
+        {
+            FVector2D Center(PlayerPos());
+            for (const auto& S : Transit->GetStops())
+            {
+                if (S.Name == TEXT("Hlavní nádraží")) { Center = S.Pos; break; }
+            }
+            int32 Stop = -1;
+            double Best = 1e18;
+            for (int32 I = 0; I < Transit->GetStops().Num(); ++I)
+            {
+                const double D = FVector2D::Distance(Transit->GetStops()[I].Pos, Center);
+                const float Wait = Transit->SecondsToDeparture(I, GameSeconds, TEXT("tram"));
+                if (D < Best && Wait > 25.f && Wait < 170.f) { Best = D; Stop = I; }
+            }
+            if (Stop < 0) { Check.Report = TEXT("CHYBA  zadna zastavka s odjezdem\r\n"); Check.Step = 99; Save(TEXT("uvnitr.txt")); Quit(); break; }
+            FastTravel(Transit->GetStops()[Stop].Pos + FVector2D(350, 350));
+            Show(ETVAScreen::Play);
+            Check.Index = 0;
+            Next(3.f);
+            break;
+        }
+        case 2:
+        {
+            Show(ETVAScreen::Play);
+            const int32 Trip = Transit->Boardable(Hero->GetActorLocation());
+            if (Trip < 0 && Check.Index++ < 200) { Check.Wait = 1.f; break; }
+            if (Trip >= 0) { BoardTrip(Trip); }
+            Check.Report += FString::Printf(TEXT("%s  nastup: %s\r\n"), bInside ? TEXT("OK   ") : TEXT("CHYBA"), Trip >= 0 ? *Transit->TripLabel(Trip) : TEXT("zadny vuz"));
+            Next(2.f);
+            break;
+        }
+        case 3:
+            Shot(TEXT("uvnitr_1_u_dveri"));
+            Next(0.5f);
+            break;
+        case 4:
+            if (bInside)
+            {
+                Check.Report += Transit->WalkTest(RideTrip, Walker);
+                Transit->ToCab(RideTrip, Walker);
+                SetControlRotation(FRotator(-6.f, RideYaw, 0));
+            }
+            Next(1.f);
+            break;
+        case 5:
+            Shot(TEXT("uvnitr_2_kabina"));
+            Next(0.5f);
+            break;
+        case 6:
+            SetControlRotation(FRotator(-10.f, RideYaw + 180.f, 0));
+            Next(1.f);
+            break;
+        case 7:
+            Shot(TEXT("uvnitr_3_dozadu"));
+            Next(0.5f);
+            break;
+        case 8:
+            if (bInside && Transit->ToggleSeat(RideTrip, Walker)) { SetControlRotation(FRotator(-8.f, RideYaw + 90.f, 0)); }
+            else if (bInside)
+            {
+                // od kabiny dojít k nejbližšímu sedadlu
+                for (int32 I = 0; I < 80 && Walker.Seat < 0; ++I)
+                {
+                    Transit->Walk(RideTrip, Walker, FVector2D(FRotator(0, RideYaw + 180.f, 0).Vector()) * 5.0);
+                    Transit->ToggleSeat(RideTrip, Walker);
+                }
+            }
+            Check.Report += FString::Printf(TEXT("%s  sezeni\r\n"), Walker.Seat >= 0 ? TEXT("OK   ") : TEXT("CHYBA"));
+            Next(25.f);
+            break;
+        case 9:
+            Shot(TEXT("uvnitr_4_sedim_za_jizdy"));
+            Next(0.5f);
+            break;
+        default:
+            Check.Step = 99;
+            Save(TEXT("uvnitr.txt"));
+            Quit();
+            break;
+        }
+        return;
+    }
+
     if (CheckMode == TEXT("ridic"))
     {
         auto Note = [&](const TCHAR* What, bool bOk, const FString& Extra = FString())
@@ -635,7 +728,15 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
         case 2:
             Show(ETVAScreen::Play);
             if (Transit->Boardable(Hero->GetActorLocation()) < 0 && Check.Index++ < 200) { Check.Wait = 1.f; break; }
-            KeyTakeOver();
+            if (const int32 Trip = Transit->Boardable(Hero->GetActorLocation()); Trip >= 0)
+            {
+                BoardTrip(Trip);
+                Note(TEXT("nastup dvermi"), bInside, Transit->TripLabel(Trip));
+                KeyTakeOver();
+                Note(TEXT("F u dveri neprevezme"), !Transit->IsDriven() || Transit->AtCab(Trip, Walker));
+                if (!Transit->IsDriven()) { Transit->ToCab(Trip, Walker); }
+            }
+            if (!Transit->IsDriven()) { KeyTakeOver(); }
             Note(TEXT("F = prevzit rizeni"), Transit->IsDriven(), Transit->DriveStatus(GameSeconds));
             Next(1.5f);
             break;

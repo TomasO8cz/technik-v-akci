@@ -1145,7 +1145,8 @@ TSharedRef<SWidget> STVARoot::Help()
     static const TCHAR* Rows[][2] = {
         {TEXT("W A S D"), TEXT("chůze a řízení")}, {TEXT("myš"), TEXT("rozhlížení")}, {TEXT("Shift"), TEXT("běh")},
         {TEXT("mezerník"), TEXT("skok, brzda, další replika")}, {TEXT("E"), TEXT("promluvit, nastoupit, vystoupit, dveře vozu")},
-        {TEXT("F"), TEXT("převzít řízení šaliny, trolejbusu nebo autobusu")},
+        {TEXT("F"), TEXT("převzít řízení: ve voze z kabiny úplně vpředu")},
+        {TEXT("uvnitř vozu"), TEXT("W A S D chůze, E sednout, vstát nebo vystoupit dveřmi v zastávce")},
         {TEXT("A / D"), TEXT("při řízení šaliny přehodit výhybku")}, {TEXT("R"), TEXT("za špatnou výhybkou: vrátit šalinu před ni")},
         {TEXT("V"), TEXT("přivolat auto")}, {TEXT("G"), TEXT("zatancovat")}, {TEXT("B"), TEXT("klakson")}, {TEXT("M"), TEXT("mapa a rychlý přesun")}, {TEXT("N"), TEXT("zápisník")},
         {TEXT("1 – 4"), TEXT("odpověď na otázku")}, {TEXT("Esc / P"), TEXT("pauza")}, {TEXT("H"), TEXT("tato nápověda")}};
