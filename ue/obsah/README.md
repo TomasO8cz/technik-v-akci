@@ -106,7 +106,7 @@ Klíč nahrávky je id karty. Namlouvá se jen `text`, ne příklad ani vysvětl
 
 ## Zápisník jako materiál k výuce
 
-Ke každé kapitole je v `zapisnik/` hotový studijní zápis, který dává smysl i bez hry. PDF (většinou 5 stran A4), Word (většinou 4) a JSON mají stejný obsah, jen řešení otázek k opakování je pouze v JSON. Strany se nečíslují.
+Ke každé kapitole je v `zapisnik/` hotový studijní zápis, který dává smysl i bez hry. PDF, Word (většinou 7 stran A4) a JSON mají stejný obsah, jen řešení otázek k opakování je pouze v JSON. Strany se nečíslují.
 Zápis neobsahuje příběh ani odkazy na zdroje, ty zůstávají v `kapitoly/`.
 
 | Pole v `zapisnik/NN-*.json` | Obsah |
