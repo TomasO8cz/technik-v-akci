@@ -59,7 +59,8 @@ export class Auta {
           otoc.position.copy(o.position);
           o.position.set(0, 0, 0);
           spin.add(o); otoc.add(spin); k.add(otoc);
-          kola.push({ otoc, spin, x: otoc.position.x, z: otoc.position.z, predni: o.name[5] === 'P' });
+          // jméno kolo_XY: X = strana (L/P), Y = náprava (P přední, Z zadní)
+          kola.push({ otoc, spin, x: otoc.position.x, z: otoc.position.z, predni: o.name[6] === 'P' });
         }
         near.add(k);
         auto.kola = kola;
