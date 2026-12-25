@@ -1,0 +1,159 @@
+{
+ "id": "24-jehnice",
+ "nazev": "Motor v pivovaru",
+ "delka_s": 31.208,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 2.67,
+   "text": "Jehnice, malý pivovar.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 2.71,
+   "do": 6.57,
+   "text": "Dnes ale stáčejí bezinkovou\nlimonádu pro školní akademii.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 6.61,
+   "do": 8.68,
+   "text": "A linka se nedá zastavit.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 8.73,
+   "do": 13.03,
+   "text": "Nejde zastavit? To je přece\nsplněný sen každého ředitele.",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 13.08,
+   "do": 17.14,
+   "text": "Do té doby, než dojdou lahve.\nA než někomu vtáhne rukáv.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 17.19,
+   "do": 21.85,
+   "text": "Dodací list ze SidiVoltu:\nstykače, motor čerpadla a měnič.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 21.89,
+   "do": 23.99,
+   "text": "Všechno tam mají teprve týden.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 24.04,
+   "do": 26.19,
+   "text": "Tak rychle, ale hlavně bezpečně.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 26.23,
+   "do": 30.22,
+   "text": "U strojů se nejdřív zastavuje\na teprve potom přemýšlí.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "24-uvod-0",
+   "od": 0.7,
+   "delka": 7.68,
+   "kdo": "marta",
+   "text": "Jehnice, malý pivovar. Dnes ale stáčejí bezinkovou limonádu pro školní akademii. A linka se nedá zastavit."
+  },
+  {
+   "id": "24-uvod-1",
+   "od": 8.73,
+   "delka": 4.0,
+   "kdo": "viktor",
+   "text": "Nejde zastavit? To je přece splněný sen každého ředitele."
+  },
+  {
+   "id": "24-uvod-2",
+   "od": 13.08,
+   "delka": 3.76,
+   "kdo": "marta",
+   "text": "Do té doby, než dojdou lahve. A než někomu vtáhne rukáv."
+  },
+  {
+   "id": "24-uvod-3",
+   "od": 17.19,
+   "delka": 6.5,
+   "kdo": "ty",
+   "text": "Dodací list ze SidiVoltu: stykače, motor čerpadla a měnič. Všechno tam mají teprve týden."
+  },
+  {
+   "id": "24-uvod-4",
+   "od": 24.04,
+   "delka": 5.88,
+   "kdo": "marta",
+   "text": "Tak rychle, ale hlavně bezpečně. U strojů se nejdřív zastavuje a teprve potom přemýšlí."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "24-jehnice_0.mp4",
+   "od": 0.15,
+   "delka": 4.292
+  },
+  {
+   "replika": "0b",
+   "soubor": "24-jehnice_0.mp4",
+   "od": 5.233,
+   "delka": 4.25
+  },
+  {
+   "replika": "1",
+   "soubor": "24-jehnice_1.mp4",
+   "od": 0.0,
+   "delka": 4.375
+  },
+  {
+   "replika": "2",
+   "soubor": "24-jehnice_1.mp4",
+   "od": 4.775,
+   "delka": 4.083
+  },
+  {
+   "replika": "3a",
+   "soubor": "24-jehnice_1.mp4",
+   "od": 9.692,
+   "delka": 3.458
+  },
+  {
+   "replika": "3b",
+   "soubor": "24-jehnice_2.mp4",
+   "od": 0.15,
+   "delka": 3.417
+  },
+  {
+   "replika": "4a",
+   "soubor": "24-jehnice_3.mp4",
+   "od": 0.1,
+   "delka": 3.667
+  },
+  {
+   "replika": "4b",
+   "soubor": "24-jehnice_2.mp4",
+   "od": 8.083,
+   "delka": 3.667
+  }
+ ]
+}
