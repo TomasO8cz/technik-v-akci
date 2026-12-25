@@ -50,12 +50,21 @@ class Plocha:
     def __init__(self, heights):
         net, z = heights.net, heights.z
         above = np.nan_to_num(z - heights.dmt(net.xy))       # výška nad terénem
+        def upper(way):                                      # parkování a rampy v patrech budovy
+            return str(way.tags.get("layer", "0")) in ("2", "3", "4", "5") or (
+                way.tags.get("highway") in ("service", "footway") and above[way.verts].max() > 8.0)
+
         sets = {"cesty": [[], [], [], [], []], "pesi": [[], [], [], [], []]}   # body, výšky, váhy, na zemi, půlšířka
         for way in net.ways:
             if way.tunnel or way.kind == "zeleznice":
                 continue
-            if not way.bridge and way.tags.get("highway") in ("service", "footway") and above[way.verts].max() > 3.0:
-                continue                                     # rampy a parkování v patrech patří k domu
+            if way.tags.get("highway") in ("service", "footway"):
+                if upper(way):
+                    continue
+                if not way.bridge and above[way.verts].max() > 3.0 and not any(
+                        net.ways[wi].bridge and not upper(net.ways[wi])
+                        for v in (way.verts[0], way.verts[-1]) for _u, _l, wi in net.adj[v]):
+                    continue                                 # rampa v domě bez mostu, který by navazoval
             xy, h = net.xy[way.verts], z[way.verts]
             s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(xy, axis=0).T))])
             if s[-1] <= 0:

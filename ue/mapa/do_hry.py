@@ -40,6 +40,51 @@ def povrch(folder):
                 yield str(name), v[used], inverse.reshape(-1, 3).astype(np.uint32)
 
 
+class Povrch:
+    """Výška souvislé plochy pod body v souřadnicích hry (pro koleje, zastávky a umisťování věcí).
+
+        povrch_z = Povrch(RAW / "vozovka")
+        z = povrch_z.z(x, y)        # pole výšek v metrech, NaN mimo plochu
+    """
+
+    def __init__(self, folder):
+        self.folder, self.blocks = folder, {}
+
+    def _block(self, key):
+        if key not in self.blocks:
+            import shapely
+            path = self.folder / f"{key[0]}_{key[1]}.npz"
+            self.blocks[key] = None
+            if path.exists():
+                f = np.load(path)
+                wall = list(f["materialy"]).index("obrubnik")
+                tri = _game(f["v"], f["origin"])[f["t"][f["m"] != wall]]
+                self.blocks[key] = tri, shapely.STRtree(shapely.polygons(tri[:, [0, 1, 2, 0], :2]))
+        return self.blocks[key]
+
+    def z(self, x, y):
+        import shapely
+        x, y = np.atleast_1d(np.asarray(x, float)), np.atleast_1d(np.asarray(y, float))
+        out = np.full(len(x), -np.inf)
+        keys = np.column_stack([np.floor((x + E0) / 2000), np.floor((N0 - y) / 2000)]).astype(int)
+        for key in np.unique(keys, axis=0):
+            found = self._block((int(key[0]), int(key[1])))
+            if found is None:
+                continue
+            tri, tree = found
+            ids = np.flatnonzero((keys == key).all(1))
+            p, t = tree.query(shapely.points(x[ids], y[ids]), predicate="intersects")
+            a, b, c = tri[t, 0], tri[t, 1], tri[t, 2]
+            det = (b[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 1] - c[:, 1])
+            ok = np.abs(det) > 1e-12
+            p, a, b, c, det = p[ok], a[ok], b[ok], c[ok], det[ok]
+            px, py = x[ids][p], y[ids][p]
+            u = ((b[:, 1] - c[:, 1]) * (px - c[:, 0]) + (c[:, 0] - b[:, 0]) * (py - c[:, 1])) / det
+            v = ((c[:, 1] - a[:, 1]) * (px - c[:, 0]) + (a[:, 0] - c[:, 0]) * (py - c[:, 1])) / det
+            np.maximum.at(out, ids[p], u * a[:, 2] + v * b[:, 2] + (1 - u - v) * c[:, 2])
+        return np.where(np.isfinite(out), out, np.nan)
+
+
 def _game(v, origin):
     v = v.astype(np.float64) + (*origin, 0)
     v[:, 0] -= E0
