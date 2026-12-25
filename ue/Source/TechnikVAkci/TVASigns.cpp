@@ -183,7 +183,7 @@ void FTVASigns::Build(UWorld* World, const FIntPoint& Key, TFunctionRef<FVector(
             const TArray<FStaticMaterial>& Mats = C->GetStaticMesh()->GetStaticMaterials();
             for (int32 M = 0; M < Mats.Num(); ++M)
             {
-                const FString Slot = Mats[M].ImportedMaterialSlotName.ToString();
+                const FString Slot = Mats[M].MaterialSlotName.ToString();
                 UMaterialInstanceDynamic** Lamp = Slot.StartsWith(TEXT("svetlo_cervene")) || Slot.StartsWith(TEXT("svetlo_chodec_stuj")) ? &L.Red
                     : Slot.StartsWith(TEXT("svetlo_zlute")) ? &L.Amber
                     : Slot.StartsWith(TEXT("svetlo_zelene")) || Slot.StartsWith(TEXT("svetlo_chodec_volno")) ? &L.Green : nullptr;

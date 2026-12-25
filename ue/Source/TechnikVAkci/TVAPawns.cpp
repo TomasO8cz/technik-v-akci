@@ -425,7 +425,7 @@ bool ATVACar::BuildModel()
     const TArray<FStaticMaterial>& Mats = Van->GetStaticMaterials();
     for (int32 I = 0; I < Mats.Num(); ++I)
     {
-        if (Mats[I].ImportedMaterialSlotName.ToString().StartsWith(TEXT("lak")) && Mats[I].MaterialInterface)
+        if (Mats[I].MaterialSlotName.ToString().StartsWith(TEXT("lak")) && Mats[I].MaterialInterface)
         {
             UMaterialInstanceDynamic* Lacquer = UMaterialInstanceDynamic::Create(Mats[I].MaterialInterface, this);
             Lacquer->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.80f, 0.19f, 0.006f));

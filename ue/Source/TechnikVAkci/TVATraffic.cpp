@@ -314,7 +314,7 @@ void FTVATraffic::Build(UWorld* World, FCar& C)
                 const TArray<FStaticMaterial>& Mats = Part->GetStaticMesh()->GetStaticMaterials();
                 for (int32 I = 0; I < Mats.Num(); ++I)
                 {
-                    if (Mats[I].ImportedMaterialSlotName.ToString().StartsWith(TEXT("lak")) && Mats[I].MaterialInterface)
+                    if (Mats[I].MaterialSlotName.ToString().StartsWith(TEXT("lak")) && Mats[I].MaterialInterface)
                     {
                         UMaterialInstanceDynamic* M = UMaterialInstanceDynamic::Create(Mats[I].MaterialInterface, Part);
                         M->SetVectorParameterValue(TEXT("Color"), P.Color);

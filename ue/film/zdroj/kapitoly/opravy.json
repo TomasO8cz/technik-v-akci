@@ -13,5 +13,53 @@
   "2": {
    "zvuk_od": 0.2
   }
+ },
+ "02-cernovice": {
+  "5": {
+   "soubor": "02-cernovice_3.mp4",
+   "od": 0.1,
+   "do": 5.95
+  }
+ },
+ "18-stary-liskovec": {
+  "4": {
+   "soubor": "18-stary-liskovec_2.mp4",
+   "od": 0.1,
+   "do": 5.95
+  }
+ },
+ "16-chrlice": {
+  "4": {
+   "zvuk_od": 5.7
+  }
+ },
+ "21-utechov": {
+  "6": {
+   "zvuk_od": 5.4
+  }
+ },
+ "22-zebetin": {
+  "2": {
+   "zvuk_od": 8.7
+  }
+ },
+ "26-turany": {
+  "5": {
+   "zvuk_od": 7.2
+  }
+ },
+ "24-jehnice": {
+  "6": {
+   "soubor": "24-jehnice_3.mp4",
+   "od": 0.1,
+   "do": 4.95
+  }
+ },
+ "27-ivanovice": {
+  "6": {
+   "soubor": "27-ivanovice_3.mp4",
+   "od": 0.1,
+   "do": 4.95
+  }
  }
 }

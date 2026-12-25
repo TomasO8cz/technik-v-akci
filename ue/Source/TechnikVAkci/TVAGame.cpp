@@ -1242,7 +1242,16 @@ void ATVAPlayerController::FinishChapter()
             Show(ETVAScreen::Results);
         });
     };
-    if (C->Id == TEXT("01-slatina"))
+    if (C->Id == TEXT("29-brno-stred") && HasFilm(TEXT("film_finale")))
+    {
+        // závěrečný film nahrazuje poslední rozhovor
+        PlayVideo(TEXT("film_finale"), [this]()
+        {
+            Show(ETVAScreen::Play);
+            Show(ETVAScreen::Results);
+        });
+    }
+    else if (C->Id == TEXT("01-slatina"))
     {
         PlayVideo(TEXT("finale"), Rest);
     }

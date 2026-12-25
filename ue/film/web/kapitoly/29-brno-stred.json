@@ -1,0 +1,179 @@
+{
+ "id": "29-brno-stred",
+ "nazev": "Světla v divadle",
+ "delka_s": 31.417,
+ "smycka_s": 0,
+ "snimku_za_s": 24,
+ "titulky": [
+  {
+   "od": 0.7,
+   "do": 1.83,
+   "text": "Brno-střed.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 1.87,
+   "do": 6.12,
+   "text": "Divadlo je na večer vyprodané\na první řada patří panu Šidlovi.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 6.16,
+   "do": 7.64,
+   "text": "Sponzor večera.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 7.69,
+   "do": 9.66,
+   "text": "Tak ho chytíme hned u šatny!",
+   "kdo": "viktor",
+   "jmeno": "Viktor"
+  },
+  {
+   "od": 9.71,
+   "do": 11.81,
+   "text": "Na to je tu inspekce s policií.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 11.85,
+   "do": 14.85,
+   "text": "Přijdou, až budou mít\nv ruce poslední důkaz.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 14.89,
+   "do": 17.04,
+   "text": "My jsme tu kvůli něčemu jinému.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 17.09,
+   "do": 18.8,
+   "text": "Kvůli lidem v hledišti.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 18.84,
+   "do": 24.1,
+   "text": "Aby se rozsvítilo, když má, a hlavně aby\nse dalo odejít, kdyby zhaslo všechno.",
+   "kdo": "ty",
+   "jmeno": "Ty"
+  },
+  {
+   "od": 24.15,
+   "do": 27.71,
+   "text": "Máme čas do sedmi večer.\nTohle je velká zkouška.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  },
+  {
+   "od": 27.75,
+   "do": 30.43,
+   "text": "Ze všeho, co jste se po Brně naučili.",
+   "kdo": "marta",
+   "jmeno": "Šéfová Marta"
+  }
+ ],
+ "hlas": [
+  {
+   "id": "29-uvod-0",
+   "od": 0.7,
+   "delka": 6.64,
+   "kdo": "marta",
+   "text": "Brno-střed. Divadlo je na večer vyprodané a první řada patří panu Šidlovi. Sponzor večera."
+  },
+  {
+   "id": "29-uvod-1",
+   "od": 7.69,
+   "delka": 1.67,
+   "kdo": "viktor",
+   "text": "Tak ho chytíme hned u šatny!"
+  },
+  {
+   "id": "29-uvod-2",
+   "od": 9.71,
+   "delka": 7.03,
+   "kdo": "marta",
+   "text": "Na to je tu inspekce s policií. Přijdou, až budou mít v ruce poslední důkaz. My jsme tu kvůli něčemu jinému."
+  },
+  {
+   "id": "29-uvod-3",
+   "od": 17.09,
+   "delka": 6.71,
+   "kdo": "ty",
+   "text": "Kvůli lidem v hledišti. Aby se rozsvítilo, když má, a hlavně aby se dalo odejít, kdyby zhaslo všechno."
+  },
+  {
+   "id": "29-uvod-4",
+   "od": 24.15,
+   "delka": 5.98,
+   "kdo": "marta",
+   "text": "Máme čas do sedmi večer. Tohle je velká zkouška. Ze všeho, co jste se po Brně naučili."
+  }
+ ],
+ "zabery": [
+  {
+   "replika": "0a",
+   "soubor": "29-brno-stred_0.mp4",
+   "od": 0.0,
+   "delka": 3.75
+  },
+  {
+   "replika": "0b",
+   "soubor": "29-brno-stred_0.mp4",
+   "od": 4.042,
+   "delka": 3.75
+  },
+  {
+   "replika": "1",
+   "soubor": "29-brno-stred_0.mp4",
+   "od": 8.192,
+   "delka": 2.042
+  },
+  {
+   "replika": "2a",
+   "soubor": "29-brno-stred_1.mp4",
+   "od": 0.0,
+   "delka": 3.667
+  },
+  {
+   "replika": "2b",
+   "soubor": "29-brno-stred_1.mp4",
+   "od": 4.083,
+   "delka": 3.708
+  },
+  {
+   "replika": "3a",
+   "soubor": "29-brno-stred_1.mp4",
+   "od": 8.275,
+   "delka": 3.542
+  },
+  {
+   "replika": "3b",
+   "soubor": "29-brno-stred_2.mp4",
+   "od": 0.15,
+   "delka": 3.5
+  },
+  {
+   "replika": "4a",
+   "soubor": "29-brno-stred_2.mp4",
+   "od": 4.233,
+   "delka": 3.75
+  },
+  {
+   "replika": "4b",
+   "soubor": "29-brno-stred_2.mp4",
+   "od": 8.417,
+   "delka": 3.708
+  }
+ ]
+}
