@@ -1231,11 +1231,59 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
             Check.Report += FString::Printf(TEXT("aut %d, jede %d, stojí %d, prolíná se %d dvojic\r\n"), Traffic.Count(), Moving, Waiting, Overlaps);
             const FVector P = PlayerPos();
             if (Check.Step == 2) { Cam = P + FVector(-2500, 0, 3500); }
-            ViewCam->SetActorLocationAndRotation(Cam, (P - Cam).Rotation());
-            SetViewTarget(ViewCam);
-            if (Check.Step >= 3) { Shot(FString::Printf(TEXT("provoz_%d"), Check.Step - 2)); }
-            if (Check.Step >= 5)
+            if (Check.Step < 6)
             {
+                ViewCam->SetActorLocationAndRotation(Cam, (P - Cam).Rotation());
+                SetViewTarget(ViewCam);
+                if (Check.Step >= 3) { Shot(FString::Printf(TEXT("provoz_%d"), Check.Step - 2)); }
+            }
+            if (Check.Step == 5)
+            {
+                int32 PostsUp = 0, LightsUp = 0;
+                Signs.Count(PostsUp, LightsUp);
+                Result(FString::Printf(TEXT("značky stojí: %d sloupků, %d semaforů v okolí"), PostsUp, LightsUp), PostsUp > 0);
+                // ke křižovatce se semafory: přesun a pohled na návěstidlo
+                FastTravel(FVector2D(-879306, 132665));
+                Next(8.f);
+                break;
+            }
+            if (Check.Step >= 6)
+            {
+                FVector At;
+                float Yaw = 0.f;
+                if (Check.Step == 6)
+                {
+                    const bool bFound = Signs.NearestLight(FVector2D(PlayerPos()), At, Yaw);
+                    Result(TEXT("u křižovatky je semafor"), bFound);
+                    const FVector Eye = At + FRotator(0, Yaw, 0).Vector() * 900.f + FVector(0, 0, 320.f);
+                    ViewCam->SetActorLocationAndRotation(Eye, (At + FVector(0, 0, 260.f) - Eye).Rotation());
+                    SetViewTarget(ViewCam);
+                    Next(3.f);
+                    break;
+                }
+                SetViewTarget(ViewCam);
+                if (Check.Step == 7)
+                {
+                    Shot(TEXT("semafor_1"));
+                    Next(25.f);
+                    break;
+                }
+                if (Check.Step == 8)
+                {
+                    FVector2D Sign;
+                    Signs.NearestPost(FVector2D(PlayerPos()), Sign, Yaw);
+                    const FVector Foot = RoadAt(Sign, false);
+                    const FVector Eye = Foot + FRotator(0, Yaw, 0).Vector() * 450.f + FVector(0, 0, 230.f);
+                    ViewCam->SetActorLocationAndRotation(Eye, (Foot + FVector(0, 0, 220.f) - Eye).Rotation());
+                    Next(3.f);
+                    break;
+                }
+                if (Check.Step == 9)
+                {
+                    Shot(TEXT("znacka"));
+                    Next(2.f);
+                    break;
+                }
                 Result(TEXT("většina aut jede a neprolíná se"), Moving > Traffic.Count() / 3 && Overlaps <= 1);
                 Save(TEXT("provoz.txt"));
                 Quit();

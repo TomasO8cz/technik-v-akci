@@ -45,6 +45,9 @@ def katalogy():
     copy(UE / "vozy" / "pohyb.json", DATA / "vozy" / "pohyb.json")
     copy(UE / "doprava" / "koleje.json", DATA / "doprava" / "koleje.json")
     copy(UE / "auta" / "katalog.json", DATA / "auta" / "katalog.json")
+    copy(UE / "doprava" / "znacky.json", DATA / "doprava" / "znacky.json")
+    copy(UE / "doprava" / "semafory.json", DATA / "doprava" / "semafory.json")
+    copy(UE / "doprava" / "modely" / "katalog.json", DATA / "doprava" / "znacky_katalog.json")
 
 
 def silnice():

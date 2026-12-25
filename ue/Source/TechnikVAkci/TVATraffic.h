@@ -25,6 +25,8 @@ public:
     void Update(UWorld* World, float DT, float Time, const FVector& Focus, const FVector& Player, const ATVATransit* Transit,
                 const TArray<AActor*>& Ignore, int32 MaxCars, TFunctionRef<FVector(const FVector2D&, bool)> Ground);
     void Clear();
+    /** Stav semaforu: 0 červená, 1 červená se žlutou, 2 zelená, 3 žlutá. */
+    int32 Light(int32 Crossing, int32 Group, float Time) const;
     /** Vytlačí hráče nebo jeho auto z karoserie. */
     bool Push(const FVector& Pos, float Radius, FVector& Out) const;
 

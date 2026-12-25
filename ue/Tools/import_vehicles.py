@@ -227,7 +227,79 @@ def cars(parent, glass):
     unreal.log("Auta: hotovo, %d modelů" % len(seznam))
 
 
+def sign_material():
+    """Deska značky: barva z obrázku."""
+    path = "/Game/Doprava/M_Znacka"
+    if lib.does_asset_exist(path):
+        return lib.load_asset(path)
+    m = tools.create_asset("M_Znacka", "/Game/Doprava", unreal.Material, unreal.MaterialFactoryNew())
+    tex = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -500, 0)
+    tex.set_editor_property("parameter_name", "Tex")
+    tex.set_editor_property("texture", lib.load_asset("/Engine/EngineResources/DefaultTexture"))
+    mel.connect_material_property(tex, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    rough = mel.create_material_expression(m, unreal.MaterialExpressionConstant, -500, 300)
+    rough.set_editor_property("r", 0.4)
+    mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.recompile_material(m)
+    lib.save_loaded_asset(m)
+    return m
+
+
+def signs(parent):
+    """Značky a semafory z ue/doprava/modely."""
+    src, dst = os.path.join(UE, "doprava", "modely"), "/Game/Doprava"
+    with open(os.path.join(src, "katalog.json"), encoding="utf-8-sig") as f:
+        katalog = json.load(f)
+    plain_mats = instances(parent, {
+        "sloupek": {"barva": "#9a9ea3", "drsnost": 0.4, "kov": 0.8},
+        "znacka_rub": {"barva": "#8d9196", "drsnost": 0.5, "kov": 0.6},
+        "semafor_telo": {"barva": "#1c1f1d", "drsnost": 0.55},
+        "svetlo_cervene": {"barva": "#4a0d0a"}, "svetlo_zlute": {"barva": "#4a3606"},
+        "svetlo_zelene": {"barva": "#063a1c"}, "svetlo_chodec_stuj": {"barva": "#4a0d0a"},
+        "svetlo_chodec_volno": {"barva": "#063a1c"},
+    }, dst)
+    face = sign_material()
+    for m in (parent, face):  # sloupky a desky se kreslí jako instance
+        mel.set_material_usage(m, unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES)
+        lib.save_loaded_asset(m, only_if_is_dirty=False)
+    meshes = [katalog["sloupek"]["fbx"]] + [v["fbx"] for v in katalog["semafory"].values()]
+    for kod, znacka in katalog["znacky"].items():
+        png, name = os.path.join(src, znacka["textura"]), kod
+        if not up_to_date(png, dst + "/textury", name):
+            t = unreal.AssetImportTask()
+            for k, v in (("filename", png), ("destination_path", dst + "/textury"), ("destination_name", name),
+                         ("automated", True), ("replace_existing", True), ("save", True)):
+                t.set_editor_property(k, v)
+            tools.import_asset_tasks([t])
+        n = "MI_znacka_" + kod
+        p = dst + "/Materialy/" + n
+        mi = lib.load_asset(p) if lib.does_asset_exist(p) else tools.create_asset(
+            n, dst + "/Materialy", unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mel.set_material_instance_parent(mi, face)
+        mel.set_material_instance_texture_parameter_value(mi, "Tex", lib.load_asset(dst + "/textury/" + name))
+        mel.update_material_instance(mi)
+        lib.save_loaded_asset(mi, only_if_is_dirty=False)  # nastavení textury balíček samo neoznačí
+        plain_mats["znacka_" + kod] = mi
+        meshes.append(znacka["fbx"])
+    for rel in meshes:
+        fbx, name = os.path.join(src, rel), "SM_" + os.path.splitext(os.path.basename(rel))[0]
+        mesh = lib.load_asset(dst + "/" + name) if up_to_date(fbx, dst, name) else import_mesh(fbx, dst, name)
+        if not mesh:
+            unreal.log_error("Znacky: %s se nenaimportoval" % rel)
+            continue
+        for i, slot in enumerate(mesh.get_editor_property("static_materials")):
+            sname = str(slot.get_editor_property("imported_material_slot_name"))
+            mi = plain_mats.get(sname) or plain_mats.get(sname.rsplit(".", 1)[0] if sname[-3:].isdigit() else sname)
+            if mi:
+                mesh.set_material(i, mi)
+            else:
+                unreal.log_warning("Znacky: %s neznámý slot %s" % (name, sname))
+        lib.save_loaded_asset(mesh)
+    unreal.log("Znacky: hotovo, %d modelů" % len(meshes))
+
+
 mats = instances(base_material())
+signs(base_material())
 cars(base_material(), glass_material("M_SkloAuta", False, 0.3))
 for vehicle in load_json("katalog.json"):
     for part in vehicle["clanky"]:

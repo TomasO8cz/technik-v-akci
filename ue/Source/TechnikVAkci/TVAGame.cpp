@@ -703,10 +703,12 @@ void ATVAPlayerController::UpdateTraffic(float DeltaSeconds)
     {
         bTrafficTried = true;
         Traffic.Load(TVAData::Dir(), &Streets);
+        Signs.Load(TVAData::Dir());
     }
     if (!Hero)
     {
         Traffic.Clear();
+        Signs.Clear();
         return;
     }
     if (Screen != ETVAScreen::Play && Screen != ETVAScreen::Loading)
@@ -719,6 +721,7 @@ void ATVAPlayerController::UpdateTraffic(float DeltaSeconds)
     Traffic.Update(GetWorld(), FMath::Min(DeltaSeconds, 0.05f), GameSeconds, PlayerPos(),
                    IsDriving() ? Car->GetActorLocation() : Hero->GetActorLocation(), Transit, Ignore, Most,
                    [this](const FVector2D& P, bool bBridge) { return RoadAt(P, bBridge); });
+    Signs.Update(GetWorld(), PlayerPos(), GameSeconds, Traffic, [this](const FVector2D& P) { return RoadAt(P, false); });
 }
 
 void ATVAPlayerController::BeginLoading(TFunction<void()> Then)

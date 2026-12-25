@@ -257,6 +257,27 @@ bool FTVATraffic::Red(const FControl& K, float Time, double Distance) const
     return false;
 }
 
+int32 FTVATraffic::Light(int32 Crossing, int32 Group, float Time) const
+{
+    if (!Crossings.IsValidIndex(Crossing))
+    {
+        return 0;
+    }
+    const FCrossing& X = Crossings[Crossing];
+    const float Cycle = FMath::Max(1.f, X.Cycle);
+    const float Phase = FMath::Fmod(Time + X.Shift, Cycle);
+    for (const FPhase& P : X.Phases)
+    {
+        if (P.Id == Group)
+        {
+            if (Phase >= P.From && Phase < P.To) { return 2; }
+            if (FMath::Fmod(Phase - P.To + Cycle, Cycle) < 3.f) { return 3; }
+            if (FMath::Fmod(P.From - Phase + Cycle, Cycle) <= 2.f) { return 1; }
+        }
+    }
+    return 0;
+}
+
 void FTVATraffic::Build(UWorld* World, FCar& C)
 {
     const FType& T = Types[C.Type];
@@ -388,7 +409,7 @@ void FTVATraffic::Step(FCar& C, float DT, float Time, const FVector& Focus, cons
     const auto& G = Drive->Segs[C.Seg];
     double Want = G.Speed * 27.8;
     double Gap = 1e9;
-    bool bHeld = false; // stojí schválně (červená, přednost)
+    bool bHeld = false; // stojí kvůli hráči
 
     if (C.bTurning)
     {
@@ -409,7 +430,6 @@ void FTVATraffic::Step(FCar& C, float DT, float Time, const FVector& Focus, cons
         if (Red(K, Time, Line) && Line > -150.0)
         {
             Gap = FMath::Max(0.0, Line) + 150.0;
-            bHeld = true;
         }
         else if ((K.Kind == 2 || K.Kind == 3 || K.Kind == 4) && ToEnd < 2200.0)
         {
@@ -431,13 +451,16 @@ void FTVATraffic::Step(FCar& C, float DT, float Time, const FVector& Focus, cons
                 {
                     Gap = 150.0;
                     C.Waited += DT;
-                    bHeld = true;
                 }
             }
         }
     }
 
-    // auto před námi: stejný pruh, nebo začátek dalšího úseku
+    // auto před námi: ve stejném pruhu (i když už vjíždí do křižovatky), nebo v pruhu, kam jedeme
+    const double Mine = C.bTurning ? G.Length() - Inset(C.Seg) + C.BezS : C.S;
+    const bool bHasNext = C.NextSeg >= 0;
+    const double Ahead0 = C.bTurning ? C.BezLength - C.BezS : G.Length() - Inset(C.Seg) - C.S + 1200.0;
+    const double MineNext = bHasNext ? Inset(C.NextSeg) - Ahead0 : 0.0;
     for (const FCar& O : Cars)
     {
         if (&O == &C)
@@ -445,14 +468,29 @@ void FTVATraffic::Step(FCar& C, float DT, float Time, const FVector& Focus, cons
             continue;
         }
         const double Both = (T.Length + Types[O.Type].Length) / 2.0;
-        if (!C.bTurning && !O.bTurning && O.Seg == C.Seg && O.bRev == C.bRev && O.Lane == C.Lane && O.S > C.S)
+        if (O.Seg == C.Seg && O.bRev == C.bRev && O.Lane == C.Lane)
         {
-            Gap = FMath::Min(Gap, O.S - C.S - Both);
+            const double His = O.bTurning ? G.Length() - Inset(O.Seg) + O.BezS : O.S;
+            if (His > Mine || (His == Mine && &O < &C))
+            {
+                Gap = FMath::Min(Gap, His - Mine - Both);
+            }
         }
-        else if (!O.bTurning && O.Seg == C.NextSeg && O.bRev == C.bNextRev && O.Lane == C.NextLane && O.S < 1800.0)
+        else if (bHasNext)
         {
-            const double Mine = C.bTurning ? C.BezLength - C.BezS : G.Length() - C.S;
-            Gap = FMath::Min(Gap, Mine + FMath::Max(0.0, O.S - Inset(O.Seg)) - Both);
+            double His = -1e9;
+            if (!O.bTurning && O.Seg == C.NextSeg && O.bRev == C.bNextRev && O.Lane == C.NextLane)
+            {
+                His = O.S;
+            }
+            else if (O.bTurning && O.NextSeg == C.NextSeg && O.bNextRev == C.bNextRev && O.NextLane == C.NextLane)
+            {
+                His = Inset(O.NextSeg) - (O.BezLength - O.BezS);
+            }
+            if (His > MineNext || (His == MineNext && &O < &C))
+            {
+                Gap = FMath::Min(Gap, His - MineNext - Both);
+            }
         }
     }
 
@@ -475,9 +513,8 @@ void FTVATraffic::Step(FCar& C, float DT, float Time, const FVector& Focus, cons
 
     const double Safe = FMath::Sqrt(2.0 * 300.0 * FMath::Max(0.0, Gap - 150.0));
     Want = FMath::Min(Want, Safe);
-    const float Before = C.V;
     C.V = Want < C.V ? FMath::Max<float>(Want, C.V - 900.f * DT) : FMath::Min<float>(Want, C.V + 230.f * DT);
-    C.Stuck = (C.V < 50.f && Before < 50.f && !bHeld) ? C.Stuck + DT : 0.f;
+    C.Stuck = (C.V < 50.f && !bHeld) ? C.Stuck + DT : 0.f; // před hráčem počká, jak dlouho chce
 
     const double Go = C.V * DT;
     C.Spin = FMath::Fmod(C.Spin + static_cast<float>(FMath::RadiansToDegrees(Go / T.Radius)), 360.f);
@@ -616,7 +653,9 @@ void FTVATraffic::Update(UWorld* World, float DT, float Time, const FVector& Foc
     {
         FCar& C = Cars[I];
         const bool bFar = FVector2D::DistSquared(C.Pos, FVector2D(Focus)) > FMath::Square(34000.0);
-        if (!C.Actor.IsValid() || bFar || C.Stuck > 25.f)
+        // zaseknuté auto zmizí: z dohledu po 40 s, zblízka až po minutě a půl
+        const bool bStuck = C.Stuck > 90.f || (C.Stuck > 40.f && FVector2D::DistSquared(C.Pos, FVector2D(Focus)) > FMath::Square(9000.0));
+        if (!C.Actor.IsValid() || bFar || bStuck)
         {
             if (C.Actor.IsValid())
             {

@@ -10,6 +10,7 @@
 #include "TVARoads.h"
 #include "TVADrive.h"
 #include "TVATraffic.h"
+#include "TVASigns.h"
 #include "TVAGame.generated.h"
 
 class ATVACity;
@@ -201,6 +202,7 @@ public:
     FTVARoads Roads;
     FTVADrive Streets;        // síť pro auta: jednosměrky, pruhy, povolená rychlost
     FTVATraffic Traffic;      // auta v provozu
+    FTVASigns Signs;          // značky a semafory
     int32 SpeedLimit = 0;     // povolená rychlost tam, kde auto právě je
     float CarKmh() const;
     bool DrivingCar() const { return IsDriving(); }
