@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import * as MAT from './materials.js';
 import { Props } from './props.js';
+import { vPlosce } from './chodniky.js';
 
 export const T = 500;
 const N = 51;
@@ -142,7 +143,7 @@ export class World {
     const ox = tx * T, oz = tz * T;
     const g = new THREE.Group();
     g.position.set(ox, 0, oz);
-    const t = { tx, tz, lite, group: g, h: v.h, textury: [], potreba: true, kolize: v.kolize, vozovky: v.vozovky, paluby: v.paluby, obchody: v.obchody, lampy: v.lampy, veci: v.veci, stromy: v.stromy };
+    const t = { tx, tz, lite, group: g, h: v.h, textury: [], potreba: true, kolize: v.kolize, vozovky: v.vozovky, plosky: v.plosky, paluby: v.paluby, obchody: v.obchody, lampy: v.lampy, veci: v.veci, stromy: v.stromy };
 
     // terén
     const pos = new Float32Array(N * N * 3), uv = new Float32Array(N * N * 2), idx = new Uint16Array((N - 1) * (N - 1) * 6);
@@ -194,7 +195,8 @@ export class World {
     };
     if (v.budovy.idx.length) mesh(v.budovy, MAT.domy, [['normal', 'nor', 3], ['color', 'col', 3], ['auv', 'auv', 4], ['ast', 'ast', 2]], false, true);
     const pas = [['uv', 'uv', 2], ['kind', 'kind', 4]];
-    mesh(v.silnice, MAT.silnice, pas, true);
+    mesh(v.silnice, MAT.silnice, [...pas, ['mez', 'mez', 1]], true);
+    mesh(v.chodnik, MAT.chodnik, [['normal', 'nor', 3], ['uv', 'uv', 2], ['druh', 'druh', 1]], false);
     mesh(v.prechody, MAT.prechody, pas, true);
     mesh(v.vlaky, MAT.vlaky, pas, true);
     mesh(v.luzko, MAT.luzko, pas, true);
@@ -267,10 +269,34 @@ export class World {
     return fx + fz <= 1 ? a + (b - a) * fx + (c - a) * fz : d + (c - d) * (1 - fx) + (b - d) * (1 - fz);
   }
 
-  // nejvyšší povrch (terén nebo mostovka), který není výš než yRef + schod
+  // o kolik je v bodě vyvýšený chodník nad terénem (0 = žádný tu není)
+  chodnik(x, z) {
+    const t = this.dlazdice(x, z);
+    if (!t || !t.plosky) return 0;
+    const p = t.plosky;
+    if (!t.plochy) {
+      const m = (t.plochy = new Map());
+      for (let i = 0; i < p.length; i += 10) {
+        const x0 = Math.floor(Math.min(p[i], p[i + 2], p[i + 4], p[i + 6]) / 8), x1 = Math.floor(Math.max(p[i], p[i + 2], p[i + 4], p[i + 6]) / 8);
+        const z0 = Math.floor(Math.min(p[i + 1], p[i + 3], p[i + 5], p[i + 7]) / 8), z1 = Math.floor(Math.max(p[i + 1], p[i + 3], p[i + 5], p[i + 7]) / 8);
+        for (let a = x0; a <= x1; a++) for (let b = z0; b <= z1; b++) {
+          const k = a * 100003 + b, l = m.get(k);
+          if (l) l.push(i); else m.set(k, [i]);
+        }
+      }
+    }
+    for (const i of t.plochy.get(Math.floor(x / 8) * 100003 + Math.floor(z / 8)) || []) {
+      const h = vPlosce(p, i, x, z);
+      if (h !== null) return h;
+    }
+    return 0;
+  }
+
+  // nejvyšší povrch (terén, chodník nebo mostovka), který není výš než yRef + schod
   povrch(x, z, yRef = Infinity, schod = 1.3) {
     let y = this.teren(x, z);
     if (y === null) y = this.posledni ?? 250; else this.posledni = y;
+    y += this.chodnik(x, z);
     const tx = Math.floor(x / T), tz = Math.floor(z / T);
     let nej = y <= yRef + schod ? y : -Infinity;
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {

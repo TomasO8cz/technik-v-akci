@@ -3,6 +3,7 @@
 
 import earcut from 'three/src/extras/lib/earcut.js';
 import { Reader, gunzip } from '../core/bin.js';
+import { chodniky, mezery, zvedSilnice } from './chodniky.js';
 
 const T = 500, N = 51, KROK = 10;
 let ZDI = [], OBCHODY = [], BARVY_OBCH = [];
@@ -406,7 +407,7 @@ function most(s, pts3, sirka, parapet, paluby) {
 }
 
 // ---------------------------------------------------------------- silnice, přechody, koleje
-function pas(cil, pts3, sirka, atrib, v0 = 0) {
+function pas(cil, pts3, sirka, atrib, v0 = 0, mez = null) {
   const nm = normaly(pts3);
   const { pos, uv, kind, idx } = cil;
   let delka = v0;
@@ -419,30 +420,33 @@ function pas(cil, pts3, sirka, atrib, v0 = 0) {
       pos.push(x - cil.ox, k === 0 || !p[3] ? p[2] : p[3](x, z), z - cil.oz);
       uv.push(-k * sirka / 2, delka);
       kind.push(...atrib);
+      if (cil.mez) cil.mez.push(mez ? mez(delka) : 10);
       cil.v++;
     }
   }
   for (let i = 0; i < pts3.length - 1; i++) {
     const a = zac + i * 3;
-    for (let q = 0; q < 2; q++) idx.push(a + q, a + 3 + q, a + q + 1, a + q + 1, a + 3 + q, a + 4 + q);
+    for (let q = 0; q < 2; q++) idx.push(a + q, a + q + 1, a + 3 + q, a + q + 1, a + 4 + q, a + 3 + q);
   }
   return delka;
 }
 const pasovy = (ox, oz) => ({ pos: new Pole(3), uv: new Pole(2), kind: new Pole(4), idx: new Idx(), v: 0, ox, oz });
-const pasHotovo = (c) => (c.idx.n ? { pos: c.pos.hotovo(), uv: c.uv.hotovo(), kind: c.kind.hotovo(), idx: c.idx.hotovo() } : null);
+const pasHotovo = (c) => (c.idx.n ? { pos: c.pos.hotovo(), uv: c.uv.hotovo(), kind: c.kind.hotovo(), idx: c.idx.hotovo(), ...(c.mez && { mez: c.mez.hotovo() }) } : null);
 
 function cesty(d, ox, oz, stavba, paluby, lite) {
   const c = pasovy(ox, oz);
+  c.mez = new Pole(1);
+  const kde = lite ? null : mezery(d.silnice, d.prechody);
   const obsazeno = new Set();
   const kresli = d.silnice.filter((r) => (r.cls <= 6 || r.cls === 10 || r.fl & 1) && !(r.fl & 2));
   kresli.sort((a, b) => b.cls - a.cls);
   for (const r of kresli) {
     const most3 = r.fl & 1;
-    const off = 0.06 + (13 - r.cls) * 0.0025;
+    const off = zvedSilnice(r.cls);
     const pts = zahusti(r.pts, lite ? 12 : 3.5);
     const terenBod = (x, z) => vyska(d.h, ox, oz, x, z) + off;
     const p3 = pts.map((p) => (most3 ? [p[0], p[1], p[2] + off] : [p[0], p[1], terenBod(p[0], p[1]), terenBod]));
-    pas(c, p3, r.w, [r.cls, r.fl, r.pruhy, r.w]);
+    pas(c, p3, r.w, [r.cls, r.fl, r.pruhy, r.w], 0, kde && r.cls <= 5 ? kde(r) : null);
     if (most3) most(stavba, pts.map((p) => [p[0], p[1], p[2]]), r.w + 1.0, true, paluby);
     for (const p of pts) obsazeno.add(((p[0] / 6) | 0) * 100000 + ((p[1] / 6) | 0));
   }
@@ -481,7 +485,9 @@ function tramvaje(tram, d, ox, oz) {
     for (let i = 0; i < t.length; i += 3) pts.push([t[i], t[i + 1], t[i + 2]]);
     if (pts.length < 2) continue;
     const hus = zahusti(pts, 3);
-    pas(c, hus.map((p) => [p[0], p[1], p[2] + 0.11]), 1.62, [1, 0, 0, 1.62]);
+    // na ulici nesmí kolej zapadnout pod vozovku; mosty a zářezy (jiná výška než terén) se nechají
+    for (const p of hus) { const z = vyska(d.h, ox, oz, p[0], p[1]); if (Math.abs(p[2] - z) < 0.5) p[2] = Math.max(p[2], z); }
+    pas(c, hus.map((p) => [p[0], p[1], p[2] + 0.115]), 1.62, [1, 0, 0, 1.62]);
     pas(luzko, hus.map((p) => [p[0], p[1], p[2] + 0.035]), 2.6, [2, 0, 0, 2.6]);
   }
   return { geo: pasHotovo(c), luzko: pasHotovo(luzko) };
@@ -634,11 +640,13 @@ function zpracuj({ buf, tx, tz, lite, tram }) {
     bariery(d, ox, oz, stavba, plot, kolize);
     st = stity(d, ox, oz, steny);
   }
+  // chodníky potřebují zdi domů a plotů, proto až po nich
+  const chod = lite ? null : chodniky({ d, ox, oz, T, kolize: kolize.hotovo(), vyska, zahusti, normaly });
   const strom = stromy(d, ox, oz, c.obsazeno, lite);
   const lampy = new Pole(4), veci = new Pole(4);
   if (!lite) {
     for (const b of d.body) {
-      const y = vyska(d.h, ox, oz, b.x, b.z);
+      const y = vyska(d.h, ox, oz, b.x, b.z) + chod.zvednuti(b.x, b.z);
       if (b.typ === 0) lampy.push(b.x - ox, y, b.z - oz, b.extra);
       else veci.push(b.x - ox, y, b.z - oz, b.typ);
     }
@@ -647,6 +655,7 @@ function zpracuj({ buf, tx, tz, lite, tram }) {
     h: d.h, tex, budovy, silnice: c.geo, stavba: stavba.hotovo(), plot: plot.hotovo(), vlaky: vl, tram: tr.geo, luzko: tr.luzko,
     prechody: pre, stity: st, stromy: strom, lampy: lampy.hotovo(), veci: veci.hotovo(),
     kolize: kolize.hotovo(), paluby: paluby.hotovo(), vozovky: vozovky(d.silnice),
+    chodnik: chod && chod.geo, plosky: chod ? chod.plosky : null,
     obchody: lite ? [] : d.obchody,
   };
 }

@@ -89,36 +89,73 @@ export const silnice = povrch(`
   float cls = vKind.x, fl = vKind.y, ln = vKind.z, w = vKind.w, x = vU2.x, y = vU2.y;
   float dlazba = step(0.5, mod(floor(fl / 8.0), 2.0));
   float hlina = step(0.5, mod(floor(fl / 16.0), 2.0));
-  vec3 c = vec3(0.225, 0.232, 0.245);
+  vec3 c = vec3(0.125, 0.128, 0.134);
   float z = hs(floor(vec2(x, y) * 14.0)), z2 = hs(floor(vec2(x * 0.7, y * 0.13)));
-  c *= 0.9 + 0.16 * z + 0.08 * z2;
+  c *= 0.82 + 0.3 * z + 0.12 * z2;
   if (dlazba > 0.5) {
     vec2 q = vec2(x, y) / vec2(0.22, 0.18); q.x += step(1.0, mod(q.y, 2.0)) * 0.5;
     vec2 f = fract(q);
-    c = vec3(0.36, 0.34, 0.32) * (0.82 + 0.34 * hs(floor(q)));
+    c = vec3(0.17, 0.155, 0.14) * (0.75 + 0.5 * hs(floor(q)));
     float fade = clamp(1.0 - (fwidth(q.x) - 0.3) * 2.0, 0.0, 1.0);
-    if ((f.x < 0.09 || f.y < 0.11)) c *= 1.0 - 0.35 * fade;
+    if ((f.x < 0.09 || f.y < 0.11)) c *= 1.0 - 0.45 * fade;
   } else if (hlina > 0.5 || cls > 9.5 && cls < 10.5) {
-    c = vec3(0.47, 0.4, 0.3) * (0.85 + 0.25 * z + 0.1 * z2);
+    c = vec3(0.27, 0.19, 0.11) * (0.85 + 0.25 * z + 0.1 * z2);
   }
-  if (cls > 6.5 && cls < 9.5) c = vec3(0.62, 0.6, 0.55) * (0.92 + 0.14 * z);
-  if (cls < 4.5 && dlazba < 0.5 && hlina < 0.5 && w > 5.2) {
-    float aw = fwidth(x) * 0.8 + 1e-4;
-    float cara = 0.0;
+  if (cls > 6.5 && cls < 9.5) c = vec3(0.36, 0.34, 0.29) * (0.92 + 0.14 * z);
+  // vodorovné značení: čáry mizí před křižovatkou a přechodem (vMez)
+  if (cls < 5.5 && hlina < 0.5 && w > 4.4) {
+    float aw = fwidth(x) * 0.6 + 1e-4;
     float jedno = step(0.5, mod(floor(fl / 4.0), 2.0));
-    if (jedno < 0.5 && ln > 1.5) {
-      float sloz = cls < 2.5 ? 1.0 : step(fract(y / 6.0), 0.5);
-      cara = (1.0 - smoothstep(0.065 - aw, 0.065 + aw, abs(x))) * sloz;
-      if (ln > 3.5) cara = max(cara, (1.0 - smoothstep(0.06 - aw, 0.06 + aw, abs(abs(x) - w * 0.25))) * step(fract(y / 9.0), 0.34));
-    } else if (jedno > 0.5 && ln > 1.5) {
-      float p = w / ln; float d = abs(mod(x + w * 0.5 + p * 0.5, p) - p * 0.5);
-      if (abs(x) < w * 0.5 - p * 0.5) cara = (1.0 - smoothstep(0.06 - aw, 0.06 + aw, d)) * step(fract(y / 6.0), 0.5);
+    float cara = 0.0;
+    float useky = step(fract(y / 6.0), 0.55);
+    float volno = step(0.0, vMez);
+    if (jedno < 0.5) {
+      // obousměrná: středová čára, na hlavních před křižovatkou a na širokých plná
+      if (cls < 1.5 && ln > 3.5) cara = 1.0 - smoothstep(0.075 - aw, 0.075 + aw, abs(abs(x) - 0.12));
+      else cara = (1.0 - smoothstep(0.075 - aw, 0.075 + aw, abs(x))) * (cls < 3.5 && vMez < 6.0 ? 1.0 : useky);
+      if (ln > 3.5) cara = max(cara, (1.0 - smoothstep(0.07 - aw, 0.07 + aw, abs(abs(x) - w * 0.25))) * useky);
+    } else {
+      // jednosměrka: čáry mezi pruhy
+      float n = ln > 1.5 ? ln : floor(w / 3.2);
+      if (n > 1.5) {
+        float p = w / n; float d = abs(mod(x + w * 0.5 + p * 0.5, p) - p * 0.5);
+        if (abs(x) < w * 0.5 - p * 0.5) cara = (1.0 - smoothstep(0.07 - aw, 0.07 + aw, d)) * useky;
+      }
     }
-    if (cls < 2.5) cara = max(cara, 1.0 - smoothstep(0.07 - aw, 0.07 + aw, abs(abs(x) - (w * 0.5 - 0.28))));
-    c = mix(c, vec3(0.86, 0.86, 0.83), cara * 0.92);
+    // vodicí čáry u krajů
+    if (cls < 4.5 && w > 5.4) cara = max(cara, (1.0 - smoothstep(0.065 - aw, 0.065 + aw, abs(abs(x) - (w * 0.5 - 0.3)))) * (cls < 3.5 ? 1.0 : useky));
+    c = mix(c, vec3(0.72, 0.72, 0.68) * (0.92 + 0.14 * z), cara * volno);
   }
-  if (abs(x) > w * 0.5 - 0.14 && cls < 6.5) c = mix(c, vec3(0.55, 0.54, 0.51), 0.7);
-  diffuseColor.rgb = c;`);
+  if (abs(x) > w * 0.5 - 0.18 && cls < 6.5) c *= 0.72;
+  diffuseColor.rgb = c;`, {
+  atributy: 'attribute vec4 kind; attribute float mez;',
+  varying: 'varying vec2 vU2; varying vec4 vKind; varying float vMez;',
+  prirazeni: 'vU2 = uv; vKind = kind; vMez = mez;',
+});
+
+// obrubník (0 čelo, 1 horní hrana), dlažba chodníku (2) a jeho vnější okraj (3)
+export const chodnik = uprav(new THREE.MeshLambertMaterial({ color: 0xffffff }), {
+  atributy: 'attribute float druh;',
+  varying: 'varying vec2 vCh; varying float vDruh;',
+  prirazeni: 'vCh = uv; vDruh = druh;',
+  fragment: HS,
+  barva: `
+  float u = vCh.x, v = vCh.y;
+  vec3 c;
+  if (vDruh < 1.5) {
+    c = vDruh < 0.5 ? vec3(0.27, 0.265, 0.25) : vec3(0.55, 0.53, 0.49);
+    c *= 0.9 + 0.18 * hs(vec2(floor(u), 3.0));
+    if (fract(u) < 0.03) c *= 0.6;
+  } else if (vDruh < 2.5) {
+    vec2 q = vec2(u, v) / 0.4; q.x += step(1.0, mod(q.y, 2.0)) * 0.5;
+    vec2 f = fract(q);
+    c = vec3(0.34, 0.31, 0.27) * (0.88 + 0.22 * hs(floor(q)));
+    float fade = clamp(1.0 - (fwidth(q.x) - 0.2) * 2.5, 0.0, 1.0);
+    if (f.x < 0.06 || f.y < 0.06) c *= 1.0 - 0.3 * fade;
+  } else c = vec3(0.2, 0.19, 0.17);
+  diffuseColor.rgb = c;`,
+});
+chodnik.polygonOffset = true; chodnik.polygonOffsetFactor = -2; chodnik.polygonOffsetUnits = -2;
 
 export const prechody = povrch(`
   if (fract(vU2.y / 1.0) > 0.5) discard;
