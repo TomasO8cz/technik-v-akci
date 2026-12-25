@@ -1,4 +1,5 @@
 ﻿#include "TVAPawns.h"
+#include "Camera/PlayerCameraManager.h"
 #include "AnimationRuntime.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -379,11 +380,96 @@ ATVACar::ATVACar()
     View = CreateDefaultSubobject<UCameraComponent>(TEXT("View"));
     View->SetupAttachment(Arm);
     View->FieldOfView = 80.f;
+
+    Cab = CreateDefaultSubobject<UCameraComponent>(TEXT("Cab"));
+    Cab->SetupAttachment(Body);
+    Cab->FieldOfView = 82.f;
+    Cab->bUsePawnControlRotation = true;
+    Cab->bAutoActivate = false;
+}
+
+void ATVACar::SetCab(bool bOn)
+{
+    bCab = bOn && HasCab();
+    View->SetActive(!bCab);
+    Cab->SetActive(bCab);
+}
+
+/** Servisní dodávka z ue/auta (Transporter) i s kabinou, volantem a tachometrem. */
+bool ATVACar::BuildModel()
+{
+    auto Mesh = [](const TCHAR* Name)
+    {
+        return LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Auta/%s.%s"), Name, Name), nullptr, LOAD_NoWarn);
+    };
+    UStaticMesh* Van = Mesh(TEXT("SM_transporter"));
+    UStaticMesh* Tyre = Mesh(TEXT("SM_kolo_335_215_5"));
+    if (!Van || !Tyre)
+    {
+        return false;
+    }
+    auto Add = [this](UStaticMesh* M, USceneComponent* To, const FVector& At, const FRotator& Rot)
+    {
+        UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+        C->SetStaticMesh(M);
+        C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        C->SetMobility(EComponentMobility::Movable);
+        C->SetupAttachment(To);
+        C->SetRelativeLocationAndRotation(At, Rot);
+        C->RegisterComponent();
+        return C;
+    };
+    Body->SetRelativeLocation(FVector(0, 0, -97.f)); // počátek modelu je na zemi
+    Box->SetBoxExtent(FVector(245.f, 96.f, 60.f));
+    Shell = Add(Van, Body, FVector::ZeroVector, FRotator::ZeroRotator);
+    const TArray<FStaticMaterial>& Mats = Van->GetStaticMaterials();
+    for (int32 I = 0; I < Mats.Num(); ++I)
+    {
+        if (Mats[I].ImportedMaterialSlotName.ToString().StartsWith(TEXT("lak")) && Mats[I].MaterialInterface)
+        {
+            UMaterialInstanceDynamic* Lacquer = UMaterialInstanceDynamic::Create(Mats[I].MaterialInterface, this);
+            Lacquer->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.80f, 0.19f, 0.006f));
+            Shell->SetMaterial(I, Lacquer);
+        }
+    }
+    for (const float X : {154.6f, -145.4f}) // nejdřív přední pár
+    {
+        for (const float S : {-1.f, 1.f})
+        {
+            Rims.Add(Add(Tyre, Box, FVector(X, S * 80.9f, 33.5f - 97.f), FRotator(0, S > 0 ? 180.f : 0.f, 0)));
+        }
+    }
+    if (UStaticMesh* M = Mesh(TEXT("SM_volant")))
+    {
+        Helm = Add(M, Body, FVector(87.6f, -37.f, 113.5f), FRotator(-22.f, 0, 0));
+    }
+    if (UStaticMesh* M = Mesh(TEXT("SM_rucicka")))
+    {
+        Needle = Add(M, Body, FVector(114.4f, -30.2f, 109.f), FRotator(-12.f, 0, -120.f));
+    }
+    Cab->SetRelativeLocation(FVector(43.6f, -37.f, 146.f));
+
+    // nápis firmy na bocích
+    for (const float S : {-1.f, 1.f})
+    {
+        UTextRenderComponent* T = NewObject<UTextRenderComponent>(this);
+        T->SetupAttachment(Body);
+        T->SetRelativeLocation(FVector(-95.f, S * 97.f, 92.f));
+        T->SetRelativeRotation(FRotator(0, S * 90.f, 0));
+        T->SetHorizontalAlignment(EHTA_Center);
+        T->SetVerticalAlignment(EVRTA_TextCenter);
+        T->SetWorldSize(27.f);
+        T->SetTextRenderColor(FColor::White);
+        T->SetText(FText::FromString(TEXT("ELEKTRO SERVIS")));
+        T->RegisterComponent();
+        Signs.Add(T);
+    }
+    return true;
 }
 
 void ATVACar::BuildBody()
 {
-    if (Body->GetNumSections() > 0)
+    if (Shell || Body->GetNumSections() > 0 || BuildModel())
     {
         return;
     }
@@ -627,7 +713,7 @@ void ATVACar::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
     BuildBody();
-    if (!Wheels.Num())
+    if (!Shell && !Wheels.Num())
     {
         BuildWheels();
     }
@@ -655,7 +741,7 @@ void ATVACar::Tick(float DeltaSeconds)
     // natočení předních kol: za rychlosti menší, ať auto neudělá smyk
     const float MaxSteer = 32.f / (1.f + FMath::Square(Speed / 700.f));
     SteerAngle = FMath::FInterpTo(SteerAngle, Steer * MaxSteer, DT, 7.f);
-    const float YawRate = Speed / 280.f * FMath::Tan(FMath::DegreesToRadians(SteerAngle)); // rad/s, rozvor 2,8 m
+    const float YawRate = Speed / (Shell ? 300.f : 280.f) * FMath::Tan(FMath::DegreesToRadians(SteerAngle)); // rad/s, rozvor 2,8 m
 
     FRotator Rot = GetActorRotation();
     Rot.Yaw += FMath::RadiansToDegrees(YawRate) * DT;
@@ -666,7 +752,7 @@ void ATVACar::Tick(float DeltaSeconds)
 
     // nárazy: kvádr nad úrovní obrubníků, po stěně se auto sveze, čelní náraz ho zastaví
     FCollisionQueryParams Params(SCENE_QUERY_STAT(TVACar), true, this);
-    const FCollisionShape Shape = FCollisionShape::MakeBox(FVector(225.f, 94.f, 38.f));
+    const FCollisionShape Shape = FCollisionShape::MakeBox(Shell ? FVector(248.f, 97.f, 38.f) : FVector(225.f, 94.f, 38.f));
     FVector Move = Forward * Speed * DT;
     FVector From(Pos.X, Pos.Y, GroundNow + 108.f);
     for (int32 Pass = 0; Pass < 2 && !Move.IsNearlyZero(0.01f); ++Pass)
@@ -739,7 +825,31 @@ void ATVACar::Tick(float DeltaSeconds)
     Body->SetRelativeRotation(FRotator(Dive, 0, Lean));
 
     // kola: otáčí se podle ujeté dráhy, přední se natáčí
-    Spin = FMath::Fmod(Spin + Speed * DT / 36.f, 2.f * PI);
+    Spin = FMath::Fmod(Spin + Speed * DT / (Shell ? 33.5f : 36.f), 2.f * PI);
+    for (int32 K = 0; K < Rims.Num(); ++K)
+    {
+        const FQuat Turn(FRotator(0, K < 2 ? SteerAngle : 0.f, 0));
+        const FQuat Rolling(FRotator(-FMath::RadiansToDegrees(Spin), 0, 0));
+        Rims[K]->SetRelativeRotation(Turn * Rolling * FQuat(FRotator(0, K % 2 ? 180.f : 0.f, 0)));
+    }
+    // nápis je jen na té straně, ze které se na auto díváš, jinak by prosvítal oknem zrcadlově
+    const APlayerController* Viewer = GetWorld()->GetFirstPlayerController();
+    if (Viewer && Viewer->PlayerCameraManager)
+    {
+        const double Where = FVector::DotProduct(Viewer->PlayerCameraManager->GetCameraLocation() - GetActorLocation(), GetActorRightVector());
+        for (int32 K = 0; K < Signs.Num(); ++K)
+        {
+            Signs[K]->SetVisibility(!bCab && Where * (K ? 1.0 : -1.0) > 90.0);
+        }
+    }
+    if (Helm)
+    {
+        Helm->SetRelativeRotation(FRotator(-22.f, 0, FMath::Clamp(SteerAngle * 12.f, -420.f, 420.f)));
+    }
+    if (Needle)
+    {
+        Needle->SetRelativeRotation(FRotator(-12.f, 0, -120.f + 240.f * FMath::Min(1.f, SpeedKmh() / 220.f)));
+    }
     for (int32 K = 0; K < Wheels.Num(); ++K)
     {
         const FQuat Steering(FVector::UpVector, K < 2 ? FMath::DegreesToRadians(SteerAngle) : 0.f);

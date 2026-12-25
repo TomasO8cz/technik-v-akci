@@ -1177,7 +1177,7 @@ TSharedRef<SWidget> STVARoot::Help()
         {TEXT("F"), TEXT("převzít řízení: ve voze z kabiny úplně vpředu")},
         {TEXT("uvnitř vozu"), TEXT("W A S D chůze, E sednout, vstát nebo vystoupit dveřmi v zastávce")},
         {TEXT("A / D"), TEXT("při řízení šaliny přehodit výhybku")}, {TEXT("R"), TEXT("za špatnou výhybkou: vrátit šalinu před ni")},
-        {TEXT("V"), TEXT("přivolat auto")}, {TEXT("G"), TEXT("zatancovat")}, {TEXT("B"), TEXT("klakson")}, {TEXT("M"), TEXT("mapa a rychlý přesun")}, {TEXT("N"), TEXT("zápisník")},
+        {TEXT("V"), TEXT("přivolat auto")}, {TEXT("C"), TEXT("v autě: pohled řidiče / zvenku")}, {TEXT("G"), TEXT("zatancovat")}, {TEXT("B"), TEXT("klakson")}, {TEXT("M"), TEXT("mapa a rychlý přesun")}, {TEXT("N"), TEXT("zápisník")},
         {TEXT("1 – 4"), TEXT("odpověď na otázku")}, {TEXT("Esc / P"), TEXT("pauza")}, {TEXT("H"), TEXT("tato nápověda")}};
     TSharedRef<SVerticalBox> V = SNew(SVerticalBox);
     for (const auto& R : Rows)

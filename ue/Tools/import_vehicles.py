@@ -42,13 +42,13 @@ def base_material():
     return m
 
 
-def instances(parent):
+def instances(parent, materials=None, dst=DST):
     out = {}
-    for name, v in load_json("materialy.json").items():
+    for name, v in (materials or load_json("materialy.json")).items():
         n = "MI_" + name
-        p = DST + "/Materialy/" + n
+        p = dst + "/Materialy/" + n
         mi = lib.load_asset(p) if lib.does_asset_exist(p) else tools.create_asset(
-            n, DST + "/Materialy", unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+            n, dst + "/Materialy", unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
         mel.set_material_instance_parent(mi, parent)
         hexa = v["barva"].lstrip("#")
         srgb = [int(hexa[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
@@ -63,19 +63,19 @@ def instances(parent):
     return out
 
 
-def glass_material():
-    """Průhledné oboustranné sklo pro pohled zblízka."""
-    path = DST + "/M_Sklo"
+def glass_material(name="M_Sklo", two_sided=True, opacity=0.25):
+    """Průhledné sklo pro pohled zblízka (u aut jednostranné, zevnitř nesmí stínit)."""
+    path = DST + "/" + name
     if lib.does_asset_exist(path):
         return lib.load_asset(path)
-    m = tools.create_asset("M_Sklo", DST, unreal.Material, unreal.MaterialFactoryNew())
+    m = tools.create_asset(name, DST, unreal.Material, unreal.MaterialFactoryNew())
     m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
-    m.set_editor_property("two_sided", True)
+    m.set_editor_property("two_sided", two_sided)
     m.set_editor_property("translucency_lighting_mode", unreal.TranslucencyLightingMode.TLM_SURFACE)
     color = mel.create_material_expression(m, unreal.MaterialExpressionConstant3Vector, -500, 0)
     color.set_editor_property("constant", unreal.LinearColor(0.01, 0.0137, 0.016, 1))
     mel.connect_material_property(color, "", unreal.MaterialProperty.MP_BASE_COLOR)
-    for prop, y, value in ((unreal.MaterialProperty.MP_OPACITY, 200, 0.25),
+    for prop, y, value in ((unreal.MaterialProperty.MP_OPACITY, 200, opacity),
                            (unreal.MaterialProperty.MP_ROUGHNESS, 300, 0.05),
                            (unreal.MaterialProperty.MP_SPECULAR, 400, 0.5)):
         e = mel.create_material_expression(m, unreal.MaterialExpressionConstant, -500, y)
@@ -195,7 +195,40 @@ def import_mesh(fbx, folder, name):
     return lib.load_asset(folder + "/" + name)
 
 
+def cars(parent, glass):
+    """Osobní auta do provozu z ue/auta: plný model s kabinou, dva zjednodušené a kola."""
+    src, dst = os.path.join(UE, "auta"), "/Game/Auta"
+    with open(os.path.join(src, "katalog.json"), encoding="utf-8-sig") as f:
+        katalog = json.load(f)
+    with open(os.path.join(src, "materialy.json"), encoding="utf-8-sig") as f:
+        paints = instances(parent, json.load(f), dst)
+    seznam = {katalog["volant"]: False, katalog["rucicka"]: False}
+    for car in katalog["auta"]:
+        seznam[car["fbx"]] = True  # zblízka je vidět dovnitř
+        for key in ("lod1", "lod2", "kolo"):
+            seznam[car[key]] = False
+    for rel, see_through in sorted(seznam.items()):
+        fbx, name = os.path.join(src, rel), "SM_" + os.path.splitext(os.path.basename(rel))[0]
+        if up_to_date(fbx, dst, name):
+            mesh = lib.load_asset(dst + "/" + name)
+        else:
+            mesh = import_mesh(fbx, dst, name)
+        if not mesh:
+            unreal.log_error("Auta: %s se nenaimportoval" % rel)
+            continue
+        for i, slot in enumerate(mesh.get_editor_property("static_materials")):
+            sname = str(slot.get_editor_property("imported_material_slot_name")).split(".")[0]
+            mi = glass if see_through and sname == "sklo" else paints.get(sname)
+            if mi:
+                mesh.set_material(i, mi)
+            else:
+                unreal.log_warning("Auta: %s neznámý slot %s" % (name, sname))
+        lib.save_loaded_asset(mesh)
+    unreal.log("Auta: hotovo, %d modelů" % len(seznam))
+
+
 mats = instances(base_material())
+cars(base_material(), glass_material("M_SkloAuta", False, 0.3))
 for vehicle in load_json("katalog.json"):
     for part in vehicle["clanky"]:
         name = os.path.splitext(part["fbx"])[0]

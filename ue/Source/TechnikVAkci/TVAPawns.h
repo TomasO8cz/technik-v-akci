@@ -89,6 +89,10 @@ public:
     void Stop() { Speed = 0.f; Throttle = 0.f; Steer = 0.f; SteerAngle = 0.f; VSpeed = 0.f; }
     /** Náraz do jedoucího vozu MHD: odsun a zpomalení. */
     void Bump(const FVector& Offset);
+    /** Pohled z místa řidiče / zvenku. Jen s naimportovaným modelem s interiérem. */
+    void SetCab(bool bOn);
+    bool InCab() const { return bCab; }
+    bool HasCab() const { return Shell != nullptr; }
 
     UPROPERTY(VisibleAnywhere) class UBoxComponent* Box;
     UPROPERTY(VisibleAnywhere) UProceduralMeshComponent* Body;
@@ -98,7 +102,15 @@ public:
 private:
     void BuildBody();
     void BuildWheels();
+    bool BuildModel();
     UPROPERTY() TArray<UProceduralMeshComponent*> Wheels;
+    UPROPERTY() class UStaticMeshComponent* Shell = nullptr;
+    UPROPERTY() TArray<class UStaticMeshComponent*> Rims;
+    UPROPERTY() class UStaticMeshComponent* Helm = nullptr;   // volant
+    UPROPERTY() class UStaticMeshComponent* Needle = nullptr; // ručička tachometru
+    UPROPERTY() class UCameraComponent* Cab = nullptr;
+    UPROPERTY() TArray<class UTextRenderComponent*> Signs;
+    bool bCab = false;
     float SteerAngle = 0.f; // natočení předních kol ve stupních
     float Spin = 0.f;       // otočení kol v radiánech
     float VSpeed = 0.f;     // svislá rychlost při pádu

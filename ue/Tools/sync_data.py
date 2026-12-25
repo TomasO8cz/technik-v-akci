@@ -44,6 +44,7 @@ def katalogy():
     copy(UE / "vozy" / "linky.json", DATA / "vozy" / "linky.json")
     copy(UE / "vozy" / "pohyb.json", DATA / "vozy" / "pohyb.json")
     copy(UE / "doprava" / "koleje.json", DATA / "doprava" / "koleje.json")
+    copy(UE / "auta" / "katalog.json", DATA / "auta" / "katalog.json")
 
 
 def silnice():
@@ -66,6 +67,27 @@ def silnice():
     (DATA / "map").mkdir(parents=True, exist_ok=True)
     (DATA / "map" / "sit.bin").write_bytes(out)
     print("úseků silnic:", len(useky))
+
+
+def provoz():
+    """Řízení křižovatek a fáze semaforů pro auta v provozu; úseky ve stejném pořadí jako sit.bin."""
+    useky = json.loads((UE / "doprava" / "sit.json").read_text(encoding="utf-8"))["useky"]
+    krizovatky = json.loads((UE / "doprava" / "semafory.json").read_text(encoding="utf-8"))["krizovatky"]
+    typy = {"volno": 0, "hlavni": 1, "dej": 2, "stop": 3, "zprava": 4, "semafor": 5}
+    poradi = {k["id"]: i for i, k in enumerate(krizovatky)}
+    out = bytearray(b"TVAP" + struct.pack("<II", 1, len(useky)))
+    for u in useky:
+        for klic in ("rizeni_b", "rizeni_a"):
+            r = u.get(klic) or {}
+            out += struct.pack("<BfhB", typy.get(r.get("typ"), 0), float(r.get("stop", 0)),
+                               poradi.get(r.get("krizovatka"), -1), int(r.get("skupina", 0)))
+    out += struct.pack("<I", len(krizovatky))
+    for k in krizovatky:
+        out += struct.pack("<ffB", k["cyklus"], k.get("posun", 0), len(k["skupiny"]))
+        for g in k["skupiny"]:
+            out += struct.pack("<iff", g["id"], *g["zelena"])
+    (DATA / "map" / "provoz.bin").write_bytes(out)
+    print("křižovatek se semafory:", len(krizovatky))
 
 
 def zvuky():
@@ -121,6 +143,7 @@ if __name__ == "__main__":
     obsah()
     katalogy()
     silnice()
+    provoz()
     zvuky()
     filmy()
     media()

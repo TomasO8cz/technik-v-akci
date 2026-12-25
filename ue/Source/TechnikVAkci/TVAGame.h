@@ -9,6 +9,7 @@
 #include "TVAData.h"
 #include "TVARoads.h"
 #include "TVADrive.h"
+#include "TVATraffic.h"
 #include "TVAGame.generated.h"
 
 class ATVACity;
@@ -199,11 +200,14 @@ public:
     // navigace
     FTVARoads Roads;
     FTVADrive Streets;        // síť pro auta: jednosměrky, pruhy, povolená rychlost
+    FTVATraffic Traffic;      // auta v provozu
     int32 SpeedLimit = 0;     // povolená rychlost tam, kde auto právě je
     float CarKmh() const;
     bool DrivingCar() const { return IsDriving(); }
 
     // načítací obrazovka: hraje se, až je okolí celé načtené
+    void UpdateTraffic(float DeltaSeconds);
+    bool bTrafficTried = false;
     void BeginLoading(TFunction<void()> Then);
     void TickLoading(float DeltaSeconds);
     void BeginChapter();
@@ -250,6 +254,8 @@ private:
     void KeyNotebook();
     void KeyHelp();
     void KeyCar();
+    void KeyView();
+    float CarYaw = 0.f; // natočení auta v minulém snímku (pohled řidiče jede s autem)
     void KeyTakeOver();
     void KeyReturn();
     void KeyEmote();

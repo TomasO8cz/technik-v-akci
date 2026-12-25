@@ -36,6 +36,7 @@ public:
     bool Route(const FVector2D& From, const FVector2D& Heading, const FVector2D& To, TArray<FVector2D>& Out) const;
 
 private:
+    friend class FTVATraffic;
     struct FTurn
     {
         int32 Seg;

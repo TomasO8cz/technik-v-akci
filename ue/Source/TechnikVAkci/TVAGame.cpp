@@ -292,6 +292,7 @@ void ATVAPlayerController::SetupInputComponent()
     Bind(EKeys::H, &ATVAPlayerController::KeyHelp);
     Bind(EKeys::F1, &ATVAPlayerController::KeyHelp);
     Bind(EKeys::V, &ATVAPlayerController::KeyCar);
+    Bind(EKeys::C, &ATVAPlayerController::KeyView);
     Bind(EKeys::F, &ATVAPlayerController::KeyTakeOver);
     Bind(EKeys::R, &ATVAPlayerController::KeyReturn);
     Bind(EKeys::G, &ATVAPlayerController::KeyEmote);
@@ -694,6 +695,30 @@ void ATVAPlayerController::StartChapter(int32 Index)
     {
         BeginChapter();
     }
+}
+
+void ATVAPlayerController::UpdateTraffic(float DeltaSeconds)
+{
+    if (!bTrafficTried && Streets.Loaded())
+    {
+        bTrafficTried = true;
+        Traffic.Load(TVAData::Dir(), &Streets);
+    }
+    if (!Hero)
+    {
+        Traffic.Clear();
+        return;
+    }
+    if (Screen != ETVAScreen::Play && Screen != ETVAScreen::Loading)
+    {
+        return; // v mapě a nabídkách provoz stojí
+    }
+    TArray<AActor*> Ignore = {Hero, Car, Client};
+    Traffic.PlayerRadius = IsDriving() ? 320.f : 230.f;
+    const int32 Most = 20 + 14 * FMath::Clamp(GI->Save->Quality, 0, 2);
+    Traffic.Update(GetWorld(), FMath::Min(DeltaSeconds, 0.05f), GameSeconds, PlayerPos(),
+                   IsDriving() ? Car->GetActorLocation() : Hero->GetActorLocation(), Transit, Ignore, Most,
+                   [this](const FVector2D& P, bool bBridge) { return RoadAt(P, bBridge); });
 }
 
 void ATVAPlayerController::BeginLoading(TFunction<void()> Then)
@@ -1483,7 +1508,9 @@ void ATVAPlayerController::Interact()
         const float Yaw = Car->GetActorRotation().Yaw;
         Possess(Car);
         SetViewTarget(Car);
-        SetControlRotation(FRotator(-12.f, Yaw, 0));
+        SetControlRotation(FRotator(Car->InCab() ? -8.f : -12.f, Yaw, 0));
+        CarYaw = Yaw;
+        if (Car->HasCab()) { Toast(TEXT("C = pohled z místa řidiče")); }
     }
 }
 
@@ -1862,6 +1889,16 @@ void ATVAPlayerController::KeyCar()
     SummonCar();
 }
 
+void ATVAPlayerController::KeyView()
+{
+    if (IsDriving() && Car->HasCab())
+    {
+        Car->SetCab(!Car->InCab());
+        CarYaw = Car->GetActorRotation().Yaw;
+        SetControlRotation(FRotator(Car->InCab() ? -8.f : -12.f, CarYaw, 0));
+    }
+}
+
 // ---------------------------------------------------------------- tick
 
 void ATVAPlayerController::MenuCamera(float DeltaSeconds)
@@ -1901,9 +1938,18 @@ void ATVAPlayerController::MovePlayer(float DeltaSeconds)
     if (IsDriving())
     {
         Car->Drive(Fwd, Right, IsInputKeyDown(EKeys::SpaceBar));
+        const float Yaw = Car->GetActorRotation().Yaw;
+        if (Car->InCab())
+        {
+            // hlava se točí spolu s autem, rozhlédnout se dá myší
+            FRotator Look = GetControlRotation();
+            Look.Yaw += FMath::FindDeltaAngleDegrees(CarYaw, Yaw);
+            SetControlRotation(Look);
+        }
+        CarYaw = Yaw;
         if (bFollow && Car->SpeedKmh() > 4.f)
         {
-            Follow(Car->GetActorRotation().Yaw, -12.f, 3.f);
+            Follow(Yaw, Car->InCab() ? -8.f : -12.f, Car->InCab() ? 2.f : 3.f);
         }
         return;
     }
@@ -2276,6 +2322,7 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
         Transit->Release(GameSeconds); // hráč z vozu odešel jinudy (mapa, menu, nová kapitola)
     }
     Transit->Update(GameSeconds, PlayerPos());
+    UpdateTraffic(DeltaSeconds);
     UpdateInside(DeltaSeconds); // až po posunu vozu, ať se pohled netřese
     if (!Crowd && Transit->IsLoaded())
     {
@@ -2319,6 +2366,18 @@ void ATVAPlayerController::PlayerTick(float DeltaSeconds)
             }
         }
         else if (Transit->Push(Hero->GetActorLocation(), 36.f, Out))
+        {
+            Hero->AddActorWorldOffset(Out, true);
+        }
+        if (IsDriving())
+        {
+            const FVector Ahead = Car->GetActorForwardVector() * 150.f;
+            if (Traffic.Push(Car->GetActorLocation() + Ahead, 100.f, Out) || Traffic.Push(Car->GetActorLocation() - Ahead, 100.f, Out))
+            {
+                Car->Bump(Out);
+            }
+        }
+        else if (Traffic.Push(Hero->GetActorLocation(), 36.f, Out))
         {
             Hero->AddActorWorldOffset(Out, true);
         }

@@ -1200,6 +1200,131 @@ void ATVAPlayerController::TickCheck(float DeltaSeconds)
         return;
     }
 
+    // ------------------------------------------------------------ provoz: auta jedou, stojí na světlech, neprolínají se
+    if (CheckMode == TEXT("provoz"))
+    {
+        auto Shot = [](const FString& Name)
+        {
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Kontrola") / Name) + TEXT(".png"), true, false);
+        };
+        auto Result = [this](const FString& What, bool bOk)
+        {
+            Check.Report += FString::Printf(TEXT("%s: %s\r\n"), *What, bOk ? TEXT("OK") : TEXT("CHYBA"));
+        };
+        static FVector Cam;
+        switch (Check.Step)
+        {
+        case 0:
+            StartChapter(GI->Chapters.IndexOfByPredicate([](const FTVAChapter& C) { return C.bReady; }));
+            for (int32 I = 0; I < 30 && Screen == ETVAScreen::Dialog; ++I) { NextLine(); }
+            Next(4.f);
+            break;
+        case 1:
+            if (Screen == ETVAScreen::Dialog) { NextLine(); Check.Wait = 0.2f; break; }
+            Result(FString::Printf(TEXT("auta se objevila: %d"), Traffic.Count()), Traffic.Count() >= 10);
+            Next(20.f);
+            break;
+        default:
+        {
+            int32 Moving = 0, Waiting = 0, Overlaps = 0;
+            Traffic.Stats(Moving, Waiting, Overlaps);
+            Check.Report += FString::Printf(TEXT("aut %d, jede %d, stojí %d, prolíná se %d dvojic\r\n"), Traffic.Count(), Moving, Waiting, Overlaps);
+            const FVector P = PlayerPos();
+            if (Check.Step == 2) { Cam = P + FVector(-2500, 0, 3500); }
+            ViewCam->SetActorLocationAndRotation(Cam, (P - Cam).Rotation());
+            SetViewTarget(ViewCam);
+            if (Check.Step >= 3) { Shot(FString::Printf(TEXT("provoz_%d"), Check.Step - 2)); }
+            if (Check.Step >= 5)
+            {
+                Result(TEXT("většina aut jede a neprolíná se"), Moving > Traffic.Count() / 3 && Overlaps <= 1);
+                Save(TEXT("provoz.txt"));
+                Quit();
+                Check.Step = 99;
+                break;
+            }
+            Next(8.f);
+            break;
+        }
+        case 99: break;
+        }
+        return;
+    }
+
+    // ------------------------------------------------------------ kabina: auto technika zevnitř i zvenku
+    if (CheckMode == TEXT("kabina"))
+    {
+        auto Shot = [](const FString& Name)
+        {
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir() / TEXT("Kontrola") / Name) + TEXT(".png"), true, false);
+        };
+        auto Result = [this](const FString& What, bool bOk)
+        {
+            Check.Report += FString::Printf(TEXT("%s: %s\r\n"), *What, bOk ? TEXT("OK") : TEXT("CHYBA"));
+        };
+        switch (Check.Step)
+        {
+        case 0:
+            StartChapter(GI->Chapters.IndexOfByPredicate([](const FTVAChapter& C) { return C.bReady; }));
+            for (int32 I = 0; I < 30 && Screen == ETVAScreen::Dialog; ++I) { NextLine(); }
+            Next(4.f);
+            break;
+        case 1:
+            if (Screen == ETVAScreen::Dialog) { NextLine(); Check.Wait = 0.2f; break; }
+            KeyCar();
+            Next(3.f);
+            break;
+        case 2:
+            Result(TEXT("auto je přistavené a má kabinu"), Car && Car->HasCab());
+            if (!Car) { Save(TEXT("kabina.txt")); Quit(); Check.Step = 99; break; }
+            Hero->SetActorLocation(Car->GetActorLocation() + FVector(0, 0, 100) - Car->GetActorRightVector() * 200.f);
+            Next(1.f);
+            break;
+        case 3:
+            KeyInteract();
+            Result(TEXT("nastoupil"), IsDriving());
+            Next(3.f);
+            break;
+        case 4:
+            Shot(TEXT("kabina_venku"));
+            Next(1.f);
+            break;
+        case 5:
+            KeyView();
+            Result(TEXT("pohled řidiče"), Car->InCab());
+            Next(3.f);
+            break;
+        case 6:
+            Shot(TEXT("kabina_ridic"));
+            Next(1.f);
+            break;
+        case 7:
+            SetControlRotation(FRotator(-25.f, Car->GetActorRotation().Yaw + 45.f, 0));
+            Next(1.5f);
+            break;
+        case 8:
+            Shot(TEXT("kabina_rozhled"));
+            Next(1.f);
+            break;
+        case 9:
+            KeyView();
+            Result(TEXT("zpátky zvenku"), !Car->InCab());
+            SetControlRotation(FRotator(-6.f, Car->GetActorRotation().Yaw + 80.f, 0));
+            Next(2.f);
+            break;
+        case 10:
+            Shot(TEXT("kabina_bok"));
+            Next(1.f);
+            break;
+        default:
+            Save(TEXT("kabina.txt"));
+            Quit();
+            Check.Step = 99;
+            break;
+        case 99: break;
+        }
+        return;
+    }
+
     // ------------------------------------------------------------ film: úvod při načítání, úvod kapitoly, titulky
     if (CheckMode == TEXT("film"))
     {
