@@ -1,4 +1,5 @@
 // Úvodní obrazovka, nabídka, obchod se skiny, nastavení, ovládání, zdroje.
+import { spustUvod } from './uvod.js';
 import { $, el } from './hud.js';
 import { save, uloz, smaz } from '../core/save.js';
 
@@ -14,6 +15,7 @@ const ZDROJE = [
   ['Vozy DPMB a auta', 'vlastní modely podle skutečných, bez log'],
   ['Zvuky', 'vlastní syntéza, OpenGameArt (CC0), USC Optical Sound Effects (CC0), radio aporee (Public Domain Mark)'],
   ['Dabing postav', 'hlasy ElevenLabs'],
+  ['Filmové scény a hlasy', 'vytvořila umělá inteligence (Higgsfield, ElevenLabs)'],
   ['Hlášení zastávek', 'syntetický hlas Piper cs_CZ jirka (CC0; model z Hi-Fi TTS, CC BY 4.0)'],
   ['Knihovny', 'three.js (MIT), earcut (ISC), meshoptimizer (MIT)'],
 ];
@@ -67,6 +69,7 @@ export class Menu {
       el('div', { class: 'tlacitka' },
         el('button', { class: 'hlavni', onclick: () => hrat(!pokracovani) }, pokracovani ? 'Pokračovat' : 'Hrát'),
         el('button', { onclick: () => this.ovladani() }, 'Ovládání'),
+        el('button', { onclick: () => this.prehratUvod() }, 'Úvodní scéna'),
         el('button', { onclick: () => this.oHre() }, 'O hře a zdroje'),
         pokracovani ? el('button', { onclick: () => this.novaHra() }, 'Nová hra') : null),
       el('p', { class: 'pozn' }, 'Učivo před výukou zkontroluje učitel. Neoficiální vzdělávací hra, nesouvisí s DPMB ani městem Brnem.')));
@@ -83,8 +86,19 @@ export class Menu {
       tl('Obchod se skiny', () => this.obchod()),
       tl('Nastavení', () => this.nastaveni()),
       tl('Ovládání', () => this.ovladani()),
+      tl('Úvodní scéna', () => this.prehratUvod()),
       tl('O hře a zdroje', () => this.oHre()),
       tl('Vrátit se k dodávce', () => { if (G.hrac.rezim === 'pesky') { G.dodavkaK(G.hrac.x, G.hrac.z); G.hud.zprava('Dodávka stojí u nejbližší silnice.', 3); } })));
+  }
+
+  prehratUvod() {
+    const G = this.G;
+    if (!G.film || G.uvodBezi) return;
+    G.uvodBezi = true;
+    G.audio.ctx?.suspend();
+    G.zamkni(true);
+    const u = spustUvod({ zdroje: G.film, vzdy: true, hratText: 'Zavřít', onKonec: () => { G.uvodBezi = false; G.audio.ctx?.resume(); G.zamkni(false); } });
+    u.nacteno();
   }
 
   obchod() {

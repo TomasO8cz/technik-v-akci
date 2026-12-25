@@ -15,7 +15,7 @@ import numpy as np
 from pyproj import Transformer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from spolecne import BUILD, E0, N0, git, git_text  # noqa: E402
+from spolecne import BUILD, E0, N0, git, git_bytes, git_text  # noqa: E402
 import dabing  # noqa: E402
 import koleje_trasy  # noqa: E402
 
@@ -240,8 +240,19 @@ def media(obsah_b):
     print(f"media.bin: {len(vse) / 1e6:.2f} MB, hlasů {len(klice) - chybi}, bez nahrávky {chybi}")
 
 
+def film():
+    """Úvodní scéna k načítání: soubory pro prohlížeč z větve postav."""
+    velikost = 0
+    for zdroj, cil in (("uvod.mp4", "film.mp4"), ("uvod_smycka.mp4", "film_smycka.mp4"), ("uvod.jpg", "film.jpg"), ("uvod.json", "film.json")):
+        b = git_bytes("film", "ue/film/web/" + zdroj)
+        open(os.path.join(BUILD, cil), "wb").write(b)
+        velikost += len(b)
+    print(f"film: {velikost / 1e6:.2f} MB")
+
+
 def main():
     os.makedirs(BUILD, exist_ok=True)
+    film()
     mhd()
     obsah()
     zast()

@@ -1,7 +1,7 @@
 // Technik v akci – 3D hra v prohlížeči. Spuštění, herní smyčka a propojení částí.
 import * as THREE from 'three';
 import WORKER from 'virtual:worker';
-import { nactiData } from './core/data.js';
+import { nactiData, nactiFilm } from './core/data.js';
 import { gunzip } from './core/bin.js';
 import { dekodujMesto, T_AUTO, T_MOST, T_TUNEL, T_VPRED, T_VZAD } from './core/mesto.js';
 import { input, initInput, stisk, gamepad } from './core/input.js';
@@ -18,6 +18,7 @@ import { Mapa } from './ui/mapa.js';
 import { Navigace } from './game/navigace.js';
 import { Hud, $ } from './ui/hud.js';
 import { Menu } from './ui/menu.js';
+import { spustUvod } from './ui/uvod.js';
 import { Mise } from './game/mise.js';
 import { Lide } from './entities/lide.js';
 import { MHD } from './entities/mhd.js';
@@ -151,9 +152,17 @@ G.cekejNaSvet = (x, z, pak) => {
 
 async function start() {
   const bar = $('postup').firstElementChild, popis = $('postup-popis');
-  const prubeh = (p, n) => { bar.style.width = `${Math.round(p * 100)}%`; popis.textContent = `Načítám: ${n}…`; };
-  const data = await nactiData(prubeh);
-  popis.textContent = 'Stavím Brno…';
+  // úvodní scéna běží od začátku a ukazuje postup; hrát jde až po načtení všeho
+  let uvodKonec;
+  const poUvodu = new Promise((r) => { uvodKonec = () => { G.uvodBezi = false; r(); }; });
+  try {
+    G.film = await nactiFilm();
+    G.uvodBezi = true;
+    G.uvod = spustUvod({ zdroje: G.film, onKonec: uvodKonec });
+  } catch (e) { console.warn('úvod', e); uvodKonec(); }
+  const prubeh = (p, n) => { bar.style.width = `${Math.round(p * 100)}%`; popis.textContent = `Načítám: ${n}…`; G.uvod?.prubeh(p, n); };
+  const data = await nactiData((p, n) => prubeh(p * 0.3, n));
+  prubeh(0.32, 'stavím Brno');
   await new Promise((r) => setTimeout(r, 30));
 
   const platno = $('c');
@@ -208,7 +217,7 @@ async function start() {
   G.menu = new Menu(G);
   G.mise = new Mise(G);
   G.lide = new Lide(G);
-  popis.textContent = 'Připravuji lidi…';
+  prubeh(0.36, 'lidé ve městě');
   await G.lide.nacti();
   G.mhd = new MHD(G);
   G.doprava = new Doprava(G);
@@ -218,7 +227,7 @@ async function start() {
 
   velikost();
   addEventListener('resize', velikost);
-  for (const e of ['pointerdown', 'keydown', 'touchstart']) addEventListener(e, () => G.audio.spust(), { passive: true });
+  for (const e of ['pointerdown', 'keydown', 'touchstart']) addEventListener(e, () => { if (!G.uvodBezi) G.audio.spust(); }, { passive: true });
 
   G.spustHru = (nova) => {
     const m = G.data.obsah.kapitoly[0].mise[0].misto;
@@ -236,11 +245,62 @@ async function start() {
   const m0 = G.data.obsah.kapitoly[0].mise[0].misto;
   const c0 = save.poloha ? { x: save.poloha[0], z: save.poloha[1] } : m0;
   G.hrac.x = c0.x; G.hrac.z = c0.z;
-  G.world.update(c0.x, c0.z);
+  await predehrat((p, n) => prubeh(0.4 + p * 0.6, n));
 
+  G.uvod?.nacteno();
   $('nacitani').hidden = true;
+  await poUvodu;
   G.menu.uvodni();
+  posledni = performance.now();
   smycka();
+}
+
+// Vše, co by se jinak doplňovalo za jízdy a hra by se cukala, se připraví předem.
+async function predehrat(prubeh) {
+  const dych = (ms = 0) => new Promise((r) => setTimeout(r, ms));
+  const snimek = () => new Promise((r) => requestAnimationFrame(r));
+  G.zamkni(true);
+  const auta = G.auta.h.auta;
+  for (let i = 0; i < auta.length; i++) { await G.auta.sablona(auta[i].id); prubeh(0.12 * (i + 1) / auta.length, 'auta'); }
+  const vozy = G.mhd.modely.h.vozy;
+  for (let i = 0; i < vozy.length; i++) { G.mhd.modely.sablona(vozy[i].id); prubeh(0.12 + 0.2 * (i + 1) / vozy.length, 'vozy DPMB'); await dych(); }
+  // celé okolí místa, kde hra začne, až po obzor
+  const { x, z } = G.hrac;
+  const od = performance.now();
+  let celkem = 0;
+  for (;;) {
+    G.world.update(x, z);
+    for (let i = 0; i < 4; i++) G.world.zpracujFrontu();
+    celkem = Math.max(celkem, G.world.chybi);
+    if (!G.world.chybi || performance.now() - od > 90000) break;
+    prubeh(0.32 + 0.48 * (1 - G.world.chybi / celkem), 'mapa okolí');
+    await dych(15);
+  }
+  // pár sekund hry naprázdno: objeví se vozy, auta a lidé
+  G.hrac.y = G.world.povrch(x, z);
+  for (let i = 0; i < 45; i++) { G.bezKresleni = i % 15 !== 14; krok(1 / 30); prubeh(0.8 + 0.12 * (i + 1) / 45, 'provoz ve městě'); await dych(); }
+  G.bezKresleni = false;
+  // shadery a data na grafickou kartu, i pro to, co zatím není v záběru
+  prubeh(0.93, 'grafika');
+  const vratit = [];
+  G.scene.traverse((o) => { if (o.frustumCulled) { o.frustumCulled = false; vratit.push(o); } });
+  try { await G.renderer.compileAsync(G.scene, G.camera); } catch (e) { console.warn('shadery', e); }
+  G.renderer.render(G.scene, G.camera);
+  for (const o of vratit) o.frustumCulled = true;
+  // počkat, až se snímky ustálí
+  prubeh(0.97, 'ladím plynulost');
+  const konec = performance.now() + 5000;
+  let klid = 0, t0 = performance.now();
+  while (klid < 8 && performance.now() < konec) {
+    await snimek();
+    const t = performance.now();
+    krok(Math.min(0.05, (t - t0) / 1000));
+    klid = t - t0 < 50 ? klid + 1 : 0;
+    t0 = t;
+  }
+  snimky = soucet = 0;
+  G.zamkni(false);
+  prubeh(1, 'hotovo');
 }
 
 // vytlačení kruhu z obdélníku stojícího auta
@@ -315,7 +375,7 @@ function krok(dt) {
   if (cekani) {
     cekani.t += dt;
     G.world.zpracujFrontu();
-    if ((G.world.zbyvaPlnych(x, z, 180) === 0 && cekani.t > 0.3) || cekani.t > 25) {
+    if ((G.world.zbyvaPlnych(x, z, 400) === 0 && cekani.t > 0.3) || cekani.t > 25) {
       const c = cekani; cekani = null;
       $('cekani').hidden = true;
       G.zamkni(false);
@@ -360,7 +420,7 @@ function krok(dt) {
   G.hud.konecSnimku();
   G.mapaT = (G.mapaT || 0) + dt;
   if (G.mapaT > 0.1 && !G.mapa.otevrena) { G.mapaT = 0; G.mapa.kresliMini(); }
-  G.renderer.render(G.scene, G.camera);
+  if (!G.bezKresleni) G.renderer.render(G.scene, G.camera);
 
   // automaticky snížit rozlišení na slabém stroji
   snimky++; soucet += dt;
@@ -391,6 +451,7 @@ setInterval(() => { if (G.hrac && !cekani && G.hrac.rezim !== 'mhd') { G.hrac.ul
 
 start().catch((e) => {
   console.error(e);
+  G.uvod?.chyba('Hru se nepodařilo spustit: ' + (e && e.message || e) + '. Zkus aktuální Chrome, Edge nebo Firefox.');
   $('nacitani').hidden = false;
   $('postup-popis').textContent = 'Hru se nepodařilo spustit: ' + (e && e.message || e) + '. Zkus aktuální Chrome, Edge nebo Firefox.';
 });

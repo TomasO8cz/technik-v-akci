@@ -14,6 +14,12 @@ async function surova(jmeno) {
     return u;
   }
 }
+// úvodní scéna: potřebuje se hned, ještě před ostatními daty; adresy platí po celou dobu (znovu z nabídky)
+export async function nactiFilm() {
+  const url = async (jmeno, type) => URL.createObjectURL(new Blob([await surova(jmeno)], { type }));
+  const [film, smycka, obrazek, tit] = await Promise.all([url('film', 'video/mp4'), url('filmsmycka', 'video/mp4'), url('filmobr', 'image/jpeg'), surova('filmtit')]);
+  return { film, smycka, obrazek, titulky: JSON.parse(new TextDecoder().decode(tit)).titulky };
+}
 // namluvené repliky se rozbalují až po jedné, když zazní
 function hlasy() {
   const text = (id) => { const el = document.getElementById(id); const t = el.textContent; el.textContent = ''; return t; };

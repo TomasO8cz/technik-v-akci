@@ -18,6 +18,7 @@ VETVE = {
     "zastavky": "origin/claude/project-thread-ta9c21",
     "dpmb": "origin/ue5",
     "dabing": "origin/claude/project-thread-275udi",
+    "film": "origin/claude/project-thread-ff4htg",
 }
 
 

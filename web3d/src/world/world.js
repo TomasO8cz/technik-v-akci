@@ -75,6 +75,7 @@ export class World {
         if (!t || t.lite !== lite) chci.push({ k, tx, tz, lite, d: d + (lite ? 2000 : 0) - (vpred ? ((tx + 0.5) * T - x) * vpred[0] + ((tz + 0.5) * T - z) * vpred[1] : 0) * 0.3 });
       }
     }
+    this.chybi = chci.length;                    // dlaždic v dohledu, které ještě nestojí
     chci.sort((a, b) => a.d - b.d);
     for (const c of chci) {
       if (this.cekaji.has(c.k)) continue;

@@ -17,6 +17,7 @@ Stejný přehled je ve hře v nabídce „O hře a zdroje“.
 | Vozidla a auta | vlastní modely podle skutečných, bez log | vlastní |
 | Zvuky | vlastní syntéza; OpenGameArt; USC Optical Sound Effects Library; radio aporee (maciej janasik) | CC0 a Public Domain Mark |
 | Dabing postav | hlasy ElevenLabs (větev ue/dabing) | podle podmínek ElevenLabs, tarif Creator |
+| Úvodní scéna k načítání | vytvořila umělá inteligence: obraz Higgsfield, hlas ElevenLabs (větev ue/film) | ve hře označeno |
 | Hlášení zastávek | syntetický hlas Piper, cs_CZ jirka | CC0 (model doladěný z hlasu trénovaného na Hi-Fi TTS, CC BY 4.0) |
 | Knihovny | three.js (MIT), earcut (ISC), meshoptimizer (MIT) | viz licence |
 
