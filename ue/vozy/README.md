@@ -40,7 +40,7 @@ Měch mezi články je samostatný díl, viz Kloub. Data pro nastupování a ch�
 Rozmístění sedadel a tyčí je zjednodušené podle typu (výšky podlah, počet sedadel vedle sebe, schody a sníženou podlahu mají podle skutečnosti), není to přesný zasedací plán. Rozvržení je v `nastroje/interiery.py`.
 
 ## Interiér se zapečeným světlem
-**Stav 28. 12. 2026:** zapečeno všech 27 typů. Stanoviště řidiče je nové: světlý šikmý pult s tlačítky, obrazovky v rámečcích, u šalin ovladač jízdy, u autobusů a trolejbusů volant. Kolize, sedadla ani formát souborů se neměnily, `import_int.py` se spouští stejně.
+**Stav 28. 12. 2026:** zapečeno všech 27 typů. Stanoviště řidiče je nové: světlý šikmý pult s tlačítky, obrazovky v rámečcích, u šalin ovladač jízdy, u autobusů a trolejbusů volant. Kolize, sedadla ani formát souborů se neměnily, `import_int.py` se spouští stejně. Večer přibyl běhoun v uličce, rámečky se schématem linky, větrací mřížky, soklové topení a teplejší zapečené slunce (materiály beze změny).
 
 Sedadla mají zaoblené skořepiny a polstry, ohýbaná madla, závěsná poutka, patky tyčí a rámečky svítidel. Rozměry, sedadla a `pohyb.json` se nemění.
 

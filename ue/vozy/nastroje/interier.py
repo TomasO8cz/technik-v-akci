@@ -154,7 +154,7 @@ class Interier:
 
     def podlaha(s):
         S, M = s.S, s.M
-        jamy = s.schody()
+        s.jamy = jamy = s.schody()
         for a, b, z in s.podl:
             p = S.pudorys(z, T - .01).intersection(box(a, -3, b, 3))
             for j in jamy:
@@ -655,6 +655,55 @@ class Interier:
         a = kl if kl is not None else x
         return (a - d * .35, 0.0, s.zf(a - d * .35), 0 if d > 0 else 180), (*sorted((a - d * 1.2, x)), -w, w)
 
+    # --- drobnosti jako v úvodním filmu: běhoun v uličce, soklové topení, rámečky s linkou, větrací mřížky ---
+    def detaily(s):
+        S, M = s.S, s.M
+        w = S.w - T
+        for a, b, z in s.podl:
+            p = S.pudorys(z, T + .02).intersection(box(max(a, s.xa) + .05, -.24, min(b, s.xb) - .05, .24))
+            for j in s.jamy:
+                p = p.difference(j.buffer(.02))
+            for q in polygony(p):
+                if q.area > .05:
+                    M.flat(q, z + .003, True, "int_tmava")
+        for on, sg in (("L", 1), ("R", -1)):
+            for a, b, z in s.volno(on):
+                y0, y1 = sorted((sg * (w - .002), sg * (w - .055)))
+                M.box(a, b, y0, y1, z + .02, z + .17, "seda", .012)
+                r0, r1 = sorted((sg * (w - .055), sg * (w - .058)))
+                for h in (.06, .11):
+                    M.box(a + .04, b - .04, r0, r1, z + h, z + h + .018, "int_tmava")
+        # rámečky na šikmé ploše nad okny: schéma linky (bez nápisů a log)
+        (y0, z0), (y1, z1) = s.prof[0], s.prof[1]
+        u = np.array([y1 - y0, z1 - z0]); u /= np.linalg.norm(u)
+        n = np.array([-u[1], u[0]])                      # do vozu
+        if n[0] > 0:
+            n = -n
+        kus = max(1, int((s.xb - s.xa - .8) / 1.6))
+        for i in range(kus):
+            x = s.xa + .4 + (s.xb - s.xa - .8) * (i + .5) / kus
+            for sg in (1, -1):
+                def plat(xa, xb, t0, t1, h, mat):
+                    q = []
+                    for xx, t in ((xa, t0), (xb, t0), (xb, t1), (xa, t1)):
+                        v = np.array([y0, z0]) + (np.array([y1, z1]) - (y0, z0)) * t + n * h
+                        q.append((xx, sg * v[0], v[1]))
+                    M.quad(*(q if sg > 0 else q[::-1]), mat)
+                plat(x - .42, x + .42, .16, .86, .004, "kov")
+                plat(x - .40, x + .40, .22, .80, .006, "bila")
+                plat(x - .34, x + .34, .47, .55, .008, "oranzova")
+                for k in range(6):
+                    xk = x - .32 + .128 * k
+                    plat(xk - .014, xk + .014, .43, .59, .010, "svetla_zadni" if k == i % 6 else "cerna")
+        # větrací mřížky uprostřed stropu
+        x = s.xa + 1.4
+        while x < s.xb - 1.0:
+            M.box(x - .30, x + .30, -.17, .17, s.z_strop - .012, s.z_strop + .005, "svetleseda", .004)
+            for k in range(5):
+                y = -.12 + .06 * k
+                M.box(x - .26, x + .26, y - .012, y + .012, s.z_strop - .016, s.z_strop - .011, "kov")
+            x += 2.7
+
     def steny(s):
         """Kolize bočních stěn (bez dveří) a zaoblených čel."""
         S = s.S
@@ -685,6 +734,7 @@ class Interier:
             s.pruchody()
             s.sedadla()
             s.tyce()
+            s.detaily()
             s.kabiny()
         s.steny()
         return s

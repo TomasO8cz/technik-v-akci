@@ -29,8 +29,8 @@ def svet():
 
 def slunce():
     """Nízké teplé slunce z jedné strany jako v úvodu (slabé, ať nevadí, že se vůz otáčí)."""
-    L = bpy.data.lights.new("s", "SUN"); L.energy = 1.6; L.color = (1.0, .76, .48); L.angle = .25
-    o = bpy.data.objects.new("s", L); o.rotation_euler = (math.radians(62), 0, math.radians(20)); bpy.context.scene.collection.objects.link(o)
+    L = bpy.data.lights.new("s", "SUN"); L.energy = 4.0; L.color = (1.0, .70, .38); L.angle = .08
+    o = bpy.data.objects.new("s", L); o.rotation_euler = (math.radians(58), 0, math.radians(20)); bpy.context.scene.collection.objects.link(o)
 
 
 def lampy():
