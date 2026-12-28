@@ -81,8 +81,11 @@ export class Zastavky {
     const seznam = this.okolo(this.mrizka, x, z, DOSAH).filter((m) => Math.hypot(m[1] - x, m[2] - z) < DOSAH);
     seznam.sort((a, b) => Math.hypot(a[1] - x, a[2] - z) - Math.hypot(b[1] - x, b[2] - z));
     this.blizko = [];
-    for (const m of seznam) {
-      if (w.teren(m[1], m[2]) === null) { chybi = true; continue; }
+    for (const puvodni of seznam) {
+      if (w.teren(puvodni[1], puvodni[2]) === null) { chybi = true; continue; }
+      // sloupek ani přístřešek nesmí stát v silnici; na nástupišti (i tramvajovém ostrůvku) zůstává
+      const q = !this.naNastupisti(puvodni[1], puvodni[2]) && w.mimoVozovky(puvodni[1], puvodni[2]);
+      const m = q ? [puvodni[0], q[0], q[1], ...puvodni.slice(3)] : puvodni;
       const id = this.jmena[m[0]], s = this.sada(id);
       if (!s) continue;
       const i = pocet.get(id) || 0;
@@ -95,6 +98,17 @@ export class Zastavky {
     }
     this.postavPlochy(x, z);
     return !chybi;
+  }
+
+  naNastupisti(x, z) {
+    for (const [, body] of this.okolo(this.plochy, x, z, 60)) {
+      for (let i = 1; i < body.length; i++) {
+        const [ax, az] = body[i - 1], dx = body[i][0] - ax, dz = body[i][1] - az;
+        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+        if (Math.hypot(x - ax - dx * t, z - az - dz * t) < 1.8) return true;
+      }
+    }
+    return false;
   }
 
   // nástupiště a hrany jako nízké vyvýšené plochy

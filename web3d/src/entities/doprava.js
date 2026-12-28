@@ -94,17 +94,17 @@ class Semafory {
     const m = this.m, S = new THREE.Vector3();
     for (const s of seznam) {
       if (n >= 220) break;
-      const y = world.povrch(s.x, s.z), chodci = s.chodci;
+      const [sx, sz] = world.mimoVozovky(s.x, s.z) || [s.x, s.z], y = world.povrch(sx, sz), chodci = s.chodci;
       const hs = chodci ? 0.56 : 0.84, vrch = chodci ? 2.9 : 3.5;
       Q.setFromEuler(E.set(0, -s.yaw, 0));
-      this.sloupy.setMatrixAt(n, m.compose(P.set(s.x, y, s.z), Q, S.set(1, vrch - hs, 1)));
-      this.skrine.setMatrixAt(n, m.compose(P.set(s.x, y + vrch - hs / 2, s.z), Q, S.set(1, hs, 1)));
+      this.sloupy.setMatrixAt(n, m.compose(P.set(sx, y, sz), Q, S.set(1, vrch - hs, 1)));
+      this.skrine.setMatrixAt(n, m.compose(P.set(sx, y + vrch - hs / 2, sz), Q, S.set(1, hs, 1)));
       n++;
       const barvy = chodci ? [0, 2] : [0, 1, 2];
       barvy.forEach((b, i) => {
         if (l >= 620) return;
         const vy = y + vrch - 0.16 - i * 0.26;
-        this.svetla.setMatrixAt(l, m.compose(P.set(s.x + Math.cos(s.yaw) * 0.118, vy, s.z + Math.sin(s.yaw) * 0.118), Q, JEDNA));
+        this.svetla.setMatrixAt(l, m.compose(P.set(sx + Math.cos(s.yaw) * 0.118, vy, sz + Math.sin(s.yaw) * 0.118), Q, JEDNA));
         this.lampy.push({ k: s.k, g: s.g, b, chodci });
         l++;
       });

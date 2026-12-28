@@ -3,7 +3,7 @@
 
 import earcut from 'three/src/extras/lib/earcut.js';
 import { Reader, gunzip } from '../core/bin.js';
-import { chodniky, mezery, zvedSilnice } from './chodniky.js';
+import { chodniky, mezery, mimoVozovku, zvedSilnice } from './chodniky.js';
 
 const T = 500, N = 51, KROK = 10;
 let ZDI = [], OBCHODY = [], BARVY_OBCH = [];
@@ -513,11 +513,12 @@ function bariery(d, ox, oz, stavba, plot, kolize) {
 }
 
 // stromy ze souboru a les rozsazený v plochách lesa
-function stromy(d, ox, oz, obsazeno, lite) {
+function stromy(d, ox, oz, obsazeno, lite, mimo) {
   const out = new Pole(6);
   d.stromy.forEach((s, i) => {
     if (lite && (s[4] >= 2 || i % 2)) return;
-    out.push(s[0] - ox, vyska(d.h, ox, oz, s[0], s[1]), s[1] - oz, s[2], s[3], s[4]);
+    const q = mimo(s[0], s[1], s[4] >= 2 ? 1.1 : 0.8, 2.5);
+    if (q) out.push(q[0] - ox, vyska(d.h, ox, oz, q[0], q[1]), q[1] - oz, s[2], s[3], s[4]);
   });
   const G = lite ? 17 : 11;
   for (const p of d.plochy) {
@@ -532,6 +533,8 @@ function stromy(d, ox, oz, obsazeno, lite) {
         if (x < x0 || x >= x1 || z < z0 || z >= z1) continue;
         if (!uvnitr(p.ringy, x, z) || obsazeno.has(((x / 6) | 0) * 100000 + ((z / 6) | 0))) continue;
         const h = hash(gx + 3, gz + 7);
+        const volny = mimo(x, z, 1.5);                                   // vysazený les ať do silnice nezasahuje
+        if (!volny || volny[0] !== x || volny[1] !== z) continue;
         if (p.typ === 10) out.push(x - ox, vyska(d.h, ox, oz, x, z), z - oz, 1 + h * 1.6, 0.8 + h, 2);
         else out.push(x - ox, vyska(d.h, ox, oz, x, z), z - oz, 9 + h * 9, 2.4 + h * 2, hash(gz, gx + 1) < 0.18 ? 1 : 0);
       }
@@ -642,13 +645,16 @@ function zpracuj({ buf, tx, tz, lite, tram }) {
   }
   // chodníky potřebují zdi domů a plotů, proto až po nich
   const chod = lite ? null : chodniky({ d, ox, oz, T, kolize: kolize.hotovo(), vyska, zahusti, normaly });
-  const strom = stromy(d, ox, oz, c.obsazeno, lite);
+  const mimo = mimoVozovku(d);
+  const strom = stromy(d, ox, oz, c.obsazeno, lite, mimo);
   const lampy = new Pole(4), veci = new Pole(4);
   if (!lite) {
     for (const b of d.body) {
-      const y = vyska(d.h, ox, oz, b.x, b.z) + chod.zvednuti(b.x, b.z);
-      if (b.typ === 0) lampy.push(b.x - ox, y, b.z - oz, b.extra);
-      else veci.push(b.x - ox, y, b.z - oz, b.typ);
+      const q = mimo(b.x, b.z, 0.45);
+      if (!q) continue;
+      const [x, z] = q, y = vyska(d.h, ox, oz, x, z) + chod.zvednuti(x, z);
+      if (b.typ === 0) lampy.push(x - ox, y, z - oz, b.extra);
+      else veci.push(x - ox, y, z - oz, b.typ);
     }
   }
   return {

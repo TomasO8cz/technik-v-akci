@@ -298,3 +298,43 @@ export function vPlosce(p, i, x, z) {
   const t = Math.max(0, Math.min(1, ((x - mx) * ex + (z - mz) * ez) / (ex * ex + ez * ez || 1)));
   return p[i + 8] + (p[i + 9] - p[i + 8]) * t;
 }
+
+// ---------------------------------------------------------------- nic nestojí v silnici
+// Vrátí funkci (x, z, odstup, nejhloubeji) -> [x, z] mimo vozovky a koleje, nebo null (předmět se vynechá).
+// `nejhloubeji`: o kolik smí předmět ve vozovce být, aby se ještě jen odsunul ke kraji.
+export function mimoVozovku(d) {
+  const m = new Mrizka();
+  for (const r of d.silnice) {
+    if (r.cls > 6 || r.fl & 3) continue;                              // mosty a tunely nejsou na zemi
+    for (let i = 1; i < r.pts.length; i++) {
+      const [ax, az] = r.pts[i - 1], [bx, bz] = r.pts[i];
+      m.usecka(ax, az, bx, bz, r.w / 2 + 2, [ax, az, bx, bz, r.w / 2]);
+    }
+  }
+  for (const k of d.koleje) {
+    if (k.tunel || k.pts[0].length === 3) continue;
+    for (let i = 1; i < k.pts.length; i++) {
+      const [ax, az] = k.pts[i - 1], [bx, bz] = k.pts[i];
+      m.usecka(ax, az, bx, bz, 3, [ax, az, bx, bz, 1.4]);
+    }
+  }
+  return (x, z, odstup, nejhloubeji = Infinity) => {
+    for (let kolo = 0; kolo < 5; kolo++) {
+      let hl = 0.001, kam = null;
+      for (const s of m.u(x, z)) {
+        const [ax, az, bx, bz, pol] = s, dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1;
+        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2));
+        const vx = x - ax - dx * t, vz = z - az - dz * t, v = Math.hypot(vx, vz), h = pol + odstup - v;
+        if (h > hl) {
+          hl = h;
+          const L = Math.sqrt(L2);
+          kam = v > 0.05 ? [vx / v, vz / v] : [-dz / L, dx / L];
+        }
+      }
+      if (!kam) return [x, z];
+      if (kolo === 0 && hl - odstup > nejhloubeji) return null;
+      x += kam[0] * (hl + 0.03); z += kam[1] * (hl + 0.03);
+    }
+    return null;                                                       // křižovatka: není kam uhnout
+  };
+}

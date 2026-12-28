@@ -256,6 +256,30 @@ export class World {
     return nej;
   }
 
+  // bod posunutý ke kraji, když leží ve vozovce (sloupy semaforů a zastávek)
+  mimoVozovky(x, z, odstup = 0.35) {
+    for (let kolo = 0; kolo < 5; kolo++) {
+      let hl = 0.001, kam = null;
+      const videno = new Set();
+      for (const [ox, oz] of [[0, 0], [-12, 0], [12, 0], [0, -12], [0, 12]]) {
+        const t = this.dlazdice(x + ox, z + oz);
+        if (!t || videno.has(t) || !t.vozovky) continue;
+        videno.add(t);
+        const s = t.vozovky;
+        for (let i = 0; i < s.length; i += 5) {
+          const ax = s[i], az = s[i + 1], dx = s[i + 2] - ax, dz = s[i + 3] - az, r = s[i + 4] + odstup;
+          if (x < Math.min(ax, ax + dx) - r || x > Math.max(ax, ax + dx) + r || z < Math.min(az, az + dz) - r || z > Math.max(az, az + dz) + r) continue;
+          const u = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+          const vx = x - ax - dx * u, vz = z - az - dz * u, v = Math.hypot(vx, vz), L = Math.hypot(dx, dz) || 1;
+          if (r - v > hl) { hl = r - v; kam = v > 0.05 ? [vx / v, vz / v] : [-dz / L, dx / L]; }
+        }
+      }
+      if (!kam) return [x, z];
+      x += kam[0] * (hl + 0.03); z += kam[1] * (hl + 0.03);
+    }
+    return null;
+  }
+
   // ------------------------------------------------------------ výšky
   dlazdice(x, z) { return this.tiles.get(this.klic(Math.floor(x / T), Math.floor(z / T))); }
 
