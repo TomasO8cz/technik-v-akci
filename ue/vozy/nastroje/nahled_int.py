@@ -54,7 +54,7 @@ def herni(mat, nazev, svetlo):
     nt.links.new(res, emit.inputs["Color"])
 
 
-def main(vid, out):
+def main(vid, out, co="ulicka"):
     v = VOZY[vid]()
     casti, _ = rozloz(v)
     E.reset()
@@ -79,7 +79,13 @@ def main(vid, out):
     c, d, z, X = pred
     p = z["podlaha_cm"][0][2]
     xf = X + (c.x1 - c.x0) * 100 / 2
-    E.shot(out, (xf - 330, 0, p + 158), (xf - 1500, 0, p + 95), lens=19)
+    if co == "kabina":                                    # očima řidiče dopředu
+        P = json.load(open(os.path.join(HERE, "..", "pohyb.json"), encoding="utf-8"))
+        x, y, zz = P[vid][0]["kabina"]["ridic_cm"][:3]        # soustava UE: Y doprava
+        x, y = x + X, -y
+        E.shot(out, (x - 18, y, zz + 80), (x + 100, y - 12, zz + 38), lens=17)
+    else:
+        E.shot(out, (xf - 330, 0, p + 158), (xf - 1500, 0, p + 95), lens=19)
 
 
 if __name__ == "__main__":

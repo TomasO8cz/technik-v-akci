@@ -567,33 +567,85 @@ class Interier:
             ys = .58 if typ == "bus" else s.k.get("ridic_y", 0.0)
             xk = xn - d * hl
             P = lambda *c: poly(*[(xk + d * a, h) for a, h in c])
-            # přístrojová deska a obrazovky
-            M.slab(P((.0, zp), (.05, zp + .13), (.13, zp + .16), (.24, zp)), ys - .34, ys + .34, "int_tmava", .01)
-            nq = np.array([-.93 * d, 0, .36])
-            for yy, ww in ((ys - .16, .11), (ys + .12, .14)):
-                A = [(xk + d * (.012) - d * .004, yy - ww, zp + .03), (xk + d * .012 - d * .004, yy + ww, zp + .03), (xk + d * .046 - d * .004, yy + ww, zp + .12), (xk + d * .046 - d * .004, yy - ww, zp + .12)]
-                M.quad(*(A if d < 0 else A[::-1]), "obrazovka")
+            s.pristroje(xk, d, ys, zp, typ, nos, ya if not pl.is_empty else -1.0, yb if not pl.is_empty else 1.0)
             xs = xk - d * s.k.get("ridic_x", .42)    # střed sedáku řidiče
-            if typ == "bus":
-                R, cx, cz = .22, xk - d * .02, zp + .10
-                r = [(cx + d * R * math.cos(t) * .92, ys + R * math.sin(t), cz + R * math.cos(t) * .38) for t in np.linspace(0, 2 * math.pi, 17)]
-                M.tube(r, .016, "cerna", 6, cap=False)
-                M.tube([(cx, ys, cz), (cx + d * .10, ys, cz - .25)], .03, "cerna", 7)
-                for t in (1.57, -1.57, 3.14):
-                    M.tube([(cx, ys, cz), (cx + d * R * math.cos(t) * .92, ys + R * math.sin(t), cz + R * math.cos(t) * .38)], .012, "cerna", 5, cap=False)
-            else:
-                M.tube([(xk + d * .10, ys + .48, zp), (xk + d * .10, ys + .48, zp + .13)], .018, "kov", 7)
-                M.box(xk + d * .10 - .03, xk + d * .10 + .03, ys + .45, ys + .51, zp + .12, zp + .17, "cerna", .015)
-                for i in range(10):
-                    y = ys - .42 - i % 5 * .065
-                    u = xk + d * (.07 + i // 5 * .075)
-                    if nos.contains(Point(u + d * .05, y)):
-                        M.box(u - .014, u + .014, y - .014, y + .014, zp, zp + .014, ("svetla_zadni", "zluta", "bila", "oranzova", "obrazovka")[(i * 3) % 5])
             zz = min(.50, zp - z - .28)
             s.sedadlo(xs, ys, z, 0 if d > 0 else 180, "int_tmava", zz, .50)
             s.ridic = s.sed.pop()
             s.stani = s.misto_u_kabiny(d, x, kl, typ)
             M.box(xs - d * .27 - .04, xs - d * .27 + .04, ys - .13, ys + .13, z + zz + .55, z + zz + .78, "int_tmava", .02)
+
+    def pristroje(s, xk, d, ys, zp, typ, nos, ymin, ymax):
+        """Stanoviště řidiče podle úvodního filmu: světlý šikmý pult s tlačítky po stranách, obrazovky v rámečcích,
+        ovladač jízdy (šalina) nebo volant (autobus, trolejbus). xk = hrana pultu u řidiče, d = směr jízdy."""
+        M = s.M
+        P = lambda *c: poly(*[(xk + d * a, h) for a, h in c])
+        bus = typ == "bus"
+        sire = .52 if bus else .84
+        y0, y1 = max(ys - sire, ymin + .10), min(ys + sire, ymax - .10)
+        M.slab(P((-.02, zp - .02), (-.02, zp + .012), (.0, zp + .022), (.23, zp + .09), (.25, zp + .075), (.25, zp - .02)),
+               y0, y1, "svetleseda", .008)
+        M.tube([(xk - d * .025, y0, zp + .008), (xk - d * .025, y1, zp + .008)], .016, "kov", 8)
+        sklon = .068 / .23
+        n = np.array((-d * sklon, 0, 1.0)); n /= np.linalg.norm(n)
+
+        def na(a, y, h=0.0):                        # bod na šikmé ploše (a od hrany, h nad plochou)
+            return np.array((xk + d * a, y, zp + .022 + a * sklon)) + n * h
+
+        def tlacitko(a, y, mat, r=.015, v=.014):
+            M.tube([na(a, y, -.002), na(a, y, .004)], r * 1.4, "cerna", 12)
+            M.tube([na(a, y, .004), na(a, y, v)], r, mat, 12)
+
+        def ctverec(a, y, sa, sy, mat, h):          # plochá destička v rovině pultu
+            q = [na(a - sa, y - sy, h), na(a - sa, y + sy, h), na(a + sa, y + sy, h), na(a + sa, y - sy, h)]
+            M.quad(*(q if d < 0 else q[::-1]), mat)
+        # jen materiály mimo atlas (svítící a kovové): drobné plošky by se v atlasu nezapekly
+        barvy = ("svetla_zadni", "zluta", "int_svetlo", "obrazovka", "kov", "oranzova", "int_svetlo", "displej",
+                 "svetla_zadni", "kov")
+        for strana in (-1, 1):                      # tři řady tlačítek na každém křídle
+            for r, a in enumerate((.055, .11, .165)):
+                for i in range(3 if bus else 6):
+                    y = ys + strana * (.40 + i * .065)
+                    if y0 + .03 < y < y1 - .03 and not (bus and r == 0 and i == 0):
+                        tlacitko(a, y, barvy[(i * 3 + r * 4 + (strana > 0) * 5) % len(barvy)])
+            ya_, yb_ = sorted((ys + strana * .37, ys + strana * (sire - .03)))
+            ya_, yb_ = max(ya_, y0 + .02), min(yb_, y1 - .02)
+            if yb_ - ya_ > .08:                     # tmavé linky mezi skupinami
+                ctverec(.205, (ya_ + yb_) / 2, .004, (yb_ - ya_) / 2, "tmavoseda", .002)
+        # kryt obrazovek s rámečky a jednoduchým obsahem (bez textu)
+        M.slab(P((.085, zp + .03), (.13, zp + .19), (.20, zp + .21), (.26, zp + .08)), ys - .34, ys + .34, "svetleseda", .012)
+        nq = np.array((-d * .160, 0, .045)); nq /= np.linalg.norm(nq)
+
+        def obr(y, v, h=0.0):                       # bod na čele krytu (v = 0 dole, 1 nahoře)
+            return np.array((xk + d * (.085 + .045 * v), y, zp + .03 + .16 * v)) + nq * h
+
+        def dil(ya_, yb_, v0, v1, mat, h):
+            q = [obr(ya_, v0, h), obr(yb_, v0, h), obr(yb_, v1, h), obr(ya_, v1, h)]
+            M.quad(*(q if d < 0 else q[::-1]), mat)
+        for stred, sirka in ((ys - .165, .135), (ys + .165, .135)):
+            dil(stred - sirka - .012, stred + sirka + .012, .14, .93, "cerna", .014)
+            dil(stred - sirka, stred + sirka, .19, .88, "obrazovka", .016)
+            dil(stred - sirka + .012, stred + sirka - .012, .80, .84, "int_svetlo", .018)
+            for i in range(4):
+                dil(stred - sirka + .03 + i * .065, stred - sirka + .07 + i * .065, .24, .30 + .11 * ((i * 2 + 1) % 4),
+                    "int_svetlo" if i % 2 else "bila", .018)
+        if bus:
+            R, cx, cz = .22, xk - d * .12, zp + .04
+            r = [(cx + d * R * math.cos(t) * .92, ys + R * math.sin(t), cz + R * math.cos(t) * .38)
+                 for t in np.linspace(0, 2 * math.pi, 29)]
+            M.tube(r, .018, "cerna", 8, cap=False)
+            M.tube([(cx, ys, cz), (cx + d * .10, ys, cz - .25)], .03, "cerna", 8)
+            M.tube([(cx, ys, cz - .012), (cx, ys, cz + .018)], .055, "cerna", 14)
+            for t in (1.57, -1.57, 3.14):
+                M.tube([(cx, ys, cz), (cx + d * R * math.cos(t) * .92, ys + R * math.sin(t), cz + R * math.cos(t) * .38)],
+                       .012, "cerna", 6, cap=False)
+            return
+        # nouzové tlačítko a ovladač jízdy vlevo
+        tlacitko(.07, ys - .31, "svetla_zadni", .026, .032)
+        yj = min(ys + .46, y1 - .08)
+        M.box(xk - d * .07 - .06, xk - d * .07 + .06, yj - .055, yj + .055, zp - .03, zp + .03, "tmavoseda", .015)
+        M.tube([(xk - d * .07, yj, zp + .02), (xk - d * .10, yj, zp + .13)], .016, "kov", 8)
+        M.box(xk - d * .105 - .032, xk - d * .105 + .032, yj - .045, yj + .045, zp + .115, zp + .165, "cerna", .02)
 
     def misto_u_kabiny(s, d, x, kl, typ):
         """Kde stojí hráč, který chce převzít řízení: (x, y, z, natočení) a zóna (x0, x1, y0, y1)."""
