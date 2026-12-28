@@ -10,6 +10,8 @@ import numpy as np
 import bpy, bmesh
 from mathutils import Vector, Matrix
 import klip as KL
+sys.path.insert(0, HERE)
+import rukavice as R
 
 POSTAVA = os.path.join(HERE, "..", "postavy", "postavy", "SK_Energetik.fbx")
 STUL = .90
@@ -156,7 +158,8 @@ def hrot(spicka, smer, barva, do):
 
 
 def stul_a_obvod():
-    d = drevo("stul", "#2a150a", "#6e4022")
+    d = drevo("stul", "#1b120c", "#4a3222")
+    d.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .58
     for i in range(-4, 5):
         kvadr((0, -.45 + i * .132, STUL - .025), (1.7, .129, .05), d, .004)
     sv = mat("svorkovnice", "#2f6f4e", .45); kov = mat("kov", "#d8dbe0", .18, 1.0); mosaz = mat("mosaz", "#c9a24a", .3, 1.0)
@@ -184,72 +187,6 @@ def stul_a_obvod():
               .0022, mat("vodic" + c, c, .4))
 
 
-def ruce():
-    """Postava s rukama ve měřicí póze; vrátí jen předloktí a ruce."""
-    pred = set(bpy.data.objects)
-    bpy.ops.import_scene.fbx(filepath=POSTAVA)
-    nove = [o for o in bpy.data.objects if o not in pred]
-    c = KL.Cas(1.0, False)
-    K = KL.Klip("Idle_Loop" if os.path.exists(os.path.join(os.path.dirname(KL.__file__), "animace_data", "Idle_Loop.npz")) else ZAKLAD, c).zmraz()
-    K.trup(14)
-    smery = {"_r": (Vector((.52, -.50, -.69)), (.35, -.1, 1), PLUS), "_l": (Vector((-.52, -.50, -.69)), (-.35, -.1, 1), MINUS)}
-    for s, (kam, ref, cil) in smery.items():
-        K.nastroj(s, "hrot", c.v(*cil), tuple(kam), ref, posun=.150 - .055, loket=((-1 if s == "_r" else 1) * .9, .5, -.6))
-    D, P = K.D[0], K.P[0]
-    rukou = ("hand_", "thumb_", "index_", "middle_", "ring_", "pinky_", "lowerarm")
-    for o in nove:
-        if o.type != "MESH":
-            continue
-        me = o.data; W = o.matrix_world
-        co = np.array([W @ v.co for v in me.vertices])
-        jm = [g.name for g in o.vertex_groups]
-        out = np.zeros_like(co); suma = np.zeros(len(co)); vaha_rukou = np.zeros(len(co))
-        for i, v in enumerate(me.vertices):
-            for g in v.groups:
-                n = jm[g.group]
-                if n not in KL.IX or g.weight <= 0:
-                    continue
-                k = KL.IX[n]
-                out[i] += g.weight * (D[k] @ (co[i] - KL.P0[k]) + P[k]); suma[i] += g.weight
-                if n.startswith(rukou):
-                    vaha_rukou[i] += g.weight
-        keep = vaha_rukou / np.maximum(suma, 1e-9) > .5
-        out /= np.maximum(suma, 1e-9)[:, None]
-        for m in list(o.modifiers):
-            o.modifiers.remove(m)
-        o.parent = None; o.matrix_world = Matrix.Identity(4)
-        for i, v in enumerate(me.vertices):
-            v.co = out[i]
-        b = bmesh.new(); b.from_mesh(me); b.verts.ensure_lookup_table()
-        bmesh.ops.delete(b, geom=[v for v in b.verts if not keep[v.index]], context="VERTS")
-        b.to_mesh(me); b.free()
-        for p in me.polygons:
-            p.use_smooth = True
-        if not me.vertices:
-            continue
-        if hasattr(me, "normals_split_custom_set") and me.has_custom_normals:
-            me.attributes.remove(me.attributes["custom_normal"]) if "custom_normal" in me.attributes else None
-        md = o.modifiers.new("h", "SUBSURF"); md.levels = md.render_levels = 1
-    for o in nove:
-        if o.type != "MESH":
-            bpy.data.objects.remove(o)
-    return [o for o in nove if o and o.name in bpy.data.objects and o.data.vertices] if False else None
-
-
-ZAKLAD = "Idle"
-
-
-def oblec_materialy():
-    """Rukavice a bunda: tmavá pracovní látka s reflexním lemem, ať ladí s úvodním filmem."""
-    ruk = hrubost(mat("rukavice", "#2a2b2e", .75), 700, .5); bunda = hrubost(mat("bunda", "#1c2a44", .8), 350, .6)
-    for o in bpy.data.objects:
-        if o.type != "MESH" or not o.vertex_groups:
-            continue
-        for sl in o.material_slots:
-            n = (sl.material.name if sl.material else "").lower()
-            sl.material = ruk if ("rukav" in n or "kuze" in n or "skin" in n or "boty" in n) else bunda
-
-
 def okoli():
     sc = bpy.context.scene
     kvadr((0, -1.35, 1.2), (3.2, .05, 1.6), drevo("stena", "#140b06", "#3a2415"), .004)
@@ -259,7 +196,7 @@ def okoli():
     for x, z, w, h in ((.52, 1.49, .46, .035), (.52, 1.01, .46, .035), (.305, 1.25, .035, .5), (.735, 1.25, .035, .5), (.52, 1.25, .022, .46), (.52, 1.25, .42, .022)):
         kvadr((x, -1.29, z), (w, .03, h), ram, .004)
     # lampa
-    x, y = .27, -.80
+    x, y = .17, -.76
     cern = mat("lampa", "#141110", .35, .8)
     valec((x, y, STUL), (x, y, STUL + .035), .060, cern, .045, hrana=.006)
     valec((x, y, STUL + .035), (x, y, STUL + .145), .036, mat("sklo", "#ffb45a", .1, sviti=5.0), .030)
@@ -278,36 +215,36 @@ def okoli():
             L.shadow_soft_size = vel
         o = bpy.data.objects.new("l", L); sc.collection.objects.link(o); o.location = poloha
         o.rotation_euler = (Vector(cil) - Vector(poloha)).to_track_quat("-Z", "Y").to_euler()
-    svetlo("POINT", (x, y + .06, STUL + .10), (0, 0, 0), (1.0, .55, .22), 9, .04)
-    svetlo("AREA", (-.55, -.10, 1.55), (0, -.42, .93), (1.0, .72, .46), 7, .35)      # teplé hlavní
-    svetlo("AREA", (.70, -.55, 1.40), (0, -.40, .95), (.42, .58, 1.0), 5, .30)       # chladné z okna
-    svetlo("AREA", (.05, .10, 1.75), (0, -.45, .90), (1.0, .93, .85), 2.2, .6)       # doplňkové od diváka
+    svetlo("POINT", (x, y + .06, STUL + .10), (0, 0, 0), (1.0, .55, .22), 6, .04)
+    svetlo("AREA", (-.55, -.10, 1.55), (0, -.42, .93), (1.0, .74, .50), 5, .25)      # teplé hlavní
+    svetlo("AREA", (.70, -.55, 1.40), (0, -.40, .95), (.40, .56, 1.0), 6.5, .30)       # chladné z okna
+    svetlo("AREA", (-.30, -.85, 1.22), (-.03, -.38, .96), (1.0, .66, .36), 3.2, .18)      # obrysové zezadu
+    svetlo("AREA", (.05, .10, 1.75), (0, -.45, .90), (.80, .86, 1.0), 1.6, .6)       # doplňkové od diváka
 
 
 def main(out, vzorky=96, sirka=1600):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     stul_a_obvod()
-    ruce()
-    oblec_materialy()
     g, zd = multimetr()
-    g.location = (-.135, -.640, STUL + .148)
+    g.location = (-.150, -.585, STUL + .103)
     g.rotation_euler = (math.radians(58), 0, math.radians(180 - 11))
     bpy.context.view_layer.update()
-    kvadr((-.135, -.690, STUL + .030), (.14, .09, .060), drevo('spalek', '#1c0f07', '#4a2a16'), .006)
-    valec(Vector((-.135, -.690, STUL + .05)), Vector((-.135, -.662, STUL + .13)), .006, mat("cerna", "#0c0c0d", .35))
+    kvadr((-.150, -.632, STUL + .012), (.12, .08, .024), drevo('spalek', '#1c0f07', '#4a2a16'), .006)
+    valec(Vector((-.150, -.632, STUL + .02)), Vector((-.150, -.607, STUL + .09)), .006, mat("cerna", "#0c0c0d", .35))
     do = lambda s: g.matrix_world @ (zd[s] + Vector((0, 0, .004)))
     n = (g.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()
-    for s, barva, kam, cil, strana in (("VΩ", "#c01812", (.52, -.50, -.69), PLUS, -1), ("COM", "#151515", (-.52, -.50, -.69), MINUS, 1)):
+    for s, barva, kam, cil, strana in (("VΩ", "#c01812", (.60, -.46, -.65), PLUS, -1), ("COM", "#151515", (-.60, -.46, -.65), MINUS, 1)):
         z = do(s)
         valec(z - n * .004, z + n * .030, .0058, mat("kab" + barva, barva, .4), hrana=.002)
         stred = [Vector((-.23, -.28, STUL + .035)), Vector((-.25, -.48, STUL + .025))] if strana < 0 else [Vector((.19, -.27, STUL + .035)), Vector((.05, -.29, STUL + .022)), Vector((-.17, -.42, STUL + .025))]
         hrot(cil + Vector((0, 0, .001)), kam, barva, [*stred, z + n * .075 + Vector((0, 0, -.02)), z + n * .030])
+        R.ruka(cil + Vector((0, 0, .001)), kam, strana < 0, (strana * .55, .80, .12), natoc=8, meritko=.9, sklon=24)
     okoli()
     cam = bpy.data.cameras.new("k"); o = bpy.data.objects.new("k", cam); sc.collection.objects.link(o)
-    o.location = (-.015, .17, 1.47); cil = Vector((-.035, -.47, 1.018))
+    o.location = (-.012, .075, 1.455); cil = Vector((-.028, -.465, .965))
     o.rotation_euler = (cil - o.location).to_track_quat("-Z", "Y").to_euler()
-    cam.lens = 40; cam.dof.use_dof = True; cam.dof.focus_distance = (Vector((0, -.42, .95)) - o.location).length; cam.dof.aperture_fstop = 2.8
+    cam.lens = 45; cam.dof.use_dof = True; cam.dof.focus_distance = (Vector((0, -.42, .95)) - o.location).length; cam.dof.aperture_fstop = 2.8
     sc.camera = o
     sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = vzorky; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 5
     sc.render.resolution_x, sc.render.resolution_y = sirka, sirka * 9 // 16

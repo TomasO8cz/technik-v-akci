@@ -1,9 +1,15 @@
 # Záběr měření zblízka
 
-`ohm-napeti.jpg` (1600×900): Ohmův zákon, napětí 9 V na rezistoru 470 Ω. Multimetr paralelně, volič V⎓, černá v COM, červená ve VΩ, červený hrot na plusu.
+Ohmův zákon, napětí 9 V na rezistoru 470 Ω. Multimetr paralelně, volič V⎓, černá v COM, červená ve VΩ, červený hrot na plusu.
 
-**Jak vznikl:** render z `mereni.py` (rozvržení a zapojení) překreslený AI (Higgsfield, Nano Banana Pro, 3 překreslení po 2 kreditech) do vzhledu úvodního filmu; popisky 10A a V⎓/V~ na multimetru jsou opravené ručně. Po každém novém překreslení zkontrolovat zapojení, barvy vodičů a displej. Do titulků patří, že obrázek vytvořila AI. `mereni.py` sám dá jen jednodušší podklad, ne tento vzhled.
+| Soubor | Co to je |
+|---|---|
+| `ohm-napeti-3d.jpg` (1600×900) | čistý render z `mereni.py`, stejné 3D ruce jako v `modely/` |
+| `ohm-napeti.jpg` | starší varianta překreslená AI (Higgsfield, Nano Banana Pro); patří k ní titulek, že ji vytvořila AI |
+| `modely/SM_RukaPrava.fbx`, `SM_RukaLeva.fbx` | ruce v rukavicích s hrotem (asi 26 tis. trojúhelníků každá), počátek na špičce hrotu |
+| `modely/T_Ruka*_{barva,normal,drsnost}.png` | zapečené textury (normála už v konvenci Unrealu) |
+| `modely/rukavice.json` | materiály hrotů a poloha svorek a kamery v záběru |
 
-**Zapojení do hry:** obrázek zobrazit v okně otázky nebo mise, která se týká měření napětí. Na výkonu nic nestojí, nejde o 3D scénu.
+**Zapojení do hry (UE, nevyzkoušené):** v editoru `py ue/mereni/import_rukavice.py` (vytvoří `/Game/Mereni`). Ruka se staví tak, že špička hrotu leží na měřené svorce; obě ruce mají natočení jako ve scéně (Z nahoru, kamera z +Y, v UE se osa Y zrcadlí). Kabely v modelech končí kousek za hrotem, zbytek vede hra nebo statická křivka.
 
-**Přestavba:** `python3 mereni.py out.png [vzorky šířka]` (Blender jako modul `bpy`, na 4 jádrech 64 vzorků a 1600 px asi 2 min). Ruce jsou z `postavy/postavy/SK_Energetik.fbx`, pózu skládá `postavy/zdroj/klip.py`, přístroj a obvod vznikají ve skriptu. Další měření (proud, odpor) = jiné zapojení, volič a údaj na displeji.
+**Přestavba:** `python3 mereni.py out.png [vzorky šířka]` a `python3 export_rukavice.py` (Blender jako modul `bpy`). Úchop je v `rukavice.py`: kostra prstů v souřadnicích hrotu, látka, našité díly, prošití, manžeta a rukáv.
