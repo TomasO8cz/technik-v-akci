@@ -519,6 +519,7 @@ export class MHD {
     const oci1 = kam.pohled === 1 && !this.ridim ? (sedi ? 'sed' : 'stoj') : null;
     if (oci1 && oci1 !== this.ociMinule) { kam.yaw = h.yaw; kam.pitch = 0.2; }
     this.ociMinule = oci1;
+    kam.smerVozu = cl.yaw;
     if (kam.pohled === 1) {
       const r = vz.clanky[0].s.ridic;
       const c = this.cestujici;                                       // vsedě u okna se oči posunou kousek do vozu

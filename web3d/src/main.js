@@ -399,6 +399,8 @@ function krok(dt) {
     G.nav.update(dt);
   }
   const oci = h.oci();
+  G.kamera.veVozidle = h.rezim !== 'pesky';
+  G.kamera.smerVozu = h.yaw;
   if (h.rezim === 'auto') {
     const v = h.vozidlo;
     G.kamera.sleduj(dt, h.x, h.y + 1.3, h.z, 7.5, h.yaw, v.fyz.v, oci);

@@ -67,6 +67,7 @@ export class Menu {
       el('div', { class: 'postavy' }, postavy),
       el('div', { class: 'tlacitka' },
         el('button', { class: 'hlavni', onclick: () => hrat(!pokracovani) }, pokracovani ? 'Pokračovat' : 'Hrát'),
+        el('button', { onclick: () => this.nastaveni() }, 'Nastavení'),
         el('button', { onclick: () => this.ovladani() }, 'Ovládání'),
         el('button', { onclick: () => this.oHre() }, 'O hře a zdroje'),
         pokracovani ? el('button', { onclick: () => this.novaHra() }, 'Nová hra') : null),
@@ -120,8 +121,8 @@ export class Menu {
         moznosti.map(([v, t]) => el('option', { value: v, selected: String(n[klic]) === String(v) }, t)));
       return el('label', {}, popis, s);
     };
-    const posuv = (popis, klic, min, max, pak) => {
-      const s = el('input', { type: 'range', min, max, step: 0.05, value: n[klic], oninput: () => { n[klic] = +s.value; uloz(); pak?.(); } });
+    const posuv = (popis, klic, min, max, pak, step = 0.05) => {
+      const s = el('input', { type: 'range', min, max, step, value: n[klic], oninput: () => { n[klic] = +s.value; uloz(); pak?.(); } });
       return el('label', {}, popis, s);
     };
     o.telo.append(el('div', { class: 'nastaveni' },
@@ -133,6 +134,21 @@ export class Menu {
       vyber('Lidé na ulicích', 'lide', [[0, 'málo'], [1, 'hodně'], [2, 'co nejvíc']]),
       vyber('Auta v provozu', 'doprava', [[0, 'žádná'], [1, 'běžný provoz'], [2, 'hustý provoz']]),
       posuv('Citlivost myši', 'citlivost', 0.3, 2.5),
+      el('h3', {}, 'Kamera ve vozidle'),
+      posuv('Vzdálenost za vozem', 'kamVzd', 0.5, 2.5),
+      posuv('Výška', 'kamVyska', -1, 4, null, 0.1),
+      posuv('Úhel pohledu dolů', 'kamUhel', -0.1, 0.9),
+      posuv('Zorné pole', 'kamFov', -20, 30, null, 1),
+      posuv('Citlivost otáčení', 'kamCit', 0.3, 2.5),
+      vyber('Kamera se sama otáčí za vozem', 'kamOtaceni', [[1, 'ano'], [0, 'ne']]),
+      posuv('V kabině: dozadu a dopředu', 'kabVpred', -0.5, 0.5, null, 0.02),
+      posuv('V kabině: dolů a nahoru', 'kabVyska', -0.3, 0.4, null, 0.02),
+      posuv('V kabině: vlevo a vpravo', 'kabStranou', -0.5, 0.5, null, 0.02),
+      el('p', { class: 'pozn' }, 'Změny se ukládají hned. Pohled zvenku a z kabiny přepíná klávesa V nebo tlačítko pohledu.'),
+      el('button', { onclick: () => {
+        Object.assign(n, { kamVzd: 1, kamVyska: 0, kamUhel: 0.2, kamFov: 0, kamCit: 1, kamOtaceni: 1, kabVpred: 0, kabVyska: 0, kabStranou: 0 });
+        uloz(); o.zavri(); this.nastaveni();
+      } }, 'Výchozí nastavení kamery'),
       el('button', { onclick: () => this.novaHra() }, 'Smazat postup a začít znovu')));
   }
 

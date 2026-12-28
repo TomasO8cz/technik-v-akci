@@ -16,7 +16,7 @@ export class Kamera {
   }
   vstup(dt) {
     if (!input.zamceno) {
-      const s = 0.0045 * save.nast.citlivost;
+      const s = 0.0045 * save.nast.citlivost * (this.veVozidle ? save.nast.kamCit : 1);
       if (input.dx || input.dy) this.ticho = 2.5;
       this.yaw += input.dx * s;
       this.pitch = Math.max(-0.45, Math.min(1.35, this.pitch + input.dy * s));
@@ -35,23 +35,33 @@ export class Kamera {
   }
   // cíl {x,y,z}, základní vzdálenost, směr jízdy (kamera se za něj sama vrací), rychlost
   sleduj(dt, x, y, z, vzdalenost, smer, rychlost, oci) {
-    if (smer !== undefined && this.ticho <= 0 && Math.abs(rychlost) > 1) {
+    const V = this.veVozidle ? save.nast : null;                    // nastavení kamery ve vozidle
+    if (V) {
+      if (V.kamUhel !== this.uhelMinule) { this.uhelMinule = V.kamUhel; this.pitch = V.kamUhel; }   // po nastupu a po zmene
+    } else this.uhelMinule = undefined;
+    if (smer !== undefined && this.ticho <= 0 && Math.abs(rychlost) > 1 && (!V || V.kamOtaceni)) {
       const cil = rychlost < -1 ? smer + Math.PI : smer;
       let r = Math.atan2(Math.sin(cil - this.yaw), Math.cos(cil - this.yaw));
       this.yaw += r * Math.min(1, dt * Math.min(3, 0.6 + Math.abs(rychlost) * 0.15));
-      this.pitch += (0.2 - this.pitch) * Math.min(1, dt * 0.8);
+      this.pitch += ((V ? V.kamUhel : 0.2) - this.pitch) * Math.min(1, dt * 0.8);
     }
     const c = Math.cos(this.yaw), s = Math.sin(this.yaw);
     if (this.pohled === 1 && oci) {
-      this.c.position.set(oci.x, oci.y, oci.z);
-      this.cil.set(oci.x + c * Math.cos(this.pitch), oci.y - Math.sin(this.pitch - 0.15), oci.z + s * Math.cos(this.pitch));
+      let { x: ex, y: ey, z: ez } = oci;
+      if (V) {                                                      // posun hlavy v kabině vůči směru vozu
+        const fx = Math.cos(this.smerVozu), fz = Math.sin(this.smerVozu);
+        ex += fx * V.kabVpred - fz * V.kabStranou; ez += fz * V.kabVpred + fx * V.kabStranou; ey += V.kabVyska;
+      }
+      this.c.position.set(ex, ey, ez);
+      this.cil.set(ex + c * Math.cos(this.pitch), ey - Math.sin(this.pitch - 0.15), ez + s * Math.cos(this.pitch));
       this.c.lookAt(this.cil);
-      this.zorny(72);
+      this.zorny(72 + (V ? V.kamFov : 0));
       return;
     }
-    this.zorny(58);
-    const D = vzdalenost * this.zoom;
-    const h = Math.cos(this.pitch) * D, v = Math.sin(this.pitch) * D;
+    this.zorny(58 + (V ? V.kamFov : 0));
+    const D = vzdalenost * this.zoom * (V ? V.kamVzd : 1), nad = V ? V.kamVyska : 0;
+    y += nad * 0.4;
+    const h = Math.cos(this.pitch) * D, v = Math.sin(this.pitch) * D + nad * 0.6;
     const px = x - c * h, pz = z - s * h, py = y + v;
     // neprojít zdí
     let f = this.world.paprsek(x, z, y, px, pz, py);
