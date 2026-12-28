@@ -156,6 +156,8 @@ Jméno je bez předpony `A_`. ↻ = smyčka, jinak se přehraje jednou a skonč�
 
 ### Věci v ruce
 
+`SM_Multimetr`, `SM_Hrot_L` a `SM_Hrot_R` jsou podrobnější (pro pohled zblízka, 2,5 až 4 tisíce trojúhelníků), jména, umístění i kosti zůstaly. Nově `SM_Rozvadec`: otevřená rozvodnice 40×56×11 cm (asi 15 tisíc trojúhelníků), počátek vzadu dole uprostřed, čelo ve stejném směru jako postava, nepřipíná se na kost. Do scény ji zatím nic neumisťuje.
+
 `rekvizity/SM_*.fbx` jsou vymodelované v prostoru postavy přesně tam, kde by v klidové póze byly v ruce. Není potřeba nic ručně posouvat: rodič je kost
 z `v_ruce` a místní transformace je inverze klidové transformace té kosti v prostoru postavy. Platí pro všechny skiny.
 

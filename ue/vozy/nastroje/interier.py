@@ -57,6 +57,23 @@ def skrin(M, a, b, y0, y1, z0, z1, sg, mat):
         q[n:] = [q[i] for i in keep]
 
 
+def vyhladit(M, f0, uhel=55):
+    """Zprůměruje normály plošek od f0 v bodech, kde spolu svírají méně než uhel stupňů."""
+    body = {}
+    fn = {}
+    for i in range(f0, len(M.f)):
+        a, b, c = (np.asarray(M.v[j], float) for j in M.f[i])
+        n = np.cross(b - a, c - a)                  # délka = 2x plocha, slouží jako váha
+        fn[i] = (n, n / max(np.linalg.norm(n), 1e-12))
+        for j in M.f[i]:
+            body.setdefault(tuple(np.round(M.v[j], 4)), []).append(i)
+    mez = math.cos(math.radians(uhel))
+    for i in range(f0, len(M.f)):
+        for j in M.f[i]:
+            s = sum(fn[k][0] for k in body[tuple(np.round(M.v[j], 4))] if fn[k][1] @ fn[i][1] > mez)
+            M.n[j] = s / max(np.linalg.norm(s), 1e-12)
+
+
 class Interier:
     def __init__(s, M, k, clanek):
         s.M, s.k = M, k
@@ -137,7 +154,7 @@ class Interier:
 
     def podlaha(s):
         S, M = s.S, s.M
-        jamy = s.schody()
+        s.jamy = jamy = s.schody()
         for a, b, z in s.podl:
             p = S.pudorys(z, T - .01).intersection(box(a, -3, b, 3))
             for j in jamy:
@@ -245,6 +262,10 @@ class Interier:
             for sg in (1, -1):
                 y0, y1 = sorted((sg * (w - .52), sg * (w - .66)))
                 M.box(u + .06, u + d - .06, y0, y1, zc - .02, zc + .01, "int_svetlo")
+                if s.k.get("jemne", True):              # rámeček svítidla
+                    for p0, p1, r0, r1 in ((u + .045, u + d - .045, y0 - .016, y0), (u + .045, u + d - .045, y1, y1 + .016),
+                                           (u + .045, u + .06, y0, y1), (u + d - .06, u + d - .045, y0, y1)):
+                        M.box(p0, p1, r0, r1, zc - .028, zc + .005, "kov", .004)
         p = Polygon(prof + [(-w, zo - .001), (w, zo - .001)]).buffer(0)
         for key, x, dr, on in (("f", b, -1, s.predni), ("r", a, 1, s.zadni)):
             if not on:
@@ -304,6 +325,11 @@ class Interier:
         i0 = len(M.v)
         w = sirka / 2 - .005
         sm = s.k.get("skorepina", "sed_skorepina")
+        if s.k.get("jemne", True):
+            s._sedadlo_jemne(x, y, z, c, q, w, zz, mat, sm, madlo)
+            s.sed.append((x, y, z + zz, yaw))
+            s._prekazka(x, y, z, c, q, zz, sirka)
+            return
         sk = poly((.21, zz - .03), (.20, zz - .075), (-.17, zz - .085), (-.235, zz - .02), (-.325, zz + .52), (-.30, zz + .56), (-.265, zz + .53), (-.19, zz + .02), (-.15, zz - .01))
         M.slab(sk, -w, w, sm)
         M.slab(poly((.215, zz - .025), (.21, zz + .015), (-.14, zz + .02), (-.15, zz - .015)), -w + .02, w - .02, mat)
@@ -319,8 +345,37 @@ class Interier:
             n = M.n[j]
             M.n[j] = np.array((n[0] * c - n[1] * q, n[0] * q + n[1] * c, n[2]))
         s.sed.append((x, y, z + zz, yaw))
+        s._prekazka(x, y, z, c, q, zz, sirka)
+
+    def _prekazka(s, x, y, z, c, q, zz, sirka):
         q = [(x + a * c - b * q, y + a * q + b * c) for a, b in ((-.32, -sirka / 2), (.21, sirka / 2))]
         s.prek.append((*sorted((q[0][0], q[1][0])), *sorted((q[0][1], q[1][1])), z, z + zz + .58, "sedadlo"))
+
+    def _sedadlo_jemne(s, x, y, z, c, q, w, zz, mat, sm, madlo):
+        """Sedadlo zblízka: zaoblená skořepina, polstry s oblými hranami a okrajem skořepiny kolem, ohýbané madlo. Rozměry jako základní."""
+        M = s.M
+        i0, f0 = len(M.v), len(M.f)
+        obl = lambda p, r: p.buffer(-r, quad_segs=2).buffer(r, quad_segs=2)
+        sk = poly((.21, zz - .03), (.19, zz - .075), (.02, zz - .09), (-.17, zz - .085), (-.235, zz - .02), (-.285, zz + .25), (-.325, zz + .50), (-.315, zz + .555),
+                  (-.285, zz + .57), (-.262, zz + .53), (-.228, zz + .28), (-.19, zz + .03), (-.15, zz - .01), (.0, zz - .022), (.19, zz - .012))
+        M.slab(sk, -w, w, sm, .014)
+        M.slab(obl(poly((.217, zz - .02), (.212, zz + .012), (.15, zz + .028), (-.07, zz + .012), (-.14, zz + .025), (-.15, zz - .02)), .012), -w + .028, w - .028, mat, .016)
+        M.slab(obl(poly((-.18, zz + .045), (-.214, zz + .24), (-.256, zz + .49), (-.228, zz + .50), (-.196, zz + .42), (-.175, zz + .26), (-.148, zz + .10), (-.145, zz + .05)), .012),
+               -w + .034, w - .034, mat, .016)
+        if madlo:
+            t = s.k.get("tyc", "tyc")
+            u = w - .05
+            M.tube([(-.30, -u, zz + .52), (-.318, -u, zz + .59), (-.322, -u + .025, zz + .617), (-.323, -u + .06, zz + .622), (-.323, u - .06, zz + .622),
+                    (-.322, u - .025, zz + .617), (-.318, u, zz + .59), (-.30, u, zz + .52)], .013, t, 8, cap=False)
+        M.box(-.14, .10, -.05, .05, zz - .13, zz - .07, "int_tmava", .012)
+        M.box(-.08, .04, -.035, .035, 0, zz - .12, "int_tmava", .012)
+        M.box(-.11, .07, -.075, .075, 0, .012, "kov", .004)
+        vyhladit(M, f0)
+        for j in range(i0, len(M.v)):
+            a, b, h = M.v[j]
+            M.v[j] = (x + a * c - b * q, y + a * q + b * c, z + h)
+            n = M.n[j]
+            M.n[j] = np.array((n[0] * c - n[1] * q, n[0] * q + n[1] * c, n[2]))
 
     def volno(s, on):
         """Volné úseky u stěny: mezi dveřmi, skříněmi, klouby a příčkami."""
@@ -416,8 +471,20 @@ class Interier:
             if last.get(on, -9) + 1.3 < x and all(abs(x - u) + abs(y - v) > .5 for u, v in svis):
                 svis.append((x, y)); last[on] = x
         for x, y in svis:
-            M.tube([(x, y, s.zf(x)), (x, y, zs - .0)], .017, mat, 7, cap=False)
+            M.tube([(x, y, s.zf(x)), (x, y, zs - .0)], .017, mat, 12 if k.get("jemne", True) else 7, cap=False)
             s.svisle.append((x, y))
+            if k.get("jemne", True):                       # patky tyče
+                z = s.zf(x)
+                M.tube([(x, y, z), (x, y, z + .018)], .034, "int_tmava", 12)
+                M.tube([(x, y, zs - .025), (x, y, zs)], .030, "int_tmava", 12)
+        if k.get("jemne", True):                           # závěsná madla na podélných tyčích
+            for sg in (1, -1):
+                for x in np.arange(s.xa + .55, s.xb - .5, .62):
+                    if any(abs(x - u) < .12 and sg * v > 0 for u, v in svis):
+                        continue
+                    y, zt = sg * yb, max(zs - .22, s.zmin + 1.9)
+                    M.box(x - .018, x + .018, y - .006, y + .006, zt - .13, zt + .018, "int_tmava", .003)
+                    M.tube([(x + .055 * math.sin(t), y, zt - .172 - .045 * math.cos(t)) for t in np.linspace(0, 2 * math.pi, 13)], .011, "cerna", 6, cap=False)
         # označovač jízdenek u dveří
         for (on, (x0, x1)), i in s.dv.items():
             sg = 1 if on == "L" else -1
@@ -500,33 +567,85 @@ class Interier:
             ys = .58 if typ == "bus" else s.k.get("ridic_y", 0.0)
             xk = xn - d * hl
             P = lambda *c: poly(*[(xk + d * a, h) for a, h in c])
-            # přístrojová deska a obrazovky
-            M.slab(P((.0, zp), (.05, zp + .13), (.13, zp + .16), (.24, zp)), ys - .34, ys + .34, "int_tmava", .01)
-            nq = np.array([-.93 * d, 0, .36])
-            for yy, ww in ((ys - .16, .11), (ys + .12, .14)):
-                A = [(xk + d * (.012) - d * .004, yy - ww, zp + .03), (xk + d * .012 - d * .004, yy + ww, zp + .03), (xk + d * .046 - d * .004, yy + ww, zp + .12), (xk + d * .046 - d * .004, yy - ww, zp + .12)]
-                M.quad(*(A if d < 0 else A[::-1]), "obrazovka")
+            s.pristroje(xk, d, ys, zp, typ, nos, ya if not pl.is_empty else -1.0, yb if not pl.is_empty else 1.0)
             xs = xk - d * s.k.get("ridic_x", .42)    # střed sedáku řidiče
-            if typ == "bus":
-                R, cx, cz = .22, xk - d * .02, zp + .10
-                r = [(cx + d * R * math.cos(t) * .92, ys + R * math.sin(t), cz + R * math.cos(t) * .38) for t in np.linspace(0, 2 * math.pi, 17)]
-                M.tube(r, .016, "cerna", 6, cap=False)
-                M.tube([(cx, ys, cz), (cx + d * .10, ys, cz - .25)], .03, "cerna", 7)
-                for t in (1.57, -1.57, 3.14):
-                    M.tube([(cx, ys, cz), (cx + d * R * math.cos(t) * .92, ys + R * math.sin(t), cz + R * math.cos(t) * .38)], .012, "cerna", 5, cap=False)
-            else:
-                M.tube([(xk + d * .10, ys + .48, zp), (xk + d * .10, ys + .48, zp + .13)], .018, "kov", 7)
-                M.box(xk + d * .10 - .03, xk + d * .10 + .03, ys + .45, ys + .51, zp + .12, zp + .17, "cerna", .015)
-                for i in range(10):
-                    y = ys - .42 - i % 5 * .065
-                    u = xk + d * (.07 + i // 5 * .075)
-                    if nos.contains(Point(u + d * .05, y)):
-                        M.box(u - .014, u + .014, y - .014, y + .014, zp, zp + .014, ("svetla_zadni", "zluta", "bila", "oranzova", "obrazovka")[(i * 3) % 5])
             zz = min(.50, zp - z - .28)
             s.sedadlo(xs, ys, z, 0 if d > 0 else 180, "int_tmava", zz, .50)
             s.ridic = s.sed.pop()
             s.stani = s.misto_u_kabiny(d, x, kl, typ)
             M.box(xs - d * .27 - .04, xs - d * .27 + .04, ys - .13, ys + .13, z + zz + .55, z + zz + .78, "int_tmava", .02)
+
+    def pristroje(s, xk, d, ys, zp, typ, nos, ymin, ymax):
+        """Stanoviště řidiče podle úvodního filmu: světlý šikmý pult s tlačítky po stranách, obrazovky v rámečcích,
+        ovladač jízdy (šalina) nebo volant (autobus, trolejbus). xk = hrana pultu u řidiče, d = směr jízdy."""
+        M = s.M
+        P = lambda *c: poly(*[(xk + d * a, h) for a, h in c])
+        bus = typ == "bus"
+        sire = .52 if bus else .84
+        y0, y1 = max(ys - sire, ymin + .10), min(ys + sire, ymax - .10)
+        M.slab(P((-.02, zp - .02), (-.02, zp + .012), (.0, zp + .022), (.23, zp + .09), (.25, zp + .075), (.25, zp - .02)),
+               y0, y1, "svetleseda", .008)
+        M.tube([(xk - d * .025, y0, zp + .008), (xk - d * .025, y1, zp + .008)], .016, "kov", 8)
+        sklon = .068 / .23
+        n = np.array((-d * sklon, 0, 1.0)); n /= np.linalg.norm(n)
+
+        def na(a, y, h=0.0):                        # bod na šikmé ploše (a od hrany, h nad plochou)
+            return np.array((xk + d * a, y, zp + .022 + a * sklon)) + n * h
+
+        def tlacitko(a, y, mat, r=.015, v=.014):
+            M.tube([na(a, y, -.002), na(a, y, .004)], r * 1.4, "cerna", 12)
+            M.tube([na(a, y, .004), na(a, y, v)], r, mat, 12)
+
+        def ctverec(a, y, sa, sy, mat, h):          # plochá destička v rovině pultu
+            q = [na(a - sa, y - sy, h), na(a - sa, y + sy, h), na(a + sa, y + sy, h), na(a + sa, y - sy, h)]
+            M.quad(*(q if d < 0 else q[::-1]), mat)
+        # jen materiály mimo atlas (svítící a kovové): drobné plošky by se v atlasu nezapekly
+        barvy = ("svetla_zadni", "zluta", "int_svetlo", "obrazovka", "kov", "oranzova", "int_svetlo", "displej",
+                 "svetla_zadni", "kov")
+        for strana in (-1, 1):                      # tři řady tlačítek na každém křídle
+            for r, a in enumerate((.055, .11, .165)):
+                for i in range(3 if bus else 6):
+                    y = ys + strana * (.40 + i * .065)
+                    if y0 + .03 < y < y1 - .03 and not (bus and r == 0 and i == 0):
+                        tlacitko(a, y, barvy[(i * 3 + r * 4 + (strana > 0) * 5) % len(barvy)])
+            ya_, yb_ = sorted((ys + strana * .37, ys + strana * (sire - .03)))
+            ya_, yb_ = max(ya_, y0 + .02), min(yb_, y1 - .02)
+            if yb_ - ya_ > .08:                     # tmavé linky mezi skupinami
+                ctverec(.205, (ya_ + yb_) / 2, .004, (yb_ - ya_) / 2, "tmavoseda", .002)
+        # kryt obrazovek s rámečky a jednoduchým obsahem (bez textu)
+        M.slab(P((.085, zp + .03), (.13, zp + .19), (.20, zp + .21), (.26, zp + .08)), ys - .34, ys + .34, "svetleseda", .012)
+        nq = np.array((-d * .160, 0, .045)); nq /= np.linalg.norm(nq)
+
+        def obr(y, v, h=0.0):                       # bod na čele krytu (v = 0 dole, 1 nahoře)
+            return np.array((xk + d * (.085 + .045 * v), y, zp + .03 + .16 * v)) + nq * h
+
+        def dil(ya_, yb_, v0, v1, mat, h):
+            q = [obr(ya_, v0, h), obr(yb_, v0, h), obr(yb_, v1, h), obr(ya_, v1, h)]
+            M.quad(*(q if d < 0 else q[::-1]), mat)
+        for stred, sirka in ((ys - .165, .135), (ys + .165, .135)):
+            dil(stred - sirka - .012, stred + sirka + .012, .14, .93, "cerna", .014)
+            dil(stred - sirka, stred + sirka, .19, .88, "obrazovka", .016)
+            dil(stred - sirka + .012, stred + sirka - .012, .80, .84, "int_svetlo", .018)
+            for i in range(4):
+                dil(stred - sirka + .03 + i * .065, stred - sirka + .07 + i * .065, .24, .30 + .11 * ((i * 2 + 1) % 4),
+                    "int_svetlo" if i % 2 else "bila", .018)
+        if bus:
+            R, cx, cz = .22, xk - d * .12, zp + .04
+            r = [(cx + d * R * math.cos(t) * .92, ys + R * math.sin(t), cz + R * math.cos(t) * .38)
+                 for t in np.linspace(0, 2 * math.pi, 29)]
+            M.tube(r, .018, "cerna", 8, cap=False)
+            M.tube([(cx, ys, cz), (cx + d * .10, ys, cz - .25)], .03, "cerna", 8)
+            M.tube([(cx, ys, cz - .012), (cx, ys, cz + .018)], .055, "cerna", 14)
+            for t in (1.57, -1.57, 3.14):
+                M.tube([(cx, ys, cz), (cx + d * R * math.cos(t) * .92, ys + R * math.sin(t), cz + R * math.cos(t) * .38)],
+                       .012, "cerna", 6, cap=False)
+            return
+        # nouzové tlačítko a ovladač jízdy vlevo
+        tlacitko(.07, ys - .31, "svetla_zadni", .026, .032)
+        yj = min(ys + .46, y1 - .08)
+        M.box(xk - d * .07 - .06, xk - d * .07 + .06, yj - .055, yj + .055, zp - .03, zp + .03, "tmavoseda", .015)
+        M.tube([(xk - d * .07, yj, zp + .02), (xk - d * .10, yj, zp + .13)], .016, "kov", 8)
+        M.box(xk - d * .105 - .032, xk - d * .105 + .032, yj - .045, yj + .045, zp + .115, zp + .165, "cerna", .02)
 
     def misto_u_kabiny(s, d, x, kl, typ):
         """Kde stojí hráč, který chce převzít řízení: (x, y, z, natočení) a zóna (x0, x1, y0, y1)."""
@@ -535,6 +654,55 @@ class Interier:
             return (x + d * .55, -d * .62, s.zf(x + d * .55), 0 if d > 0 else 180), (*sorted((x - d * .55, x + d * 1.15)), *sorted((-d * w, d * .04)))
         a = kl if kl is not None else x
         return (a - d * .35, 0.0, s.zf(a - d * .35), 0 if d > 0 else 180), (*sorted((a - d * 1.2, x)), -w, w)
+
+    # --- drobnosti jako v úvodním filmu: běhoun v uličce, soklové topení, rámečky s linkou, větrací mřížky ---
+    def detaily(s):
+        S, M = s.S, s.M
+        w = S.w - T
+        for a, b, z in s.podl:
+            p = S.pudorys(z, T + .02).intersection(box(max(a, s.xa) + .05, -.24, min(b, s.xb) - .05, .24))
+            for j in s.jamy:
+                p = p.difference(j.buffer(.02))
+            for q in polygony(p):
+                if q.area > .05:
+                    M.flat(q, z + .003, True, "int_tmava")
+        for on, sg in (("L", 1), ("R", -1)):
+            for a, b, z in s.volno(on):
+                y0, y1 = sorted((sg * (w - .002), sg * (w - .055)))
+                M.box(a, b, y0, y1, z + .02, z + .17, "seda", .012)
+                r0, r1 = sorted((sg * (w - .055), sg * (w - .058)))
+                for h in (.06, .11):
+                    M.box(a + .04, b - .04, r0, r1, z + h, z + h + .018, "int_tmava")
+        # rámečky na šikmé ploše nad okny: schéma linky (bez nápisů a log)
+        (y0, z0), (y1, z1) = s.prof[0], s.prof[1]
+        u = np.array([y1 - y0, z1 - z0]); u /= np.linalg.norm(u)
+        n = np.array([-u[1], u[0]])                      # do vozu
+        if n[0] > 0:
+            n = -n
+        kus = max(1, int((s.xb - s.xa - .8) / 1.6))
+        for i in range(kus):
+            x = s.xa + .4 + (s.xb - s.xa - .8) * (i + .5) / kus
+            for sg in (1, -1):
+                def plat(xa, xb, t0, t1, h, mat):
+                    q = []
+                    for xx, t in ((xa, t0), (xb, t0), (xb, t1), (xa, t1)):
+                        v = np.array([y0, z0]) + (np.array([y1, z1]) - (y0, z0)) * t + n * h
+                        q.append((xx, sg * v[0], v[1]))
+                    M.quad(*(q if sg > 0 else q[::-1]), mat)
+                plat(x - .42, x + .42, .16, .86, .004, "kov")
+                plat(x - .40, x + .40, .22, .80, .006, "bila")
+                plat(x - .34, x + .34, .47, .55, .008, "oranzova")
+                for k in range(6):
+                    xk = x - .32 + .128 * k
+                    plat(xk - .014, xk + .014, .43, .59, .010, "svetla_zadni" if k == i % 6 else "cerna")
+        # větrací mřížky uprostřed stropu
+        x = s.xa + 1.4
+        while x < s.xb - 1.0:
+            M.box(x - .30, x + .30, -.17, .17, s.z_strop - .012, s.z_strop + .005, "svetleseda", .004)
+            for k in range(5):
+                y = -.12 + .06 * k
+                M.box(x - .26, x + .26, y - .012, y + .012, s.z_strop - .016, s.z_strop - .011, "kov")
+            x += 2.7
 
     def steny(s):
         """Kolize bočních stěn (bez dveří) a zaoblených čel."""
@@ -566,6 +734,7 @@ class Interier:
             s.pruchody()
             s.sedadla()
             s.tyce()
+            s.detaily()
             s.kabiny()
         s.steny()
         return s

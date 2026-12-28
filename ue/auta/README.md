@@ -66,6 +66,17 @@ a přidat kameru na `ue_kamera_od_korene_actoru_cm` (relativně ke `Box`, FOV 80
 zůstane viditelná, zevnitř se její jednostranné plochy neukazují; kdyby byl materiál oboustranný, v pohledu
 zevnitř ji skrýt. V HTML je dodávka hráče model `transporter`, ten kabinu už má.
 
+### Hráčova dodávka zblízka se zapečeným světlem
+
+Hráč jezdí modelem `transporter`, proto se přestavuje jeho kabina (ne nouzová `dodavka_kabina.fbx`).
+
+- `dodavka/transporter_kabina_hd.fbx`: kabina se sraženými hranami (asi 28 tisíc ploch, UV1 = atlas `textury/dodavka_svetlo.png`) a s vybavením elektrikáře: kufr, multimetr se sondami, přilba, svinuté kabely, zakázkový list, šroubováky, mapa na obrazovce a tlačítka.
+- `dodavka/transporter_bez_kabiny.fbx`: stejná karoserie bez vnitřku.
+- Import: po `vozy/import_int.py` spustit v editoru `import_dodavka.py` (**v Unrealu nevyzkoušeno**).
+- Ve hře: v `ATVACar::BuildModel` použít pro hráče `SM_transporter_bez_kabiny` místo `SM_transporter` a k `Body` přidat `SM_transporter_kabina_hd` (poloha i rotace nulové). Provoz dál jezdí s `SM_transporter`.
+
+Přestavět: `python3 nastroje/zapect.py [--nahled out.png]`. Chybí ruce řidiče na volantu.
+
 ## Přestavba
 
 ```
@@ -77,3 +88,10 @@ python3 nastroje/dodavka.py           # kabina dodávky
 python3 nastroje/zkontroluj.py
 python3 nastroje/zebricek.py "6. rm_zn_typ_dr_kat_2026_06.csv"
 ```
+
+## Kabiny ostatních aut a kamionů se zapečeným světlem (`kabiny_hd/`)
+
+Vnitřek 20 osobních aut a 3 kamionů se zapečeným světlem (512 px na vůz, 5 až 9 tisíc trojúhelníků), vhodný pro pohled zevnitř. Modely v provozu se nemění a hráč dnes tyto vozy zevnitř nevidí (jezdí dodávkou), takže **není potřeba je importovat, dokud hra nějaký takový pohled nemá**; zbytečně by zabíraly paměť.
+
+- Výroba: `python3 nastroje/zapect_kabiny.py [id…]`, textury `textury/kabina_<id>.png`, materiály `dodavka/materialy_int.json`.
+- Import (nevyzkoušený): `import_kabiny.py` po `vozy/import_int.py`. Vznikne `/Game/Auta/Kabiny/SM_<id>_kabina_hd` se stejným počátkem jako auto; volant a ručička zůstávají stávající.

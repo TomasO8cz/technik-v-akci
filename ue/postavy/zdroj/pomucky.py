@@ -7,7 +7,7 @@ from lib import *
 import bmesh
 from klip import RUKA, VECI, lok, P0, IX, OSA_HROT, OSA_SROUB, OSA_BATERKA
 BARVY = {"Cerna": ((.02, .02, .022), .55, 0), "Seda": ((.22, .23, .25), .5, 0), "Kov": ((.62, .64, .67), .28, 1), "Cervena": ((.62, .03, .03), .45, 0), "Zluta": ((.86, .55, .02), .45, 0), "Tyrkys": ((.0, .42, .46), .45, 0), "Bila": ((.85, .85, .83), .5, 0),
-         "Displej": ((.38, .52, .34), .25, 0), "Obraz": ((.03, .16, .30), .15, 0), "Drevo": ((.30, .15, .06), .6, 0), "Med": ((.72, .30, .12), .35, 1), "Modra": ((.03, .12, .55), .45, 0), "Svetlo": ((1., .95, .75), .2, 0)}
+         "Displej": ((.38, .52, .34), .25, 0), "Obraz": ((.03, .16, .30), .15, 0), "Drevo": ((.30, .15, .06), .6, 0), "Med": ((.72, .30, .12), .35, 1), "Modra": ((.03, .12, .55), .45, 0), "Svetlo": ((1., .95, .75), .2, 0), "Hneda": ((.16, .06, .025), .45, 0), "Zelena": ((.02, .34, .07), .45, 0)}
 
 
 RUCE = {}
@@ -55,15 +55,158 @@ class Vec:
 
 def j_(v): v = np.asarray(v, float); return v / np.linalg.norm(v)
 def osy(o): o = j_(o); u = j_(np.cross(o, (0, 0, 1) if abs(o[2]) < .9 else (1, 0, 0))); return o, u, np.cross(o, u)
+def krivka(body, n=8):
+    """Hladká křivka (Catmull-Rom) přes body."""
+    p = [np.asarray(v, float) for v in body]; p = [2 * p[0] - p[1]] + p + [2 * p[-1] - p[-2]]; out = []
+    for a, b, c, d in zip(p, p[1:], p[2:], p[3:]):
+        for t in np.linspace(0, 1, n, endpoint=False):
+            out.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+    return out + [p[-2]]
+
+
 def hrot(jm, s, b):
-    o = j_(OSA_HROT); g = np.array(VECI["hrot"]["bod"]); v = Vec(jm, s); return v.valec(g - o * .075, g + o * .022, .0055, b, hrana=.001).valec(g + o * .016, g + o * .020, .0085, b).valec(g + o * .022, g + o * .055, .0035, b).valec(g + o * .055, g + o * .083, .0013, "Kov", .0005, seg=8).had([g - o * .075, g - o * .11 + [-.01, -.01, -.02], g - o * .13 + [-.03, -.02, -.07], g - o * .12 + [-.06, -.02, -.15]], .0024, b, 6)
+    """Měřicí hrot zblízka: rukojeť s drážkami, zarážka prstů, izolovaný dřík, kovová špička a hladký kabel."""
+    o = j_(OSA_HROT); g = np.array(VECI["hrot"]["bod"]); v = Vec(jm, s); at = lambda t: g + o * t
+    v.valec(at(-.075), at(.014), .0058, b, .0066, seg=20, hrana=.002)
+    for t in (-.047, -.038, -.029, -.020, -.011):
+        v.valec(at(t), at(t + .0032), .0068, "Cerna", seg=20, hrana=.0008)
+    v.valec(at(.0135), at(.0185), .0108, b, seg=24, hrana=.0014).valec(at(.018), at(.028), .0050, b, .0040, seg=18)
+    v.valec(at(.027), at(.060), .0036, b, .0027, seg=16).valec(at(.059), at(.063), .0031, "Cerna", seg=16, hrana=.0006)
+    v.valec(at(.062), at(.077), .0014, "Kov", seg=10).valec(at(.077), at(.083), .0014, "Kov", .0002, seg=10)
+    v.valec(at(-.096), at(-.074), .0030, "Cerna", .0048, seg=16)
+    for t in (-.090, -.084, -.078):
+        v.valec(at(t), at(t + .0022), .0030 + (t + .096) * .085, "Cerna", seg=16, hrana=.0005)
+    return v.had(krivka([at(-.094), at(-.112) + [-.008, -.008, -.018], at(-.13) + [-.03, -.02, -.07], at(-.12) + [-.06, -.02, -.15]]), .0024, b, 8)
+
+
 def vodic(jm, s, b):
     o = j_(OSA_HROT); g = np.array(VECI["hrot"]["bod"]); return Vec(jm, s).had([g + o * .022, g - o * .02, g - o * .07 + [0, 0, -.006], g - o * .11 + [-.01, 0, -.035], g - o * .13 + [-.02, 0, -.09]], .0028, b, 8).valec(g + o * .022, g + o * .038, .0015, "Med", seg=8)
+def multimetr():
+    """Multimetr zblízka (bez značky): pouzdro, displej s číslicemi, volič se stupnicí, tlačítka a zdířky."""
+    c = np.array(VECI["multimetr"]["bod"], float); v = Vec("Multimetr", "_l")
+    d, p, q = RUKA["_l"]; vpravo = -np.sign(d @ np.cross(p, q))          # kudy je na čelním panelu „doprava“
+    def k(x, y, z, sx, sy, sz, barva, hrana=.001): v.kvadr(c + [x, y, z], (sx, sy, sz), barva, hrana=hrana)
+    k(0, 0, 0, .076, .030, .150, "Zluta", .009)
+    for x in (-.0378, .0378):
+        for z in np.linspace(-.04, .03, 6):
+            k(x, 0, z, .003, .022, .006, "Cerna")
+    k(0, .0135, 0, .064, .008, .136, "Cerna", .0035)
+    k(0, .0178, .039, .056, .0022, .044, "Seda", .0008); k(0, .0190, .039, .049, .0016, .035, "Displej", .0005)
+    # číslice 0.00 a jednotka, sedm segmentů
+    def cislice(u, znak, h=.020, w=.0095, t=.0019):
+        seg = {"a": (0, h / 2, w, t), "g": (0, 0, w, t), "d": (0, -h / 2, w, t), "f": (-w / 2, h / 4, t, h / 2), "b": (w / 2, h / 4, t, h / 2),
+               "e": (-w / 2, -h / 4, t, h / 2), "c": (w / 2, -h / 4, t, h / 2)}
+        for n in znak:
+            du, dz, sx, sz = seg[n]; k(vpravo * (u + du), .0201, .037 + dz, sx, .0006, sz, "Cerna", 0)
+    for u in (-.0145, .0005, .014):
+        cislice(u, "abcdef")
+    k(vpravo * -.0070, .0201, .0275, .0022, .0006, .0022, "Cerna", 0)
+    # volič se stupnicí
+    v.valec(c + [0, .0165, -.010], c + [0, .0200, -.010], .0205, "Cerna", seg=32, hrana=.0008)
+    v.valec(c + [0, .0195, -.010], c + [0, .0265, -.010], .0168, "Seda", .0155, seg=32, hrana=.0016)
+    k(0, .0272, -.010, .0062, .0028, .029, "Cerna", .0012); k(0, .0288, .0015, .0018, .0008, .0055, "Bila", 0)
+    for i, a in enumerate(np.radians([-135, -90, -45, 0, 45, 90, 135])):
+        k(vpravo * .0240 * math.sin(a), .0178, -.010 + .0240 * math.cos(a), .0034, .0008, .0034, "Zluta" if i == 2 else "Bila", 0)
+    for u in (-.021, -.007, .007, .021):
+        k(u, .0183, .0140, .0105, .0030, .0058, "Seda", .0012)
+    for u, barva in ((-.020, "Cervena"), (0, "Seda"), (.020, "Cervena")):
+        x = vpravo * u
+        v.valec(c + [x, .0165, -.052], c + [x, .0212, -.052], .0068, barva, seg=20, hrana=.001)
+        v.valec(c + [x, .0205, -.052], c + [x, .0214, -.052], .0031, "Cerna", seg=14)
+        k(x, .0178, -.0405, .008, .0006, .0022, "Bila", 0)
+    return v
+
+
+def rozvadec():
+    """Otevřená bytová rozvodnice na zeď. Počátek vzadu dole uprostřed, čelo k -Y (metry).
+    Přívod zdola: L hnědá, N modrá, PE žlutozelená na svorkovnici PE. Hlavní vypínač -> proudový chránič -> hřebenová
+    lišta a jističe; N za chráničem na svorkovnici N. Žlutozelená jen pro ochranný vodič. Bez nápisů a log."""
+    v = Vec("Rozvadec")
+    def k(x, y, z, sx, sy, sz, barva, hrana=.002): v.kvadr((x, y, z), (sx, sy, sz), barva, hrana=hrana)
+    W, H, D = .40, .56, .11
+    k(0, -.003, H / 2, W, .006, H, "Bila")
+    for x in (-W / 2 + .006, W / 2 - .006):
+        k(x, -D / 2, H / 2, .012, D, H, "Bila")
+    for z in (.006, H - .006):
+        k(0, -D / 2, z, W, D, .012, "Bila")
+    # otevřená dvířka vlevo
+    a = math.radians(112); e = np.array((math.cos(a), -math.sin(a), 0.0)); n = np.array((math.sin(a), math.cos(a), 0.0)); pant = np.array((-W / 2, -D, H / 2))
+    v.kvadr(pant + e * W / 2, (W, .010, H), "Bila", (e, n, (0, 0, 1)), .003)
+    v.kvadr(pant + e * (W - .035), (.022, .018, .060), "Seda", (e, n, (0, 0, 1)), .004)
+    for z in (.385, .165, .105):
+        k(0, -.012, z, .34, .012, .035 if z > .3 else .012, "Kov", .001)
+
+    def modul(x, z, poly_, paka):
+        w = .018 * poly_ - .0006
+        k(x, -.042, z, w, .048, .086, "Bila", .002); k(x, -.072, z, w, .016, .046, "Bila", .0015)
+        k(x, -.083, z + .004, w - .006, .009, .020, paka, .0015); k(x, -.0815, z - .014, .006, .002, .006, "Zelena" if paka == "Cerna" else "Seda", 0)
+        for i in range(poly_):
+            xx = x - .009 * (poly_ - 1) + .018 * i
+            for zz in (z + .037, z - .037):
+                v.valec((xx, -.064, zz), (xx, -.0675, zz), .0035, "Kov", seg=10); k(xx, -.0682, zz, .0048, .0008, .0009, "Cerna", 0)
+
+    z = .385
+    XS, XR = -.130, -.080                                                       # hlavní vypínač, chránič (L vlevo, N vpravo)
+    modul(XS, z, 2, "Cervena"); modul(XR, z, 2, "Cerna")
+    k(XR + .011, -.082, z + .030, .008, .006, .008, "Zluta", .001)               # testovací tlačítko chrániče
+    jx = [-.035 + .0182 * i for i in range(6)]
+    for x in jx:
+        modul(x, z, 1, "Cerna")
+    nz, pez = .165, .105
+    k(-.07, -.028, nz, .150, .020, .016, "Modra"); k(.07, -.028, pez, .150, .020, .016, "Zelena")
+    for x0, zz in ((-.07, nz), (.07, pez)):
+        k(x0, -.040, zz, .140, .008, .009, "Med", .001)
+        for i in range(8):
+            v.valec((x0 - .06 + .017 * i, -.044, zz), (x0 - .06 + .017 * i, -.047, zz), .0032, "Kov", seg=8)
+
+    def zaobli(body, r=.014):
+        P = [np.array(b, float) for b in body]; out = [P[0]]
+        for a, b, c in zip(P, P[1:], P[2:]):
+            u, w_ = a - b, c - b; lu, lw = np.linalg.norm(u), np.linalg.norm(w_); rr = min(r, lu * .45, lw * .45)
+            s0, s1 = b + u / lu * rr, b + w_ / lw * rr
+            out += [(1 - t) ** 2 * s0 + 2 * (1 - t) * t * b + t * t * s1 for t in np.linspace(0, 1, 6)]
+        return out + [P[-1]]
+
+    def drat(barva, body, r=.0028):
+        pts = zaobli(body)
+        if barva != "PE":
+            v.had(pts, r, barva, 7); return
+        ujeto = 0.0                                                             # žlutozelená: střídání po 14 mm
+        for a, b in zip(pts, pts[1:]):
+            L = np.linalg.norm(b - a); kusu = max(1, int(L / .007) + 1)
+            for i in range(kusu):
+                p0, p1 = a + (b - a) * i / kusu, a + (b - a) * (i + 1) / kusu
+                v.valec(p0, p1, r, "Zluta" if int((ujeto + L * (i + .5) / kusu) / .014) % 2 else "Zelena", seg=7)
+            ujeto += L
+
+    top, bot, Y = z + .037, z - .037, -.052
+    # přívod zdola: L a N vlevo nahoru na hlavní vypínač, PE na svorkovnici PE
+    drat("Hneda", [(-.170, Y, .012), (-.170, Y, .465), (XS - .009, Y, .465), (XS - .009, -.060, top)], .0034)
+    drat("Modra", [(-.155, Y, .012), (-.155, Y, .452), (XS + .009, Y, .452), (XS + .009, -.060, top)], .0034)
+    drat("PE", [(-.140, -.030, .012), (-.140, -.030, .075), (.02, -.030, .075), (.02, -.042, pez)], .0034)
+    # vypínač -> chránič
+    for dx, barva, hl in ((-.009, "Hneda", .0), (.009, "Modra", .014)):
+        drat(barva, [(XS + dx, -.060, bot), (XS + dx, -.060, .325 - hl), (-.105 + dx, -.040, .325 - hl), (-.105 + dx, -.040, .470 - hl), (XR + dx, -.040, .470 - hl), (XR + dx, -.060, top)], .0032)
+    # chránič -> hřebenová lišta (L) a svorkovnice N
+    drat("Hneda", [(XR - .009, -.060, bot), (XR - .009, -.060, .318), (jx[0], -.060, .318), (jx[0], -.060, bot)], .0032)
+    k((jx[0] + jx[-1]) / 2, -.062, bot - .006, jx[-1] - jx[0] + .010, .006, .007, "Med", .001)
+    drat("Modra", [(XR + .009, -.060, bot), (XR + .009, -.050, .25), (-.130, -.050, .21), (-.130, -.046, nz)], .0032)
+    # čtyři obvody (dva jističe jsou rezerva): L z jističe, N a PE ze svorkovnic, vývodkami dolů
+    for i in range(4):
+        xv = .075 + .030 * i; zh = .490 - .014 * i
+        drat("Hneda", [(jx[i], -.060, top), (jx[i], -.050, zh), (xv + .008, -.050, zh), (xv + .008, -.040, .012)])
+        drat("Modra", [(-.096 + .034 * i, -.046, nz), (-.096 + .034 * i, -.046, .200 + .012 * i), (xv, -.046, .200 + .012 * i), (xv, -.040, .012)])
+        drat("PE", [(.044 + .017 * i, -.046, pez), (.044 + .017 * i, -.024, .070 - .008 * i), (xv - .008, -.024, .070 - .008 * i), (xv - .008, -.036, .012)])
+        v.valec((xv, -.038, -.016), (xv, -.038, .014), .013, "Seda", seg=16, hrana=.002)
+        v.valec((xv, -.038, -.050), (xv, -.038, -.014), .008, "Cerna", seg=12)
+    v.valec((-.155, -.045, -.016), (-.155, -.045, .014), .019, "Seda", seg=18, hrana=.002)
+    v.valec((-.155, -.045, -.060), (-.155, -.045, -.014), .012, "Cerna", seg=14)
+    return v
+
+
 def udelej():
     V = [hrot("Hrot_R", "_r", "Cervena"), hrot("Hrot_L", "_l", "Cerna"), vodic("Vodic_R", "_r", "Drevo"), vodic("Vodic_L", "_l", "Modra")]
-    c = np.array(VECI["multimetr"]["bod"]); v = Vec("Multimetr", "_l").kvadr(c, (.076, .030, .150), "Zluta", hrana=.007).kvadr(c + [0, .0135, 0], (.062, .008, .134), "Cerna").kvadr(c + [0, .018, .040], (.050, .003, .036), "Displej", hrana=.001).valec(c + [0, .015, -.008], c + [0, .023, -.008], .017, "Seda", hrana=.002).kvadr(c + [0, .024, -.008], (.005, .003, .026), "Bila", hrana=0)
-    for x in (-.018, 0, .018): v.valec(c + [x, .014, -.052], c + [x, .020, -.052], .0055, "Cervena" if x else "Seda", seg=10)
-    V.append(v); o = j_(OSA_SROUB); g = np.array(VECI["sroubovak"]["bod"]); V.append(Vec("Sroubovak", "_r").valec(g - o * .045, g + o * .050, .0145, "Tyrkys", .0135, hrana=.004, seg=8).valec(g + o * .046, g + o * .064, .0105, "Cerna", .007, hrana=.001).valec(g + o * .06, g + o * .195, .0032, "Kov", seg=8).valec(g + o * .195, g + o * .205, .0032, "Kov", .001, seg=8))
+    V.append(multimetr()); o = j_(OSA_SROUB); g = np.array(VECI["sroubovak"]["bod"]); V.append(Vec("Sroubovak", "_r").valec(g - o * .045, g + o * .050, .0145, "Tyrkys", .0135, hrana=.004, seg=8).valec(g + o * .046, g + o * .064, .0105, "Cerna", .007, hrana=.001).valec(g + o * .06, g + o * .195, .0032, "Kov", seg=8).valec(g + o * .195, g + o * .205, .0032, "Kov", .001, seg=8))
     g = np.array(VECI["kleste"]["bod"]); V.append(Vec("Kleste", "_r").valec(g + [-.013, .0, -.060], g + [-.006, 0, .062], .0075, "Cervena", hrana=.002).valec(g + [.016, .0, -.060], g + [.006, 0, .062], .0075, "Cervena", hrana=.002).valec(g + [0, -.007, .070], g + [0, .007, .070], .016, "Kov", hrana=.001).kvadr(g + [0, 0, .102], (.020, .010, .056), "Kov"))
     g = np.array(VECI["vrtacka"]["bod"]); z = g + [.03, 0, .083]; V.append(Vec("Vrtacka", "_r").valec(g + [-.004, 0, -.058], g + [.006, 0, .060], .0165, "Cerna", .018, hrana=.003).kvadr(g + [.010, 0, -.078], (.098, .062, .042), "Cerna", hrana=.006).kvadr(g + [.010, 0, -.054], (.080, .052, .012), "Tyrkys").valec(z + [-.082, 0, 0], z + [.060, 0, 0], .033, "Tyrkys", .031, hrana=.007, seg=18).valec(z + [.056, 0, 0], z + [.078, 0, 0], .027, "Cerna", .024).valec(z + [.076, 0, 0], z + [.118, 0, 0], .020, "Cerna", .013, hrana=.002).valec(z + [.116, 0, 0], z + [.205, 0, 0], .0035, "Kov", .003, seg=8).kvadr(g + [.026, 0, .030], (.012, .012, .026), "Cervena"))
     c = np.array(VECI["mobil"]["bod"]); V.append(Vec("Mobil", "_r").kvadr(c, (.072, .009, .152), "Cerna", hrana=.004).kvadr(c + [0, .0045, 0], (.066, .001, .144), "Obraz", hrana=0))
@@ -80,7 +223,7 @@ def udelej():
     z = Vec("Zebrik"); y = -.37
     for x in (-.215, .215): z.kvadr((x, y, 1.90), (.026, .06, 3.80), "Kov", hrana=.004)
     for k in range(13): z.valec((-.21, y, .15 + .28 * k), (.21, y, .15 + .28 * k), .0145, "Kov", seg=10)
-    V.append(z); return [v.hotovo() for v in V]
+    V.append(z); V.append(rozvadec()); return [v.hotovo() for v in V]
 
 
 if __name__ == "__main__":

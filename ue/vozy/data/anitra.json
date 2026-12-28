@@ -165,9 +165,9 @@
      0
     ],
     "trojuhelniku": {
-     "karoserie": 18414,
+     "karoserie": 18410,
      "skla": 1397,
-     "interier": 4974
+     "interier": 14486
     }
    }
   },
@@ -448,7 +448,7 @@
     "trojuhelniku": {
      "karoserie": 4126,
      "skla": 156,
-     "interier": 2988
+     "interier": 14858
     }
    }
   },
@@ -609,7 +609,7 @@
     "trojuhelniku": {
      "karoserie": 16495,
      "skla": 1012,
-     "interier": 4347
+     "interier": 10819
     }
    }
   }
