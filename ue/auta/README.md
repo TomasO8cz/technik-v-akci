@@ -88,3 +88,10 @@ python3 nastroje/dodavka.py           # kabina dodávky
 python3 nastroje/zkontroluj.py
 python3 nastroje/zebricek.py "6. rm_zn_typ_dr_kat_2026_06.csv"
 ```
+
+## Kabiny ostatních aut a kamionů se zapečeným světlem (`kabiny_hd/`)
+
+Vnitřek 20 osobních aut a 3 kamionů se zapečeným světlem (512 px na vůz, 5 až 9 tisíc trojúhelníků), vhodný pro pohled zevnitř. Modely v provozu se nemění a hráč dnes tyto vozy zevnitř nevidí (jezdí dodávkou), takže **není potřeba je importovat, dokud hra nějaký takový pohled nemá**; zbytečně by zabíraly paměť.
+
+- Výroba: `python3 nastroje/zapect_kabiny.py [id…]`, textury `textury/kabina_<id>.png`, materiály `dodavka/materialy_int.json`.
+- Import (nevyzkoušený): `import_kabiny.py` po `vozy/import_int.py`. Vznikne `/Game/Auta/Kabiny/SM_<id>_kabina_hd` se stejným počátkem jako auto; volant a ručička zůstávají stávající.

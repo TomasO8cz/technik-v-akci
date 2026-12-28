@@ -70,7 +70,7 @@ def bez_skel(telo):
     return T
 
 
-def zapec(ob, oko, px=1024, vzorky=96):
+def zapec(ob, oko, px=1024, vzorky=96, cil=None):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.max_bounces = 5; sc.cycles.samples = vzorky
     w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
@@ -104,11 +104,12 @@ def zapec(ob, oko, px=1024, vzorky=96):
     idx = ndimage.distance_transform_edt(~al, return_distances=False, return_indices=True)
     v = np.clip(rgb[idx[0], idx[1]] / SILA, 0, 1)
     v = np.where(v <= .0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - .055)
-    os.makedirs(TEX, exist_ok=True)
-    Image.fromarray((v[::-1] * 255 + .5).astype(np.uint8)).save(os.path.join(TEX, "dodavka_svetlo.png"))
+    cil = cil or os.path.join(TEX, "dodavka_svetlo.png")
+    os.makedirs(os.path.dirname(cil), exist_ok=True)
+    Image.fromarray((v[::-1] * 255 + .5).astype(np.uint8)).save(cil)
 
 
-def herni(m, nazev):
+def herni(m, nazev, svetlo=None):
     """Materiál tak, jak ho složí hra: barva * detail * zapečené světlo (kov: fresnel)."""
     v = CFG["materialy"].get(nazev)
     if not v:
@@ -140,7 +141,7 @@ def herni(m, nazev):
     elif v.get("sviti"):
         em.inputs["Strength"].default_value = v["sviti"]
     else:
-        res = nasob(res, tex(os.path.join(TEX, "dodavka_svetlo.png"), "UVSvetlo"))
+        res = nasob(res, tex(svetlo or os.path.join(TEX, "dodavka_svetlo.png"), "UVSvetlo"))
         em.inputs["Strength"].default_value = SILA * CFG["sila_svetla"]
     nt.links.new(res, em.inputs["Color"])
 

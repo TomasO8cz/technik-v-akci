@@ -192,6 +192,7 @@ def kabina(M, typ, xc_predek, lod=0):
     if lod:
         return None
     # interiér
+    M.interier_od = len(M.f)                     # od této plochy jsou díly kabiny (zapect_kabiny.py)
     zf = P["zf"]
     vz = (0, 0, 1)
     M.quad((xb + 0.04, -w + 0.04, zf), (celo(zf) - 0.05, -w + 0.04, zf), (celo(zf) - 0.05, w - 0.04, zf),
