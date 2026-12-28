@@ -116,6 +116,24 @@
    ],
    "drsnost": 0.2,
    "kov": 0
+  },
+  "M_Hneda": {
+   "barva": [
+    0.16,
+    0.06,
+    0.025
+   ],
+   "drsnost": 0.45,
+   "kov": 0
+  },
+  "M_Zelena": {
+   "barva": [
+    0.02,
+    0.34,
+    0.07
+   ],
+   "drsnost": 0.45,
+   "kov": 0
   }
  },
  "modely": {
@@ -123,6 +141,7 @@
    "soubor": "rekvizity/SM_Hrot_R.fbx",
    "sloty": [
     "M_Cervena",
+    "M_Cerna",
     "M_Kov"
    ],
    "kost": "hand_r"
@@ -156,8 +175,8 @@
    "sloty": [
     "M_Zluta",
     "M_Cerna",
-    "M_Displej",
     "M_Seda",
+    "M_Displej",
     "M_Bila",
     "M_Cervena"
    ],
@@ -254,6 +273,22 @@
    "soubor": "rekvizity/SM_Zebrik.fbx",
    "sloty": [
     "M_Kov"
+   ],
+   "kost": null
+  },
+  "SM_Rozvadec": {
+   "soubor": "rekvizity/SM_Rozvadec.fbx",
+   "sloty": [
+    "M_Bila",
+    "M_Seda",
+    "M_Kov",
+    "M_Cervena",
+    "M_Cerna",
+    "M_Zelena",
+    "M_Zluta",
+    "M_Modra",
+    "M_Med",
+    "M_Hneda"
    ],
    "kost": null
   }
