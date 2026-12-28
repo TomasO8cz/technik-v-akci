@@ -26,8 +26,8 @@ def task(fbx_or_png, folder, name, options=None):
     return lib.load_asset(folder + "/" + name)
 
 
-def textura(name, druh):
-    t = task(os.path.join(SRC, "textury", name + ".png"), DST + "/Textury", name)
+def textura(name, druh, src=SRC):
+    t = task(os.path.join(src, "textury", name + ".png"), DST + "/Textury", name)
     if druh == "normala":
         t.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
         t.set_editor_property("srgb", False)
@@ -113,9 +113,56 @@ def instance(name, parent):
     return mi
 
 
+def sit(fbx, folder, name):
+    ui = unreal.FbxImportUI()
+    ui.set_editor_property("automated_import_should_detect_type", False)
+    ui.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_STATIC_MESH)
+    ui.set_editor_property("import_materials", False)
+    ui.set_editor_property("import_textures", False)
+    d = ui.get_editor_property("static_mesh_import_data")
+    d.set_editor_property("normal_import_method", unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
+    d.set_editor_property("generate_lightmap_u_vs", False)             # jinak přepíše UV kanál 1 s atlasem
+    d.set_editor_property("combine_meshes", False)
+    return task(fbx, folder, name, ui)
+
+
+def nastav(mesh, base, svetlo, cfg, rodice):
+    """Každému slotu sítě přiřadí instanci materiálu podle cfg (materialy_int.json)."""
+    for i, slot in enumerate(mesh.get_editor_property("static_materials")):
+        slot_name = str(slot.get_editor_property("imported_material_slot_name")).split(".")[0]
+        v = cfg["materialy"].get(slot_name)
+        if not v:
+            unreal.log_warning("Interiér: %s neznámý slot %s" % (base, slot_name))
+            continue
+        rezim = "chrom" if v.get("chrom") else "sviti" if v.get("sviti") else "svetlo"
+        mi = instance("MI_%s_%s" % (base, slot_name) if rezim == "svetlo" else "MI_int_" + slot_name, rodice[rezim])
+        mel.set_material_instance_vector_parameter_value(mi, "Color", lin(v["barva"]))
+        sc = lambda n, x: mel.set_material_instance_scalar_parameter_value(mi, n, x)
+        tx = lambda n, t: mel.set_material_instance_texture_parameter_value(mi, n, t)
+        sc("Rough", v["drsnost"])
+        sc("Opakovani", v.get("opakovani", 1))
+        tx("Detail", textura(v["detail"], "detail") if v.get("detail") else
+           lib.load_asset("/Engine/EngineResources/WhiteSquareTexture"))
+        if rezim == "chrom":
+            sc("Stred", v["chrom"][0]); sc("Okraj", v["chrom"][1])
+        elif rezim == "sviti":
+            sc("Glow", v["sviti"])
+        else:
+            tx("Svetlo", svetlo)
+            sc("SilaSvetla", 2.0 * cfg["sila_svetla"])
+            if v.get("normala"):
+                tx("Normala", textura(v["normala"], "normala")); sc("NormalaSila", 1.0)
+        mel.update_material_instance(mi)
+        lib.save_loaded_asset(mi)
+        mesh.set_material(i, mi)
+
+
+def rodicovske():
+    return {r: material("M_Int_" + r, r) for r in ("svetlo", "sviti", "chrom")}
+
+
 def main():
-    rodice = {r: material("M_Int_" + r, r) for r in ("svetlo", "sviti", "chrom")}
-    bila = lib.load_asset("/Engine/EngineResources/WhiteSquareTexture")
+    rodice = rodicovske()
     hotovo = 0
     for vozidlo in KATALOG:
         for part in vozidlo["clanky"]:
@@ -127,44 +174,12 @@ def main():
             if not os.path.exists(os.path.join(SRC, "textury", atlas + ".png")):
                 continue                                                       # vůz zatím bez zapečeného světla
             svetlo = textura(atlas, "svetlo")
-            ui = unreal.FbxImportUI()
-            ui.set_editor_property("automated_import_should_detect_type", False)
-            ui.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_STATIC_MESH)
-            ui.set_editor_property("import_materials", False)
-            ui.set_editor_property("import_textures", False)
-            d = ui.get_editor_property("static_mesh_import_data")
-            d.set_editor_property("normal_import_method", unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
-            d.set_editor_property("generate_lightmap_u_vs", False)             # jinak přepíše UV kanál 1 s atlasem
-            d.set_editor_property("combine_meshes", False)
-            mesh = task(os.path.join(SRC, rel), DST + "/detail", "SM_" + base, ui)
-            for i, slot in enumerate(mesh.get_editor_property("static_materials")):
-                slot_name = str(slot.get_editor_property("imported_material_slot_name")).split(".")[0]
-                v = CFG["materialy"].get(slot_name)
-                if not v:
-                    unreal.log_warning("Interiér: %s neznámý slot %s" % (base, slot_name))
-                    continue
-                rezim = "chrom" if v.get("chrom") else "sviti" if v.get("sviti") else "svetlo"
-                mi = instance("MI_%s_%s" % (base, slot_name) if rezim == "svetlo" else "MI_int_" + slot_name, rodice[rezim])
-                mel.set_material_instance_vector_parameter_value(mi, "Color", lin(v["barva"]))
-                sc = lambda n, x: mel.set_material_instance_scalar_parameter_value(mi, n, x)
-                tx = lambda n, t: mel.set_material_instance_texture_parameter_value(mi, n, t)
-                sc("Rough", v["drsnost"])
-                sc("Opakovani", v.get("opakovani", 1))
-                tx("Detail", textura(v["detail"], "detail") if v.get("detail") else bila)
-                if rezim == "chrom":
-                    sc("Stred", v["chrom"][0]); sc("Okraj", v["chrom"][1])
-                elif rezim == "sviti":
-                    sc("Glow", v["sviti"])
-                else:
-                    tx("Svetlo", svetlo)
-                    if v.get("normala"):
-                        tx("Normala", textura(v["normala"], "normala")); sc("NormalaSila", 1.0)
-                mel.update_material_instance(mi)
-                lib.save_loaded_asset(mi)
-                mesh.set_material(i, mi)
+            mesh = sit(os.path.join(SRC, rel), DST + "/detail", "SM_" + base)
+            nastav(mesh, base, svetlo, CFG, rodice)
             lib.save_loaded_asset(mesh)
             hotovo += 1
     unreal.log("Interiér se zapečeným světlem: %d článků" % hotovo)
 
 
-main()
+if not globals().get("JEN_FUNKCE"):            # auta/import_dodavka.py si bere jen funkce
+    main()

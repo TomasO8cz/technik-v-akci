@@ -66,11 +66,16 @@ a přidat kameru na `ue_kamera_od_korene_actoru_cm` (relativně ke `Box`, FOV 80
 zůstane viditelná, zevnitř se její jednostranné plochy neukazují; kdyby byl materiál oboustranný, v pohledu
 zevnitř ji skrýt. V HTML je dodávka hráče model `transporter`, ten kabinu už má.
 
-### Zblízka se zapečeným světlem (rozpracováno)
+### Hráčova dodávka zblízka se zapečeným světlem
 
-`nastroje/zapect.py` vyrobí `dodavka/dodavka_kabina_hd.fbx` (sražené hrany, asi 12 tisíc ploch, UV1 = atlas), `textury/dodavka_svetlo.png` a náhled. Materiály v `dodavka/materialy_int.json`, stejná pravidla jako u vozů MHD (při importu vypnout Generate Lightmap UVs).
+Hráč jezdí modelem `transporter`, proto se přestavuje jeho kabina (ne nouzová `dodavka_kabina.fbx`).
 
-**Chybí:** importní skript pro Unreal, obsah kabiny (vybavení elektrikáře, strukturované sedačky a palubka) a kabiny osobních aut a kamionů. Do hry zatím nezapojovat, proti úvodnímu filmu je pořád chudá.
+- `dodavka/transporter_kabina_hd.fbx`: kabina se sraženými hranami (asi 28 tisíc ploch, UV1 = atlas `textury/dodavka_svetlo.png`) a s vybavením elektrikáře: kufr, multimetr se sondami, přilba, svinuté kabely, zakázkový list, šroubováky, mapa na obrazovce a tlačítka.
+- `dodavka/transporter_bez_kabiny.fbx`: stejná karoserie bez vnitřku.
+- Import: po `vozy/import_int.py` spustit v editoru `import_dodavka.py` (**v Unrealu nevyzkoušeno**).
+- Ve hře: v `ATVACar::BuildModel` použít pro hráče `SM_transporter_bez_kabiny` místo `SM_transporter` a k `Body` přidat `SM_transporter_kabina_hd` (poloha i rotace nulové). Provoz dál jezdí s `SM_transporter`.
+
+Přestavět: `python3 nastroje/zapect.py [--nahled out.png]`. Chybí ruce řidiče na volantu.
 
 ## Přestavba
 

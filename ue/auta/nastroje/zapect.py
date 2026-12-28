@@ -1,6 +1,7 @@
-"""python3 zapect.py [--nahled out.png]: kabina dodávky zblízka se sraženými hranami a zapečeným světlem.
+"""python3 zapect.py [--nahled out.png]: kabina hráčovy dodávky (transporter) zblízka se zapečeným světlem.
 
-Výstup: ../dodavka/dodavka_kabina_hd.fbx (cm; UVMap = 1 UV = 1 m, UVSvetlo = atlas) a ../textury/dodavka_svetlo.png
+Výstup: ../dodavka/transporter_kabina_hd.fbx (cm; UVMap = 1 UV = 1 m, UVSvetlo = atlas),
+../dodavka/transporter_bez_kabiny.fbx (stejná karoserie jako transporter.fbx bez vnitřku) a ../textury/dodavka_svetlo.png
 (1024, sRGB, hodnota 1.0 = SILA světla). Barvy a režimy materiálů: ../dodavka/materialy_int.json."""
 import sys, os, json, math
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -11,11 +12,18 @@ from mathutils import Vector
 from scipy import ndimage
 from PIL import Image
 import export as E
-import dodavka as D
+import karoserie as K
+import modely
+import interier as I
+from sit import Mesh
+import vybaveni as V
+E.MATERIALY.update(V.MATERIALY)
 
 TEX = os.path.join(HERE, "..", "textury")
 TEXV = os.path.join(HERE, "..", "..", "vozy", "textury")        # látka a podlaha jsou společné s vozy
-FBX = os.path.join(HERE, "..", "dodavka", "dodavka_kabina_hd.fbx")
+FBX = os.path.join(HERE, "..", "dodavka", "transporter_kabina_hd.fbx")
+FBX_KAR = os.path.join(HERE, "..", "dodavka", "transporter_bez_kabiny.fbx")
+P = next(q for q in modely.VSECHNA if q["id"] == "transporter")
 CFG = json.load(open(os.path.join(HERE, "..", "dodavka", "materialy_int.json"), encoding="utf-8"))
 SILA = 2.0
 
@@ -26,8 +34,17 @@ def vyber(ob):
 
 
 def postav():
-    """Kabina se sraženými hranami a druhou sadou UV."""
-    M, info = D.kabina()
+    """Kabina se sraženými hranami a druhou sadou UV. Vrací i karoserii bez vnitřku."""
+    telo, _, _, _, kab = K.postav(P, 0)
+    M = Mesh()
+    M.add(kab["sit"])
+    a = K.Auto(P)
+    # posun z výpočtových souřadnic do souřadnic hotového modelu zjistíme z polohy oka
+    xs = P["L"] - P["okna"][0]
+    posun = kab["oko"][0] - (xs + .09)
+    zf = a.spodek(P["L"] / 2) + .14
+    xc = P["L"] - P["cowl"][0]
+    V.vybaveni(M, xc + posun, a.pas(xc - .2), xs + posun, -.37, zf + .405)
     ob = E.objekt(M, "dodavka_kabina_hd", 100)
     vyber(ob)
     ob.data.attributes.remove(ob.data.attributes["custom_normal"])
@@ -41,10 +58,19 @@ def postav():
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.002)
     bpy.ops.object.mode_set(mode="OBJECT")
-    return ob, info
+    return ob, kab, telo
 
 
-def zapec(ob, px=1024, vzorky=96):
+def bez_skel(telo):
+    T = Mesh()
+    T.add(telo)
+    ok = [not m.startswith("sklo") for m in T.m]
+    T.f = [f for f, k in zip(T.f, ok) if k]
+    T.m = [m for m, k in zip(T.m, ok) if k]
+    return T
+
+
+def zapec(ob, oko, px=1024, vzorky=96):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.max_bounces = 5; sc.cycles.samples = vzorky
     w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
@@ -59,7 +85,7 @@ def zapec(ob, px=1024, vzorky=96):
         o = bpy.data.objects.new("l", L); sc.collection.objects.link(o); o.location = poloha
         o.rotation_euler = Vector(smer).to_track_quat("-Z", "Y").to_euler()
     svetlo("SUN", (0, 0, 500), (-.75, -.35, -.55), (1.0, .76, .48), 2.4, .3)        # nízké teplé slunce čelním sklem
-    svetlo("AREA", (60, 0, 200), (0, 0, -1), (1.0, .88, .70), 6e4, 25)              # stropní světlo
+    svetlo("AREA", (oko[0] + 15, 0, oko[2] + 25), (0, 0, -1), (1.0, .88, .70), 6e4, 25)              # stropní světlo
     img = bpy.data.images.new("svetlo", px, px, alpha=True, float_buffer=True)
     img.generated_color = (0, 0, 0, 0)
     for m in ob.data.materials:
@@ -121,31 +147,31 @@ def herni(m, nazev):
 
 def main():
     E.reset()
-    ob, info = postav()
+    ob, kab, telo = postav()
     print("kabina HD", len(ob.data.polygons), "ploch")
-    zapec(ob)
+    E.objekt(bez_skel(telo), "prekazka", 100)
+    zapec(ob, kab["oko"] * 100)
     ob.data.uv_layers.active_index = 0
     E.fbx(ob, FBX)
+    E.reset()
+    E.fbx(E.objekt(telo, "transporter_bez_kabiny", 100), FBX_KAR)
     if "--nahled" not in sys.argv:
         return
     out = sys.argv[sys.argv.index("--nahled") + 1]
     E.reset()
     E.studio(24, res=(1280, 720))
-    ob, info = postav()
+    ob, kab, telo = postav()
     for s in ob.material_slots:
         herni(s.material, s.material.name.split(".")[0])
+    E.objekt(bez_skel(telo), "karoserie", 100)
     # volant a ručička (ve hře samostatné díly)
-    import interier as I
-    from sit import Mesh
     M = Mesh()
-    M.add(I.natoceny(I.volant(.185 * D.MERITKO_VOLANTU), info["volant"], I.SKLON_VOLANTU))
-    M.add(I.natoceny(I.rucicka(uhel=-65), info["rucicka"], I.SKLON_PRISTROJU))
+    M.add(I.natoceny(I.volant(), kab["volant"], I.SKLON_VOLANTU))
+    M.add(I.natoceny(I.rucicka(uhel=-65), kab["rucicka"], I.SKLON_PRISTROJU))
     E.objekt(M, "volant", 100)
-    for o in bpy.data.objects:
-        if o.type == "LIGHT":
-            o.data.energy *= 1.0
-    oko = info["oko"] * 100
+    oko = kab["oko"] * 100
     E.zaber(out, tuple(oko), (oko[0] + 300, oko[1] - 75, oko[2] - 100), lens=17)
+    E.zaber(out[:-4] + "_vpravo.png", tuple(oko), (oko[0] + 90, oko[1] - 200, oko[2] - 140), lens=17)
 
 
 if __name__ == "__main__":
