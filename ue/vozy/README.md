@@ -40,7 +40,7 @@ Měch mezi články je samostatný díl, viz Kloub. Data pro nastupování a ch�
 Rozmístění sedadel a tyčí je zjednodušené podle typu (výšky podlah, počet sedadel vedle sebe, schody a sníženou podlahu mají podle skutečnosti), není to přesný zasedací plán. Rozvržení je v `nastroje/interiery.py`.
 
 ## Interiér se zapečeným světlem
-**Stav 25. 12. 2026:** zapečeno 18 z 27 typů (všechny s `textury/<id>…_svetlo.png`). Chybí 45T, Anitra, Vario LFR.E, Vario LF2R.E, KT8D5R.N2, KT8D5N, K3R-N, NS 18 a Urbanway 18; ty mají dosavadní interiér a `import_int.py` je přeskočí. Dopéct: `PY=<python s bpy> nastroje/interiery_vse.sh 45t anitra variolf variolf2 kt8 kt8n k3rn ns18 uw18` (asi 1 až 4 min na vůz).
+**Stav 28. 12. 2026:** zapečeno všech 27 typů. Stanoviště řidiče je nové: světlý šikmý pult s tlačítky, obrazovky v rámečcích, u šalin ovladač jízdy, u autobusů a trolejbusů volant. Kolize, sedadla ani formát souborů se neměnily, `import_int.py` se spouští stejně.
 
 Sedadla mají zaoblené skořepiny a polstry, ohýbaná madla, závěsná poutka, patky tyčí a rámečky svítidel. Rozměry, sedadla a `pohyb.json` se nemění.
 
