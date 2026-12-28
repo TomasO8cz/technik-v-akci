@@ -29,6 +29,22 @@ export function nactiFilmyKapitol() {
   const url = ([off, len], type) => URL.createObjectURL(new Blob([bajty(b64.substring((off / 3) * 4, Math.ceil((off + len) / 3) * 4)).subarray(0, len)], { type }));
   return { filmy, klienti, zdroje: (id) => filmy[id] && { film: url(filmy[id].film, 'video/mp4'), obrazek: url(filmy[id].obrazek, 'image/jpeg'), titulky: filmy[id].titulky } };
 }
+// studijní zápisy: text, obrázky i PDF a Word se rozbalují až na požádání
+export function nactiZapisnik() {
+  const text = (id) => { const el = document.getElementById(id); if (!el) return null; const t = el.textContent; el.textContent = ''; return t; };
+  const bajty = (b64) => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+  const i = text('d-zapidx'), b64 = text('d-zapis');
+  if (!i || !b64) return null;
+  const { kapitoly, obrazky } = JSON.parse(new TextDecoder().decode(bajty(i)));
+  const kus = ([off, len]) => bajty(b64.substring((off / 3) * 4, Math.ceil((off + len) / 3) * 4)).subarray(0, len);
+  const url = (o, type) => URL.createObjectURL(new Blob([kus(o)], { type }));
+  const obr = new Map();
+  return {
+    zapis: (id) => kapitoly[id] && JSON.parse(new TextDecoder().decode(kus(kapitoly[id].text))),
+    obrazek: (jm) => { if (!obr.has(jm) && obrazky[jm]) obr.set(jm, url(obrazky[jm], 'image/webp')); return obr.get(jm); },
+    soubor: (id, druh) => url(kapitoly[id][druh], druh === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
+  };
+}
 // namluvené repliky se rozbalují až po jedné, když zazní
 function hlasy() {
   const text = (id) => { const el = document.getElementById(id); const t = el.textContent; el.textContent = ''; return t; };

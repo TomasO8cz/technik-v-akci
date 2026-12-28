@@ -1,7 +1,7 @@
 // Technik v akci – 3D hra v prohlížeči. Spuštění, herní smyčka a propojení částí.
 import * as THREE from 'three';
 import WORKER from 'virtual:worker';
-import { nactiData, nactiFilm, nactiFilmyKapitol } from './core/data.js';
+import { nactiData, nactiFilm, nactiFilmyKapitol, nactiZapisnik } from './core/data.js';
 import { gunzip } from './core/bin.js';
 import { dekodujMesto, T_AUTO, T_MOST, T_TUNEL, T_VPRED, T_VZAD } from './core/mesto.js';
 import { input, initInput, stisk, gamepad } from './core/input.js';
@@ -157,6 +157,7 @@ async function start() {
   const poUvodu = new Promise((r) => { uvodKonec = () => { G.uvodBezi = false; r(); }; });
   try {
     G.filmy = nactiFilmyKapitol();
+    G.zapisnik = nactiZapisnik();
     // při načítání běží film k 1. kapitole (Židenice), po něm tichá čekací smyčka
     G.film = { ...G.filmy.zdroje('06-zidenice'), ...(await nactiFilm()) };
     G.uvodBezi = true;

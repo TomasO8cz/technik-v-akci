@@ -4,6 +4,7 @@
 Data ostatních vláken se jen čtou v jejich formátech (viz spolecne.VETVE).
 """
 import gzip
+import io
 import json
 import math
 import os
@@ -157,6 +158,41 @@ def obsah():
     gz("obsah.bin", {"hra": index.get("hra"), "kapitoly": kapitoly, "minihry": minihry})
 
 
+def zapisnik():
+    """Studijní zápisy kapitol (ue/obsah/zapisnik): text a obrázky do hry, PDF a Word ke stažení. Bez řešení otázek."""
+    from PIL import Image
+    data, kapitoly, obrazky = bytearray(), {}, {}
+
+    def pridej(b):                      # zarovnání na 3 bajty, ať jde z base64 vyříznout jen jeden soubor
+        off = len(data)
+        data.extend(b)
+        data.extend(b"\0" * (-len(data) % 3))
+        return [off, len(b)]
+
+    def cti(cesta):
+        return git_bytes("obsah", "ue/obsah/zapisnik/" + cesta)
+
+    for cesta in git_ls("obsah", "ue/obsah/zapisnik"):
+        jmeno = os.path.basename(cesta)
+        if not jmeno.endswith(".json") or jmeno == "index.json":
+            continue
+        z = json.loads(cti(jmeno))
+        for t in z["temata"]:
+            o = t.get("obrazek", {}).get("soubor")
+            if o and o not in obrazky:
+                buf = io.BytesIO()
+                Image.open(io.BytesIO(cti(o))).convert("RGB").save(buf, "WEBP", quality=82, method=6)
+                obrazky[o] = pridej(buf.getvalue())
+        for q in z.get("otazky", []):
+            q.pop("spravna", None)
+            q.pop("vysvetleni", None)
+        kapitoly[z["id"]] = {"text": pridej(json.dumps(z, ensure_ascii=False, separators=(",", ":")).encode()),
+                             "pdf": pridej(cti(z["pdf"])), "docx": pridej(cti(z["docx"]))}
+    open(os.path.join(BUILD, "zapis.bin"), "wb").write(bytes(data))
+    open(os.path.join(BUILD, "zapis.json"), "w", encoding="utf-8").write(json.dumps({"kapitoly": kapitoly, "obrazky": obrazky}))
+    print(f"zápisník: {len(kapitoly)} kapitol, {len(obrazky)} obrázků, {len(data) / 1e6:.2f} MB")
+
+
 def zast():
     try:
         z = json.loads(git_text("zastavky", "ue/zastavky/zastavky.geojson"))
@@ -280,6 +316,7 @@ def main():
     filmy_kapitol()
     mhd()
     obsah()
+    zapisnik()
     zast()
     media(open(os.path.join(BUILD, "obsah.bin"), "rb").read())
 

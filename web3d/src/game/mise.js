@@ -5,6 +5,7 @@ import { save, uloz } from '../core/save.js';
 import { input, stisk } from '../core/input.js';
 import { hrajKrok, zkouska, mTopologie, html } from './minihry.js';
 import { textKarty } from './vyklad.js';
+import { studijniZapis } from './zapisnik.js';
 import { Postava } from '../entities/character.js';
 import { spustKapitolu } from '../ui/uvod.js';
 
@@ -296,6 +297,7 @@ export class Mise {
       const obsah = () => {
         det.append(
           html('p', k.popis || k.tema),
+          this.hotova(k) && G.zapisnik ? studijniZapis(G, k) : el('p', { class: 'pozn' }, 'Celý studijní zápis (i jako PDF a Word) se tu objeví po dokončení kapitoly.'),
           el('div', { class: 'tlacitka vlevo' },
             el('button', { class: 'hlavni', onclick: () => { save.kapitola = k.id; uloz(); o.zavri(); const m = this.dalsiMise(k) || k.mise[0]; this.naviguj(m); this.ukol(); if (!this.stav(k).uvod) this.zacni(); } }, 'Vybrat a navigovat'),
             el('button', { onclick: () => { o.zavri(); const m = this.dalsiMise(k) || k.mise[0], p = this.misto(m); save.kapitola = k.id; G.presun(p.x, p.z, m.nazev, true); this.ukol(); } }, 'Přesunout se tam'),
