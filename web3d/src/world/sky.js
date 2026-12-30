@@ -89,6 +89,7 @@ export class Sky {
     this.scene.fog.near = this.dohled * 0.22;
     this.scene.fog.far = this.dohled;
     const noc = U.noc.value;
+    U.jas.value = 0.34 + 0.66 * den;
     this.sun.intensity = 2.1 * smooth(0.0, 0.3, elev) + 0.45 * noc;
     this.sun.color.setRGB(1, 0.94, 0.85).lerp(new THREE.Color(1, 0.6, 0.35), soumrak).lerp(new THREE.Color(0.5, 0.6, 0.9), noc);
     this.hemi.intensity = 0.45 + den * 0.95 + noc * 0.45;

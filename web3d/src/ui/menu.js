@@ -128,7 +128,7 @@ export class Menu {
       return el('label', {}, popis, s);
     };
     o.telo.append(el('div', { class: 'nastaveni' },
-      vyber('Grafika', 'kvalita', [[0, 'úsporná'], [1, 'střední'], [2, 'vysoká']], () => G.velikost()),
+      vyber('Grafika', 'kvalita', [[-1, 'bez grafické karty'], [0, 'úsporná'], [1, 'střední'], [2, 'vysoká']], () => { save.nast.kvalitaZvolena = true; uloz(); G.velikost(); G.hud.zprava('Některé změny grafiky se projeví po novém otevření hry.', 4); }),
       posuv('Hlasitost', 'hlasitost', 0, 1, () => G.audio.hlasitost()),
       vyber('Dabing a hlášení', 'hlasy', [[1, 'zapnuto'], [0, 'vypnuto']]),
       vyber('Denní doba', 'cas', [['den', 'den'], ['vecer', 'podvečer'], ['noc', 'noc'], ['skutecny', 'podle skutečných hodin']]),

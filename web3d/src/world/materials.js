@@ -1,11 +1,22 @@
 // Materiály světa. Fasády (okna, večer svítí), vozovky se značením a koleje se kreslí v shaderu.
 import * as THREE from 'three';
+import { USPORNE } from '../core/vykon.js';
 
-export const U = { noc: { value: 0 }, mokro: { value: 0 } };
+export const U = { noc: { value: 0 }, mokro: { value: 0 }, jas: { value: 1 } };
+// bez grafické karty se nepočítá osvětlení: barvy se jen ztmaví podle denní doby
+const Matny = USPORNE ? THREE.MeshBasicMaterial : THREE.MeshLambertMaterial;
 
 const HS = 'float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n';
 
-function uprav(mat, { atributy = '', varying = '', prirazeni = '', fragment = '', barva = '', emise = '', uniform = {} }) {
+function uprav(mat, { atributy = '', varying = '', prirazeni = '', fragment = '', barva = '', emise = '', uniform = {}, steny = false }) {
+  if (USPORNE) {
+    // místo světel: jas podle dne, u domů ještě podle směru stěny; svítící okna se přičtou k barvě
+    uniform = { ...uniform, uJas: U.jas };
+    fragment += '\nuniform float uJas;\n';
+    barva += steny ? '\n  diffuseColor.rgb *= uJas * vStin; diffuseColor.rgb += emis;' : '\n  diffuseColor.rgb *= uJas;';
+    if (steny) { atributy += '\n#define STENY'; varying += ' varying float vStin;'; prirazeni += ' vStin = 0.78 + 0.22 * abs(normal.x * 0.8 + normal.y * 0.9 + normal.z * 0.3);'; }
+    emise = '';
+  }
   mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniform);
     s.vertexShader = s.vertexShader
@@ -20,7 +31,8 @@ function uprav(mat, { atributy = '', varying = '', prirazeni = '', fragment = ''
   return mat;
 }
 
-export const domy = uprav(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), {
+export const domy = uprav(new Matny({ vertexColors: true, side: THREE.DoubleSide }), {
+  steny: true,
   atributy: 'attribute vec4 auv; attribute vec2 ast;',
   varying: 'varying vec4 vAuv; varying vec2 vAst; varying vec3 vW;',
   prirazeni: 'vAuv = auv; vAst = ast; vW = (modelMatrix * vec4(position,1.0)).xyz;',
@@ -29,6 +41,7 @@ export const domy = uprav(new THREE.MeshLambertMaterial({ vertexColors: true, si
   barva: `
   vec3 emis = vec3(0.0);
   float st = vAst.x;
+  float sid = floor(vAst.y * 4096.0 + 0.5) / 4096.0;   // zaokrouhlené, jinak v softwarovém kreslení zrní
   if (st > -0.5) {
     float u = vAuv.x, v = vAuv.y, L = vAuv.z, H = vAuv.w;
     float fh = 3.1, sp = 2.7; vec2 mn = vec2(0.27, 0.32), mx = vec2(0.73, 0.80);
@@ -36,7 +49,7 @@ export const domy = uprav(new THREE.MeshLambertMaterial({ vertexColors: true, si
     else if (st > 2.5) { sp = 0.0; }
     else if (st > 1.5) { fh = 5.5; sp = 4.5; mn = vec2(0.2, 0.48); mx = vec2(0.8, 0.82); }
     else if (st > 0.5) { fh = 2.8; sp = 3.0; mn = vec2(0.16, 0.34); mx = vec2(0.84, 0.78); }
-    diffuseColor.rgb *= 0.93 + 0.1 * hs(vec2(floor(vAst.y * 977.0), 3.0));
+    diffuseColor.rgb *= 0.93 + 0.1 * hs(vec2(floor(sid * 977.0), 3.0));
     if (sp > 0.0 && L > 2.2) {
       float n = max(1.0, floor((L - 0.5) / sp));
       float cu = clamp(u / L, 0.0, 0.9999) * n; float iu = floor(cu); float fu = fract(cu);
@@ -46,7 +59,7 @@ export const domy = uprav(new THREE.MeshLambertMaterial({ vertexColors: true, si
         float dvere = 0.0;
         if (iv < 0.5) {
           if (st > 3.5) { lo = vec2(0.08, 0.05); hi = vec2(0.92, 0.74); }
-          else if (st < 1.5 && hs(vec2(iu, vAst.y * 91.0)) < 0.13) { lo = vec2(0.3, 0.0); hi = vec2(0.7, 0.74); dvere = 1.0; }
+          else if (st < 1.5 && hs(vec2(iu, sid * 91.0)) < 0.13) { lo = vec2(0.3, 0.0); hi = vec2(0.7, 0.74); dvere = 1.0; }
         }
         float fw = fwidth(cu) * 0.7 + 1e-4, fwv = fwidth(cv) * 0.7 + 1e-4;
         float win = smoothstep(lo.x - fw, lo.x + fw, fu) * (1.0 - smoothstep(hi.x - fw, hi.x + fw, fu))
@@ -54,10 +67,10 @@ export const domy = uprav(new THREE.MeshLambertMaterial({ vertexColors: true, si
         float ram = smoothstep(lo.x - 0.05 - fw, lo.x - 0.05 + fw, fu) * (1.0 - smoothstep(hi.x + 0.05 - fw, hi.x + 0.05 + fw, fu))
                   * smoothstep(lo.y - 0.05 - fwv, lo.y - 0.05 + fwv, fv) * (1.0 - smoothstep(hi.y + 0.05 - fwv, hi.y + 0.05 + fwv, fv));
         float dal = clamp((max(fw, fwv) - 0.22) * 3.0, 0.0, 1.0);
-        float r = hs(vec2(iu + vAst.y * 37.0, iv + vAst.y * 11.0));
+        float r = hs(vec2(iu + sid * 37.0, iv + sid * 11.0));
         vec3 sklo = mix(vec3(0.09, 0.12, 0.17), vec3(0.32, 0.43, 0.58), clamp(fv * 0.6 + r * 0.45 - 0.15, 0.0, 1.0));
         if (abs(fu - (lo.x + hi.x) * 0.5) < 0.014 && dal < 0.3) sklo = vec3(0.8, 0.8, 0.78);
-        if (dvere > 0.5) sklo = mix(vec3(0.22, 0.13, 0.08), vec3(0.16, 0.2, 0.24), step(0.5, hs(vec2(iu, vAst.y))));
+        if (dvere > 0.5) sklo = mix(vec3(0.22, 0.13, 0.08), vec3(0.16, 0.2, 0.24), step(0.5, hs(vec2(iu, sid))));
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.83, 0.82, 0.78), max(ram - win, 0.0) * (1.0 - dal));
         diffuseColor.rgb = mix(diffuseColor.rgb, sklo, mix(win, (hi.x - lo.x) * (hi.y - lo.y), dal));
         float sviti = step(0.6, r) * uNoc;
@@ -80,7 +93,7 @@ export const domy = uprav(new THREE.MeshLambertMaterial({ vertexColors: true, si
 
 const UVK = { atributy: 'attribute vec4 kind;', varying: 'varying vec2 vU2; varying vec4 vKind;', prirazeni: 'vU2 = uv; vKind = kind;' };
 const povrch = (barva, extra = {}) => {
-  const m = uprav(new THREE.MeshLambertMaterial({ color: 0xffffff }), { ...UVK, fragment: HS, barva, ...extra });
+  const m = uprav(new Matny({ color: 0xffffff }), { ...UVK, fragment: HS, barva, ...extra });
   m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -1;
   return m;
 };
@@ -134,7 +147,7 @@ export const silnice = povrch(`
 });
 
 // obrubník (0 čelo, 1 horní hrana), dlažba chodníku (2) a jeho vnější okraj (3)
-export const chodnik = uprav(new THREE.MeshLambertMaterial({ color: 0xffffff }), {
+export const chodnik = uprav(new Matny({ color: 0xffffff }), {
   atributy: 'attribute float druh;',
   varying: 'varying vec2 vCh; varying float vDruh;',
   prirazeni: 'vCh = uv; vDruh = druh;',
@@ -184,9 +197,9 @@ export const luzko = povrch(`
   diffuseColor.rgb = c;`);
 luzko.polygonOffsetFactor = 0; luzko.polygonOffsetUnits = 0;
 
-export const stavba = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+export const stavba = uprav(new Matny({ vertexColors: true, side: THREE.DoubleSide }), {});
 
-export const plot = uprav(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), {
+export const plot = uprav(new Matny({ vertexColors: true, side: THREE.DoubleSide }), {
   atributy: '', varying: 'varying vec2 vU3;', prirazeni: 'vU3 = uv;',
   barva: `
   float a = fract(vU3.x * 7.0), b = vU3.y;
@@ -194,7 +207,7 @@ export const plot = uprav(new THREE.MeshLambertMaterial({ vertexColors: true, si
 });
 
 export function teren(textura) {
-  const m = uprav(new THREE.MeshLambertMaterial({ map: textura }), {
+  const m = uprav(new Matny({ map: textura }), {
     varying: 'varying vec3 vW;', prirazeni: 'vW = (modelMatrix * vec4(position,1.0)).xyz;', fragment: HS,
     barva: `
     float z = hs(floor(vW.xz * 6.0)) + hs(floor(vW.xz * 1.3));

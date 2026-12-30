@@ -1,4 +1,5 @@
 // Stromy, lampy a drobný mobiliář jako instance (sdílené geometrie).
+import { USPORNE } from '../core/vykon.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
@@ -88,12 +89,12 @@ export class Props {
       skupina.add(m);
       return m;
     };
-    const s = t.stromy, ns = s.length / 6;
+    const s = t.stromy, ns = USPORNE && t.lite ? 0 : s.length / 6;     // bez grafické karty stromy jen poblíž
     if (ns) {
       let nl = 0, nj = 0;
       for (let i = 0; i < ns; i++) (s[i * 6 + 5] & 1 ? nj++ : nl++);
       const kmeny = inst(this.geo.kmen, this.mat.kmen, ns, !t.lite);
-      const listnate = inst(t.lite ? this.geo.koruna2 : this.geo.koruna, this.mat.list, nl, true);
+      const listnate = inst(t.lite || USPORNE ? this.geo.koruna2 : this.geo.koruna, this.mat.list, nl, true);
       const jehlicnate = nj ? inst(this.geo.jehlican, this.mat.list, nj, true) : null;
       let il = 0, ij = 0, ik = 0;
       for (let i = 0; i < ns; i++) {

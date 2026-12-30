@@ -1,4 +1,5 @@
 // Doprava: auta na silniční síti s pruhy a semafory, zaparkovaná auta a jejich půjčování.
+import { USPORNE } from '../core/vykon.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { Cesta } from './mhd.js';
@@ -135,6 +136,7 @@ export class Doprava {
     this.id = 0;
     this.t = 0; this.tSpawn = 0; this.tSem = 0; this.tSvetla = 0;
     this.hromadne = new Hromadne(G.auta, G.scene);
+    this.koule = new THREE.Sphere(new THREE.Vector3(), 6);
     this.semafory = new Semafory(G.scene);
     this.m = new THREE.Matrix4();
     this.hash = new Map();
@@ -557,6 +559,13 @@ export class Doprava {
   }
 
   // ------------------------------------------------------------ snímek
+  // za zády se nic nekreslí
+  vidi(x, y, z) {
+    const p = this.G.lide.dav?.pohled;
+    if (!p) return true;
+    this.koule.center.set(x, y + 1, z);
+    return p.intersectsSphere(this.koule);
+  }
   update(dt) {
     const G = this.G, h = G.hrac, cam = G.camera.position;
     if (!G.world.tiles.size) return;
@@ -570,7 +579,7 @@ export class Doprava {
     this.sestavPrekazky();
     this.hromadne.zacni();
     let nej = null, nd = 35;
-    const max = [0, 26, 48][save.nast.doprava ?? 2];
+    const max = [0, 26, 48][USPORNE ? Math.min(1, save.nast.doprava ?? 2) : save.nast.doprava ?? 2] / (USPORNE ? 2 : 1);
     for (let i = this.auta.length - 1; i >= 0; i--) {
       const a = this.auta[i];
       const d = Math.hypot(a.x - h.x, a.z - h.z);
@@ -587,7 +596,7 @@ export class Doprava {
           auto.root.rotation.set(0, -yaw, 0);
           auto.toc(a.v * dt, rejd);
           auto.lod(dc);
-        } else if (dc < 420) this.hromadne.pridej(model, dc < 90 ? 'lod1' : 'lod2', matice(x, y, z, yaw, 0, this.m), barva);
+        } else if (dc < (USPORNE ? 200 : 420) && this.vidi(x, y, z)) this.hromadne.pridej(model, dc < 90 ? 'lod1' : 'lod2', matice(x, y, z, yaw, 0, this.m), barva);
       };
       kresli(a.auto, a.model, a.x, a.y, a.z, a.yaw, Math.max(-0.6, Math.min(0.6, Math.atan(a.info.rozvor * a.otaceni))), a.barva);
       if (a.naves) kresli(a.autoN, a.naves.id, a.nx, a.ny, a.nz, a.nyaw, 0, a.barvaN);

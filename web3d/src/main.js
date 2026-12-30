@@ -6,6 +6,7 @@ import { gunzip } from './core/bin.js';
 import { dekodujMesto, T_AUTO, T_MOST, T_TUNEL, T_VPRED, T_VZAD } from './core/mesto.js';
 import { input, initInput, stisk, gamepad } from './core/input.js';
 import { save, uloz } from './core/save.js';
+import { kvalita, USPORNE } from './core/vykon.js';
 import { Audio2 } from './core/audio.js';
 import { World, T } from './world/world.js';
 import { Sky } from './world/sky.js';
@@ -171,8 +172,8 @@ async function start() {
   await new Promise((r) => setTimeout(r, 30));
 
   const platno = $('c');
-  const renderer = new THREE.WebGLRenderer({ canvas: platno, antialias: !input.dotyk, powerPreference: 'high-performance', logarithmicDepthBuffer: false });
-  renderer.shadowMap.enabled = true;
+  const renderer = new THREE.WebGLRenderer({ canvas: platno, antialias: !input.dotyk && !USPORNE, powerPreference: 'high-performance', logarithmicDepthBuffer: false });
+  renderer.shadowMap.enabled = !USPORNE;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping;
   const scene = new THREE.Scene();
@@ -308,7 +309,7 @@ async function predehrat(prubeh) {
     klid = t - t0 < 50 ? klid + 1 : 0;
     t0 = t;
   }
-  snimky = soucet = 0;
+  snimky = cekalo = 0;
   G.zamkni(false);
   prubeh(1, 'hotovo');
 }
@@ -337,23 +338,29 @@ function prizpusob(fps) {
     strop = --stupen; predSnizenim = 0; velikost(); return;
   }
   predSnizenim = 0;
-  if (fps < 45 && stupen < strop) { predSnizenim = fps; stupen++; rychlych = 0; velikost(); }
-  else if (fps > 57 && stupen > 0 && vraceno < 2) {
+  const u = kvalita() < 0;                 // bez grafické karty se míří na 30 snímků, jinak na 60
+  if (fps < (u ? 27 : 45) && stupen < strop) { predSnizenim = fps; stupen++; rychlych = 0; velikost(); }
+  else if (fps > (u ? 45 : 57) && stupen > 0 && vraceno < 2) {
     if (++rychlych >= 5) { stupen--; vraceno++; rychlych = 0; velikost(); }
   } else rychlych = 0;
 }
 function velikost() {
-  const q = [0.7, 1, 1.5][save.nast.kvalita] ?? 1;
-  const d = Math.min(devicePixelRatio, input.dotyk ? 1.25 : 1.75) * q * STUPNE[stupen];
+  const k = kvalita(), usporne = k < 0;
+  const q = [0.7, 1, 1.5][k] ?? 1;
+  // bez grafické karty rozhoduje počet bodů: asi 250 tisíc, ať je okno jakkoli velké
+  const d = usporne ? Math.min(0.7, Math.sqrt(250000 / (innerWidth * innerHeight))) * STUPNE[stupen]
+    : Math.min(devicePixelRatio, input.dotyk ? 1.25 : 1.75) * q * STUPNE[stupen];
   G.pomalu = stupen >= 2;                    // na slabém stroji i méně lidí v ulicích
   G.renderer.setPixelRatio(d);
   G.renderer.setSize(innerWidth, innerHeight, false);
   G.camera.aspect = innerWidth / innerHeight;
   G.camera.updateProjectionMatrix();
-  G.world.plny = [450, 650, 800][save.nast.kvalita] ?? 650;
-  G.world.dal = [1100, 1600, 2200][save.nast.kvalita] ?? 1600;
+  G.world.plny = usporne ? 130 : [450, 650, 800][k] ?? 650;
+  G.world.dal = usporne ? 420 : [1100, 1600, 2200][k] ?? 1600;
+  G.camera.far = usporne ? 500 : 3200;
   G.sky.dohled = G.world.dal - 80;
-  G.sky.sun.castShadow = save.nast.kvalita > 0;
+  G.camera.updateProjectionMatrix();
+  G.sky.sun.castShadow = k > 0 && !USPORNE;
 }
 G.velikost = velikost;
 
@@ -366,12 +373,19 @@ function hodiny() {
   G.cas.hodina = mod === 'den' ? 11.5 : mod === 'vecer' ? 16.6 : mod === 'noc' ? 22 : G.cas.sekDne / 3600;
 }
 
-let posledni = performance.now(), snimky = 0, soucet = 0;
+let posledni = performance.now(), snimky = 0, cekalo = 0;
 function smycka(ted = performance.now()) {
   requestAnimationFrame(smycka);
   const dt = Math.min(0.05, Math.max(0.001, (ted - posledni) / 1000));
+  cekalo += Math.min(1, (ted - posledni) / 1000);
   posledni = ted;
   krok(dt);
+  snimky++;
+  if (cekalo > 3) {
+    G.fps = snimky / cekalo;
+    prizpusob(G.fps);
+    snimky = 0; cekalo = 0;
+  }
 }
 
 function krok(dt) {
@@ -399,7 +413,7 @@ function krok(dt) {
   if (cekani) {
     cekani.t += dt;
     G.world.zpracujFrontu();
-    if ((G.world.zbyvaPlnych(x, z, 400) === 0 && cekani.t > 0.3) || cekani.t > 25) {
+    if ((G.world.zbyvaPlnych(x, z, Math.min(400, G.world.plny)) === 0 && cekani.t > 0.3) || cekani.t > 25) {
       const c = cekani; cekani = null;
       $('cekani').hidden = true;
       G.zamkni(false);
@@ -441,20 +455,13 @@ function krok(dt) {
   const noc = U.noc.value;
   if (Math.abs(noc - (G.nocMinula ?? -1)) > 0.02) { G.nocMinula = noc; G.world.noc(noc); }
   const zima = save.nast.snih;
-  G.sky.snih.visible = zima;
+  G.sky.snih.visible = zima && kvalita() >= 0;
   G.hud.update(dt);
   G.hud.konecSnimku();
   G.mapaT = (G.mapaT || 0) + dt;
   if (G.mapaT > 0.1 && !G.mapa.otevrena) { G.mapaT = 0; G.mapa.kresliMini(); }
   if (!G.bezKresleni) G.renderer.render(G.scene, G.camera);
 
-  // automaticky snížit rozlišení na slabém stroji
-  snimky++; soucet += dt;
-  if (soucet > 3) {
-    G.fps = snimky / soucet;
-    prizpusob(G.fps);
-    snimky = 0; soucet = 0;
-  }
   input.stisk.clear();          // nevyužitý stisk neplatí do budoucna (klakson po nastoupení apod.)
 }
 G.krok = krok;
