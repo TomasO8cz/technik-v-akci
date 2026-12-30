@@ -1,0 +1,27 @@
+# Přeloží iPad aplikaci (bez dat hry), aby se chyby ve Swiftu ukázaly dřív než na iPadu.
+name: iPad
+on:
+  push:
+    paths: ['ipad/**', '.github/workflows/ipad.yml']
+permissions:
+  contents: read
+jobs:
+  preklad:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Přeložit pro iPad
+        run: |
+          mkdir -p build/TechnikVAkci.swiftpm/Web
+          cp ipad/app/*.swift build/TechnikVAkci.swiftpm/
+          echo '[]' > build/TechnikVAkci.swiftpm/Web/kapitoly.json
+          cd build/TechnikVAkci.swiftpm
+          xcodebuild -version
+          if ! xcodebuild -scheme "Technik v akci" -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO > ../log.txt 2>&1; then
+            grep -E "error|warning:" ../log.txt | sort -u | head -9 | sed 's/^/::error::/'
+            tail -40 ../log.txt
+            exit 1
+          fi
+          grep -E "\.swift:[0-9]+:[0-9]+: warning:" ../log.txt | sort -u | head -9 | sed 's/^/::warning::/' || true
+          echo "::notice::BUILD SUCCEEDED"

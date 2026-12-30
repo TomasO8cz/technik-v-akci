@@ -1,0 +1,9 @@
+/* doplňky pro dotyk na iPadu */
+* { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#rohP { top: max(10px, env(safe-area-inset-top)); }
+#rohP button { min-width: 48px; min-height: 48px; }
+.dotyk #joy { width: 160px; height: 160px; left: 28px; bottom: 28px; }
+.dotyk #tl-dotyk { grid-template-columns: repeat(2, 68px); right: 20px; }
+.dotyk #tl-dotyk button { height: 68px; font-size: 14px; }
+.dotyk #minimapa { top: 100px; width: 160px; height: 160px; }
+.dotyk #vyhybka, .dotyk #odjezdy { right: 180px; }
