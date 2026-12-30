@@ -40,8 +40,9 @@ const kapitoly = obsah.kapitoly.slice().sort((a, b) => a.poradi - b.poradi).map(
 fs.writeFileSync(path.join(web, 'kapitoly.json'), JSON.stringify(kapitoly));
 
 // kód
-const src = path.join(dist, '_src');
-fs.cpSync(path.join(web3d, 'src'), src, { recursive: true });
+const kopie = path.join(dist, '_web3d');
+const src = path.join(kopie, 'src');
+for (const d of ['src', 'data']) fs.cpSync(path.join(web3d, d), path.join(kopie, d), { recursive: true });
 fs.copyFileSync(path.join(ipad, 'web', 'data.js'), path.join(src, 'core', 'data.js'));
 const spolecne = { bundle: true, format: 'iife', minify: true, write: false, target: 'safari17', legalComments: 'none', charset: 'utf8', logLevel: 'warning', nodePaths: [path.join(web3d, 'node_modules')] };
 const worker = await esbuild.build({ ...spolecne, entryPoints: [path.join(src, 'world', 'worker.js')] });
@@ -59,5 +60,5 @@ nahrad('Celé Brno je uvnitř jednoho souboru, první spuštění chvilku trvá.
 nahrad('<!--DATA-->', '');
 nahrad('<script>/*APP*/</script>', '<script src="boot.js"></script>');
 fs.writeFileSync(path.join(web, 'index.html'), stranka);
-fs.rmSync(src, { recursive: true });
+fs.rmSync(kopie, { recursive: true });
 console.log(balik);

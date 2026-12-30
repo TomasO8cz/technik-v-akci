@@ -20,11 +20,15 @@ struct StatsView: View {
                     tile("Kapitoly", "\(store.completedChapters) z \(store.chapters.count)")
                     tile("Mise", "\(store.doneMissions) z \(store.missionCount)")
                     tile("Správné odpovědi", answers.isEmpty ? "–" : "\(correct * 100 / answers.count) %")
+                    tile("Úspěchy", "\(store.achievementCount)")
                     tile("Peníze", "\(store.money) Kč")
                     tile("Skiny", "\(store.skinCount)")
                     tile("Přečtené karty", "\(store.cardCount)")
                     tile("Odpovědi celkem", "\(answers.count)")
                 }
+                Text("Podrobné statistiky a přehled úspěchů najdeš ve hře pod tlačítkem ☰.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
                 if !answers.isEmpty {
                     Text("Odpovědi po dnech").font(.title2.bold())
                     Chart(days(answers)) { day in

@@ -7,6 +7,8 @@
     const p = document.getElementById('postup-popis');
     if (p) p.textContent = t;
   };
+  // když je otevřená nabídka aplikace, hra se tváří jako skrytá a nepočítá odehraný čas
+  Object.defineProperty(document, 'visibilityState', { get: () => (window.__pauza ? 'hidden' : 'visible') });
   try {
     // postup drží aplikace; hra ho čte z localStorage, proto se tam před startem vloží
     const ulozeno = await (await fetch('save.json')).text();

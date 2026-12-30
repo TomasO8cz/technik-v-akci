@@ -25,7 +25,6 @@ final class Store: ObservableObject {
 
     @Published private(set) var save: [String: Any] = [:]
     @Published private(set) var dataFolder: URL?
-    @Published var playSeconds = UserDefaults.standard.double(forKey: "playSeconds")
 
     let chapters: [Chapter]
     private let saveFile = Store.documents.appendingPathComponent("postup.json")
@@ -65,7 +64,6 @@ final class Store: ObservableObject {
 
     func flush() {
         try? Data(json.utf8).write(to: saveFile, options: .atomic)
-        UserDefaults.standard.set(playSeconds, forKey: "playSeconds")
     }
 
     private func update(_ change: (inout [String: Any]) -> Void) {
@@ -77,8 +75,6 @@ final class Store: ObservableObject {
 
     func reset() {
         setJSON("")
-        playSeconds = 0
-        flush()
     }
 
     func setting(_ key: String, _ fallback: Double) -> Double {
@@ -107,6 +103,13 @@ final class Store: ObservableObject {
     }
 
     // MARK: statistiky
+    /// Odehraný čas měří sama hra (statistiky a úspěchy), tady se jen sčítá.
+    var playSeconds: Double {
+        let stat = save["stat"] as? [String: Any]
+        let times = stat?["cas"] as? [String: Any] ?? [:]
+        return times.values.reduce(0) { $0 + (($1 as? NSNumber)?.doubleValue ?? 0) }
+    }
+    var achievementCount: Int { (save["uspechy"] as? [String: Any])?.count ?? 0 }
     var hasProgress: Bool { save["poloha"] is [Any] }
     var money: Int { (save["penize"] as? NSNumber)?.intValue ?? 0 }
     var skinCount: Int { (save["skiny"] as? [Any])?.count ?? 2 }

@@ -16,7 +16,6 @@ final class GameController: NSObject, ObservableObject {
 
     private var view: WKWebView?
     private weak var store: Store?
-    private var timer: Timer?
     private var downloadTarget: URL?
 
     func webView(store: Store) -> WKWebView {
@@ -69,24 +68,17 @@ final class GameController: NSObject, ObservableObject {
     }
 
     func pause() {
-        timer?.invalidate()
-        timer = nil
         run("""
             if (window.G) {
                 if (G.hrac && G.hrac.rezim !== 'mhd') G.hrac.uloz();
-                G.pauza = true; G.audio?.ctx?.suspend();
+                window.__pauza = true; G.pauza = true; G.audio?.ctx?.suspend();
             }
             dispatchEvent(new Event('pagehide'));
             """)
     }
 
     func resume() {
-        run("if (window.G) { G.pauza = false; G.audio?.ctx?.resume(); }")
-        timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
-            guard let self, self.visible, self.loaded else { return }
-            self.store?.playSeconds += 5
-        }
+        run("window.__pauza = false; if (window.G) { G.pauza = false; G.audio?.ctx?.resume(); }")
     }
 
     /// Zahodí načtenou hru; příště se načte znovu z uloženého postupu.
