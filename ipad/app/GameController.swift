@@ -7,6 +7,7 @@ struct SharedFile: Identifiable {
 }
 
 /// Drží jedno webové zobrazení s hrou, aby se po návratu z nabídky nemusela načítat znovu.
+@MainActor
 final class GameController: NSObject, ObservableObject {
     @Published var visible = false
     @Published var loaded = false
@@ -122,21 +123,19 @@ extension GameController: WKNavigationDelegate, WKDownloadDelegate {
         errorText = "iPadu došla paměť a hra se zavřela. Postup je uložený. Zkus v Nastavení úspornou grafiku."
     }
 
-    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
-                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-        decisionHandler(navigationAction.shouldPerformDownload ? .download : .allow)
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+        navigationAction.shouldPerformDownload ? .download : .allow
     }
 
     func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
         download.delegate = self
     }
 
-    func download(_ download: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String,
-                  completionHandler: @escaping (URL?) -> Void) {
+    func download(_ download: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String) async -> URL? {
         let target = FileManager.default.temporaryDirectory.appendingPathComponent(suggestedFilename)
         try? FileManager.default.removeItem(at: target)
         downloadTarget = target
-        completionHandler(target)
+        return target
     }
 
     func downloadDidFinish(_ download: WKDownload) {

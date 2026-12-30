@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 struct Chapter: Decodable, Identifiable {
     let id: String
