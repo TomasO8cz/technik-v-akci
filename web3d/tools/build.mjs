@@ -28,10 +28,16 @@ fs.mkdirSync(p('dist'), { recursive: true });
 const cil = p('dist/technik-v-akci-3d.html');
 const fd = fs.openSync(cil, 'w');
 fs.writeSync(fd, hlava);
+// ukazatel průběhu běží už během čtení souboru: za každým blokem dat malý skript (prvních 30 %)
+const velikosti = Object.values(DATA).map((s) => fs.statSync(p('_build', s)).size);
+const celkem = velikosti.reduce((a, b) => a + b, 0);
+let precteno = 0, poradi = 0;
 for (const [jmeno, soubor] of Object.entries(DATA)) {
   fs.writeSync(fd, `<script type="application/octet-stream" id="d-${jmeno}">`);
   fs.writeSync(fd, fs.readFileSync(p('_build', soubor)).toString('base64'));
-  fs.writeSync(fd, '</script>\n');
+  precteno += velikosti[poradi++];
+  const n = Math.round(30 * precteno / celkem);
+  fs.writeSync(fd, `</script>\n<script>document.getElementById('postup').firstElementChild.style.width='${n}%';document.getElementById('postup-popis').textContent='Čtu soubor hry… ${n} %'</script>\n`);
 }
 fs.writeSync(fd, pata.replace('/*APP*/', () => kod));
 fs.closeSync(fd);

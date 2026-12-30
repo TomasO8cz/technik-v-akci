@@ -161,6 +161,17 @@ a { color: var(--modra); }
   #navi { top: auto; bottom: 200px; font-size: 13px; }
   #ukol { font-size: 13px; max-width: 52vw; }
 }
+/* plynulé objevování oken, nabídek a zpráv */
+@keyframes objev { from { opacity: 0; translate: 0 10px; scale: .98; } }
+@keyframes prolni { from { opacity: 0; } }
+.panel { animation: objev .18s ease-out; }
+#okno, #mapa, #cekani { animation: prolni .18s ease-out; }
+#akce, #akce2, #navi, #vyhybka { animation: prolni .15s ease-out; }
+#zpravy div { animation: objev .2s ease-out; }
+button { transition: background-color .12s, border-color .12s, filter .12s, scale .08s; }
+button:active:not(:disabled) { scale: .96; filter: brightness(1.15); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--oranz); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
