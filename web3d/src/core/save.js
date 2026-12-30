@@ -17,11 +17,12 @@ try {
   }
 } catch { /* bez uložení */ }
 
-let cas = 0;
+let cas = 0, smazano = false;
 export function uloz(hned = false) {
+  if (smazano) return;
   const zapis = () => { try { localStorage.setItem(KLIC, JSON.stringify(save)); } catch { /* plno */ } };
   clearTimeout(cas);
   if (hned) zapis(); else cas = setTimeout(zapis, 500);
 }
-export function smaz() { try { localStorage.removeItem(KLIC); } catch { /* nic */ } location.reload(); }
+export function smaz() { smazano = true; clearTimeout(cas); try { localStorage.removeItem(KLIC); } catch { /* nic */ } location.reload(); }
 addEventListener('pagehide', () => uloz(true));

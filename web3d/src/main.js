@@ -24,6 +24,8 @@ import { Lide } from './entities/lide.js';
 import { MHD } from './entities/mhd.js';
 import { Doprava } from './entities/doprava.js';
 import { Zastavky } from './world/zastavky.js';
+import { Statistiky } from './game/statistiky.js';
+import { ObrazovkaStatistik } from './ui/statistiky.js';
 
 const G = {
   save, input,
@@ -219,6 +221,8 @@ async function start() {
 
   G.menu = new Menu(G);
   G.mise = new Mise(G);
+  G.stat = new Statistiky(G);
+  G.statUI = new ObrazovkaStatistik(G);
   G.lide = new Lide(G);
   prubeh(0.43, 'lidé ve městě');
   await G.lide.nacti();
