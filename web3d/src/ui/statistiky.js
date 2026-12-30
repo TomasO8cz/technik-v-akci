@@ -88,7 +88,7 @@ export class ObrazovkaStatistik {
     const ukaz = (id) => {
       tl.forEach((b, i) => b.classList.toggle('na', zalozky[i][0] === id));
       obsah.innerHTML = '';
-      obsah.append(...[this[id]()].flat());
+      obsah.append(...[this[id]()].flat(9));
       o.telo.scrollTop = 0;
     };
     o.telo.append(el('div', { class: 'st-zalozky' }, tl), obsah);
