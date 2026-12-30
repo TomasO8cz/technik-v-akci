@@ -2,6 +2,7 @@
 import { gunzip, hlavickaData } from './bin.js';
 
 export async function bajty(jmeno) {
+  if (window.__soubor) return window.__soubor(jmeno);     // verze pro Safari (boot-safari.js)
   const r = await fetch('data/' + jmeno);
   if (!r.ok) throw new Error('chybí soubor dat ' + jmeno);
   return new Uint8Array(await r.arrayBuffer());
