@@ -24,6 +24,8 @@ import { Lide } from './entities/lide.js';
 import { MHD } from './entities/mhd.js';
 import { Doprava } from './entities/doprava.js';
 import { Zastavky } from './world/zastavky.js';
+import { Statistiky } from './game/statistiky.js';
+import { ObrazovkaStatistik } from './ui/statistiky.js';
 
 const G = {
   save, input,
@@ -164,8 +166,8 @@ async function start() {
     G.uvod = spustUvod({ zdroje: G.film, vzdy: true, bezTlacitka: true, onVideno: () => { G.videlUvod = true; }, onKonec: uvodKonec });
   } catch (e) { console.warn('úvod', e); uvodKonec(); }
   const prubeh = (p, n) => { bar.style.width = `${Math.round(p * 100)}%`; popis.textContent = `Načítám: ${n}…`; G.uvod?.prubeh(p, n); };
-  const data = await nactiData((p, n) => prubeh(p * 0.3, n));
-  prubeh(0.32, 'stavím Brno');
+  const data = await nactiData((p, n) => prubeh(0.3 + p * 0.1, n));
+  prubeh(0.41, 'stavím Brno');
   await new Promise((r) => setTimeout(r, 30));
 
   const platno = $('c');
@@ -219,14 +221,19 @@ async function start() {
 
   G.menu = new Menu(G);
   G.mise = new Mise(G);
+  G.stat = new Statistiky(G);
+  G.statUI = new ObrazovkaStatistik(G);
   G.lide = new Lide(G);
-  prubeh(0.36, 'lidé ve městě');
+  prubeh(0.43, 'lidé ve městě');
   await G.lide.nacti();
   G.mhd = new MHD(G);
   G.doprava = new Doprava(G);
   G.zastavkyVybaveni = new Zastavky(G);
   initInput(platno, document.body);
   G.hud.akce.addEventListener('pointerdown', (e) => e.stopPropagation());
+  // tlačítka cvaknou; skrytá záložka ztichne
+  addEventListener('click', (e) => { if (e.target.closest?.('button')) G.audio.pip(520, 0.05, 'triangle', 0.07); }, true);
+  document.addEventListener('visibilitychange', () => G.audio.skryto(document.hidden));
 
   velikost();
   addEventListener('resize', velikost);
@@ -248,7 +255,7 @@ async function start() {
   const m0 = G.data.obsah.kapitoly[0].mise[0].misto;
   const c0 = save.poloha ? { x: save.poloha[0], z: save.poloha[1] } : m0;
   G.hrac.x = c0.x; G.hrac.z = c0.z;
-  await predehrat((p, n) => prubeh(0.4 + p * 0.6, n));
+  await predehrat((p, n) => prubeh(0.45 + p * 0.55, n));
 
   G.uvod?.nacteno();
   $('nacitani').hidden = true;
@@ -321,10 +328,24 @@ export function vytlacAuto(v, x, z, r) {
 }
 G.vytlacAuto = vytlacAuto;
 
-let pomalu = 0;
+// rozlišení se přizpůsobuje výkonu, ať snímky běží plynule (jen nahoru a dolů po stupních)
+const STUPNE = [1, 0.85, 0.72, 0.6];
+let stupen = 0, predSnizenim = 0, strop = STUPNE.length - 1, rychlych = 0, vraceno = 0;
+function prizpusob(fps) {
+  if (G.bezSnizovani || G.bezKresleni || G.pauza) return;
+  if (predSnizenim && fps < predSnizenim * 1.08) {        // nižší rozlišení nepomohlo: brzdí to jinde, obraz se vrátí
+    strop = --stupen; predSnizenim = 0; velikost(); return;
+  }
+  predSnizenim = 0;
+  if (fps < 45 && stupen < strop) { predSnizenim = fps; stupen++; rychlych = 0; velikost(); }
+  else if (fps > 57 && stupen > 0 && vraceno < 2) {
+    if (++rychlych >= 5) { stupen--; vraceno++; rychlych = 0; velikost(); }
+  } else rychlych = 0;
+}
 function velikost() {
   const q = [0.7, 1, 1.5][save.nast.kvalita] ?? 1;
-  const d = Math.min(devicePixelRatio, input.dotyk ? 1.25 : 1.75) * q * (pomalu ? 0.8 : 1);
+  const d = Math.min(devicePixelRatio, input.dotyk ? 1.25 : 1.75) * q * STUPNE[stupen];
+  G.pomalu = stupen >= 2;                    // na slabém stroji i méně lidí v ulicích
   G.renderer.setPixelRatio(d);
   G.renderer.setSize(innerWidth, innerHeight, false);
   G.camera.aspect = innerWidth / innerHeight;
@@ -429,12 +450,12 @@ function krok(dt) {
 
   // automaticky snížit rozlišení na slabém stroji
   snimky++; soucet += dt;
-  if (soucet > 4) {
-    const fps = snimky / soucet;
-    G.fps = fps;
-    if (fps < 24 && !pomalu && !G.bezSnizovani) { pomalu = 1; G.pomalu = true; velikost(); }
+  if (soucet > 3) {
+    G.fps = snimky / soucet;
+    prizpusob(G.fps);
     snimky = 0; soucet = 0;
   }
+  input.stisk.clear();          // nevyužitý stisk neplatí do budoucna (klakson po nastoupení apod.)
 }
 G.krok = krok;
 

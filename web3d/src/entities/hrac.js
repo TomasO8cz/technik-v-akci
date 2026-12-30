@@ -182,6 +182,7 @@ export class Hrac {
     const t = this.G.cas.t;
     if (t - (this.poslNaraz || 0) < 0.4) return;
     this.poslNaraz = t;
+    this.G.stat?.naraz();
     this.G.audio.hraj(`auto/naraz_${sila > 11 ? 'tezky' : sila > 5 ? 'stredni' : 'lehky'}`);
   }
 

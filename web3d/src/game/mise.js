@@ -40,7 +40,7 @@ export class Mise {
     G.systemy.push(this);
     $('dialog-dal').onclick = () => this.dalsiReplika();
     $('dialog-preskoc').onclick = () => this.konecDialogu();
-    addEventListener('keydown', (e) => { if (!$('dialog').hidden && ['KeyE', 'Space', 'Enter'].includes(e.code)) { e.preventDefault(); if (!e.repeat) this.dalsiReplika(); } });
+    addEventListener('keydown', (e) => { if (!$('dialog').hidden && ['KeyE', 'Space', 'Enter'].includes(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) this.dalsiReplika(); } });
   }
 
   textura(znak, barva) {

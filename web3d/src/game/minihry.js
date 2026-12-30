@@ -271,6 +271,7 @@ export function zkouska(G, kapitola, { pocet = 10, nazev = 'Závěrečná zkouš
       if (i >= otazky.length) {
         const ok = body >= Math.ceil(otazky.length * 0.7);
         vysledek = { body, z: otazky.length, ok };
+        G.stat?.zkouska(kapitola.id, vysledek, rezim);
         o.telo.innerHTML = '';
         o.telo.append(html('p', `<b>${body} z ${otazky.length}</b> správně. ${ok ? 'Prošel jsi, výborně!' : 'Na splnění je potřeba 70 %. Projdi si poznámky v zápisníku a zkus to znovu.'}`, 'otazka'),
           el('button', { class: 'hlavni', onclick: () => o.zavri() }, ok ? 'Pokračovat' : 'Zavřít'));

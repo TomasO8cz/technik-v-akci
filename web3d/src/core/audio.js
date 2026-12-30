@@ -23,6 +23,10 @@ export class Audio2 {
     this.hlavni.connect(this.ctx.destination);
     this.hlasitost();
   }
+  skryto(ano) {
+    if (ano) { this.ctx?.suspend(); this.rec?.pause(); window.speechSynthesis?.pause(); }
+    else { this.ctx?.resume(); if (this.rec && !this.rec.ended) this.rec.play().catch(() => {}); window.speechSynthesis?.resume(); }
+  }
   hlasitost() { if (this.hlavni) this.hlavni.gain.value = save.nast.hlasitost; }
 
   buffer(klic, data) {
@@ -30,6 +34,11 @@ export class Audio2 {
     if (!b) {
       b = this.ctx.decodeAudioData(data.slice().buffer).catch(() => null);
       this.cache.set(klic, b);
+      if (klic.startsWith('h:')) {            // hlášení zastávek jsou stovky: v paměti jen naposledy použitá
+        const h = (this.hlaseniKlice ||= []);
+        h.push(klic);
+        if (h.length > 60) this.cache.delete(h.shift());
+      }
     }
     return b;
   }
@@ -79,7 +88,8 @@ export class Audio2 {
     if (!s) return;
     this.smycky.delete(id);
     s.g.gain.setTargetAtTime(0, this.ctx.currentTime, 0.1);
-    s.src?.stop(this.ctx.currentTime + 0.5);
+    if (s.src) { s.src.onended = () => s.g.disconnect(); s.src.stop(this.ctx.currentTime + 0.5); }
+    else s.g.disconnect();
   }
   ticho(prefix) { for (const id of [...this.smycky.keys()]) if (id.startsWith(prefix)) this.zastav(id); }
 
