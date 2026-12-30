@@ -589,6 +589,7 @@ export class MHD {
         const zpozdeni = G.cas.sekDne - (s.start + s.v[4][r.k]);
         const odmena = 60 + (Math.abs(zpozdeni) < 90 ? 60 : 0);
         save.penize += odmena; r.trzba += odmena; uloz();
+        G.stat?.zastavka(Math.abs(zpozdeni) < 90, r.typ);
         G.hud.zprava(`${r.cil.nazev}: +${odmena} Kč${Math.abs(zpozdeni) < 90 ? ' (jedeš načas)' : ''}`, 3);
         G.audio.hlaseni([['zastavky', r.cil.nazev]]);
         // výměna cestujících
@@ -663,7 +664,7 @@ export class MHD {
       const k = G.world.kolize(x + Math.cos(r.yaw) * 1.6, z + Math.sin(r.yaw) * 1.6, 1.25, (s.poz?.y ?? G.world.povrch(x, z)) + 0.4);
       if (k) {
         x += k.x - (x + Math.cos(r.yaw) * 1.6); z += k.z - (z + Math.sin(r.yaw) * 1.6);
-        if (Math.abs(r.v) > 3) G.audio.hraj('auto/naraz_stredni');
+        if (Math.abs(r.v) > 3) { G.audio.hraj('auto/naraz_stredni'); G.stat?.naraz(); }
         r.v *= 0.4;
       }
       r.x = x; r.z = z;
