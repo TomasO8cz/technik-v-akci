@@ -18,9 +18,10 @@ struct MenuView: View {
                     .foregroundStyle(.secondary)
                     .padding(.bottom, 20)
 
-                if store.dataFolder == nil {
-                    Text("Chybí data hry. Vyber složku „data“ ze Souborů.")
-                    Button { importing = true } label: { label("Importovat data", "square.and.arrow.down") }
+                if !store.missingFiles.isEmpty {
+                    Text("Soubory hry se do aplikace nedostaly (chybí \(store.missingFiles.joined(separator: ", "))).\nRozbal TechnikVAkci-data.zip a vyber z něj složku „Resources“.")
+                        .multilineTextAlignment(.center)
+                    Button { importing = true } label: { label("Vybrat složku Resources", "square.and.arrow.down") }
                         .buttonStyle(.borderedProminent)
                 } else {
                     Button { game.show() } label: { label(store.hasProgress || game.loaded ? "Pokračovat" : "Hrát", "play.fill") }
@@ -43,7 +44,7 @@ struct MenuView: View {
                                        startPoint: .top, endPoint: .bottom).ignoresSafeArea())
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.folder]) { result in
-            do { try store.importData(from: result.get()) } catch { game.errorText = "V této složce data hry nejsou." }
+            do { try store.importData(from: result.get()) } catch { game.errorText = "Tohle není složka „Resources“ se soubory hry." }
         }
     }
 

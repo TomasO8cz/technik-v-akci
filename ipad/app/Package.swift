@@ -18,6 +18,6 @@ let package = Package(
         )
     ],
     targets: [
-        .executableTarget(name: "AppModule", path: ".", resources: [.copy("Web")])
+        .executableTarget(name: "AppModule", path: ".", resources: [.process("Resources")])
     ]
 )

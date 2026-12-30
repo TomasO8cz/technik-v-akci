@@ -17,5 +17,7 @@ Vznikne `ipad/dist/TechnikVAkci.swiftpm`. Kód hry se bere ze zdrojů `web3d/src
 3. Klepni na `TechnikVAkci` (projekt `.swiftpm`), otevře se ve Swift Playgrounds.
 4. Klepni na ▶. Placený účet vývojáře není potřeba.
 
-Kdyby Playgrounds velký projekt neotevřel: otevři projekt bez dat (`TechnikVAkci-bez-dat.zip`), rozbal
-`TechnikVAkci-data.zip` a v aplikaci klepni na „Importovat data“ a vyber složku `data`.
+Kdyby aplikace po spuštění hlásila, že soubory hry chybí: rozbal `TechnikVAkci-data.zip` v Souborech,
+v aplikaci klepni na „Vybrat složku Resources“ a vyber ji.
+
+Swift Playgrounds nemá `Bundle.module`; soubory hledá `app/GameFiles.swift`.

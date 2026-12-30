@@ -21,39 +21,29 @@ struct Answer: Identifiable {
 
 /// Postup hráče (stejný JSON, jaký hra ukládá) a data pro nativní obrazovky.
 final class Store: ObservableObject {
-    static let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-    static let webRoot = Bundle.module.url(forResource: "Web", withExtension: nil)!
-
     @Published private(set) var save: [String: Any] = [:]
-    @Published private(set) var dataFolder: URL?
+    @Published private(set) var missingFiles: [String] = []
 
-    let chapters: [Chapter]
-    private let saveFile = Store.documents.appendingPathComponent("postup.json")
+    @Published private(set) var chapters: [Chapter] = []
+    private let saveFile = GameFiles.documents.appendingPathComponent("postup.json")
     private(set) var json = ""
 
     init() {
-        let list = Store.webRoot.appendingPathComponent("kapitoly.json")
-        chapters = (try? JSONDecoder().decode([Chapter].self, from: Data(contentsOf: list))) ?? []
         if let text = try? String(contentsOf: saveFile, encoding: .utf8) { setJSON(text, write: false) }
-        findData()
+        loadFiles()
     }
 
     // MARK: data hry (přibalená, nebo naimportovaná ze Souborů)
-    private func findData() {
-        let candidates = [Store.webRoot.appendingPathComponent("data"), Store.documents.appendingPathComponent("data")]
-        dataFolder = candidates.first { FileManager.default.fileExists(atPath: $0.appendingPathComponent("city").path) }
+    private func loadFiles() {
+        missingFiles = GameFiles.missing
+        if let list = GameFiles.find("kapitoly.json"), let data = try? Data(contentsOf: list) {
+            chapters = (try? JSONDecoder().decode([Chapter].self, from: data)) ?? []
+        }
     }
 
     func importData(from folder: URL) throws {
-        let access = folder.startAccessingSecurityScopedResource()
-        defer { if access { folder.stopAccessingSecurityScopedResource() } }
-        guard FileManager.default.fileExists(atPath: folder.appendingPathComponent("city").path) else {
-            throw CocoaError(.fileNoSuchFile)
-        }
-        let target = Store.documents.appendingPathComponent("data")
-        try? FileManager.default.removeItem(at: target)
-        try FileManager.default.copyItem(at: folder, to: target)
-        findData()
+        try GameFiles.importFolder(folder)
+        loadFiles()
     }
 
     // MARK: postup

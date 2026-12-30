@@ -11,10 +11,9 @@ final class SchemeHandler: NSObject, WKURLSchemeHandler {
         var body: Data?
         if path == "save.json" {
             body = Data(store.json.utf8)
-        } else if path.hasPrefix("data/"), let folder = store.dataFolder {
-            body = try? Data(contentsOf: folder.appendingPathComponent(url.lastPathComponent), options: .mappedIfSafe)
-        } else if ["index.html", "boot.js", "app.js"].contains(path) {
-            body = try? Data(contentsOf: Store.webRoot.appendingPathComponent(path))
+        } else if path.hasPrefix("data/") || ["index.html", "boot.js", "app.js"].contains(path),
+                  let file = GameFiles.find(url.lastPathComponent) {
+            body = try? Data(contentsOf: file, options: .mappedIfSafe)
         }
         let type = path.hasSuffix(".html") ? "text/html; charset=utf-8"
             : path.hasSuffix(".js") ? "text/javascript; charset=utf-8" : "application/octet-stream"

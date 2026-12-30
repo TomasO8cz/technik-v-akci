@@ -13,7 +13,7 @@ if (!html) throw new Error('chybí cesta k technik-v-akci-3d.html');
 
 const dist = path.join(ipad, 'dist');
 const balik = path.join(dist, 'TechnikVAkci.swiftpm');
-const web = path.join(balik, 'Web');
+const web = path.join(balik, 'Resources');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(path.join(web, 'data'), { recursive: true });
 fs.cpSync(path.join(ipad, 'app'), balik, { recursive: true });
