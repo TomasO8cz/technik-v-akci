@@ -1,0 +1,515 @@
+{
+ "verze": 1,
+ "kategorie": [
+  {
+   "id": "uceni",
+   "nazev": "Učivo",
+   "znak": "🎓"
+  },
+  {
+   "id": "jizda",
+   "nazev": "Jízda a MHD",
+   "znak": "🚋"
+  },
+  {
+   "id": "mesto",
+   "nazev": "Poznávání Brna",
+   "znak": "🗺️"
+  },
+  {
+   "id": "vytrvalost",
+   "nazev": "Vytrvalost",
+   "znak": "⏱️"
+  },
+  {
+   "id": "sbirka",
+   "nazev": "Sbírka a peníze",
+   "znak": "💰"
+  }
+ ],
+ "hodnosti": [
+  {
+   "od": 0,
+   "nazev": "Učeň"
+  },
+  {
+   "od": 100,
+   "nazev": "Pomocník technika"
+  },
+  {
+   "od": 300,
+   "nazev": "Technik"
+  },
+  {
+   "od": 600,
+   "nazev": "Zkušený technik"
+  },
+  {
+   "od": 1000,
+   "nazev": "Mistr"
+  },
+  {
+   "od": 1500,
+   "nazev": "Legenda Brna"
+  }
+ ],
+ "uspechy": [
+  {
+   "id": "prvni_mise",
+   "kategorie": "uceni",
+   "nazev": "První zakázka",
+   "popis": "Dokonči první misi.",
+   "metrika": "mise",
+   "cil": 1,
+   "odmena": 500,
+   "body": 10
+  },
+  {
+   "id": "mise_10",
+   "kategorie": "uceni",
+   "nazev": "Zaběhnutý",
+   "popis": "Dokonči 10 misí.",
+   "metrika": "mise",
+   "cil": 10,
+   "odmena": 1500,
+   "body": 20
+  },
+  {
+   "id": "mise_40",
+   "kategorie": "uceni",
+   "nazev": "Vytížený technik",
+   "popis": "Dokonči 40 misí.",
+   "metrika": "mise",
+   "cil": 40,
+   "odmena": 3000,
+   "body": 40
+  },
+  {
+   "id": "mise_120",
+   "kategorie": "uceni",
+   "nazev": "Všechny zakázky",
+   "popis": "Dokonči všech 120 misí.",
+   "metrika": "mise",
+   "cil": 120,
+   "odmena": 10000,
+   "body": 100
+  },
+  {
+   "id": "prvni_kapitola",
+   "kategorie": "uceni",
+   "nazev": "První čtvrť zapojena",
+   "popis": "Dokonči celou kapitolu včetně zkoušky.",
+   "metrika": "kapitoly",
+   "cil": 1,
+   "odmena": 1000,
+   "body": 20
+  },
+  {
+   "id": "kapitoly_10",
+   "kategorie": "uceni",
+   "nazev": "Deset čtvrtí",
+   "popis": "Dokonči 10 kapitol.",
+   "metrika": "kapitoly",
+   "cil": 10,
+   "odmena": 4000,
+   "body": 50
+  },
+  {
+   "id": "kapitoly_29",
+   "kategorie": "uceni",
+   "nazev": "Absolvent",
+   "popis": "Dokonči všech 29 kapitol. Skin Robot dostaneš zdarma.",
+   "metrika": "kapitoly",
+   "cil": 29,
+   "odmena": 15000,
+   "body": 150,
+   "skin": "robot"
+  },
+  {
+   "id": "blok_zaklady",
+   "kategorie": "uceni",
+   "nazev": "Pevné základy",
+   "popis": "Dokonči blok Základy elektrotechniky.",
+   "metrika": "blok",
+   "cil": 1,
+   "odmena": 3000,
+   "body": 40,
+   "parametr": "Základy elektrotechniky"
+  },
+  {
+   "id": "blok_elektronika",
+   "kategorie": "uceni",
+   "nazev": "Elektronik",
+   "popis": "Dokonči blok Elektronika a řízení.",
+   "metrika": "blok",
+   "cil": 1,
+   "odmena": 3000,
+   "body": 40,
+   "parametr": "Elektronika a řízení"
+  },
+  {
+   "id": "blok_site",
+   "kategorie": "uceni",
+   "nazev": "Síťař",
+   "popis": "Dokonči blok Počítačové sítě.",
+   "metrika": "blok",
+   "cil": 1,
+   "odmena": 3000,
+   "body": 40,
+   "parametr": "Počítačové sítě"
+  },
+  {
+   "id": "blok_instalace",
+   "kategorie": "uceni",
+   "nazev": "Instalatér s jistotou",
+   "popis": "Dokonči blok Instalace a ochrany.",
+   "metrika": "blok",
+   "cil": 1,
+   "odmena": 3000,
+   "body": 40,
+   "parametr": "Instalace a ochrany"
+  },
+  {
+   "id": "blok_stroje",
+   "kategorie": "uceni",
+   "nazev": "Energetik",
+   "popis": "Dokonči blok Stroje a energetika.",
+   "metrika": "blok",
+   "cil": 1,
+   "odmena": 3000,
+   "body": 40,
+   "parametr": "Stroje a energetika"
+  },
+  {
+   "id": "zkouska_cista",
+   "kategorie": "uceni",
+   "nazev": "Bez chybičky",
+   "popis": "Slož zkoušku na 10 z 10.",
+   "metrika": "zkousky_plny_pocet",
+   "cil": 1,
+   "odmena": 1500,
+   "body": 25
+  },
+  {
+   "id": "zkousky_cista_10",
+   "kategorie": "uceni",
+   "nazev": "Vzorný žák",
+   "popis": "Měj 10 z 10 z deseti různých kapitol.",
+   "metrika": "zkousky_plny_pocet",
+   "cil": 10,
+   "odmena": 5000,
+   "body": 60
+  },
+  {
+   "id": "spravne_50",
+   "kategorie": "uceni",
+   "nazev": "Padesátka",
+   "popis": "Odpověz 50krát správně.",
+   "metrika": "spravne",
+   "cil": 50,
+   "odmena": 1000,
+   "body": 15
+  },
+  {
+   "id": "spravne_300",
+   "kategorie": "uceni",
+   "nazev": "Chodící učebnice",
+   "popis": "Odpověz 300krát správně.",
+   "metrika": "spravne",
+   "cil": 300,
+   "odmena": 4000,
+   "body": 40
+  },
+  {
+   "id": "spravne_1000",
+   "kategorie": "uceni",
+   "nazev": "Tisícovka",
+   "popis": "Odpověz 1000krát správně.",
+   "metrika": "spravne",
+   "cil": 1000,
+   "odmena": 10000,
+   "body": 100
+  },
+  {
+   "id": "serie_10",
+   "kategorie": "uceni",
+   "nazev": "Série 10",
+   "popis": "Odpověz 10krát po sobě správně.",
+   "metrika": "nej_serie",
+   "cil": 10,
+   "odmena": 1000,
+   "body": 20
+  },
+  {
+   "id": "serie_30",
+   "kategorie": "uceni",
+   "nazev": "Neomylný",
+   "popis": "Odpověz 30krát po sobě správně.",
+   "metrika": "nej_serie",
+   "cil": 30,
+   "odmena": 4000,
+   "body": 60
+  },
+  {
+   "id": "oprava_25",
+   "kategorie": "uceni",
+   "nazev": "Chybami se učíš",
+   "popis": "U 25 otázek, které ti dřív nevyšly, odpověz správně.",
+   "metrika": "opravene",
+   "cil": 25,
+   "odmena": 2000,
+   "body": 30
+  },
+  {
+   "id": "karty_100",
+   "kategorie": "uceni",
+   "nazev": "Pozorný posluchač",
+   "popis": "Projdi 100 karet výkladu.",
+   "metrika": "karty",
+   "cil": 100,
+   "odmena": 1500,
+   "body": 20
+  },
+  {
+   "id": "prvni_jizda",
+   "kategorie": "jizda",
+   "nazev": "Za volantem",
+   "popis": "Ujeď 1 km dodávkou.",
+   "metrika": "km_auto",
+   "cil": 1,
+   "odmena": 500,
+   "body": 10
+  },
+  {
+   "id": "auto_50",
+   "kategorie": "jizda",
+   "nazev": "Služební kilometry",
+   "popis": "Ujeď 50 km dodávkou.",
+   "metrika": "km_auto",
+   "cil": 50,
+   "odmena": 3000,
+   "body": 30
+  },
+  {
+   "id": "bez_nehody_5",
+   "kategorie": "jizda",
+   "nazev": "Opatrný řidič",
+   "popis": "Ujeď 5 km v řízení bez jediné nehody.",
+   "metrika": "nej_bez_nehody_km",
+   "cil": 5,
+   "odmena": 2000,
+   "body": 30
+  },
+  {
+   "id": "limit_20",
+   "kategorie": "jizda",
+   "nazev": "Podle značek",
+   "popis": "Ujeď 20 km dodávkou v povolené rychlosti.",
+   "metrika": "km_v_limitu",
+   "cil": 20,
+   "odmena": 3000,
+   "body": 40
+  },
+  {
+   "id": "mhd_prvni",
+   "kategorie": "jizda",
+   "nazev": "Převzato řízení",
+   "popis": "Obsluž první zastávku jako řidič.",
+   "metrika": "zastavky_rizeni",
+   "cil": 1,
+   "odmena": 500,
+   "body": 10
+  },
+  {
+   "id": "mhd_50",
+   "kategorie": "jizda",
+   "nazev": "Řidič DPMB na zkoušku",
+   "popis": "Obsluž 50 zastávek jako řidič.",
+   "metrika": "zastavky_rizeni",
+   "cil": 50,
+   "odmena": 4000,
+   "body": 40
+  },
+  {
+   "id": "nacas_10",
+   "kategorie": "jizda",
+   "nazev": "Přesně podle řádu",
+   "popis": "Obsluž 10 zastávek za sebou načas.",
+   "metrika": "nej_serie_nacas",
+   "cil": 10,
+   "odmena": 3000,
+   "body": 50
+  },
+  {
+   "id": "trojboj",
+   "kategorie": "jizda",
+   "nazev": "Šalina, trolejbus, bus",
+   "popis": "Obsluž zastávku šalinou, trolejbusem i autobusem.",
+   "metrika": "typy_rizene",
+   "cil": 3,
+   "odmena": 3000,
+   "body": 40
+  },
+  {
+   "id": "cestujici_20",
+   "kategorie": "jizda",
+   "nazev": "Šalinkarta",
+   "popis": "Svez se 20 km jako cestující.",
+   "metrika": "km_cestujici",
+   "cil": 20,
+   "odmena": 2000,
+   "body": 25
+  },
+  {
+   "id": "linky_10",
+   "kategorie": "jizda",
+   "nazev": "Znalec linek",
+   "popis": "Svez se nebo řiď na 10 různých linkách.",
+   "metrika": "linky",
+   "cil": 10,
+   "odmena": 2000,
+   "body": 30
+  },
+  {
+   "id": "pesky_5",
+   "kategorie": "mesto",
+   "nazev": "Na vlastních nohou",
+   "popis": "Ujdi 5 km pěšky.",
+   "metrika": "km_pesky",
+   "cil": 5,
+   "odmena": 1000,
+   "body": 15
+  },
+  {
+   "id": "pesky_42",
+   "kategorie": "mesto",
+   "nazev": "Brněnský maraton",
+   "popis": "Ujdi 42 km pěšky.",
+   "metrika": "km_pesky",
+   "cil": 42.2,
+   "odmena": 5000,
+   "body": 60
+  },
+  {
+   "id": "casti_5",
+   "kategorie": "mesto",
+   "nazev": "Objevitel",
+   "popis": "Projdi nebo projeď 5 městských částí.",
+   "metrika": "casti",
+   "cil": 5,
+   "odmena": 1000,
+   "body": 15
+  },
+  {
+   "id": "casti_15",
+   "kategorie": "mesto",
+   "nazev": "Půlka Brna",
+   "popis": "Projdi nebo projeď 15 městských částí.",
+   "metrika": "casti",
+   "cil": 15,
+   "odmena": 3000,
+   "body": 35
+  },
+  {
+   "id": "casti_29",
+   "kategorie": "mesto",
+   "nazev": "Celé Brno",
+   "popis": "Projdi nebo projeď všech 29 městských částí. Skin Solárník dostaneš zdarma.",
+   "metrika": "casti",
+   "cil": 29,
+   "odmena": 8000,
+   "body": 80,
+   "skin": "solar"
+  },
+  {
+   "id": "zastavky_50",
+   "kategorie": "mesto",
+   "nazev": "Od zastávky k zastávce",
+   "popis": "Navštiv 50 různých zastávek.",
+   "metrika": "zastavky_navstivene",
+   "cil": 50,
+   "odmena": 2000,
+   "body": 25
+  },
+  {
+   "id": "hodina",
+   "kategorie": "vytrvalost",
+   "nazev": "První hodina",
+   "popis": "Odehraj 1 hodinu.",
+   "metrika": "hodiny",
+   "cil": 1,
+   "odmena": 500,
+   "body": 10
+  },
+  {
+   "id": "hodin_10",
+   "kategorie": "vytrvalost",
+   "nazev": "Stálice",
+   "popis": "Odehraj 10 hodin.",
+   "metrika": "hodiny",
+   "cil": 10,
+   "odmena": 3000,
+   "body": 40
+  },
+  {
+   "id": "dny_3",
+   "kategorie": "vytrvalost",
+   "nazev": "Tři dny v řadě",
+   "popis": "Hraj 3 dny po sobě.",
+   "metrika": "nej_dny_v_rade",
+   "cil": 3,
+   "odmena": 1500,
+   "body": 20
+  },
+  {
+   "id": "dny_7",
+   "kategorie": "vytrvalost",
+   "nazev": "Celý týden",
+   "popis": "Hraj 7 dní po sobě.",
+   "metrika": "nej_dny_v_rade",
+   "cil": 7,
+   "odmena": 5000,
+   "body": 50
+  },
+  {
+   "id": "skin_1",
+   "kategorie": "sbirka",
+   "nazev": "Nový ohoz",
+   "popis": "Kup si první skin.",
+   "metrika": "skiny_koupene",
+   "cil": 1,
+   "odmena": 500,
+   "body": 10
+  },
+  {
+   "id": "skin_6",
+   "kategorie": "sbirka",
+   "nazev": "Šatník",
+   "popis": "Měj 6 koupených nebo vyhraných skinů.",
+   "metrika": "skiny_koupene",
+   "cil": 6,
+   "odmena": 3000,
+   "body": 30
+  },
+  {
+   "id": "vydelek_100",
+   "kategorie": "sbirka",
+   "nazev": "Stovka tisíc",
+   "popis": "Vydělej celkem 100 000 Kč.",
+   "metrika": "vydelano",
+   "cil": 100000,
+   "odmena": 2000,
+   "body": 30
+  },
+  {
+   "id": "vydelek_500",
+   "kategorie": "sbirka",
+   "nazev": "Půl milionu",
+   "popis": "Vydělej celkem 500 000 Kč.",
+   "metrika": "vydelano",
+   "cil": 500000,
+   "odmena": 5000,
+   "body": 60
+  }
+ ]
+}
