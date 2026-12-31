@@ -619,7 +619,18 @@ function stity(d, ox, oz, steny) {
     usazene[at].n += 6;
     k++;
   }
-  if (c) atlasy.push(c);
+  if (c) {
+    // poslední plátno ořízne na použité řádky (jinak leží v paměti grafiky prázdné)
+    const radku = Math.ceil((k % (SLOUPCE * RADKY) || SLOUPCE * RADKY) / SLOUPCE);
+    if (radku < RADKY) {
+      const mensi = new OffscreenCanvas(W * SLOUPCE, H * radku);
+      mensi.getContext('2d').drawImage(c, 0, 0);
+      const od = usazene[atlasy.length];
+      for (let i = od.zac; i < pos.count; i++) uv.a[i * 2 + 1] *= RADKY / radku;
+      c = mensi;
+    }
+    atlasy.push(c);
+  }
   if (!atlasy.length) return null;
   let od = 0;
   const skupiny = usazene.map((u) => { const s = [od, u.n]; od += u.n; return s; });

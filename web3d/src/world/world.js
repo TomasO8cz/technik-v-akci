@@ -97,6 +97,19 @@ export class World {
       const dx = Math.max(t.tx * T - x, 0, x - (t.tx + 1) * T), dz = Math.max(t.tz * T - z, 0, z - (t.tz + 1) * T);
       if (Math.hypot(dx, dz) > this.dal + 250) { this.zrus(t); this.tiles.delete(k); }
     }
+    // stromy dál než 220 m dostanou jednodušší korunu (přepíná se po dílech, dvakrát za sekundu stačí)
+    if ((this.lodCas = (this.lodCas || 0) + 1) % 30 === 0) {
+      for (const t of this.tiles.values()) {
+        if (t.lite) continue;
+        for (const o of t.group.children) {
+          const l = o.userData.lod;
+          if (!l) continue;
+          if (!o.boundingSphere) o.computeBoundingSphere();
+          const s = o.boundingSphere, daleko = Math.hypot(t.tx * T + s.center.x - x, t.tz * T + s.center.z - z) - s.radius > 220;
+          o.geometry = l[daleko ? 1 : 0];
+        }
+      }
+    }
     // stíny jen poblíž
     for (const t of this.tiles.values()) {
       const dx = (t.tx + 0.5) * T - x, dz = (t.tz + 0.5) * T - z;

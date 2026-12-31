@@ -175,6 +175,7 @@ async function start() {
   const renderer = new THREE.WebGLRenderer({ canvas: platno, antialias: !input.dotyk && !USPORNE, powerPreference: 'high-performance', logarithmicDepthBuffer: false });
   renderer.shadowMap.enabled = !USPORNE;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;                 // stíny se překreslují každý druhý snímek
   renderer.toneMapping = THREE.NeutralToneMapping;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(58, 1, 0.25, 3200);
@@ -460,7 +461,10 @@ function krok(dt) {
   G.hud.konecSnimku();
   G.mapaT = (G.mapaT || 0) + dt;
   if (G.mapaT > 0.1 && !G.mapa.otevrena) { G.mapaT = 0; G.mapa.kresliMini(); }
-  if (!G.bezKresleni) G.renderer.render(G.scene, G.camera);
+  if (!G.bezKresleni) {
+    G.renderer.shadowMap.needsUpdate = !(G.snimekStinu = !G.snimekStinu);
+    G.renderer.render(G.scene, G.camera);
+  }
 
   input.stisk.clear();          // nevyužitý stisk neplatí do budoucna (klakson po nastoupení apod.)
 }

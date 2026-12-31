@@ -1,14 +1,17 @@
 // Dlaždice 500 m se dělí na menší díly, ať se kreslí jen to, co je v zorném poli (vše za hráčem odpadne).
 import * as THREE from 'three';
+import { USPORNE } from '../core/vykon.js';
 
-export const DIL = 125;            // hrana dílu v metrech
+// S grafickou kartou rozhoduje počet kreslicích volání (větší díly), bez ní počet bodů (menší díly). Změřeno na obou.
+const DIL = USPORNE ? 125 : 250;                      // hrana dílu v metrech
+const MIN_TRI = USPORNE ? 300 : 3000, MIN_INST = USPORNE ? 8 : 60;   // menší kusy se nedělí
 const N = 500 / DIL;
 const bunka = (x, z) => Math.min(N - 1, Math.max(0, Math.floor(z / DIL))) * N + Math.min(N - 1, Math.max(0, Math.floor(x / DIL)));
 
 // Rozdělí indexovanou geometrii dlaždice podle polohy trojúhelníků. Body (atributy) zůstávají sdílené.
 export function rozdelGeometrii(geo) {
   const idx = geo.index.array, pos = geo.attributes.position.array;
-  if (idx.length < 900) return [geo];
+  if (idx.length < MIN_TRI * 3) return [geo];
   const pocet = new Uint32Array(N * N), kam = new Uint8Array(idx.length / 3);
   for (let t = 0; t < kam.length; t++) {
     const a = idx[t * 3] * 3, b = idx[t * 3 + 1] * 3, c = idx[t * 3 + 2] * 3;
@@ -35,7 +38,7 @@ export function rozdelGeometrii(geo) {
 // Instance (stromy, lampy, vybavení) rozdělí stejně.
 export function rozdelInstance(skupina) {
   const m4 = new THREE.Matrix4(), barva = new THREE.Color();
-  for (const im of skupina.children.filter((o) => o.isInstancedMesh && o.count > 8)) {
+  for (const im of skupina.children.filter((o) => o.isInstancedMesh && o.count > MIN_INST)) {
     const dily = new Map();
     for (let i = 0; i < im.count; i++) {
       im.getMatrixAt(i, m4);

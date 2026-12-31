@@ -4,6 +4,10 @@ import { U } from './materials.js';
 
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
+// barvy a vektory se nevytvářejí znovu každý snímek
+const B = { denH: new THREE.Color(0.19, 0.4, 0.75), denD: new THREE.Color(0.62, 0.74, 0.86), zapad: new THREE.Color(0.93, 0.55, 0.32), sluncZ: new THREE.Color(1, 0.6, 0.35), mesic: new THREE.Color(0.5, 0.6, 0.9), hemiD: new THREE.Color(0.82, 0.89, 1) };
+const V = { smer: new THREE.Vector3(), l: new THREE.Vector3() };
+
 export class Sky {
   constructor(scene) {
     this.scene = scene;
@@ -75,26 +79,26 @@ export class Sky {
     const elev = Math.sin(uhel);
     const azim = -Math.PI / 2 + ((hodina - 12) / 12) * Math.PI;
     const vyska = Math.max(-0.3, elev) * 0.75;
-    const smer = new THREE.Vector3(Math.cos(vyska) * Math.sin(-azim - Math.PI / 2), Math.sin(vyska) + 0.02, Math.cos(vyska) * Math.cos(azim + Math.PI / 2)).normalize();
+    const smer = V.smer.set(Math.cos(vyska) * Math.sin(-azim - Math.PI / 2), Math.sin(vyska) + 0.02, Math.cos(vyska) * Math.cos(azim + Math.PI / 2)).normalize();
     const den = smooth(-0.12, 0.25, elev);
     const soumrak = 1 - Math.min(1, Math.abs(elev) / 0.35);
     U.noc.value = 1 - smooth(-0.15, 0.18, elev);
     this.uni.slunce.value.copy(smer);
     this.uni.cas.value += dt;
     const h = this.uni.horni.value, d = this.uni.dolni.value;
-    h.setRGB(0.012, 0.02, 0.05).lerp(new THREE.Color(0.19, 0.4, 0.75), den);
-    d.setRGB(0.05, 0.065, 0.1).lerp(new THREE.Color(0.62, 0.74, 0.86), den);
-    d.lerp(new THREE.Color(0.93, 0.55, 0.32), soumrak * 0.65);
+    h.setRGB(0.012, 0.02, 0.05).lerp(B.denH, den);
+    d.setRGB(0.05, 0.065, 0.1).lerp(B.denD, den);
+    d.lerp(B.zapad, soumrak * 0.65);
     this.scene.fog.color.copy(d);
     this.scene.fog.near = this.dohled * 0.22;
     this.scene.fog.far = this.dohled;
     const noc = U.noc.value;
     U.jas.value = 0.34 + 0.66 * den;
     this.sun.intensity = 2.1 * smooth(0.0, 0.3, elev) + 0.45 * noc;
-    this.sun.color.setRGB(1, 0.94, 0.85).lerp(new THREE.Color(1, 0.6, 0.35), soumrak).lerp(new THREE.Color(0.5, 0.6, 0.9), noc);
+    this.sun.color.setRGB(1, 0.94, 0.85).lerp(B.sluncZ, soumrak).lerp(B.mesic, noc);
     this.hemi.intensity = 0.45 + den * 0.95 + noc * 0.45;
-    this.hemi.color.setRGB(0.3, 0.38, 0.6).lerp(new THREE.Color(0.82, 0.89, 1), den);
-    const l = noc > 0.8 ? new THREE.Vector3(0.3, 0.8, 0.4).normalize() : smer.clone().setY(Math.max(smer.y, 0.18)).normalize();
+    this.hemi.color.setRGB(0.3, 0.38, 0.6).lerp(B.hemiD, den);
+    const l = noc > 0.8 ? V.l.set(0.3, 0.8, 0.4).normalize() : V.l.copy(smer).setY(Math.max(smer.y, 0.18)).normalize();
     // stíny se hýbou po krocích, ať nepoblikávají
     const sx = Math.round(stred.x / 2) * 2, sz = Math.round(stred.z / 2) * 2;
     this.sun.target.position.set(sx, stred.y, sz);
