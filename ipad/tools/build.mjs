@@ -33,8 +33,15 @@ for (let i = d.indexOf(ZNAK); i >= 0; i = d.indexOf(ZNAK, i + 1)) {
 if (safari) {
   const MEZ = 30 * 1024 * 1024, casti = {};
   for (const [jmeno, b] of Object.entries(data)) {
-    const n = casti[jmeno] = Math.max(1, Math.ceil(b.length / MEZ));
-    for (let i = 0; i < n; i++) fs.writeFileSync(path.join(web, 'data', `${jmeno}${n > 1 ? '.' + i : ''}.bin`), b.subarray(i * MEZ, (i + 1) * MEZ));
+    const n = Math.max(1, Math.ceil(b.length / MEZ));
+    casti[jmeno] = [];
+    for (let i = 0; i < n; i++) {
+      const kus = b.subarray(i * MEZ, (i + 1) * MEZ);
+      // hosting pozná obsah podle prvních bajtů a chce k němu odpovídající příponu
+      const typ = kus.toString('latin1', 4, 8) === 'ftyp' ? 'mp4' : kus.readUInt32BE(0) === 0x1a45dfa3 ? 'webm' : kus.toString('latin1', 8, 12) === 'WEBP' ? 'webp' : 'wasm';   // .bin prohlížeč od hostingu nedostane (415), .wasm ano
+      casti[jmeno].push(`${jmeno}${n > 1 ? '.' + i : ''}.${typ}`);
+      fs.writeFileSync(path.join(web, 'data', casti[jmeno][i]), kus);
+    }
   }
   fs.writeFileSync(path.join(web, 'casti.json'), JSON.stringify(casti));
 }

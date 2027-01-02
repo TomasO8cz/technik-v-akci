@@ -12,7 +12,7 @@
     return b ? Promise.resolve(new Response(b, { headers: { 'Content-Type': b.type } })) : puvodni(co, jak);
   };
   try {
-    const casti = await (await fetch('casti.json')).json();   // jméno -> počet částí (velká data jsou rozdělená)
+    const casti = await (await fetch('casti.json')).json();   // jméno -> soubory (velká data jsou rozdělená)
     let hotovo = 0;
     const stahni = async (cesta) => {
       for (let pokus = 1; ; pokus++) {
@@ -27,10 +27,9 @@
       }
     };
     window.__soubor = async (jmeno) => {
-      const n = casti[jmeno] || 1;
       const kusy = [];
-      for (let i = 0; i < n; i++) kusy.push(await stahni(`data/${jmeno}${n > 1 ? '.' + i : ''}.bin`));
-      const out = n === 1 ? kusy[0] : new Uint8Array(await new Blob(kusy).arrayBuffer());
+      for (const s of casti[jmeno]) kusy.push(await stahni('data/' + s));
+      const out = kusy.length === 1 ? kusy[0] : new Uint8Array(await new Blob(kusy).arrayBuffer());
       hotovo++;
       if (!window.G?.hrac) chyba(`Stahuji hru… ${hotovo} souborů`);
       return out;
