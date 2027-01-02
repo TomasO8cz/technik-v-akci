@@ -1,5 +1,7 @@
 // Správa dlaždic: načítání ve workeru, výroba meshů, dotazy na výšku povrchu a kolize.
+import { USPORNE } from '../core/vykon.js';
 import * as THREE from 'three';
+import { rozdelGeometrii, rozdelInstance } from './vyrez.js';
 import * as MAT from './materials.js';
 import { Props } from './props.js';
 import { vPlosce } from './chodniky.js';
@@ -95,6 +97,19 @@ export class World {
       const dx = Math.max(t.tx * T - x, 0, x - (t.tx + 1) * T), dz = Math.max(t.tz * T - z, 0, z - (t.tz + 1) * T);
       if (Math.hypot(dx, dz) > this.dal + 250) { this.zrus(t); this.tiles.delete(k); }
     }
+    // stromy dál než 220 m dostanou jednodušší korunu (přepíná se po dílech, dvakrát za sekundu stačí)
+    if ((this.lodCas = (this.lodCas || 0) + 1) % 30 === 0) {
+      for (const t of this.tiles.values()) {
+        if (t.lite) continue;
+        for (const o of t.group.children) {
+          const l = o.userData.lod;
+          if (!l) continue;
+          if (!o.boundingSphere) o.computeBoundingSphere();
+          const s = o.boundingSphere, daleko = Math.hypot(t.tx * T + s.center.x - x, t.tz * T + s.center.z - z) - s.radius > 220;
+          o.geometry = l[daleko ? 1 : 0];
+        }
+      }
+    }
     // stíny jen poblíž
     for (const t of this.tiles.values()) {
       const dx = (t.tx + 0.5) * T - x, dz = (t.tz + 0.5) * T - z;
@@ -164,13 +179,16 @@ export class World {
     const tex = new THREE.Texture(v.tex);
     tex.flipY = false;
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
+    tex.anisotropy = USPORNE ? 1 : 8;
     tex.needsUpdate = true;
     t.textury.push(tex);
-    const teren = new THREE.Mesh(tg, MAT.teren(tex));
-    teren.receiveShadow = true;
-    teren.userData.vlastniMaterial = true;
-    g.add(teren);
+    const matTerenu = MAT.teren(tex);
+    rozdelGeometrii(tg).forEach((geo, i) => {
+      const teren = new THREE.Mesh(geo, matTerenu);
+      teren.receiveShadow = true;
+      if (!i) teren.userData.vlastniMaterial = true;
+      g.add(teren);
+    });
 
     const mesh = (data, mat, atributy, normalyNahoru, stin) => {
       if (!data) return null;
@@ -186,12 +204,13 @@ export class World {
         geo.setAttribute('normal', new THREE.BufferAttribute(nn, 3));
       }
       geo.setIndex(new THREE.BufferAttribute(data.idx, 1));
-      geo.computeBoundingSphere();
-      const m = new THREE.Mesh(geo, mat);
-      m.receiveShadow = true;
-      if (stin) m.userData.vrha = true;
-      g.add(m);
-      return m;
+      for (const dil of rozdelGeometrii(geo)) {
+        if (!dil.boundingSphere) dil.computeBoundingSphere();
+        const m = new THREE.Mesh(dil, mat);
+        m.receiveShadow = true;
+        if (stin) m.userData.vrha = true;
+        g.add(m);
+      }
     };
     if (v.budovy.idx.length) mesh(v.budovy, MAT.domy, [['normal', 'nor', 3], ['color', 'col', 3], ['auv', 'auv', 4], ['ast', 'ast', 2]], false, true);
     const pas = [['uv', 'uv', 2], ['kind', 'kind', 4]];
@@ -221,6 +240,7 @@ export class World {
       g.add(m);
     }
     this.props.pridej(g, t);
+    rozdelInstance(g);
     this.indexKolizi(t);
     this.scene.add(g);
     return t;

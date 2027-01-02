@@ -1,5 +1,6 @@
 // Náhodní lidé ve městě: desítky různých lidí z vlákna postav (dav_lide.js). Chodci po chodnících,
 // čekající na zastávkách, cestující ve vozech a klienti misí.
+import { USPORNE } from '../core/vykon.js';
 import * as THREE from 'three';
 import { Lide as Dav } from './dav_lide.js';
 import { nactiGLB } from './character.js';
@@ -36,8 +37,8 @@ export class Lide {
     const { json: h, data } = this.G.data.dav;
     const lod = await Promise.all(h.lod.map(([o, l]) => nactiGLB(data.subarray(o, o + l))));
     // méně různých lidí = méně kreslicích volání na slabších strojích
-    const sada = input.dotyk ? 22 : [24, 40, 0][save.nast.lide];
-    this.dav = new Dav({ lod, klipy: this.G.postavy.klipy, data: h.data, scena: this.G.scene, sada, vzdalenosti: input.dotyk ? [8, 24] : [13, 36] });
+    const sada = USPORNE ? 6 : input.dotyk ? 22 : [24, 40, 0][save.nast.lide];
+    this.dav = new Dav({ lod, klipy: this.G.postavy.klipy, data: h.data, scena: this.G.scene, sada, vzdalenosti: USPORNE ? [3, 10] : input.dotyk ? [8, 24] : [13, 36] });
   }
 
   // ------------------------------------------------------------ kreslení jednoho člověka (volá i MHD)
@@ -138,7 +139,7 @@ export class Lide {
   cilovyPocet() {
     const h = this.G.cas.hodina;
     const denni = h < 5 ? 0.12 : h < 6 ? 0.35 : h < 9 ? 1 : h < 14 ? 0.8 : h < 18 ? 1 : h < 21 ? 0.6 : 0.3;
-    return Math.round([70, 320, 800][save.nast.lide] * denni * (this.G.pomalu ? 0.5 : 1));
+    return Math.round((USPORNE ? 30 : [70, 320, 800][save.nast.lide] * (this.G.pomalu ? 0.5 : 1)) * denni);
   }
 
   udrzuj() {

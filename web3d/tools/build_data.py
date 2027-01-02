@@ -5,6 +5,7 @@ Data ostatních vláken se jen čtou v jejich formátech (viz spolecne.VETVE).
 """
 import gzip
 import io
+import zipfile
 import json
 import math
 import os
@@ -172,6 +173,18 @@ def zapisnik():
     def cti(cesta):
         return git_bytes("obsah", "ue/obsah/zapisnik/" + cesta)
 
+    def mensi_docx(b):                  # schémata jsou plošné kresby: paleta 256 barev je okem k nerozeznání
+        src, ven = zipfile.ZipFile(io.BytesIO(b)), io.BytesIO()
+        with zipfile.ZipFile(ven, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as cil:
+            for info in src.infolist():
+                d = src.read(info.filename)
+                if info.filename.endswith(".png"):
+                    buf = io.BytesIO()
+                    Image.open(io.BytesIO(d)).convert("RGB").quantize(256, dither=Image.Dither.NONE).save(buf, "PNG", optimize=True)
+                    d = min(d, buf.getvalue(), key=len)
+                cil.writestr(info.filename, d)
+        return ven.getvalue()
+
     for cesta in git_ls("obsah", "ue/obsah/zapisnik"):
         jmeno = os.path.basename(cesta)
         if not jmeno.endswith(".json") or jmeno == "index.json":
@@ -187,7 +200,7 @@ def zapisnik():
             q.pop("spravna", None)
             q.pop("vysvetleni", None)
         kapitoly[z["id"]] = {"text": pridej(json.dumps(z, ensure_ascii=False, separators=(",", ":")).encode()),
-                             "pdf": pridej(cti(z["pdf"])), "docx": pridej(cti(z["docx"]))}
+                             "pdf": pridej(cti(z["pdf"])), "docx": pridej(mensi_docx(cti(z["docx"])))}
     open(os.path.join(BUILD, "zapis.bin"), "wb").write(bytes(data))
     open(os.path.join(BUILD, "zapis.json"), "w", encoding="utf-8").write(json.dumps({"kapitoly": kapitoly, "obrazky": obrazky}))
     print(f"zápisník: {len(kapitoly)} kapitol, {len(obrazky)} obrázků, {len(data) / 1e6:.2f} MB")

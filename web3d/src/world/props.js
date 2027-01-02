@@ -1,4 +1,5 @@
 // Stromy, lampy a drobný mobiliář jako instance (sdílené geometrie).
+import { USPORNE } from '../core/vykon.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
@@ -31,7 +32,10 @@ export class Props {
   constructor() {
     const lambert = (o) => new THREE.MeshLambertMaterial(o);
     this.geo = {
-      kmen: new THREE.CylinderGeometry(0.6, 1, 1, 6).translate(0, 0.5, 0),
+      kmen: new THREE.CylinderGeometry(0.6, 1, 1, 6, 1, true).translate(0, 0.5, 0),   // podstavy nejsou vidět (zem, koruna)
+      kmen2: new THREE.CylinderGeometry(0.6, 1, 1, 3, 1, true).translate(0, 0.5, 0),
+      jehlican2: hrbolata(new THREE.ConeGeometry(1, 2, 4, 1, true).translate(0, 0.4, 0), 0.18),
+      koruna3: hrbolata(new THREE.OctahedronGeometry(1.1, 0), 0.4),                       // za 450 m stačí 8 trojúhelníků
       koruna: hrbolata(new THREE.IcosahedronGeometry(1, 1), 0.45),
       koruna2: hrbolata(new THREE.IcosahedronGeometry(1, 0), 0.5),
       jehlican: hrbolata(new THREE.ConeGeometry(1, 2, 9, 3).translate(0, 0.4, 0), 0.18),
@@ -88,13 +92,14 @@ export class Props {
       skupina.add(m);
       return m;
     };
-    const s = t.stromy, ns = s.length / 6;
+    const s = t.stromy, ns = USPORNE && t.lite ? 0 : s.length / 6;     // bez grafické karty stromy jen poblíž
     if (ns) {
       let nl = 0, nj = 0;
       for (let i = 0; i < ns; i++) (s[i * 6 + 5] & 1 ? nj++ : nl++);
-      const kmeny = inst(this.geo.kmen, this.mat.kmen, ns, !t.lite);
-      const listnate = inst(t.lite ? this.geo.koruna2 : this.geo.koruna, this.mat.list, nl, true);
-      const jehlicnate = nj ? inst(this.geo.jehlican, this.mat.list, nj, true) : null;
+      const kmeny = inst(t.lite ? this.geo.kmen2 : this.geo.kmen, this.mat.kmen, ns, !t.lite);
+      const listnate = inst(t.lite ? this.geo.koruna3 : USPORNE ? this.geo.koruna2 : this.geo.koruna, this.mat.list, nl, true);
+      if (!t.lite && !USPORNE) listnate.userData.lod = [this.geo.koruna, this.geo.koruna2];   // podrobné koruny jen zblízka
+      const jehlicnate = nj ? inst(t.lite ? this.geo.jehlican2 : this.geo.jehlican, this.mat.list, nj, true) : null;
       let il = 0, ij = 0, ik = 0;
       for (let i = 0; i < ns; i++) {
         const x = s[i * 6], y = s[i * 6 + 1], z = s[i * 6 + 2], h = s[i * 6 + 3], r = s[i * 6 + 4], druh = s[i * 6 + 5];
