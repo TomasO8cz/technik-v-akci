@@ -7,3 +7,43 @@
 .dotyk #tl-dotyk button { height: 68px; font-size: 14px; }
 .dotyk #minimapa { top: 100px; width: 160px; height: 160px; }
 .dotyk #vyhybka, .dotyk #odjezdy { right: 180px; }
+/* telefon na výšku */
+@media (max-width: 600px) {
+  .dotyk #rohP button { min-width: 44px; min-height: 44px; padding: 6px 8px; }
+  .dotyk #ukol { top: 100px; max-width: calc(100vw - 150px); font-size: 12px; }
+  .dotyk #minimapa { left: auto; right: 10px; top: 100px; width: 110px; height: 110px; }
+  .dotyk #joy { width: 128px; height: 128px; left: 14px; bottom: 20px; }
+  .dotyk #tl-dotyk { grid-template-columns: repeat(2, 58px); right: 10px; bottom: 20px; }
+  .dotyk #tl-dotyk button { height: 58px; font-size: 12px; }
+  .dotyk #akce { bottom: 236px; max-width: 94vw; white-space: normal; }
+  .dotyk #akce2 { bottom: 190px; }
+  .dotyk #zpravy { bottom: 296px; }
+  .dotyk #navi { top: 224px; bottom: auto; }
+  .dotyk #odjezdy { right: 10px; top: 260px; }
+  .dotyk #vyhybka { right: 10px; bottom: 220px; }
+  .dotyk #tacho { right: 50%; translate: 50% 0; bottom: 160px; font-size: 22px; }
+}
+/* telefon na šířku */
+@media (max-height: 500px) {
+  .dotyk #rohP button { min-width: 42px; min-height: 42px; padding: 5px 8px; }
+  .dotyk #ukol { font-size: 12px; max-width: 220px; }
+  .dotyk #minimapa { top: 92px; width: 100px; height: 100px; }
+  .dotyk #joy { width: 120px; height: 120px; left: 16px; bottom: 12px; }
+  .dotyk #tl-dotyk { grid-template-columns: repeat(2, 54px); right: 12px; bottom: 12px; }
+  .dotyk #tl-dotyk button { height: 54px; font-size: 12px; }
+  .dotyk #akce { bottom: 16px; }
+  .dotyk #akce2 { bottom: 64px; }
+  .dotyk #zpravy { bottom: 112px; }
+  .dotyk #tacho { right: 140px; bottom: 12px; font-size: 20px; }
+}
+/* úvodní nabídka musí na malé obrazovce jít posouvat a na šířku se vejít celá */
+.uvodni, .nastaveni, .panel .telo { touch-action: pan-y; }
+@media (max-height: 500px) {
+  .uvodni { padding: 10px 18px; max-height: 96vh; }
+  .uvodni h1 { font-size: 24px; }
+  .uvodni .pod, .uvodni .pozn { display: none; }
+  .postavy { margin: 8px 0; }
+  .postava { width: 100px; padding: 4px; font-size: 12px; }
+  .postava img { height: 78px; }
+  .uvodni button { padding: 7px 12px; }
+}

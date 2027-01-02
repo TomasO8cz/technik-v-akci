@@ -31,12 +31,22 @@
       const kusy = [];
       for (let i = 0; i < n; i++) kusy.push(await stahni(`data/${jmeno}${n > 1 ? '.' + i : ''}.bin`));
       const out = n === 1 ? kusy[0] : new Uint8Array(await new Blob(kusy).arrayBuffer());
-      chyba(`Stahuji hru… ${++hotovo} z ${Object.keys(casti).length} souborů`);
+      hotovo++;
+      if (!window.G?.hrac) chyba(`Stahuji hru… ${hotovo} souborů`);
       return out;
     };
-    const jmena = ['filmyidx', 'filmy', 'zapidx', 'zapis'];
-    const data = await Promise.all(jmena.map(window.__soubor));
-    window.__data = Object.fromEntries(jmena.map((j, i) => [j, data[i]]));
+    const [filmyidx, filmy] = await Promise.all(['filmyidx', 'filmy'].map(window.__soubor));
+    window.__data = { filmyidx, filmy };
+    Promise.all(['zapidx', 'zapis'].map(window.__soubor))
+      .then(([zapidx, zapis]) => Object.assign(window.__data, { zapidx, zapis }))
+      .catch((e) => console.warn('zápisník', e));
+
+    // telefon: napoprvé úsporná grafika, ať se hra vejde do paměti
+    const KLIC = 'technik-v-akci-3d-v1';
+    try {
+      const telefon = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+      if (telefon && !localStorage.getItem(KLIC)) localStorage.setItem(KLIC, JSON.stringify({ nast: { kvalita: 0, kvalitaZvolena: 1, lide: 0, doprava: 1 } }));
+    } catch { /* bez ukládání */ }
 
     // celá obrazovka (jen po klepnutí)
     const celá = document.createElement('button');

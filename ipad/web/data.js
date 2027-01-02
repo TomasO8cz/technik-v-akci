@@ -22,25 +22,31 @@ export function nactiFilmyKapitol() {
 }
 export function nactiZapisnik() {
   const d = window.__data;
-  const { kapitoly, obrazky } = JSON.parse(text(d.zapidx));
+  // ve verzi pro prohlížeč se zápisník dotahuje až za hry, proto se rejstřík čte, až když je potřeba
+  let idx = null;
+  const rejstrik = () => idx || (d.zapidx && d.zapis ? (idx = JSON.parse(text(d.zapidx))) : { kapitoly: {}, obrazky: {} });
   const kus = ([off, len]) => d.zapis.subarray(off, off + len);
   const obr = new Map();
   return {
-    zapis: (id) => kapitoly[id] && JSON.parse(text(kus(kapitoly[id].text))),
-    obrazek: (jm) => { if (!obr.has(jm) && obrazky[jm]) obr.set(jm, blob(kus(obrazky[jm]), 'image/webp')); return obr.get(jm); },
-    soubor: (id, druh) => blob(kus(kapitoly[id][druh]), druh === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
+    zapis: (id) => { const k = rejstrik().kapitoly[id]; return k && JSON.parse(text(kus(k.text))); },
+    obrazek: (jm) => { const o = rejstrik().obrazky[jm]; if (!obr.has(jm) && o) obr.set(jm, blob(kus(o), 'image/webp')); return obr.get(jm); },
+    soubor: (id, druh) => blob(kus(rejstrik().kapitoly[id][druh]), druh === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
   };
 }
 // hra si z nahrávek vyřezává base64; místo jednoho dlouhého řetězce se převede jen žádaný kus
 async function hlasy() {
-  const [idx, u] = await Promise.all([bajty('hlasyidx'), bajty('hlasy')]);
+  // v prohlížeči se dabing (47 MB) stahuje až na pozadí; do té doby jsou repliky jen v titulcích
+  const rejstrik = {};
+  let u = new Uint8Array(0);
+  const nacti = Promise.all([bajty('hlasyidx'), bajty('hlasy')]).then(([idx, data]) => { u = data; Object.assign(rejstrik, JSON.parse(text(idx))); });
+  if (window.__soubor) nacti.catch((e) => console.warn('dabing', e)); else await nacti;
   const substring = (a, b) => {
     const k = u.subarray((a / 4) * 3, (b / 4) * 3);
     let s = '';
     for (let i = 0; i < k.length; i += 0x8000) s += String.fromCharCode.apply(null, k.subarray(i, i + 0x8000));
     return btoa(s);
   };
-  return { idx: JSON.parse(text(idx)), b64: { substring } };
+  return { idx: rejstrik, b64: { substring } };
 }
 const json = async (j) => JSON.parse(text(await gunzip(await bajty(j))));
 

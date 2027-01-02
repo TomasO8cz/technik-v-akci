@@ -70,6 +70,7 @@ nahrad('Celé Brno je uvnitř jednoho souboru, první spuštění chvilku trvá.
 nahrad('<!--DATA-->', '');
 if (safari) nahrad('<title>Technik v akci 3D</title>', '<title>Technik v akci 3D</title>\n<meta name="claude:search" content="3D hra o elektrotechnice v ulicích Brna. Hráč chodí a jezdí po městě, plní mise a odpovídá na otázky.">\n<meta name="apple-mobile-web-app-capable" content="yes">');
 nahrad('<script>/*APP*/</script>', '<script src="boot.js"></script>');
+if (safari) nahrad(', viewport-fit=cover', '');
 fs.writeFileSync(path.join(web, 'index.html'), stranka);
 fs.rmSync(kopie, { recursive: true });
 console.log(safari ? web : balik);
